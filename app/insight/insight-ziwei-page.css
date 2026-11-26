@@ -252,7 +252,7 @@
   .insight-ziwei-page #ziwei-twelve-palaces details.group {
     background:
       linear-gradient(135deg, rgba(248, 230, 184, 0.22) 0%, rgba(248, 230, 184, 0.06) 14%, transparent 40%),
-      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #10070a 100%) !important;
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
     border-color: rgba(201, 169, 97, 0.45) !important;
     box-shadow:
       inset 0 1px 0 rgba(248, 230, 184, 0.5),
@@ -439,5 +439,306 @@
     background:
       linear-gradient(135deg, rgba(248, 230, 184, 0.3) 0%, rgba(140, 28, 36, 0.16) 16%, transparent 40%),
       linear-gradient(180deg, #2e1014 0%, #180b0d 44%, #0c0608 100%) !important;
+  }
+}
+
+/*
+ * 第三輪（審查扣分修正）
+ * 1) 十二宮：主調仍暗紅黑＋金；各宮只以低飽和本色相做邊框、左上淡暈、頂邊細線
+ * 2) 神秘命宮卡金牌：單一左上光源細緻漸層＋內陰影立體，不加整圈光暈；下半空暗區加極淡層次
+ * 3) 表單：加深地板壓回 p5，金字拉亮但不死白（通道<254、L* p99≤95），1280 對比追原始
+ */
+@media screen {
+  /* —— 3. 表單對比 —— */
+  .insight-ziwei-page #input-form.fortune-card,
+  .insight-ziwei-page .fortune-card:has(.form-input),
+  .insight-ziwei-page .fortune-card:has(.glass-input) {
+    background:
+      linear-gradient(180deg, rgba(248, 230, 184, 0.06) 0%, transparent 12%),
+      linear-gradient(180deg, #12080a 0%, #0c0608 40%, #0a0507 100%) !important;
+    border-color: rgba(212, 180, 96, 0.58) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(248, 230, 184, 0.22),
+      0 16px 36px rgba(16, 7, 10, 0.55) !important;
+  }
+  .insight-ziwei-page .fortune-card:has(.form-input)::before,
+  .insight-ziwei-page .fortune-card:has(.glass-input)::before {
+    background: transparent !important;
+    opacity: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 表單內被 bg-white／amber-300 抬起來的中調面板，改回深墨紅黑＋薄金 */
+  .insight-ziwei-page #input-form [class*="bg-white"] {
+    background-color: rgba(16, 7, 10, 0.55) !important;
+  }
+  .insight-ziwei-page #input-form [class*="bg-amber-300"],
+  .insight-ziwei-page #input-form [class*="bg-amber-200"] {
+    background-color: rgba(40, 22, 16, 0.92) !important;
+  }
+  .insight-ziwei-page #input-form [class*="bg-black"] {
+    background-color: rgba(12, 6, 8, 0.72) !important;
+  }
+  .insight-ziwei-page #input-form [class*="bg-cyan"],
+  .insight-ziwei-page #input-form [class*="bg-sky"] {
+    background-color: rgba(16, 7, 10, 0.45) !important;
+  }
+  .insight-ziwei-page #input-form [class*="0_0_28px"],
+  .insight-ziwei-page #input-form [class*="0_0_22px"] {
+    box-shadow:
+      inset 0 1px 0 rgba(248, 230, 184, 0.28),
+      0 8px 18px rgba(16, 7, 10, 0.4) !important;
+  }
+
+  .insight-ziwei-page #input-form label,
+  .insight-ziwei-page #input-form h2,
+  .insight-ziwei-page #input-form h3,
+  .insight-ziwei-page .fortune-card:has(.form-input) label,
+  .insight-ziwei-page .fortune-card:has(.glass-input) label {
+    color: #f8e6b8 !important;
+    text-shadow: none !important;
+  }
+
+  .insight-ziwei-page #input-form .form-input,
+  .insight-ziwei-page #input-form .glass-input,
+  .insight-ziwei-page .fortune-card:has(.form-input) .form-input,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .form-input,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .glass-input,
+  .insight-ziwei-page .glass-input,
+  .insight-ziwei-page .form-input {
+    color: #f8e6b8 !important;
+    caret-color: #f8e6b8 !important;
+    border-color: rgba(212, 180, 96, 0.7) !important;
+    background:
+      linear-gradient(180deg, #14090b 0%, #0c0608 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(248, 230, 184, 0.18) !important;
+  }
+  .insight-ziwei-page #input-form .form-input:hover,
+  .insight-ziwei-page #input-form .glass-input:hover,
+  .insight-ziwei-page #input-form .form-input:focus,
+  .insight-ziwei-page #input-form .glass-input:focus,
+  .insight-ziwei-page .form-input:hover,
+  .insight-ziwei-page .glass-input:hover,
+  .insight-ziwei-page .form-input:focus,
+  .insight-ziwei-page .glass-input:focus,
+  .insight-ziwei-page .glass-input-cyan:focus {
+    border-color: rgba(248, 230, 184, 0.88) !important;
+    background: linear-gradient(180deg, #1a0c0e 0%, #0c0608 100%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(248, 230, 184, 0.32),
+      0 8px 16px rgba(16, 7, 10, 0.4) !important;
+  }
+
+  /* —— 2. 神秘命宮卡：金牌立體＋下半空暗層次 —— */
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="rounded-[34px]"] {
+    background:
+      linear-gradient(135deg, rgba(248, 230, 184, 0.32) 0%, rgba(201, 169, 97, 0.1) 16%, transparent 40%),
+      radial-gradient(ellipse 80% 26% at 50% 68%, rgba(90, 36, 32, 0.28) 0%, transparent 75%),
+      radial-gradient(ellipse 92% 46% at 50% 108%, rgba(8, 4, 6, 0.78) 0%, transparent 72%),
+      radial-gradient(ellipse 42% 24% at 18% 82%, rgba(201, 169, 97, 0.09) 0%, transparent 70%),
+      repeating-linear-gradient(
+        180deg,
+        rgba(248, 230, 184, 0.028) 0 1px,
+        transparent 1px 5px
+      ),
+      linear-gradient(180deg, #221014 0%, #16090c 32%, #14090c 52%, #10070a 72%, #0c0608 100%) !important;
+    border-color: rgba(248, 230, 184, 0.55) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(248, 230, 184, 0.62),
+      inset 1px 0 0 rgba(248, 230, 184, 0.22),
+      0 28px 64px rgba(16, 7, 10, 0.55) !important;
+  }
+
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"],
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="253,230,138,0.38"],
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="inline-flex"][class*="py-5"][class*="border-2"] {
+    background-image:
+      linear-gradient(145deg, rgba(252, 236, 196, 0.42) 0%, rgba(252, 236, 196, 0.1) 16%, transparent 40%),
+      linear-gradient(152deg, #f3df9c 0%, #ebcf74 16%, #d8ae4c 36%, #c09034 56%, #9a6e24 78%, #704818 100%) !important;
+    background-color: #c09034 !important;
+    border-color: rgba(140, 100, 36, 0.95) !important;
+    box-shadow:
+      inset 1px 2px 0 rgba(252, 236, 196, 0.72),
+      inset 0 4px 6px rgba(252, 236, 196, 0.22),
+      inset -3px -6px 12px rgba(64, 36, 8, 0.48),
+      inset 0 -18px 24px rgba(48, 24, 6, 0.42),
+      inset 10px 0 14px rgba(120, 80, 20, 0.12),
+      0 1px 0 rgba(48, 24, 8, 0.5),
+      0 10px 18px rgba(16, 7, 10, 0.52) !important;
+    color: #1c0c0e !important;
+  }
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"]::before,
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="253,230,138,0.38"]::before {
+    content: "" !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: inherit !important;
+    background: linear-gradient(145deg, rgba(252, 236, 196, 0.38) 0%, rgba(252, 236, 196, 0.08) 18%, transparent 44%) !important;
+    box-shadow: inset 0 0 0 1px rgba(88, 56, 16, 0.28) !important;
+  }
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"] *,
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="253,230,138,0.38"] *,
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="inline-flex"][class*="py-5"][class*="border-2"] * {
+    color: #1c0c0e !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"] > h3,
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="253,230,138,0.38"] > h3 {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  /* —— 1. 十二宮身分色：低飽和本色相邊框／左上淡暈／頂邊細線，主調暗紅黑＋金 —— */
+  .insight-ziwei-page #ziwei-twelve-palaces details.group {
+    background:
+      linear-gradient(135deg, rgba(248, 230, 184, 0.18) 0%, rgba(248, 230, 184, 0.04) 12%, transparent 34%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+  }
+
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="MING"] {
+    background:
+      linear-gradient(180deg, rgba(34, 211, 238, 0.5) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.16), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(64, 150, 168, 0.62) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(120, 200, 214, 0.42),
+      inset 1px 0 0 rgba(64, 150, 168, 0.28),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="XIONG_DI"] {
+    background:
+      linear-gradient(180deg, rgba(129, 140, 248, 0.5) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(129, 140, 248, 0.16), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(110, 118, 186, 0.6) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(160, 168, 230, 0.38),
+      inset 1px 0 0 rgba(110, 118, 186, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="FU_QI"] {
+    background:
+      linear-gradient(180deg, rgba(251, 113, 133, 0.5) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(251, 113, 133, 0.15), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(186, 96, 108, 0.62) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(230, 150, 162, 0.4),
+      inset 1px 0 0 rgba(186, 96, 108, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="ZI_NV"] {
+    background:
+      linear-gradient(180deg, rgba(251, 146, 60, 0.5) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(251, 146, 60, 0.16), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(186, 120, 70, 0.62) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(230, 170, 110, 0.4),
+      inset 1px 0 0 rgba(186, 120, 70, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="CAI_BO"] {
+    background:
+      linear-gradient(180deg, rgba(52, 211, 153, 0.48) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(52, 211, 153, 0.14), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(64, 150, 120, 0.6) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(110, 200, 170, 0.38),
+      inset 1px 0 0 rgba(64, 150, 120, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="JI_E"] {
+    background:
+      linear-gradient(180deg, rgba(56, 189, 248, 0.48) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.15), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(70, 140, 176, 0.6) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(120, 190, 220, 0.38),
+      inset 1px 0 0 rgba(70, 140, 176, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="GUAN_LU"] {
+    background:
+      linear-gradient(180deg, rgba(251, 191, 36, 0.52) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(251, 191, 36, 0.16), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(186, 150, 64, 0.64) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(230, 196, 110, 0.42),
+      inset 1px 0 0 rgba(186, 150, 64, 0.28),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="QIAN_YI"] {
+    background:
+      linear-gradient(180deg, rgba(167, 139, 250, 0.5) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(167, 139, 250, 0.15), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(130, 112, 186, 0.6) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(186, 170, 230, 0.38),
+      inset 1px 0 0 rgba(130, 112, 186, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="JIAO_YOU"] {
+    background:
+      linear-gradient(180deg, rgba(96, 165, 250, 0.48) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(96, 165, 250, 0.15), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(80, 130, 186, 0.6) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(130, 176, 230, 0.38),
+      inset 1px 0 0 rgba(80, 130, 186, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="TIAN_ZHAI"] {
+    background:
+      linear-gradient(180deg, rgba(45, 212, 191, 0.48) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(45, 212, 191, 0.14), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(56, 150, 140, 0.6) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(110, 200, 190, 0.38),
+      inset 1px 0 0 rgba(56, 150, 140, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="FU_DE"] {
+    background:
+      linear-gradient(180deg, rgba(232, 121, 249, 0.48) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(232, 121, 249, 0.14), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(170, 100, 176, 0.6) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(214, 160, 220, 0.38),
+      inset 1px 0 0 rgba(170, 100, 176, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="FU_MU"] {
+    background:
+      linear-gradient(180deg, rgba(248, 113, 113, 0.5) 0 2px, transparent 2px),
+      radial-gradient(circle at 0% 0%, rgba(248, 113, 113, 0.15), transparent 38%),
+      linear-gradient(135deg, rgba(248, 230, 184, 0.16) 0%, transparent 32%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #0c0608 100%) !important;
+    border-color: rgba(186, 90, 90, 0.62) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(230, 150, 150, 0.4),
+      inset 1px 0 0 rgba(186, 90, 90, 0.26),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
   }
 }
