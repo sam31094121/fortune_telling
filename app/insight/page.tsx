@@ -1,5 +1,7 @@
 'use client';
 
+import './insight-ziwei-page.css';
+
 import { useState, useEffect, useMemo, useRef, type Ref } from 'react';
 import { FRONTEND_COPY } from '@/lib/credibility-phrases';
 import Link from 'next/link';
@@ -3777,7 +3779,7 @@ function ZiweiTwelvePalaceCards({
               return 'border-slate-200/25 bg-slate-300/10 text-slate-100';
             };
             return (
-              <details key={palace.key} className={`group relative overflow-hidden rounded-[24px] border p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_34px_rgba(2,6,23,0.22)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_42px_rgba(2,6,23,0.4)] ${visual.tone}`}>
+              <details key={palace.key} data-palace={palace.key} className={`group relative overflow-hidden rounded-[24px] border p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_34px_rgba(2,6,23,0.22)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_42px_rgba(2,6,23,0.4)] ${visual.tone}`}>
                 <span className={`pointer-events-none absolute -right-2 -top-8 font-serif text-[118px] font-black leading-none opacity-[0.08] ${visual.accent}`}>{visual.glyph}</span>
                 <span className="pointer-events-none absolute bottom-5 right-5 h-2 w-2 rounded-full bg-white/60 shadow-[0_0_18px_rgba(255,255,255,0.95)]" />
                 <summary className="relative flex min-h-[132px] cursor-pointer touch-manipulation select-none list-none flex-col items-stretch gap-3 rounded-2xl px-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 [-webkit-tap-highlight-color:transparent] [&::-webkit-details-marker]:hidden">
@@ -4873,7 +4875,7 @@ export default function InsightPage() {
   };
 
   return (
-    <div className="app-bg min-h-screen overflow-hidden">
+    <div className="insight-ziwei-page app-bg min-h-screen overflow-hidden">
       <div className="starfield pointer-events-none absolute inset-0 z-0" />
 
       <main ref={mainRef} className="relative z-10 mx-auto max-w-5xl px-4 pb-10 pt-14 sm:px-6 sm:pb-12 sm:pt-12 lg:pb-14 lg:pt-12">
