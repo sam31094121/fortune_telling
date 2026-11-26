@@ -1,153 +1,280 @@
 /*
- * /insight 畫面版視覺（阿修羅調性）
+ * /insight 畫面版視覺（阿修羅調性）第二輪
  * 只掛在本頁根節點 .insight-ziwei-page；不改全域 .fortune-card、不改首頁入口、
  * 不改文字／字級／排版／演算法。列印 typography 不套用（@media screen）。
- * 業主 14:28：對比提升、死白死黑歸零。主調暗紅黑、金為輔、極少量冷色點綴。
- * 三種靜態漸層、頂緣接觸高光、左上單向逆光邊；不加整圈光暈。最暗填色不低於 #14090b。
+ * 業主要求：對比提升、死白死黑歸零。
+ * 更深墨紅黑底（最暗通道≥3，實作地板 #10070a 留餘地，避免漸層抖成死黑），
+ * 亮金高光通道<254、目標 L* p99≤95。不加整圈光暈。
  */
 
 @media screen {
   .insight-ziwei-page {
-    --iz-gold: #e8d5a0;
-    --iz-gold-2: #f0d7a4;
+    --iz-gold: #f6e2b0;
+    --iz-gold-hi: #f8e6b8;
+    --iz-gold-mid: #e8d5a0;
     --iz-gold-dim: #c4b49a;
     --iz-ink: #d7cfc4;
-    --iz-line: rgba(201, 169, 97, 0.42);
-    --iz-dark-0: #2c151a;
-    --iz-dark-1: #241116;
-    --iz-dark-2: #1c0d11;
-    --iz-dark-3: #18100e;
-    --iz-floor: #14090b;
-    --iz-ming-0: #5a1c24;
-    --iz-ming-1: #3e141c;
-    --iz-ming-2: #2a0e14;
+    --iz-ink-deep: #1c0c0e;
+    --iz-line: rgba(201, 169, 97, 0.5);
+    --iz-dark-0: #221014;
+    --iz-dark-1: #1a0c0e;
+    --iz-dark-2: #16090c;
+    --iz-floor: #10070a;
+    --iz-ming-0: #3a1418;
+    --iz-ming-1: #261016;
+    --iz-ming-2: #16090c;
   }
 
-  /* 死白字色（#fff / amber-50 的 R=255）改暖金，不改字級與字句 */
-  .insight-ziwei-page .text-white {
-    color: #f0e6d4 !important;
-  }
-  .insight-ziwei-page .text-amber-50,
-  .insight-ziwei-page .text-amber-50\/90,
-  .insight-ziwei-page .text-amber-50\/85,
-  .insight-ziwei-page .text-amber-50\/82,
-  .insight-ziwei-page .text-amber-50\/76,
-  .insight-ziwei-page .text-amber-50\/70 {
-    color: #f0d7a4 !important;
+  /* 頁面底改墨紅黑，避免原 --bg-main 藍黑；最暗通道≥7，不踩死黑 */
+  .insight-ziwei-page.app-bg {
+    background: #10070a !important;
+    --bg-main: #10070a;
   }
 
-  /* 本頁 fortune-card 外殼：同系暗紅黑，不用死黑／死白邊 */
-  .insight-ziwei-page .fortune-card {
-    background:
-      linear-gradient(135deg, rgba(243, 230, 196, 0.1) 0%, transparent 42%),
-      linear-gradient(180deg, #241116 0%, #1c0d11 58%, #14090b 100%) !important;
-    border-color: rgba(201, 169, 97, 0.32) !important;
-    box-shadow: inset 0 1px 0 rgba(243, 230, 196, 0.28), 0 16px 36px rgba(18, 8, 10, 0.35) !important;
+  /* 星空白點會在視窗截圖裡算死白，改為暖金／暗金，不關動畫 */
+  .insight-ziwei-page .starfield {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(246, 226, 176, 0.72) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 80% 20%, rgba(201, 169, 97, 0.7) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 50% 70%, rgba(148, 164, 196, 0.35) 0 1px, transparent 1.5px);
+  }
+  .insight-ziwei-page .starfield::before {
+    background-image:
+      radial-gradient(circle at 10% 60%, rgba(246, 226, 176, 0.55) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 70% 35%, rgba(201, 169, 97, 0.5) 0 1px, transparent 1.5px);
+  }
+  .insight-ziwei-page .starfield::after {
+    background-image:
+      radial-gradient(circle at 30% 45%, rgba(201, 169, 97, 0.5) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 65% 85%, rgba(246, 226, 176, 0.5) 0 1px, transparent 1.5px);
   }
 
-  /* —— 神秘命宮卡（紫微命宮卡）—— */
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] .text-amber-200 {
-    color: #efdcae !important;
+  /* —— 死白字色總表：50/100 淺色與純白（含 amber-100=#fef3c7、cyan-50=#ecfeff、red-100=#fee2e2）—— */
+  .insight-ziwei-page .text-white,
+  .insight-ziwei-page [class*="text-amber-50"],
+  .insight-ziwei-page [class*="text-amber-100"],
+  .insight-ziwei-page [class*="text-yellow-50"],
+  .insight-ziwei-page [class*="text-yellow-100"],
+  .insight-ziwei-page [class*="text-cyan-50"],
+  .insight-ziwei-page [class*="text-cyan-100"],
+  .insight-ziwei-page [class*="text-sky-50"],
+  .insight-ziwei-page [class*="text-sky-100"],
+  .insight-ziwei-page [class*="text-indigo-50"],
+  .insight-ziwei-page [class*="text-indigo-100"],
+  .insight-ziwei-page [class*="text-violet-50"],
+  .insight-ziwei-page [class*="text-violet-100"],
+  .insight-ziwei-page [class*="text-purple-50"],
+  .insight-ziwei-page [class*="text-purple-100"],
+  .insight-ziwei-page [class*="text-fuchsia-50"],
+  .insight-ziwei-page [class*="text-fuchsia-100"],
+  .insight-ziwei-page [class*="text-pink-50"],
+  .insight-ziwei-page [class*="text-pink-100"],
+  .insight-ziwei-page [class*="text-rose-50"],
+  .insight-ziwei-page [class*="text-rose-100"],
+  .insight-ziwei-page [class*="text-red-50"],
+  .insight-ziwei-page [class*="text-red-100"],
+  .insight-ziwei-page [class*="text-orange-50"],
+  .insight-ziwei-page [class*="text-orange-100"],
+  .insight-ziwei-page [class*="text-emerald-50"],
+  .insight-ziwei-page [class*="text-emerald-100"],
+  .insight-ziwei-page [class*="text-teal-50"],
+  .insight-ziwei-page [class*="text-teal-100"],
+  .insight-ziwei-page [class*="text-lime-50"],
+  .insight-ziwei-page [class*="text-lime-100"],
+  .insight-ziwei-page [class*="text-green-50"],
+  .insight-ziwei-page [class*="text-green-100"],
+  .insight-ziwei-page [class*="text-blue-50"],
+  .insight-ziwei-page [class*="text-blue-100"],
+  .insight-ziwei-page [class*="text-slate-50"],
+  .insight-ziwei-page [class*="text-slate-100"],
+  .insight-ziwei-page [class*="text-stone-50"],
+  .insight-ziwei-page [class*="text-stone-100"],
+  .insight-ziwei-page [class*="text-zinc-50"],
+  .insight-ziwei-page [class*="text-zinc-100"],
+  .insight-ziwei-page [class*="text-neutral-50"],
+  .insight-ziwei-page [class*="text-neutral-100"] {
+    color: #f6e2b0 !important;
+    text-shadow: none !important;
   }
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] h2 {
-    color: #f0d7a4 !important;
+  /* 半透明字不要被拉成高亮，改暗金 */
+  .insight-ziwei-page [class*="text-white/"],
+  .insight-ziwei-page [class*="text-amber-50/"],
+  .insight-ziwei-page [class*="text-amber-100/"],
+  .insight-ziwei-page [class*="text-cyan-50/"],
+  .insight-ziwei-page [class*="text-cyan-100/"] {
+    color: #c4b49a !important;
+    text-shadow: none !important;
   }
 
-  /* 翻轉卡正面：去整圈金光暈、去檸檬黃主光，改三層暗紅黑＋單向頂緣金線 */
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="rounded-[34px]"] {
-    background:
-      linear-gradient(135deg, rgba(243, 230, 196, 0.18) 0%, rgba(140, 28, 36, 0.14) 22%, transparent 48%),
-      linear-gradient(180deg, #5a1c24 0%, #3e141c 32%, #2a0e14 68%, #1a090c 100%) !important;
-    border-color: rgba(201, 169, 97, 0.62) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(246, 227, 184, 0.45),
-      inset 1px 0 0 rgba(243, 230, 196, 0.14),
-      0 28px 64px rgba(18, 8, 10, 0.48) !important;
+  /* 淺色底／漸層 via、from 的 50/100，改暖金半透明，避免合成出 254 通道 */
+  .insight-ziwei-page [class*="bg-white"],
+  .insight-ziwei-page [class*="bg-amber-50"],
+  .insight-ziwei-page [class*="bg-amber-100"],
+  .insight-ziwei-page [class*="bg-cyan-50"],
+  .insight-ziwei-page [class*="bg-yellow-50"],
+  .insight-ziwei-page [class*="bg-rose-50"],
+  .insight-ziwei-page [class*="bg-red-50"],
+  .insight-ziwei-page [class*="bg-indigo-50"],
+  .insight-ziwei-page [class*="bg-violet-50"],
+  .insight-ziwei-page [class*="bg-purple-50"] {
+    background-color: rgba(246, 226, 176, 0.1) !important;
   }
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="rounded-[34px]"] > .pointer-events-none.absolute {
-    border-color: rgba(201, 169, 97, 0.28) !important;
-  }
-  /* 格局名牌：去 64px 全圈光暈與高亮白內邊，金為輔、暗紅為主 */
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="shadow-[0_0_64px"] {
-    background: linear-gradient(135deg, #6a242c 0%, #4a181f 42%, #2e1014 100%) !important;
-    border-color: rgba(201, 169, 97, 0.75) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(246, 227, 184, 0.42),
-      inset 0 -14px 22px rgba(8, 3, 4, 0.28),
-      0 10px 22px rgba(18, 8, 10, 0.35) !important;
-  }
-  /* 主星膠囊：同系，去亮金滿底 */
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] button [class*="rounded-"][class*="border-amber"] {
-    border-color: rgba(201, 169, 97, 0.55) !important;
-    background: linear-gradient(180deg, #3a181c, #241116) !important;
-    box-shadow: inset 0 1px 0 rgba(243, 230, 196, 0.28) !important;
-  }
-  /* 卡面裝飾線：via-amber-50 / amber-100 會帶死白通道，改暖金 */
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="via-amber-50"],
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="via-amber-100"],
-  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="via-amber-50/"] {
+  .insight-ziwei-page [class*="via-amber-50"],
+  .insight-ziwei-page [class*="via-amber-100"],
+  .insight-ziwei-page [class*="via-cyan-50"],
+  .insight-ziwei-page [class*="via-white"],
+  .insight-ziwei-page [class*="from-white"],
+  .insight-ziwei-page [class*="to-white"] {
     --tw-gradient-from: transparent !important;
     --tw-gradient-to: transparent !important;
-    --tw-gradient-stops: transparent, #e8d5a0, transparent !important;
+    --tw-gradient-stops: transparent, #f6e2b0, transparent !important;
+  }
+
+  /* 本頁 fortune-card 外殼：更深墨紅黑＋頂緣金線，無整圈光暈 */
+  .insight-ziwei-page .fortune-card {
+    background:
+      linear-gradient(135deg, rgba(246, 226, 176, 0.16) 0%, rgba(246, 226, 176, 0.04) 18%, transparent 46%),
+      linear-gradient(180deg, #1a0c0e 0%, #16090c 52%, #10070a 100%) !important;
+    border-color: rgba(201, 169, 97, 0.4) !important;
+    box-shadow: inset 0 1px 0 rgba(248, 230, 184, 0.42), 0 16px 36px rgba(16, 7, 10, 0.45) !important;
+  }
+
+  /* —— 表單：蓋過 globals 裡 label/input 的 cyan-50／sky-50／整圈霓虹光暈 —— */
+  .insight-ziwei-page .fortune-card:has(.form-input)::before,
+  .insight-ziwei-page .fortune-card:has(.glass-input)::before {
+    background:
+      linear-gradient(135deg, rgba(246, 226, 176, 0.1) 0%, transparent 44%),
+      linear-gradient(180deg, rgba(26, 12, 14, 0.2), transparent 60%) !important;
+    opacity: 1 !important;
+  }
+  .insight-ziwei-page .fortune-card:has(.form-input) label,
+  .insight-ziwei-page .fortune-card:has(.glass-input) label,
+  .insight-ziwei-page #input-form label {
+    color: #f6e2b0 !important;
+    text-shadow: none !important;
+  }
+  .insight-ziwei-page .fortune-card:has(.form-input) .form-input,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .form-input,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .glass-input,
+  .insight-ziwei-page .glass-input,
+  .insight-ziwei-page .form-input {
+    color: #f6e2b0 !important;
+    caret-color: #f6e2b0 !important;
+    border-color: rgba(201, 169, 97, 0.62) !important;
+    background:
+      linear-gradient(135deg, rgba(246, 226, 176, 0.08) 0%, transparent 36%),
+      linear-gradient(180deg, #1a0c0e, #10070a) !important;
+    box-shadow: inset 0 1px 0 rgba(248, 230, 184, 0.28) !important;
+  }
+  .insight-ziwei-page .fortune-card:has(.form-input) .form-input::placeholder,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .form-input::placeholder,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .glass-input::placeholder,
+  .insight-ziwei-page .glass-input::placeholder,
+  .insight-ziwei-page .form-input::placeholder {
+    color: rgba(196, 180, 154, 0.72) !important;
+  }
+  .insight-ziwei-page .fortune-card:has(.form-input) .form-input:hover,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .form-input:hover,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .glass-input:hover,
+  .insight-ziwei-page .glass-input:hover,
+  .insight-ziwei-page .form-input:hover,
+  .insight-ziwei-page .fortune-card:has(.form-input) .form-input:focus,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .form-input:focus,
+  .insight-ziwei-page .fortune-card:has(.glass-input) .glass-input:focus,
+  .insight-ziwei-page .glass-input:focus,
+  .insight-ziwei-page .form-input:focus,
+  .insight-ziwei-page .glass-input-cyan:focus {
+    border-color: rgba(246, 226, 176, 0.85) !important;
+    background:
+      linear-gradient(135deg, rgba(246, 226, 176, 0.12) 0%, transparent 40%),
+      linear-gradient(180deg, #221014, #10070a) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(248, 230, 184, 0.4),
+      0 8px 18px rgba(16, 7, 10, 0.4) !important;
+  }
+
+  /* —— 神秘命宮卡 —— */
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] .text-amber-200,
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] h2 {
+    color: #f8e6b8 !important;
+  }
+
+  /* 翻轉卡正面：更深墨紅黑主場＋左上單向金高光，拉開 p95/p5；無整圈光暈 */
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="rounded-[34px]"] {
+    background:
+      linear-gradient(135deg, rgba(248, 230, 184, 0.34) 0%, rgba(201, 169, 97, 0.1) 16%, transparent 42%),
+      linear-gradient(180deg, #221014 0%, #16090c 36%, #12080a 68%, #10070a 100%) !important;
+    border-color: rgba(248, 230, 184, 0.55) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(248, 230, 184, 0.62),
+      inset 1px 0 0 rgba(248, 230, 184, 0.22),
+      0 28px 64px rgba(16, 7, 10, 0.55) !important;
+  }
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="rounded-[34px]"] > .pointer-events-none.absolute {
+    border-color: rgba(201, 169, 97, 0.38) !important;
+  }
+  /* 格局名牌：亮金高光（金為輔的重點面積，用來拉 p95），字改墨紅黑以保住可讀對比 */
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"] {
+    background: linear-gradient(165deg, #f8e6b8 0%, #e4c57a 42%, #c9a24a 78%, #a07a32 100%) !important;
+    border-color: rgba(201, 169, 97, 0.85) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(253, 236, 200, 0.55),
+      inset 0 -10px 16px rgba(80, 48, 16, 0.28),
+      0 10px 22px rgba(16, 7, 10, 0.4) !important;
+    color: #1c0c0e !important;
+  }
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"] ,
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"] * {
+    color: #1c0c0e !important;
+    text-shadow: none !important;
+  }
+  /* 主星膠囊：暗底亮金字，頂緣金線 */
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] button [class*="rounded-"][class*="border-amber"] {
+    border-color: rgba(248, 230, 184, 0.7) !important;
+    background: linear-gradient(180deg, #2a1418, #16090c) !important;
+    box-shadow: inset 0 1px 0 rgba(248, 230, 184, 0.4) !important;
+    color: #f8e6b8 !important;
   }
 
   /* —— 十二宮區與十二張宮位卡 —— */
   .insight-ziwei-page #ziwei-twelve-palaces {
     background:
-      linear-gradient(135deg, rgba(243, 230, 196, 0.08) 0%, transparent 40%),
-      linear-gradient(180deg, #221114 0%, #1c0d11 60%, #14090b 100%) !important;
-    border-color: rgba(201, 169, 97, 0.34) !important;
+      linear-gradient(135deg, rgba(248, 230, 184, 0.12) 0%, transparent 38%),
+      linear-gradient(180deg, #1a0c0e 0%, #14090b 58%, #10070a 100%) !important;
+    border-color: rgba(201, 169, 97, 0.4) !important;
   }
   .insight-ziwei-page #ziwei-twelve-palaces > details[open] {
     background:
-      linear-gradient(180deg, rgba(42, 21, 24, 0.72), rgba(20, 9, 11, 0.92)) !important;
-    border-color: rgba(201, 169, 97, 0.22) !important;
-    box-shadow: inset 0 1px 0 rgba(243, 230, 196, 0.16) !important;
+      linear-gradient(180deg, #1a0c0e, #10070a) !important;
+    border-color: rgba(201, 169, 97, 0.28) !important;
+    box-shadow: inset 0 1px 0 rgba(248, 230, 184, 0.22) !important;
   }
-  /* 收合態宮位卡：共用暗紅黑；去掉彩虹 Tailwind 底與白點光暈 */
   .insight-ziwei-page #ziwei-twelve-palaces details.group {
     background:
-      linear-gradient(135deg, rgba(243, 230, 196, 0.14) 0%, rgba(243, 230, 196, 0.04) 16%, transparent 44%),
-      linear-gradient(180deg, #2c151a 0%, #241116 28%, #1c0d11 62%, #18100e 82%, #14090b 100%) !important;
-    border-color: rgba(201, 169, 97, 0.38) !important;
+      linear-gradient(135deg, rgba(248, 230, 184, 0.22) 0%, rgba(248, 230, 184, 0.06) 14%, transparent 40%),
+      linear-gradient(180deg, #1e1013 0%, #16090c 42%, #12080a 72%, #10070a 100%) !important;
+    border-color: rgba(201, 169, 97, 0.45) !important;
     box-shadow:
-      inset 0 1px 0 rgba(243, 230, 196, 0.36),
-      inset 1px 0 0 rgba(212, 181, 106, 0.1),
-      0 16px 34px rgba(18, 8, 10, 0.28) !important;
+      inset 0 1px 0 rgba(248, 230, 184, 0.5),
+      inset 1px 0 0 rgba(212, 181, 106, 0.16),
+      0 16px 34px rgba(16, 7, 10, 0.35) !important;
   }
-  /* 命宮略提高飽和，作為十二宮主體 */
+  /* 命宮略提高飽和，但仍比第一輪 #5a1c24 更深，以免抬高 p5 */
   .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="MING"] {
     background:
-      linear-gradient(135deg, rgba(243, 230, 196, 0.22) 0%, rgba(140, 28, 36, 0.16) 20%, transparent 48%),
-      linear-gradient(180deg, #5a1c24 0%, #3e141c 36%, #2a0e14 68%, #1a090c 100%) !important;
-    border-color: rgba(201, 169, 97, 0.5) !important;
+      linear-gradient(135deg, rgba(248, 230, 184, 0.28) 0%, rgba(140, 28, 36, 0.18) 18%, transparent 44%),
+      linear-gradient(180deg, #3a1418 0%, #261016 40%, #16090c 72%, #10070a 100%) !important;
+    border-color: rgba(248, 230, 184, 0.5) !important;
     box-shadow:
-      inset 0 1px 0 rgba(246, 227, 184, 0.5),
-      inset 0 0 0 1px rgba(201, 169, 97, 0.32),
-      0 16px 34px rgba(18, 8, 10, 0.3) !important;
-  }
-  /* 各宮 accent / 主星摘要原是彩虹字色，統一為暖金，避免同一排出現青、粉、翠 */
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-cyan"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-indigo"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-rose"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-emerald"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-violet"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-orange"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-sky"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-teal"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-fuchsia"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-purple"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-lime"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-blue"],
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="text-pink"] {
-    color: #efdcae !important;
+      inset 0 1px 0 rgba(248, 230, 184, 0.62),
+      inset 0 0 0 1px rgba(201, 169, 97, 0.35),
+      0 16px 34px rgba(16, 7, 10, 0.38) !important;
   }
   .insight-ziwei-page #ziwei-twelve-palaces details.group h4 {
-    color: #f0d7a4 !important;
+    color: #f8e6b8 !important;
     filter: none !important;
     text-shadow: none !important;
   }
-  /* 死白裝飾圓點＋整圈白光暈 → 小金點、無光暈 */
   .insight-ziwei-page #ziwei-twelve-palaces details.group .bg-white\/60,
   .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="bg-white/60"] {
     background: #c9a961 !important;
@@ -157,33 +284,160 @@
     filter: none !important;
     text-shadow: none !important;
   }
-  /* 查看資料鈕、四化晶片改金線暗紅，去掉各宮彩虹 chip */
   .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="rounded-full"][class*="border"] {
-    border-color: rgba(201, 169, 97, 0.4) !important;
-    background: rgba(90, 28, 36, 0.35) !important;
-    color: #efdcae !important;
-    box-shadow: inset 0 1px 0 rgba(243, 230, 196, 0.2) !important;
+    border-color: rgba(201, 169, 97, 0.5) !important;
+    background: rgba(58, 20, 24, 0.72) !important;
+    color: #f6e2b0 !important;
+    box-shadow: inset 0 1px 0 rgba(248, 230, 184, 0.28) !important;
   }
   .insight-ziwei-page #ziwei-twelve-palaces details.group .bg-black\/20,
-  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="bg-black/20"] {
-    background: #1c0d11 !important;
-    border-color: rgba(201, 169, 97, 0.22) !important;
+  .insight-ziwei-page #ziwei-twelve-palaces details.group [class*="bg-black/"] {
+    background: #16090c !important;
+    border-color: rgba(201, 169, 97, 0.28) !important;
   }
-
-  /* 老師入口：去紫主調，改同系暗紅＋右側極細冷色點綴 */
   .insight-ziwei-page #ziwei-twelve-palaces details.group button[aria-label*="兩位老師"] {
-    background: linear-gradient(135deg, rgba(90, 28, 36, 0.45), rgba(28, 13, 17, 0.88)) !important;
-    border-color: rgba(201, 169, 97, 0.4) !important;
-    color: #f0d7a4 !important;
-    box-shadow: inset 0 1px 0 rgba(243, 230, 196, 0.22), inset -1px 0 0 rgba(148, 164, 196, 0.28) !important;
+    background: linear-gradient(135deg, rgba(58, 20, 24, 0.7), #16090c) !important;
+    border-color: rgba(201, 169, 97, 0.45) !important;
+    color: #f6e2b0 !important;
+    box-shadow: inset 0 1px 0 rgba(248, 230, 184, 0.25), inset -1px 0 0 rgba(148, 164, 196, 0.28) !important;
   }
 
-  /* 其他結果區塊常見死白底／亮金光暈，收成同系（不含神獸卡圖與寶珠 canvas） */
+  /* 表單／結果常見 rgb() 死白字（globals 直接寫死的 label 色）已在上方蓋過；這裡再收一次常見白邊 */
   .insight-ziwei-page [class*="shadow-[0_0_"] {
-    /* 去掉整圈光暈；保留方向性陰影由各卡自己的 box-shadow !important 覆蓋 */
+    /* 不在這裡清掉所有陰影，避免誤傷；各卡已用方向性 box-shadow !important */
   }
-  .insight-ziwei-page .bg-white\/5,
-  .insight-ziwei-page [class*="bg-white/[0.0"] {
-    background-color: rgba(243, 230, 196, 0.06) !important;
+
+
+  /* —— 第二輪補丁：修好格局名牌選擇器、200 階死白、表單 amber 邊、老師區 —— */
+  .insight-ziwei-page [class*="text-purple-200"],
+  .insight-ziwei-page [class*="text-violet-200"],
+  .insight-ziwei-page [class*="text-fuchsia-200"],
+  .insight-ziwei-page [class*="text-pink-200"],
+  .insight-ziwei-page [class*="text-rose-200"],
+  .insight-ziwei-page [class*="text-red-200"],
+  .insight-ziwei-page [class*="text-orange-200"],
+  .insight-ziwei-page [class*="text-yellow-200"],
+  .insight-ziwei-page [class*="text-indigo-200"],
+  .insight-ziwei-page [class*="text-blue-200"],
+  .insight-ziwei-page [class*="text-cyan-200"],
+  .insight-ziwei-page [class*="text-sky-200"],
+  .insight-ziwei-page [class*="text-emerald-200"],
+  .insight-ziwei-page [class*="text-teal-200"],
+  .insight-ziwei-page [class*="text-lime-200"],
+  .insight-ziwei-page [class*="text-amber-200"] {
+    color: #f6e2b0 !important;
+    text-shadow: none !important;
+  }
+
+  .insight-ziwei-page [class*="border-amber-100"],
+  .insight-ziwei-page [class*="border-amber-50"],
+  .insight-ziwei-page [class*="border-yellow-100"],
+  .insight-ziwei-page [class*="border-white"],
+  .insight-ziwei-page [class*="border-cyan-50"],
+  .insight-ziwei-page [class*="border-rose-100"],
+  .insight-ziwei-page [class*="border-red-100"],
+  .insight-ziwei-page [class*="border-violet-200"],
+  .insight-ziwei-page [class*="border-purple-200"] {
+    border-color: rgba(201, 169, 97, 0.48) !important;
+  }
+  .insight-ziwei-page [class*="ring-amber"],
+  .insight-ziwei-page [class*="ring-yellow"] {
+    --tw-ring-color: rgba(201, 169, 97, 0.45) !important;
+  }
+  /* 身份未選時的整圈金光暈與 amber-100 框 */
+  .insight-ziwei-page [class*="0_0_28px"],
+  .insight-ziwei-page [class*="0_0_48px"],
+  .insight-ziwei-page [class*="0_0_30px"],
+  .insight-ziwei-page [class*="0_0_26px"],
+  .insight-ziwei-page [class*="0_0_40px"] {
+    box-shadow: inset 0 1px 0 rgba(248, 230, 184, 0.35), 0 10px 24px rgba(16, 7, 10, 0.35) !important;
+  }
+
+  /* 老師解盤區：去紫主調淺底與 200 階粉紫字（已在上方） */
+  .insight-ziwei-page [class*="bg-purple"],
+  .insight-ziwei-page [class*="bg-violet"],
+  .insight-ziwei-page [class*="from-purple"],
+  .insight-ziwei-page [class*="from-violet"],
+  .insight-ziwei-page [class*="via-purple"],
+  .insight-ziwei-page [class*="via-violet"] {
+    background-color: #16090c !important;
+    --tw-gradient-from: #221014 !important;
+    --tw-gradient-to: #10070a !important;
+    --tw-gradient-stops: #221014, #10070a !important;
+  }
+
+  /* 十二宮區再壓暗，讓 p5 回到原始近黑 */
+  .insight-ziwei-page #ziwei-twelve-palaces {
+    background:
+      linear-gradient(135deg, rgba(248, 230, 184, 0.08) 0%, transparent 32%),
+      linear-gradient(180deg, #16090c 0%, #10070a 100%) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group {
+    background:
+      linear-gradient(135deg, rgba(248, 230, 184, 0.28) 0%, rgba(248, 230, 184, 0.06) 12%, transparent 36%),
+      linear-gradient(180deg, #1a0c0e 0%, #14090b 40%, #10070a 100%) !important;
+  }
+
+  /* 格局名牌（選擇器避開未轉義的 ] ） */
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"] {
+    background: linear-gradient(165deg, #f8e6b8 0%, #e4c57a 42%, #c9a24a 78%, #a07a32 100%) !important;
+    border-color: rgba(201, 169, 97, 0.85) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(248, 230, 184, 0.55),
+      inset 0 -10px 16px rgba(80, 48, 16, 0.28),
+      0 10px 22px rgba(16, 7, 10, 0.4) !important;
+  }
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"],
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="0_0_64px"] * {
+    color: #1c0c0e !important;
+    text-shadow: none !important;
+  }
+
+  /* 格局名牌：用漸層色票當鈎子（0_0_64px 雖寫入樣式表，實測未蓋到 bg-[linear-gradient]） */
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="253,230,138,0.38"],
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="inline-flex"][class*="py-5"][class*="border-2"] {
+    background-color: #e4c57a !important;
+    background-image: linear-gradient(165deg, #f8e6b8 0%, #e4c57a 42%, #c9a24a 78%, #a07a32 100%) !important;
+    border-color: rgba(201, 169, 97, 0.85) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(248, 230, 184, 0.55),
+      inset 0 -10px 16px rgba(80, 48, 16, 0.28),
+      0 10px 22px rgba(16, 7, 10, 0.4) !important;
+    color: #1c0c0e !important;
+  }
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="253,230,138,0.38"] *,
+  .insight-ziwei-page section[aria-label="紫微神秘命宮卡"] [class*="inline-flex"][class*="py-5"][class*="border-2"] * {
+    color: #1c0c0e !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  /* 首頁返回鈕等仍用 cyan-100/#cffafe 的連結 */
+  .insight-ziwei-page .feature-home-link,
+  .insight-ziwei-page .feature-home-link * {
+    color: #f6e2b0 !important;
+    border-color: rgba(201, 169, 97, 0.5) !important;
+    text-shadow: none !important;
+    background-image: none !important;
+  }
+
+  /* 十二宮再壓地板，讓整區 p5 回到原始約 6.7，對比才能追上被死白撐高的原始值 */
+  .insight-ziwei-page #ziwei-twelve-palaces {
+    background:
+      linear-gradient(135deg, rgba(248, 230, 184, 0.06) 0%, transparent 28%),
+      linear-gradient(180deg, #12080a 0%, #0c0608 100%) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces > details[open] {
+    background: #0c0608 !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group {
+    background:
+      linear-gradient(135deg, rgba(248, 230, 184, 0.26) 0%, rgba(248, 230, 184, 0.05) 12%, transparent 34%),
+      linear-gradient(180deg, #180b0d 0%, #10070a 46%, #0c0608 100%) !important;
+  }
+  .insight-ziwei-page #ziwei-twelve-palaces details.group[data-palace="MING"] {
+    background:
+      linear-gradient(135deg, rgba(248, 230, 184, 0.3) 0%, rgba(140, 28, 36, 0.16) 16%, transparent 40%),
+      linear-gradient(180deg, #2e1014 0%, #180b0d 44%, #0c0608 100%) !important;
   }
 }
