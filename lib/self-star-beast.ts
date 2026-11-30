@@ -59,7 +59,9 @@ export async function findSelfStarBeast(input: SelfStarBeastInput) {
   }
   const unknown = input.timeUnknown === true || input.birthHourBranch === 'unknown';
   const branch = unknown ? -1 : HOUR_KEYS.indexOf(input.birthHourBranch ?? '');
-  const birthTime = unknown || branch >= 0 ? null : input.birthTime || null;
+  // 子時跨午夜：客戶選的午夜前後要帶進排盤（日主與月柱的來源同一套）。
+  const ziTime = branch === 0 && ['23:30', '00:30'].includes(input.birthTime ?? '') ? input.birthTime! : null;
+  const birthTime = unknown ? null : branch >= 0 ? ziTime : input.birthTime || null;
   if (birthTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(birthTime)) throw new Error('請確認出生時間，或選不知道。');
   if (!unknown && input.birthHourBranch && input.birthHourBranch !== 'pending' && branch < 0) throw new Error('請重新選擇出生時辰。');
   if (!unknown && input.birthHourBranch === 'pending') throw new Error('請選擇時辰，或選不知道。');

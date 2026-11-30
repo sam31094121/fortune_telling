@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { Lunar } from 'lunar-typescript';
 import { UnifiedBirthForm, type BirthProfile } from './UnifiedBirthForm';
+import { ZI_HOUR_PENDING_STATUS, ZiHourSelect, keepZiChoice, needsZiConfirm } from './ZiHourConfirm';
 import { readSelfBirthProfile, saveSelfBirthProfile } from '@/lib/self-profile-client';
 import { readCanonicalBirthProfile, saveCanonicalBirthProfile } from '@/lib/canonical-birth-profile-client';
 import { fromUnifiedBirthProfile, toUnifiedBirthProfile } from '@/lib/canonical-birth-profile';
@@ -21,6 +22,11 @@ export default function SelfStarBeastEntry({ onFound, onGo }: { onFound: (guardi
     if (inFlight.current) return;
     if (!next.birthDate || !['male', 'female'].includes(next.gender ?? '')) {
       setEditing(true);
+      return;
+    }
+    if (next.timeUnknown !== true && needsZiConfirm(next)) {
+      setEditing(true);
+      setMessage(ZI_HOUR_PENDING_STATUS.message);
       return;
     }
     setBusy(true);
@@ -84,7 +90,9 @@ export default function SelfStarBeastEntry({ onFound, onGo }: { onFound: (guardi
       {editing && (
         <div className="mt-4 rounded-2xl border border-white/15 bg-slate-950/70 p-3">
           <p className="mb-3 text-sm text-slate-200">補上出生資料，就能找到神獸。</p>
-          <UnifiedBirthForm value={profile} autoFillIdentity={false} onChange={(value) => setProfile({ ...value, calendarType: 'solar' })} onSubmit={findGuardian}
+          <UnifiedBirthForm value={profile} autoFillIdentity={false} onChange={(value) => setProfile({ ...keepZiChoice(profile, value), calendarType: 'solar' })} onSubmit={findGuardian}
+            hourCompletion={needsZiConfirm(profile) ? ZI_HOUR_PENDING_STATUS : undefined}
+            afterHourPicker={<ZiHourSelect profile={profile} disabled={busy} onSelect={(birthTime) => setProfile({ ...profile, birthTime })} />}
             fields={{ birthDate: true, gender: true, calendarType: true, birthHourBranch: true }}
             requireExplicitHourPick isSubmitting={busy} submitLabel="找出我的神獸" />
         </div>

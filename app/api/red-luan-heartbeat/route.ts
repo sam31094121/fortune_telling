@@ -130,11 +130,13 @@ export async function POST(request: Request) {
     // 月份、有緣方向只用年支／日支／日干，全部來自年月日；時辰只多解鎖紫微夫妻宮與生辰卦。
     // 未知時辰時這兩項明說不可用，絕不以預設午時充數。
     const ziweiReady = hourKnown && Boolean(selectedHour);
+    // 子時跨午夜：客戶選的 23:30（晚子時）或 00:30（早子時）一路帶到八字、三合一與紫微，三者同一個時辰段。
+    const ziTime = timePrecision === 'TRADITIONAL_HOUR' && selectedHour?.branch === '子' && ['23:30', '00:30'].includes(person.birthTime ?? '') ? person.birthTime : undefined;
     const core = createBaziCore({
       name: displayName || undefined,
       birthDate: person.birthDate,
       birthTimeKnown: hourKnown,
-      birthTime: timePrecision === 'EXACT_TIME' ? person.birthTime : undefined,
+      birthTime: timePrecision === 'EXACT_TIME' ? person.birthTime : ziTime,
       traditionalHour: timePrecision === 'TRADITIONAL_HOUR' ? selectedHour?.branch : undefined,
       gender: person.gender,
       calendarType: person.calendarType ?? 'SOLAR',
@@ -145,7 +147,7 @@ export async function POST(request: Request) {
     });
     const threeInOne = await runThreeInOne({
       birthDate: core.calendar.solarDate,
-      birthTime: null,
+      birthTime: ziTime ?? null,
       hourBranchIndex: selectedHour?.branchIndex ?? null,
       gender: person.gender,
     });
@@ -171,7 +173,7 @@ export async function POST(request: Request) {
       annualYear: currentTaipeiYear(),
       ziweiBirth: selectedHour === undefined
         ? null
-        : { calendarType: 'solar', date: core.calendar.solarDate, gender: person.gender === 'female' ? '女' : '男', timeIndex: selectedHour.branchIndex },
+        : { calendarType: 'solar', date: core.calendar.solarDate, gender: person.gender === 'female' ? '女' : '男', timeIndex: ziTime === '23:30' ? 12 : selectedHour.branchIndex },
       normalizedBirth: {
         inputCalendarType: person.calendarType ?? 'SOLAR',
         normalizedSolarDate: core.calendar.solarDate,

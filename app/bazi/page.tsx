@@ -4,6 +4,7 @@ import HomeTranslatedText from '@/components/HomeTranslatedText';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import IdentitySplitSelector from '@/components/IdentitySplitSelector';
+import { ZI_HOUR_PENDING_STATUS, ZiHourSelect, keepZiChoice, needsZiConfirm } from '@/components/ZiHourConfirm';
 import { HOUR_BRANCH_PENDING, UnifiedBirthForm, type BirthProfile } from '@/components/UnifiedBirthForm';
 import { markGrowthModuleCompleted } from '@/lib/growth-center-client';
 import { runAnalysisJobClient } from '@/lib/analysis-job-client';
@@ -474,7 +475,7 @@ export default function BaziPage() {
       // 'pending' 是「按了我知道時辰、但還沒點任何一張卡」的懸空狀態。
       // 放行就會拿一個客戶沒選過的時辰去排時柱、十神與大運。
       !form.timeUnknown && (!form.birthHourBranch || form.birthHourBranch === HOUR_BRANCH_PENDING
-        || (form.birthHourBranch === 'zi' && !['23:30', '00:30'].includes(form.birthTime ?? '')))
+        || needsZiConfirm(form))
         ? 'birthHourBranch'
         : '',
     ].filter(Boolean);
@@ -600,21 +601,12 @@ export default function BaziPage() {
           // 時辰決定時柱，時柱決定十神、大運與整張命盤的走向。
           // 預先塞一個值等於替客戶決定他的八字——他沒選過，畫面卻標「完成」。
           requireExplicitHourPick
-          hourCompletion={form.birthHourBranch === 'zi' && !['23:30', '00:30'].includes(form.birthTime ?? '') ? { done: false, text: '待確認午夜前後', message: '子時跨午夜，請確認是午夜前或午夜後出生。' } : undefined}
-          afterHourPicker={form.birthHourBranch === 'zi' && (
-            <label className="mt-3 block text-sm font-black text-amber-100">子時跨日確認
-              <select className="mt-2 block min-h-[48px] w-full rounded-2xl border border-amber-200/40 bg-slate-900 px-4 text-base text-white" disabled={loading} value={form.birthTime ?? ''}
-                onChange={(event) => { const next = { ...formRef.current, birthTime: event.target.value }; invalidateResult(); formRef.current = next; setForm(next); }}>
-                <option value="">請確認午夜前或午夜後</option>
-                <option value="23:30">晚子時：23:00–23:59（出生當日）</option>
-                <option value="00:30">早子時：00:00–00:59（出生當日）</option>
-              </select>
-            </label>
-          )}
+          hourCompletion={needsZiConfirm(form) ? ZI_HOUR_PENDING_STATUS : undefined}
+          afterHourPicker={<ZiHourSelect profile={form} disabled={loading} onSelect={(birthTime) => { const next = { ...formRef.current, birthTime }; invalidateResult(); formRef.current = next; setForm(next); }} />}
           onChange={(incoming) => {
             const current = formRef.current;
             // 剛點子時卡不得代選早晚；已在子時時保留客戶選過的值。
-            const profile = incoming.birthHourBranch === 'zi' ? { ...incoming, birthTime: current.birthHourBranch === 'zi' ? current.birthTime : '' } : incoming;
+            const profile = keepZiChoice(current, incoming);
             const next = {
               ...current,
               ...profile,

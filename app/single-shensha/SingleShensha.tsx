@@ -9,6 +9,7 @@ import type { DualChartResult } from '@/lib/dual-chart';
 import styles from '@/app/dual-chart/dual-chart.module.css';
 import { useInterfaceLanguage } from '@/components/InterfaceLanguage';
 import { dualChartHourStatus } from '@/lib/dual-chart-form';
+import { ZiHourSelect, keepZiChoice } from '@/components/ZiHourConfirm';
 
 export default function SingleShensha({ unlocked }: { unlocked: boolean }) {
   const router = useRouter();
@@ -179,7 +180,9 @@ export default function SingleShensha({ unlocked }: { unlocked: boolean }) {
       <UnifiedBirthForm
         value={form}
         fields={{ name: true, gender: true, birthDate: true, birthHourBranch: true }}
-        onChange={updateForm}
+        onChange={(profile) => updateForm(keepZiChoice(form, profile))}
+        afterHourPicker={<ZiHourSelect profile={form} disabled={busy} onSelect={(birthTime) => updateForm({ ...form, birthTime })} />}
+        hourCompletion={dualChartHourStatus(form)}
         onSubmit={() => calculate(form)}
         isSubmitting={busy}
         missing={missing}

@@ -7,6 +7,7 @@ import { ElementTreasureOrb } from '@/components/bazi/customer/ElementTreasureOr
 import { playElementUnsealSound } from '@/components/ElementUnsealSound';
 import { UnifiedBirthForm, type BirthProfile } from '@/components/UnifiedBirthForm';
 import { HOUR_BRANCH_PENDING } from '@/components/UnifiedBirthForm';
+import { ZI_HOUR_PENDING_STATUS, ZiHourSelect, keepZiChoice, needsZiConfirm } from '@/components/ZiHourConfirm';
 import FriendlyChoiceCard from '@/components/FriendlyChoiceCard';
 import IdentitySplitSelector from '@/components/IdentitySplitSelector';
 import { SHICHEN_LIST } from '@/lib/shichen-engine';
@@ -785,7 +786,7 @@ function RedLuanHeartbeatExperience() {
       !profile.gender ? 'gender' : '',
       // 時辰是加值不是前提：沒有時辰照樣算得出月份與人選，只是少了卦象與紫微。
       // 但「按了我知道、卻還沒點任何一張卡」是懸空狀態，放行就會拿到別人的時辰。
-      profile.birthHourBranch === HOUR_BRANCH_PENDING ? 'birthHourBranch' : '',
+      profile.birthHourBranch === HOUR_BRANCH_PENDING || (profile.timeUnknown !== true && needsZiConfirm(profile)) ? 'birthHourBranch' : '',
     ].filter(Boolean);
   }
 
@@ -806,7 +807,7 @@ function RedLuanHeartbeatExperience() {
     if (nextMissing.length > 0) {
       setRetryMode(null);
       setError(nextMissing[0] === 'birthHourBranch'
-        ? '你按了「我知道出生時辰」，請點一張時辰卡；不確定的話改回「不知道出生時辰」也算得出來。'
+        ? (needsZiConfirm(profile) ? ZI_HOUR_PENDING_STATUS.message : '你按了「我知道出生時辰」，請點一張時辰卡；不確定的話改回「不知道出生時辰」也算得出來。')
         : '請先把生日和性別填完。');
       scrollToTarget(() => document.querySelector(`[data-field="${nextMissing[0]}"]`), 'center');
       return;
@@ -862,6 +863,8 @@ function RedLuanHeartbeatExperience() {
           timezone: 'Asia/Taipei',
           timePrecision: timeUnknown ? 'UNKNOWN_TIME' : 'TRADITIONAL_HOUR',
           birthHourBranch: traditionalHour,
+          // 子時要帶客戶選的午夜前後，時柱才排得對。
+          birthTime: !timeUnknown && profile.birthHourBranch === 'zi' ? profile.birthTime : undefined,
           gender: profile.gender,
           relationshipStatus: submittedContext.relationshipStatus,
           familyResponsibility: submittedContext.familyResponsibility,
@@ -1080,7 +1083,9 @@ function RedLuanHeartbeatExperience() {
           requireExplicitHourPick
           // 這頁用自己的金色按鈕，表單內建的送出鈕已用 CSS 藏起來，一併移出讀屏。
           hideSubmitChrome
-          onChange={updateBirthProfile}
+          onChange={(profile) => updateBirthProfile(keepZiChoice(form, profile))}
+          hourCompletion={needsZiConfirm(form) ? ZI_HOUR_PENDING_STATUS : undefined}
+          afterHourPicker={<ZiHourSelect profile={form} disabled={loading} onSelect={(birthTime) => updateBirthProfile({ ...form, birthTime })} />}
           onSubmit={(profile) => { void submit(profile); }}
         />
         <p className="mt-3 rounded-2xl border border-violet-200/15 bg-violet-300/[0.06] px-4 py-3 text-xs leading-6 text-violet-50/85">不知道時辰也可以算月份和人選；補上時辰還能多解鎖你的卦象。</p>

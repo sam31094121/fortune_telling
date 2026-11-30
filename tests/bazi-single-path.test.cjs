@@ -57,8 +57,17 @@ assert.equal(late.timePrecision, 'TRADITIONAL_HOUR'); checks += 1;
 assert.equal(createBaziCore({ gender: 'female', birthDate: '1974-07-02', birthTimeKnown: true, birthTime: '03:07', traditionalHour: '寅' }).timePrecision, 'EXACT_TIME'); checks += 1;
 // 八字頁要讓客戶選子時早晚
 const baziPage = fs.readFileSync(path.join(root, 'app/bazi/page.tsx'), 'utf8');
-assert.ok(/子時跨日確認/.test(baziPage) && /value="00:30"/.test(baziPage) && /value="23:30"/.test(baziPage), '八字頁必須有子時午夜前後選項'); checks += 1;
+assert.ok(/<ZiHourSelect/.test(baziPage) && /needsZiConfirm\(form\)/.test(baziPage), '八字頁必須有子時午夜前後選項且未選不得送出'); checks += 1;
 
+// 所有用共用生日表單的入口都要讓客戶選子時午夜前後
+const comp = fs.readFileSync(path.join(root, 'components/ZiHourConfirm.tsx'), 'utf8');
+for (const [segment, time] of [['EARLY', '00:30'], ['LATE', '23:30']]) { checks += 1; if (representativeHourTime('子', segment) !== time || !comp.includes(`value="${time}"`)) fails.push('子時元件時刻與核心不一致：' + segment); }
+const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]));
+for (const f of [...walk('app'), ...walk('components')].filter((f) => f.endsWith('.tsx'))) {
+  const src = fs.readFileSync(path.join(root, f), 'utf8');
+  if (!/<UnifiedBirthForm\b/.test(src)) continue;
+  checks += 1; if (!/<ZiHourSelect\b|子時跨日確認/.test(src)) fails.push('表單缺子時午夜前後選項：' + f);
+}
 console.log(`bazi-single-path: ${checks} checks`);
 if (fails.length) { fails.slice(0, 20).forEach((f) => console.error(f)); console.error(`FAIL ${fails.length}`); process.exit(1); }
 console.log('PASS');
