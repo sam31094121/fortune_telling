@@ -1513,3 +1513,110 @@ details[open] > summary .moreHint::after {
 /* 五行分佈對比：百分比不折行、紫微五行局字樣（只改顏色、字級與折行） */
 .page:not(.printPreview) .elementBar .barValue{white-space:nowrap;font-size:calc(12px * var(--ts, 1))}
 .page:not(.printPreview) .ziweiBureau{margin:6px 0 4px;font-size:calc(16px * var(--ts, 1));font-weight:700;letter-spacing:.1em;color:#f1dc9f}
+
+/* ── 畫面版十二宮位卡：阿修羅調性細修（2026-11-26）─────────────────────────
+   業主 14:11 親口確認：學 Ascended Heroes 皮卡丘 ex 276/217 的品質與色序，
+   轉成阿修羅調性（主調暗紅黑、金為輔、極少量冷色點綴；三層景深、三種漸層、
+   銳利輪廓、單一光向逆光邊，不加整圈光暈）。不用黃色主調、不用圓萌造型。
+   只改 .page:not(.printPreview) 的顏色／漸層／陰影／細線；
+   不改文字、字級、尺寸、排版、資料與運算；靜態、無動畫、無 filter、無 backdrop-filter。
+   列印與 @media print、.printPreview（含單色底）規則全部保留不動。 */
+
+/* 後景：霧化、降飽和的暗紅灰縫，不用大面積金底（避免金色太滿變俗）。 */
+.page:not(.printPreview) .chart{
+  background:#2a1618;
+  border-color:rgba(138,106,50,.55);
+  box-shadow:0 12px 28px rgba(18,8,10,.45), inset 0 0 0 1px rgba(212,181,106,.2);
+}
+
+/* 普通宮：三種漸層（左上淡金白光束 → 主體明暗三階 → 四角暗收）。
+   頂緣接觸高光、左上單向逆光邊；陰影落在右下。不加外圈光暈。最暗色不低於 #14090b。 */
+.page:not(.printPreview) .cell{
+  background:
+    linear-gradient(135deg, rgba(243,230,196,.15) 0%, rgba(243,230,196,.05) 16%, transparent 44%),
+    linear-gradient(180deg, #2c151a 0%, #241116 28%, #1c0d11 62%, #18100e 82%, #14090b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(243,230,196,.36),
+    inset 1px 0 0 rgba(212,181,106,.1),
+    inset 0 -12px 16px rgba(8,3,4,.38);
+}
+
+/* 命宮＝畫面主體：最飽和的暗紅色階只放這裡。同時是身宮時也不被青綠蓋掉。 */
+.page:not(.printPreview) .cell.life,
+.page:not(.printPreview) .cell.life.body{
+  background:
+    linear-gradient(135deg, rgba(243,230,196,.22) 0%, rgba(140,28,36,.16) 20%, transparent 48%),
+    linear-gradient(180deg, #5a1c24 0%, #3e141c 36%, #2a0e14 68%, #1a090c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(246,227,184,.52),
+    inset 0 0 0 1px rgba(201,169,97,.42),
+    inset 1px 0 0 rgba(243,230,196,.16),
+    inset 0 -12px 16px rgba(8,3,4,.42);
+}
+
+/* 僅身宮（不是命宮）：同系暗紅黑，用金虛線內框區分（對齊列印「身宮虛線框」），
+   右側極細冷色點綴，不用大面積青綠。 */
+.page:not(.printPreview) .cell.body:not(.life){
+  background:
+    linear-gradient(135deg, rgba(243,230,196,.12) 0%, transparent 42%),
+    linear-gradient(180deg, #2a1518 0%, #1c0d11 58%, #14090b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(243,230,196,.32),
+    inset 0 0 0 1px rgba(201,169,97,.3),
+    inset -1px 0 0 rgba(148,164,196,.28),
+    inset 0 -12px 16px rgba(8,3,4,.38);
+}
+.page:not(.printPreview) .cell.body:not(.life):not([aria-pressed=true]){
+  outline:1px dashed rgba(201,169,97,.62);
+  outline-offset:-3px;
+}
+/* 命宮兼身宮、且未選中時，也用虛線提示身宮身分（選中時維持實線金框）。 */
+.page:not(.printPreview) .cell.life.body:not([aria-pressed=true]){
+  outline:1px dashed rgba(201,169,97,.7);
+  outline-offset:-3px;
+}
+
+.page:not(.printPreview) .cell[aria-pressed=true]{
+  outline:3px solid #d4b56a;
+  outline-offset:-3px;
+}
+.page:not(.printPreview) .cell:focus-visible{
+  outline:3px solid #e8d5a0;
+  outline-offset:-3px;
+}
+
+/* 中宮後景：同系暗紅徑向，中央略亮、四角收暗；去掉柔光 text-shadow。 */
+.page:not(.printPreview) .center{
+  background:
+    linear-gradient(135deg, rgba(243,230,196,.1) 0%, transparent 38%),
+    radial-gradient(circle at 50% 28%, #2a181c, #1a0e10 58%, #12090b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(243,230,196,.28),
+    inset 0 0 0 1px rgba(201,169,97,.38);
+}
+.page:not(.printPreview) .center strong{
+  color:#e8d5a0;
+  text-shadow:none;
+}
+
+/* 文字改暖金／暖灰（不改字句、字級）。去掉主星柔光暈。干支去掉青綠。 */
+.page:not(.printPreview) .cellTitle{color:#efdcae}
+.page:not(.printPreview) .cellStars{color:#f0d7a4;text-shadow:none}
+.page:not(.printPreview) .cellMinor{color:#cbbca8}
+.page:not(.printPreview) .cellPeriod{color:#c4b49a}
+.page:not(.printPreview) .cellBranch{color:#c4b49a}
+.page:not(.printPreview) .palaceCycles{color:#c4b49a}
+.page:not(.printPreview) .emptyStar{color:#9a8c80}
+.page:not(.printPreview) .ageStrip{border-top-color:rgba(138,106,50,.55)}
+.page:not(.printPreview) .ziweiScroll .cellPeriod{border-top-color:rgba(138,106,50,.55)}
+.page:not(.printPreview) .cellTitle b{color:#e8d5a0}
+
+/* 選中宮位詳情卡：與十二宮同一調性，頂緣金線。 */
+.page:not(.printPreview) .palace{
+  background:linear-gradient(180deg, #2a1518, #160b0d);
+  border-color:rgba(201,169,97,.4);
+  box-shadow:inset 0 1px 0 rgba(243,230,196,.4);
+}
+.page:not(.printPreview) .palace h3{color:#f0d7a4}
+.page:not(.printPreview) .palace p{color:#d7cfc4}
+.page:not(.printPreview) .palace .stars{color:#f0d7a4}
