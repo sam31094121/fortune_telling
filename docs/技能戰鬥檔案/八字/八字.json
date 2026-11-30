@@ -1,5 +1,19 @@
 {
   "id": "bazi",
+  "customerSourceGuide": {
+    "title": "八字來源說明",
+    "intro": "以下說明本盤採用的資料與方法。原典、現代參考與平台方法分開列示；可追溯不等於預測準確率認證。",
+    "steps": ["出生資料先統一國曆／農曆、時區與時間精度，未知時辰不補值。", "依節氣與既定換日約定，由唯一八字引擎排四柱，再計算藏干、十神及大運。", "紫微沿各自排盤規則核對共用出生資料與四柱；核對不一致時不放行特星判定。", "後端依各項指定版本判定旺衰、格局、喜忌與逐柱神煞，再把結果交給畫面與列印。前端不另排盤、不呼叫AI生成命理結論。"],
+    "sections": [
+      { "title": "曆法與輔助欄位", "status": "固定版本程式實作，可查公開原始碼", "text": "國農曆及節氣採 lunar-typescript 1.8.6。命宮、身宮、胎元、胎息、年旬空、日旬空與十二長生沿用該版本 API；未知時辰不計命宮、身宮及時柱長生。這是實作來源說明，不表示所有輔助欄位已逐條核過古籍。", "links": [{ "label": "lunar-typescript 官方原始碼與文件", "url": "https://github.com/6tail/lunar-typescript" }] },
+      { "title": "四柱、節氣與時間", "status": "傳統原理＋指定曆法實作", "text": "以日干為主、月令及年月日時配合的傳統原理可查《三命通會》卷二。本站年界採立春、月界採節氣；晚子時日柱不換日、時柱按次日起算，屬本站明定約定，不代表所有流派一致。", "links": [{ "label": "三命通會卷二・論年月日時", "url": "https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v6ol1ufqd" }] },
+      { "title": "旺衰與五行權重", "status": "平台定量方法", "text": "現行旺衰採加權比例與42／52門檻。古籍支持月令、生剋制化等定性原理，尚不能替這些數值與權重背書；不將平台參數稱為古籍公式。", "links": [{ "label": "相關傳統原理：三命通會卷二", "url": "https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v6ol1ufqd" }] },
+      { "title": "格局與喜忌五神", "status": "部分原理有據，簡化方法仍待核", "text": "《子平真詮》論月令、透干、會合及格局變化。本站簡化透干優先序與五神分類並非該書完整算法；格局用神也不直接等於扶抑喜用。相關來源分歧保留，不以欄位存在宣稱已核定。", "links": [{ "label": "子平真詮館藏影印（第2卷）", "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf" }] },
+      { "title": "逐柱特星神煞", "status": "逐項指定版本，不是全部同一古籍", "text": "羊刃、驛馬、天乙、文昌、華蓋沿指定《增訂命理探原》版本；元辰另採《太黅》卷六。其餘依本站已登記參考方法，標＊項不冒稱古籍已核。實際命中按年、月、日、時柱位傳遞。", "links": [{ "label": "命理探原館藏影印", "url": "https://commons.wikimedia.org/wiki/File:NLC416-07jh011647-5318_命理探源.pdf" }] },
+      { "title": "血刃與月空", "status": "兩項獨立參考規則", "text": "血刃採問真公開月支查四柱地支表，保留現代參考標記，沒有核定解讀便不補話術。月空月支對天干表可查《星學大成》，四柱皆查及時干適用仍屬本站參考範圍；兩者不互換，也未自行設定互斥。", "links": [{ "label": "問真：血刃完整查表", "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html" }, { "label": "問真：節氣月支通則", "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_100_6.html" }, { "label": "星學大成卷一・論月空", "url": "https://zh.wikisource.org/wiki/星學大成_(四庫全書本)/卷01" }] },
+      { "title": "每年單一神煞", "status": "指定平台取法＋原典對照", "text": "原典有十二位歲神序列，但本站採用的本命年支取主、性別方向與立春年界，不能僅憑該序列宣稱全部獲原典支持。死符與小耗不因位置相同就自行換名。", "links": [{ "label": "星學大成卷二十八・流年論", "url": "https://www.shidianguji.com/zh/book/SK1609/chapter/1kg7bdj11j0ui" }] }
+    ]
+  },
   "bloodbladeReference": {
     "title": "問真血刃現代軟體參考取法",
     "version": "WENZHEN_XUEREN_REFERENCE_20261130_V1",

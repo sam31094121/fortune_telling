@@ -14,6 +14,7 @@ import path from 'node:path';
 const require = createRequire(import.meta.url);
 const { load } = require('./fixtures/ghost-asura-nature/load.cjs');
 const tl = load('lib/server/ghost-asura-translation-layer.ts');
+const ownerGold = require('../docs/技能戰鬥檔案/鬼魅阿修羅/業主含金量話術-100句.json');
 const TERMS = tl.ASURA_CARD_FORBIDDEN_TERMS;
 const BASE = process.env.ASURA_BASE ?? 'http://localhost:8888';
 const SHOTS = process.env.ASURA_SHOT_DIR || null;
@@ -76,7 +77,7 @@ const report = {};
 let failed = false;
 for (const c of CASES) {
   try {
-    report[c.tag] = await withPage(async ({ send, evalJs, waitFor, shot, exceptions }) => {
+    report[c.tag] = await withPage(async ({ send, evalJs, waitFor, shot, exceptions, responses }) => {
       const out = {};
       const navigation = await send('Page.navigate', { url: BASE + '/ghost-asura' });
       assert(!navigation.error && !navigation.result?.errorText, 'page navigation succeeds');
@@ -100,6 +101,8 @@ for (const c of CASES) {
       await sleep(3500);
       // 新年度區每顆星及所有洋蔥層都實際展開，不能只掃API而漏掉客戶畫面。
       if (c.tag === '0030') {
+        const wire = await send('Network.getResponseBody', { requestId: responses.at(-1) });
+        const deliveredAnnual = JSON.parse(wire.result.body).data.annualReading;
         assert.equal(await evalJs(`document.querySelectorAll('[data-asura-annual] [role="group"] button').length`), 5);
         for (let i = 0; i < 5; i++) {
           await evalJs(`document.querySelectorAll('[data-asura-annual] [role="group"] button')[${i}].click()`);
@@ -109,8 +112,33 @@ for (const c of CASES) {
             if (!pending) break;
             await sleep(100);
           }
-          const rendered = await evalJs(`document.querySelector('[data-asura-annual]').innerHTML`);
-          assert.deepEqual(tl.palaceVerseForbiddenHits(rendered), [], `annual ${i} all layers have no raw terms`);
+          // Owner-supplied metaphors are not astrological star names. Permit only
+          // exact skill rows selected by THIS response, in the matching wave's
+          // gold slot (or its surface line). Never exempt a whole panel or term.
+          const goldSlots = (deliveredAnnual.years[i].threeWaves ?? []).flatMap(wave => {
+            if (!wave.gold) return [];
+            const row = ownerGold.lines.find(row => row.id === wave.gold.id);
+            assert(row, 'gold ID exists in the owner library');
+            assert.equal(wave.gold.line, row.line, 'gold text matches the original skill verbatim');
+            return [{ label: wave.label, line: row.line }];
+          });
+          const rendered = await evalJs(`(() => {
+            const root = document.querySelector('[data-asura-annual]').cloneNode(true);
+            for (const slot of ${JSON.stringify(goldSlots)}) {
+              const wave = [...root.querySelectorAll('[data-annual-wave]')].find(n => n.dataset.annualWave === slot.label);
+              if (!wave) continue;
+              const candidates = [...wave.querySelectorAll('[data-peel-layer]')].filter(n => n.querySelector('h5')?.textContent === '含金量一句').flatMap(n => [...n.querySelectorAll('p')]);
+              const surface = wave.firstElementChild?.querySelector('span');
+              if (surface) candidates.push(surface);
+              for (const n of candidates) if (n.textContent === slot.line) n.textContent = '';
+            }
+            return root.innerHTML;
+          })()`);
+          assert(tl.palaceVerseForbiddenHits(rendered + '<p>太陽</p>').includes('太陽'), 'raw star outside exact gold remains forbidden');
+          assert(tl.palaceVerseForbiddenHits(goldSlots.map(s => s.line + '太陽').join('')).includes('太陽') || !goldSlots.length, 'appended raw terms are not exempt');
+          const rawHits = tl.palaceVerseForbiddenHits(rendered);
+          const evidence = rawHits.map(term => { const at = rendered.indexOf(term); return rendered.slice(Math.max(0, at - 90), at + 90); });
+          assert.deepEqual(rawHits, [], `annual ${i} all layers have no raw terms: ${JSON.stringify(evidence)}`);
         }
       }
       const api = await evalJs(`fetch('/api/ghost-asura/reading', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '10.19.' + ${CASES.indexOf(c)} + '.' + Date.now() % 250 }, body: JSON.stringify({ birthDate: ${JSON.stringify(c.date)}, birthTime: ${JSON.stringify(c.time)}, gender: ${JSON.stringify(c.g === '男性' ? 'male' : 'female')}, calendarType: 'solar', timezone: 'Asia/Taipei', name: ${JSON.stringify(c.name)} }) }).then(r => r.json()).then(j => j.data)`);

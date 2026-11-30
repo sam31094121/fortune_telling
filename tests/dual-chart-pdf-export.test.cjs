@@ -8,6 +8,14 @@ const load = require('./helpers/load-iching-shensha-ui.cjs');
 // Check the actual fused component forwards the print option without changing data.
 const Fused = load('app/dual-chart/BaziIChingShenShaCard.tsx').default;
 const result = Object.freeze({});
+// The source guide consumes the backend payload verbatim and starts collapsed.
+const guidePayload = require('../docs/技能戰鬥檔案/八字/八字.json').customerSourceGuide;
+const guideTree = Fused({ result: { baziSourceGuide: guidePayload } });
+const guide = React.Children.toArray(guideTree.props.children).find(child => child.props?.['data-bazi-source-guide'] !== undefined);
+assert(guide, 'source guide must be rendered when backend provides it');
+assert.equal(guide.type, 'details');
+assert(!guide.props.open, 'source guide must start collapsed');
+assert.equal(React.Children.toArray(guide.props.children)[0].props.children, guidePayload.title);
 for (const monochrome of [undefined, false, true]) {
   const tree = Fused({ result, monochrome });
   const chart = React.Children.toArray(tree.props.children).find(child => child.props?.hideShenShaCard);

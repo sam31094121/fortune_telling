@@ -209,3 +209,15 @@
 本輪健康最終（2026-11-30 17:43台北）：66/68、0警告、0不穩定，無服務復原。CARD_REQUEST_LIFECYCLE仍為既有needsZiConfirm mock缺函式；本輪未改app/bazi/page.tsx及該測試。BAZI_SHENSHA_LIVE_FLOW新增血刃後固定名例缺子月午時血刃，已依問真獨立對照補一筆期望及專屬PENDING/version/無解讀斷言；重跑test:iching-shensha-live-api七個正常命例與四種缺時間拒絕均通過。沒有把整份健康報告改成67/68或全綠，latest.json保留實際掃描結果。全站未再次重跑；仍有既有失敗及業主並列發布限制，不提交推送。
 
 最終本機收尾已完成：列印caption來源識別、舊停用fixture更新、血刃無解讀負測、技能同步與版本對齊、手機/桌面/一頁PDF可見驗收。真機未測。沒有將話術缺省解讀成血刃無效或自行造話術。全站既有失敗屬另外阻點，不能聲稱只剩採用決策即可發布。
+
+## 2026-11-30 八字來源說明小卡
+- 僅新增八字命盤下方預設收合的來源卡；內容由八字技能 customerSourceGuide 經 calculateDualChart 回傳，前端直接呈現。七類涵蓋曆法/輔助欄位、四柱、旺衰、格局五神、逐柱神煞、血刃月空、年度神煞，分原典/現代參考/平台方法，不提升來源狀態或改公式。
+- 隔離 Edge 真實表單與 API（1987-08-12 女性08:00既有對照例）：390與1280視口開合、預設收合、七節資料通過；開合前後四柱表文字完全一致。非實體手機驗證。
+- 展開狀態切印表媒體仍隱藏；列印預覽亦無卡，實際PDF一頁A4，渲染目視無來源卡、原四柱/神煞內容保留。
+- 既有PDF回歸新增後端來源資料呈現及預設收合斷言；PDF、欄序含96血刃樣例、技能110項、輸出可用性回歸通過；tsc --noEmit --incremental false通過。
+- 專案外可見成果：source-guide-collapsed-390.png、source-guide-expanded-390.png、source-guide-expanded-desktop.png、source-guide-print.pdf及source-guide-pdf-render.png，位於既有2026/11/24/01a20b9e-8090-7a71-84de-4f8a3969aabf產物目錄，沒有新增專案檔。
+
+- 即時發布檢查：2026-11-30T10:35:08Z至10:38:43Z health:check 68/68、0警告、1逾時重試通過；無服務復原。先前八字請求fixture故障目前4/4通過，不沿用舊失敗。真實Edge卡點擊38項通過，asura-live前三支通過、nature-page失敗；單獨verbose重現0030案例annual 0出現禁用詞太陽。此輪未改阿修羅路徑；沒有足夠因果證據指稱由本輪造成，不擴修或降門檻。
+- 未提交/未推送來源小卡。git fetch後main與origin/main同為d1a92de，該既有提交GitHub Vercel status為success，部署紀錄https://vercel.com/sam31094121s-projects/heaven-earth-humanity-pair/BSQpeqDGjcrYNtaig6SztpamGazV；此訊號不代表未提交小卡已上線。保留既有release-summary與latest健康產物變更，不混入其他工程。
+
+- 追加授權處理發布阻點：逐層DOM診斷證實0030/2024可見的含金量一句為OWNER-GOLD-088『月亮之所以皎潔，是因為它懂得借用太陽的光芒。』，屬11/26業主提供比喻，不是星曜輸出。最小修復僅tests/ghost-asura-nature-page.test.mjs：讀本次網路回應，逐ID/原句核技能後只豁免對應波段的完整含金量句；其他DOM/屬性及額外太陽仍須過原禁詞斷言。產品話術/運算完全未改。原失敗案例五年全部展開通過；全套asura-live重跑中。

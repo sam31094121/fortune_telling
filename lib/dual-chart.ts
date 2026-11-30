@@ -1,5 +1,6 @@
 import { flowYearAt, flowYears, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
 import { LunarUtil } from 'lunar-typescript';
+import baziSkill from '../docs/技能戰鬥檔案/八字/八字.json';
 import { getZodiacSign } from './zodiac';
 import { createZiweiCore, createZiweiAstrolabe, hourToTimeIndex } from './ziwei/engine';
 import { analyzeBazi } from './bazi-engine';
@@ -122,6 +123,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
 
   return {
     bazi: { input: professional.input, professionalChart: dualProfessionalChart, luckCycles: professional.luckCycles },
+    baziSourceGuide: { ...baziSkill.customerSourceGuide, versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}` },
     core: dualCore,
     specialStars: { ...specialStars, flow, share: buildShenShaShare(specialStars.card, ichingView, flow) },
     annual: annual.map(a => ({ ...a, annualShenSha: buildAnnualShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, flowCheck, a.ganzhi, input.gender as "male" | "female") })),
