@@ -3,8 +3,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { ORB_MATERIAL } from '@/components/bazi/customer/elementOrbPalette';
 import { ElementTreasureOrb } from '@/components/bazi/customer/ElementTreasureOrb';
 import { getProductOrbFromBrand } from '@/lib/five-element-orb-map';
-import { DROP_FIELD, dropDividers, saturatingAdd, type OrbDrop, type DropCatch, type DropTally } from '@/lib/beast-game/match3/orb-drop';
-import { formatTreasureCount } from './ShieldOrbPile';
+import { DROP_FIELD, dropDividers, dropNails, saturatingAdd, type OrbDrop, type DropCatch, type DropTally } from '@/lib/beast-game/match3/orb-drop';
+import { formatDropNumeral } from './OrbDropScoreboard';
 import { useShakeSway } from './useShakeSway';
 import styles from './OrbDropAnimation.module.css';
 
@@ -12,11 +12,14 @@ import styles from './OrbDropAnimation.module.css';
  * Plays server points only; neither hit testing nor inventory changes happen here.
  * 2026-11-30：
  * - 釘陣改成規則格子（見 orb-drop.ts DROP_FIELD），分隔改畫成與物理同形的楔形，不再用火珠造型。
- * - 每個存活卡口下方固定「掉進 N 顆」（N＝伺服器樣本珠權重累加；全部落地後對齊 tally.perSlot 精確值）。
- * - 落空珠（伺服器 ownerId=null：落點不在任何存活卡口 [left+半徑, right−半徑] 內、該格無存活卡、或物理逾時）
+ * - 每個存活卡口下方固定只顯示數字 N（#Q：畫面不出文字，讀屏念「掉進 N 顆」）（N＝伺服器樣本珠權重累加；全部落地後對齊 tally.perSlot 精確值）。
+ * - 最下排釘子（18:11 業主定案）：只在存活卡之間的縫＋左右外緣（存活隻數＋1 根，dropNails），每張卡＝兩根釘子之間一格。
+ * - 落空珠（伺服器 ownerId=null：落點不在任何存活卡的格子內（例如倒下卡在外側）、或物理逾時）
  *   在落點原地淡出，不入庫、不計分。不再顯示飄字 +1。
  * - 手機搖晃：整個落珠層依 useShakeSway 位移（左右被畫面裁切在場地內），純畫面。
  */
+/** #S：放開後第一顆珠的「誕生光」立刻出現（誕生動畫 260ms 就是第一顆的前導），不再多等 140ms。 */
+const DROP_LEAD_MS = 260;
 export default function OrbDropAnimation({ drops, catches, tally, onDone, onSound, onCredit }: {
   drops: OrbDrop[]; catches: DropCatch[]; tally?: DropTally | null; onDone: () => void; onSound: (kind: 'drop' | 'merge') => void; onCredit?: (drop: OrbDrop) => void;
 }) {
@@ -52,7 +55,7 @@ export default function OrbDropAnimation({ drops, catches, tally, onDone, onSoun
     const animations = drops.map((drop, i) => {
       const el = orbNodes[i];
       return el.animate(drop.points.map(p => ({ offset:p.t/drop.durationMs, left:`${p.x/10}%`, top:pathY(p.y) })),
-        {duration: reduced ? 1 : drop.durationMs * playbackScale, delay: reduced ? 0 : 400 + drop.delayMs * playbackScale, fill:'both', easing:'linear'});
+        {duration: reduced ? 1 : drop.durationMs * playbackScale, delay: reduced ? 0 : DROP_LEAD_MS + drop.delayMs * playbackScale, fill:'both', easing:'linear'});
     });
     let raf = 0, ended = false, receiptAt: number | null = null;
     const lastImpact = drops.map(() => -1), landed = new Set<number>(), birthed=new Set<number>();
@@ -66,7 +69,7 @@ export default function OrbDropAnimation({ drops, catches, tally, onDone, onSoun
     const tick = () => {
       if (ended) return;
       animations.forEach((a,i) => {
-        const drop=drops[i], time=(Number(a.currentTime ?? 0)-(reduced?0:400))/playbackScale-drop.delayMs;
+        const drop=drops[i], time=(Number(a.currentTime ?? 0)-(reduced?0:DROP_LEAD_MS))/playbackScale-drop.delayMs;
         // Future waves and completed balls have no per-frame DOM work.
         if(landed.has(i) || (!reduced && time < -260)) return;
         const birth=birthNodes[i], active=time>=-260&&time<0?'true':'false';
@@ -142,7 +145,8 @@ export default function OrbDropAnimation({ drops, catches, tally, onDone, onSoun
   return <div ref={root} className={styles.stage} style={bounds ? {left:bounds.left,top:bounds.top,width:bounds.width,height:bounds.height,'--drop-divider-y':bounds.dividerY+'px'} as CSSProperties : {visibility:'hidden'}} data-testid="orb-drop-stage" aria-label="法珠掉落" role="status">
     {DROP_FIELD.pegs.map(p=><span key={p.x+":"+p.y} className={styles.peg} style={{left:`${p.x/10}%`,top:pathY(p.y),width:`${DROP_FIELD.pegRadius*2/10}%`}} aria-hidden="true"/>)}
     {dropDividers(catches).map(p=><svg key={p.x} data-testid="orb-card-divider" className={styles.divider} viewBox="0 0 96 100" preserveAspectRatio="none" style={{width:"9.6%",height:"calc(100% - var(--drop-divider-y))",left:`${p.x/10}%`,top:pathY(p.y)}} aria-hidden="true"><path d="M48 1 L95 99 L1 99 Z"/></svg>)}
-    {catches.map(c=>{const n=slotCounts[c.slot]??0;const narrow=!!bounds&&bounds.width*(c.right-c.left)/1000<96;return <span key={c.slot} className={styles.slotCount} data-testid="orb-slot-count" data-slot={c.slot} data-count={n} style={{left:`${(c.left+c.right)/20}%`,top:pathY(515)}} title={`掉進 ${n.toLocaleString('en-US')} 顆`}>{narrow?`掉進${formatTreasureCount(n)}`:`掉進 ${formatTreasureCount(n)} 顆`}</span>;})}
+    {dropNails(catches).map(x=><span key={'n'+x} className={styles.bottomNail} data-testid="orb-bottom-nail" data-x={x} style={{left:`${x/10}%`,top:pathY(555)}} aria-hidden="true"/>)}
+    {catches.map(c=>{const n=slotCounts[c.slot]??0;return <span key={c.slot} className={styles.slotCount} data-testid="orb-slot-count" data-slot={c.slot} data-count={n} style={{left:`${(c.left+c.right)/20}%`,top:pathY(515)}} aria-label={`掉進 ${n.toLocaleString('en-US')} 顆`}>{formatDropNumeral(n)}</span>;})}
     {drops.map((d,i)=><span key={d.index} className={styles.birth} data-birth-index={d.index} style={{left:birthSites[i]?.x??0,top:birthSites[i]?.y??0,color:ORB_MATERIAL[getProductOrbFromBrand(d.element.toLowerCase() as 'space'|'air'|'water'|'fire'|'earth')].light}} aria-hidden="true"><svg viewBox="0 0 40 70"><path d="M23 0L12 22L25 19L13 43L24 38L18 65"/></svg></span>)}
     {drops.map(d=><div key={d.index} className={styles.orb} data-drop-index={d.index} data-owner={d.ownerId ?? ''}>
       <ElementTreasureOrb element={getProductOrbFromBrand(d.element.toLowerCase() as 'space'|'air'|'water'|'fire'|'earth')} released animated={false} visualScale={0.85}/>

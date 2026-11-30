@@ -51,12 +51,15 @@ export const DROP_MAX_MS = Math.round((DROP_MAX_STEPS + DROP_LEAD_STEPS) * 1000 
  * 真實掉珠總數 = shieldOrbCount(N)；超過樣本時每顆樣本珠帶整數權重 orbDropWeight()，總和恰等於真實總數。
  */
 export const ORB_DROP_SAMPLE = 256;
-/** 盾牌連線最長 56：棋盤 7 欄 × 8 列 = 56 格，連線不得重複經過同一格。 */
-export const MAX_SHIELD_PATH = 56;
+/**
+ * 盾牌連線最長 49：棋盤 7 欄 × 7 列 = 49 格（2026-11-30 業主 #H，原 7×8＝56），連線不得重複經過同一格。
+ * 舊 56 只剩「進行中的 7×8 舊戰局」可能用到；伺服器路徑上限一律 49，舊盤面最長也只能連 49。49 盾 → 2^40 顆。
+ */
+export const MAX_SHIELD_PATH = 49;
 export const ORB_WAVE_SIZE = 30;
 /** 同一批相鄰兩顆珠子的放行間隔（步，120 步 = 1 秒）。 */
 export const DROP_SPAWN_GAP = 12;
-/** 嚴格倍增：N<9 不掉珠；N≥9 掉 2^(N−9) 顆（17→256、18→512 … 56→2^47，仍 < Number.MAX_SAFE_INTEGER）。 */
+/** 嚴格倍增：N<9 不掉珠；N≥9 掉 2^(N−9) 顆（17→256、18→512 … 49→2^40，遠小於 Number.MAX_SAFE_INTEGER）。 */
 export function shieldOrbCount(shields: number): number {
   if (!Number.isInteger(shields) || shields < 0 || shields > MAX_SHIELD_PATH) throw new Error('盾牌數量無效');
   return shields < 9 ? 0 : 2 ** (shields - 9);
@@ -99,19 +102,26 @@ export function tallyOrbDrops(total: number, drops: readonly Pick<OrbDrop, 'inde
   return { total, sampled, perSlot: rows, missed };
 }
 
-/** Existing neighbouring card edges act as physical dividers, not reward reassignment. */
-export function dropDividers(catches: readonly DropCatch[]): {x:number;y:number}[] {
+/**
+ * 最下排釘子（業主 2026-11-30 18:11 定案）：釘子只在「存活神獸卡之間的縫」＋「左右兩個外緣」，永遠不在卡面上。
+ * 數量 = 存活隻數 + 1（2→3、3→4、4→5、5→6）。每張存活卡＝兩根釘子之間的一格，珠子落在那一格就進那張卡。
+ * 座標（場地寬 1000，五格版面每格 200）：
+ *   外緣：最左存活卡左緣 slot×200、最右存活卡右緣 (slot+1)×200；
+ *   縫：相鄰兩張存活卡（中間可能隔著倒下的卡）的卡緣中點 ((左卡slot+1)×200 + 右卡slot×200) / 2。
+ *   五隻全活 → 0、200、400、600、800、1000（= 卡列寬的 0／20／40／60／80／100%）。
+ *   只剩一隻（大卡）→ 大卡左右兩緣 (1000∓寬)/2。
+ */
+export function dropNails(catches: readonly DropCatch[]): number[] {
   const sorted=[...catches].sort((a,b)=>a.left-b.left);
-  // 最後一張大卡：左右接取邊界各有一個實體火珠分流角，內外都依碰撞路徑判定。
-  if(sorted.length===1)return [{x:sorted[0].left,y:555},{x:sorted[0].right,y:555}];
-  const dividers=sorted.slice(1).flatMap((right,i)=>{
-    const left=sorted[i];
-    return right.slot===left.slot+1 ? [{x:(left.right+right.left)/2,y:555}] : [];
-  });
-  return dividers;
+  if(!sorted.length)return [];
+  return [sorted[0].left, ...sorted.map(c=>c.right)];
+}
+/** 縫與不在牆上的外緣都有實體分流角（尖端 y=555、底寬 ±48）：珠子不可能停在兩格之間或釘子上。 */
+export function dropDividers(catches: readonly DropCatch[]): {x:number;y:number}[] {
+  return dropNails(catches).filter(x=>x>0&&x<1000).map(x=>({x,y:555}));
 }
 
-/** Catch mouths are narrower than cards; empty/dead slots are never reassigned. */
+/** 每張存活卡的接取格＝左右兩根最下排釘子之間（整格都算，不再縮窄）；倒下的卡不接、也不重新分配給別人。 */
 export function dropCatches(team: readonly { id: string; hp: number }[], singleWidth?: number): DropCatch[] {
   const live = team.map((u, slot) => ({ ...u, slot })).filter(u => u.hp > 0);
   if (singleWidth !== undefined && (!Number.isFinite(singleWidth) || singleWidth < 72 || singleWidth > 720)) throw new Error('神獸接取版面無效');
@@ -119,7 +129,10 @@ export function dropCatches(team: readonly { id: string; hp: number }[], singleW
     const width = singleWidth ?? 720;
     return [{ ownerId: live[0].id, slot: live[0].slot, left: (1000-width)/2, right: (1000+width)/2 }];
   }
-  return live.map(u => ({ ownerId: u.id, slot: u.slot, left: u.slot * 200 + 30, right: u.slot * 200 + 170 }));
+  return live.map((u, i) => {
+    const prev = live[i-1], next = live[i+1];
+    return { ownerId: u.id, slot: u.slot, left: prev ? ((prev.slot+1)*200 + u.slot*200)/2 : u.slot*200, right: next ? ((u.slot+1)*200 + next.slot*200)/2 : (u.slot+1)*200 };
+  });
 }
 
 /** Shared fixed-step simulation: equal-mass balls collide on the same clock. */
@@ -190,7 +203,7 @@ export function simulateOrbDrops(input: {
       if(reached)b.y=650;
       b.points.push({t:elapsed,x:b.x,y:b.y});
       if(reached||timedOut){
-        b.finished=true;const caught=reached?input.catches.find(c=>b.x>=c.left+radius&&b.x<=c.right-radius):undefined;
+        b.finished=true;const caught=reached?input.catches.find(c=>b.x>=c.left&&b.x<=c.right):undefined;
         output.push({index:b.index,element:input.sources?.[b.index]?.element ?? input.element,...(input.sources?.[b.index]?{source:{r:input.sources[b.index].r,c:input.sources[b.index].c}}:{}),delayMs:b.born*dt*1000*scale,points:b.points.map(p=>({x:Math.round(p.x*1000)/1000,y:Math.round(p.y*1000)/1000,t:Math.round(p.t*scale*100)/100})),impacts:b.impacts.map(t=>t*scale),pairImpacts:b.pairImpacts.map(t=>t*scale),durationMs:elapsed*scale,ownerId:caught?.ownerId??null,slot:caught?.slot??null});
       }
     }

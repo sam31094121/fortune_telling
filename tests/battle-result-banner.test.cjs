@@ -31,7 +31,10 @@ ok(!/lib\/beast-game|Math\.random|fetch\(/.test(banner), '橫幅是純顯示元�
 ok(!/winner|match\./.test(banner), '橫幅不自己判斷勝負，只吃父層傳入的 outcome');
 
 // 接線：寶珠戰與回合制（BattlePanel）都用同一個橫幅
-ok(/<BattleResultBanner outcome=\{over === 'win' \? 'win' : 'lose'\}/.test(match3), '寶珠戰結算用橫幅');
+ok(/<BattleResultBanner outcome=\{over === 'win' \? 'win' : 'lose'\} emblem="crest"/.test(match3), '寶珠戰結算用橫幅（2026-11-30 徽記版）');
+const bannerCss = fs.readFileSync('components/battlefield/BattleResultBanner.module.css', 'utf8');
+ok(/prefers-reduced-motion: reduce\) \{ \.banner\[data-emblem='crest'\]/.test(bannerCss), '徽記版有減少動態版本');
+ok(!/data-outcome='lose'\]\[data-emblem='crest'\][^}]*loseShake/.test(bannerCss), '敗北徽記版不震動');
 ok(/<BattleResultBanner outcome=\{match\.winner === 'player' \? 'win' : match\.winner === 'opponent' \? 'lose' : 'draw'\}/.test(panel), 'BattlePanel 結算用橫幅，贏／輸／平手三分');
 
 // 防劇透：橫幅只能出現在「已結束」的分支裡，演出途中不得出現

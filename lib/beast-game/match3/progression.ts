@@ -16,7 +16,7 @@ export interface ProgressionStage {
   readonly label: '簡單' | '中度' | '困難';
   readonly form: 'YOUNG' | 'ADULT' | 'GUARDIAN';
   readonly enemyCount: 5;
-  readonly guardianCount: 0 | 1;
+  readonly guardianCount: 0 | 1 | 2;
   readonly minChain: 3 | 4 | 5 | 6 | 7 | 8;
   /** 沿用既定前七關倍率；後期遭遇總預算與單次反擊峰值分別線性成長。 */
   readonly strengthMultiplier: number;
@@ -34,6 +34,9 @@ const STAGES: readonly Omit<ProgressionStage, 'wins' | 'strengthMultiplier' | 'g
 
 const ATTACK_THRESHOLDS = Object.freeze([3, 4, 4, 5, 5, 6, 7, 6] as const);
 
+/** #P 最終關：每 28 關的第 28 關（已過 27、55、83… 關時開打），兩隻魔王。 */
+export const FINAL_STAGE_EVERY = 28;
+export function isFinalStage(wins: number): boolean { const n = normalizedWins(wins); return n >= 7 && n % FINAL_STAGE_EVERY === FINAL_STAGE_EVERY - 1; }
 function normalizedWins(wins: number): number {
   if (!Number.isFinite(wins) || wins <= 0) return 0;
   return Math.min(Number.MAX_SAFE_INTEGER, Math.floor(wins));
@@ -41,7 +44,8 @@ function normalizedWins(wins: number): number {
 export function progressionStage(wins: number): ProgressionStage {
   const count = normalizedWins(wins);
   const base = STAGES[count === 0 ? 0 : count < 7 ? 1 : 2];
-  const guardianCount: ProgressionStage['guardianCount'] = count >= 7 ? 1 : 0;
+  // #P 最終關（每 28 關的第 28 關，wins%28===27）改成兩隻魔王（四神獸），其餘關卡不變。
+  const guardianCount: ProgressionStage['guardianCount'] = count >= 7 ? (isFinalStage(count) ? 2 : 1) : 0;
   // 保留既有第七關起的基準倍率；攻擊門檻獨立逐關至第八關封頂八珠。
   const strengthMultiplier = 1 + Math.max(0, count - 5) * .1;
   return Object.freeze({
@@ -77,15 +81,17 @@ export function selectProgressionEnemies<C extends ProgressionCard>(pool: readon
     const selected: C[] = [];
     const adults = pool.filter(c => c.form === 'ADULT').slice().sort((a, b) => a.id.localeCompare(b.id));
     if (new Set(adults.map(c => c.id)).size !== adults.length || adults.length < 4) throw new Error('成獸補位卡池不完整');
-    while (selected.length < 4) {
+    while (selected.length < 5 - stage.guardianCount) {
       const sample = rng();
       if (!Number.isFinite(sample) || sample < 0 || sample >= 1) throw new Error('抽卡亂數超出範圍');
       selected.push(adults.splice(Math.floor(sample * adults.length), 1)[0]);
     }
-    const guardianElement = GUARDIAN_ROTATION[(stage.wins - 7) % GUARDIAN_ROTATION.length];
-    const guardian = candidates.find(c => c.element === guardianElement);
-    if (!guardian) throw new Error('輪值神獸卡片不存在');
-    selected.push(guardian);
+    for (let g = 0; g < stage.guardianCount; g++) {
+      const guardianElement = GUARDIAN_ROTATION[(stage.wins - 7 + g) % GUARDIAN_ROTATION.length];
+      const guardian = candidates.find(c => c.element === guardianElement);
+      if (!guardian) throw new Error('輪值神獸卡片不存在');
+      selected.push(guardian);
+    }
     if (new Set(selected.map(c => c.id)).size !== selected.length) throw new Error('關卡卡池含重複卡片');
     return selected;
   }
@@ -100,7 +106,7 @@ export function selectProgressionEnemies<C extends ProgressionCard>(pool: readon
 
 export function progressionEnemyStats(card: ProgressionCard, wins: number): { hp: number; maxHp: number; attack: number; cd: number } {
   const stage = progressionStage(wins);
-  const mixedAdult = stage.guardianCount === 1 && card.form === 'ADULT';
+  const mixedAdult = stage.guardianCount >= 1 && card.form === 'ADULT';
   if (card.form !== stage.form && !mixedAdult) throw new Error('卡片不屬於本關卡');
   if (![card.stats.hp, card.stats.attack].every(n => Number.isFinite(n) && n > 0)) throw new Error('卡片原始數值不完整');
   const scaled = (base: number, factor: number) => Math.min(Number.MAX_SAFE_INTEGER, Math.max(1, Math.round(base * factor)));
@@ -131,7 +137,8 @@ export function progressionStrengthBudget(pool: readonly ProgressionCard[], wins
 export function progressionLineupStats(cards: readonly ProgressionCard[], wins: number, pool: readonly ProgressionCard[]): { hp: number; maxHp: number; attack: number; cd: number }[] {
   const raw = cards.map(c => progressionEnemyStats(c, wins)), budget = progressionStrengthBudget(pool, wins);
   if (!budget) return raw;
-  if (cards.length !== 5 || cards[4]?.form !== 'GUARDIAN' || cards.slice(0, 4).some(c => c.form !== 'ADULT') || new Set(cards.map(c => c.id)).size !== cards.length) throw new Error('關卡陣容不完整');
+  const g = progressionStage(wins).guardianCount;
+  if (cards.length !== 5 || cards.slice(5 - g).some(c => c.form !== 'GUARDIAN') || cards.slice(0, 5 - g).some(c => c.form !== 'ADULT') || new Set(cards.map(c => c.id)).size !== cards.length) throw new Error('關卡陣容不完整');
   const allocate = (key: 'attack' | 'hp') => {
     const total = raw.reduce((n, c) => n + c[key], 0), available = BigInt(budget[key] - raw.length), divisor = BigInt(total);
     const values = raw.map(c => 1 + Number(BigInt(c[key]) * available / divisor));

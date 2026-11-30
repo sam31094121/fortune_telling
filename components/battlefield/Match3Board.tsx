@@ -6,6 +6,7 @@ import { getProductOrbFromBrand } from '@/lib/five-element-orb-map';
 import type { resolveOrbTurn } from '@/lib/beast-game/match3/resolve-turn';
 import OrbTreasures, { TreasureAnimation, type TreasureFlight } from './OrbTreasures';
 import { ReviveBanner, ReviveCardFx, ReviveChip, type RevivePhase } from './Match3Revive';
+import { ElementAffinityTint } from './ElementAffinityTint';
 import { DropScoreboard, ShieldDropBadge, DROP_SCORE_IDLE, type DropScore } from './OrbDropScoreboard';
 import { requestShakeSway } from './useShakeSway';
 import { saturatingAdd } from '@/lib/beast-game/match3/orb-drop';
@@ -362,6 +363,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const impact = useCallback(() => cue('impact'), [cue]);
   const hadRig = useRef(false);
   const root = useRef<HTMLElement>(null);
+  // 18:14：戰鬥區內不允許開始選字（避免 Android／Samsung「輕點即可查詢」觸控搜尋）；輸入框不受影響。
+  useEffect(() => { const el = root.current; if (!el) return; const stop = (e: Event) => { const t = e.target as HTMLElement | null; if (!t?.closest?.('input,textarea,select')) e.preventDefault(); }; el.addEventListener('selectstart', stop); return () => el.removeEventListener('selectstart', stop); });
   // Enter at the battlefield top before paint; never inherit the picker scroll
   // position or animate a camera-like scroll into the new game.
   useLayoutEffect(() => { root.current?.scrollIntoView({ block: 'start', behavior: 'instant' }); }, []);
@@ -600,6 +603,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     }
   }, [foes, team]);
   const [shortMsg, setShortMsg] = useState('');
+  const [lineSweep, setLineSweep] = useState<{ axis: 'row' | 'col'; index: number; length: number; key: number } | null>(null);
   const [matchFrame, setMatchFrame] = useState<OrbReplayFrame | null>(null);
   const [refillEpoch, setRefillEpoch] = useState(0);
   const refillRun = useRef<AbortController | null>(null);
@@ -666,7 +670,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   // 只套用伺服端給的數字（hp／能量／敵方蓄力與護盾／減傷／攻擊加成），畫面不自己算。保底 6 秒，避免畫面狀態不同步時卡住。
   useEffect(() => {
     if (!revivePlay || revivePlay.phase !== 'pending') return;
-    const shown = team.length > 0 && revivePlay.ev.members.every(m => (team.find(u => u.id === m.id)?.hp ?? 0) === 0);
+    // #J 瀕死驚喜：等反擊動畫把每位成員停在伺服器給的瀕死生命（hpBefore）才進入瀕死演出。
+    const shown = team.length > 0 && revivePlay.ev.members.every(m => (team.find(u => u.id === m.id)?.hp ?? 0) <= m.hpBefore);
     const waited = performance.now() - revivePlay.since;
     if (!busyState && shown) { setRevivePlay(p => p && p.key === revivePlay.key ? { ...p, phase: 'down' } : p); cue('guard'); return; }
     const t = window.setTimeout(() => setRevivePlay(p => p && p.key === revivePlay.key && p.phase === 'pending' ? { ...p, phase: 'down' } : p), Math.max(0, 6000 - waited));
@@ -831,7 +836,9 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           chrome = (header?.getBoundingClientRect().height || 32) + foeHeight + baselineCard + 44 + 26 + 3 + 8 + number(style.marginBottom) + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + 4 * number(wrapStyle.rowGap);
         }
         const available = height - chrome - 1;
-        const cell = Math.max(18, Math.min((contentWidth - horizontal - (cfg.cols - 1) * number(style.columnGap)) / cfg.cols, (available - vertical - (cfg.rows - 1) * number(style.rowGap)) / cfg.rows));
+        // #H：困難盤面 7×7 後仍以 8 列計算高度上限，珠子像素與 7×8 時完全相同（不因列數變少而放大或縮小）。
+        const layoutRows = cfg.diagonal ? Math.max(cfg.rows, 8) : cfg.rows;
+        const cell = Math.max(18, Math.min((contentWidth - horizontal - (cfg.cols - 1) * number(style.columnGap)) / cfg.cols, (available - vertical - (layoutRows - 1) * number(style.rowGap)) / layoutRows));
         const width = cell * cfg.cols + (cfg.cols - 1) * number(style.columnGap) + horizontal;
         const value = Math.round(width) + 'px';
         if (element.style.getPropertyValue('--compact-board-width') !== value) element.style.setProperty('--compact-board-width', value);
@@ -1187,7 +1194,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         const target = targetEl.getBoundingClientRect();
         const ownerId = slot?.ownerId ?? '';
         const intent: TreasureFlight = {
-          effect: { id: actionId, element, variant, role: 'pierce', tier: 5, ownerId, name: '斷風輪', targetId: (syncedFoes.current[ti]?.id ?? foes[ti]?.id ?? ''), damage: 0, shieldBroken: 0, hits: [], healing: [], energyBefore: 0, energyAfter: 0, description: '斷風輪' },
+          effect: { id: actionId, element, variant, role: 'pierce', tier: 5, ownerId, name: '斷風輪', targetId: (syncedFoes.current[ti]?.id ?? foes[ti]?.id ?? ''), damage: 0, shieldBroken: 0, hits: [], healing: [], signature: { element, key: 'pierce', hits: [] }, signatureDamage: 0, energyBefore: 0, energyAfter: 0, description: '斷風輪' },
           x1: source.left+source.width/2-bounds.left, y1: source.top+source.height/2-bounds.top,
           x2: target.left+target.width/2-bounds.left, y2: target.top+target.height/2-bounds.top,
           chain: timing.chain, intent: true, flightMs: timing.flightMs,
@@ -1228,7 +1235,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         const source = (sourceEl ?? root.current)!.getBoundingClientRect();
         const targetNode = root.current!.querySelector('[data-testid="match3-enemy"][data-id="'+result.effect.targetId+'"]') ?? root.current!.querySelector('[data-testid="match3-enemy"]');
         const targetBox = (targetNode ?? root.current)!.getBoundingClientRect();
-        const confirmed: TreasureFlight = {effect:result.effect,x1:source.left+source.width/2-bounds.left,y1:source.top+source.height/2-bounds.top,x2:targetBox.left+targetBox.width/2-bounds.left,y2:targetBox.top+targetBox.height/2-bounds.top, chain: timing?.chain, intent: false, flightMs: timing?.flightMs};
+        const extra = (result.effect.signature?.hits ?? []).map(h => { const n = root.current!.querySelector('[data-testid="match3-enemy"][data-id="'+h.targetId+'"]'); const b = (n ?? targetNode ?? root.current)!.getBoundingClientRect(); return { x: b.left+b.width/2-bounds.left, y: b.top+b.height/2-bounds.top, damage: h.damage, shattered: h.shieldShattered }; });
+        const confirmed: TreasureFlight = {effect:result.effect,x1:source.left+source.width/2-bounds.left,y1:source.top+source.height/2-bounds.top,x2:targetBox.left+targetBox.width/2-bounds.left,y2:targetBox.top+targetBox.height/2-bounds.top, chain: timing?.chain, intent: false, flightMs: timing?.flightMs, extra};
         // 斷風輪若已先起飛，只補上傷害數字、不重開動畫，避免接上伺服端結果時重播造成卡頓。
         setTreasureFlights(cur => upsertTreasureFlight(cur, confirmed));
         const elapsed = performance.now() - pressedAt;
@@ -1265,7 +1273,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   };
 
   const release = async (path: Cell[]) => {
-    if (busy || turnRequest.current || over || ti < 0 || path.length === 0) return;
+    // 業主 2026-11-30 18:13：單指輕點一顆珠（路徑只有 1 顆）不是連線，靜默忽略：不送回合、不換敵方反擊、不跳任何提示或結果訊息。
+    if (busy || turnRequest.current || over || ti < 0 || path.length < 2) return;
     const controller = new AbortController(); turnRequest.current = controller; boardTurn.current = true; setBusy(true); setLastHealing([]);
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     setSubmittedPath(path); setAwaitingTurn(true);
@@ -1337,6 +1346,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       void predictedPlayback.catch(() => predictionController?.abort());
     };
     let prepared: ReturnType<typeof resolveOrbTurn>;
+    const dropGate: { started: boolean; done: boolean; onDone: (() => void) | null } = { started: false, done: false, onDone: null };
     try {
       battleId.current ||= crypto.randomUUID();
       const request = async (book?: TreasureBook) => {
@@ -1359,6 +1369,14 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       prepared = (campaignEnabled && init.owner) || treasurePractice ? await treasureTransaction(request) : (await request()).result;
       window.clearTimeout(timeout);
       if (controller.signal.aborted) return;
+      // #S：伺服器結果一到就開始掉珠（不等預演補珠播完）；結算仍等補珠與掉珠都結束（見 trySettle）。
+      { const boss = (prepared as { bossRevive?: { revived: { id: string; hp: number }[] } }).bossRevive; if (boss?.revived.length) showBanner(`魔王復甦！${boss.revived.map(r => foes.find(f => f.id === r.id)?.name ?? '').join('、')}以 30% 生命重返戰場`, 'skill'); }
+      if (prepared.res.valid && prepared.treasure.drops?.length) {
+        const early = prepared.treasure;
+        dropGate.started = true; finishOrbDrops.current = () => { dropGate.done = true; dropGate.onDone?.(); };
+        setOrbDrops(early);
+        { const total = early.tally?.total ?? null; setDropScore(sc => ({ chainTotal: total, chainCredited: 0, battleBase: saturatingAdd(sc.battleBase, sc.chainCredited).value, chainKey: sc.chainKey + 1 })); }
+      }
       // 前端不自己判對錯：留不留預演動畫，只看後端裁判的判決（PASS 才留；FOUL／沒判決一律恢復原盤、改播後端版本）。
       const ruling = (prepared as { referee?: RefereeRuling }).referee;
       predictionAccepted = !!prediction && !!predictedPlayback && ruling?.verdict === 'PASS' && !predictionController?.signal.aborted;
@@ -1384,7 +1402,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     if (!res.valid) {
       setShake(new Set(path.map((p) => k(p.r, p.c)))); later(() => setShake(new Set()), 340);
       const why = path.length < 3 ? `只連了 ${path.length} 顆，至少要 3 顆同色相連才能消除。` : '這條路線不成立，再試一次。';
-      setLog(why); setShortMsg(why); later(() => setShortMsg(''), 1800);
+      // #R（業主 2026-11-30）：寶石捷連線的錯誤連線只安靜淡掉，不出錯誤文字；原因只留給讀屏（srOnly log）。
+      setLog(why); if (!rigEnabled) { setShortMsg(why); later(() => setShortMsg(''), 1800); }
       // 無效路徑：伺服端仍結算回合起訖持續傷害（beforeCounter.foes），其擊倒同樣要播。
       if (rigEnabled && path.length > 0) queueKnockouts(actionFoes, prepared.beforeCounter.foes, battleId.current + ':turn:' + moves, 'server-turn-dot', 0);
       if (rigEnabled && path.length > 0) { setTotalDmg(s => s === null ? null : s + prepared.startDamage + prepared.endDamage); setMoves(m => m + 1); endStep(prepared.beforeCounter.team, prepared.beforeCounter.foes, why, false, true, false, true, prepared); }
@@ -1458,12 +1477,17 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       { const fusedText = noteGuardianFusion(actualHits, nextTeam, true); if (fusedText) msg += `；${fusedText}`; }
       endStep(nextTeam, nf, msg, actualDealt > 0, rigEnabled, prepared.guardScale < 1, true, prepared);
     };
+    // #S（業主 2026-11-30）：正確連線一拿到伺服器結果就立刻開始掉珠，和盤面補珠同時播放，不再等補珠播完；兩者都結束才結算。
+    const hasDrops = dropGate.started;
+    let refillDone = false, dropsDone = !hasDrops || dropGate.done, settled = false;
+    const trySettle = () => { if (refillDone && dropsDone && !settled) { settled = true; settle(); } };
+    dropGate.onDone = () => { dropsDone = true; trySettle(); };
+    // #I 一線清：伺服器判定整排／整欄 7 顆同色直線，沿線掃光一次（純畫面）。
+    if (prepared.lineClear) { setLineSweep({ ...prepared.lineClear, key: Date.now() }); later(() => setLineSweep(null), 700); }
     const settleWithDrops = () => {
-      if (prepared.treasure.drops?.length) {
-        setFusionBurst(null); setShieldBurst(null); setMatchFrame(null);
-        finishOrbDrops.current = settle; setOrbDrops(prepared.treasure);
-        { const total = prepared.treasure.tally?.total ?? null; setDropScore(sc => ({ chainTotal: total, chainCredited: 0, battleBase: saturatingAdd(sc.battleBase, sc.chainCredited).value, chainKey: sc.chainKey + 1 })); }
-      } else settle();
+      refillDone = true;
+      if (hasDrops) { setFusionBurst(null); setShieldBurst(null); setMatchFrame(null); }
+      trySettle();
     };
     if (predictionAccepted) {
       for (const chain of new Set(prepared.replay.filter(frame => frame.matches.length).map(frame => frame.chain))) publish(chain);
@@ -1544,11 +1568,12 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         return;
       }
       if (rigEnabled && u.energy >= ENERGY_MAX) { unleash(u); return; }
-      if (canLink) { setLink([u.id]); setAttackCaption({ side: 'ally', hint: true, text: `已選${u.name}；再點另一張至少 ${LINK_ENERGY_COST} 能量的神獸，才發動連線攻擊。` }); return; }
+      // 18:13：輕點卡片不再跳「操作提示」浮層；選取狀態由卡片外觀（aria-pressed）表示，說明只留給讀屏。
+      if (canLink) { setLink([u.id]); setLog(`已選${u.name}；再點另一張至少 ${LINK_ENERGY_COST} 能量的神獸，才發動連線攻擊。`); return; }
     }
     if (rigEnabled && u.energy >= ENERGY_MAX) { unleash(u); return; }
     const dup = team.filter((x) => x.element === u.element).length > 1;
-    if (rigEnabled) setAttackCaption({ side: 'ally', hint: true, text: !fighterCanAct(u) ? `${u.name}暫時受控，恢復後才能出手。` : `${u.name}能量 ${u.energy}/${ENERGY_MAX}；連珠蓄能，滿能後點寶珠攻擊。` });
+    // 18:13：移除輕點卡片顯示能量／受控說明的浮層（原 setAttackCaption hint）；只保留選主攻與讀屏 log。
     setChosen(chooseLead(team, chosen, u.id));
     setLog(dup ? `${u.name}設為${MATCH3_ORB_LABEL[u.element]}屬性優先（主攻），其他同屬性卡改當輔助（拿一半能量）。` : `${u.name}是${MATCH3_ORB_LABEL[u.element]}屬性主攻；消${MATCH3_ORB_LABEL[u.element]}珠由它出手。`);
   };
@@ -1672,7 +1697,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
   if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert">暫時無法確認本局勝負，尚未發放獎勵。<button type="button" onClick={onRepick}>返回我的卡片</button></section>;
   return (
-    <section ref={root} className={styles.wrap} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={cfg.rows}>
+    <section ref={root} className={styles.wrap} onContextMenu={e => e.preventDefault()} data-revive-critical={revivePlay?.phase === 'down' ? 'true' : undefined} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={cfg.rows}>
       {orbFocus && <div key={orbFocus.key} className={styles.orbAttackFocus} data-testid="orb-attack-focus" data-target-id={orbFocus.presentation.targetId} aria-hidden="true">{orbFocus.presentation.groups.map(group=><div className={styles.orbAttackFocusItem} key={group.attackerId} data-source-id={group.attackerId} data-element={group.element} data-damage={group.amount}><ElementTreasureOrb element={getProductOrbFromBrand(group.element.toLowerCase() as 'space'|'air'|'water'|'fire'|'earth')} released preview animated={false} visualScale={0.8}/></div>)}</div>}
       {rigEnabled && <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute', pointerEvents: 'none' }}>
         <defs>
@@ -1718,7 +1743,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       <div className={rigEnabled ? styles.srOnly : styles.secHead}><span>{rigEnabled ? '敵方神獸（點選指定目標；出手時標示反擊中）' : '敵方神獸（點選指定目標；⏳ 為反擊倒數）'}</span><span>{over === 'win' ? '勝利' : over === 'lose' ? '落敗' : '戰鬥進行中'}</span></div>
       <div data-hit-shake={hitShake && !(rigEnabled && stage.simultaneous && counterFoes.size > 1) ? (hitShake % 2 ? 'a' : 'b') : undefined} className={`${reviveStyles.shakeHost} ${styles.foes} ${rigEnabled && stage.simultaneous && counterFoes.size > 1 ? styles.fourBeastUnion : ''}`} style={rigEnabled ? { gridTemplateColumns: `repeat(${foes.length}, minmax(0, 1fr))` } : undefined} data-testid="match3-enemies" data-guardian-duel={bigFoe || undefined} data-last-foe={lastFoeShown || undefined}>
         {foes.map((f, i) => rigEnabled && f.hp <= 0 && retiredFoes.has(f.id) && !held?.foeIds.includes(f.id) ? null : (
-          <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
+          <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-rank={rigEnabled && foes.length === 5 && bigFoe === false ? (i % 2 === 1 ? 'front' : 'back') : undefined} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
             disabled={!enemyReady(i)} data-waiting={f.hp > 0 && !enemyReady(i) ? 'true' : undefined} onClick={() => { if (enemyReady(i)) { setTarget(i); setLog(`目標改為${f.name}。`); } }}
             aria-pressed={i === ti} aria-label={`${f.name}，${MATCH3_ORB_LABEL[f.element]}屬性，HP ${f.hp}/${f.maxHp}${f.skillRuntime?.shield ? `，護盾 ${f.skillRuntime.shield}` : ''}${(f.skillRuntime?.stunnedTurns ?? 0) > 0 ? '，暫時受控，無法出手' : ''}，${f.hp > 0 && !enemyReady(i) ? '待命，前四張敵卡倒下後才能攻擊並參戰' : rigEnabled ? (counterFoes.has(i) ? '反擊中' : '由阿修羅選擇反擊卡') : `${f.cd} 步後反擊`}${i === ti ? '，目前目標' : enemyReady(i) ? '，點擊設為目標' : ''}`}
             className={`${styles.foe} ${i === ti ? styles.foeOn : ''} ${f.hp <= 0 && !deathHold.has(f.id) ? styles.down : ''} ${hitFoe === i ? styles.allyHit : ''} ${counterFoes.has(i) ? styles.foeAttack : ''} ${!rigEnabled && f.cd === 1 && f.hp > 0 ? styles.foeHot : ''}`}
@@ -1756,7 +1781,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       {!log.startsWith('按住寶珠') && log ? <p className={rigEnabled ? styles.srOnly : styles.log} aria-live="polite" data-testid="match3-log">{log}</p> : <span data-testid="match3-log" aria-live="polite" hidden />}
 
       {cfg.id === 'hard45' && <DropScoreboard score={dropScore} anchor={drag.ref} />}
-      <div ref={drag.ref} data-submitting={awaitingTurn ? 'true' : undefined} className={`${styles.board} ${cfg.cols > 7 ? styles.dense : ''}`} style={{ gridTemplateColumns: `repeat(${cfg.cols}, minmax(0, 1fr))`, ['--clear-duration' as string]: `${clearMs}ms` }} role="grid" aria-label="寶珠盤面（按住拖曳相鄰同色珠）" data-testid="match3-board" data-refill-epoch={rigEnabled ? refillEpoch : undefined} data-refilling={falling.size > 0 ? 'true' : undefined} aria-busy={rigEnabled ? busy : undefined} {...drag.handlers} onPointerDown={(e) => { requestShakeSway(); if ((link.length || linkMode) && !(e.target as HTMLElement).closest('[data-r]')) { setLink([]); setLinkMode(false); } if (!busy && !over && (e.target as HTMLElement).closest('[data-r]')) setDragging(true); drag.handlers.onPointerDown(e); }} onPointerUp={() => { setDragging(false); drag.handlers.onPointerUp(); }} onPointerCancel={() => { setDragging(false); drag.handlers.onPointerCancel(); }} onLostPointerCapture={() => setDragging(false)}>
+      <div ref={drag.ref} data-submitting={awaitingTurn ? 'true' : undefined} data-quiet-fail={rigEnabled ? 'true' : undefined} className={`${styles.board} ${cfg.cols > 7 ? styles.dense : ''}`} style={{ gridTemplateColumns: `repeat(${cfg.cols}, minmax(0, 1fr))`, ['--clear-duration' as string]: `${clearMs}ms` }} role="grid" aria-label="寶珠盤面（按住拖曳相鄰同色珠）" data-testid="match3-board" data-refill-epoch={rigEnabled ? refillEpoch : undefined} data-refilling={falling.size > 0 ? 'true' : undefined} aria-busy={rigEnabled ? busy : undefined} {...drag.handlers} onPointerDown={(e) => { requestShakeSway(); if ((link.length || linkMode) && !(e.target as HTMLElement).closest('[data-r]')) { setLink([]); setLinkMode(false); } if (!busy && !over && (e.target as HTMLElement).closest('[data-r]')) setDragging(true); drag.handlers.onPointerDown(e); }} onPointerUp={() => { setDragging(false); drag.handlers.onPointerUp(); }} onPointerCancel={() => { setDragging(false); drag.handlers.onPointerCancel(); }} onLostPointerCapture={() => setDragging(false)}>
         {board.map((row, r) => row.map((e, c) => { const kk = k(r, c); return (
           <OrbCell key={`${r}-${c}`} r={r} c={c} e={e} mp={magic[r]?.[c] ?? 0} shield={rigEnabled} store={drag.store} submitted={awaitingTurn && submittedPath.some(p => p.r === r && p.c === c)} flash={flash.has(kk)} shake={shake.has(kk)} drop={drop.has(kk)} fall={falling.get(kk)} empty={emptyCells.has(kk)} reward={rewards.has(kk)} />); }))}
         {shieldBurst && <div className={styles.shieldBurst} style={{ color: ORB_COLOR[shieldBurst] }} role="status" aria-label="080 盾牌清除同色寶珠"><span /><img src="/pwa/save-shield-080.png" alt="" draggable={false} /></div>}
@@ -1764,6 +1789,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         {matchFrame && <Match3ReplayLines frame={matchFrame} />}
         <DragPathLayer store={drag.store} board={board} rigEnabled={rigEnabled} />
         <DragBoardAttrs store={drag.store} host={drag.ref} board={board} magic={magic} rigEnabled={rigEnabled} minChain={rigEnabled ? stage.minChain : 3} />
+        {rigEnabled && <ElementAffinityTint store={drag.store} board={board} foes={foes} host={root} />}
+        {lineSweep && <i key={lineSweep.key} className={styles.lineSweep} data-testid="match3-line-clear" data-axis={lineSweep.axis} data-index={lineSweep.index} style={lineSweep.axis === 'row' ? { top: `${(lineSweep.index + .5) / cfg.rows * 100}%`, left: 0, right: 0 } : { left: `${(lineSweep.index + .5) / cfg.cols * 100}%`, top: 0, bottom: 0 }} aria-hidden="true" />}
         {cfg.id === 'hard45' && <ShieldDropBadge store={drag.store} board={board} magic={magic} mode={cfg.id} host={drag.ref} />}
         {banner && (banner.visual
           ? <div className={`${styles.chainEffect} ${banner.kind === 'skill' ? styles.chainCharged : ''} ${banner.kind === 'counter' ? styles.chainCounter : ''}`} data-testid="match3-chain-effect" role="status"><span className={styles.srOnly}>{banner.text}</span><span aria-hidden="true" className={styles.chainRing} /><span aria-hidden="true" className={styles.chainCore} /></div>
@@ -1823,7 +1850,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
       {over && !resultWaiting && (
         <div className={styles.result} role="dialog" aria-label="對戰結果" data-testid="match3-result" data-result={over}>
-          <BattleResultBanner outcome={over === 'win' ? 'win' : 'lose'} subtitle={over === 'win' ? '你贏了！' : '敵方守住了，這一局沒有贏。'} />
+          <BattleResultBanner outcome={over === 'win' ? 'win' : 'lose'} emblem="crest" subtitle={over === 'win' ? '你贏了！' : '敵方守住了，這一局沒有贏。'} />
           {/* A9：摘要句放在勝負橫幅正下方、戰利品卡上方，矮視窗／手機首勝多一顆「拿去強化」時也不會被底部按鈕列蓋住。 */}
           <p className={styles.resultSummary}>{over === 'win' ? `共 ${moves} 步擊退敵方 ${foes.length} 隻神獸，總傷害 ${totalDmg ?? '暫時無法取得'}。` : '再來一局，換個打法試試。'}</p>
           {/* 戰利品緊接在勝負橫幅（與一行摘要）下面：贏了一眼就看到獲得什麼；保存成功才顯示已獲得（見 BattleRewardReveal） */}

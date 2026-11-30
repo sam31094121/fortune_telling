@@ -93,7 +93,10 @@ console.log('PASS revive pure rules: cap 2, null outcome on revive, lose after c
   const ticket = { kind: 'battle', practice: true, id: 'revive-guest', version: 0, seed: 9, input, profile: campaign.newCampaign() };
   const req = { ...input, path };
   const r1 = guest.resolveGuestOrb(ticket, guest.guestOrbInput(ticket, req));
-  assert(r1.counter.team.every(u => u.hp === 0), '本手確實被反擊打到全滅（前提）');
+  // #J 瀕死驚喜：這一擊本會全滅（前提），回應改寫成停在瀕死生命 criticalHp（上限 1%、至少 1），不顯示 0。
+  assert(r1.counter.team.every(u => u.hp === R.criticalHp(u.maxHp)), '本手本會全滅 → 反擊結果停在瀕死生命');
+  assert(r1.revive.members.every(m => m.hpBefore === R.criticalHp(1000) && m.hpAfter > m.hpBefore), '瀕死 → 復甦');
+  assert.equal(r1.revive.criticalPercent, 1);
   assert.equal(r1.outcome, null, '伺服端復活後勝負為 null');
   assert.equal(r1.revive.used, 1); assert.equal(r1.revive.left, 1);
   const t1 = guest.openGuestOrb(r1.guestBattleToken);

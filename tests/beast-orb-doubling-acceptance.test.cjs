@@ -1,5 +1,5 @@
 /** User-approved doubling contract. Exercises actual server rewards, not a formula mock.
- * 2026-11-30 業主定案：嚴格倍增、移除 256 封頂（17→256、18→512 … 56→2^47）；物理只模擬 ≤256 顆樣本珠，各帶整數權重。 */
+ * 2026-11-30 業主定案：嚴格倍增、移除 256 封頂（17→256、18→512 … #H 7×7 後最長 49→2^40）；物理只模擬 ≤256 顆樣本珠，各帶整數權重。 */
 const assert = require('node:assert/strict');
 const { mkdirSync, writeFileSync } = require('node:fs');
 const { performance } = require('node:perf_hooks');
@@ -13,9 +13,9 @@ const team = ['SPACE','AIR','WATER','FIRE','EARTH'].map(element => {
   return {id:c.id,name:c.name,thumbnail:'',element,hp:25,maxHp:100,attack:1,energy:0,cd:1};
 });
 const rows = [];
-for (const shields of [9,10,11,12,13,14,15,16,17,18,19,20,25,30,40,56]) {
-  const board = M.generateBoard(M.seededRng(15),8,7,true), magic = M.emptyMagic(board);
-  const path = Array.from({length:8},(_,r) => Array.from({length:7},(_,i) => ({r,c:r%2 ? 6-i : i}))).flat().slice(0,shields);
+for (const shields of [9,10,11,12,13,14,15,16,17,18,19,20,25,30,40,49]) {
+  const board = M.generateBoard(M.seededRng(15),7,7,true), magic = M.emptyMagic(board);
+  const path = Array.from({length:7},(_,r) => Array.from({length:7},(_,i) => ({r,c:r%2 ? 6-i : i}))).flat().slice(0,shields);
   path.forEach(p => {board[p.r][p.c]='SPACE';magic[p.r][p.c]=7;});
   const input = {board,magic,path,team,foes:team.map(u=>({...u,hp:10000,maxHp:10000,attack:0,attackEnergy:0})),mode:'hard45',wins:0,target:0,seed:1004,move:0,chosen:{},rule:'all-attack',attackBoost:1,actionId:'doubling-acceptance-'+shields,treasures:emptyTreasureBook()};
   const res = M.resolveDrag(board,path,M.seededRng(1004),magic,50,true,true,3);

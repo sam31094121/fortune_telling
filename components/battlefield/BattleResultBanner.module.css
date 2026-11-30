@@ -98,3 +98,26 @@
     animation: none;
   }
 }
+
+/* ===== 寶石捷連線勝負徽記版（data-emblem=crest，2026-11-30 業主：只升級質感、不改意義） =====
+   技能檔 56：無死白死黑、無滿版外光暈、無 >3 次/秒閃爍、每格尺寸變化 ≤0.12；文字 ≥14px、對比 AA 以上；減少動態＝靜態。 */
+.crest { width: 88px; height: 88px; display: block; }
+.banner[data-emblem='crest'] { position: relative; overflow: hidden; gap: 4px; padding: 18px 16px 16px; border-width: 1.5px; }
+.banner[data-emblem='crest'] .word { font-size: clamp(42px, 12vw, 58px); letter-spacing: .22em; padding-left: .22em; }
+.banner[data-emblem='crest'] .sub { font-size: 16px; }
+/* 勝：拉絲金屬板＋細金邊＋一次掃光（不呼吸、不放大外光暈） */
+.banner[data-outcome='win'][data-emblem='crest'] { background: linear-gradient(160deg, #3a2a12 0%, #241a0c 55%, #17110a 100%); border-color: #d8b25c; color: #fbe8b8;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, .35), inset 0 0 0 4px rgba(216, 178, 92, .14), 0 10px 26px rgba(10, 6, 2, .55); animation: crestRise .55s cubic-bezier(.2, .8, .3, 1) both; }
+.banner[data-outcome='win'][data-emblem='crest'] .word { background: linear-gradient(180deg, #fff1c4 0%, #f0c768 55%, #c99236 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.banner[data-outcome='win'][data-emblem='crest']::after { content: ''; position: absolute; inset: -40% -60%; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255, 236, 190, .22) 50%, transparent 58%); animation: crestSheen 1.4s ease-out .5s both; }
+.banner[data-outcome='win'][data-emblem='crest'] .crest { filter: drop-shadow(0 2px 3px rgba(20, 12, 4, .7)); }
+/* 敗：灰紫石板＋暗酒紅細邊；緩慢沉入、不震動、不發光，肅穆有尊嚴 */
+.banner[data-outcome='lose'][data-emblem='crest'] { background: linear-gradient(180deg, #2a2129 0%, #1d171d 60%, #161116 100%); border-color: #7d4a55; color: #eadfe1;
+  box-shadow: inset 0 1px 0 rgba(234, 223, 225, .14), inset 0 0 0 4px rgba(125, 74, 85, .14), 0 10px 26px rgba(8, 5, 8, .6); animation: crestSink .8s cubic-bezier(.3, .7, .3, 1) both; }
+.banner[data-outcome='lose'][data-emblem='crest'] .word { color: #eadfe1; letter-spacing: .3em; padding-left: .3em; font-weight: 800; }
+.banner[data-outcome='lose'][data-emblem='crest'] .sub { color: #cdbfc3; font-weight: 600; }
+.banner[data-outcome='lose'][data-emblem='crest'] .crest { opacity: .92; }
+@keyframes crestRise { 0% { opacity: 0; transform: translateY(10px) scale(.94); } 100% { opacity: 1; transform: none; } }
+@keyframes crestSheen { 0% { transform: translateX(-60%); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(60%); opacity: 0; } }
+@keyframes crestSink { 0% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .banner[data-emblem='crest'], .banner[data-emblem='crest']::after { animation: none; } .banner[data-outcome='win'][data-emblem='crest']::after { display: none; } }

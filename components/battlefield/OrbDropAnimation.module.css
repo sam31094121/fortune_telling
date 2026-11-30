@@ -17,3 +17,7 @@
 .birth[data-active="true"]{animation:birthStrike 310ms ease-out both;}
 @keyframes birthStrike{0%{opacity:0;scale:.9;}20%,55%{opacity:1;}40%{opacity:.35;}100%{opacity:0;scale:1.08;}}
 @media(prefers-reduced-motion:reduce){.birth{display:none;}}
+
+/* 最下排釘子：卡縫＋外緣（存活隻數＋1），坐在分流角尖端；金屬質感、無死白死黑。 */
+.bottomNail{position:absolute;z-index:3;width:3%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 30%,#fff2c9 0 14%,#e3b860 38%,#8a6326 78%,#4a3418);box-shadow:0 0 0 1px #2a1d10cc,0 1px 3px #0008}
