@@ -66,6 +66,10 @@ type PatternStability = 'stable' | 'mixed' | 'unstable';
 export type BaziCalendarProfile = {
   solarDate: string;
   birthTime: string;
+  /** 顯示用的出生時間：精確到分才顯示分鐘；只知道時辰時顯示時辰範圍，不冒充分鐘（由後端決定，前端照印）。 */
+  birthTimeDisplay?: string;
+  /** 出生時間精度：EXACT_TIME／TRADITIONAL_HOUR／UNKNOWN_TIME。 */
+  inputPrecision?: string;
   calendarType: 'solar';
   lunarConverted: false;
   trueSolarTimeApplied: false;
@@ -849,6 +853,8 @@ function buildCoreProfessionalChart(input: BaziAnalysisInput, core: ReturnType<t
     calendar: {
       solarDate: core.calendar.solarDate,
       birthTime: hourKnown ? birthTime : '時辰未提供',
+      birthTimeDisplay: !hourKnown ? '時辰未提供' : core.timePrecision === 'TRADITIONAL_HOUR' ? (shichen?.range ?? birthTime) : birthTime,
+      inputPrecision: core.timePrecision,
       calendarType: (input.calendarType === 'lunar' || input.calendarType === 'LUNAR' ? 'lunar' : 'solar') as BaziCalendarProfile['calendarType'],
       lunarConverted: input.calendarType === 'lunar' || input.calendarType === 'LUNAR',
       trueSolarTimeApplied: false,

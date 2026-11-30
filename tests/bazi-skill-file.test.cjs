@@ -71,4 +71,14 @@ for (const d of ['2024-02-29', '2000-02-29', '2023-12-31']) ok(!bad({ birthDate:
 ok(pkg.scripts['test:bazi-golden-50'] && fs.existsSync(path.join(root, 'tests/bazi-golden-50.test.cjs')), 'Golden 50 測試必須存在並有 npm 指令');
 ok(/test:bazi-golden-50/.test(read('scripts/hooks/pre-push')), 'Golden 50 必須在推送閘');
 ok(skill.verification.golden50 && skill.engineeringSpec.progress.notDone.length > 0, '技能檔必須誠實列出未完成項（手機實測等）');
+ok(skill.engineeringSpec.auditReport && fs.existsSync(path.join(root, skill.engineeringSpec.auditReport)), '盤點報告必須存在');
+ok(/NOT_COMPLETED/.test(read(skill.engineeringSpec.auditReport)) && /NEEDS_VERIFICATION/.test(read(skill.engineeringSpec.auditReport)), '盤點報告必須誠實標示未完成與待核對');
+// 7. 時辰範圍不得冒充精確分鐘（後端決定顯示，前端照印）
+const { analyzeBazi } = jiti(path.join(root, 'lib/bazi-engine.ts'));
+const baseIn = { name: '測試', birthDate: '1974-07-02', gender: 'female', country: '台灣', city: '台北' };
+const calOf = (i) => analyzeBazi({ ...baseIn, ...i }).professionalChart.calendar;
+ok(calOf({ birthTime: '03:30', birthHourBranch: '寅', traditionalHour: '寅' }).birthTimeDisplay === '03:00-04:59', '只知道時辰（寅時）必須顯示時辰範圍，不得顯示成 03:30');
+ok(calOf({ birthTime: '03:30', birthHourBranch: '寅', traditionalHour: '寅' }).inputPrecision === 'TRADITIONAL_HOUR', '時辰卡精度必須是 TRADITIONAL_HOUR');
+ok(calOf({ birthTime: '03:30' }).birthTimeDisplay === '03:30' && calOf({ birthTime: '03:30' }).inputPrecision === 'EXACT_TIME', '精確時間照實顯示分鐘');
+ok(calOf({ birthTime: '12:00', timeUnknown: true }).birthTimeDisplay === '時辰未提供', '未知時辰顯示時辰未提供');
 console.log(`bazi-skill-file: ${checks} checks passed`);

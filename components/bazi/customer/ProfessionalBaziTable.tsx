@@ -111,7 +111,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
           <p><HomeTranslatedText text={"排盤時間：採標準時；未啟用出生地與真太陽時校正。"} /></p>
           <p><HomeTranslatedText text={"資料完整度："} />{hourUnknown ? 'PARTIAL_BAZI（三柱）' : 'FULL_BAZI（完整四柱）'}</p>
           <p><HomeTranslatedText text={"曆法："} />{pc.calendar.calendarType === 'solar' ? '陽曆排盤' : '曆法排盤'}</p>
-          <p><HomeTranslatedText text={"出生時間："} />{hourUnknown ? '時辰未提供' : `${pc.calendar.birthTime} · ${pc.calendar.shichen.label}`}</p>
+          <p><HomeTranslatedText text={"出生時間："} />{hourUnknown ? '時辰未提供' : `${pc.calendar.birthTimeDisplay ?? pc.calendar.birthTime} · ${pc.calendar.shichen.label}`}</p>
           <p><HomeTranslatedText text={"時辰範圍："} />{hourUnknown ? '—' : pc.calendar.shichen.range}</p>
           <p><HomeTranslatedText text={"真太陽時："} />{pc.calendar.trueSolarTimeApplied ? '已套用' : '未套用（標準時）'}</p>
           <p><HomeTranslatedText text={"節氣："} />{pc.calendar.solarTerm ? `${pc.calendar.solarTerm} ${pc.calendar.solarTermTime ?? ''}` : fieldStatus('solarTerm')}</p>
