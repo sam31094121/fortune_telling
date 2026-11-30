@@ -29,7 +29,7 @@ for (let seed = 1; seed <= 200; seed++) {
       for (const group of frame.matches) {
         groups++; if (index && group.count === 5) five++;
         assert.equal(group.count, new Set(group.cells.map(key)).size);
-        assert.equal(group.label, `${group.count} 顆`);
+        assert.equal(group.label, `${group.count}`);
         assert.equal(group.retained.length + group.cells.filter(p => cleared.has(key(p))).length, group.count);
         assert(group.cells.every(p => !holes.has(key(p)) && frame.boardBefore[p.r][p.c] === group.element));
         const traced = new Set(group.paths.flat().map(key));

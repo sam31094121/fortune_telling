@@ -22,6 +22,7 @@ import type { OrbReplayFrame } from '@/lib/beast-game/match3/replay';
 import { predictOrbBoard } from '@/lib/beast-game/match3/board-prediction';
 import { replayDigest, type RefereeRuling } from '@/lib/beast-game/match3/referee';
 import OrbElementAttack, { type ElementFlight } from './OrbElementAttack';
+import BattleHudIcon from './BattleHudIcon';
 import EnemyActionIndicator from './EnemyActionIndicator';
 import Link from 'next/link';
 /**
@@ -174,7 +175,7 @@ function DragHintLine({ store, board, magic, rigEnabled, minChain, fallback }: {
     ? dragIntent(path, magic, minChain, rigEnabled, board) === 'attack' ? '同屬性盾牌合擊：其餘同色寶珠轉為盾牌' : '盾牌合體：依顏色數結算防護與回復'
     : dragEl && rigEnabled && path.length >= 3 && effectiveCount < minChain ? `合計 ${effectiveCount} 顆：只消除補珠，本關需 ${minChain} 顆才會攻擊`
     : dragEl ? dragHint(effectiveCount, MATCH3_ORB_LABEL[dragEl], NORMAL_POWER_CAP, MAGIC_ORB_MIN_LENGTH, SKILL5_LENGTH) : '';
-  return <p className={rigEnabled ? styles.srOnly : styles.hint} data-testid="match3-hint" aria-live="polite">{hint || fallback}</p>;
+  return <p className={styles.srOnly} data-testid="match3-hint" aria-live="polite">{hint || fallback}</p>;
 }
 
 /** 拖曳線：同樣自己訂閱；顏色取自路徑起點那一顆。 */
@@ -323,16 +324,16 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
   if (initError) {
     const holdBlocked = initError.message.includes('請先接續或離開原戰鬥') || initError.message.includes('原戰局模式不同');
     return <section className={styles.wrap} role="alert" data-testid="orb-init-error">
-      <p className={styles.initErrorText}>{holdBlocked ? (initError.message.includes('原戰局模式不同') ? '上一場寶珠戰還在進行，而且模式不同。請先回到原遊戲接續，或離開原戰鬥再開始這一場。' : '還有一場戰鬥沒結束，進度都還在。請接續原戰鬥，或先離開再開始這一場。') : initError.message}</p>
+      <p className={styles.initErrorText}><span className={styles.srOnly}>{holdBlocked ? (initError.message.includes('原戰局模式不同') ? '上一場寶珠戰還在進行，而且模式不同。請先回到原遊戲接續，或離開原戰鬥再開始這一場。' : '還有一場戰鬥沒結束，進度都還在。請接續原戰鬥，或先離開再開始這一場。') : initError.message}</span></p>
       <div className={styles.initErrorActions}>
-        {holdBlocked && (initError.pendingBattle || initError.pendingBattleHref) && <button type="button" className={styles.again} data-testid="orb-continue-pending" onClick={continuePending}>接續原戰鬥</button>}
-        {holdBlocked && initError.pendingBattle && <button type="button" className={styles.again} data-testid="orb-leave-pending" onClick={()=>void leavePending()}>離開原戰鬥</button>}
-        <button type="button" className={styles.again} data-testid="orb-reconnect" onClick={()=>{recoveryAttempts.current=0;recover();}}>重新連線</button>
-        <button type="button" className={styles.again} data-testid="orb-return-cards" onClick={()=>void leave(onRepick)}>返回我的卡片</button>
+        {holdBlocked && (initError.pendingBattle || initError.pendingBattleHref) && <button type="button" className={styles.again} data-testid="orb-continue-pending" onClick={continuePending} aria-label="接續原戰鬥"><BattleHudIcon name="reconnect" /></button>}
+        {holdBlocked && initError.pendingBattle && <button type="button" className={styles.again} data-testid="orb-leave-pending" onClick={()=>void leavePending()} aria-label="離開原戰鬥"><BattleHudIcon name="leave" /></button>}
+        <button type="button" className={styles.again} data-testid="orb-reconnect" onClick={()=>{recoveryAttempts.current=0;recover();}} aria-label="重新連線"><BattleHudIcon name="reconnect" /></button>
+        <button type="button" className={styles.again} data-testid="orb-return-cards" onClick={()=>void leave(onRepick)} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button>
       </div>
     </section>;
   }
-  if (!init) return <section className={styles.wrap} aria-busy="true" role="status">正在讀取已保存的戰局…</section>;
+  if (!init) return <section className={styles.wrap} aria-busy="true" role="status" aria-label="正在讀取已保存的戰局…"></section>;
   return <Match3Game onRecover={recover} onTurnAccepted={()=>{recoveryAttempts.current=0;}} treasurePractice={treasurePractice} key={`${key}:${cfg.id}:${init.revision}`} init={init} teamIds={teamIds} rule={sameElementRule} onRepick={()=>void leave(onRepick)} cfg={cfg} campaignEnabled={campaignEnabled} onCampaignContinue={()=>void leave(onCampaignContinue)} isFinalBoss={isFinalBoss} />;
 }
 
@@ -1102,12 +1103,12 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const hopeless = forfeitReady && over === null && reviveLeftN <= 0 && nearDeathTeam;
   const forfeitBarFor = (place: 'head' | 'board') => (forfeitReady && over === null && <div className={styles.forfeitBar} data-place={place} data-testid="match3-forfeit-bar" data-hopeless={hopeless ? 'true' : undefined} data-ask={forfeitAsk ?? undefined}>
           {forfeitAsk === null ? <>
-            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('forfeit')}>認輸</button>
-            {onRepick && <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-repick" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('repick')}>重選</button>}
+            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('forfeit')} aria-label="認輸"><BattleHudIcon name="forfeit" /></button>
+            {onRepick && <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-repick" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('repick')} aria-label="重選"><BattleHudIcon name="repick" /></button>}
           </> : <>
-            <span className={styles.forfeitAsk} role="status">{forfeitAsk === 'repick' ? '認輸並重選？' : '確定認輸？'}</span>
-            <button type="button" className={`${styles.forfeitBtn} ${styles.forfeitYes}`} data-testid="match3-forfeit-confirm" disabled={forfeitBusy} onClick={() => void sendForfeit(forfeitAsk)}>{forfeitAsk === 'repick' ? '確定重選' : '確定認輸'}</button>
-            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-cancel" disabled={forfeitBusy} onClick={() => setForfeitAsk(null)}>取消</button>
+            <span className={styles.forfeitAsk} role="status" aria-label={forfeitAsk === 'repick' ? '認輸並重選？' : '確定認輸？'}><BattleHudIcon name={forfeitAsk === 'repick' ? 'repick' : 'forfeit'} /></span>
+            <button type="button" className={`${styles.forfeitBtn} ${styles.forfeitYes}`} data-testid="match3-forfeit-confirm" disabled={forfeitBusy} onClick={() => void sendForfeit(forfeitAsk)} aria-label={forfeitAsk === 'repick' ? '確定重選' : '確定認輸'}><BattleHudIcon name="ok" /></button>
+            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-cancel" disabled={forfeitBusy} onClick={() => setForfeitAsk(null)} aria-label="取消"><BattleHudIcon name="cancel" /></button>
           </>}
         </div>);
   const sendForfeit = async (kind: 'forfeit' | 'repick') => {
@@ -1734,7 +1735,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   fireLinkWithRef.current = fireLinkWith;
   const skillMarker = (id: string, side: 'ally' | 'enemy') => {
     const event = orbSkillDisplay(skillVisuals, id, side);
-    return event ? <span className={styles.skillFeedback} data-testid="match3-skill-event" data-source={event.sourceId} data-source-side={event.sourceSide} data-target={event.targetId} data-target-side={event.targetSide} data-actual-damage={event.displayDamage} title={event.effects.map(e => e.detail).join('；')}>{getSkill(event.skillId)?.name}{event.displayDamage > 0 ? ` −${event.displayDamage}` : ''}</span> : null;
+    return event ? <span className={styles.skillFeedback} data-testid="match3-skill-event" data-source={event.sourceId} data-source-side={event.sourceSide} data-target={event.targetId} data-target-side={event.targetSide} data-actual-damage={event.displayDamage} title={event.effects.map(e => e.detail).join('；')}>{event.displayDamage > 0 ? `−${event.displayDamage}` : ''}</span> : null;
   };
   const drag = useDragChain(board, !busy && !over, release, cfg.diagonal, magic, rigEnabled, false);
   const pct = (a: number, b: number) => `${Math.max(0, Math.min(100, Math.round((a / b) * 100)))}%`;
@@ -1742,13 +1743,13 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   useOrbDiagnostics(over ? 'ended' : falling.size ? 'fall' : flash.size ? 'clear' : matchFrame ? 'match' : awaitingTurn ? 'request' : busy ? 'battle' : 'idle', busy);
   const actions = (
 <div className={styles.actionBar} role="toolbar" aria-label="連線攻擊" data-testid="match3-actionbar">
-        <button type="button" className={`${linkMode ? styles.on : ''} ${pulse ? styles.pulse : ''}`} data-testid="match3-link-mode" aria-pressed={linkMode} onClick={() => { setLinkMode(!linkMode); if (linkMode) setLink([]); }}>{linkMode ? '連線模式：開' : '連線模式'}{rigEnabled && <small data-testid="match3-link-mode-hint">{linkMode ? '點卡＝加入連線' : '點滿能量卡＝能量技'}</small>}</button>
-        <button type="button" onClick={() => setLink([])} disabled={!link.length}>清除連線</button>
-        <button type="button" className={styles.fire} aria-disabled={!linkMode || !!problem || !!over} onClick={() => { if (!linkMode) { setLog(`先按左下「連線模式」，再點 ${LINK_MIN_CARDS} 張以上、每張至少 ${LINK_ENERGY_COST} 能量的卡。`); setPulse(true); later(() => setPulse(false), 1600); return; } if (problem || over) { setLog(fireSub); return; } fireLink(); }} data-testid="match3-link-fire">發動連線攻擊<small>{fireSub}</small></button>
+        <button type="button" className={`${linkMode ? styles.on : ''} ${pulse ? styles.pulse : ''}`} data-testid="match3-link-mode" aria-pressed={linkMode} aria-label={linkMode ? '連線模式：開' : '連線模式'} onClick={() => { setLinkMode(!linkMode); if (linkMode) setLink([]); }}><BattleHudIcon name="cards" /><span className={styles.srOnly}>{linkMode ? '連線模式：開' : '連線模式'}</span>{rigEnabled && <small className={styles.srOnly} data-testid="match3-link-mode-hint">{linkMode ? '點卡＝加入連線' : '點滿能量卡＝能量技'}</small>}</button>
+        <button type="button" onClick={() => setLink([])} disabled={!link.length} aria-label="清除連線"><BattleHudIcon name="cancel" /></button>
+        <button type="button" className={styles.fire} aria-disabled={!linkMode || !!problem || !!over} onClick={() => { if (!linkMode) { setLog(`先按左下「連線模式」，再點 ${LINK_MIN_CARDS} 張以上、每張至少 ${LINK_ENERGY_COST} 能量的卡。`); setPulse(true); later(() => setPulse(false), 1600); return; } if (problem || over) { setLog(fireSub); return; } fireLink(); }} data-testid="match3-link-fire" aria-label="發動連線攻擊"><BattleHudIcon name="next" /><small className={styles.srOnly}>{fireSub}</small></button>
       </div>
   );
 
-  if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert">暫時無法確認本局勝負，尚未發放獎勵。<button type="button" onClick={onRepick}>返回我的卡片</button></section>;
+  if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert" aria-label="暫時無法確認本局勝負，尚未發放獎勵。"><button type="button" onClick={onRepick} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button></section>;
   return (
     <section ref={root} className={styles.wrap} onContextMenu={e => e.preventDefault()} data-revive-critical={revivePlay?.phase === 'down' ? 'true' : undefined} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={board.length}>
       {orbFocus && <div key={orbFocus.key} className={styles.orbAttackFocus} data-testid="orb-attack-focus" data-target-id={orbFocus.presentation.targetId} aria-hidden="true">{orbFocus.presentation.groups.map(group=><div className={styles.orbAttackFocusItem} key={group.attackerId} data-source-id={group.attackerId} data-element={group.element} data-damage={group.amount}><ElementTreasureOrb element={getProductOrbFromBrand(group.element.toLowerCase() as 'space'|'air'|'water'|'fire'|'earth')} released preview animated={false} visualScale={0.8}/></div>)}</div>}
@@ -1759,24 +1760,24 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         </defs>
       </svg>}
       <header className={styles.head}>
-        {rigEnabled && <Link href="/" className={styles.homeLink} data-testid="match3-home">回到首頁</Link>}
+        {rigEnabled && <Link href="/" className={styles.homeLink} data-testid="match3-home" aria-label="回到首頁"><BattleHudIcon name="home" /></Link>}
         {forfeitBarFor('head')}
-        {rigEnabled && onRepick && <div className={`${styles.repick} ${styles.repickTop}`}><button type="button" data-testid="open-picker" disabled={busy || campaignAwaiting} onClick={onRepick}>{campaignEnabled ? '我的卡片' : '重新選卡'}</button></div>}
+        {rigEnabled && onRepick && <div className={`${styles.repick} ${styles.repickTop}`}><button type="button" data-testid="open-picker" disabled={busy || campaignAwaiting} onClick={onRepick} aria-label={campaignEnabled ? '我的卡片' : '重新選卡'}><><BattleHudIcon name="cards" /><span className={styles.srOnly}>{campaignEnabled ? '我的卡片' : '重新選卡'}</span></></button></div>}
         <div className={rigEnabled ? styles.srOnly : styles.headText}>
           <div className={styles.kicker} data-testid="match3-badge">{cfg.badge}</div>
           <h1 className={styles.title} data-testid="match3-title">{cfg.title}<small className={styles.subtitle}>｜{cfg.subtitle}</small></h1>
         </div>
-        {!rigEnabled && <button type="button" className={styles.mute} aria-pressed={muted} aria-label={muted ? '開啟音效' : '靜音'} onClick={() => { audio.current?.setMuted(!muted); setMuted(!muted); if (muted) audio.current?.unlock(); }}>{muted ? '🔇' : '🔊'}</button>}
-        <div className={styles.round} data-testid={rigEnabled ? 'match3-attack-threshold' : 'match3-round'}>{rigEnabled ? treasurePractice ? <select aria-label="試玩隊伍" value={treasurePractice.scenario ?? 'WATER:5'} onChange={e=>{const [element,copies]=e.target.value.split(':');window.location.href='/beast-game/treasure-preview?element='+element+'&copies='+copies;}} style={{maxWidth:130,height:20,minHeight:20,padding:0,fontSize:11,color:'inherit',background:'#16151b',border:0}}>{treasurePractice.scenarioLabel && <option value={treasurePractice.scenario ?? ''}>{treasurePractice.scenarioLabel}</option>}{(['WATER','SPACE','AIR','FIRE','EARTH'] as BeastElement[]).flatMap(el=>[5,2].map(n=><option key={el+n} value={el+':'+n}>{MATCH3_ORB_LABEL[el]}系{n}隻 · 試玩</option>))}</select> : `第 ${stage.wins + 1} 關 · ${stage.minChain}顆可攻擊` : `回合 ${moves + 1}`}</div>
+        {!rigEnabled && <button type="button" className={styles.mute} aria-pressed={muted} aria-label={muted ? '開啟音效' : '靜音'} onClick={() => { audio.current?.setMuted(!muted); setMuted(!muted); if (muted) audio.current?.unlock(); }}><BattleHudIcon name={muted ? 'mute' : 'unmute'} /></button>}
+        <div className={styles.round} data-testid={rigEnabled ? 'match3-attack-threshold' : 'match3-round'}>{rigEnabled ? treasurePractice ? <select aria-label="試玩隊伍" value={treasurePractice.scenario ?? 'WATER:5'} onChange={e=>{const [element,copies]=e.target.value.split(':');window.location.href='/beast-game/treasure-preview?element='+element+'&copies='+copies;}} style={{maxWidth:130,height:20,minHeight:20,padding:0,fontSize:11,color:'inherit',background:'#16151b',border:0}}>{treasurePractice.scenarioLabel && <option value={treasurePractice.scenario ?? ''}>{treasurePractice.scenario ?? ''}</option>}{(['WATER','SPACE','AIR','FIRE','EARTH'] as BeastElement[]).flatMap(el=>[5,2].map(n=><option key={el+n} value={el+':'+n}>{n}</option>))}</select> : <span aria-label={`第 ${stage.wins + 1} 關，${stage.minChain} 顆可攻擊`}>{stage.wins + 1}:{stage.minChain}</span> : <span aria-label={`回合 ${moves + 1}`}>{moves + 1}</span>}</div>
         {rigEnabled && <span className={styles.srOnly} data-testid="match3-round">{stage.label}·{moves + 1}回合</span>}
-        {rigEnabled && <button type="button" className={`${styles.helpBtn} ${styles.helpTop}`} aria-expanded={help} onClick={() => setHelp(!help)}>玩法與操作</button>}
+        {rigEnabled && <button type="button" className={`${styles.helpBtn} ${styles.helpTop}`} aria-expanded={help} aria-label="玩法與操作" data-testid="match3-help" onClick={() => setHelp(!help)}><BattleHudIcon name="help" /></button>}
       </header>
       {/* 2026-11-30：橫向改為可玩的左右分欄（data-landscape-play），不再用全螢幕轉向提示擋住戰局。 */}
       {cfg.id === 'hard45' && <div className={styles.turnFeedback} data-testid="match3-turn-feedback">
         <span role="status" aria-live="polite" data-testid="match3-input-status">{over?'本局已結束':awaitingTurn?'連線已送出・正在處理':busy?'戰鬥演出中':dragging?'放手完成連線':ti<0?'等待對手入場':'可以連線'}</span>
-        {moves > 0 && <span data-testid="match3-visible-damage">本步傷害 <b>{lastDmg}</b></span>}
+        {moves > 0 && <span data-testid="match3-visible-damage" aria-label={`本步傷害 ${lastDmg}`}><b>{lastDmg}</b></span>}
       </div>}
-      {rigEnabled && attackCaption && <div className={styles.attackCaption} data-testid="match3-attack-caption" data-hint={attackCaption.hint?'true':'false'} data-side={attackCaption.side}><strong>{attackCaption.hint ? '操作提示' : attackCaption.side === 'enemy' ? '敵方出手' : '我方出手'}</strong> {attackCaption.text}</div>}
+      {rigEnabled && attackCaption && <div className={styles.attackCaption} data-testid="match3-attack-caption" data-hint={attackCaption.hint?'true':'false'} data-side={attackCaption.side}><span className={styles.srOnly}><strong>{attackCaption.hint ? '操作提示' : attackCaption.side === 'enemy' ? '敵方出手' : '我方出手'}</strong> {attackCaption.text}</span></div>}
       {rigEnabled && help && intro && <div className={styles.quickIntro} data-testid="match3-quick-intro" role="status">上下、左右、左斜、右斜都可以，只要3顆相同寶珠連成一線即可；本關合計 {stage.minChain} 顆以上才具有攻擊效果，連得越多，威力越強。<button type="button" onClick={() => setIntro(false)} aria-label="收起操作提示">×</button></div>}
       <OrbElementAttack flights={outgoing} side="ally" refinedLightning={cfg.id === 'hard45'} />
       <OrbElementAttack flights={counterVisuals.map((h,i)=>({...h,id:`counter:${i}`,sourceId:h.enemyId,sourceName:foes.find(f=>f.id===h.enemyId)?.name,targetName:team.find(u=>u.id===h.targetId)?.name,amount:h.actualDamage}))} side="enemy" />
@@ -1823,7 +1824,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         ))}
       </div>
       <DragHintLine store={drag.store} board={board} magic={magic} rigEnabled={rigEnabled} minChain={rigEnabled ? stage.minChain : 3} fallback={shortMsg || (cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊')} />
-      {!rigEnabled && <button type="button" className={styles.helpBtn} aria-expanded={help} onClick={() => setHelp(!help)}>玩法說明</button>}
+      {!rigEnabled && <button type="button" className={styles.helpBtn} aria-expanded={help} aria-label="玩法說明" onClick={() => setHelp(!help)}><BattleHudIcon name="help" /></button>}
       {help && (rigEnabled ? <div className={styles.help}>
         <p>拖過相鄰同色珠，至少3格；本關合計 {stage.minChain} 顆可攻擊。可斜連，不可跳格或重疊。</p>
         <p>4顆起留數字，7顆起變盾牌。連入同色盾牌可清除同色珠；掉落連鎖也有效。</p>
@@ -1853,7 +1854,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         {forfeitBarFor('board')}
         {banner && (banner.visual
           ? <div className={`${styles.chainEffect} ${banner.kind === 'skill' ? styles.chainCharged : ''} ${banner.kind === 'counter' ? styles.chainCounter : ''}`} data-testid="match3-chain-effect" role="status"><span className={styles.srOnly}>{banner.text}</span><span aria-hidden="true" className={styles.chainRing} /><span aria-hidden="true" className={styles.chainCore} /></div>
-          : <div className={`${styles.banner} ${styles['b_' + banner.kind]}`} data-testid="match3-banner" role="status">{banner.text}</div>)}
+          : <div className={`${styles.banner} ${styles['b_' + banner.kind]}`} data-testid="match3-banner" role="status" aria-label={banner.text}><span className={styles.srOnly}>{banner.text}</span></div>)}
       </div>
       {!rigEnabled && <div className={styles.legend} aria-hidden="true">{MATCH3_ORB_ELEMENTS.map((e) => <span key={e}><i style={{ background: ORB_COLOR[e] }} />{MATCH3_ORB_LABEL[e]}</span>)}</div>}
 
@@ -1876,7 +1877,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
               style={{ ['--ec' as string]: ORB_COLOR[u.element], ...(gfFusion ? { ['--gf' as string]: ORB_COLOR[gfFusion.element] } : {}) }}>
               {rigEnabled && skillMarker(u.id, 'ally')}
               {revivePlay && (() => { const m = revivePlay.ev.members.find(x => x.id === u.id); return m ? <ReviveCardFx key={revivePlay.key + ':' + revivePlay.phase} member={m} phase={revivePlay.phase} /> : null; })()}
-              {cfg.id === 'hard45' && lastHealing.filter(h=>h.id===u.id&&h.actual>0).map(h=><span key={h.id} className={styles.healReceipt} data-testid="match3-heal-receipt" data-target-id={h.id} data-actual-heal={h.actual} aria-label={u.name+'本步實際回復'+h.actual+'生命'}>♥ +{h.actual}</span>)}
+              {cfg.id === 'hard45' && lastHealing.filter(h=>h.id===u.id&&h.actual>0).map(h=><span key={h.id} className={styles.healReceipt} data-testid="match3-heal-receipt" data-target-id={h.id} data-actual-heal={h.actual} aria-label={u.name+'本步實際回復'+h.actual+'生命'}>+{h.actual}</span>)}
               {rigEnabled && !!u.skillRuntime?.stunnedTurns && <span className={styles.srOnly} data-testid="match3-ally-stun">暫時受控</span>}
               {rigEnabled && counterVisuals.filter(h => h.targetId === u.id).map((h, i) => {
                 const src = foes.find(en => en.id === h.enemyId);
@@ -1895,10 +1896,10 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
                 <div className={styles.energy} data-ready-orb={energyReady && !rigEnabled ? 'true' : undefined} role="progressbar" aria-label={energyReady ? '能量已滿，點擊寶珠或神獸發動攻擊' : '攻擊能量'} aria-valuemin={0} aria-valuemax={ENERGY_MAX} aria-valuenow={u.energy}>{energyReady && !rigEnabled ? <span className={styles.readyEnergyOrb} data-testid="match3-ready-energy-orb"><ElementTreasureOrb element={getProductOrbFromBrand(u.element.toLowerCase() as 'space' | 'air' | 'water' | 'fire' | 'earth')} released preview animated={false} visualScale={0.8} /></span> : <span style={{ width: pct(u.energy, ENERGY_MAX) }} />}</div>
                 </div>
                 <div className={styles.allyMeta}>{down ? '已倒下' : `${MATCH3_ORB_LABEL[u.element]}${dup ? (lead ? '・主攻' : '・輔助') : ''} ${u.energy}`}</div>
-                {rigEnabled && <span className={styles.compactEnergy} aria-hidden="true">氣 {u.energy}</span>}
+                {rigEnabled && <span className={styles.compactEnergy} aria-hidden="true">{u.energy}</span>}
               </button>
               {rigEnabled && !down && (cfg.id === 'hard45' && lastAllyBig && root.current ? createPortal(<button type="button" className={styles.manualEnergyOrb} data-solo-energy="true" data-testid="match3-ready-energy-orb" data-source-id={u.id} disabled={!energyReady} aria-label={`${u.name}能量寶珠，${busy ? '演出中' : over ? '本局已結束' : !full ? '能量未滿' : !fighterCanAct(u) ? '暫時受控' : '能量已滿，點擊攻擊'}`} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); void unleash(u); }}><ElementTreasureOrb element={getProductOrbFromBrand(u.element.toLowerCase() as 'space' | 'air' | 'water' | 'fire' | 'earth')} released preview animated={false} visualScale={0.8} /></button>, root.current) : full ? <button type="button" className={styles.manualEnergyOrb} data-testid="match3-ready-energy-orb" data-source-id={u.id} disabled={!energyReady} aria-label={`${u.name}能量寶珠，${busy ? '演出中' : over ? '本局已結束' : !fighterCanAct(u) ? '暫時受控' : '能量已滿，點擊攻擊'}`} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); void unleash(u); }}><ElementTreasureOrb element={getProductOrbFromBrand(u.element.toLowerCase() as 'space' | 'air' | 'water' | 'fire' | 'earth')} released preview animated={false} visualScale={0.8} /></button> : null)}
-              {!rigEnabled && full && !linkMode && <button type="button" className={`${styles.skill} ${rigEnabled && u.skillRuntime?.shield ? styles.skillWithShield : ''}`} data-testid="match3-skill" disabled={rigEnabled && !fighterCanAct(u)} onPointerDown={(e) => e.stopPropagation()} onClick={() => unleash(u)}>{rigEnabled ? (fighterCanAct(u) ? '能量攻擊' : '暫時受控') : '技能'}{rigEnabled && !!u.skillRuntime?.shield && <span className={styles.skillShieldLine} data-testid="match3-ally-shield">盾 {u.skillRuntime.shield}</span>}</button>}
+              {!rigEnabled && full && !linkMode && <button type="button" className={`${styles.skill} ${rigEnabled && u.skillRuntime?.shield ? styles.skillWithShield : ''}`} data-testid="match3-skill" disabled={rigEnabled && !fighterCanAct(u)} onPointerDown={(e) => e.stopPropagation()} onClick={() => unleash(u)} aria-label={rigEnabled ? (fighterCanAct(u) ? '能量攻擊' : '暫時受控') : '技能'}><BattleHudIcon name="next" />{rigEnabled && !!u.skillRuntime?.shield && <span className={styles.skillShieldLine} data-testid="match3-ally-shield">{u.skillRuntime.shield}</span>}</button>}
             </div>
           );
         })}
@@ -1907,7 +1908,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       {orbDrops && <OrbDropAnimation drops={orbDrops.drops} catches={orbDrops.catches} onSound={cue} tally={orbDrops.tally} onCredit={drop => { creditPending.current = saturatingAdd(creditPending.current, drop.weight ?? 1).value; if (!creditTimer.current) creditTimer.current = setTimeout(flushCredit, 350); const reward=drop.reward; if(reward)setTreasures(items=>items.map(x=>x.ownerId===drop.ownerId && x.element===reward.element && x.variant===reward.variant && reward.count>x.count ? {...x,count:reward.count} : x)); }} onDone={() => { const finish=finishOrbDrops.current; finishOrbDrops.current=null; const exactCredited = orbDrops.tally ? orbDrops.tally.perSlot.reduce((n, r) => saturatingAdd(n, r.count).value, 0) : null; if (creditTimer.current) { clearTimeout(creditTimer.current); creditTimer.current = null; } creditPending.current = 0; if (exactCredited !== null) setDropScore(sc => ({ ...sc, chainCredited: exactCredited })); setOrbDrops(null); finish?.(); }}/>}
       {rigEnabled && !mobileActionless && actions}
       {treasureFlights.map(flight => <TreasureAnimation key={flight.effect.id} flight={flight}/>)}
-      {!rigEnabled && onRepick && <div className={styles.repick}><button type="button" data-testid="open-picker" onClick={onRepick}>重新選卡</button></div>}
+      {!rigEnabled && onRepick && <div className={styles.repick}><button type="button" data-testid="open-picker" onClick={onRepick} aria-label="重新選卡"><BattleHudIcon name="cards" /></button></div>}
 
       {!rigEnabled && !mobileActionless && actions}
 
@@ -1915,7 +1916,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         <div className={styles.result} role="dialog" aria-label="對戰結果" data-testid="match3-result" data-result={over}>
           <BattleResultBanner outcome={over === 'win' ? 'win' : 'lose'} emblem="crest" subtitle={over === 'win' ? '你贏了！' : '敵方守住了，這一局沒有贏。'} />
           {/* A9：摘要句放在勝負橫幅正下方、戰利品卡上方，矮視窗／手機首勝多一顆「拿去強化」時也不會被底部按鈕列蓋住。 */}
-          <p className={styles.resultSummary}>{over === 'win' ? `共 ${moves} 步擊退敵方 ${foes.length} 隻神獸，總傷害 ${totalDmg ?? '暫時無法取得'}。` : '再來一局，換個打法試試。'}</p>
+          <p className={styles.resultSummary} aria-label={over === 'win' ? `共 ${moves} 步擊退敵方 ${foes.length} 隻神獸，總傷害 ${totalDmg ?? 0}。` : '再來一局'}>{over === 'win' ? `${moves}/${foes.length}/${totalDmg ?? 0}` : null}</p>
           {/* 戰利品緊接在勝負橫幅（與一行摘要）下面：贏了一眼就看到獲得什麼；保存成功才顯示已獲得（見 BattleRewardReveal） */}
           {campaignEnabled && over === 'win' && (
             <BattleRewardReveal
@@ -1928,13 +1929,13 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
               viewDisabled={busy}
             />
           )}
-          {progressSaveFailed && <p role="alert">此瀏覽器無法儲存進度，關閉頁面後可能遺失。</p>}
+          {progressSaveFailed && <p role="alert" aria-label="此瀏覽器無法儲存進度，關閉頁面後可能遺失。" className={styles.srOnly}>此瀏覽器無法儲存進度，關閉頁面後可能遺失。</p>}
           {/* 下一步：主按鈕金色＋次要「查看我的卡片」並排在底部固定列，任何寬度都看得到、不會被擠出或裁切。 */}
           <div className={styles.resultFooter} data-testid="match3-result-actions">
             {/* 食物鏈：贏到的卡可以順著線拿去強化——直接開四大神獸強化頁（網址帶來源與這張卡，只提示那一堆、不自動放入），仍要按強化才送出（9A；2026-11-20 統一強化流程）。A9：併入底部按鈕列，不再單獨一列把摘要擠到按鈕列後面。 */}
-            {campaignEnabled && over === 'win' && wonCard && onRepick && init.owner === 'self' && (() => { const feed = feedShortcutFor(wonCard.id); return feed ? <a className={`${styles.again} ${styles.resultSecondary} ${styles.resultFeed}`} data-testid="match3-feed-shortcut" data-feed-target={feed.targetCardId} href={enhanceHref('orb', wonCard.id)} aria-disabled={busy || undefined} onClick={e => { if (busy) e.preventDefault(); }} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}><span>拿去強化</span>〈{feed.targetName}〉</a> : null; })()}
-            {campaignEnabled && over === 'win' && wonCard && onRepick && <button type="button" className={`${styles.again} ${styles.resultSecondary}`} data-testid="match3-view-cards" disabled={busy} onClick={onRepick}>查看我的卡片</button>}
-            <button type="button" className={`${styles.again} ${styles.nextPrimary}`} data-testid="match3-next" disabled={busy || campaignAwaiting} onClick={restart}>{rigEnabled ? (over === 'win' ? (campaignAwaiting ? (savingReward ? '正在保存獎勵…' : '獎勵保存後才能前進') : '挑戰下一關 →') : '原難度重試') : '再來一局'}</button>
+            {campaignEnabled && over === 'win' && wonCard && onRepick && init.owner === 'self' && (() => { const feed = feedShortcutFor(wonCard.id); return feed ? <a className={`${styles.again} ${styles.resultSecondary} ${styles.resultFeed}`} data-testid="match3-feed-shortcut" data-feed-target={feed.targetCardId} href={enhanceHref('orb', wonCard.id)} aria-disabled={busy || undefined} onClick={e => { if (busy) e.preventDefault(); }} aria-label={`拿去強化 ${feed.targetName}`} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}><BattleHudIcon name="enhance" /><span className={styles.srOnly}>拿去強化 {feed.targetName}</span></a> : null; })()}
+            {campaignEnabled && over === 'win' && wonCard && onRepick && <button type="button" className={`${styles.again} ${styles.resultSecondary}`} data-testid="match3-view-cards" disabled={busy} onClick={onRepick} aria-label="查看我的卡片"><BattleHudIcon name="cards" /></button>}
+            <button type="button" className={`${styles.again} ${styles.nextPrimary}`} data-testid="match3-next" disabled={busy || campaignAwaiting} onClick={restart} aria-label={rigEnabled ? (over === 'win' ? (campaignAwaiting ? (savingReward ? '正在保存獎勵…' : '獎勵保存後才能前進') : '挑戰下一關') : '原難度重試') : '再來一局'}><BattleHudIcon name={over === 'win' && !campaignAwaiting ? 'next' : 'retry'} /></button>
           </div>
         </div>
       )}

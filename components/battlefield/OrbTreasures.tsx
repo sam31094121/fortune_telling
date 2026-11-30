@@ -54,8 +54,8 @@ export function TreasureAnimation({ flight }: { flight: TreasureFlight | null })
       {e.role === 'drain' && <><i/><i/><i/></>}
       {e.role === 'burst' && <><i/><i/></>}
       {e.role === 'guard' && <><i/><i/></>}
-      {!intent && <span>{e.damage > 0 ? `−${e.damage}` : e.hits.some(h => h.shieldAbsorbed > 0) ? '護盾吸收' : '未造成傷害'}</span>}
-      {kelu && chain >= 2 && <b className={styles.combo} data-testid="kelu-combo">連擊 ×{chain}</b>}
+      {!intent && <span>{e.damage > 0 ? `−${e.damage}` : e.hits.some(h => h.shieldAbsorbed > 0) ? '' : ''}</span>}
+      {kelu && chain >= 2 && <b className={styles.combo} data-testid="kelu-combo" aria-label={`連擊 ${chain}`}>×{chain}</b>}
     </div>
   </div>;
 }

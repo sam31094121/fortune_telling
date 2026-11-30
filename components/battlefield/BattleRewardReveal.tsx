@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import styles from './BattleRewardReveal.module.css';
+import BattleHudIcon from './BattleHudIcon';
 
 /**
  * 勝利後的「戰利品揭曉」：緊接在勝利橫幅下面，一屏就看到獲得什麼。
@@ -55,12 +56,12 @@ export default function BattleRewardReveal({ status, card, message, onRetry, onV
             <div className={styles.sealedWrap} aria-hidden="true"><div className={styles.sealed}><span>☯</span></div></div>
             <div className={styles.pedestal} aria-hidden="true" />
           </div>
-          <p className={styles.message}>{status === 'saving' ? message : '封印解除中…'}</p>
+          <p className={styles.message} aria-label={status === 'saving' ? message : '封印解除中…'}><span className={styles.srOnly}>{status === 'saving' ? message : '封印解除中…'}</span></p>
         </>
       ) : status === 'saving' ? (
         <>
           <div className={styles.placeholder} aria-hidden="true"><span>?</span></div>
-          <p className={styles.message}>{message}</p>
+          <p className={styles.message} aria-label={message}><span className={styles.srOnly}>{message}</span></p>
         </>
       ) : status === 'saved' ? (
         <>
@@ -81,15 +82,15 @@ export default function BattleRewardReveal({ status, card, message, onRetry, onV
               <div className={styles.pedestal} aria-hidden="true" />
             </div>
           ) : <div className={styles.cardWrap} data-reward-card>{card}</div>}
-          <p className={styles.message}>{message}</p>
+          <p className={styles.message} aria-label={message}><span className={styles.srOnly}>{message}</span></p>
           {onViewCards ? (
-            <button type="button" className={styles.button} disabled={viewDisabled} onClick={onViewCards}>查看我的卡片</button>
+            <button type="button" className={styles.button} disabled={viewDisabled} onClick={onViewCards} aria-label="查看我的卡片"><BattleHudIcon name="cards" /></button>
           ) : null}
         </>
       ) : (
         <>
-          <p className={styles.error} role="alert">{message}</p>
-          {onRetry ? <button type="button" className={styles.button} onClick={onRetry}>重試保存獎勵</button> : null}
+          <p className={styles.error} role="alert" aria-label={message}><span className={styles.srOnly}>{message}</span></p>
+          {onRetry ? <button type="button" className={styles.button} onClick={onRetry} aria-label="重試保存獎勵"><BattleHudIcon name="retry" /></button> : null}
         </>
       )}
     </section>

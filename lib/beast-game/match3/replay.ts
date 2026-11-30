@@ -22,7 +22,7 @@ export function buildOrbReplay(board: Board, magic: MagicGrid, path: readonly Ce
       const paths = index ? runs.filter(run => run.element === group.element && run.cells.every(p => cells.has(key(p)))).map(run => run.cells)
         : !result.shieldFusion && !result.magicTriggered.some(t => t.chain === 1 && t.power >= 7) ? [path.map(p => ({ ...p }))] : [];
       return { element: group.element, count: group.size, cells: group.cells, paths, retained,
-        label: `${group.size} 顆`, description: `${MATCH3_ORB_LABEL[group.element]} ${group.size} 顆${retained.length ? `，保留 ${retained.length} 顆${step.rewards?.some(reward => reward.element === group.element && reward.power >= 7) ? '盾牌' : '數字珠'}` : ''}` };
+        label: `${group.size}`, description: `${MATCH3_ORB_LABEL[group.element]} ${group.size} 顆${retained.length ? `，保留 ${retained.length} 顆${step.rewards?.some(reward => reward.element === group.element && reward.power >= 7) ? '盾牌' : '數字珠'}` : ''}` };
     });
     return { ...step, boardBefore: before, magicBefore, emptyBefore, matches: groups,
       kind: index >= result.steps.length ? 'shuffle' as const : groups.length ? 'match' as const : 'refill' as const };

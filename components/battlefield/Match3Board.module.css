@@ -1729,3 +1729,90 @@ section.wrap { touch-action: manipulation !important; }
 .forfeitBar[data-place="board"] { left: auto; right: 0; top: auto; bottom: calc(100% + 17px); }
 @media (min-width: 641px) { .forfeitBar[data-place="board"] { display: none; } }
 @media (max-width: 640px) { .forfeitBar[data-place="head"] { display: none; } }
+
+/* ── R4（2026-12-01）：戰鬥畫面只留阿拉伯數字；復活籌碼移離隊伍中央；修棋盤與隊伍外框重疊。認輸／重選位置沿用 main 裝置門檻（手機空帶右側、≥641 頂列）。 */
+.wrap :global(svg.hudIcon) { display: block; width: 18px; height: 18px; }
+.wrap .head .homeLink, .wrap .head .helpTop, .wrap .head .repickTop button, .wrap .forfeitBtn, .wrap .again, .wrap .skill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0;
+}
+.forfeitAsk { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+
+/* 復活次數掛在隊伍上方內距，不再對到整頁或蓋住中間卡。 */
+.wrap[data-mode] .team { position: relative; }
+
+/* 直向：隊伍 padding-top 從 44 收成 26，讓棋盤 preview translate 後的外框不再量到與隊伍重疊（珠與卡視覺間距維持）。 */
+.wrap[data-mode="hard45"] .team[data-team-count]:not([data-team-count="1"]):not([data-last-ally="true"]) {
+  padding-top: 26px;
+}
+
+/* 戰鬥畫面可見層：說明、提示、名稱、狀態句全部收進讀屏，只留數字與圖示。 */
+.wrap[data-mode] .help,
+.wrap[data-mode] .elementRules,
+.wrap[data-mode] .quickIntro,
+.wrap[data-mode] .legend,
+.wrap[data-mode] .log,
+.wrap[data-mode] .supportResult,
+.wrap[data-mode] .foeName,
+.wrap[data-mode] .foeHp,
+.wrap[data-mode] .allyHp,
+.wrap[data-mode] .allyMeta,
+.wrap[data-mode] .secHead,
+.wrap[data-mode] .sub,
+.wrap[data-mode] .skillFeedback,
+.wrap[data-mode] [data-testid="match3-input-status"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+.wrap[data-mode] .result [data-battle-result-banner] > strong,
+.wrap[data-mode] .result [data-battle-result-banner] > span {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* R4：中階卡面若仍走 BeastCardFace，隱藏名字／五行／技能文句，只留數字；合體印只留加成數字。 */
+.wrap[data-mode] .allyCard :global([class*="fv1Name"]),
+.wrap[data-mode] .allyCard :global([class*="fv1Stage"]),
+.wrap[data-mode] .allyCard :global([class*="fv1SkillName"]),
+.wrap[data-mode] .allyCard :global([class*="fv1Text"]),
+.wrap[data-mode] .allyCard :global([class*="fv1Rel"]),
+.wrap[data-mode] .allyCard :global([class*="fv1Foot"]),
+.wrap[data-mode] .allyCard :global([class*="fv1Wx"]),
+.wrap[data-mode] .allyCard :global([class*="stdOwned"]),
+.wrap[data-mode] .allyCard :global([class*="fv1Hp"] small),
+.wrap[data-mode] .allyCard :global([class*="fv1Dmg"] small),
+.wrap[data-mode] .result :global([class*="fv1Name"]),
+.wrap[data-mode] .result :global([class*="fv1Stage"]),
+.wrap[data-mode] .result :global([class*="fv1SkillName"]),
+.wrap[data-mode] .result :global([class*="fv1Text"]),
+.wrap[data-mode] .result :global([class*="fv1Rel"]),
+.wrap[data-mode] .result :global([class*="fv1Foot"]),
+.wrap[data-mode] .result :global([class*="fv1Wx"]),
+.wrap[data-mode] .result :global([class*="stdOwned"]),
+.wrap[data-mode] .result :global([class*="fv1Hp"] small),
+.wrap[data-mode] .result :global([class*="fv1Dmg"] small) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

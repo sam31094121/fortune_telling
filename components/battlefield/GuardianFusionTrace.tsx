@@ -53,7 +53,7 @@ export default function GuardianFusionTrace({ fx, root, colorOf, label, bonusOf 
           <circle cx={m.x} cy={m.y - m.h * 0.18} r="3.2" style={{ ['--i' as string]: i }} />
         </g>)}
       </svg>
-      <span className={styles.seal} aria-hidden="true" data-seal-fit={fits[fusion.key]?.fit ?? ''} data-has-bonus={(bonusOf?.(fusion.coreId) ?? 0) > 0 ? 'true' : undefined} ref={el => { if (el) seals.current.set(fusion.key, el); else seals.current.delete(fusion.key); }} style={{ left: core.x, top: core.y + (fits[fusion.key]?.dy ?? core.h * GUARDIAN_SEAL_Y), ['--gfit' as string]: fits[fusion.key]?.fit ?? 1, visibility: fits[fusion.key] === undefined ? 'hidden' : undefined }}><b>{fusion.short}</b><i>合體</i>{(bonusOf?.(fusion.coreId) ?? 0) > 0 && <em data-fusion-bonus={bonusOf!(fusion.coreId)}><span>已合體</span> +{bonusOf!(fusion.coreId)}</em>}</span>
+      <span className={styles.seal} aria-hidden="true" data-seal-fit={fits[fusion.key]?.fit ?? ''} data-has-bonus={(bonusOf?.(fusion.coreId) ?? 0) > 0 ? 'true' : undefined} ref={el => { if (el) seals.current.set(fusion.key, el); else seals.current.delete(fusion.key); }} style={{ left: core.x, top: core.y + (fits[fusion.key]?.dy ?? core.h * GUARDIAN_SEAL_Y), ['--gfit' as string]: fits[fusion.key]?.fit ?? 1, visibility: fits[fusion.key] === undefined ? 'hidden' : undefined }} aria-label={`${fusion.short}合體`}><b aria-hidden="true"></b><i aria-hidden="true"></i>{(bonusOf?.(fusion.coreId) ?? 0) > 0 && <em data-fusion-bonus={bonusOf!(fusion.coreId)}>{bonusOf!(fusion.coreId)}</em>}</span>
     </div>)}
   </div>;
 }

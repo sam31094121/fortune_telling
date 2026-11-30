@@ -35,7 +35,7 @@ const end = source.indexOf('\n  );', start) + 5;
 const jsx = source.slice(start, end);
 const js = ts.transpileModule(jsx + '\nglobalThis.out = actions;', { compilerOptions: { target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React } }).outputText;
 function render(over) {
-  const ctx = { React, styles: { actionBar: 'actionBar', on: 'on', pulse: 'pulse', fire: 'fire' }, linkMode: false, pulse: false, link: [], problem: 'tooFew', over: null, fireSub: 'sub', rigEnabled: true, LINK_MIN_CARDS: 2, LINK_ENERGY_COST: 50,
+  const ctx = { React, BattleHudIcon: ({ name }) => React.createElement('svg', { 'data-hud': name, 'aria-hidden': 'true' }), styles: { actionBar: 'actionBar', srOnly: 'srOnly', on: 'on', pulse: 'pulse', fire: 'fire' }, linkMode: false, pulse: false, link: [], problem: 'tooFew', over: null, fireSub: 'sub', rigEnabled: true, LINK_MIN_CARDS: 2, LINK_ENERGY_COST: 50,
     setLinkMode: () => {}, setLink: () => {}, setLog: () => {}, setAttackCaption: () => {}, setPulse: () => {}, later: () => {}, fireLink: () => {}, ...over };
   vm.runInNewContext(js, ctx); return renderToStaticMarkup(ctx.out);
 }

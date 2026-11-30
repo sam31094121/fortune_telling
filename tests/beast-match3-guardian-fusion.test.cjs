@@ -153,7 +153,7 @@ for (const [w, card, seal] of [[360, { w: 66, h: 77 }, { w: 63, h: 20 }], [390, 
 assert.equal(M.guardianSealFit({ w: 200, h: 200 }, { w: 63, h: 18 }), 1, '卡夠大時不縮小');
 // 「已合體 +N」兩行版（只改排版）：bonusOf 判斷原封不動，印標 data-has-bonus，CSS 以 inline-grid 讓第二行單獨一行
 assert(trace.includes("data-has-bonus={(bonusOf?.(fusion.coreId) ?? 0) > 0 ? 'true' : undefined}"), '有加成才切兩行，條件與 bonusOf 顯示條件相同');
-assert(trace.includes('{(bonusOf?.(fusion.coreId) ?? 0) > 0 && <em data-fusion-bonus={bonusOf!(fusion.coreId)}><span>已合體</span> +{bonusOf!(fusion.coreId)}</em>}'), '正式站「已合體 +N」顯示原樣保留');
+assert(trace.includes('{(bonusOf?.(fusion.coreId) ?? 0) > 0 && <em data-fusion-bonus={bonusOf!(fusion.coreId)}>{bonusOf!(fusion.coreId)}</em>}'), '合體加成只留數字 N，中文改由 aria-label');
 assert(/\.seal\[data-has-bonus="true"\] \{ display: inline-grid;/.test(css) && /\.seal\[data-has-bonus="true"\] em \{ grid-column: 1 \/ -1;/.test(css), '第二行獨佔一行');
 // 兩行版位置：貼卡底、上緣盡量高於卡上方招式名；360／390／1280 實測卡＋印（+250，Chromium 量測）每一格都在卡內，第二行 ≥ 9px
 for (const [w, card, seal] of [[360, { w: 66, h: 77 }, { w: 61, h: 31 }], [390, { w: 72, h: 83 }, { w: 61, h: 31 }], [1280, { w: 106, h: 117 }, { w: 61, h: 30 }], ['+5', { w: 66, h: 77 }, { w: 57, h: 31 }]]) {
