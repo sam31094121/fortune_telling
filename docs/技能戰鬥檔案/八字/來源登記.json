@@ -1,5 +1,16 @@
 {
   "version": "1.0.0",
+  "bloodbladeReferenceAdoption": {
+    "version": "WENZHEN_XUEREN_REFERENCE_20261130_V1",
+    "status": "PENDING_POOL",
+    "sourceUrl": "https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html",
+    "monthConventionUrl": "https://www.iwzbz.com/artical/h5book/v5/3_1_100_6.html",
+    "authority": "2026-11-30業主血刃單項現代軟體來源例外；非古籍核定，不泛改其他規則。",
+    "ruleLocation": "八字.json bloodbladeReference；唯一表值由後端讀取",
+    "scope": "節氣月支查四柱地支；未知時柱不查；閏月不另表為通則銜接推論；不進流年或老師話術。",
+    "example": "1987-08-12女08:00：申查辰，只有時柱命中；10:00無辰不命中。月空獨立不互換。",
+    "release": "本機接入；月空與血刃並列呈現業主仍有異議，不提交發布。歷史BLOCKED_SOURCE研究紀錄保留，不代表目前本機狀態。"
+  },
   "updatedAt": "2026-11-17",
   "rule": "八字沿用《易經》來源治理（docs/技能戰鬥檔案/易經/來源治理.md）：交叉比對的來源、權威性的檔案、大數據的來源；狀態由 lib/iching-source-gate.ts 計算，不得手填 VERIFIED。",
   "sources": [
@@ -851,6 +862,7 @@
         "lib/bazi-reuse.ts",
         "lib/bazi-verified-reading.ts",
         "docs/技能戰鬥檔案/八字/八字工程公式.md",
+        "docs/技能戰鬥檔案/八字/特星神煞公式表.md",
         "docs/技能戰鬥檔案/八字/八字後端盤點報告.md"
       ],
       "authority_files": [

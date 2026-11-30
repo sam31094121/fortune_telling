@@ -1,5 +1,17 @@
 {
   "id": "bazi",
+  "bloodbladeReference": {
+    "title": "問真血刃現代軟體參考取法",
+    "version": "WENZHEN_XUEREN_REFERENCE_20261130_V1",
+    "status": "PENDING_POOL",
+    "referenceMethod": true,
+    "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html",
+    "monthConventionUrl": "https://www.iwzbz.com/artical/h5book/v5/3_1_100_6.html",
+    "summary": "以唯一八字引擎的節氣月支查四柱地支；未知時柱不查。閏月不另表是月支契約銜接，不冒稱血刃頁明載。",
+    "table": { "寅": "丑", "卯": "未", "辰": "寅", "巳": "申", "午": "卯", "未": "酉", "申": "辰", "酉": "戌", "戌": "巳", "亥": "亥", "子": "午", "丑": "子" },
+    "scope": "僅本命四柱特星顯示；不加入流年、不作健康事故預測；沒有核定解讀，不新增易經鬼魅阿修羅話術。",
+    "authorization": "2026-11-30業主明確採用指定現代參考版本並啟用血刃，僅本項來源例外；保留非VERIFIED。"
+  },
   "name": "八字命盤",
   "title": "八字命盤技能正式檔（三核心第一層）",
   "version": "1.0.0",
@@ -180,7 +192,7 @@
   "sourceReview": {
     "registry": "docs/技能戰鬥檔案/八字/來源登記.json",
     "section": "researchNotes.bloodbladeMoonVoidReview",
-    "status": "研究紀錄，未啟用新規則；月空仍指定參考、血刃仍停用、旺衰格局五神仍本派方法。",
+    "status": "歷史研究紀錄；血刃本機已依bloodbladeReference單項授權接入，保留PENDING_POOL，發布暫緩。月空及旺衰格局五神不變。",
     "batchReference": "researchNotes.sourceCompletionBatch20261130",
     "topics": [
       {
@@ -219,6 +231,14 @@
         "missing": "透干優先序、會合兼格例外與五神欄位語義的完整採用契約"
       }
     ]
+  },
+  "shenshaFormulaTable": {
+    "file": "docs/技能戰鬥檔案/八字/特星神煞公式表.md",
+    "engine": "lib/dual-chart-iching-shensha.ts",
+    "ruleVersion": "DUAL_SHENSHA_REFERENCE_CHART_V5",
+    "generator": "node scripts/build-shensha-formula-table.cjs",
+    "guard": "npm run test:shensha-formula-table",
+    "note": "由後端實算彙整；本平台指定取法，未通過原典交叉比對者不得宣稱古籍核定"
   },
   "engineeringSpec": {
     "file": "docs/技能戰鬥檔案/八字/八字工程公式.md",

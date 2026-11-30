@@ -1,12 +1,14 @@
 /** Dual-chart-only extension. Consumes the verified core; never recalculates pillars. */
 import registryJson from '../docs/技能戰鬥檔案/八字/來源登記.json';
+import baziSkill from '../docs/技能戰鬥檔案/八字/八字.json';
 import { indexSources, type SourceRegistry } from './iching-source-gate';
 import { evaluateBaziShenShaRule, type BaziShenShaRuleGate, type BaziTraditionalOutputGate } from './bazi-traditional-gate';
 import { buildShenShaCardView } from './dual-chart-iching-shensha-card';
 import { SHENSHA_TEACHER_READINGS } from './iching-shensha-teacher-readings';
 import { BRANCHES, computeShenSha, type BaziPillarModel, type BaziProfessionalResult, type BaziShenShaItem, type Branch, type Stem } from './bazi/engine';
 
-export const DUAL_SHENSHA_VERSION = 'DUAL_SHENSHA_REFERENCE_CHART_V4';
+export const DUAL_SHENSHA_VERSION = 'DUAL_SHENSHA_REFERENCE_CHART_V5';
+const BLOODBLADE = baziSkill.bloodbladeReference;
 const YANGREN: Record<Stem, Branch> = { 甲: '卯', 乙: '辰', 丙: '午', 丁: '未', 戊: '午', 己: '未', 庚: '酉', 辛: '戌', 壬: '子', 癸: '丑' };
 
 // ── 太極紫微易經派取法（本站自家一派，業主定案 2026-09-27）──────────────
@@ -111,7 +113,7 @@ export const DUAL_SHENSHA_RULES: ReadonlyArray<readonly [string, string]> = [
   ['sangmen', '喪門'], ['baihu', '白虎'], ['bingfu', '病符'], ['pima', '披麻'],
   ['suipo', '歲破'], ['yuekong', '月空'], ['jielu', '截路空亡'], ['tianzhuan', '天轉'], ['dizhuan', '地轉'], ['shiling', '十靈'], ['ride', '日德'], ['rigui', '日貴'],
   ['panan', '攀鞍'], ['anlu', '暗祿'], ['jinshenDay', '進神'], ['tuishen', '退神'],
-  ['gonglu', '拱祿'],
+  ['gonglu', '拱祿'], ['xueren', '血刃'],
 ];
 
 /** 八字與紫微四柱逐字核對結果；神煞從這兩張已核對的命盤衍生，不另排四柱。 */
@@ -135,6 +137,13 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     method: { title: '太極紫微易經派取法', edition: '本站自家一派，以業主提供參考命盤核對', ruleVersion: REFERENCE_RULE_VERSION, summary, sourceUrl: '', printedPage: '原典待補' },
   });
   const rules: Record<string, DualShenShaRule> = {
+    xueren: {
+      status: 'PENDING_POOL', ready: coreReady, outputStatus: coreReady ? 'READY' : 'BLOCKED_CORE',
+      reasons: ['業主指定問真現代軟體參考取法；非古籍核定，不代表已通過原典交叉比對'],
+      verificationScope: 'SELECTED_EDITION', comparisons: [], referenceMethod: true,
+      method: { title: BLOODBLADE.title, edition: BLOODBLADE.version, ruleVersion: BLOODBLADE.version,
+        summary: BLOODBLADE.summary, sourceUrl: BLOODBLADE.url, printedPage: '官方網頁參考，非古籍印頁' },
+    },
     ...gate.shenShaRules, yangren: yangrenGate, yuanchen: yuanchenGate,
     taohua: reference('日支三合取咸池，查年月時；不加納音條件。', gate.shenShaRules.taohua?.comparisons),
     waiTaohua: reference('桃花落在時柱，另稱外桃花（牆外桃花）。'),
@@ -229,7 +238,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     const at = (key: Pillar) => { const p = core.pillars[key]; return p === 'UNKNOWN' ? null : p; };
     const push = (id: string, name: string, key: Pillar, rule: string, evidence: string) => {
       if (!raw.some(s => s.id === id && s.evidence.startsWith(`${key.toUpperCase()} `))) {
-        raw.push({ id, name, rule, evidence: `${key.toUpperCase()} ${evidence}`, ruleVersion: REFERENCE_RULE_VERSION });
+        raw.push({ id, name, rule, evidence: `${key.toUpperCase()} ${evidence}`, ruleVersion: id === 'xueren' ? BLOODBLADE.version : REFERENCE_RULE_VERSION });
       }
     };
     /** 在指定柱位找地支等於 target 者。 */
@@ -261,6 +270,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     }
     if (month) {
       const m = month.earthlyBranch;
+      branchHit('xueren', '血刃', BLOODBLADE.table[m] as Branch, pillars, `月支${m}血刃在${BLOODBLADE.table[m]}；問真現代軟體參考取法，查四柱地支，未知時柱不查`);
       stemOrBranchHit('tiandehe', '天德合', TIANDEHE[m], `月支${m}天德合在${TIANDEHE[m]}；四柱皆查`);
       stemOrBranchHit('tiande', '天德', TIANDE[m], `月支${m}天德在${TIANDE[m]}；四柱皆查`);
       stemOrBranchHit('yuede', '月德', YUEDE[m], `月支${m}月德在${YUEDE[m]}；四柱皆查`);
@@ -398,8 +408,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
   });
   // 卡片要顯示的內容在後端一次決定；前端只照印。
   // 未實作項另列，不混入既有判定集或下游命中；未提供不等於未命中。
-  const unavailableRules = [{ id: 'xueren', name: '血刃', status: 'BLOCKED_SOURCE' as const,
-    reason: '取法與適用柱位尚待核對，本次未判定有無；與月空分別處理。' }];
+  const unavailableRules: { id: string; name: string; status: 'BLOCKED_SOURCE'; reason: string }[] = [];
   const card = buildShenShaCardView({ raw, byPillar, coverage, unavailableRules }, coreReady, pillarCheck?.passed === false ? pillarCheck.mismatches : undefined, id => SHENSHA_TEACHER_READINGS[id]?.tone ?? null);
   // 原核心規則（袁本）不動，只作來源對照說明用；本卡的正式輸出以 rules 為準。
   // 來源說明句由後端給，前端只照印（前端禁止生成）。

@@ -382,7 +382,8 @@ console.log('\n【080-17】coverage 65 全量＋使用者畫面零原始名');
   const { DUAL_SHENSHA_RULES } = await import(
     pathToFileURL(path.join(root, 'lib/dual-chart-iching-shensha.ts')).href
   );
-  const coverageRecords = DUAL_SHENSHA_RULES.map(([id, name], index) =>
+  // 血刃只供查表，沒有核定話術，不進阿修羅。
+  const coverageRecords = DUAL_SHENSHA_RULES.filter(([id]) => id !== 'xueren').map(([id, name], index) =>
     record({
       resultId: id,
       ruleId: id,

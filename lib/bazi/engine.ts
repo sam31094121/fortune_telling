@@ -58,7 +58,7 @@ export const BAZI_RULE_SET = Object.freeze({
   luckDirectionRules: { rule: 'YANG_MALE_YIN_FEMALE_FORWARD', note: '陽年男、陰年女順排，其餘逆排' },
   luckStartRules: { rule: 'THREE_DAYS_ONE_YEAR', librarySect: 2, note: '依出生到前後一個節的時間差換算起運' },
   annualRules: { boundary: 'LI_CHUN', note: '流年以立春為界' },
-  shenShaRules: { version: 'DUAL_SHENSHA_REFERENCE_CHART_V4', module: 'lib/dual-chart-iching-shensha.ts', note: '特星神煞為獨立判定模組，輸入同一張已核對四柱' },
+  shenShaRules: { version: 'DUAL_SHENSHA_REFERENCE_CHART_V5', module: 'lib/dual-chart-iching-shensha.ts', note: '特星神煞為獨立判定模組，輸入同一張已核對四柱' },
   solarTermSource: BAZI_SOLAR_TERM_SOURCE,
 } as const);
 

@@ -453,6 +453,7 @@ if(ic.state==='READY'){
   // 導師解盤：每一個神煞都有本派話術（本意→意境→柱位→落地），不嚇人、不下定論。
   for (const [id,name] of DUAL_SHENSHA_RULES) {
     const t=SHENSHA_TEACHER_READINGS[id];
+    if (id === 'xueren') { assert.equal(t, undefined, 'Reference-only bloodblade has no invented teacher reading'); continue; }
     assert.ok(t&&t.essence&&t.imagery&&t.action&&t.theme,`${name} has a complete teacher reading`);
     assert.ok(!Object.values(t).join('').match(/必定|一定會|註定|大凶|血光|死/),`${name} reading avoids fatalistic words`);
   }
@@ -579,6 +580,7 @@ if(ic.state==='READY'){
   assert.ok(onionClaim,'onion psychology is registered');
   for (const [id,name] of DUAL_SHENSHA_RULES) {
     const entry=SHENSHA_ONION[id];
+    if (id === 'xueren') { assert.equal(entry, undefined, 'Reference-only bloodblade has no invented onion reading'); continue; }
     assert.ok(entry&&entry.shell&&entry.heart&&entry.gift,`${name} has shell, heart and gift`);
     assert.ok(!Object.values(entry).map(v=>typeof v==='string'?v:JSON.stringify(v)).join('').match(/症|疾患|障礙|診斷|病/),`${name} onion never diagnoses`);
     if (entry.term) {

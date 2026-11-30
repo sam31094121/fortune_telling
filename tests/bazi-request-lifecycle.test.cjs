@@ -24,6 +24,7 @@ function mount() {
     require(id){
       if(id==='react')return react;
       if(id==='react/jsx-runtime')return {jsx,jsxs:jsx};
+      if(id==='@/components/ZiHourConfirm')return {needsZiConfirm:()=>false,keepZiChoice:(previous,incoming)=>incoming,ZI_HOUR_PENDING_STATUS:'zi-pending',ZiHourSelect:'ZiHourSelect'};
       if(id==='@/components/UnifiedBirthForm')return {UnifiedBirthForm:'BirthForm',HOUR_BRANCH_PENDING:'pending'};
       if(id==='@/components/bazi/customer/BaziCustomerShell')return {BaziCustomerShell:'Result'};
       if(id==='@/components/bazi/customer/BaziCalculationProgress')return {BaziCalculationCeremony:'Ceremony',BaziGateFailed:'GateFailed',runBaziFinalGate:()=>({passed:true,issues:[]}),toBaziProgressView:()=>({})};

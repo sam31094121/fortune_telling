@@ -25,7 +25,11 @@ const { ASURA_WORDINGS } = L('features/ghost-asura/wordings.ts');
 const { APPROVED_BY_RULE_ID } = L('features/ghost-asura/registry.ts');
 const { ASURA_FORBIDDEN_TERMS } = L('lib/asura-display-alias.ts');
 
-const backendIds = DUAL_SHENSHA_RULES.map(([id]) => id);
+const { ASURA_SOURCE_CONTRACT } = L('features/ghost-asura/sourceContract.ts');
+// 只供查表的項目（血刃）沒有核定話術，不列入阿修羅清單；清單本身仍須與後端逐項一致。
+assert.deepEqual([...ASURA_SOURCE_CONTRACT.lookupOnlyIds], ['xueren']);
+const backendIds = DUAL_SHENSHA_RULES.map(([id]) => id).filter((id) => !ASURA_SOURCE_CONTRACT.lookupOnlyIds.includes(id));
+assert.deepEqual([...ASURA_SOURCE_CONTRACT.ruleIds].sort(), [...backendIds].sort(), '阿修羅來源清單必須等於後端可解讀項目');
 const backendNames = new Map(DUAL_SHENSHA_RULES);
 const BAD_WORDS = /必定|一定會|註定|大凶|血光|死/;
 const PLACEHOLDER = /此域暫無可用判讀|尚待確認|待校核/;

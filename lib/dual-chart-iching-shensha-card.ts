@@ -18,7 +18,7 @@ const LABEL: Record<ShenShaCardPillar, string> = { year: '年柱', month: '月�
  */
 export const SHENSHA_INSPECTED_PILLARS: Record<string, ShenShaCardPillar[]> = {
   tianyi: ALL, wenchang: ALL, yima: ALL, jiangxing: ALL, muyu: ALL,
-  tiande: ALL, yuede: ALL, tiandehe: ALL,
+  tiande: ALL, yuede: ALL, tiandehe: ALL, xueren: ALL,
   taohua: ['year', 'month', 'hour'], gejiao: ['year', 'month', 'hour'], ripo: ['year', 'month', 'hour'],
   huagai: ['year', 'month', 'hour'], yangren: ['year', 'month', 'hour'],
   longde: ['month', 'day', 'hour'], tiangou: ['month', 'day', 'hour'], wugui: ['month', 'day', 'hour'],
@@ -55,6 +55,7 @@ export interface ShenShaCardView {
   state: 'received' | 'partial' | 'unavailable';
   notice: string | null;
   unavailableNotice?: string | null;
+  referenceNotice?: string | null;
   /** 卡片底部說明：資料從哪裡衍生、＊代表什麼。 */
   footnote: string | null;
   columns: ShenShaCardColumn[];
@@ -77,10 +78,10 @@ export function buildShenShaCardView(stars: SpecialStarsLike | undefined, coreRe
   const columns = CARD_ORDER.map((key): ShenShaCardColumn => {
     const hits = coreReady ? stars!.byPillar![key]!.map(hit => ({
       id: hit.id, name: hit.name, rule: hit.rule,
-      sourceLabel: hit.source ? `${hit.source.title}，${/^\d/.test(hit.source.printedPage) ? `印頁${hit.source.printedPage}` : hit.source.printedPage}` : '太極紫微易經派取法（原典頁碼待補）',
+      sourceLabel: hit.id === 'xueren' ? '問真血刃現代軟體參考取法（非古籍核定）' : hit.source ? `${hit.source.title}，${/^\d/.test(hit.source.printedPage) ? `印頁${hit.source.printedPage}` : hit.source.printedPage}` : '太極紫微易經派取法（原典頁碼待補）',
       reference: !hit.source,
       tone: toneOf(hit.id),
-      anchor: shenShaItemAnchor(key, hit.id),
+      anchor: hit.id === 'xueren' ? '' : shenShaItemAnchor(key, hit.id),
     })) : [];
     const pendingNames = coreReady ? pendingFor(key) : [];
     const state = hits.length ? 'HIT' : !coreReady || pendingNames.length ? 'PENDING' : 'NONE';
@@ -97,9 +98,11 @@ export function buildShenShaCardView(stars: SpecialStarsLike | undefined, coreRe
       .map(item => `${item.name}（${(SHENSHA_INSPECTED_PILLARS[item.id] ?? ALL).map(p => LABEL[p]).join('、')}）`).join('、')}。`
     : null;
   const hasReference = columns.some(col => col.hits.some(hit => hit.reference));
-  const footnote = coreReady ? `神煞由已核對一致的八字、紫微四柱衍生。${hasReference ? '標＊者依本站太極紫微易經派取法，原典頁碼待補。' : ''}` : null;
+  const hasBloodblade = columns.some(col => col.hits.some(hit => hit.id === 'xueren'));
+  const referenceNotice = hasBloodblade ? '血刃＊採問真現代軟體參考取法，非古籍核定。' : null;
+  const footnote = coreReady ? `神煞由已核對一致的八字、紫微四柱衍生。${hasReference ? `${hasBloodblade ? '其餘' : ''}標＊者依本站太極紫微易經派取法，原典頁碼待補。` : ''}` : null;
   const unavailableNotice = stars?.unavailableRules?.length
     ? stars.unavailableRules.map(item => `${item.name}尚未提供：${item.reason}`).join('；') : null;
   // state 描述既有判定集的送達；未啟用項獨立披露，不改下游既有放行語義。
-  return { state: !coreReady || pending.length ? 'partial' : 'received', notice, unavailableNotice, footnote, columns };
+  return { state: !coreReady || pending.length ? 'partial' : 'received', notice, unavailableNotice, referenceNotice, footnote, columns };
 }

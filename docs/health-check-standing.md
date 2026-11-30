@@ -131,3 +131,7 @@
 
 ### 血刃未提供披露（2026-11-26）
 修改本卡後跑 node tests/dual-chart-shensha-column-order.test.cjs：保留欄序與負例，核對 unavailableRules 是 BLOCKED_SOURCE、無血刃命中、不得作 NOT_MATCHED、共用螢幕/列印表只披露一次且紫微縮略表不變。實測與限制見 reports/dual-chart/card-function-freeze-2026-10-08.md 同日節。
+
+### 2026-11-30 血刃指定現代參考本機驗收
+
+沿用 tests/dual-chart-shensha-column-order.test.cjs（96組十二月逐柱、正反／未知時辰／參考標記／無新增解讀，含原送達負測）與 tests/dual-chart-iching-shensha-extension.test.ts（其他項目完整話術不放寬，xueren明確無核定條目）。詳 reports/dual-chart/paper-compare-1987-08-12-female.md。來源PENDING_POOL不升VERIFIED；真實API、390px模擬及1頁A4已驗，真機未驗。業主對月空血刃並列仍有異議，禁止提交發布；健康通過也不解除此限制。

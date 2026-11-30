@@ -18,8 +18,8 @@ const fixtures = [
   ['05:30', '辛卯', ['天狗', '災煞', '沐浴', '桃花', '外桃花']],
   // 壬辰：月德（子月壬，時干壬）、隔角（寅順兩位辰）
   ['07:30', '壬辰', ['月德', '隔角', '寡宿', '病符', '截路空亡']],
-  // 午：月破（子沖午）、將星（寅午戌將星午）、羊刃（丙刃午）
-  ['11:30', '甲午', ['月破', '將星', '羊刃']],
+  // 午：月破（子沖午）、將星（寅午戌將星午）、羊刃（丙刃午）；問真指定參考表子月查午＝血刃。
+  ['11:30', '甲午', ['月破', '將星', '羊刃', '血刃']],
   // 申：天德合（子月合在申）、日破（寅沖申）、驛馬（寅日馬在申）、文昌（丙見申）
   ['15:30', '丙申', ['天德合', '日破', '驛馬', '文昌貴人', '孤辰', '亡神', '月空', '暗祿']],
   // 戌：元辰（己巳陰年男命順五至戌）、華蓋（寅午戌華蓋戌）
@@ -70,7 +70,12 @@ for (const [birthTime, hour, expected] of fixtures) {
   for (const item of data.core.shenSha) {
     // 有原典頁碼的（羊刃、元辰、天乙、文昌、驛馬、華蓋）必附完整來源；太極紫微易經派取法項目不得冒充原典。
     if (item.source) assert.ok(item.source.printedPage && item.source.url);
-    else assert.equal(item.ruleVersion, 'REFERENCE_CHART_1974_V1');
+    else if (item.id === 'xueren') {
+      assert.equal(item.ruleVersion, 'WENZHEN_XUEREN_REFERENCE_20261130_V1');
+      assert.equal(data.specialStars.rules.xueren.status, 'PENDING_POOL');
+      assert.equal(data.specialStars.rules.xueren.referenceMethod, true);
+      assert(!data.specialStars.iching.items.some(hit => hit.id === 'xueren'), 'Lookup-only bloodblade must not acquire a teacher interpretation');
+    } else assert.equal(item.ruleVersion, 'REFERENCE_CHART_1974_V1');
   }
   const html = renderToStaticMarkup(React.createElement(component.PillarGrid, { result: data, shenshaCards: true }));
   assert.deepEqual(inspectShenShaDelivery(data, inspectShenShaRow(html)), [], `${birthTime}: API data reaches the original four pillars exactly`);

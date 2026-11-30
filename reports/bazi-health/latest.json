@@ -1,7 +1,7 @@
 {
-  "measuredAt": "2026-11-30T06:37:32.597Z",
-  "gitHead": "7e6ed7d",
-  "passed": 18,
+  "measuredAt": "2026-11-30T09:55:25.774Z",
+  "gitHead": "5e42937",
+  "passed": 19,
   "failed": 0,
   "hooksOk": false,
   "checks": [
@@ -17,7 +17,7 @@
       "script": "test:bazi-contract",
       "ok": true,
       "seconds": 2,
-      "summary": "BAZI V5 CONTRACT — PASS 31 / FAIL 0"
+      "summary": "BAZI V5 CONTRACT — PASS 56 / FAIL 0"
     },
     {
       "label": "欄位涵蓋",
@@ -30,7 +30,7 @@
       "label": "傳統閘門",
       "script": "test:bazi-traditional-gate",
       "ok": true,
-      "seconds": 1,
+      "seconds": 2,
       "summary": "PASS: bazi gate blocks correctly — unverified outputs withheld, nothing leaks (withheld now: 進階判讀／五神、紅鸞). This"
     },
     {
@@ -51,7 +51,7 @@
       "label": "獨立審查（400 組）",
       "script": "test:bazi-independent-audit",
       "ok": true,
-      "seconds": 21,
+      "seconds": 24,
       "summary": "{\"charts\":400,\"failureKinds\":{}}"
     },
     {
@@ -67,6 +67,13 @@
       "ok": true,
       "seconds": 1,
       "summary": "PASS"
+    },
+    {
+      "label": "特星神煞公式表（與後端一致）",
+      "script": "test:shensha-formula-table",
+      "ok": true,
+      "seconds": 12,
+      "summary": "PASS shensha formula table: 66 項與後端一致"
     },
     {
       "label": "紙本流年神煞與旺衰格局",

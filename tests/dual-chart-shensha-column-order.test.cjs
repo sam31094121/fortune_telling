@@ -64,12 +64,13 @@ execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), 'lib/dual
 const { calculateDualChart } = require(path.join(compiled, 'lib/dual-chart.js'));
 const actualResult = calculateDualChart({ birthDate: '1990-01-01', birthTime: '05:30', gender: 'male', calendarType: 'solar', timezone: 'Asia/Taipei' });
 for (const key of originalOrder) assert.equal(typeof actualResult.core.pillars[key].ganZhi, 'string', `Real backend supplies ${key} pillar`);
-assert.deepEqual(actualResult.specialStars.unavailableRules.map(item => [item.id, item.status]), [['xueren', 'BLOCKED_SOURCE']]);
-assert(!actualResult.specialStars.raw.some(item => item.id === 'xueren'));
-assert(!actualResult.specialStars.coverage.some(item => item.id === 'xueren' && item.status === 'NOT_MATCHED'));
+assert.deepEqual(actualResult.specialStars.unavailableRules, []);
+assert.equal(actualResult.specialStars.rules.xueren.status, 'PENDING_POOL');
+assert.equal(actualResult.specialStars.rules.xueren.referenceMethod, true);
+assert(['MATCHED', 'NOT_MATCHED'].includes(actualResult.specialStars.coverage.find(item => item.id === 'xueren').status));
 for (const compact of [false, true]) {
   const html = renderToStaticMarkup(React.createElement(PillarGrid, { result: actualResult, shenshaCards: true, compact }));
-  assert.equal(html.split(actualResult.specialStars.card.unavailableNotice).length - 1, compact ? 0 : 1, 'Shared screen/print pillar table discloses once; Ziwei compact table unchanged');
+  assert(!html.includes('血刃尚未提供'), 'Retired unavailable notice must not return');
 }
 const { inspectShenShaRow, inspectShenShaDelivery, inspectShenShaCard, inspectShenShaSourceVerification } = require('../scripts/dual-chart-iching-shensha-display-check.cjs');
 const actualGrid = renderToStaticMarkup(React.createElement(PillarGrid, { result: actualResult, shenshaCards: true }));
@@ -92,3 +93,36 @@ for (const [label, changed] of [
 }
 assert(inspectShenShaSourceVerification(actualResult).length > 0, 'Transport success must not certify pending sources');
 console.log('PASS: embedded-layout health reads linked visible names and rejects missing, duplicate, renamed, misidentified, wrong-pillar and folded results; source gate unchanged');
+
+// Wenzhen reference edition: independent transcription, not generated from the skill table.
+{
+ const {buildDualChartShenSha}=require(path.join(compiled,'lib/dual-chart-iching-shensha.js'));
+ const input={birthDate:'1987-08-12',birthTime:'08:00',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'};
+ const positive=calculateDualChart(input),negative=calculateDualChart({...input,birthTime:'10:00'});
+ const table={寅:'丑',卯:'未',辰:'寅',巳:'申',午:'卯',未:'酉',申:'辰',酉:'戌',戌:'巳',亥:'亥',子:'午',丑:'子'};
+ let cases=0;
+ for(const [month,target] of Object.entries(table))for(const key of originalOrder)for(const match of [true,false]){
+  const core=structuredClone(positive.core);core.shenSha=core.shenSha.filter(x=>x.id!=='xueren');
+  const other=target==='子'?'丑':'子';for(const p of originalOrder)core.pillars[p].earthlyBranch=other;
+  core.pillars.month.earthlyBranch=month;if(key!=='month')core.pillars[key].earthlyBranch=match?target:other;
+  const stars=buildDualChartShenSha(core,positive.bazi.professionalChart.traditionalInterpretationGate,'female',{passed:true,mismatches:[]});
+  assert.deepEqual(stars.coverage.find(x=>x.id==='xueren').matchedPillars.slice().sort(),originalOrder.filter(p=>core.pillars[p].earthlyBranch===target).sort());cases++;
+ }
+ assert.deepEqual(positive.specialStars.coverage.find(x=>x.id==='xueren').matchedPillars,['hour']);
+ assert.equal(negative.specialStars.coverage.find(x=>x.id==='xueren').status,'NOT_MATCHED');
+ const unknown=structuredClone(positive.core);unknown.shenSha=unknown.shenSha.filter(x=>x.id!=='xueren');unknown.pillars.hour='UNKNOWN';
+ const stars=buildDualChartShenSha(unknown,positive.bazi.professionalChart.traditionalInterpretationGate,'female',{passed:true,mismatches:[]});
+ assert(!stars.byPillar.hour.some(x=>x.id==='xueren'));
+ for(const result of [positive,negative]){
+  assert.equal(result.specialStars.rules.xueren.status,'PENDING_POOL');
+  assert(!result.specialStars.iching.items.some(x=>x.id==='xueren'));
+  assert(!result.specialStars.asura.groups.flatMap(g=>g.lines).some(x=>x.originalName==='血刃'));
+ }
+ for(const printMode of [false,true]){
+  const html=renderToStaticMarkup(React.createElement(PillarGrid,{result:positive,shenshaCards:true,printMode}));
+  assert.equal((html.match(/data-shensha-result="xueren"/g)||[]).length,1);
+  assert(html.includes(positive.specialStars.card.referenceNotice));
+  assert(!html.includes('血刃尚未提供'));
+ }
+ console.log('PASS bloodblade: '+cases+' lookup/placement fixtures, real positive/negative, unknown hour, reference status, screen/print source label, no invented interpretation');
+}

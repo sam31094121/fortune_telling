@@ -81,7 +81,11 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   const shenSha = buildDualChartShenSha(bazi, professional.professionalChart.traditionalInterpretationGate, input.gender, { passed: mismatches.length === 0, mismatches });
   // 《神煞易經》第④層：同一張已核對的命盤，沿用三合一帶憑證起卦，把特星神煞串進易經解盤。
   const iching = runIChingLayer({ input: baziInput, core: bazi, bazi: baziLayer, ziwei: ziweiLayer });
-  const ichingView = buildShenShaIChing({ pillars: baziPillars, pillarCheckPassed: mismatches.length === 0, card: shenSha.card, iching });
+  // 血刃僅獲准參考查表，尚無核定話術；不讓通用敘事／數量推論替它補解讀。
+  const interpretationCard = { ...shenSha.card, columns: shenSha.card.columns.map(column => ({
+    ...column, hits: column.hits.filter(hit => hit.id !== 'xueren'),
+  })) };
+  const ichingView = buildShenShaIChing({ pillars: baziPillars, pillarCheckPassed: mismatches.length === 0, card: interpretationCard, iching });
   // 鬼魅老師（茅山道士話術分身）：同一張盤、同一個卦，後端另組一套說法。
   // 阿修羅（戰神解盤）：同一張盤、同一個卦，後端用霸道話術另組第三套說法。
   const specialStars = { ...shenSha, iching: ichingView, ghost: sealedGhost(buildShenShaGhost(ichingView, iching.status === 'READY' ? iching.reading : null), options.revealSealedGhost), asura: buildShenShaAsura(ichingView, iching.status === 'READY' ? iching.reading : null) };

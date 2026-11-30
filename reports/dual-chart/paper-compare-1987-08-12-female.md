@@ -195,3 +195,17 @@
 驗證：test:bazi-skill-file 110項通過；bazi-registry-completeness 通過（包含待核／衝突不得冒標的反例）；五項引用與必要欄位檢查通過。與HEAD比較，排除researchNotes/sourceReview後，兩JSON正式運算資料deepEqual；git diff --check通過。這些只證文件與契約，不證命理準確或血刃已可用。
 
 收尾核對遠端新增5個樣式提交，涉及dual-chart及insight CSS／頁面，未覆蓋或合併。main落後origin/main 5；本批3個既有檔案未提交。未重新執行全站健康，未提交／推送／發布，先前發布失敗不改稱通過。
+
+### 2026-11-30 血刃現代參考接入本機收尾（發布暫緩）
+
+- 業主單項來源例外：問真官方月支查四柱；八字.json bloodbladeReference為唯一表，PENDING_POOL/referenceMethod，不冒稱古籍核定。源登記bloodbladeReferenceAdoption與維護技能記錄採用；安裝副本同步。神煞V5與BAZI_RULE_SET版本欄同步，四柱公式未改。
+- 編譯及真實本機POST /api/dual-chart確認V5回應，不是獨立假預覽。既有對照案例時柱丙辰同時命中月空（干丙）及血刃（支辰），沒有照片日巳血刃；10:00丁巳無此兩項。未新增互斥、不刪月空，並列採用仍待業主判斷。
+- 新血刃無核定老師/洋蔥解讀，後端只在解讀輸入排除xueren，不將羊刃血刃之鋒借用。四柱命中仍完整。與HEAD兩例deepEqual四柱、旺衰、格局、五神、其他神煞、易經及鬼魅；阿修羅原收尾Math.random使直接逐字比較失敗，僅在測試固定隨機輸入後deepEqual通過，未改產品隨機行為。
+- 持久回歸：既有欄序檔新增96組十二月/逐柱合成查表、真實正反例、未知時辰、參考來源、screen/print及無新話術；原遺漏/重複/改名/錯ID/錯柱負測保留。擴充測試只對xueren斷言無老師/洋蔥條目，其他項目仍完整斷言。兩檔通過。
+- 其他實測：八字基本89/89；三核心交叉111/111；技能110項；來源完整性、輸出可用性、請求生命週期9/9、PDF導出契約均通過。不是原典或現實預測認證。
+- 隔離Edge真實填表/API，390px與桌面；手機容器332px/內容680px，可捲到scrollLeft348；原表格橫向捲動保留，不是實體手機。印表參考caption可見，舊尚未提供句未恢復。Chrome列印PDF實際1頁A4，pdftoppm渲染目視完整未裁切。專案外bloodblade-reference-screen-390.png、bloodblade-reference-screen-390-right.png、bloodblade-reference-screen-desktop.png、bloodblade-reference-print.png、bloodblade-reference-print.pdf、bloodblade-reference-pdf-render.png，位於既有visualizations/2026/11/24/01a20b9e-8090-7a71-84de-4f8a3969aabf。
+- 這輪全站health:check執行中，結果另讀latest.json；禁止以上述局部通過冒稱全站通過。並行新增package.json、scripts/bazi-health.mjs、scripts/hooks/pre-push等修改不歸本輪，不覆蓋或混提。未提交推送發布。
+
+本輪健康最終（2026-11-30 17:43台北）：66/68、0警告、0不穩定，無服務復原。CARD_REQUEST_LIFECYCLE仍為既有needsZiConfirm mock缺函式；本輪未改app/bazi/page.tsx及該測試。BAZI_SHENSHA_LIVE_FLOW新增血刃後固定名例缺子月午時血刃，已依問真獨立對照補一筆期望及專屬PENDING/version/無解讀斷言；重跑test:iching-shensha-live-api七個正常命例與四種缺時間拒絕均通過。沒有把整份健康報告改成67/68或全綠，latest.json保留實際掃描結果。全站未再次重跑；仍有既有失敗及業主並列發布限制，不提交推送。
+
+最終本機收尾已完成：列印caption來源識別、舊停用fixture更新、血刃無解讀負測、技能同步與版本對齊、手機/桌面/一頁PDF可見驗收。真機未測。沒有將話術缺省解讀成血刃無效或自行造話術。全站既有失敗屬另外阻點，不能聲稱只剩採用決策即可發布。

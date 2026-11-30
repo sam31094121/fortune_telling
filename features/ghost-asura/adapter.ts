@@ -106,7 +106,9 @@ export function adaptVerifiedShenSha(
     };
   };
 
-  const coverage = stars.coverage;
+  const coverage = Array.isArray(stars.coverage)
+    ? stars.coverage.filter(row => !ASURA_SOURCE_CONTRACT.lookupOnlyIds.includes(row?.id as string))
+    : stars.coverage;
   if (!Array.isArray(coverage) || coverage.some(row => !row ||
       typeof row.id !== 'string' || !row.id.trim() ||
       !Array.isArray(row.matchedPillars) ||
@@ -132,7 +134,10 @@ export function adaptVerifiedShenSha(
   if (motherVersion !== ASURA_SOURCE_CONTRACT.version) issues.push('未登記的來源版本');
   const ids = coverage.map(row => row.id);
   if (new Set(ids).size !== ids.length) issues.push('後端規則編號重複');
-  if (ASURA_SOURCE_CONTRACT.ruleIds.some(id => !ids.includes(id)) ||
+  // 查表項目雖不解讀，後端清單仍必須完整送達。
+  const deliveredIds = (stars.coverage ?? []).map(row => row.id);
+  if (ASURA_SOURCE_CONTRACT.lookupOnlyIds.some(id => deliveredIds.filter(x => x === id).length !== 1) ||
+      ASURA_SOURCE_CONTRACT.ruleIds.some(id => !ids.includes(id)) ||
       ids.some(id => !(ASURA_SOURCE_CONTRACT.ruleIds as readonly string[]).includes(id))) {
     issues.push('來源版本與規則清單不一致');
   }
