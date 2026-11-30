@@ -20,7 +20,7 @@
 }
 .nav button { padding: 0 14px; border: 1px solid #aa7323; border-radius: 8px; }
 .nav a:hover, .nav button:hover { color: #fce74a; }
-.page button:disabled { opacity: .5; cursor: wait; }
+.page button:disabled { opacity: .5; cursor: default; }
 .page :is(a, button, summary):focus-visible { outline: 2px solid #fce74a; outline-offset: 4px; }
 
 .header { padding: 36px 0 30px; }

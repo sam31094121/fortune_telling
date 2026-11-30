@@ -19402,7 +19402,7 @@ body.app-touching .home-taiji-cinema .unified-evolution-pulse {
 /* V24 playback lock: keep the scene clear while each six-second segment is playing. */
 .home-taiji-cinema .unified-taiji-shell[data-cinema-locked="true"] .modal-taiji-button,
 .home-taiji-cinema .modal-taiji-button:disabled {
-  cursor: progress;
+  cursor: default;
   opacity: 1 !important;
   filter: none !important;
 }

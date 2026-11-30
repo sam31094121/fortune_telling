@@ -11,5 +11,5 @@
 }
 .startButton:active:not(:disabled) { background: #f5ce87; }
 .startButton:focus-visible { outline: 3px solid #b9eaff; outline-offset: 2px; }
-.startButton:disabled { border-color: #637890; background: #2c4058; color: #d2e0ee; cursor: wait; }
+.startButton:disabled { border-color: #637890; background: #2c4058; color: #d2e0ee; cursor: default; }
 .hint { color: #bacce1; font-size: 13px; line-height: 16px; text-align: center; }

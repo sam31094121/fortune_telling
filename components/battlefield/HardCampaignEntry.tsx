@@ -1,4 +1,5 @@
 'use client';
+import TaijiCeremony from '@/components/TaijiCeremony';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { playableCards } from '@/lib/beast-game/registry';
@@ -208,7 +209,7 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
       {keptLocal && <p className={styles.hint} role="status" data-testid="mismatch-kept">已下載本機存檔，這個瀏覽器的存檔沒有任何變更。需要時可到「存檔備份」匯入，或聯絡客服協助比對。</p>}
     </div>}
     {cardPending && <Link href="/beast-game/battlefield" className={picker.recoveryPrimary} data-testid="go-card-settle">回神獸卡片戰鬥完成結算</Link>}
-    {saving && !error && <p className={styles.hint} role="status" data-testid="campaign-loading" aria-label="讀取中" style={{ fontSize: 40, textAlign: 'center' }}>⏳</p>}
+    {saving && !error && <TaijiCeremony label="讀取中" testId="campaign-loading" />}
   </section>;
   if (phase === 'battle') return <>
     <Match3Board key={revision} seed={seed} mode={mode} progressOwner={owner} campaignEnabled teamIds={profile.teamIds} resumeBattleId={resumeBattleId} onCampaignContinue={() => { setResumeNotice(''); void load(owner); }} onRepick={() => { setResumeNotice(''); void load(owner, true); }} />

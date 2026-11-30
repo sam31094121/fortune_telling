@@ -78,7 +78,7 @@
 }
 
 .submit:focus-visible { outline: 2px solid #e3b881; outline-offset: 3px; }
-.fields:disabled .submit { opacity: 0.7; cursor: wait; }
+.fields:disabled .submit { opacity: 0.7; cursor: default; }
 
 .note { margin: 0; color: #a8999a; font-size: 12px; line-height: 1.6; }
 

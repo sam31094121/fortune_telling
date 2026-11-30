@@ -499,7 +499,7 @@ export default function GhostAsuraPageClient({
               disabled={busy}
               isSubmitting={busy}
               submitLabel={identityTarget === 'guest' ? '開啟親友命魂戰局' : '開啟命魂戰局'}
-              loadingLabel={busy ? '正在排盤⌛' : undefined}
+              loadingLabel={busy ? '正在排盤' : undefined}
               onChange={(profile) =>
                 updateForm(
                   profile.birthHourBranch === 'zi'

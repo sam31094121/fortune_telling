@@ -353,7 +353,7 @@ function VerifiedBaziTeacherModes({ view, onOpenFull }: { view: BaziCustomerView
                   onClick={treasureCollected ? resealTreasure : collectTreasure}
                   aria-pressed={treasureCollected}
                   disabled={treasureOpening}
-                  className={`mt-3 w-full touch-manipulation rounded-xl border-2 px-3 py-3.5 text-sm font-black transition disabled:cursor-wait disabled:opacity-90 ${treasureCollected ? 'border-emerald-200/75 bg-emerald-400/15 text-emerald-50' : 'border-amber-100/85 bg-amber-300/20 text-amber-50 shadow-[0_0_20px_rgba(251,191,36,0.2)]'}`}
+                  className={`mt-3 w-full touch-manipulation rounded-xl border-2 px-3 py-3.5 text-sm font-black transition disabled:cursor-default disabled:opacity-90 ${treasureCollected ? 'border-emerald-200/75 bg-emerald-400/15 text-emerald-50' : 'border-amber-100/85 bg-amber-300/20 text-amber-50 shadow-[0_0_20px_rgba(251,191,36,0.2)]'}`}
                 >
                   {treasureOpening ? '寶石正在解封・能量釋放中…' : treasureCollected ? '還原封印・再次進行完整儀式' : `依提醒解開${elementTreasure.element}元素寶石`}
                 </button>
@@ -426,7 +426,7 @@ function VerifiedBaziTeacherModes({ view, onOpenFull }: { view: BaziCustomerView
                 type="button"
                 onClick={treasureCollected ? resealTreasure : collectTreasure}
                 disabled={treasureOpening}
-                className={`mt-3 w-full rounded-xl border-2 px-3 py-3 text-sm font-black transition disabled:cursor-wait disabled:opacity-90 ${treasureCollected ? 'border-emerald-200/75 bg-emerald-400/15 text-emerald-50' : 'border-amber-100/85 bg-amber-300/20 text-amber-50 shadow-[0_0_20px_rgba(251,191,36,0.2)]'}`}
+                className={`mt-3 w-full rounded-xl border-2 px-3 py-3 text-sm font-black transition disabled:cursor-default disabled:opacity-90 ${treasureCollected ? 'border-emerald-200/75 bg-emerald-400/15 text-emerald-50' : 'border-amber-100/85 bg-amber-300/20 text-amber-50 shadow-[0_0_20px_rgba(251,191,36,0.2)]'}`}
               >
                 {treasureOpening ? '寶石正在解封・能量釋放中…' : treasureCollected ? '還原封印・再次進行完整儀式' : `第一步・解開${elementTreasure.element}元素寶石`}
               </button>
@@ -492,7 +492,7 @@ function VerifiedBaziTeacherModes({ view, onOpenFull }: { view: BaziCustomerView
                 onClick={treasureCollected ? resealTreasure : collectTreasure}
               aria-pressed={treasureCollected}
               disabled={treasureOpening}
-              className={`mt-3 w-full rounded-xl border-2 px-3 py-2 text-sm font-black transition disabled:cursor-wait disabled:opacity-90 ${treasureCollected ? 'border-emerald-200/75 bg-emerald-400/15 text-emerald-50' : 'border-amber-100/80 bg-amber-300/15 text-amber-50 shadow-[0_0_18px_rgba(251,191,36,0.18)]'}`}
+              className={`mt-3 w-full rounded-xl border-2 px-3 py-2 text-sm font-black transition disabled:cursor-default disabled:opacity-90 ${treasureCollected ? 'border-emerald-200/75 bg-emerald-400/15 text-emerald-50' : 'border-amber-100/80 bg-amber-300/15 text-amber-50 shadow-[0_0_18px_rgba(251,191,36,0.18)]'}`}
             >
               {treasureOpening ? `封印儀式進行中・${ritualStage! + 1}/4` : treasureCollected ? '還原封印・再次進行完整儀式' : '解開封印・開始十二秒儀式'}
             </button>

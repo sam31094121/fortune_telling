@@ -526,7 +526,7 @@
 /* 分享卡 */
 .shareCard{display:grid;justify-items:center;gap:6px;margin:12px 0 4px;text-align:center}
 .shareButton{min-height:44px;padding:0 22px;border:1px solid #d9b86a;border-radius:999px;background:linear-gradient(180deg,#3a2f52,#282038);color:#f2dba8;font-size:15px;letter-spacing:.08em;cursor:pointer}
-.shareButton:disabled{opacity:.6;cursor:progress}
+.shareButton:disabled{opacity:.6;cursor: default}
 .shareCard small{font-size:12px;color:var(--ss-muted)}
 .shareCard p{margin:0;font-size:13px;color:var(--ss-text)}
 .shareCard figure{margin:6px 0 0;display:grid;gap:6px;justify-items:center}

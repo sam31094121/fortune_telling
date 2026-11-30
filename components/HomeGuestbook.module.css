@@ -68,7 +68,7 @@
 }
 .button:disabled {
   opacity: 0.6;
-  cursor: wait;
+  cursor: default;
 }
 .button:active:not(:disabled) {
   transform: scale(0.98);

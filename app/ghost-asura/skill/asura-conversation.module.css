@@ -9,5 +9,5 @@
 .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .options button { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid #9d7e5d; border-radius: 8px; background: #33291f; color: #efd9bc; font: inherit; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
 .options button:focus-visible { outline: 2px solid #e3b881; outline-offset: 2px; }
-.options button:disabled { opacity: .65; cursor: wait; }
+.options button:disabled { opacity: .65; cursor: default; }
 .error { color: #fecaca; line-height: 1.6; }

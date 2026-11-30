@@ -1275,7 +1275,7 @@ function IntegratedSongMaker({
               type="button"
               onClick={handleGenerateLyriaMp3}
               disabled={lyriaLoading}
-              className="music-primary-generate-button mt-4 w-full rounded-full border border-emerald-300/25 bg-emerald-400/10 px-4 py-4 text-sm font-black tracking-[0.18em] text-emerald-100 transition hover:border-emerald-200/50 hover:bg-emerald-300/15 disabled:cursor-wait disabled:opacity-60"
+              className="music-primary-generate-button mt-4 w-full rounded-full border border-emerald-300/25 bg-emerald-400/10 px-4 py-4 text-sm font-black tracking-[0.18em] text-emerald-100 transition hover:border-emerald-200/50 hover:bg-emerald-300/15 disabled:cursor-default disabled:opacity-60"
             >
               {lyriaLoading ? '正在生成磁性聲音 MP3...' : lyriaAudioUrl ? '重新生成磁性聲音 MP3' : '生成磁性聲音 MP3'}
             </button>
@@ -1386,7 +1386,7 @@ function IntegratedSongMaker({
                   type="button"
                   onClick={handleCheckElevenLabsShell}
                   disabled={elevenLabsShellLoading}
-                  className="mt-3 w-full rounded-full border border-cyan-300/25 bg-cyan-400/10 px-4 py-3 text-xs font-semibold tracking-[0.15em] text-cyan-100 transition hover:border-cyan-200/50 hover:bg-cyan-300/15 disabled:cursor-wait disabled:opacity-60"
+                  className="mt-3 w-full rounded-full border border-cyan-300/25 bg-cyan-400/10 px-4 py-3 text-xs font-semibold tracking-[0.15em] text-cyan-100 transition hover:border-cyan-200/50 hover:bg-cyan-300/15 disabled:cursor-default disabled:opacity-60"
                 >
                   {elevenLabsShellLoading ? '正在檢查 ElevenLabs 服務...' : '檢查 ElevenLabs Music API 服務'}
                 </button>

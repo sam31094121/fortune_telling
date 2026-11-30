@@ -2783,7 +2783,7 @@ function ZiweiHorrorGhostMovieView({
             onClick={treasureCollected ? reseal : startRitual}
             aria-pressed={treasureCollected}
             disabled={ritualOpening}
-            className={`w-full rounded-xl border-2 px-3 py-2 text-sm font-black transition disabled:cursor-wait disabled:opacity-90 ${treasureCollected ? 'border-emerald-200/75 bg-emerald-400/15 text-emerald-50' : 'border-amber-100/80 bg-amber-300/15 text-amber-50 shadow-[0_0_18px_rgba(251,191,36,0.18)]'}`}
+            className={`w-full rounded-xl border-2 px-3 py-2 text-sm font-black transition disabled:cursor-default disabled:opacity-90 ${treasureCollected ? 'border-emerald-200/75 bg-emerald-400/15 text-emerald-50' : 'border-amber-100/80 bg-amber-300/15 text-amber-50 shadow-[0_0_18px_rgba(251,191,36,0.18)]'}`}
           >
             {ritualOpening ? `破印淨化進行中・${ritualStage! + 1}/4` : treasureCollected ? '還原封印・再次進行完整儀式' : '破除邪印・啟動十二秒淨化'}
           </button>
