@@ -18,8 +18,9 @@ assert.equal(cfg.MATCH3_MODES.hard45.rows, 7); assert.equal(cfg.MATCH3_MODES.har
 assert.equal(cfg.MATCH3_MODES.hard45b.rows, 7); assert.equal(D.MAX_SHIELD_PATH, 49);
 assert.equal(D.shieldOrbCount(49), 2 ** 40); assert.throws(() => D.shieldOrbCount(50));
 const route = fs.readFileSync('app/api/beast-game/orb-turn/route.ts', 'utf8');
-assert(route.includes('p.path.length > Math.min(MAX_SHIELD_PATH, rows * 7)'), '路徑上限＝min(49, 列×7)');
-assert(route.includes("p.board.length === 8 ? 8 : 7"), '舊 8 列戰局接受、其餘 7 列');
+assert(route.includes('p.path.length > Math.min(MAX_SHIELD_PATH, maxPathLengthForRows(rows))'), '路徑上限＝min(49, 列×7)');
+// 列數判定改沿用 main 5ca0da37 的 boardRowsForTurn（舊 8 列中途局可打完、新局 7 列），細節由 beast-match3-board-rows 測試。
+assert(route.includes('const rows = boardRowsForTurn(p.mode, p.board, p.magic);'), '舊 8 列戰局接受、其餘 7 列');
 const board = fs.readFileSync('components/battlefield/Match3Board.tsx', 'utf8');
 assert(board.includes('const layoutRows = cfg.diagonal && !landscapePlay ? Math.max(liveRows, 8) : liveRows;'), '珠子像素以 8 列計算，不因 7 列放大或縮小');
 console.log('PASS H：7×7＝49、路徑 49、舊盤相容、珠子尺寸不變');
