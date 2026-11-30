@@ -101,10 +101,11 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   const periods = raw.palaces.map(palace => ({ branch: String(palace.earthlyBranch), range: palace.decadal?.range ?? [], stage: String(palace.changsheng12 ?? ''), ages: [...palace.ages], boshi: String(palace.boshi12), suiqian: String(palace.suiqian12), jiangqian: String(palace.jiangqian12) }));
   // 流年只用排盤核心的公式；起算年以立春為界（立春前仍屬上一年）。
   const [ty, tm, td] = today.split('-').map(Number);
-  const annual = flowYears(bazi.dayMaster.stem, flowYearAt(ty, tm, td), 15).map(item => ({ year: item.year, age: item.year - y + 1, ganzhi: item.ganZhi, stemGod: item.stemTenGod, branchGod: item.branchTenGod }));
+  const currentFlowYear = flowYearAt(ty, tm, td);
+  const annual = flowYears(bazi.dayMaster.stem, currentFlowYear - 7, 15).map(item => ({ year: item.year, age: item.year - y + 1, ganzhi: item.ganZhi, stemGod: item.stemTenGod, branchGod: item.branchTenGod }));
   // 流年神煞：今年＋明年（annual 以立春後的年干支為準），沿用本卡取法，後端算好話術。
   const flowCheck = { passed: mismatches.length === 0, mismatches };
-  const flow = buildShenShaFlow(annual.slice(0, 2).map(a => buildFlowYearShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, input.gender as 'male' | 'female', flowCheck, { year: a.year, ganZhi: a.ganzhi })));
+  const flow = buildShenShaFlow(annual.filter(a => a.year === currentFlowYear || a.year === currentFlowYear + 1).map(a => buildFlowYearShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, input.gender as 'male' | 'female', flowCheck, { year: a.year, ganZhi: a.ganzhi })));
   const ziweiProfile = { polarity: STEM_YINYANG[raw.chineseDate[0] as Stem] ?? '', zodiac: raw.zodiac };
 
   // 【米其林穩定層】後端預計算的顯示可見性（消除前端 shenShaAvailability 邏輯）
@@ -123,6 +124,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
 
   return {
     bazi: { input: professional.input, professionalChart: dualProfessionalChart, luckCycles: professional.luckCycles },
+    pillarLifeStages: baziSkill.pillarLifeStageDisplay,
     baziSourceGuide: { ...baziSkill.customerSourceGuide, versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}` },
     core: dualCore,
     specialStars: { ...specialStars, flow, share: buildShenShaShare(specialStars.card, ichingView, flow) },

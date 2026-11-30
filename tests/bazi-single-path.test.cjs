@@ -79,7 +79,7 @@ for (const [birthDate, gender, key, time] of [['1974-06-28', 'male', 'you', '17:
   checks += 1; if (sig(a4.core) !== sig(pageCore)) fails.push(`A4 與八字頁分岔 ${birthDate} ${time}：${sig(a4.core)} ／ ${sig(pageCore)}`);
   checks += 1; if (JSON.stringify(a4.bazi.luckCycles) !== JSON.stringify(page.luckCycles)) fails.push('A4 大運與八字頁不同 ' + birthDate);
   for (const item of pageCore.annualLuck) { const same = a4.annual.find((x) => x.year === item.year); checks += 1; if (!same || same.ganzhi !== item.ganZhi || same.stemGod !== item.stemTenGod) fails.push(`A4 流年與八字頁不同 ${birthDate} ${item.year}`); }
-  checks += 1; if (a4.annual[0].year !== pageCore.annualLuck[0].year) fails.push('A4 流年起算年與八字頁不同');
+  checks += 1; if (a4.annual[7].year !== pageCore.annualLuck[0].year) fails.push('A4 中央流年與八字頁當年不同');
 }
 // 流年公式只有一份：與曆法套件的立春年干支逐年相同
 const { Solar } = require('lunar-typescript');

@@ -38,7 +38,7 @@ export function PillarGrid({ result, compact = false, language = 'zh', shenshaCa
       {row('地支', key => <>{pc.pillarDetails[key].ganzhi[1]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement}>{core.pillars[key].branchElement}</small>}</>, styles.largeGlyph)}
       {row('藏干', key => pc.hiddenStemStructure[key].map(h => h.stem).join('　'))}
       {row('副星', key => pc.hiddenStemStructure[key].map(h => <span className={styles.stack} key={h.stem}>{h.tenGod}</span>))}
-      {row('十二運', key => core.twelveStages[key])}
+      {row('十二運', key => <>{core.twelveStages[key]}{!compact && shenshaCards && result.pillarLifeStages && <span className={styles.stack} data-pillar-life-stage={key} title={result.pillarLifeStages.basis}>{result.pillarLifeStages.byPillar[key]}</span>}</>)}
       {!compact && (shenshaCards && result.specialStars?.card?.columns.length ? <tr id="shensha-grid" className={`${styles.shenshaRow} ${styles.embeddedShenShaRow}`}>
         {order.map(key => <td key={key} data-shensha-pillar={key}><div className={styles.shenshaPillars}>
           {result.specialStars.card.columns.filter(col => col.pillar === key).map(col => <ShenShaPillarCard key={col.pillar} column={col} showHeading={false} />)}
@@ -431,21 +431,24 @@ export function LuckGrid({ result, compact = false }: { result: DualChartResult;
   </tbody></table>;
 }
 
+/** 本卡正式結果的狀態優先；原核心來源比較不能冒充本卡未提供。 */
+export function ShenShaStatusText({ result, language = 'zh' }: { result: DualChartResult; language?: string }) {
+  const card = result.specialStars?.card;
+  if (card) return <>{card.notice ?? result.specialStars.sourceNote?.[language === 'en' ? 'en' : 'zh']}</>;
+  if (!result.shenShaVisibility.allowed.size) return <>本次神煞暫未提供；不影響四柱、藏干與十神資料。</>;
+  if (!Array.isArray(result.core.shenSha)) return <>神煞資料待補，請重新排盤；暫不判定是否命中。</>;
+  return <>{result.specialStars?.sourceNote?.[language === 'en' ? 'en' : 'zh']}</>;
+}
+
 export default function BaziChart({ result, monochrome = false, language = 'zh', hideShenShaCard = false }: { result: DualChartResult; monochrome?: boolean; language?: string; hideShenShaCard?: boolean }) {
   const { core, bazi, annual } = result;
   const pc = bazi.professionalChart;
   const traditionalGate = pc.traditionalInterpretationGate;
-  const { allowed } = result.shenShaVisibility;
-  const hasData = Array.isArray(result.core.shenSha);
   const meta = core.daYunMeta;
   const copy = shenShaDisplayCopy[language === 'en' ? 'en' : 'zh'];
   // 來源對照只讀後端保留的原核心規則；本卡採用的參考取法不冒充原典已核對。
   const comparisonRules = result.specialStars?.sourceComparisonRules ?? traditionalGate?.shenShaRules;
-  const sourceNotes = <><p className={`${styles.micro} ${styles.shenshaNote}`}>{!allowed.size
-    ? '本次神煞暫未提供；不影響四柱、藏干與十神資料。'
-    : !hasData
-    ? '神煞資料待補，請重新排盤；暫不判定是否命中。'
-    : <>{result.specialStars?.sourceNote?.[language === 'en' ? 'en' : 'zh']}{copy.compactScope} </>}<ShenShaRestrictions result={result} language={language} /><ShenShaComparisonSummary rules={comparisonRules} language={language} includeMatched={false} /></p>
+  const sourceNotes = <><p className={`${styles.micro} ${styles.shenshaNote}`}><ShenShaStatusText result={result} language={language} />{copy.compactScope} {!result.specialStars?.card && <ShenShaRestrictions result={result} language={language} />}<ShenShaComparisonSummary rules={comparisonRules} language={language} includeMatched={false} /></p>
     <ShenShaSourceEvidence rules={comparisonRules} language={language} className={styles.shenshaEvidence} /></>;
   return <><div className={styles.reportScroll}><div className={styles.baziReport}>
     <div className={styles.birthBand}><b>{bazi.input.name || '命主'}</b><span>{bazi.input.gender === 'male' ? '男' : '女'} · {core.pillars.year.yinYang}年</span><span>國曆 {bazi.input.birthDate}　{bazi.input.birthTime}</span><span>農曆 {core.calendar.lunarDate}</span></div>

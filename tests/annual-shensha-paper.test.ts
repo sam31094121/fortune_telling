@@ -1,10 +1,17 @@
 // 流年單一神煞：男命逆、女命順（業主定案 2026-11-26）。兩張紙本命盤當標準答案。
 import assert from 'node:assert/strict';
 import { calculateDualChart } from '../lib/dual-chart';
+import { flowYears, flowYearAt } from '../lib/bazi/engine';
+import { buildAnnualShenSha } from '../lib/dual-chart-iching-shensha';
 
 const names = (birthDate: string, birthTime: string, gender: 'male' | 'female') => {
   const r = calculateDualChart({ birthDate, birthTime, gender, calendarType: 'solar', timezone: 'Asia/Taipei' });
-  return r.annual.map(a => `${a.year}${a.annualShenSha?.name ?? '無'}`);
+  const today = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0,10).split('-').map(Number);
+  const current = flowYearAt(today[0], today[1], today[2]);
+  assert.deepEqual(r.annual.map(a => a.year), Array.from({length:15}, (_,i) => current - 7 + i), '15格當年居中');
+  for (const a of r.annual) assert.equal(a.age, a.year - Number(birthDate.slice(0,4)) + 1, '原虛歲契約不變');
+  // 紙本既有2026–2040期望仍逐年驗證；不因展示窗口縮移而刪除較遠年份測例。
+  return flowYears(r.core.dayMaster.stem, 2026, 15).map(a => `${a.year}${buildAnnualShenSha(r.core, r.bazi.professionalChart.traditionalInterpretationGate!, {passed:true,mismatches:[]}, a.ganZhi, gender)?.name ?? '無'}`);
 };
 
 // 紙本一：1974-06-28 18:00 男（甲寅年）流年 2026–2034（2026 白虎、2027 龍德、2028 歲破、2029 死符、2030 五鬼、2031 太陰、2032 喪門、2033 太陽、2034 太歲）

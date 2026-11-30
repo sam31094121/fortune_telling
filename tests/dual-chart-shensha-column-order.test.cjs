@@ -62,6 +62,18 @@ execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), 'lib/dual
   '--rootDir', '.', '--module', 'commonjs', '--target', 'es2022', '--moduleResolution', 'node',
   '--resolveJsonModule', '--esModuleInterop', '--types', 'node', '--skipLibCheck'], { stdio: 'pipe', windowsHide: true });
 const { calculateDualChart } = require(path.join(compiled, 'lib/dual-chart.js'));
+const { ShenShaStatusText } = load('app/dual-chart/BaziChart.tsx');
+for (const [birthDate, birthTime, gender, count] of [['1965-07-23','10:00','male',12], ['1987-08-12','08:00','female',18]]) {
+  const chart = calculateDualChart({birthDate,birthTime,gender,calendarType:'solar',timezone:'Asia/Taipei'});
+  assert.equal(chart.specialStars.raw.length, count, '紙本兩案原命中不改');
+  const text = renderToStaticMarkup(React.createElement(ShenShaStatusText,{result:chart}));
+  assert(!text.includes('本次神煞暫未提供'), '舊核心放行集合不能否定66項實際命中');
+  assert(text.includes(chart.specialStars.sourceNote.zh), '採用後端本卡來源狀態');
+  const blocked = {...chart,specialStars:{...chart.specialStars,card:{...chart.specialStars.card,notice:'基礎四柱尚未通過驗證，神煞暫不判定。'}}};
+  assert(renderToStaticMarkup(React.createElement(ShenShaStatusText,{result:blocked})).includes('神煞暫不判定'), '真正失敗狀態不能被成功說明覆蓋');
+  const legacy = {...chart,specialStars:undefined,shenShaVisibility:{allowed:new Set(),conflicts:[],pending:[]}};
+  assert(renderToStaticMarkup(React.createElement(ShenShaStatusText,{result:legacy})).includes('暫未提供'), '缺少正式結果仍誠實提示');
+}
 const actualResult = calculateDualChart({ birthDate: '1990-01-01', birthTime: '05:30', gender: 'male', calendarType: 'solar', timezone: 'Asia/Taipei' });
 for (const key of originalOrder) assert.equal(typeof actualResult.core.pillars[key].ganZhi, 'string', `Real backend supplies ${key} pillar`);
 assert.deepEqual(actualResult.specialStars.unavailableRules, []);
@@ -74,6 +86,12 @@ for (const compact of [false, true]) {
 }
 const { inspectShenShaRow, inspectShenShaDelivery, inspectShenShaCard, inspectShenShaSourceVerification } = require('../scripts/dual-chart-iching-shensha-display-check.cjs');
 const actualGrid = renderToStaticMarkup(React.createElement(PillarGrid, { result: actualResult, shenshaCards: true }));
+for (const [key, range] of Object.entries({year:'1–16歲',month:'17–32歲',day:'33–48歲',hour:'49–64歲'})) {
+ assert.equal(actualResult.pillarLifeStages.byPillar[key],range);
+ assert(actualGrid.includes(`data-pillar-life-stage="${key}"`));
+ assert(actualGrid.includes(range));
+}
+assert.deepEqual([...actualGrid.matchAll(/data-pillar-life-stage="(\w+)"/g)].map(m=>m[1]), ['hour','day','month','year']);
 const actualTail = renderToStaticMarkup(React.createElement(ShenShaCard, { result: actualResult, hidePillarCards: true }));
 const complete = actualGrid + actualTail;
 const inspect = html => [...inspectShenShaRow(html).warnings, ...inspectShenShaDelivery(actualResult, inspectShenShaRow(html)), ...inspectShenShaCard(actualResult, html)];
