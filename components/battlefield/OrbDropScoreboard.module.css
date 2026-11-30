@@ -8,3 +8,8 @@
 .value{display:inline-block;min-width:1.2em;text-align:center;font-weight:900;background:linear-gradient(180deg,#fff1c7,#f0c768 55%,#c99236);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sbFlip .45s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 60%}
 @keyframes sbFlip{0%{transform:rotateX(85deg);filter:brightness(1.25) drop-shadow(0 0 4px #d9a44ae6)}60%{transform:rotateX(-8deg)}100%{transform:none;filter:none}}
 @media (prefers-reduced-motion: reduce){.value{animation:none}}
+.burst{position:absolute;z-index:31;left:50%;top:44%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;padding:6px 18px 8px;border-radius:16px;background:linear-gradient(180deg,#2a2030e6,#130e19e6);border:1px solid #d8b25c;box-shadow:inset 0 1px 0 #fff3cc4d,inset 0 0 0 3px #8a6d2e59,0 4px 14px #0a080ecc;animation:dbIn 2.6s cubic-bezier(.2,.8,.3,1) both}
+.burstNum{display:block;font-size:clamp(46px,13vw,96px);line-height:1;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff1c7,#f0c768 52%,#c99236);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a2a10)}
+@keyframes dbIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.82)}8%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}14%{transform:translate(-50%,-50%) scale(1)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-260%) scale(.3)}}
+@keyframes dbFade{0%{opacity:0}10%,75%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.burst{animation:dbFade 2.6s linear both}}

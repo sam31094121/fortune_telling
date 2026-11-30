@@ -38,6 +38,9 @@ export function Match3TargetArt({ src, fallback }: { src: string; fallback?: str
   const fallbackRef = useRef(fallback); fallbackRef.current = fallback;
   useEffect(() => { setArt(initialArtState(src)); }, [src]);
   const onFail = useCallback(() => setArt(s => artOnError(s, fallbackRef.current)), []);
+  // 穩定的 ref：只在 <img> 掛載（含 key 換新重載）時檢查一次「已載入但壞圖」。原本每次渲染都是新函式，
+  // 壞圖時每次重繪都再排一次 onFail → 重繪 → 再排…，拖曳時整頁主執行緒卡死（圖檔 404 時重現）。
+  const probeRef = useCallback((el: HTMLImageElement | null) => { if (el && el.complete && el.naturalWidth === 0 && el.currentSrc) queueMicrotask(onFail); }, [onFail]);
   useEffect(() => {
     if (!art.failed || art.retries >= MAX_ART_RETRIES) return;
     const retry = () => setArt(artRetry);
@@ -48,7 +51,7 @@ export function Match3TargetArt({ src, fallback }: { src: string; fallback?: str
     return () => { window.clearTimeout(timer); window.removeEventListener('online', retry); document.removeEventListener('visibilitychange', onVisible); };
   }, [art.failed, art.retries]);
   // eslint-disable-next-line @next/next/no-img-element
-  return <img key={art.attempt} src={art.current} alt="" draggable={false} decoding="async" data-art-failed={art.failed ? 'true' : undefined} onLoad={() => setArt(artOnLoad)} onError={onFail} ref={(el) => { if (el && el.complete && el.naturalWidth === 0 && el.currentSrc) queueMicrotask(onFail); }} />;
+  return <img key={art.attempt} src={art.current} alt="" draggable={false} decoding="async" data-art-failed={art.failed ? 'true' : undefined} onLoad={() => setArt(artOnLoad)} onError={onFail} ref={probeRef} />;
 }
 function Strike({ rig, root, strike, tear, onImpact }: { rig: BeastRig; root: RefObject<HTMLElement | null>; strike: Match3Strike | null; tear: boolean; onImpact: (key: number) => void }) {
   const impactCallback = useRef(onImpact); impactCallback.current = onImpact;

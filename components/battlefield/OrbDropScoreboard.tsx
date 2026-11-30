@@ -97,3 +97,16 @@ export function DropScoreboard({ score, anchor }: { score: DropScore; anchor: Re
     <span className={`${styles.cell} ${styles.total}`}><Stack /><Flip value={battle} k={`b${battle}`} /></span>
   </div>;
 }
+
+/**
+ * 掉珠大數字（業主 2026-11-30 23:01）：盾牌連線觸發掉珠的那一刻，在棋盤中央顯示只有阿拉伯數字的大號掉珠數（例 512），
+ * 撐過掉落後縮小上移、收進上方計分板。絕對定位＋pointer-events:none（不跳版、不擋下一手拖曳）；無中文字（讀屏念 aria-label）。
+ * skill 56：金色漸層字＋深色底板、無死白死黑、無 >3Hz 閃爍、無整圈外光暈、每幀縮放變化 ≤0.12；減少動態＝只淡入淡出。
+ */
+export function DropBurst({ score }: { score: DropScore }) {
+  const total = score.chainTotal;
+  if (total === null || total <= 0) return null;
+  return <div key={score.chainKey} className={styles.burst} data-testid="orb-drop-burst" data-drops={total} role="img" aria-label={`本次掉 ${exact(total)} 顆法珠`}>
+    <span className={styles.burstNum} aria-hidden="true">{formatDropNumeral(total)}</span>
+  </div>;
+}

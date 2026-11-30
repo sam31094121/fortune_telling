@@ -7,7 +7,7 @@ import type { resolveOrbTurn } from '@/lib/beast-game/match3/resolve-turn';
 import OrbTreasures, { TreasureAnimation, type TreasureFlight } from './OrbTreasures';
 import { ReviveBanner, ReviveCardFx, ReviveChip, type RevivePhase } from './Match3Revive';
 import { ElementAffinityTint } from './ElementAffinityTint';
-import { DropScoreboard, ShieldDropBadge, DROP_SCORE_IDLE, type DropScore } from './OrbDropScoreboard';
+import { DropScoreboard, ShieldDropBadge, DropBurst, DROP_SCORE_IDLE, type DropScore } from './OrbDropScoreboard';
 import { requestShakeSway } from './useShakeSway';
 import { saturatingAdd } from '@/lib/beast-game/match3/orb-drop';
 import reviveStyles from './Match3Revive.module.css';
@@ -1838,6 +1838,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         {rigEnabled && <ElementAffinityTint store={drag.store} board={board} foes={foes} host={root} />}
         {lineSweep && <i key={lineSweep.key} className={styles.lineSweep} data-testid="match3-line-clear" data-axis={lineSweep.axis} data-index={lineSweep.index} style={lineSweep.axis === 'row' ? { top: `${(lineSweep.index + .5) / cfg.rows * 100}%`, left: 0, right: 0 } : { left: `${(lineSweep.index + .5) / cfg.cols * 100}%`, top: 0, bottom: 0 }} aria-hidden="true" />}
         {cfg.id === 'hard45' && <ShieldDropBadge store={drag.store} board={board} magic={magic} mode={cfg.id} host={drag.ref} />}
+        {cfg.id === 'hard45' && <DropBurst score={dropScore} />}
         {banner && (banner.visual
           ? <div className={`${styles.chainEffect} ${banner.kind === 'skill' ? styles.chainCharged : ''} ${banner.kind === 'counter' ? styles.chainCounter : ''}`} data-testid="match3-chain-effect" role="status"><span className={styles.srOnly}>{banner.text}</span><span aria-hidden="true" className={styles.chainRing} /><span aria-hidden="true" className={styles.chainCore} /></div>
           : <div className={`${styles.banner} ${styles['b_' + banner.kind]}`} data-testid="match3-banner" role="status">{banner.text}</div>)}
