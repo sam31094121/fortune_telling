@@ -93,14 +93,16 @@ function normalizeBaziInput(value: unknown): BaziRuntimeInput {
   const name = typeof value.name === 'string' ? value.name.trim() : '';
   const birthDate = typeof value.birthDate === 'string' ? value.birthDate : '';
   const timeUnknown = value.timeUnknown === true || value.birthHourBranch === 'unknown' || value.birthTimeKnown === false;
-  const birthTime = typeof value.birthTime === 'string' && value.birthTime.length > 0 ? value.birthTime : '12:00';
+  // 不補任何假時間：未知時辰就是空字串；只選時辰卡時由時辰決定時柱。
+  const birthTime = !timeUnknown && typeof value.birthTime === 'string' ? value.birthTime : '';
+  const hasTraditionalHour = [value.traditionalHour, value.birthHourBranch].some((hour) => typeof hour === 'string' && hour !== '' && hour !== 'unknown');
   const gender = value.gender as BaziAnalysisInput['gender'];
   const country = typeof value.country === 'string' && value.country.trim().length > 0 ? value.country.trim() : '台灣';
   const city = typeof value.city === 'string' && value.city.trim().length > 0 ? value.city.trim() : '台北';
 
   if (name.length > 20) throw new Error('姓名請勿超過 20 個字。');
   if (!isValidBirthday(birthDate)) throw new Error('請提供有效生日。');
-  if (!timeUnknown && !/^([01]\d|2[0-3]):[0-5]\d$/.test(birthTime)) throw new Error('請選擇有效出生時間。');
+  if (!timeUnknown && (birthTime || !hasTraditionalHour) && !/^([01]\d|2[0-3]):[0-5]\d$/.test(birthTime)) throw new Error('請選擇有效出生時間。');
   if (!VALID_GENDERS.includes(gender)) throw new Error('請選擇有效性別。');
   return {
     name,

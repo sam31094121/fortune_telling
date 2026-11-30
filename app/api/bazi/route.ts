@@ -24,7 +24,7 @@ function normalizeInput(body: BaziApiBody): BaziRuntimeInput {
   return {
     name: typeof source.name === 'string' ? source.name.trim() : '',
     birthDate: typeof source.birthDate === 'string' ? source.birthDate.trim() : '',
-    birthTime: typeof source.birthTime === 'string' && source.birthTime.trim() ? source.birthTime.trim() : timeUnknown ? '12:00' : '',
+    birthTime: typeof source.birthTime === 'string' && source.birthTime.trim() ? source.birthTime.trim() : '',
     gender: source.gender === 'male' || source.gender === 'female' ? source.gender : '' as BaziAnalysisInput['gender'],
     country: typeof source.country === 'string' && source.country.trim() ? source.country.trim() : '台灣',
     city: typeof source.city === 'string' && source.city.trim() ? source.city.trim() : '台北',
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   try {
     const input = normalizeInput(body);
     const missing = ['birthDate', 'gender'].filter((field) => !input[field as keyof BaziAnalysisInput]);
-    if (!input.timeUnknown && !input.birthTime) missing.push('birthTime');
+    if (!input.timeUnknown && !input.birthTime && !input.traditionalHour && !input.birthHourBranch) missing.push('birthTime');
     if (missing.length > 0) {
       return NextResponse.json({
         success: false,

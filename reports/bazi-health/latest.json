@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-11-30T05:25:48.338Z",
-  "gitHead": "5039ffa",
+  "measuredAt": "2026-11-30T05:33:46.965Z",
+  "gitHead": "cbb8582",
   "passed": 17,
   "failed": 0,
   "hooksOk": false,
@@ -51,7 +51,7 @@
       "label": "獨立審查（400 組）",
       "script": "test:bazi-independent-audit",
       "ok": true,
-      "seconds": 22,
+      "seconds": 21,
       "summary": "{\"charts\":400,\"failureKinds\":{}}"
     },
     {
@@ -73,7 +73,7 @@
       "script": "test:bazi-skill-file",
       "ok": true,
       "seconds": 1,
-      "summary": "bazi-skill-file: 78 checks passed"
+      "summary": "bazi-skill-file: 89 checks passed"
     },
     {
       "label": "其餘八字守門（7 支）",

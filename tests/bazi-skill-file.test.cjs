@@ -86,4 +86,19 @@ const rec = jiti(path.join(root, 'lib/bazi/engine.ts')).createBaziCore({ gender:
 ok(rec.solarTermSource === 'lunar-typescript@' + require(path.join(root, 'node_modules/lunar-typescript/package.json')).version, '節氣來源版本必須等於實際安裝版本');
 for (const k of ['solarTermTimestamp', 'timezone', 'yearBoundaryRule', 'dayBoundaryRule', 'timeCorrectionMode', 'ruleSetVersion']) ok(typeof rec[k] === 'string' && rec[k].length > 0, '紀錄缺欄位：' + k);
 ok(/^2024-02-04 16:2/.test(rec.solarTermTimestamp), '立春後一分鐘的節氣時刻應為當日立春：' + rec.solarTermTimestamp);
+// 9. 八字核心與管線不得接 AI 模型（四柱、十神只能由確定性程式算）
+for (const f of ['lib/bazi/engine.ts', 'lib/bazi-engine.ts', 'lib/bazi-professional-result-v5.ts', 'lib/bazi-detail.ts', 'lib/analysis-job-runner.ts', 'app/api/bazi/route.ts']) ok(!/@google\/genai|@anthropic-ai|from 'openai'|generateContent\(/.test(read(f)), '八字管線不得呼叫 AI 模型：' + f);
+// 10. 八字流程不得補假時間（12:00）
+for (const f of ['lib/analysis-job-runner.ts', 'app/api/bazi/route.ts']) {
+  const src = read(f); const bazi = f.includes('runner') ? src.slice(src.indexOf('function normalizeBaziInput'), src.indexOf('async function withJobTimeout')) : src;
+  ok(bazi.length > 100 && !/['"]12:00['"]/.test(bazi), '八字輸入不得補 12:00：' + f);
+}
+const { attachBaziProfessionalCoreV5 } = jiti(path.join(root, 'lib/bazi-professional-result-v5.ts'));
+const full = (i) => { const input = { ...baseIn, ...i }; return attachBaziProfessionalCoreV5(analyzeBazi(input), input); };
+const unknown = full({ birthTime: '', timeUnknown: true, birthTimeKnown: false });
+ok(unknown.professionalChart.chartMode === 'PARTIAL_BAZI' && unknown.professionalChart.calendar.birthTime === '時辰未提供' && !JSON.stringify(unknown.input).includes('12:00'), '未知時辰：三柱、顯示時辰未提供、輸入紀錄沒有 12:00');
+const hourCard = full({ birthTime: '', birthHourBranch: '寅', traditionalHour: '寅' });
+ok(hourCard.professionalChart.chartMode === 'FULL_BAZI' && hourCard.professionalChart.calendar.birthTimeDisplay === '03:00-04:59', '只給時辰（沒有分鐘）仍可排完整四柱');
+let rejected = false; try { full({ birthTime: '' }); } catch { rejected = true; }
+ok(rejected, '沒說未知、也沒有時間或時辰：必須拒絕，不得默默補時間');
 console.log(`bazi-skill-file: ${checks} checks passed`);

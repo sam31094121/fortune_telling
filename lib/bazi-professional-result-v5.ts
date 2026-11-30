@@ -151,10 +151,12 @@ function birthInputFingerprint(input: BaziRuntimeInput): string {
 function assertValidRuntimeInput(input: BaziRuntimeInput) {
   const missing = ['birthDate', 'gender'].filter((key) => !input[key as keyof BaziRuntimeInput]);
   const timeUnknown = input.timeUnknown === true || input.birthHourBranch === 'unknown' || input.birthTimeKnown === false;
-  if (!timeUnknown && !input.birthTime) missing.push('birthTime');
+  // 只知道時辰（沒有分鐘）是合法輸入；時柱由時辰決定，不需要也不得補一個假時間。
+  const hourOnly = !input.birthTime && Boolean(resolveTraditionalHour(input));
+  if (!timeUnknown && !input.birthTime && !hourOnly) missing.push('birthTime');
   if (missing.length > 0) throw new Error(`BAZI_PIPELINE_INPUT_INVALID: ${missing.join(',')}`);
   if (!/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(input.birthDate)) throw new Error('BAZI_PIPELINE_INPUT_INVALID: birthDate');
-  if (!timeUnknown && !/^([01]\d|2[0-3]):[0-5]\d$/.test(input.birthTime)) throw new Error('BAZI_PIPELINE_INPUT_INVALID: birthTime');
+  if (!timeUnknown && !hourOnly && !/^([01]\d|2[0-3]):[0-5]\d$/.test(input.birthTime)) throw new Error('BAZI_PIPELINE_INPUT_INVALID: birthTime');
   if (input.gender !== 'male' && input.gender !== 'female') throw new Error('BAZI_PIPELINE_INPUT_INVALID: gender');
 }
 
