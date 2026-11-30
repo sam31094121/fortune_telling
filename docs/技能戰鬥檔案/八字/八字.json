@@ -114,6 +114,12 @@
       "script": "npm run test:bazi-independent-audit",
       "scope": "日柱（儒略日）、月干（五虎遁）、時干（五鼠遁）、天干十神、藏干與十神、十二運、空亡、胎元、胎息、大運序列與方向、流年干支與十神；隨機 400 組生日逐項比對，另有 1500 組一次性掃描 0 差異（2026-11-26）",
       "sharedDependency": "年柱立春界與月支節氣界取 lunar-typescript（香港天文台表已證實，見來源登記）"
+    },
+    "golden50": {
+      "script": "npm run test:bazi-golden-50",
+      "scope": "60 個案例：立春前後 10、十二節交界 12、子時換日 8、農曆閏月 6（含農曆輸入反推）、時區與夏令與真太陽時 6、性別與大運順逆與起運年 8、未知時辰 4，另加 3 組各重算 100 次一致、流年立春界 3 組",
+      "method": "年月柱節氣界用太陽視黃經天文公式獨立求交節時刻（Meeus 低精度，約±15 分，邊界案例放在交節前後 12 小時），日柱儒略日、時柱五鼠遁、真太陽時均時差改用赤經法交叉",
+      "honesty": "獨立算法核對案例，不是人工逐盤核對；人工核對的只有業主兩張紙本"
     }
   },
   "ironRules": [
@@ -183,6 +189,22 @@
     "sourceLevel": "D",
     "providedBy": "業主",
     "addedAt": "2026-11-30",
-    "note": "規格目標，不代表現行引擎已符合；盤點（AUDIT）完成前不得宣稱符合，不得為迎合舊結果改壞正確算法。"
+    "note": "規格目標，不代表現行引擎已符合；盤點（AUDIT）完成前不得宣稱符合，不得為迎合舊結果改壞正確算法。",
+    "progress": {
+      "addedAt": "2026-11-30",
+      "done": [
+        "第 1 項 不存在的日期明確報錯",
+        "第 2 項 時間校正（TRUE_SOLAR_TIME：經度、IANA 時區含歷史夏令、均時差；預設仍為標準時間）",
+        "第 3 項 流年以立春為界並可由 referenceDate 重現",
+        "第 4 項 紀錄欄位 analysisId／engineVersion／ruleSetVersion／inputPrecision／verifiedAt",
+        "第 5 項 Golden 50 與重算 100 次"
+      ],
+      "notDone": [
+        "手機 320–430px、Android Chrome、iPhone Safari、LINE WebView 實測",
+        "人工逐盤核對的 50 組（目前為獨立算法案例）",
+        "SHADOW_MODE 新舊比對與 CUTOVER／移除舊核心",
+        "前端與 API 尚未傳入 timeCorrection／longitude，真太陽時目前只在核心可用"
+      ]
+    }
   }
 }

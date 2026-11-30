@@ -109,6 +109,12 @@ export interface BaziBirthInput {
   timezone?: string;
   calendarType?: 'SOLAR' | 'LUNAR';
   isLeapMonth?: boolean;
+  /** 時間校正方式；預設 STANDARD_TIME（輸入的鐘錶時間即排盤時間，不偷偷校正）。TRUE_SOLAR_TIME 必須同時給 longitude 與 IANA timezone。 */
+  timeCorrection?: 'STANDARD_TIME' | 'TRUE_SOLAR_TIME';
+  /** 出生地經度（東經為正）；只在 TRUE_SOLAR_TIME 使用。 */
+  longitude?: number;
+  /** 流年起算的參考日期 YYYY-M-D；未給則用今天。相同輸入加相同參考日期，結果必須完全一致。 */
+  referenceDate?: string;
 }
 
 // ==================== 輸出模型 ====================
@@ -145,6 +151,31 @@ export interface BaziShenShaItem {
   source: { sourceId: string; title: string; printedPage: string; url: string };
 }
 
+export interface BaziTimeCorrectionRecord {
+  mode: 'STANDARD_TIME' | 'TRUE_SOLAR_TIME';
+  /** APPLIED＝已校正；NOT_REQUESTED＝未要求；NOT_APPLIED＝要求了但時間精度不足（不補午時、不假裝校正）。 */
+  status: 'APPLIED' | 'NOT_REQUESTED' | 'NOT_APPLIED';
+  reason: string;
+  clockDateTime: string;
+  correctedDateTime: string;
+  appliedMinutes: number;
+  dstMinutes: number;
+  longitudeMinutes: number;
+  equationOfTimeMinutes: number;
+  longitude: number | null;
+  timezone: string | null;
+}
+
+/** 每次運算的紀錄（規格第六章）：analysisId 由輸入＋引擎＋規則版本決定（相同輸入必得相同 id），核心的 verifiedAt 恆為 null（保持可重現）；由 API 層用 stampVerifiedAt 蓋章，且只有通過驗證閘門才蓋。 */
+export interface BaziAnalysisRecord {
+  analysisId: string;
+  engineVersion: string;
+  ruleSetVersion: string;
+  inputPrecision: BaziTimePrecision;
+  verifiedAt: string | null;
+  status: 'VERIFIED' | 'NOT_VERIFIED';
+}
+
 export interface BaziProfessionalResult {
   engine: { name: string; version: string; ruleSet: string; yearBoundary: string; monthBoundary: string; lateZiRule: string; timeCorrectionMode: string };
   chartMode: BaziChartMode;
@@ -158,6 +189,8 @@ export interface BaziProfessionalResult {
     solarTerm: string;
     solarTermTime: string;
     yearBoundaryRule: string;
+    /** 時間校正紀錄：實際用哪個時間排盤、為什麼。 */
+    timeCorrection: BaziTimeCorrectionRecord;
   };
   pillars: {
     year: BaziPillarModel;
@@ -197,6 +230,9 @@ export interface BaziProfessionalResult {
   daYun: BaziDaYunStep[] | 'NOT_CALCULATED';
   daYunMeta: { direction: 'FORWARD' | 'BACKWARD'; startAgeYears: number; startAgeMonths: number; startAgeDays: number } | 'NOT_CALCULATED';
   annualLuck: BaziAnnualLuckItem[];
+  /** 流年取法紀錄：以立春為界、起算年與參考日期。 */
+  annualLuckMeta: { boundary: 'LI_CHUN'; referenceDate: string; startYear: number };
+  record: BaziAnalysisRecord;
   shenSha: BaziShenShaItem[] | 'NOT_CALCULATED_FOR_HOUR_ITEMS';
   verification: {
     calendarVerified: boolean;
@@ -242,6 +278,36 @@ function traditionalHourToClock(branch: Branch): { hour: number; minute: number 
 
 // ==================== 主入口：createBaziCore ====================
 
+/** 內容雜湊（cyrb53，非安全用途）：相同輸入＋引擎＋規則版本 → 相同 analysisId；不含姓名與出生資料原文。 */
+function analysisIdOf(input: BaziBirthInput, mode: string): string {
+  const text = JSON.stringify([BAZI_ENGINE.version, BAZI_ENGINE.ruleSet, mode, input.gender, input.birthDate, input.birthTimeKnown, input.birthTime ?? null, input.traditionalHour ?? null, input.calendarType ?? 'SOLAR', input.isLeapMonth ?? false, input.longitude ?? null, input.timezone ?? null, input.referenceDate ?? null]);
+  let h1 = 0xdeadbeef; let h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 'bz-' + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, '0');
+}
+
+/** IANA 時區在某個「鐘錶時間」的總偏移（分鐘，含當時夏令）。用 Intl 歷史時區資料，台灣 1974–75、1979 夏令等都會自動反映。 */
+function zoneOffsetMinutes(timeZone: string, y: number, m: number, d: number, hh: number, mm: number): number {
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+  const offsetAt = (utcMs: number): number => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date(utcMs)).map((x) => [x.type, Number(x.value)])) as Record<string, number>;
+    return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - utcMs) / 60000);
+  };
+  const naive = Date.UTC(y, m - 1, d, hh, mm, 0);
+  let off = offsetAt(naive);
+  off = offsetAt(naive - off * 60000); // 第二次迭代：跨夏令邊界時以實際偏移重算
+  return off;
+}
+
+/** 均時差（分鐘，Spencer 1971 近似，誤差約 ±0.5 分）。 */
+function equationOfTimeMinutes(y: number, m: number, d: number): number {
+  const doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+  const g = (2 * Math.PI / 365) * (doy - 1);
+  return 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+}
+
 /** 國曆日期是否真的存在（含閏年）。 */
 function isRealSolarDate(y: number, m: number, d: number): boolean {
   if (m < 1 || m > 12 || d < 1) return false;
@@ -273,7 +339,7 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   }
 
   // ---- 2. 曆法轉換（SOLAR / LUNAR）----
-  let solar;
+  let solar: ReturnType<typeof Solar.fromYmdHms>;
   if ((input.calendarType ?? 'SOLAR') === 'LUNAR') {
     // 農曆輸入 → 轉國曆（lunar-typescript Lunar.fromYmdHms 閏月以負月表示）
     const lunarMonth = input.isLeapMonth ? -m : m;
@@ -284,6 +350,37 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
     solar = lunarObj.getSolar();
   } else {
     solar = Solar.fromYmdHms(y, m, d, hour, minute, 0);
+  }
+  const clockDateTime = solar.toYmdHms();
+  const noCorrection = (status: 'NOT_REQUESTED' | 'NOT_APPLIED', reason: string): BaziTimeCorrectionRecord => ({
+    mode: input.timeCorrection ?? 'STANDARD_TIME', status, reason, clockDateTime, correctedDateTime: clockDateTime,
+    appliedMinutes: 0, dstMinutes: 0, longitudeMinutes: 0, equationOfTimeMinutes: 0, longitude: input.longitude ?? null, timezone: input.timezone ?? null,
+  });
+  let timeCorrection: BaziTimeCorrectionRecord = noCorrection('NOT_REQUESTED', '採標準時間：輸入的鐘錶時間即排盤時間，未做任何校正。');
+  if (input.timeCorrection === 'TRUE_SOLAR_TIME') {
+    if (timePrecision !== 'EXACT_TIME') {
+      timeCorrection = noCorrection('NOT_APPLIED', '真太陽時需要精確到分的出生時間；時辰或未知時間不校正，也不自動補時。');
+    } else {
+      if (typeof input.longitude !== 'number' || !Number.isFinite(input.longitude) || input.longitude < -180 || input.longitude > 180) throw new Error('BAZI_INPUT_INVALID_TIMECORRECTION: 真太陽時必須提供 -180 到 180 的出生地經度');
+      if (!input.timezone || !/^[A-Za-z_]+\/[A-Za-z_\/+-]+$/.test(input.timezone)) throw new Error('BAZI_INPUT_INVALID_TIMECORRECTION: 真太陽時必須提供 IANA 時區（例如 Asia/Taipei）');
+      const cy = solar.getYear(); const cm = solar.getMonth(); const cd = solar.getDay();
+      let total: number; let std: number;
+      try {
+        total = zoneOffsetMinutes(input.timezone, cy, cm, cd, solar.getHour(), solar.getMinute());
+        std = Math.min(zoneOffsetMinutes(input.timezone, cy, 1, 1, 12, 0), zoneOffsetMinutes(input.timezone, cy, 7, 1, 12, 0));
+      } catch { throw new Error('BAZI_INPUT_INVALID_TIMECORRECTION: 不認得的時區 ' + input.timezone); }
+      const dst = total - std; // 夏令時間分鐘數（無夏令為 0）
+      const lonMin = input.longitude * 4 - std; // 與標準子午線的經度差（每度 4 分鐘）
+      const eot = equationOfTimeMinutes(cy, cm, cd);
+      const applied = Math.round(lonMin - dst + eot);
+      const shifted = new Date(Date.UTC(cy, cm - 1, cd, solar.getHour(), solar.getMinute(), 0) + applied * 60000);
+      solar = Solar.fromYmdHms(shifted.getUTCFullYear(), shifted.getUTCMonth() + 1, shifted.getUTCDate(), shifted.getUTCHours(), shifted.getUTCMinutes(), 0);
+      timeCorrection = {
+        mode: 'TRUE_SOLAR_TIME', status: 'APPLIED', clockDateTime, correctedDateTime: solar.toYmdHms(), appliedMinutes: applied, dstMinutes: dst,
+        longitudeMinutes: Math.round(lonMin * 100) / 100, equationOfTimeMinutes: Math.round(eot * 100) / 100, longitude: input.longitude, timezone: input.timezone,
+        reason: `真太陽時＝鐘錶時間 − 夏令 ${dst} 分 + 經度差 ${Math.round(lonMin * 100) / 100} 分 + 均時差 ${Math.round(eot * 100) / 100} 分`,
+      };
+    }
   }
   const lunar = solar.getLunar();
   const eightChar = lunar.getEightChar();
@@ -425,11 +522,19 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   }
 
   // ---- 9. AnnualLuckEngine（流年干支＝確定性；ganzhi 以立春為界標註）----
-  const nowYear = new Date().getFullYear();
+  // 起算年以立春為界：參考日期在該年立春之前，流年還屬上一年。參考日期可由輸入指定，使結果可重現。
+  const refMatch = input.referenceDate ? /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(input.referenceDate.trim()) : null;
+  if (input.referenceDate && (!refMatch || !isRealSolarDate(Number(refMatch[1]), Number(refMatch[2]), Number(refMatch[3])))) throw new Error('BAZI_INPUT_INVALID_DATE: referenceDate 不是存在的國曆日期');
+  const today = new Date();
+  const [refY, refM, refD] = refMatch ? [Number(refMatch[1]), Number(refMatch[2]), Number(refMatch[3])] : [today.getFullYear(), today.getMonth() + 1, today.getDate()];
+  const liChunYear = Solar.fromYmdHms(refY, refM, refD, 12, 0, 0).getLunar().getEightChar().getYear(); // 以立春為界的年干支
+  const stemAt = (yy: number) => STEMS[(((yy - 4) % 10) + 10) % 10];
+  const branchAt = (yy: number) => BRANCHES[(((yy - 4) % 12) + 12) % 12];
+  const startYear = (liChunYear === stemAt(refY) + branchAt(refY)) ? refY : refY - 1;
+  const referenceDate = `${refY}-${String(refM).padStart(2, '0')}-${String(refD).padStart(2, '0')}`;
   const annualLuck: BaziAnnualLuckItem[] = [];
-  for (let yy = nowYear; yy < nowYear + 6; yy++) {
-    const stem = STEMS[(yy - 4) % 10 < 0 ? ((yy - 4) % 10) + 10 : (yy - 4) % 10];
-    const branch = BRANCHES[(yy - 4) % 12 < 0 ? ((yy - 4) % 12) + 12 : (yy - 4) % 12];
+  for (let yy = startYear; yy < startYear + 6; yy++) {
+    const stem = stemAt(yy); const branch = branchAt(yy);
     annualLuck.push({ year: yy, ganZhi: `${stem}${branch}`, stemTenGod: calculateTenGod(dayMasterStem, stem), branch });
   }
 
@@ -468,11 +573,20 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   if (!luckCyclesVerified) issues.push('LUCK_CYCLES_NOT_VERIFIED');
   const readyForInterpretation = calendarVerified && pillarsVerified && tenGodsVerified && luckCyclesVerified;
 
+  const record: BaziAnalysisRecord = {
+    analysisId: analysisIdOf(input, timeCorrection.mode),
+    engineVersion: BAZI_ENGINE.version,
+    ruleSetVersion: BAZI_ENGINE.ruleSet,
+    inputPrecision: timePrecision,
+    verifiedAt: null, // 核心必須可重現（相同輸入結果完全相同），所以不放時間戳；由 API 層呼叫 stampVerifiedAt 蓋章
+    status: readyForInterpretation ? 'VERIFIED' : 'NOT_VERIFIED',
+  };
+
   return {
     engine: {
       name: BAZI_ENGINE.name, version: BAZI_ENGINE.version, ruleSet: BAZI_ENGINE.ruleSet,
       yearBoundary: BAZI_ENGINE.yearBoundary, monthBoundary: BAZI_ENGINE.monthBoundary,
-      lateZiRule: BAZI_ENGINE.lateZiRule, timeCorrectionMode: BAZI_ENGINE.timeCorrectionMode,
+      lateZiRule: BAZI_ENGINE.lateZiRule, timeCorrectionMode: timeCorrection.mode,
     },
     chartMode,
     timePrecision,
@@ -485,6 +599,7 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
       solarTerm,
       solarTermTime,
       yearBoundaryRule: 'LI_CHUN',
+      timeCorrection,
     },
     pillars: { year: yearPillar, month: monthPillar, day: dayPillar, hour: hourPillar },
     dayMaster: { stem: dayMasterStem, element: dmElement, yinYang: STEM_YINYANG[dayMasterStem] },
@@ -500,9 +615,17 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
     daYun,
     daYunMeta,
     annualLuck,
+    annualLuckMeta: { boundary: 'LI_CHUN', referenceDate, startYear },
+    record,
     shenSha: chartMode === 'FULL_BAZI' ? shenSha : shenSha, // PARTIAL 已排除時柱參與項
     verification: { calendarVerified, pillarsVerified, tenGodsVerified, luckCyclesVerified, readyForInterpretation, issues },
   };
+}
+
+/** API 層蓋驗證時間章：只有通過驗證閘門的結果才會有 verifiedAt，核心本身保持可重現。 */
+export function stampVerifiedAt(core: BaziProfessionalResult, now: Date = new Date()): BaziProfessionalResult {
+  if (!core.verification.readyForInterpretation) return core;
+  return { ...core, record: { ...core.record, verifiedAt: now.toISOString() } };
 }
 
 /** 驗證未通過即擋下 易經解盤（Gate） */

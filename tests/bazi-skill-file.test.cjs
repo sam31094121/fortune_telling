@@ -68,4 +68,7 @@ const bad = (input) => { try { coreForDates({ gender: 'male', birthTimeKnown: tr
 for (const d of ['2023-02-30', '2023-02-29', '2023-04-31', '1900-02-29', '2024-13-01', '2024-00-10', '2024-05-00']) ok(bad({ birthDate: d }), '不存在的國曆日期必須報 BAZI_INPUT_INVALID_DATE：' + d);
 ok(bad({ birthDate: '2023-06-30', calendarType: 'LUNAR' }), '不存在的農曆日期必須報 BAZI_INPUT_INVALID_DATE');
 for (const d of ['2024-02-29', '2000-02-29', '2023-12-31']) ok(!bad({ birthDate: d }), '存在的日期不得被誤擋：' + d);
+ok(pkg.scripts['test:bazi-golden-50'] && fs.existsSync(path.join(root, 'tests/bazi-golden-50.test.cjs')), 'Golden 50 測試必須存在並有 npm 指令');
+ok(/test:bazi-golden-50/.test(read('scripts/hooks/pre-push')), 'Golden 50 必須在推送閘');
+ok(skill.verification.golden50 && skill.engineeringSpec.progress.notDone.length > 0, '技能檔必須誠實列出未完成項（手機實測等）');
 console.log(`bazi-skill-file: ${checks} checks passed`);

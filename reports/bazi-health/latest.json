@@ -1,7 +1,7 @@
 {
-  "measuredAt": "2026-11-30T04:18:59.137Z",
-  "gitHead": "82a66f7",
-  "passed": 16,
+  "measuredAt": "2026-11-30T04:29:41.819Z",
+  "gitHead": "68b2281",
+  "passed": 17,
   "failed": 0,
   "hooksOk": false,
   "checks": [
@@ -9,7 +9,7 @@
       "label": "排盤黃金測試",
       "script": "test:bazi",
       "ok": true,
-      "seconds": 1,
+      "seconds": 2,
       "summary": "BAZI GOLDEN TESTS — PASS 89 / FAIL 0"
     },
     {
@@ -55,6 +55,13 @@
       "summary": "{\"charts\":400,\"failureKinds\":{}}"
     },
     {
+      "label": "Golden 50（獨立算法）",
+      "script": "test:bazi-golden-50",
+      "ok": true,
+      "seconds": 1,
+      "summary": "PASS"
+    },
+    {
       "label": "紙本流年神煞與旺衰格局",
       "script": "test:annual-shensha-paper",
       "ok": true,
@@ -66,7 +73,7 @@
       "script": "test:bazi-skill-file",
       "ok": true,
       "seconds": 1,
-      "summary": "bazi-skill-file: 61 checks passed"
+      "summary": "bazi-skill-file: 64 checks passed"
     },
     {
       "label": "其餘八字守門（7 支）",
@@ -93,7 +100,7 @@
       "label": "八字紫微交叉",
       "script": "test:bazi-ziwei-cross",
       "ok": true,
-      "seconds": 1,
+      "seconds": 2,
       "summary": "三核心交叉驗證（八字 → 紫微 → 易經）— PASS 111 / FAIL 0"
     },
     {
@@ -114,7 +121,7 @@
       "label": "五神守門",
       "script": "test:soul-match",
       "ok": true,
-      "seconds": 2,
+      "seconds": 3,
       "summary": "soul match — PASS 14"
     }
   ]
