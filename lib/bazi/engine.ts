@@ -337,6 +337,30 @@ function equationOfTimeMinutes(y: number, m: number, d: number): number {
   return 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
 }
 
+// ==================== 流年（全系統唯一公式） ====================
+
+/** 某「流年年份」的干支（該年立春起算；西元 4 年為甲子年）。 */
+export function yearPillarOf(year: number): { stem: Stem; branch: Branch; ganZhi: string } {
+  const stem = STEMS[(((year - 4) % 10) + 10) % 10];
+  const branch = BRANCHES[(((year - 4) % 12) + 12) % 12];
+  return { stem, branch, ganZhi: `${stem}${branch}` };
+}
+
+/** 某國曆日期屬於哪一個流年：以立春為界，立春前仍屬上一年。 */
+export function flowYearAt(y: number, m: number, d: number): number {
+  const ganZhi = Solar.fromYmdHms(y, m, d, 12, 0, 0).getLunar().getEightChar().getYear();
+  return ganZhi === yearPillarOf(y).ganZhi ? y : y - 1;
+}
+
+/** 連續流年表：干支、天干十神、地支本氣十神。 */
+export function flowYears(dayMaster: Stem, startYear: number, count: number) {
+  return Array.from({ length: count }, (_, index) => {
+    const year = startYear + index;
+    const { stem, branch, ganZhi } = yearPillarOf(year);
+    return { year, stem, branch, ganZhi, stemTenGod: calculateTenGod(dayMaster, stem), branchTenGod: calculateTenGod(dayMaster, HIDDEN_STEM_DICTIONARY[branch].primary) };
+  });
+}
+
 /** 國曆日期是否真的存在（含閏年）。 */
 function isRealSolarDate(y: number, m: number, d: number): boolean {
   if (m < 1 || m > 12 || d < 1) return false;
@@ -559,16 +583,9 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   if (input.referenceDate && (!refMatch || !isRealSolarDate(Number(refMatch[1]), Number(refMatch[2]), Number(refMatch[3])))) throw new Error('BAZI_INPUT_INVALID_DATE: referenceDate 不是存在的國曆日期');
   const today = new Date();
   const [refY, refM, refD] = refMatch ? [Number(refMatch[1]), Number(refMatch[2]), Number(refMatch[3])] : [today.getFullYear(), today.getMonth() + 1, today.getDate()];
-  const liChunYear = Solar.fromYmdHms(refY, refM, refD, 12, 0, 0).getLunar().getEightChar().getYear(); // 以立春為界的年干支
-  const stemAt = (yy: number) => STEMS[(((yy - 4) % 10) + 10) % 10];
-  const branchAt = (yy: number) => BRANCHES[(((yy - 4) % 12) + 12) % 12];
-  const startYear = (liChunYear === stemAt(refY) + branchAt(refY)) ? refY : refY - 1;
+  const startYear = flowYearAt(refY, refM, refD);
   const referenceDate = `${refY}-${String(refM).padStart(2, '0')}-${String(refD).padStart(2, '0')}`;
-  const annualLuck: BaziAnnualLuckItem[] = [];
-  for (let yy = startYear; yy < startYear + 6; yy++) {
-    const stem = stemAt(yy); const branch = branchAt(yy);
-    annualLuck.push({ year: yy, ganZhi: `${stem}${branch}`, stemTenGod: calculateTenGod(dayMasterStem, stem), branch });
-  }
+  const annualLuck: BaziAnnualLuckItem[] = flowYears(dayMasterStem, startYear, 6).map(({ year, ganZhi, stemTenGod, branch }) => ({ year, ganZhi, stemTenGod, branch }));
 
   // ---- 10. ShenShaEngine（輔助訊號，不凌駕核心）----
   const shenSha = computeShenSha(dayMasterStem, yearPillar.earthlyBranch, dayPillar.earthlyBranch, activePillars);

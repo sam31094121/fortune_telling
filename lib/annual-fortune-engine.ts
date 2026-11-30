@@ -1,3 +1,4 @@
+import { yearPillarOf } from './bazi/engine';
 import type { InsightRequest } from './types';
 import type { ZiweiPalaceEvidence, ZiweiSanFangAnalysis } from './ziwei-sanfang-engine';
 
@@ -240,12 +241,11 @@ function pickStable<T>(items: T[], seed: number, salt = 0) {
 }
 
 function calculateGanzhiYear(year: number) {
-  const stem = STEMS[((year - 4) % 10 + 10) % 10];
-  const branch = BRANCHES[((year - 4) % 12 + 12) % 12];
+  const { stem, branch, ganZhi } = yearPillarOf(year); // 流年公式唯一來源
   return {
     stem,
     branch,
-    ganzhi: `${stem}${branch}`,
+    ganzhi: ganZhi,
     element: STEM_ELEMENT[stem] ?? '未知',
   };
 }

@@ -16,7 +16,7 @@ import { Solar } from 'lunar-typescript';
 import { calculateDualChart, type DualChartResult } from '@/lib/dual-chart';
 import { createZiweiAstrolabe, hourToTimeIndex } from '@/lib/ziwei/engine';
 import { buildFlowYearShenSha, buildAnnualShenSha, annualTwelveAt } from '@/lib/dual-chart-iching-shensha';
-import { createBaziCore, computeInteractions, calculateTenGod, HIDDEN_STEM_DICTIONARY, type BaziInteraction, type BaziPillarModel, type Stem, type Branch } from '@/lib/bazi/engine';
+import { flowYearAt, yearPillarOf, createBaziCore, computeInteractions, calculateTenGod, HIDDEN_STEM_DICTIONARY, type BaziInteraction, type BaziPillarModel, type Stem, type Branch } from '@/lib/bazi/engine';
 import { asuraDeepScrub, asuraScrub, ASURA_FORBIDDEN_TERMS, ASURA_GANZHI_PAIR } from '@/lib/asura-display-alias';
 import { AsuraSkillError, asuraPlainLineOf, resolveAsuraInterpretation } from '@/features/ghost-asura/skill';
 import { ASURA_PLAIN, ASURA_TIMELINE, ASURA_VOICE, TIME_VOICE, composeTime, type AsuraPillarKey, type AsuraWhen, voiceLead } from '@/lib/server/ghost-asura-voice';
@@ -249,11 +249,11 @@ export interface AsuraTimeAxis {
   future: { luck: string[]; flowYears: [number, number]; triggers: Trigger[] };
 }
 
-const yearGanZhi = (year: number) => Solar.fromYmd(year, 7, 1).getLunar().getYearInGanZhiByLiChun();
+const yearGanZhi = (year: number) => yearPillarOf(year).ganZhi;
 /** 某日落在哪一個「立春年」（立春前屬前一年）。 */
 function liChunYearOf(y: number, m: number, d: number): { year: number; ganZhi: string } {
-  const ganZhi = Solar.fromYmd(y, m, d).getLunar().getYearInGanZhiByLiChun();
-  return { year: ganZhi === yearGanZhi(y) ? y : y - 1, ganZhi };
+  const year = flowYearAt(y, m, d);
+  return { year, ganZhi: yearGanZhi(year) };
 }
 
 export function computeTimeAxis(result: DualChartResult, gender: 'male' | 'female', now: Date = new Date()): AsuraTimeAxis | null {

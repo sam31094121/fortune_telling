@@ -3,6 +3,7 @@
  * 作為天模型的深層宇宙框架，補充星座與生日層
  */
 
+import { yearPillarOf } from './bazi/engine';
 import type { PersonalityMatrix } from './personality-matrix-engine';
 import { solarToLunarParts } from './lunar-calendar';
 
@@ -21,8 +22,7 @@ const STEM_TO_WUXING: Record<HeavenlyStem, WuxingElement> = {
 
 // 年份 → 天干（1924 年 = 甲子年，4年偏移）
 export function getHeavenlyStem(year: number): HeavenlyStem {
-  const idx = ((year - 4) % 10 + 10) % 10;
-  return HEAVENLY_STEMS[idx];
+  return yearPillarOf(year).stem as HeavenlyStem; // 年干公式唯一來源
 }
 
 // ─── 五行 ────────────────────────────────────────────────────────────

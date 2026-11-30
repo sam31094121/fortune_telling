@@ -8,6 +8,7 @@
  * - 純計算，不產話術
  */
 
+import { yearPillarOf } from './bazi/engine';
 import { TimelineCard, GhostAsuraTimelineResponse } from './types/ghost-asura-timeline';
 
 /** 天干五行對應 */
@@ -74,14 +75,8 @@ const CHIEF_STARS: Record<string, string> = {
  * 實際應用應該使用真實的農曆計算
  */
 function getYearGanZhi(year: number): { stem: string; branch: string } {
-  // 簡化算法：基於西元年份推算
-  const stemIndex = (year - 4) % 10; // 西元 4 年是甲子年
-  const branchIndex = (year - 4) % 12;
-
-  return {
-    stem: STEMS[stemIndex],
-    branch: BRANCHES[branchIndex],
-  };
+  const { stem, branch } = yearPillarOf(year); // 流年公式唯一來源
+  return { stem, branch };
 }
 
 /**

@@ -1,3 +1,4 @@
+import { yearPillarOf } from './bazi/engine';
 import { createZiweiCore, resolveSanFangSiZhengFor, type ZiweiBirthInput, type ZiweiPalaceResult } from './ziwei/engine';
 import { registeredStarGuidance } from './ziwei-destiny-card';
 import { buildComplementReference } from './red-luan-complement-reference';
@@ -415,7 +416,7 @@ export function buildRedLuanContextAlignment(
 }
 
 export function annualBranchOf(year: number): Branch {
-  return BRANCHES[((Math.trunc(year) - 4) % 12 + 12) % 12];
+  return yearPillarOf(Math.trunc(year)).branch as Branch; // 流年公式唯一來源
 }
 
 export function redLuanBranchOf(yearBranch: Branch): Branch {

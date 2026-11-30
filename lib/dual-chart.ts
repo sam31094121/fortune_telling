@@ -1,5 +1,5 @@
-import { calculateTenGod, HIDDEN_STEM_DICTIONARY, STEM_YINYANG, type Stem, type Branch, type BaziShenShaItem } from './bazi/engine';
-import { Solar, LunarUtil } from 'lunar-typescript';
+import { flowYearAt, flowYears, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
+import { LunarUtil } from 'lunar-typescript';
 import { getZodiacSign } from './zodiac';
 import { createZiweiCore, createZiweiAstrolabe, hourToTimeIndex } from './ziwei/engine';
 import { analyzeBazi } from './bazi-engine';
@@ -94,15 +94,9 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     traditionalInterpretationGate: { ...professional.professionalChart.traditionalInterpretationGate, shenShaRules: specialStars.rules } };
   const raw = createZiweiAstrolabe(ziwei.birthInput);
   const periods = raw.palaces.map(palace => ({ branch: String(palace.earthlyBranch), range: palace.decadal?.range ?? [], stage: String(palace.changsheng12 ?? ''), ages: [...palace.ages], boshi: String(palace.boshi12), suiqian: String(palace.suiqian12), jiangqian: String(palace.jiangqian12) }));
-  // Read the existing calendar library at mid-year, after Li Chun. No new annual algorithm.
-  const startYear = Number(today.slice(0, 4));
-  const annual = Array.from({ length: 15 }, (_, index) => {
-    const year = startYear + index;
-    const lunar = Solar.fromYmd(year, 7, 1).getLunar();
-    const stem = lunar.getYearGanByLiChun() as Stem;
-    const branch = lunar.getYearZhiByLiChun() as Branch;
-    return { year, age: year - y + 1, ganzhi: lunar.getYearInGanZhiByLiChun(), stemGod: calculateTenGod(bazi.dayMaster.stem, stem), branchGod: calculateTenGod(bazi.dayMaster.stem, HIDDEN_STEM_DICTIONARY[branch].primary) };
-  });
+  // 流年只用排盤核心的公式；起算年以立春為界（立春前仍屬上一年）。
+  const [ty, tm, td] = today.split('-').map(Number);
+  const annual = flowYears(bazi.dayMaster.stem, flowYearAt(ty, tm, td), 15).map(item => ({ year: item.year, age: item.year - y + 1, ganzhi: item.ganZhi, stemGod: item.stemTenGod, branchGod: item.branchTenGod }));
   // 流年神煞：今年＋明年（annual 以立春後的年干支為準），沿用本卡取法，後端算好話術。
   const flowCheck = { passed: mismatches.length === 0, mismatches };
   const flow = buildShenShaFlow(annual.slice(0, 2).map(a => buildFlowYearShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, input.gender as 'male' | 'female', flowCheck, { year: a.year, ganZhi: a.ganzhi })));

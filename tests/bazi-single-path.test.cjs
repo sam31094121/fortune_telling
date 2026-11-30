@@ -68,6 +68,31 @@ for (const f of [...walk('app'), ...walk('components')].filter((f) => f.endsWith
   if (!/<UnifiedBirthForm\b/.test(src)) continue;
   checks += 1; if (!/<ZiHourSelect\b|子時跨日確認/.test(src)) fails.push('表單缺子時午夜前後選項：' + f);
 }
+// A4 列印（神煞易經）與八字頁：四柱、起運、大運、流年逐字相同
+const { calculateDualChart } = jiti(path.join(root, 'lib/dual-chart.ts'));
+const { yearPillarOf, flowYearAt, flowYears } = jiti(path.join(root, 'lib/bazi/engine.ts'));
+for (const [birthDate, gender, key, time] of [['1974-06-28', 'male', 'you', '17:30'], ['1987-08-12', 'female', 'chen', '07:30'], ['1974-07-02', 'female', 'zi', '23:30'], ['1974-07-02', 'female', 'zi', '00:30']]) {
+  const a4 = calculateDualChart({ birthDate, birthTime: time, birthHourBranch: key, gender, calendarType: 'solar', timezone: 'Asia/Taipei' });
+  const input = { name: '測試', birthDate, gender, country: '台灣', city: '台北', birthTime: time, birthHourBranch: key };
+  const page = attachBaziProfessionalCoreV5(analyzeBazi(input), input);
+  const pageCore = page.professionalChart.traditionalCore;
+  checks += 1; if (sig(a4.core) !== sig(pageCore)) fails.push(`A4 與八字頁分岔 ${birthDate} ${time}：${sig(a4.core)} ／ ${sig(pageCore)}`);
+  checks += 1; if (JSON.stringify(a4.bazi.luckCycles) !== JSON.stringify(page.luckCycles)) fails.push('A4 大運與八字頁不同 ' + birthDate);
+  for (const item of pageCore.annualLuck) { const same = a4.annual.find((x) => x.year === item.year); checks += 1; if (!same || same.ganzhi !== item.ganZhi || same.stemGod !== item.stemTenGod) fails.push(`A4 流年與八字頁不同 ${birthDate} ${item.year}`); }
+  checks += 1; if (a4.annual[0].year !== pageCore.annualLuck[0].year) fails.push('A4 流年起算年與八字頁不同');
+}
+// 流年公式只有一份：與曆法套件的立春年干支逐年相同
+const { Solar } = require('lunar-typescript');
+for (let y = 1901; y <= 2100; y++) if (yearPillarOf(y).ganZhi !== Solar.fromYmd(y, 7, 1).getLunar().getYearInGanZhiByLiChun()) fails.push('流年干支與曆法不同 ' + y);
+checks += 1;
+assert.equal(flowYearAt(2027, 1, 15), 2026); assert.equal(flowYearAt(2026, 2, 5), 2026); assert.equal(flowYears('甲', 2026, 2)[1].ganZhi, '丁未'); checks += 1;
+for (const file of [...walkAll('lib'), ...walkAll('app')]) {
+  if (file === 'lib/bazi/engine.ts' || !/\.tsx?$/.test(file)) continue;
+  const src = fs.readFileSync(path.join(root, file), 'utf8');
+  if (/getYearInGanZhiByLiChun|getYearGanByLiChun|\(\s*year\)?\s*-\s*4\)\s*%\s*1[02]/.test(src)) fails.push('流年公式另寫了一份：' + file);
+}
+checks += 1;
+function walkAll(d) { return fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkAll(d + '/' + e.name) : [d + '/' + e.name])); }
 console.log(`bazi-single-path: ${checks} checks`);
 if (fails.length) { fails.slice(0, 20).forEach((f) => console.error(f)); console.error(`FAIL ${fails.length}`); process.exit(1); }
 console.log('PASS');

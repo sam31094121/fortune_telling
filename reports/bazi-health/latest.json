@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-11-30T06:08:10.315Z",
-  "gitHead": "6070c78",
+  "measuredAt": "2026-11-30T06:14:18.173Z",
+  "gitHead": "1d59662",
   "passed": 18,
   "failed": 0,
   "hooksOk": false,
@@ -51,7 +51,7 @@
       "label": "獨立審查（400 組）",
       "script": "test:bazi-independent-audit",
       "ok": true,
-      "seconds": 22,
+      "seconds": 21,
       "summary": "{\"charts\":400,\"failureKinds\":{}}"
     },
     {
