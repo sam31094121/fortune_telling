@@ -180,7 +180,45 @@
   "sourceReview": {
     "registry": "docs/技能戰鬥檔案/八字/來源登記.json",
     "section": "researchNotes.bloodbladeMoonVoidReview",
-    "status": "研究紀錄，未啟用新規則；月空仍指定參考、血刃仍停用、旺衰格局五神仍本派方法。"
+    "status": "研究紀錄，未啟用新規則；月空仍指定參考、血刃仍停用、旺衰格局五神仍本派方法。",
+    "batchReference": "researchNotes.sourceCompletionBatch20261130",
+    "topics": [
+      {
+        "id": "XR-20261130",
+        "topic": "血刃",
+        "status": "BLOCKED_SOURCE_RESEARCH",
+        "entry": "lib/dual-chart-iching-shensha.ts unavailableRules[xueren]",
+        "missing": "八字適用月制、閏月與查柱的完整方法依據"
+      },
+      {
+        "id": "YK-20261130",
+        "topic": "月空",
+        "status": "REFERENCE_METHOD_SCOPE_PENDING",
+        "entry": "lib/dual-chart-iching-shensha.ts buildDualChartShenSha yuekong",
+        "missing": "四柱皆查與時干適用原典範圍"
+      },
+      {
+        "id": "AN-20261130",
+        "topic": "年度單一神煞",
+        "status": "PLATFORM_METHOD_NOT_CLASSICAL_CERTIFIED",
+        "entry": "lib/dual-chart-iching-shensha.ts annualTwelveAt；lib/dual-chart.ts flowYearAt",
+        "missing": "本命年支取主、性別方向、立春年界的同版文獻；命理探原同位別稱仍須按版本原頁核對"
+      },
+      {
+        "id": "ST-20261130",
+        "topic": "旺衰門檻",
+        "status": "PLATFORM_NUMERIC_METHOD",
+        "entry": "lib/bazi/engine.ts BAZI_STRENGTH_METHOD／seasonalStrength",
+        "missing": "現行定量參數的可追溯制定依據；不能由一般旺衰句推出新門檻"
+      },
+      {
+        "id": "PG-20261130",
+        "topic": "格局與喜忌五神",
+        "status": "PARTIAL_CLASSICAL_SUPPORT_CONFLICT_RETAINED",
+        "entry": "lib/bazi-engine.ts buildStructurePattern／chooseGods",
+        "missing": "透干優先序、會合兼格例外與五神欄位語義的完整採用契約"
+      }
+    ]
   },
   "engineeringSpec": {
     "file": "docs/技能戰鬥檔案/八字/八字工程公式.md",

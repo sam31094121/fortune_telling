@@ -1716,6 +1716,116 @@
         }
       ],
       "requiredDecision": "如要從工程統一再升級為單一古籍判讀體系，需選定是否採子平真詮格局用神作新的判讀契約；它不是42/52的有來源替代數值，也不能承諾現有五神輸出不變。現階段僅提案，未切換。"
+    },
+    "bloodbladeActivationReview20261130": {
+      "status": "RESEARCH_ONLY_NOT_ACTIVATED",
+      "scope": "血刃新增已授權，但不偽造公式核定；其他規則不變",
+      "newPrimaryEvidence": {
+        "title": "逢雨亭哲學講義大全",
+        "archive": "NLC511-027032013015301-16501",
+        "location": "印頁88–89；PDF第103–104頁（總339頁）",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/NLC511-027032013015301-16501_%E5%93%B2%E5%AD%B8%E8%AC%9B%E7%BE%A9%E5%A4%A7%E5%85%A8.pdf",
+        "verification": "實際下載館藏PDF並渲染第103、104頁目視核對；不是只讀搜尋摘要",
+        "table": "正月丑、二月未、三月寅、四月申、五月卯、六月酉、七月辰、八月戌、九月巳、十月亥、十一月午、十二月子",
+        "layoutCorrection": "印頁89頂端「以生月地支作主」屬上頁天耗地耗續文，不是下方血刃起法之解說；不可錯接為血刃取主證據",
+        "missing": "血刃段未明定節月／農曆月、閏月處理、查日支／時支／四柱全查；未見可直接採用的完整八字適用契約"
+      },
+      "alternative": {
+        "title": "星學大成（四庫全書本）卷三・定血刃",
+        "url": "https://zh.wikisource.org/zh/星學大成_(四庫全書本)/卷03",
+        "scope": "公開原文轉錄：出生年起子於戌逆數；行限與陽刃劍鋒／羅孛條件，與月表不是同一公式",
+        "exclusion": "不能將此宮位／行限規則當八字四柱月支查表；未以其替換月表"
+      },
+      "decision": "維持BLOCKED_SOURCE，不新增正式命中。最小必要補證是可定位的出版原文或具名專家方法文件，明定月表用何種月份及查柱範圍／閏月處理；不是要業主重選月空或血刃。沒有這份適用依據，程式不能自行猜。"
+    },
+    "sourceCompletionBatch20261130": {
+      "status": "DOCUMENTATION_ONLY_NO_RUNTIME_RULE_CHANGE",
+      "focusedFollowup": {
+        "candidate": "問真公開神煞教材：血刃",
+        "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html",
+        "observed": "正文明列月支對照及查四柱，申月查辰；相較只列月份的古籍，查柱契約較明確。",
+        "classification": "已核iwzbz.com首頁為問真八字官網；本頁是同域公開教材，屬供應者第一手方法說明。未見版本日期、具名作者或所引古訣原頁，不能證網站方法永久不變，也不是已核出版原典。",
+        "monthConventionUrl": "https://www.iwzbz.com/artical/h5book/v5/3_1_100_6.html",
+        "monthConvention": "同域干支知識上篇明列十二節氣月界，申月從立秋至白露；起例問答3_1_3_3.html亦明定推月以節令為準。由月支取值時，農曆閏月不另設第十三格，是這兩頁與血刃頁相接的推論；血刃頁未另寫閏月專條。",
+        "policyLocation": "docs/技能戰鬥檔案/八字/shensha-rule-integrity/SKILL.md:31 明文限制排盤軟體不能單獨作正式公式或放行依據；:22及:118允許既有指定參考法保留PENDING_POOL，不等於所有新軟體表自動獲採。未要求只能古籍，不能自行增設這種絕對限制。",
+        "implementableCandidate": "若採此具名供應者版本，輸入取唯一八字引擎月支，逐柱查地支；不直接使用農曆月數，因此閏月不另編表；未知時柱不查。這是待採用工程方案，月支節氣契約來自平台，不冒稱該頁已交代。",
+        "differenceExample": "既有1987-08-12 08:00案例申月、四支卯申巳辰：候選只命中時辰，不命中日巳；10:00時支巳則不命中。正式版本目前仍未提供血刃。",
+        "activationBlock": "現行來源要求不允許單憑一般命理網站或排盤軟體放行；此候選不能自行升格。仍須可核出版方法確認同表及八字查柱契約，或明確另行決定採供應者參考版本的來源政策。現有啟用授權不等於已作後一項政策決定。",
+        "additionalBibliography": "另查得韋千里命學講義：韋氏命苑1936，NLC416-01jh000368-10155，卷一強弱篇、卷三格局篇；目前僅書目核實，不宣稱內含血刃完整規則或42/52依據。",
+        "bibliographyUrl": "https://commons.wikimedia.org/wiki/File:NLC416-01jh000368-10155_韋千里命學講義.pdf"
+      },
+      "items": [
+        {
+          "id": "XR-20261130",
+          "topic": "血刃",
+          "status": "BLOCKED_SOURCE_RESEARCH",
+          "edition": "逢雨亭哲學講義大全，NLC511-027032013015301-16501",
+          "location": "印頁88–89／PDF103–104；已目視影印",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/NLC511-027032013015301-16501_%E5%93%B2%E5%AD%B8%E8%AC%9B%E7%BE%A9%E5%A4%A7%E5%85%A8.pdf",
+          "supports": "十二月對照丑未寅申卯酉辰戌巳亥午子",
+          "scope": "月表本身可核；未明定節月／農曆、閏月及查柱",
+          "excludes": "頁首生月地支作主屬天耗地耗，不借用；不混祿前一辰或浮沉法",
+          "entry": "lib/dual-chart-iching-shensha.ts unavailableRules[xueren]",
+          "example": "僅假設節月七月、四支皆查時，申月丙辰時對辰；改丁巳時無辰。若閏六月同六月則查酉，兩例均無。不能升正式命中",
+          "missing": "八字適用月制、閏月與查柱的完整方法依據"
+        },
+        {
+          "id": "YK-20261130",
+          "topic": "月空",
+          "status": "REFERENCE_METHOD_SCOPE_PENDING",
+          "edition": "萬民英 星學大成 四庫全書本",
+          "location": "卷一 論月空；公開原典轉錄對讀，非本輪原頁影印認證",
+          "url": "https://zh.wikisource.org/wiki/星學大成_(四庫全書本)/卷01",
+          "supports": "寅午戌月壬、申子辰月丙、亥卯未月庚、巳酉丑月甲；從寅依壬庚丙甲循環",
+          "scope": "以月支對天干；五行精紀卷12立秋七月段亦列丙",
+          "excludes": "沒有由這段證明四柱天干皆查或時干適用；不是血刃同義項",
+          "entry": "lib/dual-chart-iching-shensha.ts buildDualChartShenSha yuekong",
+          "example": "申月→丙；丁戊癸丙只有時干丙符合本站四柱皆查參考法",
+          "missing": "四柱皆查與時干適用原典範圍"
+        },
+        {
+          "id": "AN-20261130",
+          "topic": "年度單一神煞",
+          "status": "PLATFORM_METHOD_NOT_CLASSICAL_CERTIFIED",
+          "edition": "萬民英 星學大成 四庫全書本",
+          "location": "卷二十八 流年論；原典轉錄全文已讀",
+          "url": "https://www.shidianguji.com/zh/book/SK1609/chapter/1kg7bdj11j0ui",
+          "supports": "從太歲起十二位：太歲太陽喪門太陰官符死符歲破龍德白虎福德吊客病符；取命限所臨之地",
+          "scope": "原篇宮限用途；本站本命年支抽取、性別方向及立春年界是另行平台契約",
+          "excludes": "不證男命逆女命順；本篇未稱第六位小耗，不由同序逕認所有用途同義",
+          "entry": "lib/dual-chart-iching-shensha.ts annualTwelveAt；lib/dual-chart.ts flowYearAt",
+          "example": "本命卯、流年申：女命位置5（第六位）死符；男命位置7（第八位）龍德，僅驗現行公式",
+          "missing": "本命年支取主、性別方向、立春年界的同版文獻；命理探原同位別稱仍須按版本原頁核對"
+        },
+        {
+          "id": "ST-20261130",
+          "topic": "旺衰門檻",
+          "status": "PLATFORM_NUMERIC_METHOD",
+          "edition": "萬民英 三命通會",
+          "location": "卷二 論年月日時；此前已讀原典轉錄",
+          "url": "https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v6ol1ufqd",
+          "supports": "以日干為主，年月時與月令、生剋制化合看",
+          "scope": "定性論述，非百分比公式",
+          "excludes": "不支持42/52、藏干1/0.5/0.3或月令1.5定量權重",
+          "entry": "lib/bazi/engine.ts BAZI_STRENGTH_METHOD／seasonalStrength",
+          "example": "先四捨五入三位，0.420偏弱、0.421中和、0.519中和、0.520偏旺；既有邊界測試只驗平台規則",
+          "missing": "現行定量參數的可追溯制定依據；不能由一般旺衰句推出新門檻"
+        },
+        {
+          "id": "PG-20261130",
+          "topic": "格局與喜忌五神",
+          "status": "PARTIAL_CLASSICAL_SUPPORT_CONFLICT_RETAINED",
+          "edition": "淵海子平／子平真詮 第2卷，NLC416-13jh002326-46443",
+          "location": "論用神變化、論用神純雜、論用神格局高低；可搜尋原典轉錄，頁碼未獨立影印核實",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf",
+          "supports": "月令所藏透干、支會可變格；有變而不失本格、兼格及有情有力條件",
+          "scope": "全局條件，不等於本氣中氣餘氣首個透干；喜忌隨成格制化，非固定五個互斥五行",
+          "excludes": "不能把格局用神改名塞入扶抑五神；未證現行chooseGods完整排序",
+          "entry": "lib/bazi-engine.ts buildStructurePattern／chooseGods",
+          "example": "原篇丙生申月逢壬又透戊，以食神制煞生財仍財格；現簡化首透壬可能取七殺。這是條件反例，非虛構出生日期",
+          "missing": "透干優先序、會合兼格例外與五神欄位語義的完整採用契約"
+        }
+      ]
     }
   }
 }
