@@ -1,7 +1,7 @@
 {
-  "measuredAt": "2026-11-30T05:33:46.965Z",
-  "gitHead": "cbb8582",
-  "passed": 17,
+  "measuredAt": "2026-11-30T06:01:10.555Z",
+  "gitHead": "0780bd4",
+  "passed": 18,
   "failed": 0,
   "hooksOk": false,
   "checks": [
@@ -51,12 +51,19 @@
       "label": "獨立審查（400 組）",
       "script": "test:bazi-independent-audit",
       "ok": true,
-      "seconds": 21,
+      "seconds": 22,
       "summary": "{\"charts\":400,\"failureKinds\":{}}"
     },
     {
       "label": "Golden 50（獨立算法）",
       "script": "test:bazi-golden-50",
+      "ok": true,
+      "seconds": 1,
+      "summary": "PASS"
+    },
+    {
+      "label": "單一路徑（各入口一致）",
+      "script": "test:bazi-single-path",
       "ok": true,
       "seconds": 1,
       "summary": "PASS"

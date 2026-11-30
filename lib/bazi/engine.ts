@@ -275,18 +275,35 @@ const BRANCH_HOUR_START: Record<Branch, number> = {
   子: 23, 丑: 1, 寅: 3, 卯: 5, 辰: 7, 巳: 9, 午: 11, 未: 13, 申: 15, 酉: 17, 戌: 19, 亥: 21,
 };
 
+/**
+ * 時辰卡的代表時刻（全系統唯一一張表）：各時辰起始小時的 30 分；子時跨午夜，
+ * 晚子時 23:30、早子時 00:30。表單、排盤、起運一律用同一個時刻，同一個選擇不會有兩種起運。
+ */
+export function representativeHourTime(branch: Branch, zi: 'EARLY' | 'LATE' = 'EARLY'): string {
+  if (branch === '子') return zi === 'LATE' ? '23:30' : '00:30';
+  return String(BRANCH_HOUR_START[branch]).padStart(2, '0') + ':30';
+}
+
+/** 某個鐘錶時間是否落在該時辰內。 */
+export function timeInHourBranch(time: string | undefined, branch: Branch): boolean {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(time ?? '');
+  if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) return false;
+  return BRANCHES[Math.floor((Number(m[1]) + 1) / 2) % 12] === branch;
+}
+
 function resolveTimePrecision(input: BaziBirthInput): BaziTimePrecision {
   if (!input.birthTimeKnown) return 'UNKNOWN_TIME';
-  if (input.birthTime && /^\d{1,2}:\d{2}$/.test(input.birthTime)) return 'EXACT_TIME';
-  if (input.traditionalHour && BRANCHES.includes(input.traditionalHour)) return 'TRADITIONAL_HOUR';
+  const branch = input.traditionalHour && BRANCHES.includes(input.traditionalHour) ? input.traditionalHour : undefined;
+  if (input.birthTime && /^\d{1,2}:\d{2}$/.test(input.birthTime)) {
+    // 選了時辰卡、帶的又是代表時刻（含早／晚子時）：仍屬「只知道時辰」，不冒充精確分鐘。
+    const isCardTime = branch !== undefined && timeInHourBranch(input.birthTime, branch) && input.birthTime.endsWith(':30');
+    return isCardTime ? 'TRADITIONAL_HOUR' : 'EXACT_TIME';
+  }
+  if (branch) return 'TRADITIONAL_HOUR';
   return 'UNKNOWN_TIME';
 }
 
 /** TRADITIONAL_HOUR：取時辰「中點」僅供曆法計算定位（時柱地支本身由時辰直接決定，不受此影響） */
-function traditionalHourToClock(branch: Branch): { hour: number; minute: number } {
-  const start = BRANCH_HOUR_START[branch];
-  return { hour: (start + 1) % 24, minute: 0 };
-}
 
 // ==================== 主入口：createBaziCore ====================
 
@@ -346,8 +363,11 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
     if (hh < 0 || hh > 23 || mm < 0 || mm > 59) throw new Error('BAZI_INPUT_INVALID_TIME');
     hour = hh; minute = mm;
   } else if (timePrecision === 'TRADITIONAL_HOUR') {
-    const clock = traditionalHourToClock(input.traditionalHour!);
-    hour = clock.hour; minute = clock.minute;
+    const branch = input.traditionalHour!;
+    // 子時沒說早晚時，以早子時排並在 issues 明確標示，不默默代選。
+    if (branch === '子' && !timeInHourBranch(input.birthTime, branch)) issues.push('ZI_SEGMENT_UNSPECIFIED');
+    const clock = timeInHourBranch(input.birthTime, branch) ? input.birthTime! : representativeHourTime(branch);
+    [hour, minute] = clock.split(':').map(Number);
   }
 
   // ---- 2. 曆法轉換（SOLAR / LUNAR）----

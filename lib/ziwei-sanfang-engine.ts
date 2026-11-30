@@ -844,6 +844,7 @@ export function calculateZiweiSanFang(input: ZiweiSanFangInput, existingCore?: R
     calendarType: 'SOLAR',
     birthTimeKnown: true,
     traditionalHour: BRANCHES[(timeIndex === 12 ? 0 : timeIndex) % 12] as Branch,
+    ...(timeIndex === 12 ? { birthTime: '23:30' } : timeIndex === 0 ? { birthTime: '00:30' } : {}),
     timezone: 'Asia/Taipei',
   });
   const hourPillar = baziCore.pillars.hour;

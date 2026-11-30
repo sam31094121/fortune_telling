@@ -215,7 +215,7 @@ function buildBaziMatchFoundation(
     return {
       name: person.name.trim(),
       birthDate: person.birthDate,
-      birthTime: '12:00',
+      birthTime: '',
       birthTimeKnown: Boolean(traditionalHour),
       timeUnknown: !traditionalHour,
       traditionalHour,

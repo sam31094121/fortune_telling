@@ -76,6 +76,8 @@ for (const item of CASES) {
     calendarType: 'SOLAR',
     birthTimeKnown: true,
     traditionalHour: branch,
+    // 同一位客戶、同一份資料：子時要帶午夜前後的鐘錶時間（晚子時 23:30 與早子時時柱不同）。
+    birthTime: item.clock,
     timezone: 'Asia/Taipei',
   });
   const corePillars = [

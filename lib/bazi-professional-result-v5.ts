@@ -1,6 +1,6 @@
 import type { BaziAnalysisInput, BaziAnalysisResult } from './bazi-engine';
 import { assertReusableExactBaziCore } from './bazi-reuse';
-import { createBaziCore, type BaziBirthInput, type BaziProfessionalResult, type Branch, type Element, type TenGod } from './bazi/engine';
+import { createBaziCore, timeInHourBranch, type BaziBirthInput, type BaziProfessionalResult, type Branch, type Element, type TenGod } from './bazi/engine';
 import { getBaziTraditionalOutputGate, type BaziTraditionalOutputGate } from './bazi-traditional-gate';
 
 export type BaziRuntimeInput = BaziAnalysisInput & {
@@ -203,7 +203,8 @@ function toCoreInput(input: BaziRuntimeInput): BaziBirthInput {
     gender: input.gender,
     birthDate: input.birthDate,
     birthTimeKnown: !timeUnknown && Boolean(input.birthTime || traditionalHour),
-    birthTime: !timeUnknown && !traditionalHour ? input.birthTime : undefined,
+    // 時辰卡帶來的時間（含早／晚子時）只要落在該時辰內就交給核心判定；不在該時辰內的殘值丟棄。
+    birthTime: !timeUnknown && (!traditionalHour || timeInHourBranch(input.birthTime, traditionalHour)) ? input.birthTime || undefined : undefined,
     traditionalHour,
     birthCountry: input.country,
     birthCity: input.city,

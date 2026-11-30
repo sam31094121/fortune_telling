@@ -12,7 +12,7 @@ const SKILL = path.join(root, 'docs/技能戰鬥檔案/八字/八字.json');
 const CHECKS = [
   ['排盤黃金測試', 'test:bazi'], ['V5 契約', 'test:bazi-contract'], ['欄位涵蓋', 'test:bazi-coverage'],
   ['傳統閘門', 'test:bazi-traditional-gate'], ['功能完整', 'test:bazi-feature-complete'], ['輸出可得性', 'test:bazi-output-availability'],
-  ['獨立審查（400 組）', 'test:bazi-independent-audit'], ['Golden 50（獨立算法）', 'test:bazi-golden-50'], ['紙本流年神煞與旺衰格局', 'test:annual-shensha-paper'],
+  ['獨立審查（400 組）', 'test:bazi-independent-audit'], ['Golden 50（獨立算法）', 'test:bazi-golden-50'], ['單一路徑（各入口一致）', 'test:bazi-single-path'], ['紙本流年神煞與旺衰格局', 'test:annual-shensha-paper'],
   ['技能檔自身一致', 'test:bazi-skill-file'], ['其餘八字守門（7 支）', 'test:bazi-extra'],
   ['八字→紫微→易經交叉', 'test:three-core'], ['三合一整合層', 'test:three-in-one'], ['八字紫微交叉', 'test:bazi-ziwei-cross'],
   ['真太陽時', 'test:true-solar-time'], ['來源登記閘門', 'test:iching-sources'], ['五神守門', 'test:soul-match'],

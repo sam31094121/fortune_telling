@@ -473,7 +473,8 @@ export default function BaziPage() {
       !form.gender ? 'gender' : '',
       // 'pending' 是「按了我知道時辰、但還沒點任何一張卡」的懸空狀態。
       // 放行就會拿一個客戶沒選過的時辰去排時柱、十神與大運。
-      !form.timeUnknown && (!form.birthHourBranch || form.birthHourBranch === HOUR_BRANCH_PENDING)
+      !form.timeUnknown && (!form.birthHourBranch || form.birthHourBranch === HOUR_BRANCH_PENDING
+        || (form.birthHourBranch === 'zi' && !['23:30', '00:30'].includes(form.birthTime ?? '')))
         ? 'birthHourBranch'
         : '',
     ].filter(Boolean);
@@ -485,7 +486,7 @@ export default function BaziPage() {
         name: '姓名（至少 2 個字）',
         birthDate: '出生日期',
         gender: '性別',
-        birthHourBranch: '出生時辰（可選「不知道」）',
+        birthHourBranch: '出生時辰（子時請再選午夜前或午夜後；不知道可選「不知道」）',
       };
       const missingLabels = nextMissing.map((field) => fieldLabels[field] ?? field).join('、');
       setError(`尚未完成：${missingLabels}。請依序填完或選擇「不知道出生時辰」後，再開始生成八字命盤。`);
@@ -599,8 +600,21 @@ export default function BaziPage() {
           // 時辰決定時柱，時柱決定十神、大運與整張命盤的走向。
           // 預先塞一個值等於替客戶決定他的八字——他沒選過，畫面卻標「完成」。
           requireExplicitHourPick
-          onChange={(profile) => {
+          hourCompletion={form.birthHourBranch === 'zi' && !['23:30', '00:30'].includes(form.birthTime ?? '') ? { done: false, text: '待確認午夜前後', message: '子時跨午夜，請確認是午夜前或午夜後出生。' } : undefined}
+          afterHourPicker={form.birthHourBranch === 'zi' && (
+            <label className="mt-3 block text-sm font-black text-amber-100">子時跨日確認
+              <select className="mt-2 block min-h-[48px] w-full rounded-2xl border border-amber-200/40 bg-slate-900 px-4 text-base text-white" disabled={loading} value={form.birthTime ?? ''}
+                onChange={(event) => { const next = { ...formRef.current, birthTime: event.target.value }; invalidateResult(); formRef.current = next; setForm(next); }}>
+                <option value="">請確認午夜前或午夜後</option>
+                <option value="23:30">晚子時：23:00–23:59（出生當日）</option>
+                <option value="00:30">早子時：00:00–00:59（出生當日）</option>
+              </select>
+            </label>
+          )}
+          onChange={(incoming) => {
             const current = formRef.current;
+            // 剛點子時卡不得代選早晚；已在子時時保留客戶選過的值。
+            const profile = incoming.birthHourBranch === 'zi' ? { ...incoming, birthTime: current.birthHourBranch === 'zi' ? current.birthTime : '' } : incoming;
             const next = {
               ...current,
               ...profile,

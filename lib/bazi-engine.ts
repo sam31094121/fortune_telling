@@ -2,7 +2,7 @@ import { getShichenInfo } from './shichen-engine';
 import { computeDetail } from './bazi-detail';
 import type { BaziDetail } from './bazi-detail';
 import { assertReusableExactBaziCore } from './bazi-reuse';
-import { BAZI_STRENGTH_METHOD, createBaziCore, type BaziBirthInput, type BaziPillarModel, type Branch as CoreBranch } from './bazi/engine';
+import { BAZI_STRENGTH_METHOD, createBaziCore, timeInHourBranch, type BaziBirthInput, type BaziPillarModel, type Branch as CoreBranch } from './bazi/engine';
 
 const HEAVENLY_STEMS = ['\u7532', '\u4e59', '\u4e19', '\u4e01', '\u620a', '\u5df1', '\u5e9a', '\u8f9b', '\u58ec', '\u7678'] as const;
 const EARTHLY_BRANCHES = ['\u5b50', '\u4e11', '\u5bc5', '\u536f', '\u8fb0', '\u5df3', '\u5348', '\u672a', '\u7533', '\u9149', '\u620c', '\u4ea5'] as const;
@@ -709,7 +709,8 @@ function toTraditionalCoreInput(input: BaziAnalysisInput): BaziBirthInput {
     gender: input.gender,
     birthDate: input.birthDate,
     birthTimeKnown: !timeUnknown && Boolean(input.birthTime || traditionalHour),
-    birthTime: !timeUnknown && !traditionalHour ? input.birthTime : undefined,
+    // 時辰卡帶來的時間（含早／晚子時）只要落在該時辰內就交給核心判定；不在該時辰內的殘值丟棄。
+    birthTime: !timeUnknown && (!traditionalHour || timeInHourBranch(input.birthTime, traditionalHour)) ? input.birthTime || undefined : undefined,
     traditionalHour,
     birthCountry: input.country,
     birthCity: input.city,
