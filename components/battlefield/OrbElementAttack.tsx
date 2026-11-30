@@ -4,7 +4,7 @@ import { ELEMENT_PALETTE } from '@/lib/beast-game/element-palette';
 import { counterVisualPath } from '@/lib/beast-game/match3/counter-visual';
 import styles from './Match3Board.module.css';
 import PlayerLightning from './PlayerLightning';
-export interface ElementFlight { id: string; element: BeastElement; x1: number; y1: number; x2: number; y2: number; amount: number; sourceId?: string; targetId?: string; sourceName?: string; targetName?: string; hpBefore?: number; hpAfter?: number }
+export interface ElementFlight { id: string; element: BeastElement; x1: number; y1: number; x2: number; y2: number; amount: number; sourceId?: string; targetId?: string; sourceName?: string; targetName?: string; hpBefore?: number; hpAfter?: number; targetAsura?: boolean; multiplier?: number }
 const shapes: Record<BeastElement,string> = {
   SPACE:'M-22,-3 L10,-5 L26,0 L10,5 L-22,3 Z M-12,-9 L-12,9',
   AIR:'M-23,3 Q-12,-12 0,0 Q12,12 23,-3 M0,0 L9,-12 M9,-12 L14,-2',
@@ -27,17 +27,21 @@ export default function OrbElementAttack({ flights, side, refinedLightning = fal
         <title>{f.sourceName} → {f.targetName}：{f.amount}{f.hpBefore !== undefined && f.hpAfter !== undefined ? `，生命 ${f.hpBefore} → ${f.hpAfter}` : ''}</title>
         {refined ? <PlayerLightning x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} /> : <path className={enemy ? styles.enemyEnergyTrail : undefined} d={path} fill="none" stroke="currentColor" strokeWidth={visual?.width ?? 3} opacity=".6" pathLength="1" />}
         {!refined && visual?.lightning && <g className={styles.lightningCore} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={path} stroke="#fff8e2" strokeWidth="1.4"/><path d={fork(.32,1)+' '+fork(.66,-1)} stroke="currentColor" strokeWidth="1.5"/></g>}
-        {enemy && <g transform={`translate(${f.x1} ${f.y1})`} className={styles.enemyEnergySource}><ellipse rx="19" ry="12" fill="none" stroke="currentColor" strokeWidth="2"/><ellipse rx="8" ry="5" fill="#fff2d2" opacity=".8"/></g>}
-        {!refined && <g className={styles.flyingWeapon}>
-          {/* Enemy energy is a hollow elemental head with a split directional wake;
-              player energy keeps the existing solid elemental silhouette. */}
-          {enemy && <path d="M-30,-11 L-19,0 L-30,11 M-19,-11 L-8,0 L-19,11" fill="none" stroke="currentColor" strokeWidth="3" />}
-          <path d={shapes[f.element]} fill={enemy ? '#171e2b' : 'currentColor'} stroke={enemy ? 'currentColor' : '#fff4d2'} strokeWidth={enemy ? 2 : 1.5}/>
-          {enemy && <path d={shapes[f.element]} transform="scale(.48)" fill="currentColor" stroke="#fff2d2" strokeWidth="1.2"/>}
-          <animateMotion dur={enemy ? '.22s' : '.65s'} path={path} rotate="auto" fill="freeze" />
+        {<g transform={`translate(${f.x2} ${f.y2})`} className={styles.attackLockMark} data-testid="attack-lock-mark" aria-hidden="true">
+          <path d="M-22-14h8M-22-14v8M22-14h-8M22-14v8M-22 14h8M-22 14v-8M22 14h-8M22 14v-8" fill="none" stroke="#f3d27a" strokeWidth="2" strokeLinecap="square"/>
         </g>}
+        {enemy && <g transform={`translate(${f.x1} ${f.y1})`} className={styles.enemyEnergySource}><ellipse rx="19" ry="12" fill="none" stroke="currentColor" strokeWidth="2"/><ellipse rx="8" ry="5" fill="#fff2d2" opacity=".8"/></g>}
+        <g className={styles.flyingWeapon}>
+          {/* 內層由小放大，外層沿路徑飛；分開 transform 以免互相蓋掉。數字改放在受擊卡底部，這裡不再重複。 */}
+          <g>
+            {enemy && <path d="M-30,-11 L-19,0 L-30,11 M-19,-11 L-8,0 L-19,11" fill="none" stroke="currentColor" strokeWidth="3" />}
+            <path d={shapes[f.element]} fill={enemy ? '#171e2b' : 'currentColor'} stroke={enemy ? 'currentColor' : '#fff4d2'} strokeWidth={enemy ? 2 : 1.5}/>
+            {enemy && <path d={shapes[f.element]} transform="scale(.48)" fill="currentColor" stroke="#fff2d2" strokeWidth="1.2"/>}
+            <animateTransform attributeName="transform" type="scale" from="0.32" to={f.targetAsura && !enemy ? '1.55' : '1.28'} dur={enemy ? '.4s' : '.65s'} fill="freeze"/>
+          </g>
+          <animateMotion dur={enemy ? '.4s' : '.65s'} path={path} rotate="auto" fill="freeze" />
+        </g>
         {enemy && <g transform={`translate(${f.x2} ${f.y2})`}><g className={styles.enemyEnergyImpact} fill="none" stroke="currentColor"><ellipse rx="24" ry="13" strokeWidth="2"/><ellipse rx="13" ry="7" stroke="#fff2d2" strokeWidth="1.5"/><path d="M-30,-16l9,5 M30,-16l-9,5 M-30,16l9,-5 M30,16l-9,-5" strokeWidth="2"/></g></g>}
-        {!enemy && <text x={f.x2} y={f.y2-12} textAnchor="middle" fill="currentColor" fontSize="16" fontWeight="bold">−{f.amount}</text>}
       </g>;
     })}
   </svg>;

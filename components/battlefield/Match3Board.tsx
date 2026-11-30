@@ -37,7 +37,7 @@ import { useBannerQueue } from './bead/useBannerQueue';
 import { getCard, playableCards } from '@/lib/beast-game/registry';
 import { CARD_FACE_STATS } from '@/lib/beast-game/card-face-stats';
 import { getSkill } from '@/cards/skills';
-import type { BeastElement } from '@/lib/beast-game/elements';
+import { elementMultiplier, type BeastElement } from '@/lib/beast-game/elements';
 import { fighterCanAct, fighterEffectiveAttack, endPlayerSkillTurn } from '@/lib/beast-game/match3/damage';
 import { initializePlayerSkills, runPlayerTurnSkills, orderPlayerHits, recalculatePlayerHit } from '@/lib/beast-game/match3/player-skills';
 import { orbSkillDisplay, type OrbSkillEvent } from '@/lib/beast-game/match3/skill-runtime';
@@ -215,6 +215,12 @@ function beep(freq: number) {
 
 export interface TreasurePractice { start?: {initial:import('@/lib/beast-game/match3/resolve-turn').TurnInput;guestBattleToken:string;guestBattleId:string;guestVersion:number}; scenario?: string; /** 試玩頁自訂標題（不在預設選單內的情境）。 */ scenarioLabel?: string; board: Board; magic: MagicGrid; book: TreasureBook; catalog: ReturnType<typeof treasureCatalog> }
 export interface Match3BoardProps { resumeBattleId?: string; treasurePractice?: TreasurePractice; seed?: number; teamIds?: readonly string[] | null; sameElementRule?: SameElementRule; onRepick?: () => void; mode?: Match3ModeId; progressOwner?: Match3ProgressOwner; campaignEnabled?: boolean; onCampaignContinue?: () => void; /** 覆寫用；未給＝第 8 關起殿後的四大神獸（reservedGuardianBossRule，與 foeAvailable 同源）。 */ isFinalBoss?: FinalBossRule }
+/** 畫面專用：只顯示既有克制表結果，不改傷害或選目標。 */
+function hitEdge(attacker?: BeastElement, defender?: BeastElement): { mult: number; edge: 'up' | 'down' | 'even' } {
+  const mult = attacker && defender ? elementMultiplier(attacker, defender) : 1;
+  return { mult, edge: mult > 1 ? 'up' : mult < 1 ? 'down' : 'even' };
+}
+
 export default function Match3Board({ resumeBattleId, treasurePractice, seed, teamIds, sameElementRule = DEFAULT_SAME_ELEMENT_RULE, onRepick, mode, progressOwner = null, campaignEnabled = false, onCampaignContinue, isFinalBoss }: Match3BoardProps) {
   const cfg = match3Mode(mode);
   const [init, setInit] = useState<{ rng: Rng; seed: number; wins: number; team: Unit[]; enemies: Foe[]; playerSkillEvents?: OrbSkillEvent[]; board: Board; owner: Match3ProgressOwner; guestBattleToken?:string;guestBattleId?:string;guestVersion?:number;sharedBattleToken?:string; sharedBattleId?:string; sharedVersion?:number;outcome?:OrbOutcome;totalDamage?:number;lastDamage?:number; resumeInput?: import('@/lib/beast-game/match3/resolve-turn').TurnInput; revision: number; enhance?: Readonly<Record<string, EnhanceInfo>> } | null>(null);
@@ -423,7 +429,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         setOutgoing(to ? hits.filter(h=>h.amount>0&&h.attackerId).flatMap((h,i)=>{
           const actor=team.find(u=>u.id===h.attackerId);
           const from=root.current?.querySelector<HTMLElement>(`[data-testid="match3-ally"][data-id="${h.attackerId}"]`)?.getBoundingClientRect();
-          return actor&&from ? [{id:`${++projectileKey.current}:${i}`,sourceId:actor.id,targetId:foe.id,sourceName:actor.name,targetName:foe.name,element:actor.element,x1:from.left+from.width/2-bounds.left,y1:from.top-bounds.top,x2:to.left+to.width/2-bounds.left,y2:to.top+to.height/2-bounds.top,amount:h.amount}] : [];
+          return actor&&from ? [{id:`${++projectileKey.current}:${i}`,sourceId:actor.id,targetId:foe.id,sourceName:actor.name,targetName:foe.name,element:actor.element,x1:from.left+from.width/2-bounds.left,y1:from.top-bounds.top,x2:to.left+to.width/2-bounds.left,y2:to.top+to.height/2-bounds.top,amount:h.amount,targetAsura:foes.findIndex(x=>x.id===foe.id)===4,multiplier:elementMultiplier(actor.element,foe.element)}] : [];
         }) : []);
         later(()=>setOutgoing([]),900);
       });
@@ -1789,7 +1795,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       <div className={rigEnabled ? styles.srOnly : styles.secHead}><span>{rigEnabled ? '敵方神獸（點選指定目標；出手時標示反擊中）' : '敵方神獸（點選指定目標；⏳ 為反擊倒數）'}</span><span>{over === 'win' ? '勝利' : over === 'lose' ? '落敗' : '戰鬥進行中'}</span></div>
       <div data-hit-shake={hitShake && !(rigEnabled && stage.simultaneous && counterFoes.size > 1) ? (hitShake % 2 ? 'a' : 'b') : undefined} className={`${reviveStyles.shakeHost} ${styles.foes} ${rigEnabled && stage.simultaneous && counterFoes.size > 1 ? styles.fourBeastUnion : ''}`} style={rigEnabled && !foeFormation ? { gridTemplateColumns: `repeat(${foes.length}, minmax(0, 1fr))` } : undefined} data-testid="match3-enemies" data-guardian-duel={bigFoe || undefined} data-last-foe={lastFoeShown || undefined} data-formation={foeFormation ? 'back3-front2' : undefined}>
         {foes.map((f, i) => rigEnabled && f.hp <= 0 && retiredFoes.has(f.id) && !held?.foeIds.includes(f.id) ? null : (
-          <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-rank={foeFormation ? (i % 2 === 1 ? 'front' : 'back') : undefined} data-asura-body={foeFormation && i === 4 ? 'true' : undefined} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
+          <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-rank={foeFormation ? (i % 2 === 1 ? 'front' : 'back') : undefined} data-asura-body={foeFormation && i === 4 ? 'true' : undefined} data-attack-lock={(hitFoe === i || strike?.targetId === f.id || outgoing.some(fl => fl.targetId === f.id)) || undefined} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
             disabled={!enemyReady(i)} data-waiting={f.hp > 0 && !enemyReady(i) ? 'true' : undefined} onClick={() => { if (enemyReady(i)) { setTarget(i); setLog(`目標改為${f.name}。`); } }}
             aria-pressed={i === ti} aria-label={`${f.name}，${MATCH3_ORB_LABEL[f.element]}屬性，HP ${f.hp}/${f.maxHp}${f.skillRuntime?.shield ? `，護盾 ${f.skillRuntime.shield}` : ''}${(f.skillRuntime?.stunnedTurns ?? 0) > 0 ? '，暫時受控，無法出手' : ''}，${f.hp > 0 && !enemyReady(i) ? '待命，前四張敵卡倒下後才能攻擊並參戰' : rigEnabled ? (counterFoes.has(i) ? '反擊中' : '由阿修羅選擇反擊卡') : `${f.cd} 步後反擊`}${i === ti ? '，目前目標' : enemyReady(i) ? '，點擊設為目標' : ''}`}
             className={`${styles.foe} ${i === ti ? styles.foeOn : ''} ${f.hp <= 0 && !deathHold.has(f.id) ? styles.down : ''} ${hitFoe === i ? styles.allyHit : ''} ${counterFoes.has(i) ? styles.foeAttack : ''} ${!rigEnabled && f.cd === 1 && f.hp > 0 ? styles.foeHot : ''}`}
@@ -1808,6 +1814,10 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
             </div>
             <div className={styles.foeHp}>{MATCH3_ORB_LABEL[f.element]} {f.hp}/{f.maxHp}</div>
             {!rigEnabled && i === ti && <span className={styles.tgt} aria-hidden="true">🎯</span>}
+            {outgoing.filter(fl => fl.targetId === f.id && fl.amount > 0).map((fl, hi) => {
+              const { mult, edge } = hitEdge(fl.element, f.element);
+              return <span key={fl.id} className={styles.hitDamage} data-testid="match3-hit-damage" data-edge={edge} data-mult={mult} data-actual-damage={fl.amount} data-source-id={fl.sourceId} data-target-id={fl.targetId} style={{ ['--hit-order' as string]: hi }} aria-hidden="true">{mult !== 1 && <span className={styles.hitMult}>{String(mult)}</span>}−{fl.amount}</span>;
+            })}
           </button>
         ))}
       </div>
@@ -1859,14 +1869,18 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           const gfFusion = guardianFx?.fusions.find(f => f.coreId === u.id || f.memberIds.includes(u.id));
           const gfRole = gfFusion ? (gfFusion.coreId === u.id ? 'core' : 'member') : undefined;
           return (
-            <div key={u.id} data-testid="match3-ally" data-id={u.id} data-el={u.element} data-energy={u.energy} data-hp={u.hp} data-rank={teamFormation ? (i % 2 === 1 ? 'front' : 'back') : undefined} data-energy-ready={energyReady ? "true" : undefined} data-lead={lead ? '1' : '0'} data-link={inLink ? '1' : undefined} data-attacked={attacked.has(u.id) ? '1' : undefined} data-shield-guard={guardActive && !down ? 'true' : undefined} data-guardian-fusion={gfRole} data-last-held={held?.lastAlly && held.lastAllyId === u.id ? 'true' : undefined} data-enhanced={init.enhance?.[u.id] ? 'true' : undefined}
+            <div key={u.id} data-testid="match3-ally" data-id={u.id} data-el={u.element} data-energy={u.energy} data-hp={u.hp} data-attack-lock={hitTeam.has(u.id) || undefined} data-rank={teamFormation ? (i % 2 === 1 ? 'front' : 'back') : undefined} data-energy-ready={energyReady ? "true" : undefined} data-lead={lead ? '1' : '0'} data-link={inLink ? '1' : undefined} data-attacked={attacked.has(u.id) ? '1' : undefined} data-shield-guard={guardActive && !down ? 'true' : undefined} data-guardian-fusion={gfRole} data-last-held={held?.lastAlly && held.lastAllyId === u.id ? 'true' : undefined} data-enhanced={init.enhance?.[u.id] ? 'true' : undefined}
               className={`${styles.ally} ${down ? styles.down : ''} ${(rigEnabled ? energyReady : full) ? styles.allyFull : ''} ${hitTeam.has(u.id) ? styles.allyHit : ''} ${attacked.has(u.id) ? styles.allyAttack : ''} ${dup && lead ? styles.allyLead : ''} ${inLink ? styles.allyLink : ''} ${guardActive && !down ? styles.allyGuard : ''}`}
               style={{ ['--ec' as string]: ORB_COLOR[u.element], ...(gfFusion ? { ['--gf' as string]: ORB_COLOR[gfFusion.element] } : {}) }}>
               {rigEnabled && skillMarker(u.id, 'ally')}
               {revivePlay && (() => { const m = revivePlay.ev.members.find(x => x.id === u.id); return m ? <ReviveCardFx key={revivePlay.key + ':' + revivePlay.phase} member={m} phase={revivePlay.phase} /> : null; })()}
               {cfg.id === 'hard45' && lastHealing.filter(h=>h.id===u.id&&h.actual>0).map(h=><span key={h.id} className={styles.healReceipt} data-testid="match3-heal-receipt" data-target-id={h.id} data-actual-heal={h.actual} aria-label={u.name+'本步實際回復'+h.actual+'生命'}>♥ +{h.actual}</span>)}
               {rigEnabled && !!u.skillRuntime?.stunnedTurns && <span className={styles.srOnly} data-testid="match3-ally-stun">暫時受控</span>}
-              {rigEnabled && counterVisuals.filter(h => h.targetId === u.id).map((h, i) => <span key={i} className={styles.counterDamage} data-testid="match3-counter-damage" data-actual-damage={h.actualDamage} data-hp-before={h.hpBefore} data-hp-after={h.hpAfter} style={{ ['--hit-order' as string]: i }} data-source-id={h.enemyId} data-target-id={h.targetId} aria-label={`${foes.find(f=>f.id===h.enemyId)?.name}攻擊${u.name}，受到${h.actualDamage}點傷害，生命${h.hpBefore}降至${h.hpAfter}`}><small>{foes.find(f=>f.id===h.enemyId)?.name} →</small>−{h.actualDamage}</span>)}
+              {rigEnabled && counterVisuals.filter(h => h.targetId === u.id).map((h, i) => {
+                const src = foes.find(en => en.id === h.enemyId);
+                const { mult, edge } = hitEdge(src?.element, u.element);
+                return <span key={i} className={styles.counterDamage} data-testid="match3-counter-damage" data-edge={edge} data-mult={mult} data-actual-damage={h.actualDamage} data-hp-before={h.hpBefore} data-hp-after={h.hpAfter} style={{ ['--hit-order' as string]: i }} data-source-id={h.enemyId} data-target-id={h.targetId} aria-label={`${h.actualDamage}`} aria-hidden="true">{mult !== 1 && <span className={styles.hitMult}>{String(mult)}</span>}−{h.actualDamage}</span>;
+              })}
               <button type="button" className={styles.allyBtn} disabled={down} onPointerDown={(e) => e.stopPropagation()} onClick={() => tapAlly(u)} aria-pressed={linkMode ? inLink : dup ? lead : undefined}
                 aria-label={`${u.name}，${MATCH3_ORB_LABEL[u.element]}屬性${dup ? (lead ? '，主攻' : '，輔助') : ''}，HP ${u.hp}/${u.maxHp}${u.skillRuntime?.shield ? `，護盾 ${u.skillRuntime.shield}` : ''}${u.skillRuntime?.stunnedTurns ? '，暫時受控，無法出手' : ''}，能量 ${u.energy}/${ENERGY_MAX}${energyReady ? '，能量已滿，點擊發動能量攻擊' : ''}${linkMode ? (inLink ? '，已連線' : '，點擊加入連線') : ''}`}>
                 {/* 分體承受卡 × 血條一體成型：卡圖、外殼、血條、氣條包進同一個 fusedUnit；DOM 角色／testid 全部不變，只多一層容器（不套時 display:contents）與裝飾 span。卡圖保留 battleArtFallback。 */}
