@@ -36,6 +36,9 @@ export function classifyBaziPartyShare(partyShare: number): 'STRONG' | 'WEAK' | 
 
 // ==================== 常量與規則版本 ====================
 
+/** 節氣時刻來源；版本由 test:bazi-skill-file 對照實際安裝的套件版本。 */
+export const BAZI_SOLAR_TERM_SOURCE = 'lunar-typescript@1.8.6';
+
 export const BAZI_ENGINE = {
   name: 'TraditionalBaziCore',
   version: '1.2.0', // 神煞改採可追溯V5取法；亦更新專業結果識別，避免沿用旧版快取。
@@ -174,6 +177,15 @@ export interface BaziAnalysisRecord {
   inputPrecision: BaziTimePrecision;
   verifiedAt: string | null;
   status: 'VERIFIED' | 'NOT_VERIFIED';
+  /** 節氣時刻來源（套件與版本）。 */
+  solarTermSource: string;
+  /** 本次排月柱所依據的「節」交接時刻。 */
+  solarTermTimestamp: string;
+  /** 排盤所用時間基準：未做真太陽時校正時，一律視輸入為台灣標準時。 */
+  timezone: string;
+  yearBoundaryRule: string;
+  dayBoundaryRule: string;
+  timeCorrectionMode: string;
 }
 
 export interface BaziProfessionalResult {
@@ -580,6 +592,12 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
     inputPrecision: timePrecision,
     verifiedAt: null, // 核心必須可重現（相同輸入結果完全相同），所以不放時間戳；由 API 層呼叫 stampVerifiedAt 蓋章
     status: readyForInterpretation ? 'VERIFIED' : 'NOT_VERIFIED',
+    solarTermSource: BAZI_SOLAR_TERM_SOURCE,
+    solarTermTimestamp: solarTermTime,
+    timezone: timeCorrection.status === 'APPLIED' ? `${timeCorrection.timezone}（TRUE_SOLAR_TIME，經度 ${timeCorrection.longitude}）` : 'Asia/Taipei (UTC+8, STANDARD_TIME)',
+    yearBoundaryRule: BAZI_ENGINE.yearBoundary,
+    dayBoundaryRule: BAZI_ENGINE.lateZiRule,
+    timeCorrectionMode: timeCorrection.mode,
   };
 
   return {

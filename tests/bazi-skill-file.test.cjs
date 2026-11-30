@@ -81,4 +81,9 @@ ok(calOf({ birthTime: '03:30', birthHourBranch: '寅', traditionalHour: '寅' })
 ok(calOf({ birthTime: '03:30', birthHourBranch: '寅', traditionalHour: '寅' }).inputPrecision === 'TRADITIONAL_HOUR', '時辰卡精度必須是 TRADITIONAL_HOUR');
 ok(calOf({ birthTime: '03:30' }).birthTimeDisplay === '03:30' && calOf({ birthTime: '03:30' }).inputPrecision === 'EXACT_TIME', '精確時間照實顯示分鐘');
 ok(calOf({ birthTime: '12:00', timeUnknown: true }).birthTimeDisplay === '時辰未提供', '未知時辰顯示時辰未提供');
+// 8. 每次運算要記錄節氣來源與換界規則
+const rec = jiti(path.join(root, 'lib/bazi/engine.ts')).createBaziCore({ gender: 'male', birthDate: '2024-02-04', birthTimeKnown: true, birthTime: '16:28' }).record;
+ok(rec.solarTermSource === 'lunar-typescript@' + require(path.join(root, 'node_modules/lunar-typescript/package.json')).version, '節氣來源版本必須等於實際安裝版本');
+for (const k of ['solarTermTimestamp', 'timezone', 'yearBoundaryRule', 'dayBoundaryRule', 'timeCorrectionMode', 'ruleSetVersion']) ok(typeof rec[k] === 'string' && rec[k].length > 0, '紀錄缺欄位：' + k);
+ok(/^2024-02-04 16:2/.test(rec.solarTermTimestamp), '立春後一分鐘的節氣時刻應為當日立春：' + rec.solarTermTimestamp);
 console.log(`bazi-skill-file: ${checks} checks passed`);

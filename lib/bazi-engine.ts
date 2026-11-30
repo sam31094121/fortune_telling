@@ -849,7 +849,7 @@ function buildCoreProfessionalChart(input: BaziAnalysisInput, core: ReturnType<t
     generatedFrom: 'normalized_birth_input',
     recalculationAllowed: false,
     input: inputSnapshot,
-    timezone: { country: inputSnapshot.country, city: inputSnapshot.city, note: 'TraditionalBaziCore 使用使用者輸入地點作時區來源，本階段記錄標準時，不偷套真太陽時。' },
+    timezone: { country: inputSnapshot.country, city: inputSnapshot.city, note: `排盤採台灣標準時間（UTC+8）；出生地「${inputSnapshot.country} ${inputSnapshot.city}」目前只作記錄，尚未用於時區換算或真太陽時。` },
     calendar: {
       solarDate: core.calendar.solarDate,
       birthTime: hourKnown ? birthTime : '時辰未提供',
