@@ -55,4 +55,11 @@ ok(methods.length >= 3, '技能檔要登記本派三項固定取法');
 ok(/partyShare/.test(read('lib/bazi/engine.ts')), '旺衰同黨占比法：engine.ts 要有 partyShare');
 ok(/exposedStems/.test(read('lib/bazi-engine.ts')), '格局透干取格：bazi-engine.ts 要有 exposedStems');
 ok(/export function annualTwelveAt/.test(read('lib/dual-chart-iching-shensha.ts')), '流年神煞：要有 annualTwelveAt');
+// 5. 工程公式規格（業主提供，NOT_COMPLETED）
+const spec = skill.engineeringSpec;
+ok(spec && fs.existsSync(path.join(root, spec.file)), '工程公式規格檔必須存在');
+ok(spec.status === 'NOT_COMPLETED', '未完成真實核對與手機實測前，狀態必須維持 NOT_COMPLETED');
+const specText = read(spec.file);
+for (const h of ['一、範圍','二、執行流程','三、排盤核心','四、專業引擎','五、結果結構','六、資料與隔離','七、真實驗證','八、Golden Test','九、遷移','十、手機驗收','十一、品質門檻']) ok(specText.includes('## ' + h), '工程公式缺章節：' + h);
+ok(/先算準 → 再核對 → 再解盤 → 再說故事/.test(specText), '工程公式最終指令不得遺失');
 console.log(`bazi-skill-file: ${checks} checks passed`);

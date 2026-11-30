@@ -175,5 +175,14 @@
     "registry": "docs/技能戰鬥檔案/八字/來源登記.json",
     "section": "researchNotes.bloodbladeMoonVoidReview",
     "status": "研究紀錄，未啟用新規則；月空仍指定參考、血刃仍停用、旺衰格局五神仍本派方法。"
+  },
+  "engineeringSpec": {
+    "file": "docs/技能戰鬥檔案/八字/八字工程公式.md",
+    "name": "Traditional Bazi Core V2 工程規格",
+    "status": "NOT_COMPLETED",
+    "sourceLevel": "D",
+    "providedBy": "業主",
+    "addedAt": "2026-11-30",
+    "note": "規格目標，不代表現行引擎已符合；盤點（AUDIT）完成前不得宣稱符合，不得為迎合舊結果改壞正確算法。"
   }
 }

@@ -849,7 +849,8 @@
         "lib/bazi-professional-result-v5.ts",
         "docs/技能戰鬥檔案/八字/八字.json",
         "lib/bazi-reuse.ts",
-        "lib/bazi-verified-reading.ts"
+        "lib/bazi-verified-reading.ts",
+        "docs/技能戰鬥檔案/八字/八字工程公式.md"
       ],
       "authority_files": [
         "S-BAZI-JSON"
