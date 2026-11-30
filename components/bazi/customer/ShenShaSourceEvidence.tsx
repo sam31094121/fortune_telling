@@ -14,7 +14,7 @@ export function ShenShaEvidenceLinks({ rules, ids, language = 'zh' }: { rules?: 
     const rule = rules?.[id];
     const name = shenShaDisplayNames[locale][id as keyof typeof shenShaDisplayNames.zh] ?? id;
     const sources = rule?.comparisons?.filter(item => item.status === 'DOCUMENTED_VARIANT' && item.sourceUrl && item.locator) ?? [];
-    return sources.map((item, index) => <a key={`${id}-${index}`} data-shensha-evidence-link href={item.sourceUrl} rel="noreferrer" aria-label={`${name} · ${item.title} · ${item.locator}`} style={{ textDecoration: 'underline', marginInlineStart: '0.5em' }}>{locale === 'en' ? 'View evidence' : '查看依據'} · {name}</a>);
+    return sources.map((item, index) => <a key={`${id}-${index}`} data-shensha-evidence-link href={item.sourceUrl} rel="noreferrer" aria-label={`${name} · ${item.title} · ${item.locator}`} style={{ textDecoration: 'underline', marginInlineStart: '0.5em', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>{locale === 'en' ? 'View evidence' : '查看依據'} · {name}</a>);
   })}</>;
 }
 
@@ -50,7 +50,7 @@ export default function ShenShaSourceEvidence({ rules, language = 'zh', classNam
           const status = evidenced && comparison.status === 'DOCUMENTED_VARIANT' ? copy.variant
             : evidenced && comparison.status === 'MATCHED_SCOPE' ? copy.matched : copy.pendingComparison;
           return <div key={index} data-comparison-status={status}><p>{status} · {comparison.title}：{comparison.detail}{evidenced && <> · <a href={comparison.sourceUrl} rel="noreferrer">{comparison.locator}</a></>}</p>
-            {comparison.citations?.filter(citation => citation.book && citation.quote).map((citation, citationIndex) => <blockquote key={citationIndex} lang="zh-Hant"><p>《{citation.book}》 · {citation.locator}：「{citation.quote}」</p><small>{citation.verification}</small>{citation.url && <a href={citation.url} rel="noreferrer">{language === 'en' ? 'Original text' : '原文出處'}</a>}</blockquote>)}
+            {comparison.citations?.filter(citation => citation.book && citation.quote).map((citation, citationIndex) => <blockquote key={citationIndex} lang="zh-Hant"><p>《{citation.book}》 · {citation.locator}：「{citation.quote}」</p><small>{citation.verification}</small>{citation.url && <a href={citation.url} rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>{language === 'en' ? 'Original text' : '原文出處'}</a>}</blockquote>)}
           </div>;
         }) : <p>{copy.pendingComparison}</p>}
       </section>;

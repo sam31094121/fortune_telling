@@ -462,6 +462,8 @@ export default function BaziPage() {
     const targetMode = getAnalysisIdentityTarget();
     if (!targetMode) {
       setError(getIdentityRequiredMessage());
+      // 身分沒選時，提示就近顯示在身分選擇下方，並把畫面捲回去，避免手機上按了沒反應卻看不到原因。
+      document.querySelector('[data-field="identity"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
 
@@ -582,7 +584,10 @@ export default function BaziPage() {
         </header>
 
         <DailyAnalysisNotice record={dailyRecord} className="mb-5" moduleName="易經八字命盤" onViewResult={result ? scrollToResult : undefined} />
-        <IdentitySplitSelector compact className="mb-5" />
+        <div data-field="identity" className="scroll-mt-24">
+          <IdentitySplitSelector compact className="mb-5" />
+          {error === getIdentityRequiredMessage() && <p role="alert" className="-mt-2 mb-5 rounded-2xl border border-rose-300/35 bg-rose-500/12 px-4 py-3 text-sm font-black leading-6 text-rose-100">{error}</p>}
+        </div>
         <UnifiedBirthForm
           value={form}
           fields={{ name: true, gender: true, birthDate: true, birthHourBranch: true, calendarType: true }}
@@ -615,7 +620,7 @@ export default function BaziPage() {
           onSubmit={() => { void handleSubmit(); }}
         />
 
-        {error && <p className="mt-4 rounded-2xl border border-rose-300/35 bg-rose-500/12 px-4 py-3 text-sm font-black leading-6 text-rose-100">{error}</p>}
+        {error && error !== getIdentityRequiredMessage() && <p className="mt-4 rounded-2xl border border-rose-300/35 bg-rose-500/12 px-4 py-3 text-sm font-black leading-6 text-rose-100">{error}</p>}
         {message && <p className="mt-4 rounded-2xl border border-cyan-300/25 bg-cyan-300/8 px-4 py-3 text-sm font-bold leading-6 text-cyan-100">{message}</p>}
 
         {(ceremonyPhase === 'processing' || ceremonyPhase === 'ceremony') && (

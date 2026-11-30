@@ -200,7 +200,7 @@
         "第 5 項 Golden 50 與重算 100 次"
       ],
       "notDone": [
-        "手機 320–430px、Android Chrome、iPhone Safari、LINE WebView 實測",
+        "手機真機實測（Android Chrome、iPhone Safari、LINE WebView）；內建瀏覽器模擬 320–430px 已通過（2026-11-30），觸控尺寸與身分提示兩項已修",
         "人工逐盤核對的 50 組（目前為獨立算法案例）",
         "SHADOW_MODE 新舊比對與 CUTOVER／移除舊核心",
         "前端與 API 尚未傳入 timeCorrection／longitude，真太陽時目前只在核心可用"
