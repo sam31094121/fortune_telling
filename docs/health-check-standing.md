@@ -1,4 +1,4 @@
-﻿# 健康檢查・常駐素材（手機優先）
+# 健康檢查・常駐素材（手機優先）
 
 更新日期：2026-09-15
 
@@ -135,3 +135,6 @@
 ### 2026-11-30 血刃指定現代參考本機驗收
 
 沿用 tests/dual-chart-shensha-column-order.test.cjs（96組十二月逐柱、正反／未知時辰／參考標記／無新增解讀，含原送達負測）與 tests/dual-chart-iching-shensha-extension.test.ts（其他項目完整話術不放寬，xueren明確無核定條目）。詳 reports/dual-chart/paper-compare-1987-08-12-female.md。來源PENDING_POOL不升VERIFIED；真實API、390px模擬及1頁A4已驗，真機未驗。業主對月空血刃並列仍有異議，禁止提交發布；健康通過也不解除此限制。
+
+## 2026-11-30 特星狀態與年度視窗
+保留欄序96血刃與錯柱/重複負測；新增兩案正式卡狀態不被舊core誤報未提供、真實blocked仍披露。annual-shensha-paper保留原2026–2040黃金值並驗十五格前後7年與虛歲，bazi-single-path核對中心年。十二運柱位展示階段按key核對。全健康68/68、0警告、0flaky；工程通過不認證待核來源。證據見既有paper-compare報告。
