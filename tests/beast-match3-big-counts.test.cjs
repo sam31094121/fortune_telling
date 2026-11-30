@@ -29,9 +29,17 @@ assert(size < 20000, '大件數不會撐爆請求：' + size);
 // 4) 簽章憑據（親友局）裝大件數：封存→開啟往返相同
 const sealed = guest.sealGuestOrb({ kind: 'battle', practice: true, id: 'big', version: 0, seed: 1, input: { ...input, mode: 'hard45' }, profile: {} });
 assert.equal(guest.openGuestOrb(sealed).input.treasures.counts.WATER, Number.MAX_SAFE_INTEGER);
-// 5) 掉珠數：盾牌數 ≥17 時固定 256 顆（2^8，MAX_ORB_DROPS）——這是「17」的真正出處，本分支不改（會改變獎勵）
-assert.equal(D.shieldOrbCount(16), 128); assert.equal(D.shieldOrbCount(17), 256); assert.equal(D.shieldOrbCount(25), 256); assert.equal(D.shieldOrbCount(56), 256);
-assert.throws(() => D.shieldOrbCount(57)); assert.equal(D.MAX_ORB_DROPS, 256);
+// 5) 掉珠數：2026-11-30 業主定案嚴格倍增、移除 256 封頂（17→256、18→512 … 56→2^47）
+assert.equal(D.shieldOrbCount(8), 0); assert.equal(D.shieldOrbCount(16), 128); assert.equal(D.shieldOrbCount(17), 256); assert.equal(D.shieldOrbCount(18), 512);
+assert.equal(D.shieldOrbCount(25), 65536); assert.equal(D.shieldOrbCount(56), 2 ** 47); assert(Number.isSafeInteger(D.shieldOrbCount(56)));
+assert.throws(() => D.shieldOrbCount(57)); assert.throws(() => D.shieldOrbCount(NaN)); assert.throws(() => D.shieldOrbCount(-1)); assert.throws(() => D.shieldOrbCount(9.5));
+assert.equal(D.MAX_ORB_DROPS, undefined, 'MAX_ORB_DROPS=256 已移除'); assert.equal(D.ORB_DROP_SAMPLE, 256); assert.equal(D.MAX_SHIELD_PATH, 56);
+// 權重：總和恰為真實總數；非 2 的次方也能精確分配
+for (const total of [1, 255, 256, 257, 512, 1000, 2 ** 47]) { const s = D.orbDropSampleSize(total); let sum = 0; for (let i = 0; i < s; i++) sum += D.orbDropWeight(total, i); assert.equal(sum, total); }
+assert.throws(() => D.orbDropWeight(512, 256)); assert.throws(() => D.orbDropSampleSize(Infinity)); assert.throws(() => D.orbDropSampleSize(-3));
+// 飽和加法：不出現 NaN／Infinity，超過安全整數停在上限
+assert.deepEqual(D.saturatingAdd(Number.MAX_SAFE_INTEGER - 1, 5), { value: Number.MAX_SAFE_INTEGER, saturated: true });
+assert.deepEqual(D.saturatingAdd(NaN, 3), { value: 3, saturated: false }); assert.deepEqual(D.saturatingAdd(2, Infinity), { value: 2, saturated: false });
 // 6) 護盾型復活讀盤面即時盾牌數，不設上限（以生命上限為界）
 assert.equal(R.liveShieldCount(Array.from({ length: 8 }, () => Array(7).fill(7))), 56);
 assert.equal(R.liveShieldCount([[7, 6, 1000000, NaN, Infinity]]), 2, 'NaN／Infinity 不算盾牌');
@@ -52,4 +60,4 @@ const cases = { 0: '0', 17: '17', 25: '25', 200: '200', 600: '600', 9999: '9,999
 for (const [n, s] of Object.entries(cases)) { assert.equal(fmt(Number(n)), s, n); assert(s.length <= 5); }
 assert.equal(fmt(-1), '—'); assert.equal(fmt(NaN), '—'); assert.equal(fmt(Infinity), '—');
 assert.match(fs.readFileSync(__dirname + '/../components/battlefield/OrbTreasures.tsx', 'utf8'), /formatTreasureCount\(x\.count\)/);
-console.log('PASS big counts: no 17 cap (17→18/25/200/600/9999/1e6/MAX_SAFE), NaN/negative/Infinity rejected, JSON + signed-ticket round trip, request', size, 'chars < 120000, 256-orb drop cap documented (unchanged), live shield count, non-overlapping pile at 52–106px slots, compact labels');
+console.log('PASS big counts: no 17 cap (17→18/25/200/600/9999/1e6/MAX_SAFE), NaN/negative/Infinity rejected, JSON + signed-ticket round trip, request', size, 'chars < 120000, strict doubling 2^(N-9) no 256 cap, exact weights, saturating add, live shield count, non-overlapping pile at 52–106px slots, compact labels');

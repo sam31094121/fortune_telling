@@ -48,8 +48,10 @@ export function plausibleShardLedger(value: unknown): ShardLedger | null {
 export function plausibleTreasureBook(value: unknown): TreasureBook | null {
   let book: TreasureBook;
   try { book = validateTreasureBook(value); } catch { return null; }
-  const total = Object.values(book.counts).reduce((a, b) => a + b, 0) + Object.values(book.variants ?? {}).reduce((a, b) => a + b, 0);
-  return total <= book.receipts.length ? book : null;
+  // 掉珠嚴格倍增後一筆收據可代表多顆（收據尾碼「:x權重」）；用 BigInt 加總，避免超過安全整數失準。
+  const total = [...Object.values(book.counts), ...Object.values(book.variants ?? {})].reduce((a, b) => a + BigInt(b), 0n);
+  const credited = book.receipts.reduce((a, id) => { const m = /:x(\d{1,16})$/.exec(id); return a + (m ? BigInt(m[1]) : 1n); }, 0n);
+  return total <= credited ? book : null;
 }
 
 /**

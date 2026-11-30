@@ -116,3 +116,21 @@
 .inventory[data-side-dock="true"] .slots span{font-size:14px}
 .animation[data-element="AIR"][data-variant="4"] .source.flight{animation-name:kelu-fly;animation-duration:var(--flight-ms,560ms);animation-timing-function:ease}
 @media(prefers-reduced-motion:reduce){.animation[data-element="AIR"][data-variant="4"] .source.flight{animation:none;opacity:0}}
+/* 5 個字的件數（9,999／12.3億／9007兆）：讓出左側階數位置、圖示縮到 12px，數字仍 14px，不與階數「1」重疊（#12 修正） */
+.inventory:not([data-side-dock="true"]) .slots button[data-long="true"]{gap:1px;padding-left:11px;padding-right:3px}
+.inventory:not([data-side-dock="true"]) .slots button[data-long="true"] svg{width:12px;height:12px;flex:none}
+.inventory:not([data-side-dock="true"]) .slots button[data-long="true"] span{letter-spacing:-.3px}
+/* ===== #9 法寶施放整體放大（2026-11-30）：飛行體 48→64px、施放氣環 120→168、劍氣 150→210、命中氣環 140→196、
+   命中框 80→112、傷害字 18→22px、光暈 6/9→10/14px，另加兩道拖尾殘影。皆為裝飾層，不改傷害與時間。 */
+.source{width:64px;height:64px;margin:-32px}
+.flight{filter:drop-shadow(0 0 10px var(--revive-color)) drop-shadow(0 0 2px #120f18)}
+.animation[data-variant="3"] .flight,.animation[data-variant="4"] .flight{filter:drop-shadow(0 0 14px var(--revive-color)) drop-shadow(0 0 2px #120f18) saturate(1.25)}
+.trail{opacity:.42;animation-delay:60ms;filter:blur(1px) drop-shadow(0 0 8px var(--revive-color))}
+.trail[data-trail="2"]{opacity:.22;animation-delay:120ms}
+.trail .body{animation-delay:inherit}
+.castAura{width:168px;height:168px;margin:-84px;border-width:4px}
+.castSweep{width:210px;height:210px;margin:-105px}
+.hitAura{width:196px;height:196px;margin:-98px;border-width:5px}
+.target{width:112px;height:112px;margin:-56px}
+.target span{top:92px;left:-24px;width:160px;font-size:22px}
+@media(prefers-reduced-motion:reduce){.trail{display:none}}

@@ -21,7 +21,9 @@ import { REVIVE_CAP } from '@/lib/beast-game/match3/revive-state';
  *   ?count=N               每件法寶件數（顯示大數字用）
  *   ?shields=N             盤面盾牌數（數字 7 的寶珠，0–49，最下排保留給測試三連）
  *   ?grant=1               第 6 排左四格放同色盾牌（拖過去會取得 1 件法寶，用來看法珠堆落下）
+ *   ?chain=N               從最下排左邊起蛇行放 N 顆第一個元素的盾牌（9–56），拖完整條看掉珠預覽／計分板
  */
+const ELEMENT_SHORT: Record<string, string> = { SPACE: '空', AIR: '風', WATER: '水', FIRE: '火', EARTH: '地' };
 export default async function RevivePreview({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   if (process.env.NODE_ENV !== 'development') notFound();
   const q = await searchParams;
@@ -42,6 +44,8 @@ export default async function RevivePreview({ searchParams }: { searchParams: Pr
   const shields = Math.max(0, Math.min(49, Math.floor(Number(q.shields ?? 0)) || 0));
   let k = 0; for (let r = 0; r < 7 && k < shields; r++) for (let c = 0; c < 7 && k < shields; c++) { magic[r][c] = 7; k++; }
   if (q.grant === '1') for (let c = 0; c < 4; c++) { board[6][c] = selected[0].element; magic[6][c] = 7; }
+  const chain = Math.max(0, Math.min(56, Math.floor(Number(q.chain ?? 0)) || 0));
+  for (let i = 0; i < chain; i++) { const r = 7 - Math.floor(i / 7), c = (7 - r) % 2 ? 6 - (i % 7) : i % 7; board[r][c] = selected[0].element; magic[r][c] = 7; }
   const profile = { ...newCampaign(), teamIds: selected.map(c => c.id) };
   const stats = Object.fromEntries(selected.map(c => [c.id, campaignCardAttack(profile, c.id)]));
   const built = initialSharedOrb({ ...profile, shared: { availableIds: profile.teamIds, cards: [], stats, selectedEntries: [] } }, 1001, 'hard45');
@@ -58,6 +62,6 @@ export default async function RevivePreview({ searchParams }: { searchParams: Pr
   const start = { initial, guestBattleId: id, guestVersion: 0, guestBattleToken: sealGuestOrb({ kind: 'battle', practice: true, id, version: 0, seed: 1001, input: initial, profile }) };
   return <main style={{ maxWidth: 600, margin: 'auto' }}>
     <div style={{ fontSize: 14, textAlign: 'center' }}>工程試玩 · 敗部復活 · 不寫入玩家存檔</div>
-    <Match3Board teamIds={selected.map(c => c.id)} seed={1001} mode="hard45" treasurePractice={{ start, board, magic, book, catalog: treasureCatalog(book, team), scenario: `${els[0]}:${els.length}` }} />
+    <Match3Board teamIds={selected.map(c => c.id)} seed={1001} mode="hard45" treasurePractice={{ start, board, magic, book, catalog: treasureCatalog(book, team), scenario: `revive:${els.join(',')}`, scenarioLabel: `${els.map(e => ELEMENT_SHORT[e]).join('')}・${els.length}隻 · 試玩` }} />
   </main>;
 }

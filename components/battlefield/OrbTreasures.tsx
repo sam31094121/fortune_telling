@@ -30,7 +30,7 @@ export default function OrbTreasures({ catalog, disabled, guard, onUse, sideDock
   const slotsRef = useRef<HTMLDivElement>(null);
   return <div className={styles.inventory} data-party-count={partyCount} data-solo-weapon={soloWeapon ? "true" : undefined} data-testid="orb-treasures" data-side-dock={sideDock?'true':undefined} data-guard={guard}>
     {!sideDock && <ShieldOrbPile slots={slotsRef} counts={visibleCatalog.map(x => x.count)} colors={visibleCatalog.map(x => colors[x.element])} />}
-    <div className={styles.slots} ref={slotsRef}>{visibleCatalog.map(x => <button key={x.element+':'+x.variant} type="button" data-treasure={x.element} data-variant={x.variant} data-role={x.role} data-owner={x.ownerId} data-count={x.count} data-pending={pending === x.element+':'+x.variant ? 'true' : undefined} disabled={disabled || x.count < 1 || !x.available} aria-label={x.name+'，第'+x.tier+'階，'+x.count+'件，點擊釋放'} onPointerDown={pressOn} onPointerUp={pressOff} onPointerCancel={pressOff} onPointerLeave={pressOff} onClick={() => onUse(x.element,x.variant)} style={{ '--treasure-color': colors[x.element], '--affinity-color': colors[x.element], '--gem-color': gemColors[x.variant] } as CSSProperties}><small className={styles.tier}>{x.tier}</small><TreasureGlyph element={x.element} role={x.role}/><span data-testid="treasure-count">{formatTreasureCount(x.count)}</span></button>)}</div>
+    <div className={styles.slots} ref={slotsRef}>{visibleCatalog.map(x => <button key={x.element+':'+x.variant} type="button" data-treasure={x.element} data-variant={x.variant} data-role={x.role} data-owner={x.ownerId} data-count={x.count} data-long={formatTreasureCount(x.count).length >= 5 ? 'true' : undefined} data-pending={pending === x.element+':'+x.variant ? 'true' : undefined} disabled={disabled || x.count < 1 || !x.available} aria-label={x.name+'，第'+x.tier+'階，'+x.count+'件，點擊釋放'} onPointerDown={pressOn} onPointerUp={pressOff} onPointerCancel={pressOff} onPointerLeave={pressOff} onClick={() => onUse(x.element,x.variant)} style={{ '--treasure-color': colors[x.element], '--affinity-color': colors[x.element], '--gem-color': gemColors[x.variant] } as CSSProperties}><small className={styles.tier}>{x.tier}</small><TreasureGlyph element={x.element} role={x.role}/><span data-testid="treasure-count">{formatTreasureCount(x.count)}</span></button>)}</div>
   </div>;
 }
 
@@ -43,6 +43,8 @@ export function TreasureAnimation({ flight }: { flight: TreasureFlight | null })
     {/* 霸氣施放：施放點擴散氣環＋劍氣橫掃（顏色＝該法寶的復活功能色），命中點再爆一次氣環。純裝飾層。 */}
     <i className={styles.castAura} style={{ left:x1, top:y1 }} aria-hidden="true"/><i className={styles.castSweep} style={{ left:x1, top:y1 }} aria-hidden="true"/>
     <i className={styles.hitAura} style={{ left:x2, top:y2 }} aria-hidden="true"/>
+    {/* 拖尾（#9 放大）：兩個延遲 60／120ms 的殘影沿同一條飛行曲線，透明度 .42／.22；斷風輪不加。 */}
+    {!kelu && [1,2].map(n => <div key={n} className={`${styles.source} ${styles.flight} ${styles.trail}`} data-trail={n} style={{ left:x1, top:y1 }} aria-hidden="true"><span className={`${styles.body} ${styles[roleArt[e.role]]}`}><TreasureGlyph element={e.element} role={e.role}/></span></div>)}
     <div className={`${styles.source} ${styles.flight}`} style={{ left:x1, top:y1 }}><span className={`${styles.body} ${styles[roleArt[e.role]]}`}><TreasureGlyph element={e.element} role={e.role}/></span></div>
     <div className={`${styles.target} ${styles['hit'+roleArt[e.role]]}`} style={{left:x2,top:y2}}>
       {e.role === 'pierce' && <><i/><i/></>}
