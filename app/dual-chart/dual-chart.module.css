@@ -131,6 +131,7 @@
 .printPreview .badge[data-mutagen='權']{background:#8b4c29!important;border-color:#8b4c29!important}
 .printPreview .badge[data-mutagen='科']{background:#345d88!important;border-color:#345d88!important}
 .printPreview .badge[data-mutagen='忌']{background:#8b3f62!important;border-color:#8b3f62!important}
+.bloodbladeUnavailableNotice{display:none}
 @media print{
  @page dual-chart{size:A4 portrait;margin:0}
  .page{print-color-adjust:exact;-webkit-print-color-adjust:exact}

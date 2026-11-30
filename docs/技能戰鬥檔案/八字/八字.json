@@ -209,5 +209,11 @@
       ]
     },
     "auditReport": "docs/技能戰鬥檔案/八字/八字後端盤點報告.md"
+  },
+  "ruleSet": {
+    "id": "TW_TRADITIONAL_BAZI_V1",
+    "definedIn": "lib/bazi/engine.ts BAZI_RULE_SET",
+    "guard": "npm run test:bazi-skill-file",
+    "note": "本平台鎖定的唯一規則版本；改規則只改此處並換版本號"
   }
 }

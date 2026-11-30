@@ -1675,6 +1675,47 @@
           "limits": "本輪未替換任何查表；血刃維持BLOCKED_SOURCE，月空為獨立規則。"
         }
       ]
+    },
+    "unifiedVersionReview20261130": {
+      "status": "工程版本一致性補強；學理版本未另行核定",
+      "entryAudit": {
+        "core": "lib/bazi/engine.ts createBaziCore",
+        "professional": "lib/bazi-engine.ts analyzeBazi → lib/bazi-professional-result-v5.ts attachBaziProfessionalCoreV5",
+        "dualChart": "lib/dual-chart.ts 共用相同core傳入兩個專業結果入口",
+        "finding": "未發現這些正式入口另有42/52判定或chooseGods實作；舊命盤重用原先只驗出生資料，未驗engine/version/ruleSet及換界。",
+        "fix": "lib/bazi-reuse.ts 拒絕不相符版本與換界；同版本新算／重用輸出不變。",
+        "limits": "不是所有歷史或非本任務卡片的全庫認證；BAZI_RULE_SET目前另有工程師未提交集中設定，不覆蓋或混入本輪提交。"
+      },
+      "adoptionComparison": [
+        {
+          "topic": "旺衰",
+          "current": "本平台同黨比例＋指定權重；42/52定量分界",
+          "source": "三命通會卷二論年月日時",
+          "url": "https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v6ol1ufqd",
+          "supports": "日干為主、年月時合看生剋制化旺相休囚，並重視月令",
+          "exclusions": "不能由此推得42/52、固定藏干權重或唯一強弱分數；不得把比例法改名為原典法",
+          "decision": "保留現行產品參考版可維持結果；若改用原典定性強弱，須先制定完整可重複的條件優先序與例外，不可僅改門檻。"
+        },
+        {
+          "topic": "格局",
+          "current": "月令藏干第一個透年月時干者；皆不透取本氣",
+          "source": "子平真詮 論用神變化、論用神純雜、論用神成敗救應",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf",
+          "supports": "月令所藏、透出與支會可使取用變化，並有不失本格及兼格",
+          "counterexample": "原篇丙生申月，透壬又透戊，食神制煞生財仍為財格；目前申藏庚壬戊若庚不透，簡化優先取壬七殺，沒有此全局例外。這是條件對照，不是捏造完整出生算例。",
+          "exclusions": "不得以單條透干例推出全部優先序；目前未啟用原篇完整格局體系",
+          "decision": "採子平真詮格局體系會改部分格局與用神語義，需先選定原文版本、完整成敗救應規則及與既有五神欄位的契約。"
+        },
+        {
+          "topic": "五神",
+          "current": "身弱印比／身旺洩耗剋／中和輕重排序，五行五個互斥欄",
+          "source": "現有C-BAZI-FIVE-GODS與C-BAZI-CLASSICS仍CONFLICT；子平真詮論相神緊要",
+          "supports": "格局用神與相神圍繞成格條件，不等同必填五個互斥五行",
+          "exclusions": "不能把格局用神直接塞進原扶抑五神欄並宣稱同一算法；尚無可靠完整原典支持當前排序組合",
+          "decision": "保留既有五神作平台參考，或另行核定整套格局用神與欄位語義遷移；不混拼兩套。"
+        }
+      ],
+      "requiredDecision": "如要從工程統一再升級為單一古籍判讀體系，需選定是否採子平真詮格局用神作新的判讀契約；它不是42/52的有來源替代數值，也不能承諾現有五神輸出不變。現階段僅提案，未切換。"
     }
   }
 }

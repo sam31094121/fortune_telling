@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-11-30T06:14:18.173Z",
-  "gitHead": "1d59662",
+  "measuredAt": "2026-11-30T06:37:32.597Z",
+  "gitHead": "7e6ed7d",
   "passed": 18,
   "failed": 0,
   "hooksOk": false,
@@ -30,7 +30,7 @@
       "label": "傳統閘門",
       "script": "test:bazi-traditional-gate",
       "ok": true,
-      "seconds": 2,
+      "seconds": 1,
       "summary": "PASS: bazi gate blocks correctly — unverified outputs withheld, nothing leaks (withheld now: 進階判讀／五神、紅鸞). This"
     },
     {
@@ -80,7 +80,7 @@
       "script": "test:bazi-skill-file",
       "ok": true,
       "seconds": 1,
-      "summary": "bazi-skill-file: 89 checks passed"
+      "summary": "bazi-skill-file: 110 checks passed"
     },
     {
       "label": "其餘八字守門（7 支）",

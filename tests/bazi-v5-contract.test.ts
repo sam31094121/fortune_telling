@@ -7,6 +7,8 @@
  */
 
 import { analyzeBazi } from '../lib/bazi-engine';
+import { createBaziCore } from '../lib/bazi/engine';
+import { assertReusableExactBaziCore } from '../lib/bazi-reuse';
 import { attachBaziProfessionalCoreV5, isLegalBaziPipelineTransition, type BaziRuntimeInput } from '../lib/bazi-professional-result-v5';
 
 let pass = 0; let fail = 0;
@@ -102,6 +104,33 @@ const partialInput: BaziRuntimeInput = {
   check('ProfessionalBaziTable 不得印英文 judgementLevel', /\{[\w.?]*judgementLevel\}/.test(table), false);
 }
 
+// 同人同版本才能重用；錯版本不得因四柱值相同而放行。
+{
+  const birth = { birthDate: '1990-05-20', birthTime: '08:00', birthTimeKnown: true, gender: 'female' as const, timezone: 'Asia/Taipei' };
+  const core = createBaziCore(birth);
+  const runtime = { birthDate: birth.birthDate, birthTime: birth.birthTime, birthTimeKnown: true, gender: birth.gender, calendarType: 'solar' as const, timezone: birth.timezone };
+  const freshAnalysis = analyzeBazi(runtime);
+  assertReusableExactBaziCore(birth, core);
+  for (const field of ['name', 'version', 'ruleSet', 'yearBoundary', 'monthBoundary', 'lateZiRule', 'timeCorrectionMode'] as const) {
+    const old = { ...core, engine: { ...core.engine, [field]: 'STALE_VERSION' } };
+    let rejected = false;
+    try { assertReusableExactBaziCore(birth, old); } catch { rejected = true; }
+    check(`重用拒絕過期 ${field}`, rejected, true);
+    for (const [entry, run] of [
+      ['analyzeBazi', () => analyzeBazi(runtime, old)],
+      ['attachBaziProfessionalCoreV5', () => attachBaziProfessionalCoreV5(freshAnalysis, runtime, old)],
+    ] as const) {
+      let blocked = false;
+      try { run(); } catch { blocked = true; }
+      check(`${entry}拒絕過期 ${field}`, blocked, true);
+    }
+  }
+  const fresh = analyzeBazi(runtime).professionalChart;
+  const reused = analyzeBazi(runtime, core).professionalChart;
+  for (const key of ['pillars', 'strengthAnalysis', 'structurePattern', 'gods'] as const) {
+    check(`新算／重用同版本 ${key}`, reused[key], fresh[key]);
+  }
+}
 console.log(`\nBAZI V5 CONTRACT — PASS ${pass} / FAIL ${fail}`);
 if (fail > 0) process.exit(1);
 console.log('BAZI_V5_CONTRACT_CERTIFIED=true');

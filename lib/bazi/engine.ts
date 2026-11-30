@@ -39,16 +39,39 @@ export function classifyBaziPartyShare(partyShare: number): 'STRONG' | 'WEAK' | 
 /** 節氣時刻來源；版本由 test:bazi-skill-file 對照實際安裝的套件版本。 */
 export const BAZI_SOLAR_TERM_SOURCE = 'lunar-typescript@1.8.6';
 
+/**
+ * 本平台唯一的八字規則版本（BaziRuleSet）。核心的換界、藏干權重、旺衰門檻、起運算法都從這裡取值；
+ * 要改規則只改這一處並換版本號。不同流派另有取法，這裡記的是本平台鎖定的一套，不宣稱唯一正統。
+ */
+export const BAZI_RULE_SET = Object.freeze({
+  id: 'TW_TRADITIONAL_BAZI_V1',
+  yearBoundary: { rule: 'LI_CHUN', note: '以立春交節時刻換年' },
+  monthBoundary: { rule: 'JIE_QI', note: '以十二節交節時刻換月' },
+  dayBoundary: { rule: 'DAY_UNCHANGED_TIME_NEXT', librarySect: 2, note: '晚子時日柱不換日，時干依次日起五鼠遁' },
+  hourBoundary: { rule: 'DOUBLE_HOUR', representativeMinute: 30, ziEarly: '00:30', ziLate: '23:30', note: '時辰卡取起始小時的 30 分；子時分早晚由客戶選' },
+  timezone: { default: 'Asia/Taipei', note: '預設台灣標準時間 UTC+8' },
+  solarTimeCorrection: { default: 'STANDARD_TIME', optional: 'TRUE_SOLAR_TIME', note: '真太陽時須提供經度與 IANA 時區' },
+  hiddenStemRules: { weights: { primary: 1.0, secondary: 0.5, tertiary: 0.3 }, monthMultiplier: 1.5 },
+  tenGodRules: { reference: 'DAY_STEM', note: '以日干為日主，依五行生剋與陰陽同異' },
+  strengthRules: BAZI_STRENGTH_METHOD,
+  patternRules: { rule: 'EXPOSED_STEM', note: '透干取格：月令藏干本、中、餘氣中最先透於年月時干者；時辰未知不計時干' },
+  luckDirectionRules: { rule: 'YANG_MALE_YIN_FEMALE_FORWARD', note: '陽年男、陰年女順排，其餘逆排' },
+  luckStartRules: { rule: 'THREE_DAYS_ONE_YEAR', librarySect: 2, note: '依出生到前後一個節的時間差換算起運' },
+  annualRules: { boundary: 'LI_CHUN', note: '流年以立春為界' },
+  shenShaRules: { version: 'DUAL_SHENSHA_REFERENCE_CHART_V4', module: 'lib/dual-chart-iching-shensha.ts', note: '特星神煞為獨立判定模組，輸入同一張已核對四柱' },
+  solarTermSource: BAZI_SOLAR_TERM_SOURCE,
+} as const);
+
 export const BAZI_ENGINE = {
   name: 'TraditionalBaziCore',
   version: '1.2.0', // 神煞改採可追溯V5取法；亦更新專業結果識別，避免沿用旧版快取。
-  ruleSet: 'TW_TRADITIONAL_BAZI_V1',
-  yearBoundary: 'LI_CHUN',
-  monthBoundary: 'JIE_QI',
-  lateZiRule: 'DAY_UNCHANGED_TIME_NEXT', // 晚子時（23:00 後）：日柱不換日、時柱起子
+  ruleSet: BAZI_RULE_SET.id,
+  yearBoundary: BAZI_RULE_SET.yearBoundary.rule,
+  monthBoundary: BAZI_RULE_SET.monthBoundary.rule,
+  lateZiRule: BAZI_RULE_SET.dayBoundary.rule, // 晚子時（23:00 後）：日柱不換日、時柱起子
   timeCorrectionMode: 'STANDARD_TIME', // 第一階段僅支援標準時，明確記錄、不偷偷假設
   hiddenStemWeights: 'PRIMARY_1.0_SECONDARY_0.5_TERTIARY_0.3',
-  monthQiMultiplier: 1.5,
+  monthQiMultiplier: BAZI_RULE_SET.hiddenStemRules.monthMultiplier,
 } as const;
 
 export const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'] as const;
@@ -280,8 +303,9 @@ const BRANCH_HOUR_START: Record<Branch, number> = {
  * 晚子時 23:30、早子時 00:30。表單、排盤、起運一律用同一個時刻，同一個選擇不會有兩種起運。
  */
 export function representativeHourTime(branch: Branch, zi: 'EARLY' | 'LATE' = 'EARLY'): string {
-  if (branch === '子') return zi === 'LATE' ? '23:30' : '00:30';
-  return String(BRANCH_HOUR_START[branch]).padStart(2, '0') + ':30';
+  const { ziEarly, ziLate, representativeMinute } = BAZI_RULE_SET.hourBoundary;
+  if (branch === '子') return zi === 'LATE' ? ziLate : ziEarly;
+  return `${String(BRANCH_HOUR_START[branch]).padStart(2, '0')}:${representativeMinute}`;
 }
 
 /** 某個鐘錶時間是否落在該時辰內。 */
@@ -440,7 +464,7 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   }
   const lunar = solar.getLunar();
   const eightChar = lunar.getEightChar();
-  eightChar.setSect(2); // 晚子時日柱不換日（規則版本已記錄於 BAZI_ENGINE.lateZiRule）
+  eightChar.setSect(BAZI_RULE_SET.dayBoundary.librarySect); // 晚子時日柱不換日（規則版本已記錄於 BAZI_ENGINE.lateZiRule）
 
   // ---- 3. 節氣（確定性曆法取得，禁止 易經推測）----
   let solarTerm = ''; let solarTermTime = '';
@@ -473,9 +497,10 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
       if (!s) return;
       hiddenStems.push({ stem: s, element: STEM_ELEMENT[s], tenGod: calculateTenGod(dayMasterStem, s), weight, tier });
     };
-    pushHidden(dict.primary, 'primary', 1.0);
-    pushHidden(dict.secondary, 'secondary', 0.5);
-    pushHidden(dict.tertiary, 'tertiary', 0.3);
+    const { weights } = BAZI_RULE_SET.hiddenStemRules;
+    pushHidden(dict.primary, 'primary', weights.primary);
+    pushHidden(dict.secondary, 'secondary', weights.secondary);
+    pushHidden(dict.tertiary, 'tertiary', weights.tertiary);
     return {
       key,
       heavenlyStem: stem,
@@ -553,7 +578,7 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   let daYun: BaziDaYunStep[] | 'NOT_CALCULATED' = 'NOT_CALCULATED';
   let daYunMeta: BaziProfessionalResult['daYunMeta'] = 'NOT_CALCULATED';
   if (chartMode === 'FULL_BAZI') {
-    const yun = eightChar.getYun(input.gender === 'male' ? 1 : 0, 2);
+    const yun = eightChar.getYun(input.gender === 'male' ? 1 : 0, BAZI_RULE_SET.luckStartRules.librarySect);
     const steps: BaziDaYunStep[] = [];
     const arr = yun.getDaYun();
     for (let i = 1; i < Math.min(arr.length, 9); i++) { // index 0 為起運前

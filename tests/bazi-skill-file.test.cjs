@@ -101,4 +101,17 @@ const hourCard = full({ birthTime: '', birthHourBranch: '寅', traditionalHour: 
 ok(hourCard.professionalChart.chartMode === 'FULL_BAZI' && hourCard.professionalChart.calendar.birthTimeDisplay === '03:00-04:59', '只給時辰（沒有分鐘）仍可排完整四柱');
 let rejected = false; try { full({ birthTime: '' }); } catch { rejected = true; }
 ok(rejected, '沒說未知、也沒有時間或時辰：必須拒絕，不得默默補時間');
+// 11. 唯一規則版本 BaziRuleSet：核心實際取用、各處登記一致
+const mod = jiti(path.join(root, 'lib/bazi/engine.ts'));
+const RS = mod.BAZI_RULE_SET;
+for (const k of ['yearBoundary', 'monthBoundary', 'dayBoundary', 'hourBoundary', 'timezone', 'solarTimeCorrection', 'hiddenStemRules', 'tenGodRules', 'strengthRules', 'patternRules', 'luckDirectionRules', 'luckStartRules', 'annualRules', 'shenShaRules', 'solarTermSource']) ok(RS[k], 'BaziRuleSet 缺項目：' + k);
+ok(RS.id === mod.BAZI_ENGINE.ruleSet && RS.dayBoundary.rule === mod.BAZI_ENGINE.lateZiRule && RS.yearBoundary.rule === mod.BAZI_ENGINE.yearBoundary, '引擎標示必須來自 BaziRuleSet');
+ok(RS.strengthRules === mod.BAZI_STRENGTH_METHOD && Object.isFrozen(RS), '旺衰門檻同一份且規則物件凍結');
+ok(new RegExp("DUAL_SHENSHA_VERSION = '" + RS.shenShaRules.version + "'").test(read(RS.shenShaRules.module)), '神煞版本必須與神煞模組一致');
+const engineSrc = read('lib/bazi/engine.ts');
+ok(!/setSect\(\d/.test(engineSrc) && !/getYun\([^)]*,\s*\d\)/.test(engineSrc) && !/pushHidden\([^)]*,\s*[\d.]+\)/.test(engineSrc), '核心不得另寫規則數字，必須取自 BaziRuleSet');
+const engineFiles = ['lib', 'app'].flatMap(function walk(d) { return fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name])); });
+ok(engineFiles.filter((f) => /\.tsx?$/.test(f) && f !== 'lib/bazi/engine.ts' && /BAZI_RULE_SET\s*=/.test(read(f))).length === 0, '規則版本只能定義一份');
+const kid = mod.createBaziCore({ gender: 'male', birthDate: '1990-05-05', birthTimeKnown: true, birthTime: '12:00' });
+ok(kid.record.ruleSetVersion === RS.id && kid.pillars.month.hiddenStems[0].weight === RS.hiddenStemRules.weights.primary, '排盤結果取用 BaziRuleSet');
 console.log(`bazi-skill-file: ${checks} checks passed`);
