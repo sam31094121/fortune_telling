@@ -1639,6 +1639,16 @@
       ]
     },
     "strengthPatternGodsReview20261130": {
+      "mingGongCandidateOriginalReview": {
+        "status": "原頁條文已目視核對；2026-11-30業主授權雙命盤命宮採用MINGGONG_TANYUAN_1937_ZHONGQI_V1，其他卡片保持原版",
+        "source": "袁樹珊《命理探原》，1937星相研究社本，卷上起例〈推命宮法〉印44–46頁／PDF75–77",
+        "url": "https://commons.wikimedia.org/wiki/File:NLC416-07jh011647-5318_命理探源.pdf?page=76",
+        "sha256": "8E8EBF3AA66781A3FB49A4ACFC17229B6D0255AF81A7CB9DE0F83BAFD43EB5AB",
+        "quote": "古人謂交過中氣即作次月推",
+        "supports": "子位起正月逆至生月，加生時順至卯定位，以年干遁宮干；中氣後進月，大寒後作正月。原頁甲子三月酉時例得戊辰、丙午十二月過大寒申時例得乙未。",
+        "limits": "現行lunar-typescript getMingGong取節月，故採此方法屬版本變更。原文不提供秒級天文時刻、不規定不精確時辰跨界的產品處理；秒值沿現有套件，跨界候選不可冒充確定結果。",
+        "candidateCases": "1965-07-23大暑09:48:09；09:30辛巳，10:00庚辰；1987-08-12 08:00乙巳。雙命盤適配已接入；其他入口未切換。"
+      },
       "status": "研究補記；不變更既有來源狀態或取法",
       "strength": {
         "implementation": "lib/bazi/engine.ts BAZI_STRENGTH_METHOD / classifyBaziPartyShare",

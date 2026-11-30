@@ -20,6 +20,38 @@
 
 import { Solar, LunarUtil } from 'lunar-typescript';
 
+/** 袁樹珊1937〈推命宮法〉印44–46。只供已採用此版本的雙命盤適配；不改其他入口。 */
+export function buildZhongQiMingGong(core: BaziProfessionalResult, traditionalHourOnly = core.timePrecision === 'TRADITIONAL_HOUR') {
+  const source = '命理探原1937・卷上44–46頁・中氣進月';
+  const version = 'MINGGONG_TANYUAN_1937_ZHONGQI_V1';
+  if (core.pillars.hour === 'UNKNOWN') return { state: 'UNAVAILABLE' as const, candidates: [] as string[], text: '出生時辰未提供', source, version };
+  const [date, clock] = core.calendar.normalizedDateTime.split(' ');
+  const [y, m, d] = date.split('-').map(Number);
+  const [h, min] = clock.split(':').map(Number);
+  const at = (hour: number, minute: number, second: number) => {
+    const solar = Solar.fromYmdHms(y, m, d, hour, minute, second), lunar = solar.getLunar(), chart = lunar.getEightChar();
+    const monthMatch = LunarUtil.find(chart.getMonthZhi(), LunarUtil.MONTH_ZHI);
+    const timeMatch = LunarUtil.find(chart.getTimeZhi(), LunarUtil.MONTH_ZHI);
+    if (!monthMatch || !timeMatch) throw new Error('命宮月時資料未取得');
+    const month = monthMatch.index, time = timeMatch.index;
+    const term = ['雨水','春分','谷雨','小满','夏至','大暑','处暑','秋分','霜降','小雪','冬至','大寒'][month - 1];
+    const boundary = lunar.getJieQiTable()[term];
+    if (!boundary) throw new Error('命宮中氣資料未取得');
+    const effectiveMonth = month + (solar.toYmdHms() >= boundary.toYmdHms() ? 1 : 0);
+    const sum = effectiveMonth + time, offset = (sum >= 14 ? 26 : 14) - sum;
+    let stem = (lunar.getYearGanIndexExact() + 1) * 2 + offset;
+    while (stem > 10) stem -= 10;
+    return LunarUtil.GAN[stem] + LunarUtil.MONTH_ZHI[offset];
+  };
+  // 子時沿現行已選早／晚段；不跨日期代填未知出生時間。
+  const start = h === 0 ? 0 : h === 23 ? 23 : h % 2 === 0 ? h - 1 : h;
+  const end = h === 0 ? 0 : h === 23 ? 23 : start + 1;
+  const candidates = traditionalHourOnly
+    ? [...new Set([at(start, 0, 0), at(end, 59, 59)])] : [at(h, min, 0)];
+  return { state: candidates.length > 1 ? 'AMBIGUOUS' as const : 'READY' as const, candidates,
+    text: candidates.length > 1 ? `${candidates.join('／')}（時辰跨中氣，待確切時間）` : candidates[0], source, version };
+}
+
 /** 現行本派參考方法；數值為產品校準，非原典定量公式。技能檔以回歸守門核對。 */
 export const BAZI_STRENGTH_METHOD = {
   version: 'PARTY_SHARE_2026_11_26',

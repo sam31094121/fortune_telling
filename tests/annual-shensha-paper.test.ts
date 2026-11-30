@@ -69,3 +69,18 @@ console.log('annual shensha paper golden: ok');
   assert.deepEqual([mp.strengthAnalysis.verdict, mp.structurePattern.primaryPattern, mp.gods.joyGod, mp.gods.usefulGod, mp.gods.avoidGod], ['偏弱', '正官格', '金', '土', '木'], '1974 male paper');
   console.log('strength / pattern / gods vs paper: ok');
 }
+
+// 1937命理探原印44–46：中氣進月；時辰代表值不能變成確定命宮。
+{
+ const input={birthDate:'1965-07-23',gender:'male',calendarType:'solar',timezone:'Asia/Taipei'};
+ const exact=(birthTime:string)=>calculateDualChart({...input,birthTime});
+ assert.equal(exact('09:48').core.mingGong,'辛巳');
+ assert.equal(exact('09:49').core.mingGong,'庚辰');
+ assert.equal(exact('10:00').core.mingGong,'庚辰');
+ const uncertain=calculateDualChart({...input,birthTime:'09:30',birthHourBranch:'si'});
+ assert.equal(uncertain.core.mingGongResolution.state,'AMBIGUOUS');
+ assert.deepEqual(uncertain.core.mingGongResolution.candidates,['辛巳','庚辰']);
+ assert.deepEqual(uncertain.core.pillars,exact('09:30').core.pillars,'只修命宮，不重排四柱');
+ assert.equal(calculateDualChart({...input,birthDate:'1987-08-12',birthTime:'08:00',gender:'female'}).core.mingGong,'乙巳');
+ console.log('minggong middle-term exact/uncertain/unchanged pillars: ok');
+}

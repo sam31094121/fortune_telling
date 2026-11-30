@@ -1,4 +1,4 @@
-import { flowYearAt, flowYears, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
+import { buildZhongQiMingGong, flowYearAt, flowYears, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
 import { LunarUtil } from 'lunar-typescript';
 import baziSkill from '../docs/技能戰鬥檔案/八字/八字.json';
 import { getZodiacSign } from './zodiac';
@@ -93,8 +93,9 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   // Reuse the existing backend extension over the verified pillars; the UI only renders its results.
   // 參考取法項目沒有原典頁碼（source 省略）；所有讀取 source 的畫面都先判斷是否存在。
   const dualShenSha = specialStars.raw as BaziShenShaItem[];
-  const dualCore = { ...bazi, shenSha: dualShenSha };
-  const dualProfessionalChart = { ...professional.professionalChart, shenSha: dualShenSha,
+  const mingGongResolution = buildZhongQiMingGong(bazi, hourBranchIndex !== undefined);
+  const dualCore = { ...bazi, shenSha: dualShenSha, mingGong: mingGongResolution.text, mingGongResolution };
+  const dualProfessionalChart = { ...professional.professionalChart, shenSha: dualShenSha, mingGong: mingGongResolution.text, lifePalace: mingGongResolution.text,
     traditionalCore: dualCore,
     traditionalInterpretationGate: { ...professional.professionalChart.traditionalInterpretationGate, shenShaRules: specialStars.rules } };
   const raw = createZiweiAstrolabe(ziwei.birthInput);
