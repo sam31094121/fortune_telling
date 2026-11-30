@@ -761,17 +761,26 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         // 每次「多隻小卡」的量測都更新間距（在棋盤寬度設定之後），放大那一刻棋盤停在前一刻的位置。
         if (teamEl && !lastAllyOn && !foeEnlarged) compactReserve.current = { chrome: liveChrome, wrapH: flowHeight, teamH: teamEl.getBoundingClientRect().height, hold: compactReserve.current?.hold };
         let chrome = (lastAllyOn || foeEnlarged) && compactReserve.current ? compactReserve.current.chrome : liveChrome;
-        if (cfg.id === 'hard45') {
+        const landscapePlay = window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches;
+        element.setAttribute('data-landscape-play', landscapePlay ? 'true' : 'false');
+        const liveRows = Math.max(1, (board?.length || cfg.rows));
+        if (cfg.id === 'hard45' || cfg.id === 'hard45b') {
           const header = element.querySelector('header');
           const baselineCard = (contentWidth - 16) / 5 + 11;
           const measuredFoeHeight = number(element.style.getPropertyValue('--foe-row-h')) || foesEl?.getBoundingClientRect().height || 0;
           // Landscape enemy portraits use a compact strip; give the saved
           // height to the player's cards, never to a party-dependent board.
           const foeHeight = window.innerWidth >= 1000 ? Math.max(measuredFoeHeight, (contentWidth - 16) / 5 + 14) : measuredFoeHeight;
-          chrome = (header?.getBoundingClientRect().height || 32) + foeHeight + baselineCard + 44 + 26 + 3 + 8 + number(style.marginBottom) + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + 4 * number(wrapStyle.rowGap);
+          if (landscapePlay) {
+            // 橫向改為左右分欄：敵我在側欄，棋盤可用幾乎整段高度，珠子不再縮到無法連線。
+            chrome = (header?.getBoundingClientRect().height || 28) + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + number(style.marginBottom) + 8;
+          } else {
+            chrome = (header?.getBoundingClientRect().height || 32) + foeHeight + baselineCard + 44 + 26 + 3 + 8 + number(style.marginBottom) + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + 4 * number(wrapStyle.rowGap);
+          }
         }
         const available = height - chrome - 1;
-        const cell = Math.max(18, Math.min((contentWidth - horizontal - (cfg.cols - 1) * number(style.columnGap)) / cfg.cols, (available - vertical - (cfg.rows - 1) * number(style.rowGap)) / cfg.rows));
+        const boardBudget = landscapePlay ? Math.max(160, contentWidth * 0.68) : contentWidth;
+        const cell = Math.max(18, Math.min((boardBudget - horizontal - (cfg.cols - 1) * number(style.columnGap)) / cfg.cols, (available - vertical - (liveRows - 1) * number(style.rowGap)) / liveRows));
         const width = cell * cfg.cols + (cfg.cols - 1) * number(style.columnGap) + horizontal;
         const value = Math.round(width) + 'px';
         if (element.style.getPropertyValue('--compact-board-width') !== value) element.style.setProperty('--compact-board-width', value);
@@ -887,7 +896,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       window.removeEventListener('resize', schedule); window.removeEventListener('scroll', schedule);
       viewport?.removeEventListener('resize', schedule); viewport?.removeEventListener('scroll', schedule);
     };
-  }, [rigEnabled, help, cfg.rows, cfg.cols, mobileActionless]);
+  }, [rigEnabled, help, cfg.rows, cfg.cols, board.length, mobileActionless]);
   useLayoutEffect(() => { if (!over) remeasure.current?.(); }, [over]);
   const enemyReady = (index: number) => foeAvailable(foes, index, rigEnabled ? stage.wins + 1 : 0);
   const bossId = foes[4]?.id;
@@ -971,6 +980,9 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const lastFoeShown = held ? held.lastFoe : lastFoeBig;
   const bigFoe = guardianDuel || lastFoeShown;
   const lastAllyBig = held ? held.lastAlly : lastAllyLive;
+  const visibleFoeCount = foes.filter((f) => !(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id) && !held?.foeIds.includes(f.id))).length;
+  const foeFormation = !bigFoe && !lastFoeShown && visibleFoeCount === 5;
+  const teamFormation = !lastAllyBig && team.length === 5;
   const duelRig = guardianDuel ? rigFor(foes[4].id) : null;
   const duelArt = duelRig ? rigFrameUrl(duelRig, duelRig.frames.some(frame => frame.id === 'land-crouch') ? 'land-crouch' : 'run-reach') : null;
   const ti = availableFoeTarget(foes, target, rigEnabled ? stage.wins + 1 : 0);
@@ -1602,7 +1614,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
   if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert">暫時無法確認本局勝負，尚未發放獎勵。<button type="button" onClick={onRepick}>返回我的卡片</button></section>;
   return (
-    <section ref={root} className={styles.wrap} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={cfg.rows}>
+    <section ref={root} className={styles.wrap} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={board.length}>
       {orbFocus && <div key={orbFocus.key} className={styles.orbAttackFocus} data-testid="orb-attack-focus" data-target-id={orbFocus.presentation.targetId} aria-hidden="true">{orbFocus.presentation.groups.map(group=><div className={styles.orbAttackFocusItem} key={group.attackerId} data-source-id={group.attackerId} data-element={group.element} data-damage={group.amount}><ElementTreasureOrb element={getProductOrbFromBrand(group.element.toLowerCase() as 'space'|'air'|'water'|'fire'|'earth')} released preview animated={false} visualScale={0.8}/></div>)}</div>}
       {rigEnabled && <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute', pointerEvents: 'none' }}>
         <defs>
@@ -1622,8 +1634,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         {rigEnabled && <span className={styles.srOnly} data-testid="match3-round">{stage.label}·{moves + 1}回合</span>}
         {rigEnabled && <button type="button" className={`${styles.helpBtn} ${styles.helpTop}`} aria-expanded={help} onClick={() => setHelp(!help)}>玩法與操作</button>}
       </header>
-      {/* 手機橫向（高度不足）時寶珠會縮到 20px 上下、無法精準連線：只顯示轉向提示，不暫停、不改戰局（CSS 媒體查詢控制顯示）。 */}
-      {cfg.id === 'hard45' && <div className={styles.rotateHint} data-testid="match3-rotate-hint" role="note"><strong>請把手機轉回直向</strong><span>橫向時寶珠太小、不好連線；轉回直向就能繼續，戰局不會中斷。</span></div>}
+      {/* 2026-11-30：橫向改為可玩的左右分欄（data-landscape-play），不再用全螢幕轉向提示擋住戰局。 */}
       {cfg.id === 'hard45' && <div className={styles.turnFeedback} data-testid="match3-turn-feedback">
         <span role="status" aria-live="polite" data-testid="match3-input-status">{over?'本局已結束':awaitingTurn?'連線已送出・正在處理':busy?'戰鬥演出中':dragging?'放手完成連線':ti<0?'等待對手入場':'可以連線'}</span>
         {moves > 0 && <span data-testid="match3-visible-damage">本步傷害 <b>{lastDmg}</b></span>}
@@ -1646,13 +1657,13 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       {debug && <div className={styles.sub} data-testid="match3-debug">[debug] 正式神獸卡 5v5・{cfg.cols}×{cfg.rows}＝{cfg.cols * cfg.rows} 顆寶珠・敵方 HP {cfg.enemyHp}／攻 {cfg.enemyAtk}／每 {cfg.counterEvery} 步反擊【待平衡】{cfg.diagonal ? '・可斜連' : ''}・seed {init.seed}</div>}
 
       <div className={rigEnabled ? styles.srOnly : styles.secHead}><span>{rigEnabled ? '敵方神獸（點選指定目標；出手時標示反擊中）' : '敵方神獸（點選指定目標；⏳ 為反擊倒數）'}</span><span>{over === 'win' ? '勝利' : over === 'lose' ? '落敗' : '戰鬥進行中'}</span></div>
-      <div className={`${styles.foes} ${rigEnabled && stage.simultaneous && counterFoes.size > 1 ? styles.fourBeastUnion : ''}`} style={rigEnabled ? { gridTemplateColumns: `repeat(${foes.length}, minmax(0, 1fr))` } : undefined} data-testid="match3-enemies" data-guardian-duel={bigFoe || undefined} data-last-foe={lastFoeShown || undefined}>
+      <div className={`${styles.foes} ${rigEnabled && stage.simultaneous && counterFoes.size > 1 ? styles.fourBeastUnion : ''}`} style={rigEnabled && !foeFormation ? { gridTemplateColumns: `repeat(${foes.length}, minmax(0, 1fr))` } : undefined} data-testid="match3-enemies" data-guardian-duel={bigFoe || undefined} data-last-foe={lastFoeShown || undefined} data-formation={foeFormation ? 'back3-front2' : undefined}>
         {foes.map((f, i) => rigEnabled && f.hp <= 0 && retiredFoes.has(f.id) && !held?.foeIds.includes(f.id) ? null : (
-          <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
+          <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-rank={foeFormation ? (i % 2 === 1 ? 'front' : 'back') : undefined} data-asura-body={foeFormation && i === 4 ? 'true' : undefined} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
             disabled={!enemyReady(i)} data-waiting={f.hp > 0 && !enemyReady(i) ? 'true' : undefined} onClick={() => { if (enemyReady(i)) { setTarget(i); setLog(`目標改為${f.name}。`); } }}
             aria-pressed={i === ti} aria-label={`${f.name}，${MATCH3_ORB_LABEL[f.element]}屬性，HP ${f.hp}/${f.maxHp}${f.skillRuntime?.shield ? `，護盾 ${f.skillRuntime.shield}` : ''}${(f.skillRuntime?.stunnedTurns ?? 0) > 0 ? '，暫時受控，無法出手' : ''}，${f.hp > 0 && !enemyReady(i) ? '待命，前四張敵卡倒下後才能攻擊並參戰' : rigEnabled ? (counterFoes.has(i) ? '反擊中' : '由阿修羅選擇反擊卡') : `${f.cd} 步後反擊`}${i === ti ? '，目前目標' : enemyReady(i) ? '，點擊設為目標' : ''}`}
             className={`${styles.foe} ${i === ti ? styles.foeOn : ''} ${f.hp <= 0 && !deathHold.has(f.id) ? styles.down : ''} ${hitFoe === i ? styles.allyHit : ''} ${counterFoes.has(i) ? styles.foeAttack : ''} ${!rigEnabled && f.cd === 1 && f.hp > 0 ? styles.foeHot : ''}`}
-            style={{ ['--ec' as string]: ORB_COLOR[f.element], ...(rigEnabled && !bigFoe ? { gridColumn: i + 1 } : {}) }}>
+            style={{ ['--ec' as string]: ORB_COLOR[f.element], ...(rigEnabled && !bigFoe && !foeFormation ? { gridColumn: i + 1 } : {}) }}>
             {rigEnabled && skillMarker(f.id, 'enemy')}
             {rigEnabled && f.hp > 0 && !enemyReady(i) && <span className={styles.srOnly} data-testid="match3-boss-waiting">待命</span>}
             {(!rigEnabled || counterFoes.has(i)) && <span className={rigEnabled ? styles.srOnly : styles.cd} data-testid="match3-counter" aria-hidden="true">{rigEnabled ? '反擊中' : <>⏳{f.cd}</>}</span>}
@@ -1700,8 +1711,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       {!rigEnabled && <div className={styles.legend} aria-hidden="true">{MATCH3_ORB_ELEMENTS.map((e) => <span key={e}><i style={{ background: ORB_COLOR[e] }} />{MATCH3_ORB_LABEL[e]}</span>)}</div>}
 
       <div className={rigEnabled ? styles.srOnly : styles.secHead}><span>出戰神獸（點卡設優先；滿能量點「技能」）</span><span data-testid="match3-damage">傷害 {totalDmg ?? '暫時無法取得'}</span></div>
-      <div className={`${styles.team} ${linkMode ? styles.linkOn : ''}`} data-last-ally={lastAllyBig || undefined} data-team-count={cfg.id === 'hard45' ? team.length : undefined}>
-        {team.map((u) => {
+      <div className={`${styles.team} ${linkMode ? styles.linkOn : ''}`} data-last-ally={lastAllyBig || undefined} data-team-count={cfg.id === 'hard45' ? team.length : undefined} data-formation={teamFormation ? 'back3-front2' : undefined}>
+        {team.map((u, i) => {
           const down = u.hp <= 0;
           const full = !down && u.energy >= ENERGY_MAX;
           const energyReady = rigEnabled && full && !busy && !over && !linkMode && !dragging && !deathHold.size && !deathPending.size && !counterFoes.size && ti >= 0 && fighterCanAct(u);
@@ -1711,7 +1722,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           const gfFusion = guardianFx?.fusions.find(f => f.coreId === u.id || f.memberIds.includes(u.id));
           const gfRole = gfFusion ? (gfFusion.coreId === u.id ? 'core' : 'member') : undefined;
           return (
-            <div key={u.id} data-testid="match3-ally" data-id={u.id} data-el={u.element} data-energy={u.energy} data-hp={u.hp} data-energy-ready={energyReady ? "true" : undefined} data-lead={lead ? '1' : '0'} data-link={inLink ? '1' : undefined} data-attacked={attacked.has(u.id) ? '1' : undefined} data-shield-guard={guardActive && !down ? 'true' : undefined} data-guardian-fusion={gfRole} data-last-held={held?.lastAlly && held.lastAllyId === u.id ? 'true' : undefined} data-enhanced={init.enhance?.[u.id] ? 'true' : undefined}
+            <div key={u.id} data-testid="match3-ally" data-id={u.id} data-el={u.element} data-energy={u.energy} data-hp={u.hp} data-rank={teamFormation ? (i % 2 === 1 ? 'front' : 'back') : undefined} data-energy-ready={energyReady ? "true" : undefined} data-lead={lead ? '1' : '0'} data-link={inLink ? '1' : undefined} data-attacked={attacked.has(u.id) ? '1' : undefined} data-shield-guard={guardActive && !down ? 'true' : undefined} data-guardian-fusion={gfRole} data-last-held={held?.lastAlly && held.lastAllyId === u.id ? 'true' : undefined} data-enhanced={init.enhance?.[u.id] ? 'true' : undefined}
               className={`${styles.ally} ${down ? styles.down : ''} ${(rigEnabled ? energyReady : full) ? styles.allyFull : ''} ${hitTeam.has(u.id) ? styles.allyHit : ''} ${attacked.has(u.id) ? styles.allyAttack : ''} ${dup && lead ? styles.allyLead : ''} ${inLink ? styles.allyLink : ''} ${guardActive && !down ? styles.allyGuard : ''}`}
               style={{ ['--ec' as string]: ORB_COLOR[u.element], ...(gfFusion ? { ['--gf' as string]: ORB_COLOR[gfFusion.element] } : {}) }}>
               {rigEnabled && skillMarker(u.id, 'ally')}

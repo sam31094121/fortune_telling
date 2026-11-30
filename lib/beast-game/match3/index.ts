@@ -1,4 +1,5 @@
 export * from './config';
+export * from './board-rows';
 export * from './board';
 export * from './match';
 export * from './cascade';

@@ -8,6 +8,7 @@ import { cultivationOwner } from '@/lib/beast-game/cultivation-games';
 import { verifySharedOrb, resolveSharedOrbTurn } from '@/lib/beast-game/cultivation-orb';
 import { openGuestOrb, guestOrbInput, resolveGuestOrb } from '@/lib/beast-game/guest-orb';
 import { withReferee } from '@/lib/beast-game/match3/referee';
+import { boardRowsForTurn, maxPathLengthForRows } from '@/lib/beast-game/match3/board-rows';
 export const runtime = 'nodejs';
 // 共同卡庫資料庫在東京（Supabase ap-northeast-1）；函式預設在美東，每次資料庫來回多耗數百毫秒，改放東京。
 export const preferredRegion = 'hnd1';
@@ -45,10 +46,10 @@ export async function POST(request: Request) {
     if(Array.isArray(p.foes))p.foes=p.foes.map(f=>{const c={...f} as typeof f & {attackExact?:string};delete c.attackExact;return c;});
     const integer = (v: unknown, min: number, max: number) => typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
     if (!['medium','hard45','hard45b'].includes(p.mode) || !integer(p.seed,0,4294967295) || !integer(p.move,0,1000000) || !integer(p.wins,0,1000000) || !integer(p.target,0,4) || ![1,1.5].includes(p.attackBoost)) throw rejectAs('ORB_BAD_FIELDS');
-    const rows = p.mode === 'medium' ? 5 : 8;
+    const rows = boardRowsForTurn(p.mode, p.board, p.magic);
     if (!Array.isArray(p.board) || p.board.length !== rows || p.board.some(r => !Array.isArray(r) || r.length !== 7 || r.some(e => !isBeastElement(e)))) throw rejectAs('ORB_BAD_BOARD');
     if (!Array.isArray(p.magic) || p.magic.length !== rows || p.magic.some(r => !Array.isArray(r) || r.length !== 7 || r.some(n => !integer(n,0,1000000)))) throw rejectAs('ORB_BAD_MAGIC');
-    if (!Array.isArray(p.path) || p.path.length > 56 || p.path.some(c => !c || !integer(c.r,0,rows-1) || !integer(c.c,0,6))) throw rejectAs('ORB_BAD_PATH');
+    if (!Array.isArray(p.path) || p.path.length > maxPathLengthForRows(rows) || p.path.some(c => !c || !integer(c.r,0,rows-1) || !integer(c.c,0,6))) throw rejectAs('ORB_BAD_PATH');
     for (const side of [p.team,p.foes]) {
       if (!Array.isArray(side) || (side === p.team && p.mode === 'hard45' ? side.length < 1 || side.length > 5 : side.length !== 5) || new Set(side.map(f => f.id)).size !== side.length) throw rejectAs('ORB_BAD_UNITS');
       for (const f of side) if (!getCard(f.id) || getCard(f.id)!.element !== f.element || !integer(f.maxHp,1,10000000) || !integer(f.hp,0,f.maxHp) || !Number.isSafeInteger(f.attack) || !integer(f.attack,0,side===p.team&&shared?Number.MAX_SAFE_INTEGER:10000000)) throw rejectAs('ORB_BAD_UNITS');

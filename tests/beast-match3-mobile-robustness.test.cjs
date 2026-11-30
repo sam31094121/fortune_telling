@@ -2,7 +2,7 @@
 'use strict';
 // 寶石捷連線手機穩健性（只測畫面狀態機與接線，不碰戰鬥數值）：
 // 1. 戰鬥卡圖載入失敗：不留破圖示、連線恢復／回前景／定時重試原圖。
-// 2. 手機橫向（高度不足）顯示轉向提示，直向與桌機不顯示。
+// 2. 手機橫向改為可玩的左右分欄，不再用全螢幕轉向提示擋住戰局。
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -42,13 +42,17 @@ const fn = src.slice(src.indexOf('export function Match3TargetArt'), src.indexOf
 for (const needle of ['artOnError', 'artRetry', 'data-art-failed', "addEventListener('online'", "addEventListener('visibilitychange'", 'key={art.attempt}', 'removeEventListener']) assert.ok(fn.includes(needle), 'Match3TargetArt 缺 ' + needle);
 const css = fs.readFileSync(path.join(root, 'components/battlefield/Match3Board.module.css'), 'utf8');
 assert.match(css, /\.foeArt img\[data-art-failed\][^{]*\{\s*visibility:\s*hidden/);
-// 2. 轉向提示：只在 hard45 戰鬥、橫向＋高度 ≤500px＋觸控時顯示；不暫停、不改戰局。
+// 2. 橫向可玩：全螢幕轉向提示關閉；左右分欄讓棋盤用高度；後三前二與阿修羅本體放大不得改戰局。
 const board = fs.readFileSync(path.join(root, 'components/battlefield/Match3Board.tsx'), 'utf8');
-assert.match(board, /cfg\.id === 'hard45' && <div className=\{styles\.rotateHint\} data-testid="match3-rotate-hint"/);
-const hintBlock = board.slice(board.indexOf('data-testid="match3-rotate-hint"'), board.indexOf('</div>}', board.indexOf('data-testid="match3-rotate-hint"')));
-assert.ok(!/onClick|setBusy|setOver|release\(/.test(hintBlock), '轉向提示不得接任何戰局動作');
-assert.match(css, /\.rotateHint \{ display: none; \}/);
-const media = css.slice(css.indexOf('@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse)'));
-assert.ok(media.length > 0 && /\.wrap\[data-match3-battle-active="true"\] \.rotateHint \{ display: flex;/.test(media), '轉向提示只在戰鬥進行中的橫向手機顯示');
-assert.ok(/font-size: 16px/.test(media.slice(0, 600)), '提示文字 ≥14px');
+assert.ok(!/data-testid="match3-rotate-hint"/.test(board), '不得再放全螢幕轉向提示');
+assert.match(board, /data-landscape-play/);
+assert.match(board, /data-formation=\{foeFormation \? 'back3-front2'/);
+assert.match(board, /data-asura-body=\{foeFormation && i === 4 \? 'true'/);
+assert.match(board, /data-formation=\{teamFormation \? 'back3-front2'/);
+assert.match(css, /\.rotateHint \{ display: none !important; \}/);
+assert.ok(!/\.rotateHint \{ display: flex;/.test(css), '轉向提示不得再以 flex 蓋住畫面');
+const media = css.slice(css.indexOf('@media (orientation: landscape) and (max-height: 540px)'));
+assert.ok(media.length > 0 && /grid-template-columns: minmax\(128px, 30%\) minmax\(0, 1fr\)/.test(media), '橫向必須是左右分欄');
+assert.match(css, /data-formation="back3-front2"/);
+assert.match(css, /data-asura-body="true"/);
 console.log('beast-match3-mobile-robustness: ok');
