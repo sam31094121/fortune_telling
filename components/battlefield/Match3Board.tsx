@@ -844,9 +844,9 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           }
         }
         const available = height - chrome - 1;
-        const boardBudget = landscapePlay ? Math.max(160, contentWidth * 0.68) : contentWidth;
-        // #H：直向困難盤 7×7 仍以 8 列計算高度上限，珠子像素與 7×8 時相同（不因列數變少而放大）；橫向左右分欄（main 5ca0da37）照實際列數。
-        const layoutRows = cfg.diagonal && !landscapePlay ? Math.max(liveRows, 8) : liveRows;
+        const boardBudget = landscapePlay ? Math.max(160, contentWidth * 0.62) : contentWidth;
+        // 直向敵方改為兩排後，改依實際列數算珠徑，避免把 8 列高度上限疊在加高的敵列上把棋盤縮小。珠徑仍受寬度上限約束，不會無故放大。
+        const layoutRows = liveRows;
         const cell = Math.max(18, Math.min((boardBudget - horizontal - (cfg.cols - 1) * number(style.columnGap)) / cfg.cols, (available - vertical - (layoutRows - 1) * number(style.rowGap)) / layoutRows));
         const width = cell * cfg.cols + (cfg.cols - 1) * number(style.columnGap) + horizontal;
         const value = Math.round(width) + 'px';

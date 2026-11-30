@@ -52,7 +52,7 @@ assert.match(board, /data-formation=\{teamFormation \? 'back3-front2'/);
 assert.match(css, /\.rotateHint \{ display: none !important; \}/);
 assert.ok(!/\.rotateHint \{ display: flex;/.test(css), '轉向提示不得再以 flex 蓋住畫面');
 const media = css.slice(css.indexOf('@media (orientation: landscape) and (max-height: 540px)'));
-assert.ok(media.length > 0 && /grid-template-columns: minmax\(128px, 30%\) minmax\(0, 1fr\)/.test(media), '橫向必須是左右分欄');
+assert.ok(media.length > 0 && /grid-template-columns: minmax\(152px, 36%\) minmax\(0, 1fr\)/.test(media), '橫向必須是左右分欄');
 assert.match(css, /data-formation="back3-front2"/);
 assert.match(css, /data-asura-body="true"/);
 console.log('beast-match3-mobile-robustness: ok');

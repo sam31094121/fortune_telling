@@ -1235,8 +1235,8 @@ button.ally { font: inherit; color: inherit; border: 1px solid transparent; bord
 .wrap[data-mode="hard45"] .team:not([data-last-ally="true"]) ~ [data-testid="orb-treasures"]:not([data-side-dock="true"]) button{border-top-left-radius:0;border-top-right-radius:0;box-shadow:inset 0 1px 0 #ffffff12;}
 .wrap[data-mode="hard45"] .team:not([data-last-ally="true"]) .fusedUnit > .bar::before{border-bottom-left-radius:0;border-bottom-right-radius:0;}
 @media(max-width:640px){
+ /* 7×7 多出的高度：敵方列貼齊標題下，剩餘空間均分在「敵–盤」與「盤–我」之間，棋盤成為畫面重心。 */
  .wrap[data-mode="hard45"][data-match3-battle-active="true"]:has(.team[data-team-count]:not([data-team-count="1"]):not([data-last-ally="true"])){justify-content:flex-start;}
- .wrap[data-mode="hard45"][data-match3-battle-active="true"]:has(.team[data-team-count]:not([data-team-count="1"]):not([data-last-ally="true"])) > .foes,
  .wrap[data-mode="hard45"][data-match3-battle-active="true"]:has(.team[data-team-count]:not([data-team-count="1"]):not([data-last-ally="true"])) > .board,
  .wrap[data-mode="hard45"][data-match3-battle-active="true"]:has(.team[data-team-count]:not([data-team-count="1"]):not([data-last-ally="true"])) > .team{margin-top:auto;}
 }
@@ -1250,9 +1250,10 @@ button.ally { font: inherit; color: inherit; border: 1px solid transparent; bord
 .wrap[data-mode="hard45"][data-match3-battle-active="true"] > .attackCaption[data-hint="false"]{display:none;}
 /* Count real content on tablets as on phones, without min-height feedback. */
 @media(min-width:641px){
-.wrap[data-mode="hard45"][data-match3-battle-active="true"]{display:flex;flex-direction:column;justify-content:space-between;}
+.wrap[data-mode="hard45"][data-match3-battle-active="true"]{display:flex;flex-direction:column;justify-content:flex-start;}
 .wrap[data-mode="hard45"][data-match3-battle-active="true"] > *{flex-shrink:0;}
-
+.wrap[data-mode="hard45"][data-match3-battle-active="true"]:has(.team[data-team-count]:not([data-team-count="1"]):not([data-last-ally="true"])) > .board,
+.wrap[data-mode="hard45"][data-match3-battle-active="true"]:has(.team[data-team-count]:not([data-team-count="1"]):not([data-last-ally="true"])) > .team{margin-top:auto;}
 }
 
 /* 2026-11-19 業主要求：攻擊寶珠下面不放任何字，亮＝能攻擊、不亮＝不行；寶珠置中，不再為文字留底。 */
@@ -1274,36 +1275,85 @@ button.ally { font: inherit; color: inherit; border: 1px solid transparent; bord
 /* 舊全螢幕轉向提示已停用：橫向改為可玩的左右分欄，見下方 landscape-play。 */
 .rotateHint { display: none !important; }
 
-/* 後三前二立體層次：第 1、3、5 隻在後排，第 2、4 隻在前排。
-   直向用 scale／translate，不另佔一列，避免擠壓棋盤。阿修羅本體（第 5 隻）再放大。 */
+/* 後三前二：敵方改為真實兩排，用 7×7 多出的高度做層次，不擠棋盤。
+   卡寬有上限，避免六欄各佔 1/3 把神獸放太大。阿修羅本體（第 5 隻、後排右側）再放大。
+   我方直向仍單列，用更大前後差與既有 padding-top 做深淺，避免寶物被切。 */
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-template-rows: auto auto;
+  align-items: end;
+  justify-items: center;
+  column-gap: 4px;
+  row-gap: 0;
+  overflow: visible;
+  /* 為頂部「認輸／重選」留空，避免蓋住後排右側阿修羅本體。橫向按鈕在右側棋盤上，這裡歸零。 */
+  padding-top: 44px;
+  padding-inline: 6px 10px;
+}
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] > :nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] > :nth-child(3) { grid-column: 3 / 5; grid-row: 1; }
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] > :nth-child(5) { grid-column: 5 / 7; grid-row: 1; }
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] > :nth-child(2) { grid-column: 2 / 4; grid-row: 2; margin-top: -14px; }
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] > :nth-child(4) { grid-column: 4 / 6; grid-row: 2; margin-top: -14px; }
 .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-testid="match3-enemy"][data-rank],
 .wrap[data-mode^="hard"] .team[data-formation="back3-front2"] [data-testid="match3-ally"][data-rank] {
   transition: scale .2s ease, translate .2s ease, filter .2s ease;
   transform-origin: 50% 85%;
 }
-.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-rank="front"],
-.wrap[data-mode^="hard"] .team[data-formation="back3-front2"] [data-rank="front"] {
-  scale: 1.16; translate: 0 6px; z-index: 3;
-  filter: drop-shadow(0 6px 5px rgba(8, 6, 12, .65));
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-testid="match3-enemy"][data-rank] {
+  width: 100%;
+  max-width: 78px;
 }
-.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-rank="back"],
-.wrap[data-mode^="hard"] .team[data-formation="back3-front2"] [data-rank="back"] {
-  scale: .92; translate: 0 -4px; z-index: 1;
-  filter: brightness(.9) drop-shadow(0 2px 2px rgba(8, 6, 12, .5));
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-rank="front"] {
+  scale: 1.1; z-index: 3; max-width: 86px;
+  filter: drop-shadow(0 7px 6px rgba(8, 6, 12, .7));
+}
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-rank="back"] {
+  scale: .92; z-index: 1; max-width: 76px;
+  filter: brightness(.88) drop-shadow(0 2px 2px rgba(8, 6, 12, .5));
 }
 .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] {
-  scale: 1.28; translate: 0 -2px; z-index: 4;
+  scale: 1.32; z-index: 4; max-width: 90px;
   transform-origin: 85% 80%;
-  filter: brightness(1.04) drop-shadow(0 8px 8px rgba(8, 6, 12, .7));
+  filter: brightness(1.06) drop-shadow(0 8px 10px rgba(8, 6, 12, .75));
 }
-.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] { padding-inline: 2px 10px; }
+.wrap[data-mode^="hard"] .team[data-formation="back3-front2"] [data-rank="front"] {
+  scale: 1.18; translate: 0 2px; z-index: 3;
+  filter: drop-shadow(0 7px 6px rgba(8, 6, 12, .65));
+}
+.wrap[data-mode^="hard"] .team[data-formation="back3-front2"] [data-rank="back"] {
+  scale: .86; translate: 0 -12px; z-index: 1;
+  filter: brightness(.9) drop-shadow(0 2px 2px rgba(8, 6, 12, .5));
+}
+@media (min-width: 641px) {
+  /* 桌機／平板直向：用右側留白避開認輸按鈕，不佔垂直空間，以免把棋盤珠徑縮小。 */
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] {
+    padding-top: 8px;
+    padding-right: 108px;
+  }
+}
 @media (max-width: 420px) {
-  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] { scale: 1.2; transform-origin: 92% 80%; }
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-testid="match3-enemy"][data-rank] { max-width: 66px; }
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-rank="front"] { max-width: 72px; scale: 1.08; }
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-rank="back"] { max-width: 64px; }
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] {
+    scale: 1.24; transform-origin: 92% 80%; max-width: 76px;
+  }
 }
 @media (orientation: landscape) and (max-height: 540px) {
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] { padding-top: 0; padding-right: 10px; }
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] > :nth-child(2),
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] > :nth-child(4) { margin-top: 0; }
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-testid="match3-enemy"][data-rank] { max-width: 108px; }
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-rank="front"] { scale: 1.08; max-width: 116px; }
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-rank="back"] { scale: .96; max-width: 104px; }
   .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] {
-    scale: 1.34; transform-origin: 50% 80%;
+    scale: 1.28; transform-origin: 50% 80%; max-width: 124px;
   }
+  /* 橫向我方仍單列，前後差收斂以免前排切到寶物。復活籌碼以 team 為定位參考，不再落到右側棋盤上。 */
+  .wrap[data-mode^="hard"] .team[data-formation="back3-front2"] { position: relative; }
+  .wrap[data-mode^="hard"] .team[data-formation="back3-front2"] [data-rank="front"] { scale: 1.1; translate: 0 2px; }
+  .wrap[data-mode^="hard"] .team[data-formation="back3-front2"] [data-rank="back"] { scale: .9; translate: 0 -4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-testid="match3-enemy"][data-rank],
@@ -1317,7 +1367,7 @@ button.ally { font: inherit; color: inherit; border: 1px solid transparent; bord
   .wrap[data-match3-battle-active="true"][data-mode^="hard"],
   .wrap[data-landscape-play="true"][data-mode^="hard"] {
     display: grid !important;
-    grid-template-columns: minmax(128px, 30%) minmax(0, 1fr);
+    grid-template-columns: minmax(152px, 36%) minmax(0, 1fr);
     grid-template-rows: auto auto auto auto minmax(0, 1fr);
     align-content: start;
     column-gap: 8px;
@@ -1377,6 +1427,7 @@ button.ally { font: inherit; color: inherit; border: 1px solid transparent; bord
     /* 橫向側欄高度不夠做兩排，我方維持後三前二的單列立體（scale／translate），避免前排被切掉。 */
     align-items: end;
     min-height: 0;
+    position: relative; /* 復活籌碼 left:50% 以我方列為基準，不要落到右側棋盤 */
   }
   .wrap[data-match3-battle-active="true"][data-mode^="hard"] > [data-testid="orb-treasures"],
   .wrap[data-landscape-play="true"][data-mode^="hard"] > [data-testid="orb-treasures"] {
