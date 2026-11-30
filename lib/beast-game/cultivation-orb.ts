@@ -1,4 +1,5 @@
 import 'server-only';
+import { resolveForfeit } from './match3/forfeit';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { cultivationRepository } from './cultivation-repository';
 import { cultivationView } from './cultivation-view';
@@ -113,9 +114,12 @@ export async function resolveSharedOrbTurn(t:OrbTicket,request:TurnInput,version
     if(run.version!==version||current.pendingBattle!==t.id)throw new Error('戰局已更新，請重新讀取。');
     if(orbOutcome(run.input.team,run.input.foes)!==null)throw new Error('戰局已結束或暫時無法確認，請重新讀取。');
     const input:TurnInput={...run.input,...controls,actionId:`${t.id}:${version}`,eventId:`${t.id}:${version}`,seed:request.action?run.seed:(run.seed+run.input.move*2654435761)>>>0};
-    if(!foeAvailable(input.foes,input.target,input.wins+1))throw new Error('目標尚未出戰或已倒下。');
+    if(input.action!=='forfeit'&&!foeAvailable(input.foes,input.target,input.wins+1))throw new Error('目標尚未出戰或已倒下。');
     let response:unknown,next:TurnInput;
-    if(input.action==='treasure'){
+    if(input.action==='forfeit'){
+      // #U 認輸：全員生命歸零，走下方同一條戰敗結算（同一筆 CAS 寫入、更新挑戰次數紀錄、不給獎勵、不復活）。
+      const r=resolveForfeit(run.input);response=r;next={...run.input,team:r.team};
+    }else if(input.action==='treasure'){
       const r=resolveTreasureUse(input,input.treasureElement!,input.treasureVariant??0);response=r;next={...run.input,team:r.team,foes:r.foes,treasures:r.book,treasureGuard:r.guardScale,comeback:r.comeback,comebackText:r.comebackText};
     }else if(input.action==='energy'||input.action==='link'){
       const r=resolveCardAttackTurn(input);response=r;next={...run.input,team:r.team,foes:r.foes};
@@ -124,8 +128,8 @@ export async function resolveSharedOrbTurn(t:OrbTicket,request:TurnInput,version
       next={...run.input,board:r.res.board,magic:r.res.magic,team:r.counter.team,foes:r.counter.foes,treasures:r.treasure.book,treasureGuard:r.nextTreasureGuard,attackBoost:r.nextBoost,move:run.input.move+(input.path.length?1:0),comeback:r.comeback,comebackText:r.comebackText};
     }
     // 敗部復活：全滅且還有次數時，同一筆寫入內復活並保存次數（不另開 API、不影響獎勵）。
-    {const boss=applyBossRevive(next,run.input.foes);next=boss.next;if(boss.event)response=bossReviveResponse({...(response as object),bossRevive:boss.event},boss.event);}
-  const revived=applyRevive(next,run.input.team);next=revived.next;if(revived.event)response=nearDeathResponse({...(response as object),revive:revived.event},revived.event);
+    if(input.action!=='forfeit'){const boss=applyBossRevive(next,run.input.foes);next=boss.next;if(boss.event)response=bossReviveResponse({...(response as object),bossRevive:boss.event},boss.event);}
+    if(input.action!=='forfeit'){const revived=applyRevive(next,run.input.team);next=revived.next;if(revived.event)response=nearDeathResponse({...(response as object),revive:revived.event},revived.event);}
     const outcome=orbOutcome(next.team,next.foes),won=outcome==='win',event='orb-win:'+t.id;
     const reward={matchId:event,cardId:campaignAdultIds()[t.wins%28],win:t.wins+1};
     if(won&&reward.win!==(current.orbLedger?.wins??0)+1)throw new Error('關卡紀錄不符。');

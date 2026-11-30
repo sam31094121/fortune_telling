@@ -11,6 +11,7 @@ import { orbOutcome } from './match3/battle-outcome';
 import { nextComebackRecord } from './match3/comeback';
 import { applyBossRevive, bossReviveResponse } from './match3/boss-revive';
 import { applyRevive, nearDeathResponse } from './match3/revive';
+import { resolveForfeit } from './match3/forfeit';
 
 /** Signed, tab-held guest state. No database, wallet, login or customer collection. */
 export interface GuestOrbTicket { kind:'battle'; practice?:true; id:string; version:number; seed:number; input:TurnInput; profile:HardCampaign }
@@ -65,7 +66,10 @@ export function guestOrbInput(ticket:GuestOrbTicket,request:TurnInput):TurnInput
 export function resolveGuestOrb(ticket:GuestOrbTicket,input:TurnInput) {
   if(orbOutcome(ticket.input.team,ticket.input.foes)!==null)throw new Error('本局已結束。');
   let response:object,next:TurnInput;
-  if(input.action==='energy'||input.action==='link'){
+  if(input.action==='forfeit'){
+    // #U 認輸：全員生命歸零，走下方同一條戰敗結算（不復活、不給獎勵）。
+    const r=resolveForfeit(ticket.input);response=r;next={...ticket.input,team:r.team};
+  }else if(input.action==='energy'||input.action==='link'){
     const r=resolveCardAttackTurn(input);response=r;next={...ticket.input,team:r.team,foes:r.foes};
   }else if(input.action==='treasure'){
     const r=resolveTreasureUse(input,input.treasureElement!,input.treasureVariant??0);response=r;next={...ticket.input,team:r.team,foes:r.foes,treasures:r.book,treasureGuard:r.guardScale,comeback:r.comeback,comebackText:r.comebackText};
@@ -73,8 +77,8 @@ export function resolveGuestOrb(ticket:GuestOrbTicket,input:TurnInput) {
     const r=resolveOrbTurn(input);response=r;next={...ticket.input,board:r.res.board,magic:r.res.magic,team:r.counter.team,foes:r.counter.foes,treasures:r.treasure.book,treasureGuard:r.nextTreasureGuard,attackBoost:r.nextBoost,move:ticket.input.move+(input.path.length?1:0),comeback:r.comeback,comebackText:r.comebackText};
   }
   // 敗部復活：次數存在簽章憑據的 input.revive 內，竄改會被簽章擋下。
-  {const boss=applyBossRevive(next,ticket.input.foes);next=boss.next;if(boss.event)response=bossReviveResponse({...(response as object),bossRevive:boss.event},boss.event);}
-  const revived=applyRevive(next,ticket.input.team);next=revived.next;if(revived.event)response=nearDeathResponse({...(response as object),revive:revived.event},revived.event);
+  if(input.action!=='forfeit'){const boss=applyBossRevive(next,ticket.input.foes);next=boss.next;if(boss.event)response=bossReviveResponse({...(response as object),bossRevive:boss.event},boss.event);}
+  if(input.action!=='forfeit'){const revived=applyRevive(next,ticket.input.team);next=revived.next;if(revived.event)response=nearDeathResponse({...(response as object),revive:revived.event},revived.event);}
   // Existing guest rule: no permanent treasure book; reward stays in this tab only.
   let profile={...ticket.profile,treasures:next.treasures};
   const outcome=orbOutcome(next.team,next.foes);

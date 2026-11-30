@@ -65,13 +65,13 @@ export async function POST(request: Request) {
     if (p.actionId !== undefined && (typeof p.actionId !== 'string' || !p.actionId.length || p.actionId.length > 100)) throw rejectAs('ORB_BAD_FIELDS');
     if (p.treasureGuard !== undefined && ![1,0.5].includes(p.treasureGuard)) throw rejectAs('ORB_BAD_FIELDS');
     if(guest){
-      if(p.action!==undefined&&!['treasure','energy','link'].includes(p.action))throw rejectAs('ORB_BAD_ACTION');
+      if(p.action!==undefined&&!['treasure','energy','link','forfeit'].includes(p.action))throw rejectAs('ORB_BAD_ACTION');
       if(p.action&&p.path.length)throw rejectAs('ORB_BAD_ACTION');
       if(p.action==='treasure'&&!isBeastElement(p.treasureElement))throw rejectAs('ORB_BAD_ACTION');
       return NextResponse.json(withReferee(resolveGuestOrb(guest,p),claim),{headers:{'Cache-Control':'no-store'}});
     }
     if(shared){
-      if(p.action!==undefined&&!['treasure','energy','link'].includes(p.action))throw rejectAs('ORB_BAD_ACTION');
+      if(p.action!==undefined&&!['treasure','energy','link','forfeit'].includes(p.action))throw rejectAs('ORB_BAD_ACTION');
       if(p.action==='treasure'&&!isBeastElement(p.treasureElement))throw rejectAs('ORB_BAD_ACTION');
       if(p.action&&p.path.length)throw rejectAs('ORB_BAD_ACTION');
       return NextResponse.json(withReferee(await resolveSharedOrbTurn(shared,p,p.sharedVersion!),claim),{headers:{'Cache-Control':'no-store'}});

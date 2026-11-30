@@ -1088,6 +1088,31 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const campaignAwaiting = campaignEnabled && over === 'win' && !campaignSettlement?.saved;
   const wonCard = campaignSettlement?.saved && campaignSettlement.reward ? playableCards().find(c => c.id === campaignSettlement.reward!.cardId) : undefined;
   const wonSkill = wonCard ? getSkill(wonCard.skills[0]) : undefined;
+  // #U 認輸／重選：只送「認輸」意圖，伺服端把我方生命歸零並走原本的戰敗結算（不給獎勵、不復活、不換盤）。
+  const forfeitReady = (cfg.id === 'hard45' || cfg.id === 'hard45b') && !!(init.guestBattleToken || init.sharedBattleToken);
+  const [forfeitAsk, setForfeitAsk] = useState<null | 'forfeit' | 'repick'>(null);
+  const [forfeitBusy, setForfeitBusy] = useState(false);
+  const nearDeathTeam = team.length > 0 && team.some(u => u.hp > 0) && team.every(u => u.hp <= 0 || u.hp <= Math.max(1, Math.ceil(u.maxHp * 0.1)));
+  const hopeless = forfeitReady && over === null && reviveLeftN <= 0 && nearDeathTeam;
+  const sendForfeit = async (kind: 'forfeit' | 'repick') => {
+    if (forfeitBusy || busy || over !== null) return;
+    setForfeitBusy(true);
+    try {
+      const snapshot = viewRef.current;
+      const r = await postOrbTurn(JSON.stringify({ guestBattleToken:guestState.current.token, sharedBattleToken:init.sharedBattleToken, sharedVersion:sharedVersion.current, board:snapshot.board,magic:snapshot.magic,path:[],team:syncedTeam.current,foes:syncedFoes.current,mode:cfg.id,wins:snapshot.wins,target:Math.max(0, syncedFoes.current.findIndex(f => f.hp > 0)),seed:init.seed,move:snapshot.moves,chosen:snapshot.chosen,rule:snapshot.rule,attackBoost:snapshot.attackBoost,treasureGuard:snapshot.treasureGuard,action:'forfeit' }), {'Content-Type':'application/json',...(init.sharedBattleToken?sharedWalletHeaders():{})}, new AbortController().signal);
+      if (!r.ok) throw new Error('暫時無法認輸，請重試。');
+      const result: { team: Unit[]; foes: typeof foes; outcome?: OrbOutcome; sharedVersion?: number } = await r.json();
+      requireOutcome(result);
+      if (result.outcome !== 'lose') throw new Error('暫時無法確認認輸結果，請重試。');
+      acceptGuestResult(result);
+      if (init.sharedBattleToken && typeof result.sharedVersion === 'number') sharedVersion.current = result.sharedVersion;
+      syncedTeam.current = result.team; syncedFoes.current = result.foes;
+      setForfeitAsk(null); setTeam(result.team); setFoes(result.foes); setConfirmedOutcome('lose');
+      if (kind === 'repick') onRepick?.();
+    } catch (e) {
+      setForfeitAsk(null); setLog(e instanceof Error ? e.message : '暫時無法認輸，請重試。');
+    } finally { setForfeitBusy(false); }
+  };
 
   useEffect(() => {
     if (!rigEnabled || !over || treasurePractice) return;
@@ -1719,6 +1744,16 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       </svg>}
       <header className={styles.head}>
         {rigEnabled && <Link href="/" className={styles.homeLink} data-testid="match3-home">回到首頁</Link>}
+        {forfeitReady && over === null && <div className={styles.forfeitBar} data-testid="match3-forfeit-bar" data-hopeless={hopeless ? 'true' : undefined} data-ask={forfeitAsk ?? undefined}>
+          {forfeitAsk === null ? <>
+            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('forfeit')}>認輸</button>
+            {onRepick && <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-repick" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('repick')}>重選</button>}
+          </> : <>
+            <span className={styles.forfeitAsk} role="status">{forfeitAsk === 'repick' ? '認輸並重選？' : '確定認輸？'}</span>
+            <button type="button" className={`${styles.forfeitBtn} ${styles.forfeitYes}`} data-testid="match3-forfeit-confirm" disabled={forfeitBusy} onClick={() => void sendForfeit(forfeitAsk)}>確定</button>
+            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-cancel" disabled={forfeitBusy} onClick={() => setForfeitAsk(null)}>取消</button>
+          </>}
+        </div>}
         {rigEnabled && onRepick && <div className={`${styles.repick} ${styles.repickTop}`}><button type="button" data-testid="open-picker" disabled={busy || campaignAwaiting} onClick={onRepick}>{campaignEnabled ? '我的卡片' : '重新選卡'}</button></div>}
         <div className={rigEnabled ? styles.srOnly : styles.headText}>
           <div className={styles.kicker} data-testid="match3-badge">{cfg.badge}</div>

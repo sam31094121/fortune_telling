@@ -7,7 +7,7 @@
  */
 import { useEffect } from 'react';
 import type { Board } from '@/lib/beast-game/match3/board';
-import { elementMultiplier, type BeastElement } from '@/lib/beast-game/elements';
+import { ELEMENT_COUNTER, type BeastElement } from '@/lib/beast-game/elements';
 import { useDragSnapshot, type DragStore } from './useDragChain';
 
 export function ElementAffinityTint({ store, board, foes, host }: { store: DragStore; board: Board; foes: readonly { id: string; element: BeastElement; hp: number }[]; host: React.RefObject<HTMLElement | null> }) {
@@ -19,8 +19,8 @@ export function ElementAffinityTint({ store, board, foes, host }: { store: DragS
     const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]'));
     for (const n of nodes) {
       const f = foes.find(x => x.id === n.dataset.id);
-      const m = el && f && f.hp > 0 ? elementMultiplier(el, f.element) : 1;
-      const v = m > 1 ? 'up' : m < 1 ? 'down' : '';
+      // 只查五行相剋對照表（與 ElementMatchupGuide 相同做法），不在前端呼叫任何傷害倍率運算（tests/beast-backend-only）。
+      const v = el && f && f.hp > 0 ? (ELEMENT_COUNTER[el] === f.element ? 'up' : ELEMENT_COUNTER[f.element] === el ? 'down' : '') : '';
       if (v) n.dataset.affinity = v; else delete n.dataset.affinity;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
