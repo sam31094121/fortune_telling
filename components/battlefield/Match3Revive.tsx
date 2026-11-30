@@ -15,7 +15,7 @@ export function ReviveCardFx({ member, phase }: { member: ReviveMember; phase: R
   const style = { '--rv': REVIVE_ROLE_COLOR[member.role], '--rv-tint': ELEMENT_TINT[member.element], '--rv-delay': `${member.delayMs}ms` } as CSSProperties;
   return <span className={styles.card} data-testid="match3-revive-fx" data-phase={phase} data-role={member.role} data-element={member.element} data-variant={member.variant} style={style} aria-hidden="true">
     <i className={styles.ring} /><i className={styles.ring} /><i className={styles.pillar} />
-    <b className={styles.label}>{phase === 'down' ? '復甦中' : member.label}</b>
+    <b className={styles.label}>{phase === 'down' ? '瀕死' : member.label}</b>
   </span>;
 }
 
@@ -26,7 +26,7 @@ export function ReviveBanner({ ev, phase }: { ev: ReviveEvent; phase: RevivePhas
   const names = [...new Set(ev.members.map(m => `${m.weapon}・${m.func}`))].join('、');
   return <div className={styles.banner} data-testid="match3-revive-banner" data-phase={phase} role="status" style={style}>
     <strong>敗部復活</strong>
-    <span>{phase === 'down' ? `全員倒下，${(ev.delayMs / 1000).toFixed(1)} 秒後復甦` : names}</span>
+    <span>{phase === 'down' ? `全員瀕死，${(ev.delayMs / 1000).toFixed(1)} 秒後復甦` : names}</span>
     <em data-testid="match3-revive-left">剩餘 {ev.left} 次</em>
     <i className={styles.timer} />
   </div>;

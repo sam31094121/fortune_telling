@@ -34,15 +34,17 @@ export default function OrbTreasures({ catalog, disabled, guard, onUse, sideDock
   </div>;
 }
 
-export interface TreasureFlight { effect: TreasureUse['effect']; x1: number; y1: number; x2: number; y2: number; chain?: number; intent?: boolean; flightMs?: number; }
+export interface TreasureFlight { effect: TreasureUse['effect']; x1: number; y1: number; x2: number; y2: number; chain?: number; intent?: boolean; flightMs?: number; /** #K 元素追擊落點（伺服器 signature.hits 對應的敵方卡中心）。 */ extra?: { x: number; y: number; damage: number; shattered?: number }[]; }
 export function TreasureAnimation({ flight }: { flight: TreasureFlight | null }) {
   if (!flight) return null;
-  const { effect: e, x1, y1, x2, y2, chain=0, intent=false, flightMs } = flight;
+  const { effect: e, x1, y1, x2, y2, chain=0, intent=false, flightMs, extra=[] } = flight;
   const kelu = e.element === 'AIR' && e.variant === 4;
   return <div key={e.id} className={styles.animation} data-testid="treasure-animation" data-element={e.element} data-role={e.role} data-variant={e.variant} data-kelu={kelu?'true':undefined} data-combo={chain>0?String(chain):undefined} data-intent={intent?'true':undefined} style={{ '--treasure-color': colors[e.element], '--revive-color': REVIVE_ROLE_COLOR[e.role], '--dx': `${x2-x1}px`, '--dy': `${y2-y1}px`, ...(flightMs ? { '--flight-ms': `${flightMs}ms` } : {}) } as CSSProperties} aria-label={e.description} role="status">
     {/* 霸氣施放：施放點擴散氣環＋劍氣橫掃（顏色＝該法寶的復活功能色），命中點再爆一次氣環。純裝飾層。 */}
     <i className={styles.castAura} style={{ left:x1, top:y1 }} aria-hidden="true"/><i className={styles.castSweep} style={{ left:x1, top:y1 }} aria-hidden="true"/>
     <i className={styles.hitAura} style={{ left:x2, top:y2 }} aria-hidden="true"/>
+    {/* #K 元素破壞：穿透光束／擴散環／連鎖電弧／灼燒火舌／碎裂晶片，各落點只顯示數字。 */}
+    {!intent && e.signature && extra.map((p, i) => <i key={i} className={styles.sigHit} data-testid="treasure-signature" data-sig={e.signature!.key} style={{ left:p.x, top:p.y, '--sig-i': i, '--sig-dx': `${p.x-x2}px`, '--sig-dy': `${p.y-y2}px` } as CSSProperties} aria-hidden="true"><b>{p.damage > 0 ? `−${p.damage}` : ''}</b></i>)}
     {/* 拖尾（#9 放大）：兩個延遲 60／120ms 的殘影沿同一條飛行曲線，透明度 .42／.22；斷風輪不加。 */}
     {!kelu && [1,2].map(n => <div key={n} className={`${styles.source} ${styles.flight} ${styles.trail}`} data-trail={n} style={{ left:x1, top:y1 }} aria-hidden="true"><span className={`${styles.body} ${styles[roleArt[e.role]]}`}><TreasureGlyph element={e.element} role={e.role}/></span></div>)}
     <div className={`${styles.source} ${styles.flight}`} style={{ left:x1, top:y1 }}><span className={`${styles.body} ${styles[roleArt[e.role]]}`}><TreasureGlyph element={e.element} role={e.role}/></span></div>

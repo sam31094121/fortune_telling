@@ -11,9 +11,9 @@ const S = require('../lib/beast-game/match3/shake-sway.ts');
 const pool = require('../lib/beast-game/registry.ts').playableCards();
 const els = ['SPACE', 'AIR', 'WATER', 'FIRE', 'EARTH'];
 const team = els.map(e => { const c = pool.find(c => c.element === e && c.form === 'ADULT'); return { id: c.id, name: c.name, thumbnail: '', element: e, hp: 25, maxHp: 100, attack: 1, energy: 0, cd: 1 }; });
-const snake = n => Array.from({ length: 8 }, (_, r) => Array.from({ length: 7 }, (_, i) => ({ r, c: r % 2 ? 6 - i : i }))).flat().slice(0, n);
+const snake = n => Array.from({ length: 7 }, (_, r) => Array.from({ length: 7 }, (_, i) => ({ r, c: r % 2 ? 6 - i : i }))).flat().slice(0, n);
 function fixture(n, extra = {}) {
-  const board = M.generateBoard(M.seededRng(15), 8, 7, true), magic = M.emptyMagic(board), path = snake(n);
+  const board = M.generateBoard(M.seededRng(15), 7, 7, true), magic = M.emptyMagic(board), path = snake(n);
   path.forEach(p => { board[p.r][p.c] = 'SPACE'; magic[p.r][p.c] = 7; });
   return { board, magic, path, team, foes: team.map(u => ({ ...u, hp: 10000, maxHp: 10000, attack: 0, attackEnergy: 0 })), mode: 'hard45', wins: 0, target: 0, seed: 1004, move: 0, chosen: {}, rule: 'all-attack', attackBoost: 1, actionId: 'tally-' + n, treasures: T.emptyTreasureBook(), ...extra };
 }
@@ -24,7 +24,7 @@ assert.equal(R18.treasure.drops.length, 256, '18 盾仍只模擬 256 顆樣本�
 assert(R17.treasure.drops.every(d => d.weight === undefined), '≤256 時不帶權重（與舊回應相同）');
 assert(R18.treasure.drops.every(d => d.weight === 2), '18 盾每顆樣本珠代表 2 顆');
 assert.deepEqual(R18.treasure.tally.perSlot.map(r => r.count), R17.treasure.tally.perSlot.map(r => r.count * 2), '同一種子：18 盾各格恰為 17 盾的兩倍（決定性）');
-for (const n of [9, 12, 16, 17, 18, 20, 25, 30, 40, 56]) {
+for (const n of [9, 12, 16, 17, 18, 20, 25, 30, 40, 49]) {
   const r = resolveOrbTurn(fixture(n)), t = r.treasure.tally, total = 2 ** (n - 9);
   assert.equal(t.total, total); assert.equal(t.sampled, Math.min(256, total));
   assert.equal(t.perSlot.reduce((s, x) => s + x.count, t.missed), total, n + '：各格＋落空＝總數');
@@ -53,20 +53,20 @@ for (const n of [9, 12, 16, 17, 18, 20, 25, 30, 40, 56]) {
 const dead = resolveOrbTurn(fixture(20, { team: team.map((u, i) => ({ ...u, hp: i === 2 ? 25 : 0 })) }));
 assert.deepEqual(dead.treasure.tally.perSlot.map(r => r.slot), [2]);
 assert.equal(dead.treasure.tally.perSlot[0].count + dead.treasure.tally.missed, 2048);
-// 溢位：已有接近上限的件數，再接 2^47 顆 → 停在 MAX_SAFE_INTEGER，不丟例外、不出現 NaN
+// 溢位：已有接近上限的件數，再接 2^40 顆（#H 最長 49） → 停在 MAX_SAFE_INTEGER，不丟例外、不出現 NaN
 const near = T.emptyTreasureBook(); for (const e of els) near.counts[e] = Number.MAX_SAFE_INTEGER - 5;
-const big = resolveOrbTurn(fixture(56, { treasures: near }));
+const big = resolveOrbTurn(fixture(49, { treasures: near }));
 assert.equal(big.treasure.saturated, true);
 for (const c of big.treasure.catalog) assert(Number.isSafeInteger(c.count) && c.count <= Number.MAX_SAFE_INTEGER);
 assert(big.treasure.catalog.some(c => c.count === Number.MAX_SAFE_INTEGER));
-const charged = resolveOrbTurn(fixture(56, { team: team.map(u => ({ ...u, orbDropCharges: Number.MAX_SAFE_INTEGER - 1 })), actionId: 'charges' }));
+const charged = resolveOrbTurn(fixture(49, { team: team.map(u => ({ ...u, orbDropCharges: Number.MAX_SAFE_INTEGER - 1 })), actionId: 'charges' }));
 for (const u of charged.beforeCounter.team) assert(Number.isSafeInteger(u.orbDropCharges) && u.orbDropCharges <= Number.MAX_SAFE_INTEGER);
 assert.throws(() => D.planOrbDrops({ total: NaN, element: 'FIRE', seed: 1, launchX: 500, catches: [] }));
 assert.throws(() => D.planOrbDrops({ total: Infinity, element: 'FIRE', seed: 1, launchX: 500, catches: [] }));
 assert.throws(() => D.tallyOrbDrops(512, R17.treasure.drops.slice(0, 10), R17.treasure.catches), '樣本數不符要擋');
-console.log('PASS A/C：嚴格倍增 9–56、樣本 256＋整數權重、各格＋落空＝總數、入庫＝伺服器各格、落空定義、加權收據、飽和不溢位');
+console.log('PASS A/C：嚴格倍增 9–49、樣本 256＋整數權重、各格＋落空＝總數、入庫＝伺服器各格、落空定義、加權收據、飽和不溢位');
 // B. 拖曳預覽與伺服器同源
-for (const n of [9, 13, 17, 30, 56]) { const f = fixture(n); assert.deepEqual(previewShieldDrops(f.board, f.magic, f.path, 'hard45'), { shields: n, drops: resolveOrbTurn(f).treasure.tally.total }); }
+for (const n of [9, 13, 17, 30, 49]) { const f = fixture(n); assert.deepEqual(previewShieldDrops(f.board, f.magic, f.path, 'hard45'), { shields: n, drops: resolveOrbTurn(f).treasure.tally.total }); }
 { const f = fixture(12);
   assert.equal(previewShieldDrops(f.board, f.magic, f.path.slice(0, 8), 'hard45'), null, '不足 9 顆不顯示');
   assert.equal(previewShieldDrops(f.board, f.magic, f.path, 'hard45b'), null, '只限寶石捷連線');

@@ -87,6 +87,7 @@ export function grantTreasure(input: TurnInput, res: DragResult) {
   const next = operation(book, id, element, policy.grant.amount, variant);
   return { book: next, earned: { element, variant, name: definition(element,variant).name, count: policy.grant.amount }, drops: [] as OrbDrop[], catches: [] as DropCatch[], tally: null as DropTally | null, saturated: false, catalog: treasureCatalog(next,input.team,input.mode === 'hard45' && !!input.comeback) };
 }
+import { applyWeaponSignature, WEAPON_SIGNATURE } from './weapon-signature';
 export function resolveTreasureUse(input: TurnInput, element: BeastElement, variant = 0) {
   const d = definition(element,variant);
   const slot = treasureCatalog(input.treasures ?? emptyTreasureBook(),input.team).find(x=>x.element===element && x.variant===variant);
@@ -121,6 +122,12 @@ export function resolveTreasureUse(input: TurnInput, element: BeastElement, vari
       hits.push({ hpBefore: prior.hp, hpAfter: foes[target].hp, damage: prior.hp - foes[target].hp, shieldAbsorbed: shield - (foes[target].skillRuntime?.shield ?? 0) });
     }
   }
+  // #K 元素破壞邏輯：以主擊「實際扣到生命」的傷害為基準（不含護盾吸收，避免厚盾把追擊放大），空穿透／風擴散／水連鎖／火灼燒／地碎裂（見 weapon-signature.ts）。
+  // 逆轉第 5 階（rare）已定義為「恰好扣半血＋補半血」，維持原意不加追擊。
+  const primary = hits.reduce((n, h) => n + h.damage, 0);
+  const sig = rare ? { foes, signature: { element, key: WEAPON_SIGNATURE[element].key, hits: [] } } : applyWeaponSignature(foes, target, element, primary, (list, i) => foeAvailable(list, i, input.wins + 1));
+  foes = sig.foes;
+  const signatureDamage = sig.signature.hits.reduce((n, h) => n + h.damage, 0);
   const healing: { id: string; before: number; after: number; actual: number }[] = [];
   const healedTeam = rare ? input.team.map(unit => {
     if (unit.hp <= 0) return unit;
@@ -135,8 +142,8 @@ export function resolveTreasureUse(input: TurnInput, element: BeastElement, vari
   const damage = hits.reduce((sum, hit) => sum + hit.damage, 0);
   const recovery=finishComeback(healedTeam,foes,input.comeback,true);
   return { ...(recovery.state ? {comeback:recovery.state} : {}),comebackFacts:recovery.facts,comebackText:recovery.message,outcome: orbOutcome(recovery.team, foes), book, catalog: treasureCatalog(book,recovery.team,enhanced), team: recovery.team, foes: initializeAvailableFoes(foes, input.wins + 1), guardScale,
-    effect: { id: input.actionId, element, variant, role: d.role as TreasureRole, tier:variant+1, ownerId:slot.ownerId, name: d.name, targetId: before.id, damage, shieldBroken: broken, hits, healing, energyBefore, energyAfter,
-      description: `${d.name}：實際傷害 ${damage}${rare ? `，我方實補 ${healing.reduce((sum, h) => sum + h.actual, 0)}` : ''}${broken ? `，削除護盾 ${broken}` : ''}${energyBefore !== energyAfter ? `，蓄力 ${energyBefore} → ${energyAfter}` : ''}${d.role === 'guard' ? '，下次敵方反擊減傷50%' : ''}` } };
+    effect: { id: input.actionId, element, variant, role: d.role as TreasureRole, tier:variant+1, ownerId:slot.ownerId, name: d.name, targetId: before.id, damage, shieldBroken: broken, hits, healing, energyBefore, energyAfter, signature: sig.signature, signatureDamage,
+      description: `${d.name}：實際傷害 ${damage}${rare ? `，我方實補 ${healing.reduce((sum, h) => sum + h.actual, 0)}` : ''}${broken ? `，削除護盾 ${broken}` : ''}${energyBefore !== energyAfter ? `，蓄力 ${energyBefore} → ${energyAfter}` : ''}${d.role === 'guard' ? '，下次敵方反擊減傷50%' : ''}${signatureDamage ? `，元素追擊 ${signatureDamage}` : ''}` } };
 }
 export type TreasureUse = ReturnType<typeof resolveTreasureUse>;
 import { orbOutcome } from './battle-outcome';

@@ -18,14 +18,14 @@ export default async function TreasurePreview({searchParams}: {searchParams: Pro
   const pool = playableCards().slice().sort((a,b)=>Number(b.form==='ADULT')-Number(a.form==='ADULT'));
   const selected = [...pool.filter(c=>c.element===element).slice(0,copies),...ELEMENTS.filter(e=>e!==element).slice(0,5-copies).map(e=>pool.find(c=>c.element===e)!)];
   const team = selected.map(c=>({id:c.id,element:c.element,hp:1}));
-  const board = generateBoard(seededRng(1), 8, 7, true), magic = emptyMagic(board);
+  const board = generateBoard(seededRng(1), 7, 7, true), magic = emptyMagic(board);
   const book = emptyTreasureBook();
-  for(let r=0;r<8;r++){board[r][0]=element;magic[r][0]=7;}
-  ELEMENTS.forEach((e,c)=>{board[7][c+2]=e;magic[7][c+2]=7;});
+  for(let r=0;r<7;r++){board[r][0]=element;magic[r][0]=7;}
+  ELEMENTS.forEach((e,c)=>{board[6][c+2]=e;magic[6][c+2]=7;});
   // ?chain=17：真實試玩 17 顆盾牌連線（從 (0,0) 往下、往右、再往上，共 17 格）→ 後端算出 256 顆落珠。
   const chain = query.chain === '17';
   if (chain) {
-    const cells = [...Array.from({length:8},(_,r)=>[r,0]),...Array.from({length:6},(_,i)=>[7,i+1]),...[6,5,4].map(r=>[r,6])];
+    const cells = [...Array.from({length:7},(_,r)=>[r,0]),...Array.from({length:6},(_,i)=>[6,i+1]),...[5,4,3,2].map(r=>[r,6])];
     for (const [r,c] of cells) { board[r][c]=element; magic[r][c]=7; }
   }
   // Dev-only fixture is signed on the server; it never grants a campaign reward.

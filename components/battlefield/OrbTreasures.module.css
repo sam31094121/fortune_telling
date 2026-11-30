@@ -134,3 +134,16 @@
 .target{width:112px;height:112px;margin:-56px}
 .target span{top:92px;left:-24px;width:160px;font-size:22px}
 @media(prefers-reduced-motion:reduce){.trail{display:none}}
+
+/* ===== #K 元素破壞邏輯落點（延遲到主擊命中後 ≈ 飛行 45%＋120ms 才出現；每種只播一次、無 >3Hz 閃爍、無死白死黑） ===== */
+.sigHit{position:absolute;z-index:6;width:84px;height:84px;margin:-42px;pointer-events:none;opacity:0;animation:sigIn .62s calc(var(--flight-ms, 765ms) + 120ms + var(--sig-i, 0) * 140ms) ease-out both}
+.sigHit b{position:absolute;left:50%;top:62%;transform:translateX(-50%);font-size:18px;font-weight:900;color:#ffe7b0;text-shadow:0 0 6px #4a1d10,0 1px 2px #1b1118;white-space:nowrap}
+.sigHit::before,.sigHit::after{content:'';position:absolute;inset:0;border-radius:50%}
+.sigHit[data-sig="pierce"]::before{inset:38% -60%;border-radius:8px;background:linear-gradient(90deg,transparent,#c39bffcc 40%,#efe4ff 50%,#c39bffcc 60%,transparent)}
+.sigHit[data-sig="spread"]::before{border:4px solid #7ef4cacc;box-shadow:0 0 12px #5fe8bf99}
+.sigHit[data-sig="spread"]::after{inset:18%;border:2px dashed #b8ffe4cc}
+.sigHit[data-sig="chain"]::before{border-radius:0;background:conic-gradient(from 20deg,transparent 0 10%,#8ddcffcc 12% 16%,transparent 18% 43%,#8ddcffcc 45% 49%,transparent 51% 76%,#8ddcffcc 78% 82%,transparent 84%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.sigHit[data-sig="burn"]::before{border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#ffcf8a 0 14%,#ff8a3d 36%,#c2361ccc 60%,transparent 72%)}
+.sigHit[data-sig="shatter"]::before{border-radius:0;background:conic-gradient(#efce83cc 0 8%,transparent 8% 17%,#d9a75acc 17% 25%,transparent 25% 42%,#efce83cc 42% 50%,transparent 50% 67%,#d9a75acc 67% 75%,transparent 75% 92%,#efce83cc 92%);clip-path:polygon(50% 0,60% 35%,95% 20%,68% 52%,100% 70%,58% 66%,50% 100%,40% 64%,4% 76%,32% 50%,0 22%,40% 36%)}
+@keyframes sigIn{0%{opacity:0;transform:scale(.55)}35%{opacity:.9;transform:scale(1.08)}100%{opacity:0;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.sigHit{animation:sigFade .5s calc(var(--flight-ms, 765ms) + 120ms) both}@keyframes sigFade{0%,100%{opacity:0}40%{opacity:.85}}}

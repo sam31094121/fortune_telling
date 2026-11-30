@@ -33,9 +33,15 @@ for(let seed=0;seed<200;seed++){
  assert(d.durationMs<=D.DROP_MAX_MS);assert(d.points.at(-1).y===650,'trajectory reaches landing plane');
  assert(d.points.every(p=>p.x>=14&&p.x<=986),'wall collision preserves bounds');
  collisionCount+=d.impacts.length;
- if(d.ownerId){hits++;const c=catches.find(c=>c.ownerId===d.ownerId);assert(d.points.at(-1).x>=c.left+14&&d.points.at(-1).x<=c.right-14);}else misses++;
+ // 2026-11-30 業主 18:11：每張存活卡＝最下排兩根釘子（卡縫／外緣）之間整格；落在格內就接到，不再有「卡口太窄」的落空。
+ if(d.ownerId){hits++;const c=catches.find(c=>c.ownerId===d.ownerId);assert(d.points.at(-1).x>=c.left&&d.points.at(-1).x<=c.right);}else misses++;
 }
-assert(hits>0&&misses>0&&collisionCount>0,'both real catches and misses occur');
+assert(hits>0&&collisionCount>0,'real catches occur');
+assert(misses<=2,'五隻全活時幾乎不會落空（只剩物理逾時）：'+misses);
+assert.deepEqual(D.dropNails(catches),[0,200,400,600,800,1000],'五隻：6 根最下排釘子在卡列 0/20/40/60/80/100%');
+assert.deepEqual(D.dropNails(D.dropCatches(team.map((u,i)=>({...u,hp:i===1||i===3?0:100})))),[0,300,700,1000],'三隻（0/2/4）：4 根，縫在兩卡卡緣中點');
+assert.deepEqual(D.dropNails(D.dropCatches(team.map((u,i)=>({...u,hp:i<2?100:0})))),[0,200,400],'兩隻（0/1）：3 根');
+assert.deepEqual(D.dropNails(D.dropCatches(team.map((u,i)=>({...u,hp:i===4?0:100})))),[0,200,400,600,800],'四隻：5 根');
 const dead=team.map(u=>({...u,hp:0}));assert.deepEqual(D.dropCatches(dead),[]);
 assert(D.simulateOrbDrops({count:48,element:'FIRE',seed:5,launchX:500,catches:[]}).every(d=>d.ownerId===null));
 const one=D.dropCatches(dead.map((u,i)=>i===3?{...u,hp:1}:u));assert.equal(one.length,1);assert.equal(one[0].slot,3);assert.equal(one[0].left,140);
@@ -77,11 +83,11 @@ const allCatches=D.dropCatches(team);
 assert.equal(D.dropDividers(allCatches).length,4);
 const soloCatches=D.dropCatches(team.map((u,i)=>({...u,hp:i===2?100:0})));
 assert.deepEqual(D.dropDividers(soloCatches),[{x:soloCatches[0].left,y:555},{x:soloCatches[0].right,y:555}]);
-assert.equal(D.dropDividers(D.dropCatches(team.map((u,i)=>({...u,hp:i===1?0:100})))).length,2);
+assert.deepEqual(D.dropDividers(D.dropCatches(team.map((u,i)=>({...u,hp:i===1?0:100})))).map(p=>p.x),[300,600,800],'第 2 隻倒下：縫移到 0 號與 2 號卡緣中點 300');
 const split=D.simulateOrbDrops({count:2,element:'SPACE',seed:1004,launchX:4500/7,catches:allCatches});
 // Radius now matches the visible sphere; the deterministic destinations change accordingly.
 assert.equal(split[0].ownerId,team[2].id);assert.equal(split[1].ownerId,team[3].id);
-for(const d of split){const c=allCatches.find(c=>c.ownerId===d.ownerId),last=d.points.at(-1);assert(last.x>=c.left+D.DROP_FIELD.radius&&last.x<=c.right-D.DROP_FIELD.radius);}
+for(const d of split){const c=allCatches.find(c=>c.ownerId===d.ownerId),last=d.points.at(-1);assert(last.x>=c.left&&last.x<=c.right);}
 console.log('PASS living-card dividers, dead-slot gaps, and former centre-gap miss now physically caught');
 
 // The visible sphere and triangle edge use the same physical radius.

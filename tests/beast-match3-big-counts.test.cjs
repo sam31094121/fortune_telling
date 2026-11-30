@@ -29,11 +29,11 @@ assert(size < 20000, '大件數不會撐爆請求：' + size);
 // 4) 簽章憑據（親友局）裝大件數：封存→開啟往返相同
 const sealed = guest.sealGuestOrb({ kind: 'battle', practice: true, id: 'big', version: 0, seed: 1, input: { ...input, mode: 'hard45' }, profile: {} });
 assert.equal(guest.openGuestOrb(sealed).input.treasures.counts.WATER, Number.MAX_SAFE_INTEGER);
-// 5) 掉珠數：2026-11-30 業主定案嚴格倍增、移除 256 封頂（17→256、18→512 … 56→2^47）
+// 5) 掉珠數：2026-11-30 業主定案嚴格倍增、移除 256 封頂（17→256、18→512 … #H 7×7 後最長 49→2^40）
 assert.equal(D.shieldOrbCount(8), 0); assert.equal(D.shieldOrbCount(16), 128); assert.equal(D.shieldOrbCount(17), 256); assert.equal(D.shieldOrbCount(18), 512);
-assert.equal(D.shieldOrbCount(25), 65536); assert.equal(D.shieldOrbCount(56), 2 ** 47); assert(Number.isSafeInteger(D.shieldOrbCount(56)));
-assert.throws(() => D.shieldOrbCount(57)); assert.throws(() => D.shieldOrbCount(NaN)); assert.throws(() => D.shieldOrbCount(-1)); assert.throws(() => D.shieldOrbCount(9.5));
-assert.equal(D.MAX_ORB_DROPS, undefined, 'MAX_ORB_DROPS=256 已移除'); assert.equal(D.ORB_DROP_SAMPLE, 256); assert.equal(D.MAX_SHIELD_PATH, 56);
+assert.equal(D.shieldOrbCount(25), 65536); assert.equal(D.shieldOrbCount(49), 2 ** 40); assert(Number.isSafeInteger(D.shieldOrbCount(49)));
+assert.throws(() => D.shieldOrbCount(50)); assert.throws(() => D.shieldOrbCount(56)); assert.throws(() => D.shieldOrbCount(NaN)); assert.throws(() => D.shieldOrbCount(-1)); assert.throws(() => D.shieldOrbCount(9.5));
+assert.equal(D.MAX_ORB_DROPS, undefined, 'MAX_ORB_DROPS=256 已移除'); assert.equal(D.ORB_DROP_SAMPLE, 256); assert.equal(D.MAX_SHIELD_PATH, 49);
 // 權重：總和恰為真實總數；非 2 的次方也能精確分配
 for (const total of [1, 255, 256, 257, 512, 1000, 2 ** 47]) { const s = D.orbDropSampleSize(total); let sum = 0; for (let i = 0; i < s; i++) sum += D.orbDropWeight(total, i); assert.equal(sum, total); }
 assert.throws(() => D.orbDropWeight(512, 256)); assert.throws(() => D.orbDropSampleSize(Infinity)); assert.throws(() => D.orbDropSampleSize(-3));
