@@ -2,7 +2,7 @@ import { getShichenInfo } from './shichen-engine';
 import { computeDetail } from './bazi-detail';
 import type { BaziDetail } from './bazi-detail';
 import { assertReusableExactBaziCore } from './bazi-reuse';
-import { createBaziCore, type BaziBirthInput, type BaziPillarModel, type Branch as CoreBranch } from './bazi/engine';
+import { BAZI_STRENGTH_METHOD, createBaziCore, type BaziBirthInput, type BaziPillarModel, type Branch as CoreBranch } from './bazi/engine';
 
 const HEAVENLY_STEMS = ['\u7532', '\u4e59', '\u4e19', '\u4e01', '\u620a', '\u5df1', '\u5e9a', '\u8f9b', '\u58ec', '\u7678'] as const;
 const EARTHLY_BRANCHES = ['\u5b50', '\u4e11', '\u5bc5', '\u536f', '\u8fb0', '\u5df3', '\u5348', '\u672a', '\u7533', '\u9149', '\u620c', '\u4ea5'] as const;
@@ -777,7 +777,7 @@ function strengthAnalysisFromCore(core: ReturnType<typeof createBaziCore>): Bazi
     supportScore: core.seasonalStrength.score,
     pressureScore: Math.max(0, 100 - core.seasonalStrength.score),
     verdict,
-    explanation: `依同黨（比劫＋印星）占五行加權比例（含全部藏干與月令加權）${Math.round(core.seasonalStrength.partyShare * 1000) / 10}%判定，52%以上偏旺、42%以下偏弱，日主為${verdict}。`,
+    explanation: `依同黨（比劫＋印星）占五行加權比例（含全部藏干與月令加權）${Math.round(core.seasonalStrength.partyShare * 1000) / 10}%判定，${BAZI_STRENGTH_METHOD.strongMinimum * 100}%以上偏旺、${BAZI_STRENGTH_METHOD.weakMaximum * 100}%以下偏弱，日主為${verdict}。`,
   };
 }
 

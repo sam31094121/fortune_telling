@@ -20,6 +20,20 @@
 
 import { Solar, LunarUtil } from 'lunar-typescript';
 
+/** 現行本派參考方法；數值為產品校準，非原典定量公式。技能檔以回歸守門核對。 */
+export const BAZI_STRENGTH_METHOD = {
+  version: 'PARTY_SHARE_2026_11_26',
+  weakMaximum: 0.42,
+  strongMinimum: 0.52,
+  ratioPrecision: 1000,
+} as const;
+
+/** 輸入為現行已取三位小數的同黨比例；不改動既有捨入及邊界語義。 */
+export function classifyBaziPartyShare(partyShare: number): 'STRONG' | 'WEAK' | 'BALANCED' {
+  return partyShare >= BAZI_STRENGTH_METHOD.strongMinimum ? 'STRONG'
+    : partyShare <= BAZI_STRENGTH_METHOD.weakMaximum ? 'WEAK' : 'BALANCED';
+}
+
 // ==================== 常量與規則版本 ====================
 
 export const BAZI_ENGINE = {
@@ -364,8 +378,8 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   //   （同黨只占五行中的兩行，隨機命盤平均約 45%，所以門檻不能取 50%。）舊版只看天干與日主本氣根，漏掉月令與日支藏干裡的印星，同一張盤與他牌紙本「身弱」不一致。
   const sealElement = (Object.keys(GENERATES) as Element[]).find((el) => GENERATES[el] === dmElement) as Element;
   const weightedTotal = (Object.values(weighted) as number[]).reduce((a, b) => a + b, 0);
-  const partyShare = weightedTotal > 0 ? Math.round(((weighted[dmElement] + weighted[sealElement]) / weightedTotal) * 1000) / 1000 : 0.5;
-  const tendency: 'STRONG' | 'WEAK' | 'BALANCED' = partyShare >= 0.52 ? 'STRONG' : partyShare <= 0.42 ? 'WEAK' : 'BALANCED';
+  const partyShare = weightedTotal > 0 ? Math.round(((weighted[dmElement] + weighted[sealElement]) / weightedTotal) * BAZI_STRENGTH_METHOD.ratioPrecision) / BAZI_STRENGTH_METHOD.ratioPrecision : 0.5;
+  const tendency = classifyBaziPartyShare(partyShare);
 
   // ---- 7. StemBranchInteractionEngine ----
   const interactions = computeInteractions(activePillars);

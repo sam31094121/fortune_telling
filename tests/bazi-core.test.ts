@@ -13,7 +13,7 @@
  */
 
 import {
-  createBaziCore, calculateTenGod, STEMS, BRANCHES,
+  createBaziCore, calculateTenGod, classifyBaziPartyShare, STEMS, BRANCHES,
   type BaziBirthInput, type BaziPillarModel,
 } from '../lib/bazi/engine';
 
@@ -215,6 +215,10 @@ const mkInput = (date: string, time: string | null, gender: 'male' | 'female' = 
   check('藏干齊備', [c.pillars.year, c.pillars.month, c.pillars.day].every((p) => p.hiddenStems.length > 0), true);
 }
 
+// 現行本派門檻邊界，不以命盤輸出反抄期望；不代表原典驗證。
+for (const [ratio, expected] of [[0, 'WEAK'], [0.419, 'WEAK'], [0.42, 'WEAK'], [0.421, 'BALANCED'], [0.519, 'BALANCED'], [0.52, 'STRONG'], [0.521, 'STRONG'], [1, 'STRONG']] as const) {
+  check(`同黨比例邊界 ${ratio}`, classifyBaziPartyShare(ratio), expected);
+}
 console.log(`\nBAZI GOLDEN TESTS — PASS ${pass} / FAIL ${fail}`);
 if (fail > 0) { process.exit(1); }
 console.log('BAZI_CORE_CERTIFIED=true');

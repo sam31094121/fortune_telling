@@ -1623,6 +1623,56 @@
           "unresolved": "百分比門檻與完整五神分類不是上述月空／血刃原典結論；C-BAZI-CLASSICS與C-BAZI-FIVE-GODS維持CONFLICT，不改VERIFIED。"
         }
       ]
+    },
+    "strengthPatternGodsReview20261130": {
+      "status": "研究補記；不變更既有來源狀態或取法",
+      "strength": {
+        "implementation": "lib/bazi/engine.ts BAZI_STRENGTH_METHOD / classifyBaziPartyShare",
+        "scope": "同黨比值取三位小數後 ≤0.42 偏弱，≥0.52 偏旺；保留11/26現行行為",
+        "gap": "數值門檻、藏干與月令權重尚無直接原典定量依據；舊版±14分也未因此獲證。"
+      },
+      "pattern": {
+        "source": "子平真詮 論用神變化",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf",
+        "locator": "館藏識別NLC416-13jh002326-46443，篇題論用神變化；可搜尋「不透甲而透丙」",
+        "evidence": "前輪取得PDF文字層；未逐頁目視核版本，不能標原頁已核",
+        "supported": "月令藏干透出可導致變格",
+        "notSupported": "不能單憑此篇支持現行第一個透出者優先序為完整取格；原篇另有會合、兼格與不失本格條件。"
+      },
+      "fiveGods": {
+        "implementation": "lib/bazi-engine.ts chooseGods",
+        "status": "C-BAZI-FIVE-GODS 維持CONFLICT",
+        "branches": "偏弱用印喜比、忌取洩耗剋三行中最重；偏旺用三行最輕、忌取印比最重；中和用五行最輕。同量按金木水火土；仇與閒依既有互斥分配。",
+        "gap": "完整輕重排序、五行互斥及分支組合是現行產品方法，不能冒稱原典完整五神取法。"
+      },
+      "layerMap": [
+        {
+          "layer": "輸入與曆法",
+          "adopted": "既有正規化、Asia/Taipei標準時、國農曆轉換；未知時辰不造時柱",
+          "implementation": "lib/bazi/engine.ts createBaziCore",
+          "evidence": "81原有基本案例及本輪89含門檻；400組獨立審查。節氣時刻由lunar-typescript提供，測試不等於原典時刻驗證。"
+        },
+        {
+          "layer": "四柱",
+          "adopted": "立春換年、十二節換月、既有晚子DAY_UNCHANGED_TIME_NEXT；五虎遁與五鼠遁",
+          "source": "三命通會卷二 論年月日時",
+          "url": "https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v6ol1ufqd",
+          "quote": "遁月從年，則以年爲本；遁時從日，則以日爲主。",
+          "supports": "年月與日時推導方向；節氣交界重要",
+          "limits": "本篇不能單獨核定本平台晚子分日政策、曆法套件天文精度或數值旺衰。公開原典轉錄已讀，館藏影像逐字校勘未完成。"
+        },
+        {
+          "layer": "旺衰／格局／五神",
+          "adopted": "沿用本派現行版本，見本節各項完整實作對照",
+          "limits": "不混稱單一本古籍完整算法；門檻及權重、透干優先序與例外、五神分類仍有待核範圍。"
+        },
+        {
+          "layer": "神煞",
+          "adopted": "依每條既有來源ID與指定版本，已核／參考／停用分列",
+          "implementation": "lib/dual-chart-iching-shensha.ts",
+          "limits": "本輪未替換任何查表；血刃維持BLOCKED_SOURCE，月空為獨立規則。"
+        }
+      ]
     }
   }
 }

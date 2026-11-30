@@ -787,7 +787,7 @@ function AsuraAnnualReading({ data }: { data: NonNullable<AsuraDisplay['annualRe
   const gradientId = useId();
   const [selectedYear, setSelectedYear] = useState(data.selectedYear);
   const selected = data.years.find(item => item.year === selectedYear);
-  return <section className={styles.annualReading} aria-label={data.title}>
+  return <section className={styles.annualReading} aria-label={data.title} data-asura-annual>
     <h2>{data.title}</h2>
     <div className={styles.annualConstellation} role="group" aria-label="選擇年份">
       {data.years.map((item, index) => <button key={item.year} type="button" aria-pressed={selectedYear === item.year}

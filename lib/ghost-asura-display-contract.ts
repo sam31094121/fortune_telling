@@ -171,6 +171,8 @@ export interface AsuraDisplay {
     years: Array<{
       year: number; ageLabel: string; isCurrent: boolean; heading: string;
       status: 'PARTIAL' | 'UNAVAILABLE'; message: string;
+      /** 原顯示候選的後端稽核，客戶元件不得渲染。 */
+      displayAudit?: Record<string, unknown>;
       facts?: Array<{ label: string; value: string }>;
       relations?: Array<{ name: string; participants: string; pillars: string; sourceRule: string }>;
       natalRelations?: Array<{ name: string; participants: string; pillars: string; sourceRule: string }>;

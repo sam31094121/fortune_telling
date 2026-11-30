@@ -9,7 +9,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { load } = require('./fixtures/ghost-asura-nature/load.cjs');
 const tl = load('lib/server/ghost-asura-translation-layer.ts');
-const { validateGoldWording } = require('./helpers/asura-gold-contract.cjs');
+const { validateGoldWording, validateAnnualReading } = require('./helpers/asura-gold-contract.cjs');
+const { ownerGoldClosingViewFor } = load('lib/ghost-asura-gold-wording.ts');
+const { asuraDeepScrub } = load('lib/asura-display-alias.ts');
 
 const base = process.env.ASURA_BASE ?? 'http://localhost:8888';
 const CASES = {
@@ -59,7 +61,9 @@ function validateAdultGate(gate, birthDate, requestDay) {
     // Oct 24 added goldWording after nature; retain every Oct 9 legacy assertion.
     // The additive field is checked separately, not silently ignored.
     validateAdultGate(now.ageGate, input.birthDate, requestDay);
-    assert.deepEqual(Object.keys(now).filter((k) => k !== 'nature' && k !== 'goldWording' && k !== 'ageGate' && k !== 'timelineDecree' && k !== 'ageTimeline' && k !== 'decreeAnchors' && k !== 'viewer' && k !== 'pinnedSummary'), Object.keys(fixture), `${name} legacy keys`);
+    assert.deepEqual(now.goldClosing, asuraDeepScrub(ownerGoldClosingViewFor({ ...input, timezone: 'Asia/Taipei' }, false)), `${name} exact closing contract`);
+    validateAnnualReading(now.annualReading, now.ageGate.todayTaipei);
+    assert.deepEqual(Object.keys(now).filter((k) => !['nature','goldWording','goldClosing','annualReading','ageGate','timelineDecree','ageTimeline','decreeAnchors','viewer','pinnedSummary'].includes(k)), Object.keys(fixture), `${name} legacy keys`);
     validateGoldWording(now.goldWording, input);
     assert(now.timelineDecree && now.timelineDecree.title === '千人千面戰神令' && now.timelineDecree.lines.length === 4, `${name} timelineDecree present`);
     assert.deepEqual(count(JSON.stringify(now.timelineDecree), tl.ASURA_CARD_FORBIDDEN_TERMS), [], `${name} timelineDecree terms`);
@@ -126,7 +130,7 @@ function validateAdultGate(gate, birthDate, requestDay) {
     // independently verified additive contract above; its approved basis was
     // not part of the Oct 9 fixture and cannot be compared as a legacy field.
     const before = Object.fromEntries(count(JSON.stringify(fixture), tl.ZIWEI_TERMS));
-    const { goldWording: verifiedGoldWording, ...legacyWithNature } = now;
+    const { goldWording: verifiedGoldWording, goldClosing: verifiedClosing, annualReading: verifiedAnnual, ...legacyWithNature } = now;
     const after = Object.fromEntries(count(JSON.stringify(legacyWithNature), tl.ZIWEI_TERMS));
     for (const [t, n] of Object.entries(after)) assert(n <= (before[t] ?? 0), `${name} new ziwei term ${t}`);
     summary[name] = { sameYear, nature: now.nature, story: Object.fromEntries(now.sections.map((s) => [s.key, s.story ?? null])), ziweiHitsBefore: before, ziweiHitsAfter: after, natureHits: count(JSON.stringify(now.nature), all).length, sectionsHits: count(JSON.stringify(now.sections), tl.ZIWEI_TERMS).length };

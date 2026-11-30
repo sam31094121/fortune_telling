@@ -46,6 +46,11 @@ ok(stray.length === 0, `引擎以外有人另算干支（鐵律：四柱只能�
 
 // 4. 本派三項取法都有對應入口
 const methods = skill.localMethods?.items ?? [];
+// 技能登記與正式運算的參數一致；技術一致不會升級來源核定狀態。
+const jiti = require('jiti')(path.join(root, 'package.json'), { interopDefault: true });
+const { BAZI_STRENGTH_METHOD } = jiti(path.join(root, 'lib/bazi/engine.ts'));
+assert.deepEqual(methods[0].parameters, BAZI_STRENGTH_METHOD, '旺衰技能參數不得與正式後端漂移');
+checks += 1;
 ok(methods.length >= 3, '技能檔要登記本派三項固定取法');
 ok(/partyShare/.test(read('lib/bazi/engine.ts')), '旺衰同黨占比法：engine.ts 要有 partyShare');
 ok(/exposedStems/.test(read('lib/bazi-engine.ts')), '格局透干取格：bazi-engine.ts 要有 exposedStems');

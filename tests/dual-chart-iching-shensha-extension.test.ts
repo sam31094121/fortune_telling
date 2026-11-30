@@ -402,7 +402,13 @@ assert.equal(buildDualChartShenSha(partial,gate).coverage.find(s=>s.id==='waiTao
 assert.equal(buildDualChartShenSha(partial,gate).raw.some(s=>s.evidence.startsWith('HOUR')),false);
 assert.equal(buildDualChartShenSha(partial,gate).raw.some(s=>s.id==='yangren'&&s.evidence.startsWith('HOUR')),false);
 const input={birthDate:'1974-06-28',birthTime:'18:00',gender:'male',calendarType:'solar',timezone:'Asia/Taipei'};
-const actual=calculateDualChart(input);
+// 舊阿修羅收場句有既存隨機輪替，非神煞運算。本測試固定其呈現亂數，仍比對完整結果。
+const withFixedPresentation = () => {
+  const random = Math.random;
+  try { Math.random = () => 0; return calculateDualChart(input); }
+  finally { Math.random = random; }
+};
+const actual=withFixedPresentation();
 assert.deepEqual(actual.core.pillars,base.pillars,'extension cannot change the four pillars');
 assert.deepEqual(actual.core.shenSha,actual.bazi.professionalChart.shenSha);
 // Golden: owner's paper chart 1974-06-28 18:00 male (甲寅／庚午／庚子／乙酉), 17 items pillar by pillar.
@@ -549,7 +555,12 @@ if(ic.state==='READY'){
     assert.ok(gh.closing.includes('找信任的人')&&gh.closing.includes('報警'),'breaking harm never delays real-world help');
     assert.ok(gh.oneLiner.includes('茅山')&&gh.oneLiner.includes('泰國'),'one-liner carries the persona');
     assert.ok(gh.formations.find(f=>f.title.startsWith('外來的風浪陣'))!.text.includes('看破'),'outer-waves formation debunks the paid-cure pitch');
-    assert.equal(ic.teaser,'本命卦「地澤臨」・神煞 17 項・合看 3 組');
+    // 7666ef6 已將公曆年月日相加改為既定梅花取數。
+    // 1974-06-28＝寅年五月初九，酉時數10：3+5+9=17→乾；27→離；27%6=3。
+    // 固定獨立手算，不能拿產品回傳卦名組 expected 自證。
+    assert.equal(ic.hexagram.name, '天火同人');
+    assert.equal(ic.hexagram.changingLine, 3);
+    assert.equal(ic.teaser,'本命卦「天火同人」・神煞 17 項・合看 3 組');
     assert.notEqual(ic.oneLiner,gh.oneLiner,'the two teachers say different one-liners');
     assert.ok(gh.oneLiner.startsWith('門外低語')&&ic.oneLiner.includes(ic.hexagram.name));
     assert.ok(gh.closing.includes(ic.hexagram.name));
@@ -597,7 +608,7 @@ const lateZi=calculateDualChart({...input,birthTime:'23:30'});
 assert.equal(lateZi.specialStars.card.state,'received');
 assert.equal(lateZi.core.pillars.day.ganZhi,'庚子');
 assert.equal(actual.specialStars.coverage.find(s=>s.id==='yuanchen')?.status,'MATCHED');
-assert.deepEqual(calculateDualChart(input).specialStars,actual.specialStars,'repeat result deterministic');
+assert.deepEqual(withFixedPresentation().specialStars,actual.specialStars,'repeat result deterministic with fixed legacy presentation RNG');
 const changed=calculateDualChart({...input,birthTime:'15:30'});
 assert.equal(changed.core.shenSha.some(s=>s.id==='yangren'),false,'different hour does not inherit a hardcoded hit');
 assert.equal(base.shenSha instanceof Array&&base.shenSha.some(s=>s.id==='yangren'),false,'other cards retain original shared core');

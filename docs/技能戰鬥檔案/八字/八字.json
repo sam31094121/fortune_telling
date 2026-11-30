@@ -145,14 +145,22 @@
         "entry": "lib/bazi/engine.ts createBaziCore → seasonalStrength.partyShare／tendency",
         "rule": "同黨（比劫＋印）占五行加權總量（全部藏干＋月令加權）的比例；≤42% 偏弱、≥52% 偏旺、其間中和",
         "calibration": "業主提供兩張紙本：1974-06-28 18:00 男（占比 40.3%）與 1987-08-12 08:00 女（占比 35.8%）皆須判偏弱；3000 組隨機生辰中位數 45.5%",
-        "guard": "tests/annual-shensha-paper.test.ts"
+        "guard": "tests/annual-shensha-paper.test.ts",
+        "parameters": {
+          "version": "PARTY_SHARE_2026_11_26",
+          "weakMaximum": 0.42,
+          "strongMinimum": 0.52,
+          "ratioPrecision": 1000
+        },
+        "evidenceBoundary": "現行產品參考方法；先將加權比例四捨五入至三位小數再比較含等號門檻。42/52及藏干1/0.5/0.3、月令1.5權重尚無逐條原典定量依據；案例吻合不等於核定原典。"
       },
       {
         "name": "格局：透干取格",
         "entry": "lib/bazi-engine.ts buildStructurePattern",
         "rule": "月令藏干依本氣、中氣、餘氣順序，第一個在年干、月干、時干透出者為格；都沒透出取本氣；時辰未知時時柱不算",
         "calibration": "紙本 1987-08-12 女＝正官格、1974-06-28 男＝正官格",
-        "guard": "tests/annual-shensha-paper.test.ts"
+        "guard": "tests/annual-shensha-paper.test.ts",
+        "evidenceBoundary": "子平真詮論用神變化支持月令藏干透出可變格；本程式依藏干順序取第一個透出者，不含原書會合變格、兼格與成敗救應全套條件，不得稱完整原典算法。"
       },
       {
         "name": "流年單一神煞：男命逆排、女命順排",

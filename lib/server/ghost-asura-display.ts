@@ -17,7 +17,7 @@ import { calculateDualChart, type DualChartResult } from '@/lib/dual-chart';
 import { createZiweiAstrolabe, hourToTimeIndex } from '@/lib/ziwei/engine';
 import { buildFlowYearShenSha, buildAnnualShenSha, annualTwelveAt } from '@/lib/dual-chart-iching-shensha';
 import { createBaziCore, computeInteractions, calculateTenGod, HIDDEN_STEM_DICTIONARY, type BaziInteraction, type BaziPillarModel, type Stem, type Branch } from '@/lib/bazi/engine';
-import { asuraDeepScrub } from '@/lib/asura-display-alias';
+import { asuraDeepScrub, asuraScrub, ASURA_FORBIDDEN_TERMS, ASURA_GANZHI_PAIR } from '@/lib/asura-display-alias';
 import { AsuraSkillError, asuraPlainLineOf, resolveAsuraInterpretation } from '@/features/ghost-asura/skill';
 import { ASURA_PLAIN, ASURA_TIMELINE, ASURA_VOICE, TIME_VOICE, composeTime, type AsuraPillarKey, type AsuraWhen, voiceLead } from '@/lib/server/ghost-asura-voice';
 import { analyzePersona, runNatureGates } from '@/lib/server/ghost-asura-persona';
@@ -657,7 +657,7 @@ export function computeGhostAsuraDisplay(raw: unknown, now: Date = new Date()): 
   const nature = computeNatureCard(engineInput, hourAssumed === true);
   // 話術含金量一句：後端依客戶資料從句庫挑一句，前端只照印（新增欄位，只增不改）。
   const goldWording = goldWordingViewFor(engineInput, hourAssumed === true);
-  const goldClosing = ownerGoldClosingViewFor(engineInput, hourAssumed === true);
+  const goldClosing = asuraDeepScrub(ownerGoldClosingViewFor(engineInput, hourAssumed === true));
   const viewer = computeViewer(engineInput.name, typeof engineInput.birthDate === 'string' ? engineInput.birthDate : undefined, now);
   const ageGate = evaluateAsuraAgeGate(
     typeof engineInput.birthDate === 'string' ? engineInput.birthDate : undefined,
@@ -687,8 +687,27 @@ export function computeGhostAsuraDisplay(raw: unknown, now: Date = new Date()): 
     timelineDecree: buildTimelineDecree(),
     ...ageTimelineFields(ageGate.status === 'WITHHELD' ? null : computeAgeTimeline(result, now, viewer.name), viewer),
     viewer,
-    annualReading: buildAsuraAnnualReading(result, now, hourAssumed === true, ageGate),
+    annualReading: annualCustomerView(buildAsuraAnnualReading(result, now, hourAssumed === true, ageGate)),
   };
+}
+
+/** 只轉譯真正顯示的年度欄位；未有固定對應的原始盤值不得充當口語。 */
+function annualCustomerView(data: NonNullable<AsuraDisplay['annualReading']>): NonNullable<AsuraDisplay['annualReading']> {
+  const text = (value: string) => {
+    const translated = asuraScrub(value);
+    return ASURA_FORBIDDEN_TERMS.some(term => translated.includes(term)) || ASURA_GANZHI_PAIR.test(translated)
+      || /[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]{2}.*(?:合|沖|刑|害|破)|宮內星|夫妻位/.test(translated)
+      ? '暫時無法取得' : translated;
+  };
+  return { ...data, years: data.years.map(year => ({ ...year,
+    displayAudit: { theme: year.theme, threeWaves: year.threeWaves },
+    message: text(year.message),
+    theme: year.theme ? text(year.theme) : undefined,
+    focus: year.focus ? text(year.focus) : undefined,
+    paragraphs: year.paragraphs?.map(text),
+    threeWaves: year.threeWaves?.map(wave => ({ ...wave, line: text(wave.line),
+      layers: wave.layers?.map(layer => ({ ...layer, title: text(layer.title), texts: layer.texts.map(text) })) })),
+  })) };
 }
 
 /** Five annual choices; never substitute natal/decadal prose for unverified annual interpretation. */

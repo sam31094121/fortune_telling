@@ -18,6 +18,28 @@ assert.equal(female[9], '2035太歲', '2035 乙卯年＝本命年支 → 太歲'
 
 console.log('annual shensha paper golden: ok');
 
+// A→B→A：核對完整判讀資料與四柱不串人；不把當前值當獨立取法真值。
+{
+  const input = { birthDate: '1987-08-12', birthTime: '08:00', gender: 'female' as const, calendarType: 'solar' as const, timezone: 'Asia/Taipei' };
+  // 請求稽核ID會隨次數改變；核對完整命理資料，僅排除這兩種執行識別。
+  const chartData = (chart: unknown) => JSON.parse(JSON.stringify(chart, (key, value) =>
+    key === 'calculationId' || key === 'professionalResultId' ? undefined : value));
+  const first = chartData(calculateDualChart(input).bazi.professionalChart);
+  calculateDualChart({ ...input, birthDate: '1974-06-28', birthTime: '18:00', gender: 'male' });
+  assert.deepEqual(chartData(calculateDualChart(input).bazi.professionalChart), first, 'A→B→A 後端不可沿用他人判讀');
+  const strengths = new Set<string>();
+  for (const year of [1974, 1987, 1990, 2000]) {
+    for (const month of ['02', '05', '08', '11']) {
+      const p = calculateDualChart({ ...input, birthDate: `${year}-${month}-12` }).bazi.professionalChart as any;
+      const g = p.gods;
+      strengths.add(p.strengthAnalysis.verdict);
+      assert.deepEqual(new Set([g.usefulGod, g.joyGod, g.avoidGod, g.enemyGod, g.neutralGod]), new Set(['金', '木', '水', '火', '土']), '五神必須完整互斥');
+    }
+  }
+  assert.deepEqual(strengths, new Set(['偏弱', '中和', '偏旺']), '互斥測例必須涵蓋三種強弱分支');
+  console.log('reading repeat / person isolation / five-god partition: ok');
+}
+
 // 農曆閏月要寫繁體「閏」，不得出現簡體「闰」（1987-08-12 ＝ 農曆閏六月十八）。
 {
   const r = calculateDualChart({ birthDate: '1987-08-12', birthTime: '08:00', gender: 'female', calendarType: 'solar', timezone: 'Asia/Taipei' });

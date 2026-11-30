@@ -76,9 +76,10 @@ const report = {};
 let failed = false;
 for (const c of CASES) {
   try {
-    report[c.tag] = await withPage(async ({ evalJs, waitFor, shot, exceptions }) => {
+    report[c.tag] = await withPage(async ({ send, evalJs, waitFor, shot, exceptions }) => {
       const out = {};
-      await (async () => { const r = await evalJs(`location.href = ${JSON.stringify(BASE + '/ghost-asura')}`); return r; })();
+      const navigation = await send('Page.navigate', { url: BASE + '/ghost-asura' });
+      assert(!navigation.error && !navigation.result?.errorText, 'page navigation succeeds');
       await waitFor(`document.readyState === 'complete' && !!document.querySelector('button[type=submit]')`); await sleep(2500);
       await evalJs(clickText('我自己')); await sleep(300);
       // Oct 28 removed example/name placeholders; the labelled field remains.
@@ -97,6 +98,21 @@ for (const c of CASES) {
       await evalJs(`document.querySelector('button[type=submit]').click()`);
       await waitFor(`!!document.querySelector('[data-asura-top-row] [data-asura-tile]:not([disabled])')`);
       await sleep(3500);
+      // 新年度區每顆星及所有洋蔥層都實際展開，不能只掃API而漏掉客戶畫面。
+      if (c.tag === '0030') {
+        assert.equal(await evalJs(`document.querySelectorAll('[data-asura-annual] [role="group"] button').length`), 5);
+        for (let i = 0; i < 5; i++) {
+          await evalJs(`document.querySelectorAll('[data-asura-annual] [role="group"] button')[${i}].click()`);
+          await sleep(200);
+          for (let layer = 0; layer < 8; layer++) {
+            const pending = await evalJs(`(() => { const b=[...document.querySelectorAll('[data-asura-annual] button')].filter(x=>x.textContent.includes('再剝一層')); b.forEach(x=>x.click()); return b.length; })()`);
+            if (!pending) break;
+            await sleep(100);
+          }
+          const rendered = await evalJs(`document.querySelector('[data-asura-annual]').innerHTML`);
+          assert.deepEqual(tl.palaceVerseForbiddenHits(rendered), [], `annual ${i} all layers have no raw terms`);
+        }
+      }
       const api = await evalJs(`fetch('/api/ghost-asura/reading', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '10.19.' + ${CASES.indexOf(c)} + '.' + Date.now() % 250 }, body: JSON.stringify({ birthDate: ${JSON.stringify(c.date)}, birthTime: ${JSON.stringify(c.time)}, gender: ${JSON.stringify(c.g === '男性' ? 'male' : 'female')}, calendarType: 'solar', timezone: 'Asia/Taipei', name: ${JSON.stringify(c.name)} }) }).then(r => r.json()).then(j => j.data)`);
       out.apiNature = api?.nature ?? null;
       out.apiStory = Object.fromEntries((api?.sections ?? []).map((s) => [s.key, s.story ?? null]));
