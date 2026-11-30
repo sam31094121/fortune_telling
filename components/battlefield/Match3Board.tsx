@@ -1100,6 +1100,16 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const [forfeitBusy, setForfeitBusy] = useState(false);
   const nearDeathTeam = team.length > 0 && team.some(u => u.hp > 0) && team.every(u => u.hp <= 0 || u.hp <= Math.max(1, Math.ceil(u.maxHp * 0.1)));
   const hopeless = forfeitReady && over === null && reviveLeftN <= 0 && nearDeathTeam;
+  const forfeitBarFor = (place: 'head' | 'board') => (forfeitReady && over === null && <div className={styles.forfeitBar} data-place={place} data-testid="match3-forfeit-bar" data-hopeless={hopeless ? 'true' : undefined} data-ask={forfeitAsk ?? undefined}>
+          {forfeitAsk === null ? <>
+            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('forfeit')}>認輸</button>
+            {onRepick && <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-repick" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('repick')}>重選</button>}
+          </> : <>
+            <span className={styles.forfeitAsk} role="status">{forfeitAsk === 'repick' ? '認輸並重選？' : '確定認輸？'}</span>
+            <button type="button" className={`${styles.forfeitBtn} ${styles.forfeitYes}`} data-testid="match3-forfeit-confirm" disabled={forfeitBusy} onClick={() => void sendForfeit(forfeitAsk)}>{forfeitAsk === 'repick' ? '確定重選' : '確定認輸'}</button>
+            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-cancel" disabled={forfeitBusy} onClick={() => setForfeitAsk(null)}>取消</button>
+          </>}
+        </div>);
   const sendForfeit = async (kind: 'forfeit' | 'repick') => {
     if (forfeitBusy || busy || over !== null) return;
     setForfeitBusy(true);
@@ -1750,16 +1760,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       </svg>}
       <header className={styles.head}>
         {rigEnabled && <Link href="/" className={styles.homeLink} data-testid="match3-home">回到首頁</Link>}
-        {forfeitReady && over === null && <div className={styles.forfeitBar} data-testid="match3-forfeit-bar" data-hopeless={hopeless ? 'true' : undefined} data-ask={forfeitAsk ?? undefined}>
-          {forfeitAsk === null ? <>
-            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('forfeit')}>認輸</button>
-            {onRepick && <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-repick" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('repick')}>重選</button>}
-          </> : <>
-            <span className={styles.forfeitAsk} role="status">{forfeitAsk === 'repick' ? '認輸並重選？' : '確定認輸？'}</span>
-            <button type="button" className={`${styles.forfeitBtn} ${styles.forfeitYes}`} data-testid="match3-forfeit-confirm" disabled={forfeitBusy} onClick={() => void sendForfeit(forfeitAsk)}>確定</button>
-            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-cancel" disabled={forfeitBusy} onClick={() => setForfeitAsk(null)}>取消</button>
-          </>}
-        </div>}
+        {forfeitBarFor('head')}
         {rigEnabled && onRepick && <div className={`${styles.repick} ${styles.repickTop}`}><button type="button" data-testid="open-picker" disabled={busy || campaignAwaiting} onClick={onRepick}>{campaignEnabled ? '我的卡片' : '重新選卡'}</button></div>}
         <div className={rigEnabled ? styles.srOnly : styles.headText}>
           <div className={styles.kicker} data-testid="match3-badge">{cfg.badge}</div>
@@ -1849,6 +1850,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         {lineSweep && <i key={lineSweep.key} className={styles.lineSweep} data-testid="match3-line-clear" data-axis={lineSweep.axis} data-index={lineSweep.index} style={lineSweep.axis === 'row' ? { top: `${(lineSweep.index + .5) / cfg.rows * 100}%`, left: 0, right: 0 } : { left: `${(lineSweep.index + .5) / cfg.cols * 100}%`, top: 0, bottom: 0 }} aria-hidden="true" />}
         {cfg.id === 'hard45' && <ShieldDropBadge store={drag.store} board={board} magic={magic} mode={cfg.id} host={drag.ref} />}
         {cfg.id === 'hard45' && <DropBurst score={dropScore} />}
+        {forfeitBarFor('board')}
         {banner && (banner.visual
           ? <div className={`${styles.chainEffect} ${banner.kind === 'skill' ? styles.chainCharged : ''} ${banner.kind === 'counter' ? styles.chainCounter : ''}`} data-testid="match3-chain-effect" role="status"><span className={styles.srOnly}>{banner.text}</span><span aria-hidden="true" className={styles.chainRing} /><span aria-hidden="true" className={styles.chainCore} /></div>
           : <div className={`${styles.banner} ${styles['b_' + banner.kind]}`} data-testid="match3-banner" role="status">{banner.text}</div>)}

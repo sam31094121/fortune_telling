@@ -1510,11 +1510,14 @@ section.wrap { touch-action: manipulation !important; }
 /* #U 認輸／重選：頂部小按鈕列（絕對定位、不佔版面＝CLS 0）。點擊 ≥44px、字 14px；需二次確認。
    無望局（復活用盡且全隊瀕死）：只把框線轉金並以 0.5Hz 緩慢呼吸亮度，不跳文字、不加外光暈（skill 56）。 */
 .wrap .head { position: relative; }
-.forfeitBar { position: absolute; z-index: 30; right: 0; top: calc(100% + 4px); display: flex; align-items: center; gap: 6px; }
+.forfeitBar { position: absolute; z-index: 30; left: 0; top: 100%; display: flex; align-items: center; gap: 6px; }
+/* 平板／桌機（≥760px）：戰鬥欄置中、左右有空白，認輸／重選直排在頂列左外側，不壓敵方卡（阿修羅本體放大會伸進頂列右側）。 */
+@media (min-width: 641px) { .wrap .head > .forfeitBar { left: auto; right: 0; top: calc(100% + 8px); } }
 .forfeitBtn { min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(201,168,90,.4); background: rgba(21,18,14,.78); color: var(--bone, #d9cfbb); font: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
 .forfeitBtn:disabled { opacity: .55; cursor: default; }
 .forfeitBtn:focus-visible { outline: 2px solid #e2c47a; outline-offset: 2px; }
 .forfeitYes { border-color: #b8924a; background: linear-gradient(160deg, #5a2a1e, #3a1b14); color: #f0e2c4; }
+@media all { .forfeitAsk { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .forfeitAsk { font-size: 14px; color: #e8dcc0; padding: 0 2px; white-space: nowrap; text-shadow: 0 1px 2px rgba(10,8,6,.8); }
 .forfeitBar[data-hopeless="true"] .forfeitBtn { border-color: #d6b467; box-shadow: inset 0 0 0 1px rgba(138,109,46,.6); animation: forfeitBreathe 2s ease-in-out infinite; }
 @keyframes forfeitBreathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
@@ -1718,3 +1721,11 @@ section.wrap { touch-action: manipulation !important; }
 
 /* 武器數字只留受擊卡底部，拿掉卡面上重複的技能名＋傷害文字。 */
 .wrap[data-mode^="hard"] .skillFeedback { display: none; }
+
+/* 頂列按鈕（回到首頁／我的卡片／關卡／玩法與操作）：點擊區 ≥44px、字 ≥14px（業主 11-30 裝置門檻）。
+   上下各 -6px 外距：按鈕長到 44px，但頂列實際佔高仍是 32px，棋盤與珠子大小不變。 */
+.wrap[data-mode^="hard"] .head .homeLink, .wrap[data-mode^="hard"] .head .repickTop button, .wrap[data-mode^="hard"] .head .round, .wrap[data-mode^="hard"] .head .helpTop { min-height: 44px; margin-block: -6px; font-size: 14px; }
+/* 手機（≤640px）：頂列已滿、頂列下方緊貼敵方卡（後三前二＋阿修羅放大），認輸／重選改放在敵方與棋盤之間原本空著的帶子（計分板上方、靠右）。 */
+.forfeitBar[data-place="board"] { left: auto; right: 0; top: auto; bottom: calc(100% + 17px); }
+@media (min-width: 641px) { .forfeitBar[data-place="board"] { display: none; } }
+@media (max-width: 640px) { .forfeitBar[data-place="head"] { display: none; } }

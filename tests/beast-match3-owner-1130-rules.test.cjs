@@ -22,8 +22,9 @@ assert(route.includes('p.path.length > Math.min(MAX_SHIELD_PATH, maxPathLengthFo
 // 列數判定改沿用 main 5ca0da37 的 boardRowsForTurn（舊 8 列中途局可打完、新局 7 列），細節由 beast-match3-board-rows 測試。
 assert(route.includes('const rows = boardRowsForTurn(p.mode, p.board, p.magic);'), '舊 8 列戰局接受、其餘 7 列');
 const board = fs.readFileSync('components/battlefield/Match3Board.tsx', 'utf8');
-assert(board.includes('const layoutRows = cfg.diagonal && !landscapePlay ? Math.max(liveRows, 8) : liveRows;'), '珠子像素以 8 列計算，不因 7 列放大或縮小');
-console.log('PASS H：7×7＝49、路徑 49、舊盤相容、珠子尺寸不變');
+// main 305860b8：直向敵方改兩排後，珠徑改依實際列數計算（仍受寬度上限約束），不再以 8 列為基準。
+assert(board.includes('const layoutRows = liveRows;'), '珠徑依實際列數計算（main 305860b8）');
+console.log('PASS H：7×7＝49、路徑 49、舊盤相容、珠徑依實際列數');
 
 // I：一線清
 const g = (fill) => Array.from({ length: 7 }, (_, r) => Array.from({ length: 7 }, (_, c) => fill(r, c)));

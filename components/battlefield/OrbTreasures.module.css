@@ -147,3 +147,6 @@
 .sigHit[data-sig="shatter"]::before{border-radius:0;background:conic-gradient(#efce83cc 0 8%,transparent 8% 17%,#d9a75acc 17% 25%,transparent 25% 42%,#efce83cc 42% 50%,transparent 50% 67%,#d9a75acc 67% 75%,transparent 75% 92%,#efce83cc 92%);clip-path:polygon(50% 0,60% 35%,95% 20%,68% 52%,100% 70%,58% 66%,50% 100%,40% 64%,4% 76%,32% 50%,0 22%,40% 36%)}
 @keyframes sigIn{0%{opacity:0;transform:scale(.55)}35%{opacity:.9;transform:scale(1.08)}100%{opacity:0;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.sigHit{animation:sigFade .5s calc(var(--flight-ms, 765ms) + 120ms) both}@keyframes sigFade{0%,100%{opacity:0}40%{opacity:.85}}}
+/* 業主 11-30 裝置門檻：點擊區 ≥44px、字 ≥14px。法寶鈕外觀維持 26px 高（不改版面、不動珠子大小），
+   以透明延伸區把可點範圍往下補到 44px（下方是頁面留白，不會蓋到我方卡）；階數數字放大到 14px。 */
+.tier{font-size:14px;line-height:14px;left:3px;top:1px}
