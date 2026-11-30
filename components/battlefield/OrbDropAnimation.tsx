@@ -3,21 +3,30 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { ORB_MATERIAL } from '@/components/bazi/customer/elementOrbPalette';
 import { ElementTreasureOrb } from '@/components/bazi/customer/ElementTreasureOrb';
 import { getProductOrbFromBrand } from '@/lib/five-element-orb-map';
-import { DROP_FIELD, dropDividers, type OrbDrop, type DropCatch } from '@/lib/beast-game/match3/orb-drop';
+import { DROP_FIELD, dropDividers, saturatingAdd, type OrbDrop, type DropCatch, type DropTally } from '@/lib/beast-game/match3/orb-drop';
+import { formatTreasureCount } from './ShieldOrbPile';
+import { useShakeSway } from './useShakeSway';
 import styles from './OrbDropAnimation.module.css';
-import boardStyles from './Match3Board.module.css';
-import Match3ElementGlyph from './Match3ElementGlyph';
 
-/** Plays server points only; neither hit testing nor inventory changes happen here. */
-export default function OrbDropAnimation({ drops, catches, onDone, onSound, onCredit }: {
-  drops: OrbDrop[]; catches: DropCatch[]; onDone: () => void; onSound: (kind: 'drop' | 'merge') => void; onCredit?: (drop: OrbDrop) => void;
+/**
+ * Plays server points only; neither hit testing nor inventory changes happen here.
+ * 2026-11-30：
+ * - 釘陣改成規則格子（見 orb-drop.ts DROP_FIELD），分隔改畫成與物理同形的楔形，不再用火珠造型。
+ * - 每個存活卡口下方固定「掉進 N 顆」（N＝伺服器樣本珠權重累加；全部落地後對齊 tally.perSlot 精確值）。
+ * - 落空珠（伺服器 ownerId=null：落點不在任何存活卡口 [left+半徑, right−半徑] 內、該格無存活卡、或物理逾時）
+ *   在落點原地淡出，不入庫、不計分。不再顯示飄字 +1。
+ * - 手機搖晃：整個落珠層依 useShakeSway 位移（左右被畫面裁切在場地內），純畫面。
+ */
+export default function OrbDropAnimation({ drops, catches, tally, onDone, onSound, onCredit }: {
+  drops: OrbDrop[]; catches: DropCatch[]; tally?: DropTally | null; onDone: () => void; onSound: (kind: 'drop' | 'merge') => void; onCredit?: (drop: OrbDrop) => void;
 }) {
   const root = useRef<HTMLDivElement>(null), done = useRef(onDone), sound = useRef(onSound);
   done.current = onDone; sound.current = onSound;
   const credit = useRef(onCredit); credit.current = onCredit;
   const [bounds, setBounds] = useState<{left:number;top:number;width:number;height:number;dividerY:number} | null>(null);
   const [birthSites,setBirthSites]=useState<{x:number;y:number}[]>([]);
-  const [rewards, setRewards] = useState<{index:number;x:number;y:number}[]>([]);
+  const [slotCounts, setSlotCounts] = useState<Record<number, number>>({});
+  useShakeSway(sw => { const el = root.current; if (!el) return; el.style.setProperty('--sway-x', sw.x.toFixed(2) + 'px'); el.style.setProperty('--sway-y', sw.y.toFixed(2) + 'px'); el.dataset.sway = `${sw.x.toFixed(2)},${sw.y.toFixed(2)}`; });
   useLayoutEffect(() => {
     const parent = root.current?.parentElement, board = parent?.querySelector('[data-testid="match3-board"]');
     const team = parent?.querySelector('[data-testid="match3-ally"]')?.parentElement;
@@ -100,28 +109,26 @@ export default function OrbDropAnimation({ drops, catches, onDone, onSound, onCr
                 if(ended)return;
                 sinking--; el.dataset.landed='true';
                 credit.current?.(drop);
-                setRewards(items=>[...items,{index:drop.index,x:tx,y:w.top-r.top}]);
+                if (drop.slot !== null) { const slot = drop.slot; setSlotCounts(m => ({ ...m, [slot]: saturatingAdd(m[slot] ?? 0, drop.weight ?? 1).value })); }
                 cardGlows.push(destination.animate([{filter:'brightness(1)',transform:'scale(1)'},{filter:'brightness(1.8)',transform:'scale(1.12)',offset:.3},{filter:'brightness(1)',transform:'scale(1)'}],{duration:reduced?1:850}));
                 if(!document.hidden)sound.current('merge');
               };
             } else if(el) el.dataset.landed='true';
           }
-          else if(el && root.current) {
-            const r=root.current.getBoundingClientRect(), e=el.getBoundingClientRect();
-            const inventory=root.current.parentElement?.querySelector('[data-testid="orb-treasures"]')?.getBoundingClientRect();
-            const x=e.left+e.width/2-r.left, y=e.top+e.height/2-r.top;
-            sinking++;
+          else if(el) {
+            // 落空：在落點原地淡出（380ms），不飛向法寶、不入庫、不計分。
+            sinking++; el.dataset.miss='true';
             const miss=el.animate([
-              {left:x+'px',top:y+'px',opacity:1},
-              {left:x+'px',top:((inventory?.bottom ?? r.bottom+60)-r.top)+'px',opacity:1,offset:.85},
-              {left:x+'px',top:((inventory?.bottom ?? r.bottom+60)-r.top+8)+'px',opacity:0}
-            ],{duration:reduced?1:900,fill:'forwards',easing:'ease-in'});
+              {opacity:1,transform:'translate(-50%,-50%) scale(1)'},
+              {opacity:0,transform:'translate(-50%,-50%) scale(.6)'}
+            ],{duration:reduced?1:380,fill:'forwards',easing:'ease-out'});
             cardGlows.push(miss);
             miss.onfinish=()=>{if(ended)return;sinking--;el.dataset.landed='true';if(!document.hidden)sound.current('drop');};
           }
         }
       });
       if (landed.size===drops.length && sinking===0 && !document.hidden) {
+        if (receiptAt === null && tally) setSlotCounts(Object.fromEntries(tally.perSlot.map(r => [r.slot, r.count])));
         receiptAt ??= performance.now();
         if(performance.now()-receiptAt >= (reduced ? 0 : 900)) { ended=true; done.current(); return; }
       }
@@ -133,10 +140,10 @@ export default function OrbDropAnimation({ drops, catches, onDone, onSound, onCr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [!!bounds, drops]);
   return <div ref={root} className={styles.stage} style={bounds ? {left:bounds.left,top:bounds.top,width:bounds.width,height:bounds.height,'--drop-divider-y':bounds.dividerY+'px'} as CSSProperties : {visibility:'hidden'}} data-testid="orb-drop-stage" aria-label="法珠掉落" role="status">
-    {DROP_FIELD.pegs.map(p=><span key={p.x+":"+p.y} className={styles.peg} style={{left:`${p.x/10}%`,top:pathY(p.y)}} aria-hidden="true"/>)}
-    {dropDividers(catches).map(p=><span key={p.x} data-testid="orb-card-divider" className={`${styles.divider} ${boardStyles.orb} ${boardStyles.fire}`} style={{position:"absolute",width:"9.6%",height:"calc(100% - var(--drop-divider-y))",minWidth:0,minHeight:0,left:`${p.x/10}%`,top:pathY(p.y)}} aria-hidden="true"><span className={boardStyles.gem}><i className={boardStyles.sweep}/></span><Match3ElementGlyph element="FIRE" className={boardStyles.elementGlyph}/></span>)}
+    {DROP_FIELD.pegs.map(p=><span key={p.x+":"+p.y} className={styles.peg} style={{left:`${p.x/10}%`,top:pathY(p.y),width:`${DROP_FIELD.pegRadius*2/10}%`}} aria-hidden="true"/>)}
+    {dropDividers(catches).map(p=><svg key={p.x} data-testid="orb-card-divider" className={styles.divider} viewBox="0 0 96 100" preserveAspectRatio="none" style={{width:"9.6%",height:"calc(100% - var(--drop-divider-y))",left:`${p.x/10}%`,top:pathY(p.y)}} aria-hidden="true"><path d="M48 1 L95 99 L1 99 Z"/></svg>)}
+    {catches.map(c=>{const n=slotCounts[c.slot]??0;const narrow=!!bounds&&bounds.width*(c.right-c.left)/1000<96;return <span key={c.slot} className={styles.slotCount} data-testid="orb-slot-count" data-slot={c.slot} data-count={n} style={{left:`${(c.left+c.right)/20}%`,top:pathY(515)}} title={`掉進 ${n.toLocaleString('en-US')} 顆`}>{narrow?`掉進${formatTreasureCount(n)}`:`掉進 ${formatTreasureCount(n)} 顆`}</span>;})}
     {drops.map((d,i)=><span key={d.index} className={styles.birth} data-birth-index={d.index} style={{left:birthSites[i]?.x??0,top:birthSites[i]?.y??0,color:ORB_MATERIAL[getProductOrbFromBrand(d.element.toLowerCase() as 'space'|'air'|'water'|'fire'|'earth')].light}} aria-hidden="true"><svg viewBox="0 0 40 70"><path d="M23 0L12 22L25 19L13 43L24 38L18 65"/></svg></span>)}
-    {rewards.map(r=><span key={r.index} className={styles.reward} style={{left:r.x,top:r.y}} role="status" aria-label="武器增加一件">+1</span>)}
     {drops.map(d=><div key={d.index} className={styles.orb} data-drop-index={d.index} data-owner={d.ownerId ?? ''}>
       <ElementTreasureOrb element={getProductOrbFromBrand(d.element.toLowerCase() as 'space'|'air'|'water'|'fire'|'earth')} released animated={false} visualScale={0.85}/>
     </div>)}

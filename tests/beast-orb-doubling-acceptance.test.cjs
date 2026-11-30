@@ -1,17 +1,19 @@
-/** User-approved doubling contract. Exercises actual server rewards, not a formula mock. */
+/** User-approved doubling contract. Exercises actual server rewards, not a formula mock.
+ * 2026-11-30 業主定案：嚴格倍增、移除 256 封頂（17→256、18→512 … 56→2^47）；物理只模擬 ≤256 顆樣本珠，各帶整數權重。 */
 const assert = require('node:assert/strict');
 const { mkdirSync, writeFileSync } = require('node:fs');
 const { performance } = require('node:perf_hooks');
 require('./guest-orb-fixture.cjs');
 const M = require('../lib/beast-game/match3/index.ts');
 const { grantTreasure, emptyTreasureBook } = require('../lib/beast-game/match3/treasures.ts');
+const D = require('../lib/beast-game/match3/orb-drop.ts');
 const pool = require('../lib/beast-game/registry.ts').playableCards();
 const team = ['SPACE','AIR','WATER','FIRE','EARTH'].map(element => {
   const c = pool.find(c => c.element === element && c.form === 'ADULT');
   return {id:c.id,name:c.name,thumbnail:'',element,hp:25,maxHp:100,attack:1,energy:0,cd:1};
 });
 const rows = [];
-for (const shields of [9,10,11,12,13,14,15,16,17,18,56]) {
+for (const shields of [9,10,11,12,13,14,15,16,17,18,19,20,25,30,40,56]) {
   const board = M.generateBoard(M.seededRng(15),8,7,true), magic = M.emptyMagic(board);
   const path = Array.from({length:8},(_,r) => Array.from({length:7},(_,i) => ({r,c:r%2 ? 6-i : i}))).flat().slice(0,shields);
   path.forEach(p => {board[p.r][p.c]='SPACE';magic[p.r][p.c]=7;});
@@ -20,14 +22,18 @@ for (const shields of [9,10,11,12,13,14,15,16,17,18,56]) {
   assert(res.valid,'fixture must be a valid real shield connection');
   const started = performance.now();
   const reward = grantTreasure(input,res);
-  const expected = Math.min(256, 2 ** (shields-9)), actual = reward.drops.length;
-  const caught = reward.drops.filter(d=>d.ownerId).length;
-  for(let i=7;i<reward.drops.length;i+=7){
+  const expected = 2 ** (shields-9), sampled = reward.drops.length, actual = reward.tally.total;
+  assert.equal(sampled, Math.min(256, expected), 'physics samples at most 256 balls');
+  const caught = reward.drops.filter(d=>d.ownerId).reduce((n,d)=>n+(d.weight??1),0);
+  assert.equal(reward.tally.perSlot.reduce((n,r)=>n+r.count,reward.tally.missed), expected, 'per-slot + missed equals exact total');
+  assert(Number.isSafeInteger(caught) && caught <= expected);
+  // 波次閘門（與 simulateOrbDrops 同一規則）：每 ORB_WAVE_SIZE 顆一波，前一波全部離開入口（y−半徑 ≥ 60）才放下一波。
+  for(let i=D.ORB_WAVE_SIZE;i<reward.drops.length;i+=D.ORB_WAVE_SIZE){
     const released=reward.drops[i].delayMs;
-    for(const prior of reward.drops.slice(i-7,i)){
+    for(const prior of reward.drops.slice(i-D.ORB_WAVE_SIZE,i)){
       if(prior.delayMs+prior.durationMs<=released)continue;
       const point=prior.points.findLast(p=>prior.delayMs+p.t<=released);
-      assert(point && point.y-36>=275-.1,'next wave must wait until entire prior wave clears third row');
+      assert(point && point.y-36>=60-.1,'next wave must wait until entire prior wave clears the entrance');
     }
   }
   const credited = reward.catalog.reduce((sum,c)=>sum+c.count,0);
@@ -35,14 +41,14 @@ for (const shields of [9,10,11,12,13,14,15,16,17,18,56]) {
   for(const drop of [...reward.drops].sort((a,b)=>a.delayMs+a.durationMs-b.delayMs-b.durationMs||a.index-b.index)){
     if(!drop.ownerId){assert.equal(drop.reward,undefined,'misses have no visible credit');continue;}
     const previous=receipts.get(drop.ownerId)||0;
-    assert.equal(drop.reward.count,previous+1,'server supplies exact per-catch visible balance in landing order');
+    assert.equal(drop.reward.count,previous+(drop.weight??1),'server supplies exact per-catch visible balance in landing order');
     receipts.set(drop.ownerId,drop.reward.count);
   }
   if(shields===17){
     const frames = new Map();
     for(const drop of reward.drops)for(const point of drop.points){
       if(point.y>=650)continue;
-      const time=Math.round((drop.delayMs+point.t)/(1000/120*1.6));
+      const time=Math.round((drop.delayMs+point.t)/(1000/120*D.DROP_TIME_SCALE)); // 與物理同一時鐘（舊版寫死 1.6 倍是過時的慢放倍率）
       const frame=frames.get(time)??[];
       for(const other of frame)assert(Math.hypot(point.x-other.x,point.y-other.y)>=71.8,'256-ball simulation must keep sphere bodies separated');
       frame.push(point);frames.set(time,frame);

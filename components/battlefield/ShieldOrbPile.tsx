@@ -1,13 +1,17 @@
 'use client';
 /**
  * 法珠堆（柏青哥式累積）：每格法寶上方一小堆寶珠，數量＝該格法寶件數（伺服端 catalog.count）。
- * 單一 <canvas>、絕對定位、pointer-events:none，不佔版面、不改寶珠盤尺寸；放在卡圖下緣、血條與氣條上方（不遮生命／能量條）。
+ * 單一 <canvas>、絕對定位、pointer-events:none，不佔版面、不改寶珠盤尺寸。
+ * 位置（2026-11-30 #12 修正）：放在隊伍列上方原本就保留的 44px 空帶最上面 20px（卡片正上方、能量珠按鈕上方），
+ * 不再蓋住卡圖下緣；沒有空帶的版面（單卡隊伍）才退回卡片上緣外側。
+ * 手機搖晃（#13）：整堆依 useShakeSway 位移小幅晃動（上排晃得多、下排少），夾在畫布內，不改件數。
  * - 依格寬算出不重疊的六角排列容量（珠徑 ≥ 9 CSS px、間隙 ≥ 1px）；超過容量只畫滿堆，另標精確「×N」（14px）。
  * - 件數增加時新珠從上方落下並回彈（約 0.5 秒），其餘時間不跑 rAF；分頁隱藏時直接跳到結果；
  *   prefers-reduced-motion：靜態堆＋數字。依 devicePixelRatio 繪製，邊緣清晰。
  * 純畫面：不改任何遊戲數字。
  */
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useShakeSway } from './useShakeSway';
 
 export const PILE_ORB_PX = 9;
 export const PILE_GAP_PX = 1.5;
@@ -50,6 +54,28 @@ export default function ShieldOrbPile({ counts, colors, slots }: { counts: reado
   const anim = useRef<{ start: number; from: number[] } | null>(null);
   const frame = useRef(0);
   const key = counts.join(',') + '|' + colors.join(',');
+  const sway = useRef({ x: 0, y: 0 });
+  const redraw = useRef<(() => void) | null>(null);
+  const [place, setPlace] = useState<{ top: number } | null>(null);
+  // 量隊伍列：有上方空帶（padding-top ≥ 40px）就放在空帶最上面；量測只在尺寸改變時做。
+  useEffect(() => {
+    const el = canvas.current; if (!el) return;
+    const inv = el.parentElement, team = inv?.parentElement?.querySelector('[data-testid="match3-ally"]')?.parentElement as HTMLElement | null | undefined;
+    if (!inv || !team) return;
+    const measure = () => {
+      const pad = parseFloat(getComputedStyle(team).paddingTop) || 0;
+      if (pad < 40) { setPlace(null); return; }
+      const top = team.getBoundingClientRect().top - inv.getBoundingClientRect().top;
+      setPlace(p => (p && Math.abs(p.top - top) < 0.5 ? p : { top }));
+    };
+    measure(); const ro = new ResizeObserver(measure); ro.observe(team); ro.observe(inv);
+    return () => ro.disconnect();
+  }, []);
+  useShakeSway(s => {
+    sway.current = { x: s.x, y: s.y };
+    const el = canvas.current; if (el) el.dataset.sway = `${s.x.toFixed(2)},${s.y.toFixed(2)}`;
+    if (!anim.current) redraw.current?.();
+  });
   useEffect(() => {
     const el = canvas.current; if (!el) return;
     const ctx = el.getContext('2d'); if (!ctx) return;
@@ -78,7 +104,11 @@ export default function ShieldOrbPile({ counts, colors, slots }: { counts: reado
             y = -PILE_ORB_PX + (p.y + PILE_ORB_PX) * fall;
             if (local === 0) continue;
           }
-          const x = box.left + p.x, r = PILE_ORB_PX / 2;
+          // 搖晃：上排位移 100%、下排 45%，並保證整顆珠留在畫布內。
+          const lift = 0.45 + 0.55 * Math.min(1, (PILE_HEIGHT_PX - p.y) / PILE_HEIGHT_PX * 1.6);
+          const r = PILE_ORB_PX / 2;
+          const x = Math.max(box.left + r, Math.min(box.left + slotW - r, box.left + p.x + sway.current.x * lift));
+          y = Math.max(r, Math.min(h - r, y + sway.current.y * lift));
           const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.15, x, y, r);
           g.addColorStop(0, '#fff3d6'); g.addColorStop(0.35, color); g.addColorStop(1, '#2a2233');
           ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
@@ -95,6 +125,7 @@ export default function ShieldOrbPile({ counts, colors, slots }: { counts: reado
       if (busy && !document.hidden) frame.current = requestAnimationFrame(draw);
       else { anim.current = null; shown.current = [...counts]; }
     };
+    redraw.current = () => { cancelAnimationFrame(frame.current); frame.current = requestAnimationFrame(draw); };
     cancelAnimationFrame(frame.current);
     const grew = counts.some((c, i) => c > (prev[i] ?? 0));
     anim.current = grew && !reduce && !document.hidden && shown.current.length ? { start: performance.now(), from: prev } : null;
@@ -105,5 +136,6 @@ export default function ShieldOrbPile({ counts, colors, slots }: { counts: reado
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return <canvas ref={canvas} data-testid="shield-orb-pile" data-counts={counts.join(',')} aria-hidden="true"
-    style={{ position: 'absolute', left: 0, right: 0, bottom: 'calc(100% + 17px)', width: '100%', height: PILE_HEIGHT_PX, pointerEvents: 'none', zIndex: 2 }} />;
+    data-place={place ? 'band' : 'edge'}
+    style={{ position: 'absolute', left: 0, right: 0, ...(place ? { top: place.top } : { bottom: 'calc(100% + 17px)' }), width: '100%', height: PILE_HEIGHT_PX, pointerEvents: 'none', zIndex: 2 }} />;
 }

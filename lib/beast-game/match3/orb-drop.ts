@@ -8,21 +8,28 @@ export interface OrbDrop {
   reward?: { element: BeastElement; variant: number; count: number };
   index: number; element: BeastElement; source?: {r:number;c:number}; delayMs: number; points: DropPoint[];
   impacts: number[]; pairImpacts?: number[]; ownerId: string | null; slot: number | null; durationMs: number;
+  /** 這顆模擬珠代表幾顆真實掉珠（只在總數超過模擬樣本 ORB_DROP_SAMPLE 時出現；省略＝1）。 */
+  weight?: number;
 }
 export const DROP_FIELD = {
   width: 1000, height: 650, radius: 36,
-  // 柏青哥釘陣（鎖死規則：每顆珠子一定撞到釘子，不准直線掉下去，見 tests/beast-match3-orb-drop.test.cjs）：
-  // 1) 所有釘子的 x 座標，相鄰間距一律 ≤ 96（小於珠子能擠過去的 98），整個場地沒有任何一條垂直的縫。
-  // 2) 奇偶排錯開半格（柏青哥交錯排法）；第一排（y=90）的釘子在五張神獸卡中心 100、300、500、700、900 的正下方（誤差 ≤ 16）。
-  // 3) 最左右各有貼牆釘（x=6／40、960／994；偶數排的 40／960 刻意往內收，把牆邊斜擦釘子滑下的窄道封掉），最下排（y=480）精準對準每道卡片分隔尖端（x=200、400、600、800）的正上方，把珠子導向兩側的卡口。
+  /** 釘子的物理半徑（珠心與釘心距離 < radius + pegRadius 即碰撞）。 */
+  pegRadius: 15,
+  // 柏青哥釘陣（2026-11-30 業主 #12：改成固定節距的規則格子，鎖死規則見 tests/beast-match3-orb-drop.test.cjs）：
+  // 1) 七排、排距固定 65（y=90…480）；同排節距固定 200，奇偶排錯開半格 100（正三角交錯格）。
+  // 2) 「卡縫排」（y=90／220／350／480）x=200、400、600、800：正對卡片分隔尖端；兩端貼牆導軌釘 x=15／985
+  //    （格點 0／1000 往內收 15，封住貼牆直線滑落的窄道，實測最長貼釘滑落 166 < 180）；
+  //    「卡心排」（y=155／285／415）x=100、300、500、700、900：正對五張神獸卡中心（五個出發點正下方）。
+  // 3) 釘子物理半徑 15：相鄰 x 投影間距 100 < 2×(36+15)=102，整個場地沒有可直落的垂直縫；最下排（y=480）
+  //    與上面各排同一格線，正對 200／400／600／800 的分隔尖端，把珠子分流到兩側卡口。
   pegs: [
-    { x:6,y:90 },{ x:116,y:90 },{ x:308,y:90 },{ x:500,y:90 },{ x:692,y:90 },{ x:884,y:90 },{ x:994,y:90 },
-    { x:40,y:155 },{ x:212,y:155 },{ x:404,y:155 },{ x:596,y:155 },{ x:788,y:155 },{ x:960,y:155 },
-    { x:6,y:220 },{ x:116,y:220 },{ x:308,y:220 },{ x:500,y:220 },{ x:692,y:220 },{ x:884,y:220 },{ x:994,y:220 },
-    { x:40,y:285 },{ x:212,y:285 },{ x:404,y:285 },{ x:596,y:285 },{ x:788,y:285 },{ x:960,y:285 },
-    { x:6,y:350 },{ x:116,y:350 },{ x:308,y:350 },{ x:500,y:350 },{ x:692,y:350 },{ x:884,y:350 },{ x:994,y:350 },
-    { x:40,y:415 },{ x:212,y:415 },{ x:404,y:415 },{ x:596,y:415 },{ x:788,y:415 },{ x:960,y:415 },
-    { x:40,y:480 },{ x:200,y:480 },{ x:400,y:480 },{ x:600,y:480 },{ x:800,y:480 },{ x:960,y:480 },
+    { x:15,y:90 },{ x:200,y:90 },{ x:400,y:90 },{ x:600,y:90 },{ x:800,y:90 },{ x:985,y:90 },
+    { x:100,y:155 },{ x:300,y:155 },{ x:500,y:155 },{ x:700,y:155 },{ x:900,y:155 },
+    { x:15,y:220 },{ x:200,y:220 },{ x:400,y:220 },{ x:600,y:220 },{ x:800,y:220 },{ x:985,y:220 },
+    { x:100,y:285 },{ x:300,y:285 },{ x:500,y:285 },{ x:700,y:285 },{ x:900,y:285 },
+    { x:15,y:350 },{ x:200,y:350 },{ x:400,y:350 },{ x:600,y:350 },{ x:800,y:350 },{ x:985,y:350 },
+    { x:100,y:415 },{ x:300,y:415 },{ x:500,y:415 },{ x:700,y:415 },{ x:900,y:415 },
+    { x:15,y:480 },{ x:200,y:480 },{ x:400,y:480 },{ x:600,y:480 },{ x:800,y:480 },{ x:985,y:480 },
   ],
 } as const;
 
@@ -39,13 +46,57 @@ export const DROP_LEAD_MS = Math.round(DROP_LEAD_STEPS * 1000 / 120 * DROP_TIME_
 /** 單顆珠子的物理時限（步，120 步 = 1 秒）：放寬到 900 步，讓偶爾被別顆珠子擠慢的珠子也能落到底。 */
 export const DROP_MAX_STEPS = 900;
 export const DROP_MAX_MS = Math.round((DROP_MAX_STEPS + DROP_LEAD_STEPS) * 1000 / 120 * DROP_TIME_SCALE);
-export const MAX_ORB_DROPS = 256;
+/**
+ * 物理模擬／畫面最多跑這麼多顆「樣本珠」（2026-11-30 業主定案：掉珠嚴格倍增、不再封頂 256）。
+ * 真實掉珠總數 = shieldOrbCount(N)；超過樣本時每顆樣本珠帶整數權重 orbDropWeight()，總和恰等於真實總數。
+ */
+export const ORB_DROP_SAMPLE = 256;
+/** 盾牌連線最長 56：棋盤 7 欄 × 8 列 = 56 格，連線不得重複經過同一格。 */
+export const MAX_SHIELD_PATH = 56;
 export const ORB_WAVE_SIZE = 30;
 /** 同一批相鄰兩顆珠子的放行間隔（步，120 步 = 1 秒）。 */
 export const DROP_SPAWN_GAP = 12;
+/** 嚴格倍增：N<9 不掉珠；N≥9 掉 2^(N−9) 顆（17→256、18→512 … 56→2^47，仍 < Number.MAX_SAFE_INTEGER）。 */
 export function shieldOrbCount(shields: number): number {
-  if (!Number.isInteger(shields) || shields < 0 || shields > 56) throw new Error('盾牌數量無效');
-  return shields < 9 ? 0 : 2 ** Math.min(shields - 9, 8);
+  if (!Number.isInteger(shields) || shields < 0 || shields > MAX_SHIELD_PATH) throw new Error('盾牌數量無效');
+  return shields < 9 ? 0 : 2 ** (shields - 9);
+}
+/** 樣本珠數：真實總數與 ORB_DROP_SAMPLE 取小。 */
+export function orbDropSampleSize(total: number): number {
+  if (!Number.isSafeInteger(total) || total < 0) throw new Error('法珠掉落數量無效');
+  return Math.min(total, ORB_DROP_SAMPLE);
+}
+/** 第 index 顆樣本珠的權重：floor(total/s)，前 total mod s 顆再 +1；總和恰為 total（決定性，前後端共用）。 */
+export function orbDropWeight(total: number, index: number): number {
+  const s = orbDropSampleSize(total);
+  if (!Number.isInteger(index) || index < 0 || index >= s) throw new Error('法珠樣本序號無效');
+  return Math.floor(total / s) + (index < total % s ? 1 : 0);
+}
+/** 安全整數飽和加法：超過 Number.MAX_SAFE_INTEGER 一律停在上限（不丟例外、不出現 NaN／Infinity）。 */
+export function saturatingAdd(a: number, b: number): { value: number; saturated: boolean } {
+  const x = Number.isSafeInteger(a) && a > 0 ? a : 0, y = Number.isSafeInteger(b) && b > 0 ? b : 0;
+  return x > Number.MAX_SAFE_INTEGER - y ? { value: Number.MAX_SAFE_INTEGER, saturated: true } : { value: x + y, saturated: false };
+}
+export interface DropTally {
+  /** 真實掉珠總數（= shieldOrbCount(N)）。 */ total: number;
+  /** 實際模擬／播放的樣本珠數。 */ sampled: number;
+  /** 每個存活神獸格接到的真實顆數（依 slot 排序）。 */ perSlot: { slot: number; ownerId: string; count: number }[];
+  /** 沒落進任何存活卡口（落在卡口外、空位／倒下的格、或物理逾時）的真實顆數。 */ missed: number;
+}
+/** 由伺服器樣本珠結果算各格真實顆數；前端計分板只讀這個結果（或同一函式），不自己猜。 */
+export function tallyOrbDrops(total: number, drops: readonly Pick<OrbDrop, 'index' | 'ownerId' | 'slot'>[], catches: readonly DropCatch[]): DropTally {
+  const sampled = orbDropSampleSize(total);
+  if (drops.length !== sampled) throw new Error('法珠樣本數量不符');
+  const perSlot = new Map<number, { slot: number; ownerId: string; count: number }>();
+  for (const c of catches) perSlot.set(c.slot, { slot: c.slot, ownerId: c.ownerId, count: 0 });
+  let missed = 0;
+  for (const d of drops) {
+    const w = orbDropWeight(total, d.index), row = d.ownerId !== null && d.slot !== null ? perSlot.get(d.slot) : undefined;
+    if (row && row.ownerId === d.ownerId) row.count += w; else missed += w;
+  }
+  const rows = [...perSlot.values()].sort((a, b) => a.slot - b.slot);
+  if (rows.reduce((n, r) => n + r.count, missed) !== total) throw new Error('法珠計數不一致');
+  return { total, sampled, perSlot: rows, missed };
 }
 
 /** Existing neighbouring card edges act as physical dividers, not reward reassignment. */
@@ -75,7 +126,7 @@ export function dropCatches(team: readonly { id: string; hp: number }[], singleW
 export function simulateOrbDrops(input: {
   count: number; element: BeastElement; seed: number; launchX: number; catches: readonly DropCatch[]; sources?: readonly {r:number;c:number;element:BeastElement;x:number}[];
 }): OrbDrop[] {
-  if (!Number.isInteger(input.count) || input.count < 1 || input.count > MAX_ORB_DROPS || !Number.isFinite(input.launchX)) throw new Error('法珠掉落數量或起點無效');
+  if (!Number.isInteger(input.count) || input.count < 1 || input.count > ORB_DROP_SAMPLE || !Number.isFinite(input.launchX)) throw new Error('法珠掉落數量或起點無效');
   const dividers=dropDividers(input.catches), rng=seededRng(input.seed), dt=1/120, radius=DROP_FIELD.radius, scale=DROP_TIME_SCALE;
   type Ball={index:number;x:number;y:number;vx:number;vy:number;born:number;finished:boolean;points:DropPoint[];impacts:number[];pairImpacts:number[]};
   const balls:Ball[]=[], output:OrbDrop[]=[];
@@ -86,7 +137,7 @@ export function simulateOrbDrops(input: {
     if(b.x<radius||b.x>1000-radius){b.x=Math.max(radius,Math.min(1000-radius,b.x));b.vx*=-.62;b.vx+=(b.x<=radius?1:-1)*WALL_KICK;impact(b,step);}
     if(b.y<-DROP_RISE){b.y=-DROP_RISE;if(b.vy<0)b.vy*=-.62;}
     for(const peg of DROP_FIELD.pegs){
-      const dx=b.x-peg.x,dy=b.y-peg.y,d=Math.hypot(dx,dy),contact=radius+13;
+      const dx=b.x-peg.x,dy=b.y-peg.y,d=Math.hypot(dx,dy),contact=radius+DROP_FIELD.pegRadius;
       if(d>=contact)continue;
       const nx=d>.001?dx/d:0,ny=d>.001?dy/d:-1;
       b.x=peg.x+nx*contact;b.y=peg.y+ny*contact;
@@ -146,4 +197,13 @@ export function simulateOrbDrops(input: {
   }
   if(output.length!==input.count)throw new Error('法珠物理運算尚未完成');
   return output.sort((a,b)=>a.index-b.index);
+}
+
+/** 真實總數 → 決定性樣本模擬（最多 ORB_DROP_SAMPLE 顆）＋每顆權重＋各格精確顆數。伺服器唯一入口。 */
+export function planOrbDrops(input: Omit<Parameters<typeof simulateOrbDrops>[0], 'count'> & { total: number }): { drops: OrbDrop[]; tally: DropTally } {
+  const sampled = orbDropSampleSize(input.total);
+  if (sampled < 1) throw new Error('法珠掉落數量或起點無效');
+  const drops = simulateOrbDrops({ ...input, count: sampled, sources: input.sources?.slice(0, sampled) });
+  if (sampled < input.total) for (const d of drops) d.weight = orbDropWeight(input.total, d.index);
+  return { drops, tally: tallyOrbDrops(input.total, drops, input.catches) };
 }

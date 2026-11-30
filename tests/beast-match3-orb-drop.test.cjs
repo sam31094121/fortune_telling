@@ -120,11 +120,11 @@ for(const d of aidedBirth.treasure.drops)assert.equal(d.element,aidedBirth.res.b
 
 // ===== 柏青哥釘陣鎖死規則（業主定案：每顆珠子一定撞到釘子，禁止直線掉下去，禁止重疊或穿越）=====
 {
-  const R=D.DROP_FIELD.radius,CONTACT=R+13,pegs=D.DROP_FIELD.pegs;
-  // 1) 沒有任何一條垂直的縫：釘子 x 座標（含牆邊）相鄰間距必須小於珠子能擠過去的距離（2×CONTACT=98）
+  const R=D.DROP_FIELD.radius,CONTACT=R+D.DROP_FIELD.pegRadius,pegs=D.DROP_FIELD.pegs; // 2026-11-30 規則格子：釘子物理半徑 15
+  // 1) 沒有任何一條垂直的縫：釘子 x 座標（含牆邊）相鄰間距必須小於珠子能擠過去的距離（2×CONTACT=102）
   const xs=[...new Set(pegs.map(p=>p.x))].sort((a,b)=>a-b);
-  assert(xs[0]<=CONTACT-R+13&&xs.at(-1)>=1000-(CONTACT-R+13),'牆邊有貼牆釘');
-  for(let i=1;i<xs.length;i++)assert(xs[i]-xs[i-1]<2*CONTACT,'垂直縫：x '+xs[i-1]+'→'+xs[i]+' 間距必須小於 98');
+  assert(xs[0]<=CONTACT-R&&xs.at(-1)>=1000-(CONTACT-R),'牆邊有貼牆釘');
+  for(let i=1;i<xs.length;i++)assert(xs[i]-xs[i-1]<2*CONTACT,'垂直縫：x '+xs[i-1]+'→'+xs[i]+' 間距必須小於 '+2*CONTACT);
   assert(xs[0]-R<CONTACT&&1000-R-xs.at(-1)<CONTACT,'左右牆邊不留可直落的縫');
   // 2) 釘子彼此不重疊（同排間距不得小於珠子過不去又卡得住的 98，以免夾住珠子）
   for(let i=0;i<pegs.length;i++)for(let j=i+1;j<pegs.length;j++){const d=Math.hypot(pegs[i].x-pegs[j].x,pegs[i].y-pegs[j].y);assert(d>=26,'兩根釘子重疊');}
@@ -179,15 +179,17 @@ for(const d of aidedBirth.treasure.drops)assert.equal(d.element,aidedBirth.res.b
   ys.slice(1).forEach((y,i)=>assert.equal(y-ys[i],65,'排距必須固定 65'));
   const bottom=pegs.filter(p=>p.y===ys.at(-1)).map(p=>p.x);
   for(const tip of [200,400,600,800])assert(bottom.includes(tip),'最下排必須正對分隔尖端 x='+tip);
-  for(const y of ys){const xs=pegs.filter(p=>p.y===y&&p.x>100&&p.x<900).map(p=>p.x).sort((a,b)=>a-b);
-    if(y===ys.at(-1))continue;
-    xs.slice(1).forEach((x,i)=>assert.equal(x-xs[i],192,'內部間距必須固定 192（y='+y+'）'));}
-  console.log('PASS 釘子位置規則：45 根左右鏡像、排距 65、內部間距 192、最下排對準分隔尖端');
+  // 2026-11-30 規則格子（業主 #12）：同排節距固定 200；奇偶排錯開 100；卡心排正對五張卡中心、卡縫排（含最下排）正對分隔尖端與兩側牆。
+  //  卡縫排兩端是貼牆導軌釘（x=15／985，格點 0／1000 往內收 15，封住貼牆滑落的窄道），其餘一律在格點上。
+  ys.forEach((y,k)=>{const xs=pegs.filter(p=>p.y===y).map(p=>p.x).sort((a,b)=>a-b),inner=xs.filter(x=>x>=100&&x<=900);
+    inner.slice(1).forEach((x,i)=>assert.equal(x-inner[i],200,'同排節距必須固定 200（y='+y+'）'));
+    assert.deepEqual(xs,k%2?[100,300,500,700,900]:[15,200,400,600,800,985],'奇偶排錯開半格（y='+y+'）');});
+  console.log('PASS 釘子位置規則：39 根規則格子、左右鏡像、排距 65、同排節距 200、錯開 100、最下排對準分隔尖端');
 }
 {
   // 客戶情境：17 顆盾牌連線 → 後端算出 256 顆落珠（五個出發點），每一顆都要撞釘、落到底、不重疊
   const path17=[...[0,1,2,3,4,5,6].map(c=>({r:7,c})),...[6,5,4,3,2,1,0].map(c=>({r:6,c})),{r:5,c:0},{r:5,c:1},{r:5,c:2}];
-  const pegs=D.DROP_FIELD.pegs,CONTACT=D.DROP_FIELD.radius+13;
+  const pegs=D.DROP_FIELD.pegs,CONTACT=D.DROP_FIELD.radius+D.DROP_FIELD.pegRadius;
   for(const seed of [1004,7,99]){
     const board=M.generateBoard(M.seededRng(15),8,7,true),magic=M.emptyMagic(board);
     path17.forEach(p=>{board[p.r][p.c]='SPACE';magic[p.r][p.c]=7;});

@@ -1,0 +1,7 @@
+.badge{position:absolute;z-index:30;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;font-size:14px;line-height:18px;font-weight:800;padding:1px 7px;border-radius:9px;color:#ffe3a1;background:#15111cee;border:1px solid #c9a24f;box-shadow:0 1px 4px #0009;font-variant-numeric:tabular-nums}
+.badge[data-below]{transform:translate(-50%,0)}
+.board{position:absolute;z-index:14;height:26px;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none;font-size:14px;line-height:18px;font-weight:700;color:#e9dcc0;white-space:nowrap}
+.cell{display:inline-flex;align-items:baseline;gap:3px;padding:3px 9px;border-radius:9px;background:#120f18d9;border:1px solid #8a6a3a99;font-variant-numeric:tabular-nums}
+.value{display:inline-block;min-width:1.2em;text-align:center;color:#ffe3a1;font-weight:900;animation:sbFlip .45s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 60%}
+@keyframes sbFlip{0%{transform:rotateX(85deg);color:#fff0c4;text-shadow:0 0 8px #d9a44a}60%{transform:rotateX(-8deg)}100%{transform:none;color:#ffe3a1;text-shadow:none}}
+@media (prefers-reduced-motion: reduce){.value{animation:none}}

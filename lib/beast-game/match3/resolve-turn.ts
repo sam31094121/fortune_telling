@@ -18,6 +18,7 @@ import { playableCards } from '../registry';
 import { orbOutcome } from './battle-outcome';
 import { comebackMultiplier, finishComeback, rescueStrike, COMEBACK_POLICY, type ComebackState } from './comeback';
 import { comebackBoard } from './comeback-board';
+import { saturatingAdd } from './orb-drop';
 export interface TurnUnit extends Match3Fighter { maxHp: number; energy: number; name: string; thumbnail: string }
 export interface TurnFoe extends Match3Foe { name: string; thumbnail: string }
 export interface TurnInput { /** 敗部復活（全滅復活）已用次數；只由伺服端寫入，保存在資料庫戰局或簽章憑據內。 */ revive?: import('./revive-state').ReviveState; singleCatchWidth?: number; comebackText?: string; comeback?: ComebackState; treasures?: TreasureBook; actionId?: string; treasureGuard?: number; action?: 'treasure' | 'energy' | 'link'; treasureVariant?: number; treasureElement?: import('../elements').BeastElement; /** 能量技／連結攻擊（card-attack.ts）：施放者、連線卡、沿用前端原 eventId。 */ attackerId?: string; linkIds?: string[]; eventId?: string; board: Board; magic: MagicGrid; path: Cell[]; team: TurnUnit[]; foes: TurnFoe[]; mode: Match3ModeId; wins: number; target: number; seed: number; move: number; chosen: LeadChoice; rule: SameElementRule; attackBoost: number }
@@ -95,7 +96,7 @@ export function resolveOrbTurn(input: TurnInput) {
     if (unit.hp <= 0 || !caughtIds.has(unit.id)) return unit;
     const actual = Math.max(0, unit.maxHp - unit.hp);
     if (actual) heals.push({ id: unit.id, source: unit.element, hpBefore: unit.hp, hpAfter: unit.maxHp, actual, reason: 'formation', chain: 1 });
-    return { ...unit, hp: unit.maxHp, energy: ENERGY_MAX, orbDropCharges: (unit.orbDropCharges ?? 0) + treasure.drops.filter(d=>d.ownerId===unit.id).length };
+    return { ...unit, hp: unit.maxHp, energy: ENERGY_MAX, orbDropCharges: treasure.drops.filter(d=>d.ownerId===unit.id).reduce((n,d)=>saturatingAdd(n,d.weight ?? 1).value, unit.orbDropCharges ?? 0) };
   });
   const helper=team.find(c=>c.hp>0);
   const assisted=res.valid && opening.state?.rescue && opening.state.strikesLeft>0 && helper && foes.some(c=>c.hp>0)
