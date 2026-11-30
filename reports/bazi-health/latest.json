@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-11-30T03:52:27.105Z",
-  "gitHead": "8bd677a",
+  "measuredAt": "2026-11-30T04:18:59.137Z",
+  "gitHead": "82a66f7",
   "passed": 16,
   "failed": 0,
   "hooksOk": false,
@@ -9,7 +9,7 @@
       "label": "排盤黃金測試",
       "script": "test:bazi",
       "ok": true,
-      "seconds": 2,
+      "seconds": 1,
       "summary": "BAZI GOLDEN TESTS — PASS 89 / FAIL 0"
     },
     {
@@ -37,21 +37,21 @@
       "label": "功能完整",
       "script": "test:bazi-feature-complete",
       "ok": true,
-      "seconds": 2,
+      "seconds": 1,
       "summary": "PASS: bazi feature complete — 限定測例的 10 項後端與顯示資料核對通過（非全輸入／真機驗收）"
     },
     {
       "label": "輸出可得性",
       "script": "test:bazi-output-availability",
       "ok": true,
-      "seconds": 3,
+      "seconds": 2,
       "summary": "PASS: full-card health remains blocked while requested calculations are missing"
     },
     {
       "label": "獨立審查（400 組）",
       "script": "test:bazi-independent-audit",
       "ok": true,
-      "seconds": 22,
+      "seconds": 21,
       "summary": "{\"charts\":400,\"failureKinds\":{}}"
     },
     {
@@ -66,7 +66,7 @@
       "script": "test:bazi-skill-file",
       "ok": true,
       "seconds": 1,
-      "summary": "bazi-skill-file: 36 checks passed"
+      "summary": "bazi-skill-file: 61 checks passed"
     },
     {
       "label": "其餘八字守門（7 支）",
@@ -93,7 +93,7 @@
       "label": "八字紫微交叉",
       "script": "test:bazi-ziwei-cross",
       "ok": true,
-      "seconds": 2,
+      "seconds": 1,
       "summary": "三核心交叉驗證（八字 → 紫微 → 易經）— PASS 111 / FAIL 0"
     },
     {
@@ -114,7 +114,7 @@
       "label": "五神守門",
       "script": "test:soul-match",
       "ok": true,
-      "seconds": 3,
+      "seconds": 2,
       "summary": "soul match — PASS 14"
     }
   ]

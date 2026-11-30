@@ -242,6 +242,14 @@ function traditionalHourToClock(branch: Branch): { hour: number; minute: number 
 
 // ==================== 主入口：createBaziCore ====================
 
+/** 國曆日期是否真的存在（含閏年）。 */
+function isRealSolarDate(y: number, m: number, d: number): boolean {
+  if (m < 1 || m > 12 || d < 1) return false;
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  return d <= days;
+}
+
 export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   const issues: string[] = [];
   const timePrecision = resolveTimePrecision(input);
@@ -251,6 +259,8 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   const dateMatch = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(input.birthDate.trim());
   if (!dateMatch) throw new Error('BAZI_INPUT_INVALID_DATE: birthDate 必須為 YYYY-M-D');
   const [y, m, d] = [Number(dateMatch[1]), Number(dateMatch[2]), Number(dateMatch[3])];
+  // 國曆日期必須真的存在（2023-02-30 不得被曆法套件悄悄順延成另一天排出命盤）；農曆在下方轉換時由套件擋下。
+  if ((input.calendarType ?? 'SOLAR') !== 'LUNAR' && !isRealSolarDate(y, m, d)) throw new Error(`BAZI_INPUT_INVALID_DATE: ${y}-${m}-${d} 不是存在的國曆日期`);
 
   let hour = 12; let minute = 0; // 僅 UNKNOWN_TIME 使用正午定位「日期」層級曆法，時柱不排
   if (timePrecision === 'EXACT_TIME') {
@@ -268,7 +278,9 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
     // 農曆輸入 → 轉國曆（lunar-typescript Lunar.fromYmdHms 閏月以負月表示）
     const lunarMonth = input.isLeapMonth ? -m : m;
     const { Lunar } = require('lunar-typescript');
-    const lunarObj = Lunar.fromYmdHms(y, lunarMonth, d, hour, minute, 0);
+    let lunarObj;
+    try { lunarObj = Lunar.fromYmdHms(y, lunarMonth, d, hour, minute, 0); }
+    catch (e) { throw new Error(`BAZI_INPUT_INVALID_DATE: 農曆 ${y}年${input.isLeapMonth ? '閏' : ''}${m}月${d}日 不存在（${e instanceof Error ? e.message : String(e)}）`); }
     solar = lunarObj.getSolar();
   } else {
     solar = Solar.fromYmdHms(y, m, d, hour, minute, 0);

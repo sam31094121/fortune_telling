@@ -62,4 +62,10 @@ ok(spec.status === 'NOT_COMPLETED', '未完成真實核對與手機實測前，�
 const specText = read(spec.file);
 for (const h of ['一、範圍','二、執行流程','三、排盤核心','四、專業引擎','五、結果結構','六、資料與隔離','七、真實驗證','八、Golden Test','九、遷移','十、手機驗收','十一、品質門檻']) ok(specText.includes('## ' + h), '工程公式缺章節：' + h);
 ok(/先算準 → 再核對 → 再解盤 → 再說故事/.test(specText), '工程公式最終指令不得遺失');
+// 6. 不存在的日期必須明確報錯，不得悄悄排盤
+const { createBaziCore: coreForDates } = jiti(path.join(root, 'lib/bazi/engine.ts'));
+const bad = (input) => { try { coreForDates({ gender: 'male', birthTimeKnown: true, birthTime: '10:00', ...input }); return false; } catch (e) { return /^BAZI_INPUT_INVALID_DATE/.test(e.message); } };
+for (const d of ['2023-02-30', '2023-02-29', '2023-04-31', '1900-02-29', '2024-13-01', '2024-00-10', '2024-05-00']) ok(bad({ birthDate: d }), '不存在的國曆日期必須報 BAZI_INPUT_INVALID_DATE：' + d);
+ok(bad({ birthDate: '2023-06-30', calendarType: 'LUNAR' }), '不存在的農曆日期必須報 BAZI_INPUT_INVALID_DATE');
+for (const d of ['2024-02-29', '2000-02-29', '2023-12-31']) ok(!bad({ birthDate: d }), '存在的日期不得被誤擋：' + d);
 console.log(`bazi-skill-file: ${checks} checks passed`);
