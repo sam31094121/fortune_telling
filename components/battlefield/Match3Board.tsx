@@ -5,6 +5,10 @@ import { ElementTreasureOrb as SharedEnergyOrb } from '@/components/bazi/custome
 import { getProductOrbFromBrand } from '@/lib/five-element-orb-map';
 import type { resolveOrbTurn } from '@/lib/beast-game/match3/resolve-turn';
 import OrbTreasures, { TreasureAnimation, type TreasureFlight } from './OrbTreasures';
+import { ReviveBanner, ReviveCardFx, ReviveChip, type RevivePhase } from './Match3Revive';
+import reviveStyles from './Match3Revive.module.css';
+import type { ReviveEvent } from '@/lib/beast-game/match3/revive';
+import { REVIVE_CAP, reviveLeft } from '@/lib/beast-game/match3/revive-state';
 import { isKeluWeapon, advanceKeluCombo, emptyKeluCombo } from '@/lib/beast-game/match3/kelu-combo';
 import { canAcceptTreasurePress, decrementTreasureCatalog, upsertTreasureFlight, removeTreasureFlight, deathWarmTargets } from '@/lib/beast-game/match3/treasure-rapid-fire';
 import OrbDropAnimation from './OrbDropAnimation';
@@ -520,7 +524,18 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const guardianFxKey = useRef(0);
   const [guardActive, setGuardActive] = useState(false);
   const [log, setLog] = useState(cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊');
-  const [busy, setBusy] = useState(false);
+  const [busyState, setBusy] = useState(false);
+  // 敗部復活：伺服端回傳 revive 後先顯示倒下、延遲後復甦；整段期間鎖住所有輸入（併入 busy），避免重送或誤觸。
+  const [revivePlay, setRevivePlay] = useState<{ ev: ReviveEvent; phase: RevivePhase; key: number; since: number } | null>(null);
+  const [reviveLeftN, setReviveLeftN] = useState(() => reviveLeft(init.resumeInput?.revive));
+  const reviveKey = useRef(0);
+  // 版面保持：復活期間與復活後到「最後一位大卡」等版面重新量好為止，沿用全滅前一刻的版面（避免一閃位移）。
+  const [reviveHold, setReviveHold] = useState(false);
+  // 法寶命中震動：只震敵方列（不是拖曳區），≤220ms、≤3px／1.5%；拖曳中或減少動態時不震。
+  const [hitShake, setHitShake] = useState(0);
+  const draggingNow = useRef(false);
+  draggingNow.current = dragging;
+  const busy = busyState || !!revivePlay;
   const [awaitingTurn, setAwaitingTurn] = useState(false);
   const [submittedPath, setSubmittedPath] = useState<Cell[]>([]);
   const [lastHealing, setLastHealing] = useState<{id:string;actual:number}[]>([]);
@@ -626,8 +641,12 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   }, []);
 
   const [confirmedOutcome, setConfirmedOutcome] = useState<OrbOutcome>(init.outcome ?? null);
-  const requireOutcome = (result: { outcome?: OrbOutcome; team?: readonly {hp:number}[]; counter?: {team: readonly {hp:number}[]} }) => {
+  const requireOutcome = (result: { outcome?: OrbOutcome; team?: readonly {hp:number}[]; counter?: {team: readonly {hp:number}[]}; revive?: ReviveEvent }) => {
     if (cfg.id === 'hard45' && ![null, 'win', 'lose', 'unavailable'].includes(result.outcome!)) throw new Error('尚未取得後端勝負確認');
+    if (cfg.id === 'hard45' && result.revive && result.outcome === null && Array.isArray(result.revive.members) && result.revive.members.length) {
+      const ev = result.revive;
+      setRevivePlay({ ev, phase: 'pending', key: ++reviveKey.current, since: performance.now() }); setReviveHold(true);
+    }
     if (result.outcome === 'lose') {
       const life = result.counter?.team ?? result.team;
       if (!life?.length || life.some(unit => !Number.isFinite(unit.hp) || unit.hp !== 0)) throw new Error('後端生命與勝負不一致，暫時無法確認');
@@ -635,6 +654,39 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   };
   const lossMismatch = confirmedOutcome === 'lose' && (!team.length || team.some(unit => !Number.isFinite(unit.hp) || unit.hp !== 0));
   const over = cfg.id === 'hard45' ? (confirmedOutcome === 'unavailable' || lossMismatch ? null : confirmedOutcome) : foes.every(f => f.hp <= 0) ? 'win' : team.every(u => u.hp <= 0) ? 'lose' : null;
+  // 敗部復活演出：等本手的反擊動畫播完（busyState 落下、我方全員顯示為 0）→ 倒下＋集氣（各法寶自己的延遲）→ 套用伺服端復活結果 → 復甦光效。
+  // 只套用伺服端給的數字（hp／能量／敵方蓄力與護盾／減傷／攻擊加成），畫面不自己算。保底 6 秒，避免畫面狀態不同步時卡住。
+  useEffect(() => {
+    if (!revivePlay || revivePlay.phase !== 'pending') return;
+    const shown = team.length > 0 && revivePlay.ev.members.every(m => (team.find(u => u.id === m.id)?.hp ?? 0) === 0);
+    const waited = performance.now() - revivePlay.since;
+    if (!busyState && shown) { setRevivePlay(p => p && p.key === revivePlay.key ? { ...p, phase: 'down' } : p); cue('guard'); return; }
+    const t = window.setTimeout(() => setRevivePlay(p => p && p.key === revivePlay.key && p.phase === 'pending' ? { ...p, phase: 'down' } : p), Math.max(0, 6000 - waited));
+    return () => window.clearTimeout(t);
+  }, [revivePlay, busyState, team, cue]);
+  useEffect(() => {
+    if (!revivePlay || revivePlay.phase === 'pending') return;
+    const { ev, key } = revivePlay;
+    if (revivePlay.phase === 'down') {
+      const t = window.setTimeout(() => {
+        const byId = new Map(ev.team.map(u => [u.id, u]));
+        const foeById = new Map(ev.foes.map(f => [f.id, f]));
+        const revived = new Set(ev.members.map(m => m.id));
+        setTeam(cur => cur.map(u => { const m = byId.get(u.id); return m && revived.has(u.id) ? { ...u, hp: m.hp, energy: m.energy } : u; }));
+        setFoes(cur => cur.map(f => { const m = foeById.get(f.id); return m ? { ...f, attackEnergy: m.attackEnergy, skillRuntime: m.skillRuntime } : f; }));
+        setTreasureGuard(ev.treasureGuard); setAttackBoost(ev.attackBoost); setReviveLeftN(ev.left);
+        setTreasures(cur => cur.map(x => revived.has(x.ownerId) ? { ...x, available: true } : x));
+        setLog(`敗部復活：${ev.members.map(m => `${team.find(u => u.id === m.id)?.name ?? ''}以${m.weapon}（${m.func}）回復 ${m.hpAfter} 生命`).join('；')}。剩餘 ${ev.left} 次。`);
+        cue('fusion');
+        setRevivePlay(p => p && p.key === key ? { ...p, phase: 'rise' } : p);
+      }, ev.delayMs);
+      return () => window.clearTimeout(t);
+    }
+    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const t = window.setTimeout(() => setRevivePlay(p => p && p.key === key ? null : p), reduce ? 400 : 1000);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [revivePlay?.key, revivePlay?.phase]);
   const [lossPresentationReady, setLossPresentationReady] = useState(false);
   useEffect(() => {
     setLossPresentationReady(false);
@@ -962,11 +1014,18 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   // 不因 !over 讓我方放大卡縮回一排、敵方大卡退回小卡或從列中消失（版面位移 ≤2px）。
   const liveLayout = useRef<HeldBattleLayout>({ guardianDuel: false, lastFoe: false, lastAlly: false, lastAllyId: null, foeIds: [] });
   const heldLayout = useRef<HeldBattleLayout | null>(null);
-  if (!over) {
+  if (!over && !reviveHold) {
     heldLayout.current = null;
     liveLayout.current = { guardianDuel: guardianDuelLive, lastFoe: lastFoeBig, lastAlly: lastAllyLive, lastAllyId: lastAllyLive ? team.find(u => u.hp > 0)?.id ?? null : null, foeIds: foes.filter(f => !(f.hp <= 0 && retiredFoes.has(f.id))).map(f => f.id) };
   } else heldLayout.current ??= liveLayout.current;
-  const held = over ? heldLayout.current : null;
+  const held = over || reviveHold ? heldLayout.current : null;
+  const liveMatchesHeld = !!heldLayout.current && heldLayout.current.lastAlly === lastAllyLive && heldLayout.current.guardianDuel === guardianDuelLive && heldLayout.current.lastFoe === lastFoeBig;
+  useEffect(() => {
+    if (!reviveHold || revivePlay) return;
+    if (liveMatchesHeld) { setReviveHold(false); return; }
+    const t = window.setTimeout(() => setReviveHold(false), 4000);
+    return () => window.clearTimeout(t);
+  }, [reviveHold, revivePlay, liveMatchesHeld]);
   const guardianDuel = held ? held.guardianDuel : guardianDuelLive;
   const lastFoeShown = held ? held.lastFoe : lastFoeBig;
   const bigFoe = guardianDuel || lastFoeShown;
@@ -1013,7 +1072,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     audio.current?.stop();
     if (treasurePractice) { window.location.reload(); return; }
     if (campaignEnabled) { if (!campaignAwaiting) onCampaignContinue?.(); return; }
-    setConfirmedOutcome(null);
+    setConfirmedOutcome(null); setRevivePlay(null); setReviveHold(false); setReviveLeftN(REVIVE_CAP);
     setFalling(new Map()); setFlash(new Set()); setDrop(new Set()); setEmptyCells(new Set()); setRewards(new Set());
     setKnockouts([]); setDeathHold(new Set()); setDeathPending(new Set()); setResultHoldExpired(false); setWarmFreeze(null); setWarmResume(true); warmHeld.current = null; deathDelay.current.clear();
     fireGen.current += 1; turnRequest.current?.abort(); turnRequest.current = null; boardTurn.current = false;
@@ -1169,6 +1228,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         const clearDelay = timing ? Math.max(0, timing.clearAt - elapsed) : 1900;
         later(() => {
           if (gen !== fireGen.current) return;
+          if (!draggingNow.current) setHitShake(n => n + 1);
           queueKnockouts(liveFoes, result.foes, actionId, 'server-treasure', 0); setTeam(result.team); setFoes(result.foes); setConfirmedOutcome(result.outcome); setTreasureGuard(result.guardScale); setLastDmg(result.effect.damage); setTotalDmg(d=>d===null?null:d+result.effect.damage); setLog(result.effect.description); setSupportText([result.effect.description,result.comebackText].filter(Boolean).join('；')); cue('impact');
         }, damageDelay);
         later(() => {
@@ -1646,7 +1706,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       {debug && <div className={styles.sub} data-testid="match3-debug">[debug] 正式神獸卡 5v5・{cfg.cols}×{cfg.rows}＝{cfg.cols * cfg.rows} 顆寶珠・敵方 HP {cfg.enemyHp}／攻 {cfg.enemyAtk}／每 {cfg.counterEvery} 步反擊【待平衡】{cfg.diagonal ? '・可斜連' : ''}・seed {init.seed}</div>}
 
       <div className={rigEnabled ? styles.srOnly : styles.secHead}><span>{rigEnabled ? '敵方神獸（點選指定目標；出手時標示反擊中）' : '敵方神獸（點選指定目標；⏳ 為反擊倒數）'}</span><span>{over === 'win' ? '勝利' : over === 'lose' ? '落敗' : '戰鬥進行中'}</span></div>
-      <div className={`${styles.foes} ${rigEnabled && stage.simultaneous && counterFoes.size > 1 ? styles.fourBeastUnion : ''}`} style={rigEnabled ? { gridTemplateColumns: `repeat(${foes.length}, minmax(0, 1fr))` } : undefined} data-testid="match3-enemies" data-guardian-duel={bigFoe || undefined} data-last-foe={lastFoeShown || undefined}>
+      <div data-hit-shake={hitShake ? (hitShake % 2 ? 'a' : 'b') : undefined} className={`${reviveStyles.shakeHost} ${styles.foes} ${rigEnabled && stage.simultaneous && counterFoes.size > 1 ? styles.fourBeastUnion : ''}`} style={rigEnabled ? { gridTemplateColumns: `repeat(${foes.length}, minmax(0, 1fr))` } : undefined} data-testid="match3-enemies" data-guardian-duel={bigFoe || undefined} data-last-foe={lastFoeShown || undefined}>
         {foes.map((f, i) => rigEnabled && f.hp <= 0 && retiredFoes.has(f.id) && !held?.foeIds.includes(f.id) ? null : (
           <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
             disabled={!enemyReady(i)} data-waiting={f.hp > 0 && !enemyReady(i) ? 'true' : undefined} onClick={() => { if (enemyReady(i)) { setTarget(i); setLog(`目標改為${f.name}。`); } }}
@@ -1701,6 +1761,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
       <div className={rigEnabled ? styles.srOnly : styles.secHead}><span>出戰神獸（點卡設優先；滿能量點「技能」）</span><span data-testid="match3-damage">傷害 {totalDmg ?? '暫時無法取得'}</span></div>
       <div className={`${styles.team} ${linkMode ? styles.linkOn : ''}`} data-last-ally={lastAllyBig || undefined} data-team-count={cfg.id === 'hard45' ? team.length : undefined}>
+        {cfg.id === 'hard45' && !revivePlay && <ReviveChip left={reviveLeftN} cap={REVIVE_CAP} />}
+        {cfg.id === 'hard45' && revivePlay && <ReviveBanner key={revivePlay.key} ev={revivePlay.ev} phase={revivePlay.phase} />}
         {team.map((u) => {
           const down = u.hp <= 0;
           const full = !down && u.energy >= ENERGY_MAX;
@@ -1715,6 +1777,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
               className={`${styles.ally} ${down ? styles.down : ''} ${(rigEnabled ? energyReady : full) ? styles.allyFull : ''} ${hitTeam.has(u.id) ? styles.allyHit : ''} ${attacked.has(u.id) ? styles.allyAttack : ''} ${dup && lead ? styles.allyLead : ''} ${inLink ? styles.allyLink : ''} ${guardActive && !down ? styles.allyGuard : ''}`}
               style={{ ['--ec' as string]: ORB_COLOR[u.element], ...(gfFusion ? { ['--gf' as string]: ORB_COLOR[gfFusion.element] } : {}) }}>
               {rigEnabled && skillMarker(u.id, 'ally')}
+              {revivePlay && (() => { const m = revivePlay.ev.members.find(x => x.id === u.id); return m ? <ReviveCardFx key={revivePlay.key + ':' + revivePlay.phase} member={m} phase={revivePlay.phase} /> : null; })()}
               {cfg.id === 'hard45' && lastHealing.filter(h=>h.id===u.id&&h.actual>0).map(h=><span key={h.id} className={styles.healReceipt} data-testid="match3-heal-receipt" data-target-id={h.id} data-actual-heal={h.actual} aria-label={u.name+'本步實際回復'+h.actual+'生命'}>♥ +{h.actual}</span>)}
               {rigEnabled && !!u.skillRuntime?.stunnedTurns && <span className={styles.srOnly} data-testid="match3-ally-stun">暫時受控</span>}
               {rigEnabled && counterVisuals.filter(h => h.targetId === u.id).map((h, i) => <span key={i} className={styles.counterDamage} data-testid="match3-counter-damage" data-actual-damage={h.actualDamage} data-hp-before={h.hpBefore} data-hp-after={h.hpAfter} style={{ ['--hit-order' as string]: i }} data-source-id={h.enemyId} data-target-id={h.targetId} aria-label={`${foes.find(f=>f.id===h.enemyId)?.name}攻擊${u.name}，受到${h.actualDamage}點傷害，生命${h.hpBefore}降至${h.hpAfter}`}><small>{foes.find(f=>f.id===h.enemyId)?.name} →</small>−{h.actualDamage}</span>)}

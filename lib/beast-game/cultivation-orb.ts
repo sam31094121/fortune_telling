@@ -15,6 +15,7 @@ import { resolveTreasureUse, emptyTreasureBook } from './match3/treasures';
 import { foeAvailable } from './match3/enemies';
 import { orbOutcome } from './match3/battle-outcome';
 import { nextComebackRecord } from './match3/comeback';
+import { applyRevive } from './match3/revive';
 
 export async function sharedOrbProfile(owner:string,value:unknown):Promise<HardCampaign> {
   if(!value||typeof value!=='object')throw new Error('寶珠進度無法讀取。');
@@ -121,6 +122,8 @@ export async function resolveSharedOrbTurn(t:OrbTicket,request:TurnInput,version
       const r=resolveOrbTurn(input);response=r;
       next={...run.input,board:r.res.board,magic:r.res.magic,team:r.counter.team,foes:r.counter.foes,treasures:r.treasure.book,treasureGuard:r.nextTreasureGuard,attackBoost:r.nextBoost,move:run.input.move+(input.path.length?1:0),comeback:r.comeback,comebackText:r.comebackText};
     }
+    // 敗部復活：全滅且還有次數時，同一筆寫入內復活並保存次數（不另開 API、不影響獎勵）。
+    const revived=applyRevive(next,run.input.team);next=revived.next;if(revived.event)response={...(response as object),revive:revived.event};
     const outcome=orbOutcome(next.team,next.foes),won=outcome==='win',event='orb-win:'+t.id;
     const reward={matchId:event,cardId:campaignAdultIds()[t.wins%28],win:t.wins+1};
     if(won&&reward.win!==(current.orbLedger?.wins??0)+1)throw new Error('關卡紀錄不符。');
