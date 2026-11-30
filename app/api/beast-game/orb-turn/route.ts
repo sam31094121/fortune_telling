@@ -9,6 +9,7 @@ import { verifySharedOrb, resolveSharedOrbTurn } from '@/lib/beast-game/cultivat
 import { openGuestOrb, guestOrbInput, resolveGuestOrb } from '@/lib/beast-game/guest-orb';
 import { withReferee } from '@/lib/beast-game/match3/referee';
 import { boardRowsForTurn, maxPathLengthForRows } from '@/lib/beast-game/match3/board-rows';
+import { readReviveState } from '@/lib/beast-game/match3/revive';
 export const runtime = 'nodejs';
 // 共同卡庫資料庫在東京（Supabase ap-northeast-1）；函式預設在美東，每次資料庫來回多耗數百毫秒，改放東京。
 export const preferredRegion = 'hnd1';
@@ -38,6 +39,7 @@ export async function POST(request: Request) {
     const guest=p.guestBattleToken?openGuestOrb(p.guestBattleToken):null;
     if(guest)p=guestOrbInput(guest,p);
     else delete p.comeback; // Only the persisted/signed battle may grant comeback authority.
+    if(!guest&&p.revive!==undefined){try{readReviveState(p.revive);}catch{throw rejectAs('ORB_BAD_STATE');}} // 只驗格式；共同卡庫一律讀資料庫保存的次數
     const owner=cultivationOwner(request);
     const shared=owner&&!guest?await verifySharedOrb(owner,p.sharedBattleToken):null;
     if(p.mode==='hard45'&&!shared&&!guest)throw new Error('親友戰局缺少驗證憑據');

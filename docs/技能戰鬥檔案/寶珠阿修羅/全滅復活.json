@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "敗部復活",
+  "note": "全滅復活（業主 2026-11-30 語音）。與同資料夾『敗部復活.json』（逆境奮起／連線援助）是不同機制、互不影響；本檔只管我方全員生命歸零時的自動復活。數值為工程提案，待業主確認。",
+  "modes": ["hard45"],
+  "cap": 2,
+  "baseHpPercent": 40,
+  "baseDelayMs": 1500,
+  "trigger": "我方全員生命剛好為 0、敵方仍有存活者、本局已用次數 < cap；伺服端在同一手內復活，勝負為 null（繼續戰鬥）。次數用完才判輸。",
+  "weaponRule": "每位我方神獸綁定 treasureCatalog 依隊伍順序分配給它的那件法寶（不看庫存件數、不消耗法寶）；復活時各自套用自己那件法寶的復活功能。",
+  "roles": {
+    "guard":  { "func": "護盾型", "label": "護體復甦", "hpPercent": 38, "delayMs": 1800, "effect": "復活後下一次敵方反擊減傷50%（沿用 treasureGuard 0.5，不疊加）；另依盤面現有盾牌數每枚+1%生命，總量以生命上限為限" },
+    "volley": { "func": "連鎖型", "label": "連鎖復甦", "hpPercent": 34, "delayMs": 1200, "effect": "復活時能量直接充滿（ENERGY_MAX），可立刻放能量技或連線攻擊" },
+    "drain":  { "func": "斷勢型", "label": "斷勢復甦", "hpPercent": 40, "delayMs": 1600, "effect": "復活瞬間所有敵方蓄力 −25（最低 0，沿用 energyDrain 25；整隊只套用一次）" },
+    "burst":  { "func": "爆發型", "label": "怒焰復甦", "hpPercent": 32, "delayMs": 1400, "effect": "復活後下一次寶珠攻擊 ×1.5（沿用 attackBoost 1.5，不疊加）" },
+    "pierce": { "func": "迅捷破陣型", "label": "破陣復甦", "hpPercent": 36, "delayMs": 1000, "effect": "最短延遲；復活瞬間所有敵方技能護盾削去50%（沿用 shieldBreak 0.5，整隊只套用一次）" }
+  },
+  "elements": {
+    "SPACE": { "hpBonus": 2, "delayShiftMs": 0 },
+    "AIR":   { "hpBonus": 0, "delayShiftMs": -100 },
+    "WATER": { "hpBonus": 8, "delayShiftMs": 100 },
+    "FIRE":  { "hpBonus": -2, "delayShiftMs": -150 },
+    "EARTH": { "hpBonus": 4, "delayShiftMs": 150 }
+  },
+  "tierHpBonus": 1,
+  "hpPercentRange": [30, 50],
+  "delayMsRange": [850, 1950]
+}

@@ -25,7 +25,7 @@ assert(src.includes('if (teamEl && !lastAllyOn && !foeEnlarged) compactReserve.c
 assert(/\b(?:const|let) chrome = \(lastAllyOn \|\| foeEnlarged\) && compactReserve\.current/.test(src), '我方或敵方大卡登場都沿用放大前的棋盤預算');
 console.log('PASS both-last-boss compact reserve');
 // 11/14 米其林：結算前凍結排版（擊倒魔王／爆炸／結果不跳版、寶珠不變大、我方放大卡不縮回）
-assert(/heldLayout\.current \?\?= liveLayout\.current;/.test(src) && src.includes('const held = over ? heldLayout.current : null;'), '結束後沿用結束前一刻的排版直到下一局');
+assert(/heldLayout\.current \?\?= liveLayout\.current;/.test(src) && src.includes('const held = over || reviveHold ? heldLayout.current : null;'), '結束後（以及敗部復活演出期間）沿用結束前一刻的排版直到下一局');
 assert(src.includes('const resultShown = !!over && !resultWaiting;'), '結果視窗真正出現才解除戰鬥鎖定');
 assert(src.includes('data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined}') && src.includes('data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined}'), '擊倒演出期間不切換戰鬥版面屬性');
 assert(/if \(overRef\.current\) return;/.test(src), '結束後不再重新量測寶珠尺寸');

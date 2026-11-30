@@ -1,0 +1,42 @@
+/* 敗部復活：全部 position:absolute / pointer-events:none，不改任何版面尺寸；只用 transform／opacity 動畫。 */
+.card{position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:inherit;overflow:hidden;color:var(--rv)}
+.card[data-phase="down"]{background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--rv) 26%,transparent),transparent 70%)}
+.ring{position:absolute;left:50%;top:55%;width:120%;aspect-ratio:1;border-radius:50%;border:3px solid color-mix(in srgb,var(--rv) 80%,var(--rv-tint));transform:translate(-50%,-50%) scale(.15);opacity:0}
+.card[data-phase="down"] .ring{animation:rv-gather var(--rv-delay,1500ms) cubic-bezier(.3,.1,.3,1) both}
+.card[data-phase="down"] .ring+.ring{animation-delay:calc(var(--rv-delay,1500ms) * .35)}
+.card[data-phase="rise"] .ring{animation:rv-burst .9s cubic-bezier(.15,.7,.2,1) both}
+.card[data-phase="rise"] .ring+.ring{animation-delay:.12s;border-width:2px}
+.pillar{position:absolute;left:18%;right:18%;bottom:0;height:100%;background:linear-gradient(to top,color-mix(in srgb,var(--rv) 55%,transparent),color-mix(in srgb,var(--rv-tint) 25%,transparent) 55%,transparent);transform-origin:50% 100%;transform:scaleY(0);opacity:0;mix-blend-mode:screen}
+.card[data-phase="rise"] .pillar{animation:rv-pillar .9s ease-out both}
+.label{position:absolute;left:2px;right:2px;bottom:18%;font-size:14px;line-height:18px;font-weight:900;text-align:center;color:#fff6dc;text-shadow:0 0 6px var(--rv),0 1px 2px #0b0a10,0 0 2px #0b0a10;white-space:nowrap;overflow:hidden;text-overflow:clip;opacity:0}
+.card[data-phase="down"] .label{animation:rv-fade .3s .2s both}
+.card[data-phase="rise"] .label{animation:rv-label .9s both}
+@keyframes rv-gather{0%{transform:translate(-50%,-50%) scale(1.1);opacity:0}30%{opacity:.85}100%{transform:translate(-50%,-50%) scale(.2);opacity:.95}}
+@keyframes rv-burst{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(-50%,-50%) scale(1.25);opacity:0}}
+@keyframes rv-pillar{0%{transform:scaleY(0);opacity:.9}45%{transform:scaleY(1);opacity:.75}100%{transform:scaleY(1);opacity:0}}
+@keyframes rv-fade{from{opacity:0}to{opacity:1}}
+@keyframes rv-label{0%{opacity:0;transform:translateY(6px)}25%,80%{opacity:1;transform:none}100%{opacity:0}}
+
+/* 橫幅與次數：放在隊伍列裡、絕對定位（靜態位置＝隊伍列左上），不推動任何版面。 */
+.banner{position:absolute;z-index:30;left:50%;transform:translate(-50%,calc(-100% - 6px));width:min(92%,420px);box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:6px 10px 9px;border-radius:12px;border:1px solid color-mix(in srgb,var(--rv) 70%,#3a3142);background:linear-gradient(180deg,#1b1624f2,#100d16f2);box-shadow:0 0 0 1px #0008,0 6px 18px #000a,inset 0 0 14px color-mix(in srgb,var(--rv) 22%,transparent);pointer-events:none;overflow:hidden}
+.banner strong{font-size:16px;line-height:20px;font-weight:900;color:var(--rv);letter-spacing:.06em;text-shadow:0 0 8px color-mix(in srgb,var(--rv) 55%,transparent)}
+.banner span{font-size:14px;line-height:18px;color:#f3ead6;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.banner em{font-style:normal;font-size:14px;line-height:18px;font-weight:800;color:#fff1c9;white-space:nowrap}
+.timer{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--rv);transform-origin:0 50%;transform:scaleX(0)}
+.banner[data-phase="down"] .timer{animation:rv-timer var(--rv-delay,1500ms) linear both}
+.banner[data-phase="rise"] .timer{transform:scaleX(1)}
+@keyframes rv-timer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.chip{position:absolute;z-index:13;left:50%;transform:translateX(-50%);margin:2px 0 0;padding:1px 6px;border-radius:8px;font-size:14px;line-height:18px;font-weight:800;color:#ffe9b0;background:#120f18d9;border:1px solid #b8893a99;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip[data-left="0"]{color:#cdbfa8;border-color:#6d6070aa}
+@media (prefers-reduced-motion: reduce){
+  .ring,.pillar{display:none}
+  .card[data-phase="down"] .label,.card[data-phase="rise"] .label{animation:none;opacity:1}
+  .card[data-phase="rise"]{box-shadow:inset 0 0 0 2px var(--rv)}
+  .banner[data-phase="down"] .timer{animation:none;transform:scaleX(.5)}
+}
+/* 法寶命中震動（只用 transform，不影響版面與拖曳判定）：220ms、位移 ≤3px、放大 ≤1.5%。兩組同樣的關鍵影格輪流用，才能每次重播。 */
+.shakeHost[data-hit-shake="a"]{animation:rv-shake-a .22s cubic-bezier(.3,.7,.4,1) both}
+.shakeHost[data-hit-shake="b"]{animation:rv-shake-b .22s cubic-bezier(.3,.7,.4,1) both}
+@keyframes rv-shake-a{0%{transform:none}20%{transform:translate(-3px,1px) scale(1.015)}45%{transform:translate(3px,-1px) scale(1.01)}70%{transform:translate(-2px,0) scale(1.005)}100%{transform:none}}
+@keyframes rv-shake-b{0%{transform:none}20%{transform:translate(-3px,1px) scale(1.015)}45%{transform:translate(3px,-1px) scale(1.01)}70%{transform:translate(-2px,0) scale(1.005)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce){.shakeHost[data-hit-shake]{animation:none}}
