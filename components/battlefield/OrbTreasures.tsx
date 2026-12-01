@@ -1,6 +1,6 @@
 'use client';
 import { useRef, type CSSProperties, type PointerEvent } from 'react';
-import ShieldOrbPile, { formatTreasureCount } from './ShieldOrbPile';
+import { formatTreasureCount } from './ShieldOrbPile';
 export { formatTreasureCount };
 import { REVIVE_ROLE_COLOR } from './Match3Revive';
 import type { BeastElement } from '@/lib/beast-game/elements';
@@ -29,7 +29,7 @@ export default function OrbTreasures({ catalog, disabled, guard, onUse, sideDock
   const soloWeapon = sideDock && visibleCatalog.length === 1;
   const slotsRef = useRef<HTMLDivElement>(null);
   return <div className={styles.inventory} data-party-count={partyCount} data-solo-weapon={soloWeapon ? "true" : undefined} data-testid="orb-treasures" data-side-dock={sideDock?'true':undefined} data-guard={guard}>
-    {!sideDock && <ShieldOrbPile slots={slotsRef} counts={visibleCatalog.map(x => x.count)} colors={visibleCatalog.map(x => colors[x.element])} />}
+    {/* 項目4（業主 12-01）：卡片上的法珠堆（ShieldOrbPile，含 ×N）與下方法寶鈕的件數重複，拿掉上方這層；件數只看下方原本的數字。 */}
     <div className={styles.slots} ref={slotsRef}>{visibleCatalog.map(x => <button key={x.element+':'+x.variant} type="button" data-treasure={x.element} data-variant={x.variant} data-role={x.role} data-owner={x.ownerId} data-count={x.count} data-long={formatTreasureCount(x.count).length >= 5 ? 'true' : undefined} data-pending={pending === x.element+':'+x.variant ? 'true' : undefined} disabled={disabled || x.count < 1 || !x.available} aria-label={x.name+'，第'+x.tier+'階，'+x.count+'件，點擊釋放'} onPointerDown={pressOn} onPointerUp={pressOff} onPointerCancel={pressOff} onPointerLeave={pressOff} onClick={() => onUse(x.element,x.variant)} style={{ '--treasure-color': colors[x.element], '--affinity-color': colors[x.element], '--gem-color': gemColors[x.variant] } as CSSProperties}><small className={styles.tier}>{x.tier}</small><TreasureGlyph element={x.element} role={x.role}/><span data-testid="treasure-count">{formatTreasureCount(x.count)}</span></button>)}</div>
   </div>;
 }
