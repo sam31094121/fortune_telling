@@ -1829,7 +1829,8 @@ section.wrap { touch-action: manipulation !important; }
   flex: 0 0 auto;
   gap: 4px;
 }
-.wrap[data-mode^="hard"] .head .forfeitBtn { min-height: 44px; min-width: 36px; padding: 0 4px; }
+/* 項目A（業主 12-01）：頂列認輸／重選（含確定／取消）點擊區 44×44；頂列高度不變，右側原有空白吸收多出的 16px。 */
+.wrap[data-mode^="hard"] .head .forfeitBtn { min-height: 44px; min-width: 44px; padding: 0 4px; }
 .wrap[data-mode^="hard"] .orbAttackFocus { display: none !important; }
 
 .weaponTrail { fill: none; pointer-events: none; filter: none; }
