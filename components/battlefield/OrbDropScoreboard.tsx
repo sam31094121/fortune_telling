@@ -77,6 +77,22 @@ export function DropScoreboard({ score, anchor, hideCredited = false }: { score:
       const parent = (el.offsetParent as HTMLElement | null) ?? document.body;
       const b = board.getBoundingClientRect(), p = parent.getBoundingClientRect();
       const next = { top: Math.round(b.top - p.top - 30), left: Math.round(b.left - p.left), width: Math.round(b.width) };
+      const asura = (el.parentElement ?? document).querySelector<HTMLElement>('[data-testid="match3-enemy"][data-asura-body="true"] [data-testid="match3-enemy-art"]')
+        ?? (el.parentElement ?? document).querySelector<HTMLElement>('[data-testid="match3-enemy"][data-asura-body="true"]');
+      if (asura) {
+        const a = asura.getBoundingClientRect();
+        const stripTop = b.top - 30, stripBottom = b.top;
+        const vert = a.bottom > stripTop && a.top < stripBottom;
+        const horiz = a.left < b.right && a.right > b.left;
+        if (vert && horiz) {
+          if (a.left - b.left >= b.right - a.right) {
+            next.width = Math.max(72, Math.floor(a.left - b.left - 4));
+          } else {
+            next.left = Math.round(a.right - p.left + 4);
+            next.width = Math.max(72, Math.floor(b.right - a.right - 4));
+          }
+        }
+      }
       setPlace(q => (q && q.top === next.top && q.left === next.left && q.width === next.width ? q : next));
     };
     // 棋盤節點可能比計分板晚掛上：逐格找，最多 120 格（約 2 秒），找到就量一次並持續觀察尺寸。

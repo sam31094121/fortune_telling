@@ -109,7 +109,7 @@ function battleArtFallback(id: string, thumbnail: string): string {
 function FoeBattleArt({ name, src, fallback, rigEnabled, rigSrc }: { name: string; src: string; fallback: string; rigEnabled: boolean; rigSrc: string }) {
   const url = useBattleArtUrl(src, fallback);
   return (
-    <div className={styles.foeArt} role="img" aria-label={name} data-rig-target={rigEnabled || undefined} style={rigEnabled ? undefined : { backgroundImage: `url(${url})` }}>
+    <div className={styles.foeArt} role="img" aria-label={name} data-testid="match3-enemy-art" data-rig-target={rigEnabled || undefined} style={rigEnabled ? undefined : { backgroundImage: `url(${url})` }}>
       {rigEnabled && <Match3TargetArt src={rigSrc} fallback={fallback} />}
     </div>
   );
@@ -993,6 +993,18 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       const weapons = element.querySelector<HTMLElement>('[data-testid="orb-treasures"]');
       const weaponsFit = !weapons || weapons.getBoundingClientRect().bottom <= top + height + 1;
       const fits = !hasExtraControls && weaponsFit && Math.abs((viewport?.scale ?? 1) - 1) < .01 && rect.height <= height + 1 && rect.top >= top - 1 && rect.bottom <= top + height + 1;
+      // R6：以本體按鈕的排版盒（不含溢出）量到棋盤視覺邊，讓阿修羅卡底／右側與棋盤相接且不相交。溢出不撐高敵方列，避免回饋迴圈。
+      const asuraEl = element.querySelector<HTMLElement>('[data-testid="match3-enemy"][data-asura-body="true"]');
+      const boardJoin = element.querySelector<HTMLElement>('[data-testid="match3-board"]');
+      const foesJoin = element.querySelector<HTMLElement>('[data-testid="match3-enemies"]');
+      if (asuraEl && boardJoin && foesJoin) {
+        const ab = asuraEl.getBoundingClientRect();
+        const bb = boardJoin.getBoundingClientRect();
+        const gapY = `${Math.max(0, Math.round((bb.top - ab.bottom) * 100) / 100)}px`;
+        const gapX = `${Math.max(0, Math.round((bb.left - ab.right) * 100) / 100)}px`;
+        if (foesJoin.style.getPropertyValue('--asura-board-gap') !== gapY) foesJoin.style.setProperty('--asura-board-gap', gapY);
+        if (foesJoin.style.getPropertyValue('--asura-board-gap-x') !== gapX) foesJoin.style.setProperty('--asura-board-gap-x', gapX);
+      }
       setScrollLocked(fits);
     };
     const schedule = () => { if (raf === null) raf = requestAnimationFrame(measure); };
@@ -1874,12 +1886,12 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
             {rigEnabled && f.hp > 0 && !enemyReady(i) && <span className={styles.srOnly} data-testid="match3-boss-waiting">待命</span>}
             {(!rigEnabled || counterFoes.has(i)) && <span className={rigEnabled ? styles.srOnly : styles.cd} data-testid="match3-counter" aria-hidden="true">{rigEnabled ? '反擊中' : <>⏳{f.cd}</>}</span>}
             {/* 敵方同一套一體成型；四象決戰大圖用 data-fused="duel" 覆寫幾何，保留三欄／100px 骨架，接縫 −1px。卡圖仍走 FoeBattleArt／battleArtFallback。 */}
-            <div className={rigEnabled ? `${styles.fusedSlot} ${styles.fusedUnit}` : styles.fusedSlot} data-fused={rigEnabled ? (bigFoe ? 'duel' : true) : undefined} data-fused-state={rigEnabled ? fusedRimState({ down: f.hp <= 0 && !deathHold.has(f.id), fired: false, ready: false, hpRatio: f.hp / f.maxHp }) : undefined} data-fused-shield={(rigEnabled && !!f.skillRuntime?.shield) || undefined} data-fused-target={(rigEnabled && i === ti && f.hp > 0) || undefined} data-fused-waiting={(rigEnabled && f.hp > 0 && !enemyReady(i)) || undefined} data-fused-hit={(rigEnabled && counterFoes.has(i)) || undefined} style={rigEnabled ? { ...fusedRimVars(), ...(guardianDuel ? duelArtVars(f.name) : {}) } : undefined}>
+            <div className={rigEnabled ? `${styles.fusedSlot} ${styles.fusedUnit}` : styles.fusedSlot} data-testid="match3-enemy-unit" data-fused={rigEnabled ? (bigFoe ? 'duel' : true) : undefined} data-fused-state={rigEnabled ? fusedRimState({ down: f.hp <= 0 && !deathHold.has(f.id), fired: false, ready: false, hpRatio: f.hp / f.maxHp }) : undefined} data-fused-shield={(rigEnabled && !!f.skillRuntime?.shield) || undefined} data-fused-target={(rigEnabled && i === ti && f.hp > 0) || undefined} data-fused-waiting={(rigEnabled && f.hp > 0 && !enemyReady(i)) || undefined} data-fused-hit={(rigEnabled && counterFoes.has(i)) || undefined} style={rigEnabled ? { ...fusedRimVars(), ...(guardianDuel ? duelArtVars(f.name) : {}) } : undefined}>
             <FoeBattleArt name={f.name} src={f.thumbnail} fallback={battleArtFallback(f.id, f.thumbnail)} rigEnabled={!!rigEnabled} rigSrc={guardianDuel && duelArt && i === 4 ? duelArt : f.thumbnail} />
             {rigEnabled && <><span className={styles.fusedShell} aria-hidden="true" /><span className={styles.fusedGlint} aria-hidden="true"><i className={styles.fusedSweep} /></span></>}
             {rigEnabled && f.hp > 0 && ((f.skillRuntime?.stunnedTurns ?? 0) > 0 ? <FusedStatusBadge kind="stunned" /> : counterFoes.has(i) ? <FusedStatusBadge kind="counter" /> : !enemyReady(i) ? <FusedStatusBadge kind="standby" /> : null)}
             <div className={styles.foeName}>{f.name}</div>
-            <div className={`${styles.bar} ${styles.foeBar}`} role="progressbar" aria-label={`${f.name}生命`} aria-valuenow={f.hp} aria-valuemax={f.maxHp}><span style={{ width: pct(f.hp, f.maxHp) }} />{rigEnabled && !!f.skillRuntime?.shield && <b className={styles.fusedShieldBand} data-testid="match3-enemy-shield" style={fusedShieldVars(f.hp, f.skillRuntime.shield, f.maxHp)} aria-hidden="true" />}</div>
+            <div className={`${styles.bar} ${styles.foeBar}`} data-testid="match3-enemy-hpbar" role="progressbar" aria-label={`${f.name}生命`} aria-valuenow={f.hp} aria-valuemax={f.maxHp}><span style={{ width: pct(f.hp, f.maxHp) }} />{rigEnabled && !!f.skillRuntime?.shield && <b className={styles.fusedShieldBand} data-testid="match3-enemy-shield" style={fusedShieldVars(f.hp, f.skillRuntime.shield, f.maxHp)} aria-hidden="true" />}</div>
             {rigEnabled && <EnemyActionIndicator energy={f.attackEnergy ?? 0} className={styles.enemyActionState} down={f.hp <= 0} ended={!!over} waiting={!enemyReady(i)} controlled={(f.skillRuntime?.stunnedTurns ?? 0) > 0} attacking={counterFoes.has(i)} />}
             </div>
             <div className={styles.foeHp}>{MATCH3_ORB_LABEL[f.element]} {f.hp}/{f.maxHp}</div>
