@@ -66,7 +66,7 @@ function Flip({ value, k }: { value: number | null; k: string }) {
   return <b key={k} className={styles.value} aria-hidden="true" data-exact={value ?? undefined}>{formatDropNumeral(value ?? 0)}</b>;
 }
 
-export function DropScoreboard({ score, anchor }: { score: DropScore; anchor: RefObject<HTMLDivElement | null> }) {
+export function DropScoreboard({ score, anchor, hideCredited = false }: { score: DropScore; anchor: RefObject<HTMLDivElement | null>; hideCredited?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<{ top: number; left: number; width: number } | null>(null);
   useLayoutEffect(() => {
@@ -92,8 +92,8 @@ export function DropScoreboard({ score, anchor }: { score: DropScore; anchor: Re
   const battle = saturatingAdd(score.battleBase, score.chainCredited).value;
   return <div ref={box} className={styles.board} data-testid="orb-drop-scoreboard" data-chain-total={score.chainTotal ?? undefined} data-chain-credited={score.chainCredited} data-battle={battle}
     style={place ? { top: place.top, left: place.left, width: place.width } : { visibility: 'hidden' }} role="status" aria-live="polite"
-    aria-label={`本次掉珠 ${score.chainTotal === null ? '無' : exact(score.chainTotal)} 顆，入庫 ${exact(score.chainCredited)} 顆；全場入庫 ${exact(battle)} 顆`}>
-    <span className={styles.cell}><Arrow /><Flip value={score.chainTotal} k={`t${score.chainKey}:${score.chainTotal}`} /><i className={styles.sep} aria-hidden="true" /><Tray /><Flip value={score.chainTotal === null ? null : score.chainCredited} k={`c${score.chainKey}:${score.chainCredited}`} /></span>
+    aria-label={hideCredited ? `本次掉珠 ${score.chainTotal === null ? '無' : exact(score.chainTotal)} 顆；全場入庫 ${exact(battle)} 顆` : `本次掉珠 ${score.chainTotal === null ? '無' : exact(score.chainTotal)} 顆，入庫 ${exact(score.chainCredited)} 顆；全場入庫 ${exact(battle)} 顆`}>
+    <span className={styles.cell}><Arrow /><Flip value={score.chainTotal} k={`t${score.chainKey}:${score.chainTotal}`} />{!hideCredited && <><i className={styles.sep} aria-hidden="true" /><Tray /><Flip value={score.chainTotal === null ? null : score.chainCredited} k={`c${score.chainKey}:${score.chainCredited}`} /></>}</span>
     <span className={`${styles.cell} ${styles.total}`}><Stack /><Flip value={battle} k={`b${battle}`} /></span>
   </div>;
 }
@@ -103,6 +103,13 @@ export function DropScoreboard({ score, anchor }: { score: DropScore; anchor: Re
  * 撐過掉落後縮小上移、收進上方計分板。絕對定位＋pointer-events:none（不跳版、不擋下一手拖曳）；無中文字（讀屏念 aria-label）。
  * skill 56：金色漸層字＋深色底板、無死白死黑、無 >3Hz 閃爍、無整圈外光暈、每幀縮放變化 ≤0.12；減少動態＝只淡入淡出。
  */
+
+export function DropCreditedChip({ score }: { score: DropScore }) {
+  return <span className={styles.creditedChip} data-testid="orb-drop-credited" data-chain-credited={score.chainCredited} role="status" aria-label={`入庫 ${exact(score.chainCredited)} 顆`}>
+    <Tray /><Flip value={score.chainCredited} k={`hc${score.chainKey}:${score.chainCredited}`} />
+  </span>;
+}
+
 export function DropBurst({ score }: { score: DropScore }) {
   const total = score.chainTotal;
   if (total === null || total <= 0) return null;

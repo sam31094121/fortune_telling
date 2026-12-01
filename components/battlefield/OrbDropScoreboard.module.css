@@ -13,3 +13,7 @@
 @keyframes dbIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.82)}8%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}14%{transform:translate(-50%,-50%) scale(1)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-260%) scale(.3)}}
 @keyframes dbFade{0%{opacity:0}10%,75%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.burst{animation:dbFade 2.6s linear both}}
+
+.creditedChip{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 8px;border-radius:9px;background:linear-gradient(180deg,#241b2ae6,#120f18e6);border:1px solid #b08a4acc;font-variant-numeric:tabular-nums;color:#e6c98a;flex:none;pointer-events:none}
+.creditedChip .icon{width:12px;height:12px}
+.creditedChip .value{font-size:13px;min-width:1em}

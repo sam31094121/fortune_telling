@@ -7,7 +7,8 @@ import type { resolveOrbTurn } from '@/lib/beast-game/match3/resolve-turn';
 import OrbTreasures, { TreasureAnimation, type TreasureFlight } from './OrbTreasures';
 import { ReviveBanner, ReviveCardFx, ReviveChip, type RevivePhase } from './Match3Revive';
 import { ElementAffinityTint } from './ElementAffinityTint';
-import { DropScoreboard, ShieldDropBadge, DropBurst, DROP_SCORE_IDLE, type DropScore } from './OrbDropScoreboard';
+import { DropScoreboard, DropCreditedChip, ShieldDropBadge, DropBurst, DROP_SCORE_IDLE, type DropScore } from './OrbDropScoreboard';
+import { createTapQueue, queryAim } from '@/lib/beast-game/match3/live-aim';
 import { requestShakeSway } from './useShakeSway';
 import { saturatingAdd } from '@/lib/beast-game/match3/orb-drop';
 import reviveStyles from './Match3Revive.module.css';
@@ -427,30 +428,31 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const projectileKey = useRef(0);
   const showOutgoing = (hits: readonly { attackerId?: string | null; amount: number }[], foe: Foe) => {
       if (root.current) requestAnimationFrame(() => {
-        if (!root.current) return;
-        const bounds = root.current.getBoundingClientRect();
-        const targetEl = root.current.querySelector<HTMLElement>(`[data-testid="match3-enemy"][data-id="${foe.id}"]`);
-        const to = targetEl?.getBoundingClientRect();
-        setOutgoing(to ? hits.filter(h=>h.amount>0&&h.attackerId).flatMap((h,i)=>{
-          const actor=team.find(u=>u.id===h.attackerId);
-          const from=root.current?.querySelector<HTMLElement>(`[data-testid="match3-ally"][data-id="${h.attackerId}"]`)?.getBoundingClientRect();
-          return actor&&from ? [{id:`${++projectileKey.current}:${i}`,sourceId:actor.id,targetId:foe.id,sourceName:actor.name,targetName:foe.name,element:actor.element,x1:from.left+from.width/2-bounds.left,y1:from.top-bounds.top,x2:to.left+to.width/2-bounds.left,y2:to.top+to.height/2-bounds.top,amount:h.amount,targetAsura:foes.findIndex(x=>x.id===foe.id)===4,multiplier:edgeMult(actor.element,foe.element)}] : [];
-        }) : []);
-        later(()=>setOutgoing([]),900);
+        const host = root.current;
+        if (!host) return;
+        const roster = syncedTeam.current.length ? syncedTeam.current : team;
+        const flights = hits.filter(h=>h.amount>0&&h.attackerId).flatMap((h,i)=>{
+          const actor=roster.find(u=>u.id===h.attackerId);
+          if (!actor) return [];
+          const from = queryAim(host, `[data-testid="match3-ready-energy-orb"][data-source-id="${actor.id}"]`)
+            ?? queryAim(host, `[data-testid="match3-ally"][data-id="${actor.id}"]`);
+          const to = queryAim(host, `[data-testid="match3-enemy"][data-id="${foe.id}"]`);
+          if (!from || !to) return [];
+          const asura = !!host.querySelector(`[data-testid="match3-enemy"][data-id="${foe.id}"][data-asura-body], [data-testid="match3-enemy"][data-id="${foe.id}"] [data-asura-body], [data-testid="match3-enemy"][data-id="${foe.id}"][data-asura-body="true"]`);
+          return [{id:`out-${++projectileKey.current}-${i}`,sourceId:actor.id,targetId:foe.id,sourceName:actor.name,targetName:foe.name,element:actor.element,x1:from.x,y1:from.y,x2:to.x,y2:to.y,amount:h.amount,targetAsura:asura,multiplier:edgeMult(actor.element,foe.element)}];
+        });
+        if (!flights.length) return;
+        setOutgoing(cur => cur.concat(flights));
+        for (const f of flights) later(() => setOutgoing(cur => cur.filter(x => x.id !== f.id)), 1100);
       });
   };
   // 前端先演、後端判決：能量技／連線攻擊一按下就先起手（只有動作與音效，沒有傷害數字、不動血量）。
   // 傷害、生命、擊倒仍只看後端回覆；回覆失敗就收掉這段起手演出。
   const previewStrikeKey = useRef(0);
-  const [orbFocus,setOrbFocus]=useState<{key:number;presentation:CardAttackResult['presentation']}|null>(null);
-  const orbFocusKey=useRef(0);
   const showOrbFocus=(result:CardAttackResult,foe:Foe)=>{
-    const key=++orbFocusKey.current;
-    setOrbFocus({key,presentation:result.presentation});
     showOutgoing(result.presentation.groups,foe);
     hadRig.current=false;
     cue('impact');
-    later(()=>setOrbFocus(current=>current?.key===key?null:current),420);
   };
   const startAttackPreview = (attackerIds: string[], foe: Foe) => {
     if (!rigEnabled || !attackerIds.length) return;
@@ -659,6 +661,26 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       foeHp: (i: number, hp: number) => setFoes((f) => f.map((x, j) => (j === i ? { ...x, hp } : x))),
       fillEnergy: (n: number = ENERGY_MAX) => setTeam((t) => t.map((u) => ({ ...u, energy: Math.max(0, Math.min(ENERGY_MAX, n)) }))),
       setEnergy: (i: number, n: number) => setTeam((t) => t.map((u, j) => (j === i ? { ...u, energy: Math.max(0, Math.min(ENERGY_MAX, n)) } : u))),
+      spawnFlights: (pairs: { sourceId: string; targetId: string }[]) => {
+        const host = root.current;
+        if (!host) return [];
+        const roster = syncedTeam.current;
+        const wave = (pairs || []).flatMap((p, i) => {
+          const actor = roster.find(u => u.id === p.sourceId);
+          const foe = syncedFoes.current.find(f => f.id === p.targetId);
+          const from = queryAim(host, `[data-testid="match3-ready-energy-orb"][data-source-id="${p.sourceId}"]`)
+            ?? queryAim(host, `[data-testid="match3-ally"][data-id="${p.sourceId}"]`);
+          const to = queryAim(host, `[data-testid="match3-enemy"][data-id="${p.targetId}"]`);
+          if (!from || !to) return [];
+          const asura = !!host.querySelector(`[data-testid="match3-enemy"][data-id="${p.targetId}"][data-asura-body], [data-testid="match3-enemy"][data-id="${p.targetId}"][data-asura-body="true"]`);
+          return [{ id: `dbg-${++projectileKey.current}-${i}`, sourceId: p.sourceId, targetId: p.targetId, sourceName: actor?.name, targetName: foe?.name, element: (actor?.element ?? 'FIRE'), x1: from.x, y1: from.y, x2: to.x, y2: to.y, amount: 0, targetAsura: asura }];
+        });
+        if (wave.length) {
+          setOutgoing(cur => cur.concat(wave as ElementFlight[]));
+          for (const f of wave) later(() => setOutgoing(cur => cur.filter(x => x.id !== f.id)), 1100);
+        }
+        return wave.map(f => f.id);
+      },
     };
     return () => { delete (window as unknown as { __m3Debug?: unknown }).__m3Debug; };
   }, []);
@@ -1651,7 +1673,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     startTransition(() => { setBusy(true); setLastHealing([]); });
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await postOrbTurn(JSON.stringify({ guestBattleToken:guestState.current.token, sharedBattleToken:init.sharedBattleToken, sharedVersion:sharedVersion.current, board, magic, path:[], team, foes, mode:cfg.id, wins, target:ti, seed:init.seed, move:moves, chosen, rule, attackBoost, treasureGuard, action, ...(action === 'energy' ? { attackerId:ids[0] } : { linkIds:ids }), eventId, actionId }), {'Content-Type':'application/json',...(init.sharedBattleToken?sharedWalletHeaders():{})}, controller.signal);
+      const response = await postOrbTurn(JSON.stringify({ guestBattleToken:guestState.current.token, sharedBattleToken:init.sharedBattleToken, sharedVersion:sharedVersion.current, board, magic, path:[], team: syncedTeam.current.length ? syncedTeam.current : team, foes: syncedFoes.current.length ? syncedFoes.current : foes, mode:cfg.id, wins, target:ti, seed:init.seed, move:moves, chosen, rule, attackBoost, treasureGuard, action, ...(action === 'energy' ? { attackerId:ids[0] } : { linkIds:ids }), eventId, actionId }), {'Content-Type':'application/json',...(init.sharedBattleToken?sharedWalletHeaders():{})}, controller.signal);
       if (!response.ok) throw new Error('card attack unavailable');
       const result: CardAttackResult & {sharedVersion?:number} = await response.json();
       requireOutcome(result);
@@ -1666,30 +1688,55 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       return null;
     } finally { window.clearTimeout(timeout); if (turnRequest.current === controller) { turnRequest.current = null; boardTurn.current = false; } }
   };
-  const unleash = async (u: Unit) => {
-    if (energyClickLock.current || busy || over || u.hp <= 0 || ti < 0 || u.energy < ENERGY_MAX || (rigEnabled && !fighterCanAct(u))) return;
-    if (rigEnabled && (turnRequest.current || refillRun.current || dragging || deathHold.size > 0 || deathPending.size > 0 || counterFoes.size > 0)) return;
+  const performUnleashRef = useRef<(u: Unit) => Promise<void>>(async () => {});
+  const energyTapQueue = useRef(createTapQueue(async (id: string) => {
+    const live = (syncedTeam.current.length ? syncedTeam.current : []).find(x => x.id === id);
+    if (live) await performUnleashRef.current(live);
+  }));
+  const runUnleash = async (u: Unit) => {
+    if (over || u.hp <= 0 || ti < 0 || u.energy < ENERGY_MAX || (rigEnabled && !fighterCanAct(u))) return;
+    if (rigEnabled && (refillRun.current || dragging || deathHold.size > 0 || deathPending.size > 0 || counterFoes.size > 0)) return;
+    if (!rigEnabled && (energyClickLock.current || busy)) return;
     if (rigEnabled) energyClickLock.current = true;
-    const foe = foes[ti]; const amt = skillAmount(rigEnabled ? fighterEffectiveAttack(u) : u.attack, u.element, foe.element);
-    const spentTeam = team.map(x => x.id === u.id ? { ...x, energy: 0 } : x);
+    const roster = rigEnabled && syncedTeam.current.length ? syncedTeam.current : team;
+    const foeList = rigEnabled && syncedFoes.current.length ? syncedFoes.current : foes;
+    const actor = roster.find(x => x.id === u.id) ?? u;
+    if (actor.energy < ENERGY_MAX || actor.hp <= 0) { if (rigEnabled) energyClickLock.current = false; return; }
+    const foe = foeList[ti]; if (!foe || foe.hp <= 0) { if (rigEnabled) energyClickLock.current = false; return; }
+    const amt = skillAmount(rigEnabled ? fighterEffectiveAttack(actor) : actor.attack, actor.element, foe.element);
+    const spentTeam = roster.map(x => x.id === actor.id ? { ...x, energy: 0 } : x);
     const actionId = rigEnabled ? cardActionId('skill') : '';
-    if (rigEnabled && cfg.id !== 'hard45') startAttackPreview([u.id], foe);
-    const applied = rigEnabled ? await requestCardAttack('energy', [u.id], `${init.seed}:energy:${++energyActionKey.current}`, actionId) : null;
+    if (rigEnabled && cfg.id !== 'hard45') startAttackPreview([actor.id], foe);
+    const applied = rigEnabled ? await requestCardAttack('energy', [actor.id], `${init.seed}:energy:${++energyActionKey.current}`, actionId) : null;
     if (rigEnabled && !applied) { cancelAttackPreview(); return; }
-    const damaged = applied?.foes ?? damageFoe(foes, ti, amt);
+    const damaged = applied?.foes ?? damageFoe(foeList, ti, amt);
     const nextTeam = applied?.team ?? spentTeam;
     const actualAmount = applied?.actualDamage ?? amt;
     if (applied) { showSkillEvents(applied.skillEvents); setConfirmedOutcome(applied.outcome); }
     if (applied && cfg.id === 'hard45') showOrbFocus(applied,foe);
     else showStrike(applied?.actualHits ?? [{ attackerId: u.id, amount: actualAmount }], foe, damaged[ti], true, rigEnabled ? actualAmount : undefined);
-    if (rigEnabled) queueKnockouts(foes, damaged, actionId, 'server-skill', hadRig.current ? RIG_IMPACT_MS : 0);
-    if (rigEnabled) { setFired(new Set([u.id])); later(() => setFired(new Set()), 700); }
+    if (rigEnabled) queueKnockouts(foeList, damaged, actionId, 'server-skill', hadRig.current ? RIG_IMPACT_MS : 0);
+    if (rigEnabled) { setFired(new Set([actor.id])); later(() => setFired(new Set()), 700); }
     setFoes(damaged); if (actualAmount > 0) { setHitFoe(ti); later(() => setHitFoe(null), 500); }
     setTeam(nextTeam); setLastDmg(actualAmount); setTotalDmg((s) => s === null ? null : s + actualAmount);
-    if (rigEnabled) finishEnergyAttack();
-    showBanner(`${u.name}技能 −${actualAmount}`, 'skill'); if (!rigEnabled) sound(880);
-    const fusedText = noteGuardianFusion(applied?.actualHits ?? [{ attackerId: u.id, amount: actualAmount }], nextTeam);
-    setLog(`${u.name}發動技能，對${foe.name}造成 ${actualAmount} 點傷害（不算步數、不觸發反擊）。${fusedText ? fusedText + '。' : ''}`);
+    if (rigEnabled) {
+      energyClickLock.current = false;
+      if (energyTapQueue.current.pending().length) later(() => setBusy(false), 80);
+      else finishEnergyAttack();
+    }
+    showBanner(`${actor.name}技能 −${actualAmount}`, 'skill'); if (!rigEnabled) sound(880);
+    const fusedText = noteGuardianFusion(applied?.actualHits ?? [{ attackerId: actor.id, amount: actualAmount }], nextTeam);
+    setLog(`${actor.name}發動技能，對${foe.name}造成 ${actualAmount} 點傷害（不算步數、不觸發反擊）。${fusedText ? fusedText + '。' : ''}`);
+  };
+  performUnleashRef.current = runUnleash;
+  const unleash = async (u: Unit) => {
+    if (rigEnabled) {
+      if (over || u.hp <= 0 || ti < 0 || u.energy < ENERGY_MAX || !fighterCanAct(u)) return;
+      if (refillRun.current || dragging || deathHold.size > 0 || deathPending.size > 0 || counterFoes.size > 0) return;
+      energyTapQueue.current.enqueue(u.id);
+      return;
+    }
+    await runUnleash(u);
   };
 
   const actionableLink = link;
@@ -1756,7 +1803,6 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert" aria-label="暫時無法確認本局勝負，尚未發放獎勵。"><button type="button" onClick={onRepick} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button></section>;
   return (
     <section ref={root} className={styles.wrap} onContextMenu={e => e.preventDefault()} data-revive-critical={revivePlay?.phase === 'down' ? 'true' : undefined} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={board.length}>
-      {orbFocus && <div key={orbFocus.key} className={styles.orbAttackFocus} data-testid="orb-attack-focus" data-target-id={orbFocus.presentation.targetId} aria-hidden="true">{orbFocus.presentation.groups.map(group=><div className={styles.orbAttackFocusItem} key={group.attackerId} data-source-id={group.attackerId} data-element={group.element} data-damage={group.amount}><ElementTreasureOrb element={getProductOrbFromBrand(group.element.toLowerCase() as 'space'|'air'|'water'|'fire'|'earth')} released preview animated={false} visualScale={0.8}/></div>)}</div>}
       {rigEnabled && <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute', pointerEvents: 'none' }}>
         <defs>
           <clipPath id="match3-soft-space" clipPathUnits="objectBoundingBox"><path d="M .42 .1 Q .5 .02 .58 .1 L .9 .42 Q .98 .5 .9 .58 L .58 .9 Q .5 .98 .42 .9 L .1 .58 Q .02 .5 .1 .42 Z" /></clipPath>
@@ -1766,6 +1812,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       <header className={styles.head}>
         {rigEnabled && <Link href="/" className={styles.homeLink} data-testid="match3-home" aria-label="回到首頁"><BattleHudIcon name="home" /></Link>}
         {forfeitBarFor('head')}
+        {cfg.id === 'hard45' && <DropCreditedChip score={dropScore} />}
         {rigEnabled && onRepick && <div className={`${styles.repick} ${styles.repickTop}`}><button type="button" data-testid="open-picker" disabled={busy || campaignAwaiting} onClick={onRepick} aria-label={campaignEnabled ? '我的卡片' : '重新選卡'}><><BattleHudIcon name="cards" /><span className={styles.srOnly}>{campaignEnabled ? '我的卡片' : '重新選卡'}</span></></button></div>}
         <div className={rigEnabled ? styles.srOnly : styles.headText}>
           <div className={styles.kicker} data-testid="match3-badge">{cfg.badge}</div>
@@ -1842,7 +1889,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
       {!log.startsWith('按住寶珠') && log ? <p className={rigEnabled ? styles.srOnly : styles.log} aria-live="polite" data-testid="match3-log">{log}</p> : <span data-testid="match3-log" aria-live="polite" hidden />}
 
-      {cfg.id === 'hard45' && <DropScoreboard score={dropScore} anchor={drag.ref} />}
+      {cfg.id === 'hard45' && <DropScoreboard score={dropScore} anchor={drag.ref} hideCredited />}
       <div ref={drag.ref} data-submitting={awaitingTurn ? 'true' : undefined} data-quiet-fail={rigEnabled ? 'true' : undefined} className={`${styles.board} ${cfg.cols > 7 ? styles.dense : ''}`} style={{ gridTemplateColumns: `repeat(${cfg.cols}, minmax(0, 1fr))`, ['--clear-duration' as string]: `${clearMs}ms` }} role="grid" aria-label="寶珠盤面（按住拖曳相鄰同色珠）" data-testid="match3-board" data-refill-epoch={rigEnabled ? refillEpoch : undefined} data-refilling={falling.size > 0 ? 'true' : undefined} aria-busy={rigEnabled ? busy : undefined} {...drag.handlers} onPointerDown={(e) => { requestShakeSway(); if ((link.length || linkMode) && !(e.target as HTMLElement).closest('[data-r]')) { setLink([]); setLinkMode(false); } if (!busy && !over && (e.target as HTMLElement).closest('[data-r]')) setDragging(true); drag.handlers.onPointerDown(e); }} onPointerUp={() => { setDragging(false); drag.handlers.onPointerUp(); }} onPointerCancel={() => { setDragging(false); drag.handlers.onPointerCancel(); }} onLostPointerCapture={() => setDragging(false)}>
         {board.map((row, r) => row.map((e, c) => { const kk = k(r, c); return (
           <OrbCell key={`${r}-${c}`} r={r} c={c} e={e} mp={magic[r]?.[c] ?? 0} shield={rigEnabled} store={drag.store} submitted={awaitingTurn && submittedPath.some(p => p.r === r && p.c === c)} flash={flash.has(kk)} shake={shake.has(kk)} drop={drop.has(kk)} fall={falling.get(kk)} empty={emptyCells.has(kk)} reward={rewards.has(kk)} />); }))}
@@ -1855,7 +1902,6 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         {lineSweep && <i key={lineSweep.key} className={styles.lineSweep} data-testid="match3-line-clear" data-axis={lineSweep.axis} data-index={lineSweep.index} style={lineSweep.axis === 'row' ? { top: `${(lineSweep.index + .5) / cfg.rows * 100}%`, left: 0, right: 0 } : { left: `${(lineSweep.index + .5) / cfg.cols * 100}%`, top: 0, bottom: 0 }} aria-hidden="true" />}
         {cfg.id === 'hard45' && <ShieldDropBadge store={drag.store} board={board} magic={magic} mode={cfg.id} host={drag.ref} />}
         {cfg.id === 'hard45' && <DropBurst score={dropScore} />}
-        {forfeitBarFor('board')}
         {banner && (banner.visual
           ? <div className={`${styles.chainEffect} ${banner.kind === 'skill' ? styles.chainCharged : ''} ${banner.kind === 'counter' ? styles.chainCounter : ''}`} data-testid="match3-chain-effect" role="status"><span className={styles.srOnly}>{banner.text}</span><span aria-hidden="true" className={styles.chainRing} /><span aria-hidden="true" className={styles.chainCore} /></div>
           : <div className={`${styles.banner} ${styles['b_' + banner.kind]}`} data-testid="match3-banner" role="status" aria-label={banner.text}><span className={styles.srOnly}>{banner.text}</span></div>)}
@@ -1870,6 +1916,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           const down = u.hp <= 0;
           const full = !down && u.energy >= ENERGY_MAX;
           const energyReady = rigEnabled && full && !busy && !over && !linkMode && !dragging && !deathHold.size && !deathPending.size && !counterFoes.size && ti >= 0 && fighterCanAct(u);
+          const canQueueEnergy = rigEnabled && full && !over && !linkMode && !dragging && !deathHold.size && !deathPending.size && !counterFoes.size && ti >= 0 && fighterCanAct(u);
           const dup = team.filter((x) => x.element === u.element).length > 1;
           const lead = rule === 'all-attack' || leads.has(u.id);
           const inLink = link.includes(u.id);
@@ -1902,7 +1949,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
                 <div className={styles.allyMeta}>{down ? '已倒下' : `${MATCH3_ORB_LABEL[u.element]}${dup ? (lead ? '・主攻' : '・輔助') : ''} ${u.energy}`}</div>
                 {rigEnabled && <span className={styles.compactEnergy} aria-hidden="true">{u.energy}</span>}
               </button>
-              {rigEnabled && !down && (cfg.id === 'hard45' && lastAllyBig && root.current ? createPortal(<button type="button" className={styles.manualEnergyOrb} data-solo-energy="true" data-testid="match3-ready-energy-orb" data-source-id={u.id} disabled={!energyReady} aria-label={`${u.name}能量寶珠，${busy ? '演出中' : over ? '本局已結束' : !full ? '能量未滿' : !fighterCanAct(u) ? '暫時受控' : '能量已滿，點擊攻擊'}`} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); void unleash(u); }}><ElementTreasureOrb element={getProductOrbFromBrand(u.element.toLowerCase() as 'space' | 'air' | 'water' | 'fire' | 'earth')} released preview animated={false} visualScale={0.8} /></button>, root.current) : full ? <button type="button" className={styles.manualEnergyOrb} data-testid="match3-ready-energy-orb" data-source-id={u.id} disabled={!energyReady} aria-label={`${u.name}能量寶珠，${busy ? '演出中' : over ? '本局已結束' : !fighterCanAct(u) ? '暫時受控' : '能量已滿，點擊攻擊'}`} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); void unleash(u); }}><ElementTreasureOrb element={getProductOrbFromBrand(u.element.toLowerCase() as 'space' | 'air' | 'water' | 'fire' | 'earth')} released preview animated={false} visualScale={0.8} /></button> : null)}
+              {rigEnabled && !down && (cfg.id === 'hard45' && lastAllyBig && root.current ? createPortal(<button type="button" className={styles.manualEnergyOrb} data-solo-energy="true" data-testid="match3-ready-energy-orb" data-source-id={u.id} disabled={!canQueueEnergy} aria-label={`${u.name}能量寶珠，${busy ? '演出中' : over ? '本局已結束' : !full ? '能量未滿' : !fighterCanAct(u) ? '暫時受控' : '能量已滿，點擊攻擊'}`} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); void unleash(u); }}><ElementTreasureOrb element={getProductOrbFromBrand(u.element.toLowerCase() as 'space' | 'air' | 'water' | 'fire' | 'earth')} released preview animated={false} visualScale={0.8} /></button>, root.current) : full ? <button type="button" className={styles.manualEnergyOrb} data-testid="match3-ready-energy-orb" data-source-id={u.id} disabled={!canQueueEnergy} aria-label={`${u.name}能量寶珠，${busy ? '演出中' : over ? '本局已結束' : !fighterCanAct(u) ? '暫時受控' : '能量已滿，點擊攻擊'}`} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); void unleash(u); }}><ElementTreasureOrb element={getProductOrbFromBrand(u.element.toLowerCase() as 'space' | 'air' | 'water' | 'fire' | 'earth')} released preview animated={false} visualScale={0.8} /></button> : null)}
               {!rigEnabled && full && !linkMode && <button type="button" className={`${styles.skill} ${rigEnabled && u.skillRuntime?.shield ? styles.skillWithShield : ''}`} data-testid="match3-skill" disabled={rigEnabled && !fighterCanAct(u)} onPointerDown={(e) => e.stopPropagation()} onClick={() => unleash(u)} aria-label={rigEnabled ? (fighterCanAct(u) ? '能量攻擊' : '暫時受控') : '技能'}><BattleHudIcon name="next" />{rigEnabled && !!u.skillRuntime?.shield && <span className={styles.skillShieldLine} data-testid="match3-ally-shield">{u.skillRuntime.shield}</span>}</button>}
             </div>
           );

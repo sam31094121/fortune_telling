@@ -1816,3 +1816,57 @@ section.wrap { touch-action: manipulation !important; }
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+
+/* ── R5（2026-12-01）：認輸／重選／入庫分數移出戰鬥區；武器只留底列；彈道＋落點；阿修羅融入 --ink。 */
+.forfeitBar[data-place="board"] { display: none !important; }
+@media (max-width: 640px) { .forfeitBar[data-place="head"] { display: flex !important; } }
+.wrap .head > .forfeitBar[data-place="head"] {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+.wrap[data-mode^="hard"] .head .forfeitBtn { min-height: 44px; min-width: 36px; padding: 0 4px; }
+.wrap[data-mode^="hard"] .orbAttackFocus { display: none !important; }
+
+.weaponTrail { fill: none; pointer-events: none; filter: none; }
+.weaponImpact { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .weaponTrail, .weaponImpact, .flyingWeapon { animation: none !important; }
+}
+
+/* 阿修羅卡面融入戰場底色 #14121a：去皮板、羽化邊緣、單向頂左光、腳底接地影；不改 public 圖、無整圈光暈。 */
+.wrap[data-mode^="hard"] .foes [data-asura-body="true"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.wrap[data-mode^="hard"] .foes [data-asura-body="true"] .fusedUnit { background: transparent; }
+.wrap[data-mode^="hard"] .foes [data-asura-body="true"] .fusedUnit > .foeArt,
+.wrap[data-mode^="hard"] .foes [data-asura-body="true"] .foeArt {
+  overflow: visible;
+  background: transparent;
+  -webkit-mask-image: radial-gradient(ellipse 74% 82% at 50% 46%, #000 48%, rgba(0,0,0,.72) 68%, transparent 86%);
+  mask-image: radial-gradient(ellipse 74% 82% at 50% 46%, #000 48%, rgba(0,0,0,.72) 68%, transparent 86%);
+}
+.wrap[data-mode^="hard"] .foes [data-asura-body="true"] .fusedUnit > .foeArt > img:first-child {
+  filter: drop-shadow(-6px -4px 8px rgba(255, 236, 200, 0.12));
+}
+.wrap[data-mode^="hard"] .foes [data-asura-body="true"] .fusedUnit::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 8px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.42), transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrap[data-mode^="hard"] .foes [data-asura-body="true"] .fusedUnit > .foeArt > img:first-child { filter: none; }
+}
