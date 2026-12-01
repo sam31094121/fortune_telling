@@ -13,6 +13,7 @@ import { requestShakeSway } from './useShakeSway';
 import { saturatingAdd } from '@/lib/beast-game/match3/orb-drop';
 import reviveStyles from './Match3Revive.module.css';
 import type { ReviveEvent } from '@/lib/beast-game/match3/revive';
+import { orbHasActed } from '@/lib/beast-game/match3/forfeit';
 import { REVIVE_CAP, reviveLeft } from '@/lib/beast-game/match3/revive-state';
 import { isKeluWeapon, advanceKeluCombo, emptyKeluCombo } from '@/lib/beast-game/match3/kelu-combo';
 import { canAcceptTreasurePress, decrementTreasureCatalog, upsertTreasureFlight, removeTreasureFlight, deathWarmTargets } from '@/lib/beast-game/match3/treasure-rapid-fire';
@@ -1154,20 +1155,27 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const forfeitReady = (cfg.id === 'hard45' || cfg.id === 'hard45b') && !!(init.guestBattleToken || init.sharedBattleToken);
   const [forfeitAsk, setForfeitAsk] = useState<null | 'forfeit' | 'repick'>(null);
   const [forfeitBusy, setForfeitBusy] = useState(false);
+  // 業主 12-01（B 方案 2）：「已出手」＝伺服端戰局版本 > 0（伺服器回傳的版本，非前端旗標）。我的卡片／重選／認輸共用同一個確認框。
+  const [leaveActed, setLeaveActed] = useState(false);
+  const actedNow = () => orbHasActed(init.sharedBattleToken ? sharedVersion.current : guestState.current.version);
+  const openLeaveAsk = (kind: 'forfeit' | 'repick') => { setLeaveActed(actedNow()); setForfeitAsk(kind); };
   const nearDeathTeam = team.length > 0 && team.some(u => u.hp > 0) && team.every(u => u.hp <= 0 || u.hp <= Math.max(1, Math.ceil(u.maxHp * 0.1)));
   const hopeless = forfeitReady && over === null && reviveLeftN <= 0 && nearDeathTeam;
   const forfeitBarFor = (place: 'head' | 'board') => (forfeitReady && over === null && <div className={styles.forfeitBar} data-place={place} data-testid="match3-forfeit-bar" data-hopeless={hopeless ? 'true' : undefined} data-ask={forfeitAsk ?? undefined}>
           {forfeitAsk === null ? <>
-            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('forfeit')} aria-label="認輸"><BattleHudIcon name="forfeit" /></button>
-            {onRepick && <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-repick" disabled={busy || forfeitBusy} onClick={() => setForfeitAsk('repick')} aria-label="重選"><BattleHudIcon name="repick" /></button>}
+            <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit" disabled={busy || forfeitBusy} onClick={() => openLeaveAsk('forfeit')} aria-label="認輸"><BattleHudIcon name="forfeit" /></button>
+            {onRepick && <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-repick" disabled={busy || forfeitBusy} onClick={() => openLeaveAsk('repick')} aria-label="重選"><BattleHudIcon name="repick" /></button>}
           </> : <>
-            <span className={styles.forfeitAsk} role="status" aria-label={forfeitAsk === 'repick' ? '認輸並重選？' : '確定認輸？'}><BattleHudIcon name={forfeitAsk === 'repick' ? 'repick' : 'forfeit'} /></span>
+            <span className={styles.forfeitAsk} role="status" aria-label={`${forfeitAsk === 'repick' ? '離開並重選？' : '確定認輸？'}${leaveActed ? '將記一敗' : '尚未出手，不記敗'}`}><BattleHudIcon name={forfeitAsk === 'repick' ? 'repick' : 'forfeit'} /></span>
+            <span className={styles.leaveNote} data-testid="match3-leave-note" data-acted={leaveActed ? 'true' : 'false'} aria-hidden="true">{leaveActed ? '將記一敗' : '尚未出手，不記敗'}</span>
             <button type="button" className={`${styles.forfeitBtn} ${styles.forfeitYes}`} data-testid="match3-forfeit-confirm" disabled={forfeitBusy} onClick={() => void sendForfeit(forfeitAsk)} aria-label={forfeitAsk === 'repick' ? '確定重選' : '確定認輸'}><BattleHudIcon name="ok" /></button>
             <button type="button" className={styles.forfeitBtn} data-testid="match3-forfeit-cancel" disabled={forfeitBusy} onClick={() => setForfeitAsk(null)} aria-label="取消"><BattleHudIcon name="cancel" /></button>
           </>}
         </div>);
   const sendForfeit = async (kind: 'forfeit' | 'repick') => {
     if (forfeitBusy || busy || over !== null) return;
+    // 出手前：不送認輸，走原本的「放開戰局」（共同卡庫＝RELEASE，親友＝直接回選卡），不記敗。按下時再以伺服端版本確認一次。
+    if (!actedNow() && onRepick) { setForfeitAsk(null); onRepick(); return; }
     setForfeitBusy(true);
     try {
       const snapshot = viewRef.current;
@@ -1842,7 +1850,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         {rigEnabled && <Link href="/" className={styles.homeLink} data-testid="match3-home" aria-label="回到首頁"><BattleHudIcon name="home" /></Link>}
         {forfeitBarFor('head')}
         {/* r7：本次入庫 DropCreditedChip（Tray 下箭＋數字）不再畫在戰鬥畫面（含頂列）；dropScore 狀態仍更新。 */}
-        {rigEnabled && onRepick && <div className={`${styles.repick} ${styles.repickTop}`}><button type="button" data-testid="open-picker" disabled={busy || campaignAwaiting} onClick={onRepick} aria-label={campaignEnabled ? '我的卡片' : '重新選卡'}><><BattleHudIcon name="cards" /><span className={styles.srOnly}>{campaignEnabled ? '我的卡片' : '重新選卡'}</span></></button></div>}
+        {rigEnabled && onRepick && <div className={`${styles.repick} ${styles.repickTop}`}><button type="button" data-testid="open-picker" disabled={busy || campaignAwaiting || forfeitBusy} onClick={forfeitReady && over === null ? () => openLeaveAsk('repick') : onRepick} aria-label={campaignEnabled ? '我的卡片' : '重新選卡'}><><BattleHudIcon name="cards" /><span className={styles.srOnly}>{campaignEnabled ? '我的卡片' : '重新選卡'}</span></></button></div>}
         <div className={rigEnabled ? styles.srOnly : styles.headText}>
           <div className={styles.kicker} data-testid="match3-badge">{cfg.badge}</div>
           <h1 className={styles.title} data-testid="match3-title">{cfg.title}<small className={styles.subtitle}>｜{cfg.subtitle}</small></h1>

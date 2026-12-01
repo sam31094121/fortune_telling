@@ -11,3 +11,12 @@ export function resolveForfeit(input: TurnInput) {
   const team = input.team.map(u => ({ ...u, hp: 0 }));
   return { forfeit: true as const, team, foes: input.foes, description: '認輸：本局以戰敗結算' };
 }
+
+/**
+ * 業主 12-01（B 方案 2）：「已出手」以伺服端戰局版本判定——版本 > 0 表示伺服器已接受過至少一手
+ * （連珠攻擊、卡片能量／連攜攻擊、法寶），不看前端旗標。版本只在伺服端結算出手時 +1（親友＝簽章憑據、共同卡庫＝CAS 寫入的 orbRun）。
+ * 出手前離開（我的卡片／重選／認輸）＝走原本的「放開戰局」不記敗；出手後離開＝走認輸，記一敗（同自然戰敗）。
+ */
+export function orbHasActed(version: number | undefined): boolean {
+  return typeof version === 'number' && Number.isSafeInteger(version) && version > 0;
+}

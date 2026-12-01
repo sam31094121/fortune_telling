@@ -10,6 +10,9 @@ import { exactBonus } from './cultivation';
 import { combatNumber } from './exact-combat';
 import { getCard } from './registry';
 import type { StakeOutcome } from '../beast-collection-ledger';
+import { orbOutcome } from './match3/battle-outcome';
+import { nextComebackRecord } from './match3/comeback';
+import { orbHasActed } from './match3/forfeit';
 import { creditBattleReward, exchangeShards, grantStarterPack, grantGrowthCards, migrateCollection } from '../beast-collection-ledger';
 import { deriveUnlockedMansions, gameCardIdsForMansion } from '../beast-growth-rewards';
 import { openBattleSession } from './battle-session';
@@ -59,7 +62,12 @@ export async function releaseCultivationBattle(owner:string,id:string) {
   return update(owner,current=>{
     if(!current.pendingBattle)return current;
     if(current.pendingBattle!==id)throw new Error('戰局不符，未解除其他戰鬥。');
-    return {...current,pendingBattle:null,hold:undefined,creditedIds:[...(current.creditedIds??[]),'closed:'+id]};
+    // 業主 12-01（B 方案 2）伺服端把關：寶珠戰「已出手」（orbRun 版本 > 0）且尚未分出勝負時放開戰局，
+    // 與認輸相同記一敗（同一個 nextComebackRecord，只在本局有挑戰紀錄時寫入）；出手前放開不記敗。不改數值、不發獎勵。
+    const run=current.orbRun;
+    const dodge=!!run&&run.id===id&&orbHasActed(run.version)&&orbOutcome(run.input.team,run.input.foes)===null;
+    const loss=dodge&&run!.input.comeback?{orbComeback:nextComebackRecord(run!.input.wins,current.orbComeback,'lose')}:{};
+    return {...current,...loss,pendingBattle:null,hold:undefined,creditedIds:[...(current.creditedIds??[]),'closed:'+id]};
   });
 }
 /** Only server-verified game outcomes call this helper. It is not exposed as a client grant API. */
