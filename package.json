@@ -189,7 +189,8 @@
     "health:bazi": "node scripts/bazi-health.mjs",
     "test:beast-match3-live-aim": "node tests/beast-match3-live-aim.test.cjs",
     "test:beast-match3-rapid-fire": "node tests/beast-match3-rapid-fire.cjs",
-    "test:beast-match3-formation-geometry": "node tests/beast-match3-formation-geometry.test.cjs && node tests/beast-match3-formation-geometry.cjs"
+    "test:beast-match3-formation-geometry": "node tests/beast-match3-formation-geometry.test.cjs && node tests/beast-match3-formation-geometry.cjs",
+    "test:beast-match3-asura-edge-color": "node tests/beast-match3-asura-edge-color.cjs"
   },
   "dependencies": {
     "@google/genai": "^2.13.0",

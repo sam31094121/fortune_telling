@@ -113,8 +113,9 @@ async function measure(page) {
     const focusVisible = !!(focus && getComputedStyle(focus).display !== 'none' && focus.getClientRects().length);
     const headForfeit = [...document.querySelectorAll('[data-testid="match3-forfeit-bar"][data-place="head"]')].some((el) => getComputedStyle(el).display !== 'none');
     const boardForfeit = [...document.querySelectorAll('[data-testid="match3-forfeit-bar"][data-place="board"]')].some((el) => getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0);
-    const credited = document.querySelector('[data-testid="orb-drop-credited"]');
-    const creditedInHead = !!(credited && credited.closest('header'));
+    const visible = (el) => !!(el && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden' && el.getClientRects().length);
+    const creditedVisible = visible(document.querySelector('[data-testid="orb-drop-credited"]'));
+    const scoreboardVisible = visible(document.querySelector('[data-testid="orb-drop-scoreboard"]'));
     return {
       trailCount: trails.length,
       impactCount: impacts.length,
@@ -124,7 +125,8 @@ async function measure(page) {
       focusVisible,
       headForfeit,
       boardForfeit,
-      creditedInHead,
+      creditedVisible,
+      scoreboardVisible,
     };
   }, TOL);
 }
@@ -190,7 +192,8 @@ async function measure(page) {
     const consoleOk = errors.length === 0;
     const ok = consoleOk && spawned && spawned.length === 3 && result.trailCount >= 3 && result.impactCount >= 3
       && result.uniqueFlights >= 3 && result.allAccurate && !result.focusVisible && !result.boardForfeit
-      && result.headForfeit && afterResize.allAccurate;
+      && result.headForfeit && afterResize.allAccurate
+      && !result.creditedVisible && !result.scoreboardVisible;
     console.log(JSON.stringify({ vp: vp.name, ok, spawned: spawned && spawned.length, console: errors, result, afterResize }, null, 2));
     if (!ok) failed.push({ vp: vp.name, errors, spawned, result, afterResize });
     await context.close();

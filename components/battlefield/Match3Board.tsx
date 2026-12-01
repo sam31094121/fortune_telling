@@ -7,7 +7,7 @@ import type { resolveOrbTurn } from '@/lib/beast-game/match3/resolve-turn';
 import OrbTreasures, { TreasureAnimation, type TreasureFlight } from './OrbTreasures';
 import { ReviveBanner, ReviveCardFx, ReviveChip, type RevivePhase } from './Match3Revive';
 import { ElementAffinityTint } from './ElementAffinityTint';
-import { DropScoreboard, DropCreditedChip, ShieldDropBadge, DropBurst, DROP_SCORE_IDLE, type DropScore } from './OrbDropScoreboard';
+import { ShieldDropBadge, DropBurst, DROP_SCORE_IDLE, type DropScore } from './OrbDropScoreboard';
 import { createTapQueue, queryAim } from '@/lib/beast-game/match3/live-aim';
 import { requestShakeSway } from './useShakeSway';
 import { saturatingAdd } from '@/lib/beast-game/match3/orb-drop';
@@ -1841,7 +1841,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       <header className={styles.head}>
         {rigEnabled && <Link href="/" className={styles.homeLink} data-testid="match3-home" aria-label="回到首頁"><BattleHudIcon name="home" /></Link>}
         {forfeitBarFor('head')}
-        {cfg.id === 'hard45' && <DropCreditedChip score={dropScore} />}
+        {/* r7：本次入庫 DropCreditedChip（Tray 下箭＋數字）不再畫在戰鬥畫面（含頂列）；dropScore 狀態仍更新。 */}
         {rigEnabled && onRepick && <div className={`${styles.repick} ${styles.repickTop}`}><button type="button" data-testid="open-picker" disabled={busy || campaignAwaiting} onClick={onRepick} aria-label={campaignEnabled ? '我的卡片' : '重新選卡'}><><BattleHudIcon name="cards" /><span className={styles.srOnly}>{campaignEnabled ? '我的卡片' : '重新選卡'}</span></></button></div>}
         <div className={rigEnabled ? styles.srOnly : styles.headText}>
           <div className={styles.kicker} data-testid="match3-badge">{cfg.badge}</div>
@@ -1918,7 +1918,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
       {!log.startsWith('按住寶珠') && log ? <p className={rigEnabled ? styles.srOnly : styles.log} aria-live="polite" data-testid="match3-log">{log}</p> : <span data-testid="match3-log" aria-live="polite" hidden />}
 
-      {cfg.id === 'hard45' && <DropScoreboard score={dropScore} anchor={drag.ref} hideCredited />}
+      {/* r7：DropScoreboard（Arrow＝本次掉珠、Stack＝全場入庫三圓）不再畫在戰鬥畫面；狀態仍由 dropScore／DropBurst 更新。 */}
       <div ref={drag.ref} data-submitting={awaitingTurn ? 'true' : undefined} data-quiet-fail={rigEnabled ? 'true' : undefined} className={`${styles.board} ${cfg.cols > 7 ? styles.dense : ''}`} style={{ gridTemplateColumns: `repeat(${cfg.cols}, minmax(0, 1fr))`, ['--clear-duration' as string]: `${clearMs}ms` }} role="grid" aria-label="寶珠盤面（按住拖曳相鄰同色珠）" data-testid="match3-board" data-refill-epoch={rigEnabled ? refillEpoch : undefined} data-refilling={falling.size > 0 ? 'true' : undefined} aria-busy={rigEnabled ? busy : undefined} {...drag.handlers} onPointerDown={(e) => { requestShakeSway(); if ((link.length || linkMode) && !(e.target as HTMLElement).closest('[data-r]')) { setLink([]); setLinkMode(false); } if (!busy && !over && (e.target as HTMLElement).closest('[data-r]')) setDragging(true); drag.handlers.onPointerDown(e); }} onPointerUp={() => { setDragging(false); drag.handlers.onPointerUp(); }} onPointerCancel={() => { setDragging(false); drag.handlers.onPointerCancel(); }} onLostPointerCapture={() => setDragging(false)}>
         {board.map((row, r) => row.map((e, c) => { const kk = k(r, c); return (
           <OrbCell key={`${r}-${c}`} r={r} c={c} e={e} mp={magic[r]?.[c] ?? 0} shield={rigEnabled} store={drag.store} submitted={awaitingTurn && submittedPath.some(p => p.r === r && p.c === c)} flash={flash.has(kk)} shake={shake.has(kk)} drop={drop.has(kk)} fall={falling.get(kk)} empty={emptyCells.has(kk)} reward={rewards.has(kk)} />); }))}

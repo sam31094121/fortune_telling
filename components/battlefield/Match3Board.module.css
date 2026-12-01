@@ -1981,3 +1981,47 @@ section.wrap { touch-action: manipulation !important; }
     filter: brightness(.93) saturate(.8) contrast(1.05);
   }
 }
+
+/* ── R7（2026-12-01）：方角落改為大半徑橢圓遮罩，四角在裁切盒前就淡到透明；加強羽化與 --ink #14121a 同色相罩，消除貼紙／直角感。不改 public 圖。 */
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .fusedUnit {
+  -webkit-mask-image: radial-gradient(ellipse 70% 86% at 50% 56%, #000 42%, rgba(0,0,0,.92) 62%, rgba(0,0,0,.55) 76%, rgba(0,0,0,.18) 88%, transparent 97%);
+  mask-image: radial-gradient(ellipse 70% 86% at 50% 56%, #000 42%, rgba(0,0,0,.92) 62%, rgba(0,0,0,.55) 76%, rgba(0,0,0,.18) 88%, transparent 97%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .fusedUnit > .foeArt,
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .foeArt {
+  border-radius: 0;
+  overflow: visible;
+  -webkit-mask-image: radial-gradient(ellipse 64% 80% at 50% 56%, #000 30%, rgba(0,0,0,.88) 52%, rgba(0,0,0,.48) 68%, rgba(0,0,0,.14) 82%, transparent 93%);
+  mask-image: radial-gradient(ellipse 64% 80% at 50% 56%, #000 30%, rgba(0,0,0,.88) 52%, rgba(0,0,0,.48) 68%, rgba(0,0,0,.14) 82%, transparent 93%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .fusedUnit > .foeArt > img:first-child,
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .foeArt > img:first-child {
+  filter: brightness(.92) saturate(.8) contrast(1.03) drop-shadow(-4px -3px 7px rgba(255, 236, 200, 0.08));
+}
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .fusedUnit > .foeArt::after {
+  background:
+    radial-gradient(ellipse 68% 76% at 50% 48%, rgba(20, 18, 26, 0) 22%, rgba(20, 18, 26, .16) 56%, rgba(20, 18, 26, .46) 78%, rgba(20, 18, 26, .78) 100%),
+    linear-gradient(180deg, rgba(20, 18, 26, .16) 0%, rgba(20, 18, 26, .05) 38%, rgba(20, 18, 26, .52) 100%);
+  mix-blend-mode: multiply;
+}
+.wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .fusedUnit::before {
+  background: radial-gradient(ellipse 62% 58% at 50% 44%, rgba(20, 18, 26, .28), transparent 78%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .fusedUnit > .foeArt > img:first-child,
+  .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] .foeArt > img:first-child {
+    filter: brightness(.91) saturate(.78) contrast(1.04);
+  }
+}
