@@ -1871,3 +1871,9 @@ section.wrap { touch-action: manipulation !important; }
 @media (prefers-reduced-motion: reduce) {
   .wrap[data-mode^="hard"] .foes [data-asura-body="true"] .fusedUnit > .foeArt > img:first-child { filter: none; }
 }
+
+/* 項目C（業主 12-01）：寬螢幕擊倒一隻後敵方列保留開局兩排高度（--foe-row-reserve 由 Match3Board 量測；未設定時 0，不影響手機／平板）。
+   卡片靠上排列，不被拉高；棋盤與珠徑維持開局大小，CLS≈0。 */
+@media (min-width: 1000px) {
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes:not([data-guardian-duel="true"]) { min-height: var(--foe-row-reserve, 0px); align-content: start; }
+}

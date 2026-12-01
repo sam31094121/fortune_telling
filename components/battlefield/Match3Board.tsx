@@ -773,6 +773,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const compactReserve = useRef<{ chrome: number; wrapH: number; teamH: number; hold?: { g1: number; g2: number; below: number; teamH: number; vw: number; vh: number } } | null>(null);
   // 手機 B 版面已量到「棋盤以上」間距：最後一隻放大那一次 render 就直接凍結（React 屬性，與放大同一幀生效）。
   const holdTopReady = useRef(false);
+  // 項目C：寬螢幕開局兩排敵方列高（同一批敵人在場時保留，見 measure）。
+  const foeRowReserve = useRef<{ ids: string[]; h: number; vw: number; vh: number } | null>(null);
   // 米其林 11/14：分出勝負（擊倒最後一隻、魔王爆炸）時不再重算棋盤寬與放大卡空間，也不還原 --compact-board-width，
   // 版面凍結到結算畫面出現為止（1280 寶珠不再 57.7→73.14px、手機放大卡不再縮回一排）。下一局（over 清空）再恢復量測。
   useLayoutEffect(() => {
@@ -795,6 +797,21 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         const head = element.querySelector<HTMLElement>('header');
         const roomUp = head ? Math.max(0, Math.floor(foesRow.getBoundingClientRect().top - head.getBoundingClientRect().bottom - 2)) + 'px' : '';
         if (roomUp && element.style.getPropertyValue('--foe-room-up') !== roomUp) element.style.setProperty('--foe-room-up', roomUp);
+      }
+      // 項目C（業主 12-01）：寬螢幕（≥1000）擊倒一隻後敵方由兩排收成一排，棋盤會上移 62px、珠子 51→54（CLS≈0.02）。
+      // 記住開局兩排陣形的列高（--foe-row-reserve，CSS 當 min-height），同一批敵人還在場就保留這段高度：棋盤、珠徑不動。
+      // 換關（敵人 id 不再是同一批）、決戰大卡、橫向分欄、手機與平板（<1000）一律不套用，照 main 原本行為。
+      if (foesRow) {
+        const ids = Array.from(foesRow.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]')).map(e => e.getAttribute('data-id') || '');
+        const wide = window.innerWidth >= 1000 && element.getAttribute('data-landscape-play') !== 'true' && !foesRow.hasAttribute('data-guardian-duel');
+        // 視窗尺寸改變（轉向、調整視窗）就放掉舊值重新量，避免 min-height 把舊的較高列高一直鎖住。
+        if (foeRowReserve.current && (foeRowReserve.current.vw !== window.innerWidth || foeRowReserve.current.vh !== window.innerHeight)) { foeRowReserve.current = null; element.style.removeProperty('--foe-row-reserve'); }
+        const formationBox = foesRow.getBoundingClientRect().height;
+        if (wide && foesRow.getAttribute('data-formation') === 'back3-front2' && formationBox > 0) foeRowReserve.current = { ids, h: Math.round(formationBox * 100) / 100, vw: window.innerWidth, vh: window.innerHeight };
+        const sameFoes = !!foeRowReserve.current && ids.length > 0 && ids.every(id => foeRowReserve.current!.ids.includes(id));
+        if (!sameFoes) foeRowReserve.current = null;
+        const keep = wide && sameFoes && foeRowReserve.current ? foeRowReserve.current.h + 'px' : '';
+        if (element.style.getPropertyValue('--foe-row-reserve') !== keep) { if (keep) element.style.setProperty('--foe-row-reserve', keep); else element.style.removeProperty('--foe-row-reserve'); }
       }
       const height = viewport?.height ?? window.innerHeight;
       const boardElement = element.querySelector<HTMLElement>('[data-testid="match3-board"]');
