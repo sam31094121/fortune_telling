@@ -801,10 +801,11 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       }
       // 項目C（業主 12-01）：寬螢幕（≥1000）擊倒一隻後敵方由兩排收成一排，棋盤會上移 62px、珠子 51→54（CLS≈0.02）。
       // 記住開局兩排陣形的列高（--foe-row-reserve，CSS 當 min-height），同一批敵人還在場就保留這段高度：棋盤、珠徑不動。
-      // 換關（敵人 id 不再是同一批）、決戰大卡、橫向分欄、手機與平板（<1000）一律不套用，照 main 原本行為。
+      // 換關（敵人 id 不再是同一批）、決戰大卡、橫向分欄一律不套用，照 main 原本行為。
+      // 項目6（業主 12-01）：手機與平板（<1000）同樣套用——390 擊倒後兩排收一排，棋盤上移 88px、珠子 47.28→51.14（CLS≈0.19）；保留開局列高後珠徑不變。
       if (foesRow) {
         const ids = Array.from(foesRow.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]')).map(e => e.getAttribute('data-id') || '');
-        const wide = window.innerWidth >= 1000 && element.getAttribute('data-landscape-play') !== 'true' && !foesRow.hasAttribute('data-guardian-duel');
+        const wide = element.getAttribute('data-landscape-play') !== 'true' && !foesRow.hasAttribute('data-guardian-duel');
         // 視窗尺寸改變（轉向、調整視窗）就放掉舊值重新量，避免 min-height 把舊的較高列高一直鎖住。
         if (foeRowReserve.current && (foeRowReserve.current.vw !== window.innerWidth || foeRowReserve.current.vh !== window.innerHeight)) { foeRowReserve.current = null; element.style.removeProperty('--foe-row-reserve'); }
         const formationBox = foesRow.getBoundingClientRect().height;

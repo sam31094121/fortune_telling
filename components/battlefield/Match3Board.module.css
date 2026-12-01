@@ -1884,9 +1884,10 @@ section.wrap { touch-action: manipulation !important; }
 
 /* 項目C（業主 12-01）：寬螢幕擊倒一隻後敵方列保留開局兩排高度（--foe-row-reserve 由 Match3Board 量測；未設定時 0，不影響手機／平板）。
    卡片靠上排列，不被拉高；棋盤與珠徑維持開局大小，CLS≈0。 */
-@media (min-width: 1000px) {
-  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes:not([data-guardian-duel="true"]) { min-height: var(--foe-row-reserve, 0px); align-content: start; }
-}
+/* 項目6（業主 12-01）：手機／平板也保留（不再限 ≥1000），擊倒後棋盤不上移、珠子不變大。 */
+.wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes:not([data-guardian-duel="true"]) { min-height: var(--foe-row-reserve, 0px); align-content: start; }
+/* 項目6：最後一隻倒下時認輸列收起，頂列 44→32 會把敵方列與棋盤一起上拉 12px；頂列保留戰鬥中的 44px 高。 */
+.wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .head { min-height: 44px; }
 
 /* ── R6（2026-12-01）：阿修羅本體去框、色階靠向戰場 --ink，加大下移使卡底與棋盤相接（不相交）；後三前二專格零重疊、不蓋血脈線。不改 public 圖。 */
 .wrap[data-mode^="hard"] .foes[data-formation="back3-front2"] [data-asura-body="true"] {
