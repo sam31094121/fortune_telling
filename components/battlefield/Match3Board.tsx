@@ -38,7 +38,7 @@ import { useBannerQueue } from './bead/useBannerQueue';
 import { getCard, playableCards } from '@/lib/beast-game/registry';
 import { CARD_FACE_STATS } from '@/lib/beast-game/card-face-stats';
 import { getSkill } from '@/cards/skills';
-import { elementMultiplier, type BeastElement } from '@/lib/beast-game/elements';
+import { ELEMENT_COUNTER, ELEMENT_ADVANTAGE_MULTIPLIER, ELEMENT_DISADVANTAGE_MULTIPLIER, type BeastElement } from '@/lib/beast-game/elements';
 import { fighterCanAct, fighterEffectiveAttack, endPlayerSkillTurn } from '@/lib/beast-game/match3/damage';
 import { initializePlayerSkills, runPlayerTurnSkills, orderPlayerHits, recalculatePlayerHit } from '@/lib/beast-game/match3/player-skills';
 import { orbSkillDisplay, type OrbSkillEvent } from '@/lib/beast-game/match3/skill-runtime';
@@ -217,8 +217,12 @@ function beep(freq: number) {
 export interface TreasurePractice { start?: {initial:import('@/lib/beast-game/match3/resolve-turn').TurnInput;guestBattleToken:string;guestBattleId:string;guestVersion:number}; scenario?: string; /** 試玩頁自訂標題（不在預設選單內的情境）。 */ scenarioLabel?: string; board: Board; magic: MagicGrid; book: TreasureBook; catalog: ReturnType<typeof treasureCatalog> }
 export interface Match3BoardProps { resumeBattleId?: string; treasurePractice?: TreasurePractice; seed?: number; teamIds?: readonly string[] | null; sameElementRule?: SameElementRule; onRepick?: () => void; mode?: Match3ModeId; progressOwner?: Match3ProgressOwner; campaignEnabled?: boolean; onCampaignContinue?: () => void; /** 覆寫用；未給＝第 8 關起殿後的四大神獸（reservedGuardianBossRule，與 foeAvailable 同源）。 */ isFinalBoss?: FinalBossRule }
 /** 畫面專用：只顯示既有克制表結果，不改傷害或選目標。 */
+// 前端不運算：只查克制表＋共用常數（同 ElementAffinityTint），顯示的倍率與伺服器的克制倍率一致。
+function edgeMult(attacker?: BeastElement, defender?: BeastElement): number {
+  return !attacker || !defender ? 1 : ELEMENT_COUNTER[attacker] === defender ? ELEMENT_ADVANTAGE_MULTIPLIER : ELEMENT_COUNTER[defender] === attacker ? ELEMENT_DISADVANTAGE_MULTIPLIER : 1;
+}
 function hitEdge(attacker?: BeastElement, defender?: BeastElement): { mult: number; edge: 'up' | 'down' | 'even' } {
-  const mult = attacker && defender ? elementMultiplier(attacker, defender) : 1;
+  const mult = edgeMult(attacker, defender);
   return { mult, edge: mult > 1 ? 'up' : mult < 1 ? 'down' : 'even' };
 }
 
@@ -430,7 +434,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         setOutgoing(to ? hits.filter(h=>h.amount>0&&h.attackerId).flatMap((h,i)=>{
           const actor=team.find(u=>u.id===h.attackerId);
           const from=root.current?.querySelector<HTMLElement>(`[data-testid="match3-ally"][data-id="${h.attackerId}"]`)?.getBoundingClientRect();
-          return actor&&from ? [{id:`${++projectileKey.current}:${i}`,sourceId:actor.id,targetId:foe.id,sourceName:actor.name,targetName:foe.name,element:actor.element,x1:from.left+from.width/2-bounds.left,y1:from.top-bounds.top,x2:to.left+to.width/2-bounds.left,y2:to.top+to.height/2-bounds.top,amount:h.amount,targetAsura:foes.findIndex(x=>x.id===foe.id)===4,multiplier:elementMultiplier(actor.element,foe.element)}] : [];
+          return actor&&from ? [{id:`${++projectileKey.current}:${i}`,sourceId:actor.id,targetId:foe.id,sourceName:actor.name,targetName:foe.name,element:actor.element,x1:from.left+from.width/2-bounds.left,y1:from.top-bounds.top,x2:to.left+to.width/2-bounds.left,y2:to.top+to.height/2-bounds.top,amount:h.amount,targetAsura:foes.findIndex(x=>x.id===foe.id)===4,multiplier:edgeMult(actor.element,foe.element)}] : [];
         }) : []);
         later(()=>setOutgoing([]),900);
       });
