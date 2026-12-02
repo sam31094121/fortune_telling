@@ -47,7 +47,7 @@ const board = fs.readFileSync(path.join(root, 'components/battlefield/Match3Boar
 assert.ok(!/data-testid="match3-rotate-hint"/.test(board), '不得再放全螢幕轉向提示');
 assert.match(board, /data-landscape-play/);
 assert.match(board, /data-formation=\{foeFormation \? 'back3-front2'/);
-assert.match(board, /data-asura-body=\{foeFormation && i === 4 \? 'true'/);
+assert.match(board, /data-asura-body=\{\(asuraSeatVisible && i === 4\) \|\| \(bigFoe && !foeIsHidden\(f\) && f\.hp > 0\) \? 'true'/);
 assert.match(board, /data-formation=\{teamFormation \? 'back3-front2'/);
 assert.match(css, /\.rotateHint \{ display: none !important; \}/);
 assert.ok(!/\.rotateHint \{ display: flex;/.test(css), '轉向提示不得再以 flex 蓋住畫面');

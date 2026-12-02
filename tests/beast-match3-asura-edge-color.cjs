@@ -120,6 +120,7 @@ async function layout(page) {
       creditedVisible: visible(credited),
       scoreboardVisible: visible(scoreboard),
       ink: getComputedStyle(wrap || document.documentElement).getPropertyValue('--ink').trim(),
+      landscape: !!(wrap && wrap.getAttribute('data-landscape-play') === 'true'),
     };
   });
 }
@@ -160,13 +161,13 @@ async function analyzeShot(pngBuf, info, dpr) {
     { name: 'tl', x: art.left, y: art.top, inx: 1, iny: 1 },
     { name: 'tr', x: art.right - 1, y: art.top, inx: -1, iny: 1 },
     { name: 'bl', x: art.left, y: art.bottom - 1, inx: 1, iny: -1 },
-    { name: 'br', x: art.right - 1, y: art.bottom - 1, inx: -1, iny: -1 },
+    { name: 'br', x: art.right - 1, y: art.bottom - 1, inx: -1, iny: -1, skipGate: !!info.landscape },
   ];
   const edges = [
     { name: 'mid-top', x: art.left + art.width / 2, y: art.top, inx: 0, iny: 1 },
     { name: 'mid-left', x: art.left, y: art.top + art.height / 2, inx: 1, iny: 0 },
-    { name: 'mid-right', x: art.right - 1, y: art.top + art.height / 2, inx: -1, iny: 0 },
-    // mid-bottom is the board-join zone; report only, not gated
+    { name: 'mid-right', x: art.right - 1, y: art.top + art.height / 2, inx: -1, iny: 0, skipGate: !!info.landscape },
+    // mid-bottom（直向）與 mid-right／br（橫向接棋盤側）為相接帶，只記錄不閘門。
     { name: 'mid-bottom', x: art.left + art.width / 2, y: art.bottom - 1, inx: 0, iny: -1, skipGate: true },
   ];
 

@@ -805,11 +805,12 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       // 項目6（業主 12-01）：手機與平板（<1000）同樣套用——390 擊倒後兩排收一排，棋盤上移 88px、珠子 47.28→51.14（CLS≈0.19）；保留開局列高後珠徑不變。
       if (foesRow) {
         const ids = Array.from(foesRow.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]')).map(e => e.getAttribute('data-id') || '');
-        const wide = element.getAttribute('data-landscape-play') !== 'true' && !foesRow.hasAttribute('data-guardian-duel');
+        const wide = element.getAttribute('data-landscape-play') !== 'true'; // R8: 決戰／最後一隻也保留開局列高，避免取消 reserve 造成棋盤微跳
         // 視窗尺寸改變（轉向、調整視窗）就放掉舊值重新量，避免 min-height 把舊的較高列高一直鎖住。
         if (foeRowReserve.current && (foeRowReserve.current.vw !== window.innerWidth || foeRowReserve.current.vh !== window.innerHeight)) { foeRowReserve.current = null; element.style.removeProperty('--foe-row-reserve'); }
         const formationBox = foesRow.getBoundingClientRect().height;
-        if (wide && foesRow.getAttribute('data-formation') === 'back3-front2' && formationBox > 0) foeRowReserve.current = { ids, h: Math.round(formationBox * 100) / 100, vw: window.innerWidth, vh: window.innerHeight };
+        // R8：只在尚未記錄時寫入開局列高，不要在 4→1 隻改格時覆寫變矮，導致棋盤上移。
+        if (wide && !foeRowReserve.current && foesRow.getAttribute('data-formation') === 'back3-front2' && formationBox > 0) foeRowReserve.current = { ids, h: Math.round(formationBox * 100) / 100, vw: window.innerWidth, vh: window.innerHeight };
         const sameFoes = !!foeRowReserve.current && ids.length > 0 && ids.every(id => foeRowReserve.current!.ids.includes(id));
         if (!sameFoes) foeRowReserve.current = null;
         const keep = wide && sameFoes && foeRowReserve.current ? foeRowReserve.current.h + 'px' : '';
@@ -1118,8 +1119,19 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const lastFoeShown = held ? held.lastFoe : lastFoeBig;
   const bigFoe = guardianDuel || lastFoeShown;
   const lastAllyBig = held ? held.lastAlly : lastAllyLive;
-  const visibleFoeCount = foes.filter((f) => !(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id) && !held?.foeIds.includes(f.id))).length;
-  const foeFormation = !bigFoe && !lastFoeShown && visibleFoeCount === 5;
+  const foeIsHidden = (f: { id: string; hp: number }) => !!(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id) && !held?.foeIds.includes(f.id));
+  const visibleFoeCount = foes.filter((f) => !foeIsHidden(f)).length;
+  const asuraSeatVisible = !!foes[4] && !foeIsHidden(foes[4]);
+  // R8：阿修羅本體在 1–5 隻時都維持專格（決戰／最後一隻 settled 後改掛同一套 data-asura-body 大卡，避免 1 隻空窗縮成小卡）。
+  const foeFormation = !bigFoe && !lastFoeShown && asuraSeatVisible && visibleFoeCount >= 1;
+  const smallFoeSlotByIndex: Record<number, string> = {};
+  if (foeFormation) {
+    let slot = 1;
+    foes.forEach((f, i) => {
+      if (i === 4 || foeIsHidden(f)) return;
+      smallFoeSlotByIndex[i] = String(slot++);
+    });
+  }
   const teamFormation = !lastAllyBig && team.length === 5;
   const duelRig = guardianDuel ? rigFor(foes[4].id) : null;
   const duelArt = duelRig ? rigFrameUrl(duelRig, duelRig.frames.some(frame => frame.id === 'land-crouch') ? 'land-crouch' : 'run-reach') : null;
@@ -1884,9 +1896,9 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       {debug && <div className={styles.sub} data-testid="match3-debug">[debug] 正式神獸卡 5v5・{cfg.cols}×{cfg.rows}＝{cfg.cols * cfg.rows} 顆寶珠・敵方 HP {cfg.enemyHp}／攻 {cfg.enemyAtk}／每 {cfg.counterEvery} 步反擊【待平衡】{cfg.diagonal ? '・可斜連' : ''}・seed {init.seed}</div>}
 
       <div className={rigEnabled ? styles.srOnly : styles.secHead}><span>{rigEnabled ? '敵方神獸（點選指定目標；出手時標示反擊中）' : '敵方神獸（點選指定目標；⏳ 為反擊倒數）'}</span><span>{over === 'win' ? '勝利' : over === 'lose' ? '落敗' : '戰鬥進行中'}</span></div>
-      <div data-hit-shake={hitShake && !(rigEnabled && stage.simultaneous && counterFoes.size > 1) ? (hitShake % 2 ? 'a' : 'b') : undefined} className={`${reviveStyles.shakeHost} ${styles.foes} ${rigEnabled && stage.simultaneous && counterFoes.size > 1 ? styles.fourBeastUnion : ''}`} style={rigEnabled && !foeFormation ? { gridTemplateColumns: `repeat(${foes.length}, minmax(0, 1fr))` } : undefined} data-testid="match3-enemies" data-guardian-duel={bigFoe || undefined} data-last-foe={lastFoeShown || undefined} data-formation={foeFormation ? 'back3-front2' : undefined}>
+      <div data-hit-shake={hitShake && !(rigEnabled && stage.simultaneous && counterFoes.size > 1) ? (hitShake % 2 ? 'a' : 'b') : undefined} className={`${reviveStyles.shakeHost} ${styles.foes} ${rigEnabled && stage.simultaneous && counterFoes.size > 1 ? styles.fourBeastUnion : ''}`} style={rigEnabled && !foeFormation && !bigFoe ? { gridTemplateColumns: `repeat(${foes.length}, minmax(0, 1fr))` } : undefined} data-testid="match3-enemies" data-guardian-duel={bigFoe || undefined} data-last-foe={lastFoeShown || undefined} data-formation={foeFormation ? 'back3-front2' : undefined} data-foe-count={String(visibleFoeCount)}>
         {foes.map((f, i) => rigEnabled && f.hp <= 0 && retiredFoes.has(f.id) && !held?.foeIds.includes(f.id) ? null : (
-          <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-rank={foeFormation ? (i % 2 === 1 ? 'front' : 'back') : undefined} data-asura-body={foeFormation && i === 4 ? 'true' : undefined} data-attack-lock={(hitFoe === i || strike?.targetId === f.id || outgoing.some(fl => fl.targetId === f.id)) || undefined} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
+          <button type="button" key={bigFoe ? `${f.id}:big` : f.id} data-testid="match3-enemy" data-id={f.id} data-rank={foeFormation && i !== 4 && smallFoeSlotByIndex[i] ? (Number(smallFoeSlotByIndex[i]) % 2 === 1 ? 'back' : 'front') : undefined} data-foe-slot={foeFormation ? smallFoeSlotByIndex[i] : undefined} data-asura-body={(asuraSeatVisible && i === 4) || (bigFoe && !foeIsHidden(f) && f.hp > 0) ? 'true' : undefined} data-attack-lock={(hitFoe === i || strike?.targetId === f.id || outgoing.some(fl => fl.targetId === f.id)) || undefined} data-held-retired={(rigEnabled && f.hp <= 0 && retiredFoes.has(f.id)) || undefined} data-hp={f.hp} data-cd={f.cd} data-target={i === ti ? '1' : '0'}
             disabled={!enemyReady(i)} data-waiting={f.hp > 0 && !enemyReady(i) ? 'true' : undefined} onClick={() => { if (enemyReady(i)) { setTarget(i); setLog(`目標改為${f.name}。`); } }}
             aria-pressed={i === ti} aria-label={`${f.name}，${MATCH3_ORB_LABEL[f.element]}屬性，HP ${f.hp}/${f.maxHp}${f.skillRuntime?.shield ? `，護盾 ${f.skillRuntime.shield}` : ''}${(f.skillRuntime?.stunnedTurns ?? 0) > 0 ? '，暫時受控，無法出手' : ''}，${f.hp > 0 && !enemyReady(i) ? '待命，前四張敵卡倒下後才能攻擊並參戰' : rigEnabled ? (counterFoes.has(i) ? '反擊中' : '由阿修羅選擇反擊卡') : `${f.cd} 步後反擊`}${i === ti ? '，目前目標' : enemyReady(i) ? '，點擊設為目標' : ''}`}
             className={`${styles.foe} ${i === ti ? styles.foeOn : ''} ${f.hp <= 0 && !deathHold.has(f.id) ? styles.down : ''} ${hitFoe === i ? styles.allyHit : ''} ${counterFoes.has(i) ? styles.foeAttack : ''} ${!rigEnabled && f.cd === 1 && f.hp > 0 ? styles.foeHot : ''}`}

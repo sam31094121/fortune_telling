@@ -3,6 +3,7 @@
  * R6 幾何：後三前二可見盒兩兩不相交、獸身不蓋他人血脈線；
  * 阿修羅卡底與棋盤相接（直向：底對頂；橫向 landscape-play：右對左），容差 ~1px、不相交。
  * 靜止與攻擊鎖定（data-attack-lock）兩態，涵蓋 360/384/390/412 與 844x390，以及 1280。
+ * R8：敵數 5→1 本體都在、1–4 面積大於 5、相接保持、棋盤頂／側不跳（手機列高 reserve）。
  */
 const { chromium } = require('/workspace/accept-boss-v4/node_modules/playwright');
 const fs = require('node:fs');
@@ -128,8 +129,8 @@ async function measure(page) {
       enemyCount: enemies.length,
     };
   });
-  if (!raw.asura || !raw.board || raw.enemyCount < 5) {
-    return { ok: false, reason: 'missing units', raw };
+  if (!raw.asura || !raw.board || raw.enemyCount < 1) {
+    return { ok: false, reason: 'missing units (need asura body at this enemy count)', raw: { enemyCount: raw.enemyCount, hasAsura: !!raw.asura, hasBoard: !!raw.board } };
   }
   const idle = analyze(raw, JOIN_TOL);
   const idleOk = idle.artPairs.length === 0 && idle.unitPairs.length === 0 && idle.hpHits.length === 0 && idle.join.ok;
@@ -180,6 +181,8 @@ async function measure(page) {
     asura: raw.asura,
     board: raw.board,
     joinMode: raw.joinMode,
+    enemyCount: raw.enemyCount,
+    asuraArea: raw.asura ? raw.asura.width * raw.asura.height : 0,
   };
 }
 
@@ -240,6 +243,54 @@ async function measure(page) {
     try {
       result = await measure(page);
       await page.screenshot({ path: path.join(OUT, `geo-${vp.name}.jpg`), type: 'jpeg', quality: 70 });
+      const area5 = result.asuraArea || 0;
+      const board0 = result.board;
+      const counts = [{ n: result.enemyCount, ok: result.ok, area: area5, join: result.idle && result.idle.join, boardJump: 0, boardJumpX: 0 }];
+      for (let down = 1; down <= 4; down++) {
+        await page.evaluate((k) => {
+          const d = window.__m3Debug;
+          if (!d || !d.foeHp) throw new Error('no __m3Debug.foeHp');
+          d.foeHp(k - 1, 0);
+        }, down);
+        await page.waitForFunction((n) => document.querySelectorAll('[data-testid="match3-enemy"]').length === n, 5 - down, { timeout: 8000 }).catch(() => {});
+        // Wait for --foe-row-reserve layout to settle so board.top matches the opening measurement (avoid mid-grid reflow).
+        const targetTop = board0 && board0.top;
+        if (targetTop != null) {
+          await page.waitForFunction((t) => {
+            const b = document.querySelector('[data-testid="match3-board"]');
+            if (!b) return false;
+            return Math.abs(b.getBoundingClientRect().top - t) <= 2;
+          }, targetTop, { timeout: 2500 }).catch(() => {});
+        }
+        await page.waitForTimeout(200);
+        const c = await measure(page);
+        const n = c.enemyCount;
+        const boardJump = (c.board && board0) ? Math.abs(c.board.top - board0.top) : 99;
+        const boardJumpX = (c.board && board0) ? Math.abs(c.board.left - board0.left) : 99;
+        const jumpOk = vp.landscape ? (boardJumpX <= 2 || boardJump <= 2) : boardJump <= 2;
+        const enlarged = n < 5 ? (c.asuraArea > area5 * 1.02) : true;
+        const goldShell = await page.evaluate(() => {
+          const asura = document.querySelector('[data-testid="match3-enemy"][data-asura-body="true"]');
+          const shell = asura && asura.querySelector('.fusedShell, [class*="fusedShell"]');
+          if (!asura) return { present: false };
+          const cs = getComputedStyle(asura);
+          const shellCs = shell ? getComputedStyle(shell) : null;
+          return {
+            present: true,
+            border: cs.border,
+            bg: cs.backgroundColor,
+            shellDisplay: shellCs ? shellCs.display : 'none',
+          };
+        });
+        const frameless = !goldShell.present ? false : ((goldShell.shellDisplay === 'none' || !goldShell.shellDisplay) && (!goldShell.border || /0px/.test(goldShell.border)));
+        const countOk = !!(c.ok && c.asura && jumpOk && enlarged && frameless);
+        counts.push({ n, ok: countOk, area: c.asuraArea, area5, enlarged, boardJump, boardJumpX, jumpOk, frameless, join: c.idle && c.idle.join, reason: c.reason, goldShell });
+        await page.screenshot({ path: path.join(OUT, `geo-${vp.name}-count-${n}.jpg`), type: 'jpeg', quality: 70 }).catch(() => {});
+        if (!countOk) {
+          result = Object.assign({}, result, { ok: false, reason: `count-${n}: ${c.reason || (!c.asura && 'no asura') || (!jumpOk && 'board jump') || (!enlarged && 'not enlarged') || (!frameless && 'gold frame') || 'fail'}` });
+        }
+      }
+      result.counts = counts;
     } catch (e) {
       result = { ok: false, reason: String((e && e.message) || e) };
       await page.screenshot({ path: path.join(OUT, `geo-fail-${vp.name}.jpg`), type: 'jpeg', quality: 70 }).catch(() => {});
@@ -261,6 +312,7 @@ async function measure(page) {
       atkHpHits: result && result.atk && result.atk.hpHits,
       asura: result && result.asura,
       board: result && result.board,
+      counts: result && result.counts,
       reason: result && result.reason,
     };
     console.log(JSON.stringify(row, null, 2));
