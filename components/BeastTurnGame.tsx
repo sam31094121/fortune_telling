@@ -11,6 +11,7 @@ import { BATTLE_VENUES } from '@/lib/beast-game/venues';
 import BattleArena from './battlefield/BattleArena';
 import BattlePanel, { BattleLog } from './battlefield/BattlePanel';
 import BattleDock from './battlefield/BattleDock';
+import { useBattleControlsReserve } from './battlefield/useBattleControlsReserve';
 import FusionOrbHud from './battlefield/FusionOrbHud';
 import BeastBattleVoice from './BeastBattleVoice';
 import BattleCardGuide from './battlefield/BattleCardGuide';
@@ -68,6 +69,7 @@ function BeastTurnGameScreen({ initialStep = 'mode', preparationEntry = false }:
   const ticketRef = useRef<string | null>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const match = account?.match;
+  useBattleControlsReserve(match?.status === 'PLAYING');
   useEffect(() => {
     if (account) accountRevisionRef.current = account.revision;
   }, [account]);

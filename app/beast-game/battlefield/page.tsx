@@ -33,6 +33,7 @@ import {
 } from '@/lib/beast-game/battlefield';
 import BattlePanel, { BattleLog } from '@/components/battlefield/BattlePanel';
 import BattleDock from '@/components/battlefield/BattleDock';
+import { useBattleControlsReserve } from '@/components/battlefield/useBattleControlsReserve';
 import { canStartBattle, fieldTeam } from '@/lib/beast-game/battle-bridge';
 import type { Action, Match } from '@/lib/beast-game/interactive';
 import type { BattleView } from '@/lib/beast-game/battle-view';
@@ -102,6 +103,7 @@ function BattlefieldScreen() {
   const { playing, begin: beginPlayback, play: playRound, reset: resetPlayback } = useCombatPlayback();
   // 懶人玩法：開戰就自動一路連擊到結束（2026-09-15）；原本困難模式每一回合都要手動按。
   const [automatic, setAutomatic] = useState(false);
+  useBattleControlsReserve(match?.status === 'PLAYING');
   const [battleHelp, setBattleHelp] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [seed, setSeed] = useState(secureSeed);

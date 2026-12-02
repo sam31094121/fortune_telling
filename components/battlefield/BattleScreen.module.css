@@ -197,6 +197,10 @@
 /* 一體成型（中等、困難）：操作區是內容高度（內容多時自己捲動），戰場拿走其餘高度。 */
 .split[data-dock='true'] { grid-template-rows: minmax(0, 1fr) auto; }
 .split[data-dock='true'] > [data-battle-controls] { max-height: 44dvh; }
+/* 項目7（業主 12-02）：對戰中操作區保留三鍵指令列的高度（--battle-controls-reserve 由 useBattleControlsReserve 量測）。
+   「繼續，阿修羅換卡」或「選後備」時不再從約 142px 收成 71／63px，戰場不上跳。結算畫面不套用。 */
+.split[data-dock='true']:not([data-finished='true']) > [data-battle-controls] { min-height: var(--battle-controls-reserve, 0px); }
+
 /* 結算（戰鬥已結束）：勝利／戰敗橫幅與戰利碎片都在操作區的捲動區裡，底下固定列（首戰贈卡＋再戰鈕）可以很高。
    原本 44dvh 的上限會把捲動區擠到只剩十幾像素，第一次贏的客戶看不到結果；結算時放寬上限讓結果有位置。 */
 .split[data-dock='true'][data-finished='true'] > [data-battle-controls] { max-height: 76dvh; }
