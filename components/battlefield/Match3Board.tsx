@@ -16,7 +16,7 @@ import type { ReviveEvent } from '@/lib/beast-game/match3/revive';
 import { orbHasActed } from '@/lib/beast-game/match3/forfeit';
 import { REVIVE_CAP, reviveLeft } from '@/lib/beast-game/match3/revive-state';
 import { isKeluWeapon, advanceKeluCombo, emptyKeluCombo } from '@/lib/beast-game/match3/kelu-combo';
-import { canAcceptTreasurePress, decrementTreasureCatalog, upsertTreasureFlight, removeTreasureFlight, deathWarmTargets } from '@/lib/beast-game/match3/treasure-rapid-fire';
+import { canAcceptTreasurePress, decrementTreasureCatalog, upsertTreasureFlight, removeTreasureFlight, deathWarmTargets, createImpactLedger, TREASURE_IMPACT_FALLBACK_MS, TREASURE_CLEAR_MS } from '@/lib/beast-game/match3/treasure-rapid-fire';
 import OrbDropAnimation from './OrbDropAnimation';
 import type { TreasureBook, TreasureUse, treasureCatalog } from '@/lib/beast-game/match3/treasures';
 import Match3ReplayLines from './Match3ReplayLines';
@@ -583,6 +583,15 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const [treasureGuard, setTreasureGuard] = useState(init.resumeInput?.treasureGuard ?? 1);
   const [treasureFlights, setTreasureFlights] = useState<TreasureFlight[]>([]);
   const [pendingTreasure, setPendingTreasure] = useState<string | null>(null);
+  // r9：每發寶器的傷害只在「飛行體抵達目標」那一刻結算一次（動畫命中回呼或保底計時，先到者生效）。
+  const impactLedger = useRef(createImpactLedger());
+  const impactSettle = useRef(new Map<string, () => void>());
+  const fireTreasureImpact = (id: string) => {
+    const fn = impactSettle.current.get(id);
+    if (!fn || !impactLedger.current.settle(id)) return;
+    impactSettle.current.delete(id);
+    fn();
+  };
   const pendingCounts = useRef(new Map<string, number>());
   const [treasureVisuals, setTreasureVisuals] = useState(0);
   const catalogRevision = useRef(0);
@@ -592,6 +601,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const keluUnlockAt = useRef(0);
   const boardTurn = useRef(false);
   const fireGen = useRef(0);
+  // r9：整局重開／卸載才換代。後面某一發失敗只作廢「還沒確認」的排隊請求（fireGen），已被伺服端確認的前幾發仍各自在命中當下結算、清掉動畫。
+  const battleGen = useRef(0);
   const syncedFoes = useRef(foes);
   const syncedTeam = useRef(team);
   const viewRef = useRef({ board, magic, wins, ti: 0, moves, attackBoost, treasureGuard, chosen, rule });
@@ -609,7 +620,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     return () => controller.abort();
   }, [rigEnabled, campaignEnabled, init.owner]);
   const turnRequest = useRef<AbortController | null>(null);
-  useEffect(() => () => { const request=turnRequest.current; turnRequest.current=null; request?.abort(); fireGen.current += 1; }, []);
+  useEffect(() => () => { const request=turnRequest.current; turnRequest.current=null; request?.abort(); fireGen.current += 1; battleGen.current += 1; }, []);
   useEffect(() => {
     if (treasureVisualsRef.current === 0) {
       syncedFoes.current = foes;
@@ -1220,8 +1231,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     setConfirmedOutcome(null); setRevivePlay(null); setReviveHold(false); setReviveLeftN(REVIVE_CAP); setDropScore(DROP_SCORE_IDLE); creditPending.current = 0; if (creditTimer.current) { clearTimeout(creditTimer.current); creditTimer.current = null; }
     setFalling(new Map()); setFlash(new Set()); setDrop(new Set()); setEmptyCells(new Set()); setRewards(new Set());
     setKnockouts([]); setDeathHold(new Set()); setDeathPending(new Set()); setResultHoldExpired(false); setWarmFreeze(null); setWarmResume(true); warmHeld.current = null; deathDelay.current.clear();
-    fireGen.current += 1; turnRequest.current?.abort(); turnRequest.current = null; boardTurn.current = false;
-    setTreasureFlights([]); treasureVisualsRef.current = 0; setTreasureVisuals(0); setBusy(false);
+    fireGen.current += 1; battleGen.current += 1; turnRequest.current?.abort(); turnRequest.current = null; boardTurn.current = false;
+    setTreasureFlights([]); impactSettle.current.clear(); treasureVisualsRef.current = 0; setTreasureVisuals(0); setBusy(false);
     keluUnlockAt.current = 0; keluCombo.current = emptyKeluCombo(); pendingCounts.current.clear(); setPendingTreasure(null);
     setStrike(null); setAttackCaption(null); setShieldBurst(null); setFusionBurst(null); setGuardianFx(null); fusionState.current = GUARDIAN_FUSION_START; setGuardActive(false); setCounterFoes(new Set()); setCounterVisuals([]); setHitTeam(new Set()); setSkillVisuals([]);
     const rng = rngRef.current; const nextWins = rigEnabled ? nextProgressionWins(wins, over === 'win') : 0; setWins(nextWins); const n = pickLineup(rng, teamIds, cfg, nextWins); const b = generateDragBoard(rng, cfg.rows, cfg.cols, cfg.diagonal, rigEnabled ? progressionStage(nextWins).minChain : 3);
@@ -1306,6 +1317,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     catalogRevision.current++;
     const localRev = catalogRevision.current;
     const gen = fireGen.current;
+    const bgen = battleGen.current;
     setTreasures(cur => decrementTreasureCatalog(cur, element, variant));
     battleId.current ||= crypto.randomUUID();
     const actionId = battleId.current + ':treasure:' + (++treasureAction.current);
@@ -1366,20 +1378,24 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         const targetNode = root.current!.querySelector('[data-testid="match3-enemy"][data-id="'+result.effect.targetId+'"]') ?? root.current!.querySelector('[data-testid="match3-enemy"]');
         const targetBox = (targetNode ?? root.current)!.getBoundingClientRect();
         const extra = (result.effect.signature?.hits ?? []).map(h => { const n = root.current!.querySelector('[data-testid="match3-enemy"][data-id="'+h.targetId+'"]'); const b = (n ?? targetNode ?? root.current)!.getBoundingClientRect(); return { x: b.left+b.width/2-bounds.left, y: b.top+b.height/2-bounds.top, damage: h.damage, shattered: h.shieldShattered }; });
-        const confirmed: TreasureFlight = {effect:result.effect,x1:source.left+source.width/2-bounds.left,y1:source.top+source.height/2-bounds.top,x2:targetBox.left+targetBox.width/2-bounds.left,y2:targetBox.top+targetBox.height/2-bounds.top, chain: timing?.chain, intent: false, flightMs: timing?.flightMs, extra};
+        // r9：伺服端（訪客／試玩）會把 effect.id 改寫成 guest:…；動畫一律用本機 actionId 當鍵，命中結算、斷風輪補傷害、清除動畫才對得上同一發。
+        const confirmed: TreasureFlight = {effect:{...result.effect,id:actionId},x1:source.left+source.width/2-bounds.left,y1:source.top+source.height/2-bounds.top,x2:targetBox.left+targetBox.width/2-bounds.left,y2:targetBox.top+targetBox.height/2-bounds.top, chain: timing?.chain, intent: false, flightMs: timing?.flightMs, extra};
         // 斷風輪若已先起飛，只補上傷害數字、不重開動畫，避免接上伺服端結果時重播造成卡頓。
         setTreasureFlights(cur => upsertTreasureFlight(cur, confirmed));
         const elapsed = performance.now() - pressedAt;
-        const damageDelay = timing ? Math.max(0, timing.damageAt - elapsed) : 950;
-        const clearDelay = timing ? Math.max(0, timing.clearAt - elapsed) : 1900;
-        later(() => {
-          if (gen !== fireGen.current) return;
+        const damageDelay = timing ? Math.max(0, timing.damageAt - elapsed) : TREASURE_IMPACT_FALLBACK_MS;
+        const clearDelay = timing ? Math.max(0, timing.clearAt - elapsed) : TREASURE_CLEAR_MS;
+        impactSettle.current.set(actionId, () => {
+          if (bgen !== battleGen.current) return;
+          (window as unknown as { __m3TreasureLog?: unknown[] }).__m3TreasureLog?.push({ id: actionId, t: performance.now(), damage: result.effect.damage, targetId: result.effect.targetId });
           // 四神合體動畫進行中不震（避免 220ms 震動覆寫它的 animation）。
           if (!draggingNow.current && !document.querySelector(`[data-testid="match3-enemies"].${styles.fourBeastUnion}`)) setHitShake(n => n + 1);
           queueKnockouts(liveFoes, result.foes, actionId, 'server-treasure', 0); setTeam(result.team); setFoes(result.foes); setConfirmedOutcome(result.outcome); setTreasureGuard(result.guardScale); setLastDmg(result.effect.damage); setTotalDmg(d=>d===null?null:d+result.effect.damage); setLog(result.effect.description); setSupportText([result.effect.description,result.comebackText].filter(Boolean).join('；')); cue('impact');
-        }, damageDelay);
+        });
+        // 一般寶器：等 TreasureAnimation 的命中回呼（飛行體抵達那一幀）；這裡只是分頁背景化時的保底。斷風輪沿用 timing.damageAt。
+        later(() => fireTreasureImpact(actionId), damageDelay);
         later(() => {
-          if (gen !== fireGen.current) return;
+          if (bgen !== battleGen.current) return;
           setTreasureFlights(cur => removeTreasureFlight(cur, actionId)); bumpTreasureVisuals(-1);
         }, clearDelay);
       } catch (e) {
@@ -2005,10 +2021,10 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           );
         })}
       </div>
-      {rigEnabled && (campaignEnabled || treasurePractice) && <OrbTreasures partyCount={cfg.id === 'hard45' ? team.length : undefined} catalog={lastAllyBig ? treasures.filter(x => x.ownerId === (held?.lastAllyId ?? team.find(u => u.hp > 0)?.id)) : treasures} sideDock={cfg.id==='hard45'&&lastAllyBig} disabled={!!over || (busy && treasureVisuals === 0)} guard={treasureGuard} pending={pendingTreasure} onUse={useTreasure}/>}
+      {rigEnabled && (campaignEnabled || treasurePractice) && <OrbTreasures partyCount={cfg.id === 'hard45' ? team.length : undefined} catalog={lastAllyBig ? treasures.filter(x => x.ownerId === (held?.lastAllyId ?? team.find(u => u.hp > 0)?.id)) : treasures} sideDock={cfg.id==='hard45'&&lastAllyBig} disabled={!!over || (busy && treasureVisuals === 0)} guard={treasureGuard} pending={pendingTreasure} selected={pendingTreasure ?? (treasureFlights.length ? treasureFlights[treasureFlights.length - 1].effect.element + ':' + treasureFlights[treasureFlights.length - 1].effect.variant : null)} onUse={useTreasure}/>}
       {orbDrops && <OrbDropAnimation drops={orbDrops.drops} catches={orbDrops.catches} onSound={cue} tally={orbDrops.tally} onCredit={drop => { creditPending.current = saturatingAdd(creditPending.current, drop.weight ?? 1).value; if (!creditTimer.current) creditTimer.current = setTimeout(flushCredit, 350); const reward=drop.reward; if(reward)setTreasures(items=>items.map(x=>x.ownerId===drop.ownerId && x.element===reward.element && x.variant===reward.variant && reward.count>x.count ? {...x,count:reward.count} : x)); }} onDone={() => { const finish=finishOrbDrops.current; finishOrbDrops.current=null; const exactCredited = orbDrops.tally ? orbDrops.tally.perSlot.reduce((n, r) => saturatingAdd(n, r.count).value, 0) : null; if (creditTimer.current) { clearTimeout(creditTimer.current); creditTimer.current = null; } creditPending.current = 0; if (exactCredited !== null) setDropScore(sc => ({ ...sc, chainCredited: exactCredited })); setOrbDrops(null); finish?.(); }}/>}
       {rigEnabled && !mobileActionless && actions}
-      {treasureFlights.map(flight => <TreasureAnimation key={flight.effect.id} flight={flight}/>)}
+      {treasureFlights.map(flight => <TreasureAnimation key={flight.effect.id} flight={flight} onImpact={fireTreasureImpact}/>)}
       {!rigEnabled && onRepick && <div className={styles.repick}><button type="button" data-testid="open-picker" onClick={onRepick} aria-label="重新選卡"><BattleHudIcon name="cards" /></button></div>}
 
       {!rigEnabled && !mobileActionless && actions}

@@ -154,3 +154,48 @@
    平板桌機（≥641）：下方有空白，按鈕直接加高到 44px，版面其他元素不動（chrome 預留已含此空間）。側欄（data-side-dock）本來就是 44px，不動。 */
 @media (max-width:640px){.inventory:not([data-side-dock="true"]) .slots button::before{content:"";position:absolute;left:0;right:0;top:-19px;bottom:0}}
 @media (min-width:641px){.inventory:not([data-side-dock="true"]) .slots button{height:44px;min-height:44px}}
+
+/* ===== r9（業主 12-02）武器選取與命中精細度 =====
+   1) 選中：被選中的那一把＝內框 2px＋底部 3px 元素色條＋微亮；其他可用的幾把略降飽和，一眼看出是哪一把。不加整圈外光、不改尺寸。
+   2) 按壓：按下即縮 .9（data-pressed）；每按一下 data-tap 在 a／b 間切換，重播一次內框收束波紋，連點每一下都看得到。
+   3) 等伺服端（data-pending）不再一直縮著，只維持選中樣式，連發時按鈕不會卡在縮小。 */
+.slots button[data-selected="true"]:not(:disabled),.slots button[data-selected="true"][data-pending="true"]{border-color:var(--treasure-color);box-shadow:inset 0 0 0 2px var(--treasure-color),inset 0 -3px 0 0 var(--treasure-color);filter:brightness(1.22);opacity:1}
+.slots button[data-pending="true"]:not([data-pressed="true"]):not(:active){transform:none}
+.slots button[data-pressed="true"]:not(:disabled){transform:scale(.9)}
+.inventory[data-has-selected="true"] .slots button:not([data-selected="true"]):not(:disabled){filter:saturate(.6) brightness(.8)}
+.slots button[data-tap="a"]:not(:disabled){animation:r9-tap-a .3s ease-out}
+.slots button[data-tap="b"]:not(:disabled){animation:r9-tap-b .3s ease-out}
+@keyframes r9-tap-a{0%{box-shadow:inset 0 0 0 7px var(--treasure-color)}100%{box-shadow:inset 0 0 0 2px var(--treasure-color),inset 0 -3px 0 0 var(--treasure-color)}}
+@keyframes r9-tap-b{0%{box-shadow:inset 0 0 0 7px var(--treasure-color)}100%{box-shadow:inset 0 0 0 2px var(--treasure-color),inset 0 -3px 0 0 var(--treasure-color)}}
+@media(prefers-reduced-motion:reduce){.slots button[data-tap]{animation:none}}
+
+/* 4) 命中時刻統一：一般寶器飛行體在 --impact-ms（1150ms×72%）抵達；命中氣環、命中框、傷害數字、元素追擊都從這一刻才出現（之前 750–920ms 各自錯開）。
+      斷風輪（data-kelu）沿用原時序，不在此改。 */
+.animation:not([data-kelu]) .hitAura{animation:r9-hit .62s var(--impact-ms,828ms) cubic-bezier(.15,.75,.25,1) both}
+@keyframes r9-hit{0%{transform:scale(.3);opacity:.95}60%,100%{transform:scale(1.15);opacity:0}}
+.animation:not([data-kelu]) .target i{animation-name:r9-impact;animation-duration:.6s;animation-delay:var(--impact-ms,828ms)}
+.animation:not([data-kelu]) .target i:nth-child(2){animation-delay:calc(var(--impact-ms,828ms) + 80ms)}
+.animation:not([data-kelu]) .target i:nth-child(3){animation-delay:calc(var(--impact-ms,828ms) + 160ms)}
+@keyframes r9-impact{0%{opacity:0}12%,62%{opacity:1}100%{opacity:0}}
+.animation:not([data-kelu]) .target span{animation:r9-damage .9s var(--impact-ms,828ms) both}
+@keyframes r9-damage{0%{opacity:0;translate:0 8px}10%{opacity:1;translate:0 0}80%{opacity:1;translate:0 -4px}100%{opacity:0;translate:0 -12px}}
+.animation:not([data-kelu]) .sigHit{animation-delay:calc(var(--impact-ms,828ms) + 120ms + var(--sig-i,0) * 140ms)}
+
+/* 5) 落點標記：起飛即在被鎖定那一隻的卡框四角出現（大小＝目標卡 rect＋6px，由 JS 每幀跟著目標），命中當下收緊並在卡內閃一次（只限卡框內，不是整圈外光）。 */
+.landMark{position:absolute;left:0;top:0;width:72px;height:72px;translate:-50% -50%;z-index:5;pointer-events:none;opacity:0;--lm:var(--treasure-color);
+  background:
+    linear-gradient(var(--lm),var(--lm)) top left/14px 3px no-repeat,linear-gradient(var(--lm),var(--lm)) top left/3px 14px no-repeat,
+    linear-gradient(var(--lm),var(--lm)) top right/14px 3px no-repeat,linear-gradient(var(--lm),var(--lm)) top right/3px 14px no-repeat,
+    linear-gradient(var(--lm),var(--lm)) bottom left/14px 3px no-repeat,linear-gradient(var(--lm),var(--lm)) bottom left/3px 14px no-repeat,
+    linear-gradient(var(--lm),var(--lm)) bottom right/14px 3px no-repeat,linear-gradient(var(--lm),var(--lm)) bottom right/3px 14px no-repeat;
+  filter:drop-shadow(0 0 1px #120f18) drop-shadow(0 1px 1px #120f18);
+  animation:r9-lock .16s ease-out both,r9-land .46s var(--impact-ms,828ms) ease-out forwards}
+.landMark::before{content:"";position:absolute;inset:3px;border-radius:8px;background:color-mix(in srgb,var(--lm) 42%,transparent);mix-blend-mode:screen;opacity:0;animation:r9-flash .38s var(--impact-ms,828ms) ease-out both}
+.animation[data-kelu] .landMark{animation:r9-lock .12s ease-out both,r9-land .3s calc(var(--flight-ms,560ms) * .22) ease-out forwards}
+.animation[data-kelu] .landMark::before{animation-delay:calc(var(--flight-ms,560ms) * .22)}
+@keyframes r9-lock{0%{opacity:0;scale:1.18}100%{opacity:1;scale:1}}
+@keyframes r9-land{0%{opacity:1;scale:1}30%{opacity:1;scale:.9}100%{opacity:0;scale:.9}}
+@keyframes r9-flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.landMark{animation:r9-land .46s var(--impact-ms,828ms) both;opacity:1}.landMark::before{animation-duration:.5s}}
+/* r9：選中框改用 outline（不被棋盤側的 box-shadow 規則蓋掉），2px 元素色、內縮 2px。 */
+.slots button[data-selected="true"]:not(:disabled){outline:2px solid var(--treasure-color);outline-offset:-2px}

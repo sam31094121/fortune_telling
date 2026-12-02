@@ -2314,3 +2314,8 @@ section.wrap { touch-action: manipulation !important; }
     align-self: stretch !important;
   }
 }
+
+/* r9（業主 12-02）：被選中的武器底部 3px 元素色條＋內亮（hard45 版底的 inset 陰影規則權重較高，這裡再提高一級）。 */
+.wrap[data-mode] [data-testid="orb-treasures"] button[data-treasure][data-selected="true"][data-count]:not(:disabled) {
+  box-shadow: inset 0 -3px 0 0 var(--treasure-color), inset 0 0 10px color-mix(in srgb, var(--treasure-color) 38%, transparent);
+}

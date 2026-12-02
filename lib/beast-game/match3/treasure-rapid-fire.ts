@@ -66,3 +66,29 @@ export function deathWarmTargets<T extends { foeId: string }>(
   const allow = new Set(freezeTo);
   return all.filter((w) => allow.has(w.foeId));
 }
+
+/**
+ * r9（業主 12-02）：一般寶器的命中時刻＝飛行體抵達目標的那一格（tf-fly 1.15s 的 72%）。
+ * 傷害只在這一刻結算一次；命中光環、落點標記、傷害數字也都從這一刻才出現。
+ * 斷風輪沿用自己的 timing.damageAt（5f412eed），不在此改。
+ */
+export const TREASURE_FLIGHT_MS = 1150;
+export const TREASURE_IMPACT_MS = Math.round(TREASURE_FLIGHT_MS * 0.72);
+export const TREASURE_CLEAR_MS = 1900;
+/** 動畫命中回呼若因分頁背景化沒跑到，最遲在這個時間補結算（仍只結算一次）。 */
+export const TREASURE_IMPACT_FALLBACK_MS = TREASURE_IMPACT_MS + 400;
+
+/** 每發寶器各自的結算帳：同一個 actionId 只能結算一次，先到者（動畫命中或保底計時）生效。 */
+export function createImpactLedger() {
+  const done = new Set<string>();
+  return {
+    settle(id: string): boolean {
+      if (!id || done.has(id)) return false;
+      done.add(id);
+      return true;
+    },
+    has: (id: string) => done.has(id),
+    size: () => done.size,
+    reset: () => done.clear(),
+  };
+}
