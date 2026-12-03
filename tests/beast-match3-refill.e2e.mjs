@@ -149,15 +149,16 @@ try {
       await js(`(()=>{const key='match3-hard-campaign-guest-v1',p=JSON.parse(sessionStorage.getItem(key));p.wins=${wins};sessionStorage.setItem(key,JSON.stringify(p));})()`);
       await click('[data-testid="start-battle"]');
     }
-    await wait(`document.querySelectorAll('[data-testid="match3-board"] [data-r]').length===56`);
+    // 5ca0da3：新困難局固定7×7；下方注入的8列舊存檔仍保留56格斷言。
+    await wait(`document.querySelectorAll('[data-testid="match3-board"] [data-r]').length===49`);
     await sleep(300);
   };
   const state = async (fixture=false) => js(`(()=>{
     const root=document.querySelector('[data-testid="match3-board"]');
     let f=root[Object.keys(root).find(k=>k.startsWith('__reactFiber$'))], chosen;
-    for(;f;f=f.return){let hooks=[],h=f.memoizedState;for(let i=0;h&&i<80;i++,h=h.next)hooks.push(h);if(hooks.filter(h=>Array.isArray(h.memoizedState)&&h.memoizedState.length===8&&Array.isArray(h.memoizedState[0])).length>=2){chosen=hooks;break;}}
+    for(;f;f=f.return){let hooks=[],h=f.memoizedState;for(let i=0;h&&i<80;i++,h=h.next)hooks.push(h);if(hooks.filter(h=>Array.isArray(h.memoizedState)&&[7,8].includes(h.memoizedState.length)&&Array.isArray(h.memoizedState[0])&&h.memoizedState.every(row=>row.length===7)).length>=2){chosen=hooks;break;}}
     if(!chosen)throw Error('Fixture owner not found');
-    const matrix=chosen.filter(h=>Array.isArray(h.memoizedState)&&h.memoizedState.length===8&&Array.isArray(h.memoizedState[0]));
+    const matrix=chosen.filter(h=>Array.isArray(h.memoizedState)&&[7,8].includes(h.memoizedState.length)&&Array.isArray(h.memoizedState[0])&&h.memoizedState.every(row=>row.length===7));
     const b=matrix.find(h=>typeof h.memoizedState[0][0]==='string'), m=matrix.find(h=>typeof h.memoizedState[0][0]==='number');
     const t=chosen.find(h=>Array.isArray(h.memoizedState)&&h.memoizedState.length&&h.memoizedState[0]?.energy!==undefined&&h.memoizedState[0]?.hp!==undefined);
     const e=chosen.find(h=>Array.isArray(h.memoizedState)&&h.memoizedState.length&&h.memoizedState[0]?.cd!==undefined&&h.memoizedState[0]?.hp!==undefined);

@@ -120,4 +120,8 @@ console.log('annual shensha paper golden: ok');
   const w = calculateDualChart({ birthDate: '1987-08-12', birthTime: '08:00', gender: 'female', calendarType: 'solar', timezone: 'Asia/Taipei' });
   assert.ok(!['year', 'month', 'day'].some(k => w.specialStars.byPillar[k as 'year'].some((s: any) => s.name === '福德' || s.name === '伏吟')), '1987 female: 無福德伏吟');
   console.log('paper 福德/伏吟 added: ok');
+  assert.deepEqual(w.specialStars.coverage.find(x=>x.id==='xueren')!.matchedPillars,['hour'],'申月查辰只落時柱，不補日柱');
+  assert.deepEqual(r.specialStars.coverage.find(x=>x.id==='xueren')!.matchedPillars,[],'未月查酉，本例四柱無酉');
+  assert.ok(w.baziSourceGuide.sections.find(x=>x.title==='血刃與月空')!.text.includes('本盤月支申，查表地支為辰；符合柱位：時柱。'));
+  assert.ok(r.baziSourceGuide.sections.find(x=>x.title==='血刃與月空')!.text.includes('本盤月支未，查表地支為酉；符合柱位：無。'));
 }

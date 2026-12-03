@@ -91,8 +91,10 @@ for (const c of CASES) {
       await evalJs(clickText('國曆生日')); await sleep(300);
       await evalJs(typeInto(`e.getAttribute('aria-label') === '民國年'`, c.y)); await evalJs(typeInto(`e.getAttribute('aria-label') === '月份'`, c.m)); await evalJs(typeInto(`e.getAttribute('aria-label') === '日期'`, c.d)); await sleep(200);
       await evalJs(clickText(c.g)); await sleep(300);
-      await evalJs(clickText('我知道出生時辰')); await sleep(800);
-      assert(await evalJs(clickText(c.h)), 'hour card');
+      assert(await evalJs(clickText('我知道出生時辰')), 'known-hour control');
+      try { await waitFor(`!![...document.querySelectorAll('button')].find(e => e.textContent.trim().startsWith(${JSON.stringify(c.h)}) && e.getClientRects().length && !e.disabled)`); }
+      catch (error) { throw new Error(`${error.message}; runtime=${JSON.stringify(exceptions)}; body=${await evalJs('document.body.innerText.slice(0,1200)')}`); }
+      assert(await evalJs(clickText(c.h)), 'hour card: ' + JSON.stringify(await evalJs(`[...document.querySelectorAll('button')].filter(e=>e.getClientRects().length).map(e=>e.textContent.trim())`)));
       await sleep(800);
       if (c.zi) await evalJs(`(() => { const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === '00:30')); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, ${JSON.stringify(c.zi)}); s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
       await sleep(500);

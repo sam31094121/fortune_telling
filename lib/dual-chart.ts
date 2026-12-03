@@ -90,6 +90,13 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   // 鬼魅老師（茅山道士話術分身）：同一張盤、同一個卦，後端另組一套說法。
   // 阿修羅（戰神解盤）：同一張盤、同一個卦，後端用霸道話術另組第三套說法。
   const specialStars = { ...shenSha, iching: ichingView, ghost: sealedGhost(buildShenShaGhost(ichingView, iching.status === 'READY' ? iching.reading : null), options.revealSealedGhost), asura: buildShenShaAsura(ichingView, iching.status === 'READY' ? iching.reading : null) };
+  const bloodbladeMonth = bazi.pillars.month.earthlyBranch;
+  const bloodbladeTarget = baziSkill.bloodbladeReference.table[bloodbladeMonth];
+  const bloodbladePillars = specialStars.card.columns.filter(column => column.hits.some(hit => hit.id === 'xueren')).map(column => column.label);
+  const bloodbladeCoverage = specialStars.coverage.find(item => item.id === 'xueren')!;
+  const bloodbladeCalculation = !['MATCHED', 'NOT_MATCHED'].includes(bloodbladeCoverage.status) ? bloodbladeCoverage.reason : baziSkill.bloodbladeReference.calculationDisplay
+    .replace('{month}', bloodbladeMonth).replace('{target}', bloodbladeTarget)
+    .replace('{pillars}', bloodbladePillars.join('、') || baziSkill.bloodbladeReference.noMatchedPillars);
   // Reuse the existing backend extension over the verified pillars; the UI only renders its results.
   // 參考取法項目沒有原典頁碼（source 省略）；所有讀取 source 的畫面都先判斷是否存在。
   const dualShenSha = specialStars.raw as BaziShenShaItem[];
@@ -126,7 +133,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   return {
     bazi: { input: professional.input, professionalChart: dualProfessionalChart, luckCycles: professional.luckCycles },
     pillarLifeStages: baziSkill.pillarLifeStageDisplay,
-    baziSourceGuide: { ...baziSkill.customerSourceGuide, versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}` },
+    baziSourceGuide: { ...baziSkill.customerSourceGuide, sections: baziSkill.customerSourceGuide.sections.map(section => section.title === '血刃與月空' ? { ...section, text: `${section.text}${bloodbladeCalculation}` } : section), versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}` },
     core: dualCore,
     specialStars: { ...specialStars, flow, share: buildShenShaShare(specialStars.card, ichingView, flow) },
     annual: annual.map(a => ({ ...a, annualShenSha: buildAnnualShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, flowCheck, a.ganzhi, input.gender as "male" | "female") })),
