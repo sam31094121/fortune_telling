@@ -103,7 +103,7 @@ function BattlefieldScreen() {
   const { playing, begin: beginPlayback, play: playRound, reset: resetPlayback } = useCombatPlayback();
   // 懶人玩法：開戰就自動一路連擊到結束（2026-09-15）；原本困難模式每一回合都要手動按。
   const [automatic, setAutomatic] = useState(false);
-  useBattleControlsReserve(match?.status === 'PLAYING');
+  useBattleControlsReserve(match?.status === 'PLAYING' || match?.status === 'FINISHED');
   const [battleHelp, setBattleHelp] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [seed, setSeed] = useState(secureSeed);
@@ -572,11 +572,11 @@ function BattlefieldScreen() {
                   if (readCollection().storageError) return;
                   setStakeError('');
                 }}>重新核對</button></p>}
-                {outcome && !playing && <BeastStakeResult outcome={namedStakeOutcome(outcome, id => cards.find(card => card.id === id)?.name ?? '神獸卡')}
+                {!(match?.status === 'FINISHED' && !playing) && outcome && !playing && <BeastStakeResult outcome={namedStakeOutcome(outcome, id => cards.find(card => card.id === id)?.name ?? '神獸卡')}
                   card={cards.find(card => card.id === (outcome.gainedCardId ?? outcome.forfeitedCardId ?? outcome.stakes.player))}
                   cards={cards} settlement={settlement} isReplay={false} retrying={settling} onRetry={() => void retrySettlement()} />}
-                {/* 食物鏈：押注戰贏到的卡順著線拿去強化——直接開四大神獸強化頁（網址帶來源與這張卡，只提示那一堆、不自動放入），仍要按強化才送出（9A）。 */}
-                {outcome?.verdict === 'WON' && outcome.gainedCardId && settlement?.saved === true && !playing && !isTrial && (() => { const feed = feedShortcutFor(outcome.gainedCardId); return feed ? <a className={styles.restart} data-battle-feed-shortcut data-feed-target={feed.targetCardId} href={enhanceHref('battle', outcome.gainedCardId)} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: 56, minHeight: 48, textDecoration: 'none' }}>拿去強化〈{feed.targetName}〉</a> : null; })()}
+                {/* 食物鏈：押注戰贏到的卡順著線拿去強化——直接開四大神獸強化頁（網址帶來源與這張卡，只提示那一堆、不自動放入），仍要按強化才送出（9A）。結算畫面改由 settlement pane 顯示，避免被底部卡列蓋住。 */}
+                {!(match?.status === 'FINISHED' && !playing) && outcome?.verdict === 'WON' && outcome.gainedCardId && settlement?.saved === true && !playing && !isTrial && (() => { const feed = feedShortcutFor(outcome.gainedCardId); return feed ? <a className={styles.restart} data-battle-feed-shortcut data-feed-target={feed.targetCardId} href={enhanceHref('battle', outcome.gainedCardId)} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: 56, minHeight: 48, textDecoration: 'none' }}>拿去強化〈{feed.targetName}〉</a> : null; })()}
                 {match ? (
                   <>
                     {/* 首領預告放在操作區最上方：收在戰報裡客戶看不到，就不算預告。文字由後端 bossNotice 產生送來。 */}
@@ -603,13 +603,6 @@ function BattlefieldScreen() {
                     </section>}
                     <BattlePace match={match} automatic={automatic} blocked={playing || Boolean(inspection)} canAct={legal.length > 0} onAutomatic={setAutomatic} onAuto={autoStep} onInfo={() => setBattleHelp(open => !open)} infoOpen={battleHelp} infoAlert={Boolean(liveNotice) && !battleHelp} />
                     <BattlePanel match={match} view={battleView} onAction={act} busy={playing} compact cards={cards} showLog={false} />
-                    {match.status === 'FINISHED' && !playing && isTrial && (
-                      <p role="status" className={styles.notice} data-battle-result={match.winner}>體驗戰結束：押注 0 張・贏得 0 張・輸掉 0 張。</p>
-                    )}
-                    {/* 戰利碎片（2026-11-08）：連勝、戰績、合體階加成。不動押卡經濟：體驗戰仍不發卡不押卡，押注戰要等押注結算保存成功才入帳；演出結束才顯示。 */}
-                    {match.status === 'FINISHED' && !playing && (isTrial || settlement?.saved === true) && <FreeBattleShards reward={reward} />}
-                    {match.status === 'FINISHED' && isTrial && <BeastBattleVoice id={`trial:${battleVoiceId}`}
-                      text={`${match.winner === 'player' ? '恭喜獲勝！' : match.winner === 'opponent' ? '本場對手獲勝。' : '本場平手。'}這是免押體驗戰。押注零張，贏得零張，輸掉零張。可以換一組戰術再挑戰。`} />}
                   </>
                 ) : (
                   <>
@@ -671,14 +664,33 @@ function BattlefieldScreen() {
                     riskNotice={state.player.active ? `${placed < opponentPlaced ? `你 ${placed} 隻、對手 ${opponentPlaced} 隻，可補後備。` : ''}${!isTrial && stakeCardIds.length ? `本場押 ${stakeCardIds.length} 張：輸了只失去這 ${stakeCardIds.length} 張；贏了至少再得 ${stakeCardIds.length} 張，最多 ${MAX_REWARD_CARDS} 張。` : ''}` : undefined}
                   />}
                 </div>
-              ) : match?.status === 'FINISHED' && !playing && !inspection ? (
+              ) : null}
+            </section>
+            {match?.status === 'FINISHED' && !playing && (
+              <section className={styles.settlementPane} data-settlement-pane role="region" aria-label="對戰結果">
+                <div className={styles.settlementScroll}>
+                  {stakeError && <p role="alert" className={styles.notice}>{stakeError}<button type="button" className={styles.restart} onClick={() => {
+                    if (readCollection().storageError) return;
+                    setStakeError('');
+                  }}>重新核對</button></p>}
+                  {outcome && <BeastStakeResult outcome={namedStakeOutcome(outcome, id => cards.find(card => card.id === id)?.name ?? '神獸卡')}
+                    card={cards.find(card => card.id === (outcome.gainedCardId ?? outcome.forfeitedCardId ?? outcome.stakes.player))}
+                    cards={cards} settlement={settlement} isReplay={false} retrying={settling} onRetry={() => void retrySettlement()} />}
+                  {outcome?.verdict === 'WON' && outcome.gainedCardId && settlement?.saved === true && !isTrial && (() => { const feed = feedShortcutFor(outcome.gainedCardId); return feed ? <a className={styles.restart} data-battle-feed-shortcut data-feed-target={feed.targetCardId} href={enhanceHref('battle', outcome.gainedCardId)} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: 56, minHeight: 48, textDecoration: 'none' }}>拿去強化〈{feed.targetName}〉</a> : null; })()}
+                  {isTrial && (
+                    <p role="status" className={styles.notice} data-battle-result={match.winner}>體驗戰結束：押注 0 張・贏得 0 張・輸掉 0 張。</p>
+                  )}
+                  {(isTrial || settlement?.saved === true) && <FreeBattleShards reward={reward} />}
+                  {isTrial && <BeastBattleVoice id={`trial:${battleVoiceId}`}
+                    text={`${match.winner === 'player' ? '恭喜獲勝！' : match.winner === 'opponent' ? '本場對手獲勝。' : '本場平手。'}這是免押體驗戰。押注零張，贏得零張，輸掉零張。可以換一組戰術再挑戰。`} />}
+                </div>
                 <div className={styles.footer}>
                   {(isTrial || settlement?.saved) && <StarterPackAfterBattle completed="battlefield" onContinue={redeal} />}
                   <button type="button" className={styles.restart} disabled={settling || settlement?.saved === false} onClick={redeal}>{settling ? '正在保存卡片結算…' : settlement?.saved === false ? '請先重試保存結果' : match.winner === 'player' && !isTrial ? '保存完成・前往下一關選卡' : '重新選卡挑戰本關'}</button>
                   {!settling && settlement?.saved !== false && <Link href="/" className={styles.homeLink}>回首頁</Link>}
                 </div>
-              ) : null}
-            </section>
+              </section>
+            )}
             {match && <BattleDock match={match} view={battleView} cards={cards} busy={playing} playing={playing} onAction={act} onActiveTap={(() => { const attack = match.status === 'PLAYING' && !playing ? battleView?.legal.find(a => a.type === 'ATTACK') : undefined; return attack ? () => act(attack) : null; })()} activeTapLabel="attack" ragePartnerId={battleView?.fusionGuide && !battleView.fusionGuide.used ? battleView.fusionGuide.partnerCardId : null} />}
           </div>
         )}

@@ -179,6 +179,7 @@
 
 /* 一體成型：對戰中戰場、操作區與最下方的出戰卡列合成同一張卡——只有最外層一個框，內部用細線分隔，不再是三塊各自有邊框的大卡片。 */
 .split[data-dock='true'] {
+  position: relative;
   gap: 0;
   padding: 0 0 var(--battle-dock-h, 164px);
   border: 1px solid #526386;
@@ -247,3 +248,43 @@
 
 /* 食物鏈 2026-11-15：「收藏不足五種」提示放在捲動區最後，留出底部空間（含 iOS safe-area），捲到底能完整看見、不被底部「返回選隊」列或黏底確認鈕壓住。 */
 .shortage { margin: 12px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); line-height: 1.6; scroll-margin-bottom: 16px; }
+
+/* 項目8（業主 12-03）：結算畫面改放在出戰卡列之上的獨立層，底部對齊 --battle-dock-h，不被卡列蓋住。
+   對戰中操作區幾何維持（高度仍用 --battle-controls-reserve），避免整塊從畫面中段跳到頂並引發大 CLS。 */
+.split[data-dock='true'][data-finished='true']:has(> [data-settlement-pane]) > [data-battle-controls] {
+  max-height: var(--battle-controls-reserve, 141.5px);
+  min-height: var(--battle-controls-reserve, 141.5px);
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.settlementPane,
+.split[data-dock='true'] > [data-settlement-pane] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--battle-dock-h, 164px);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: linear-gradient(#0e1a2c, #09121f);
+  color: #e7eef9;
+  border-radius: 16px 16px 0 0;
+}
+.settlementScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 12px 12px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.split[data-dock='true'][data-finished='true'] > [data-settlement-pane] > .footer {
+  position: static;
+  flex: 0 0 auto;
+  box-shadow: none;
+  margin-top: 0;
+}

@@ -12,7 +12,7 @@ assert(at > 0, 'reserve css present');
 const before = css.slice(0, at);
 assert.strictEqual((before.match(/\{/g) || []).length - (before.match(/\}/g) || []).length, 0, 'rule is top-level');
 const page = fs.readFileSync(path.join(__dirname, '../app/beast-game/battlefield/page.tsx'), 'utf8');
-assert(page.includes("useBattleControlsReserve(match?.status === 'PLAYING')"), 'battlefield page uses hook while playing');
+assert(page.includes("useBattleControlsReserve(match?.status === 'PLAYING' || match?.status === 'FINISHED')"), 'battlefield page keeps reserve through settlement');
 
 function nextControlsReserve(prev, measured, hasCommandBar, vw, vh, prevVw, prevVh) {
   if (prev != null && (prevVw !== vw || prevVh !== vh)) prev = null;
