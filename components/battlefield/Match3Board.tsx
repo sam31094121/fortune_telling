@@ -4,6 +4,7 @@ import type { OrbOutcome } from '@/lib/beast-game/match3/battle-outcome';
 import { ElementTreasureOrb as SharedEnergyOrb } from '@/components/bazi/customer/ElementTreasureOrb';
 import { getProductOrbFromBrand } from '@/lib/five-element-orb-map';
 import type { resolveOrbTurn } from '@/lib/beast-game/match3/resolve-turn';
+import BattleSettleTaiji from './BattleSettleTaiji';
 import OrbTreasures, { TreasureAnimation, type TreasureFlight } from './OrbTreasures';
 import { ReviveBanner, ReviveCardFx, ReviveChip, type RevivePhase } from './Match3Revive';
 import { ElementAffinityTint } from './ElementAffinityTint';
@@ -96,6 +97,7 @@ interface Unit extends Match3Fighter { name: string; thumbnail: string; maxHp: n
 /** 全滅後等死亡特效的上限（從分出勝負起算）：一般＝命中延遲 1.12s＋6 倍降速 arm＋1.9s 動畫；魔王＝1.12s＋arm 3.4s＋4.2s 爆炸。 */
 const RESULT_HOLD_MAX_MS = 6500;
 const RESULT_HOLD_BOSS_MAX_MS = 12000;
+const SETTLE_MIN_MS = 900;
 interface Foe extends Match3Foe { name: string; thumbnail: string }
 /** 分出勝負前一刻的版面（放大狀態、我方放大卡、仍在場上的敵卡），撐到下一局。 */
 interface HeldBattleLayout { guardianDuel: boolean; lastFoe: boolean; lastAlly: boolean; lastAllyId: string | null; foeIds: readonly string[] }
@@ -771,7 +773,14 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     const t = window.setTimeout(() => setResultHoldExpired(true), deathPendingBoss ? RESULT_HOLD_BOSS_MAX_MS : RESULT_HOLD_MAX_MS);
     return () => window.clearTimeout(t);
   }, [over, deathPendingAny, deathPendingBoss]);
-  const resultWaiting = !!over && ((deathPendingAny && !resultHoldExpired) || (cfg.id === 'hard45' && over === 'lose' && !lossPresentationReady));
+  // GB-12：分出勝負後至少讓太極過渡轉 SETTLE_MIN_MS，再顯示結果（死亡特效較久時以特效為準，不額外加長）。
+  const [settledFor, setSettledFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (!over) { setSettledFor(null); return; }
+    const t = window.setTimeout(() => setSettledFor(over), SETTLE_MIN_MS);
+    return () => window.clearTimeout(t);
+  }, [over]);
+  const resultWaiting = !!over && ((deathPendingAny && !resultHoldExpired) || (cfg.id === 'hard45' && over === 'lose' && !lossPresentationReady) || settledFor !== over);
   /** 結算畫面真的出現了（分出勝負且死亡／爆炸特效播完或保底逾時）。在這之前版面一律凍結在分出勝負前一刻。 */
   const resultShown = !!over && !resultWaiting;
   const overRef = useRef(over); overRef.current = over;
@@ -2057,6 +2066,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         </div>
       )}
       <AsuraDeathHost events={knockouts} root={root} startDelayMs={ev => deathDelay.current.get(ev.id) ?? 0} warm={deathWarm} srcOf={deathSrc} preloadBoss={deathBossPresent} bossOnStage={deathBossOnStage} onSettled={settleDeath} onEventFinished={finishDeath} />
+      <BattleSettleTaiji waiting={resultWaiting} outcome={over === 'win' || over === 'lose' ? over : null} />
       {resultWaiting && <span hidden data-testid="match3-result-pending" data-pending={deathPending.size} />}
       {rigEnabled && <GuardianFusionTrace fx={guardianFx} root={root} colorOf={f => ORB_COLOR[f.element]} label={f => guardianFusionLabel(f, id => team.find(u => u.id === id)?.name)} bonusOf={id => init.enhance?.[id]?.bonus} />}
       {rigEnabled && <Match3RigAttack ids={[...team.map(u => u.id), ...playableCards().filter(c => c.form === 'GUARDIAN' && team.some(u => u.element === c.element)).map(c => c.id)]} root={root} strike={strike} onImpact={impact} />}

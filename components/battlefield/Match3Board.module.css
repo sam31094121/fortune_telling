@@ -2319,3 +2319,8 @@ section.wrap { touch-action: manipulation !important; }
 .wrap[data-mode] [data-testid="orb-treasures"] button[data-treasure][data-selected="true"][data-count]:not(:disabled) {
   box-shadow: inset 0 -3px 0 0 var(--treasure-color), inset 0 0 10px color-mix(in srgb, var(--treasure-color) 38%, transparent);
 }
+
+/* GB-12：結算畫面以 opacity 淡入，與太極過渡交疊，不再硬切。 */
+.result { animation: gb12ResultIn .34s ease-out both; }
+@keyframes gb12ResultIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .result { animation-duration: .01s; } }
