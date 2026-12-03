@@ -12,6 +12,9 @@ assert(/\.page:has\(\[data-settlement-pane\]\) \.header[^{]*\{[^}]*z-index:\s*90
 
 assert(!/\.split\[data-dock='true'\] > \[data-settlement-pane\][^}]*z-index:\s*8;/.test(css), 'settlement pane is no longer z-index 8');
 assert(css.includes("[data-finished='true'] > [data-battle-visual]"), 'finished arena visual is hidden behind the opaque pane');
+assert(/flex:\s*1 1 0%/.test(css), 'scroll area is flex 1 1 0% so it ends above the footer');
+assert(/\[data-settlement-pane\][^}]*gap:\s*8px/.test(css) , 'pane keeps a gap between scroll and footer');
+
 const hideRule = ".split[data-dock='true'][data-finished='true']:has(> [data-settlement-pane]) > [data-battle-controls]";
 assert(css.includes(hideRule), 'in-flow controls freeze/hide only when the settlement pane is present');
 const hideAt = css.indexOf(hideRule);
@@ -60,4 +63,13 @@ assert(tPane.includes('BattlePanel'), 'free-battle result banner lives in the pa
 assert(tPane.includes('data-settlement-scroll') && tPane.includes('data-settlement-footer'), 'free-battle pane uses the same scroll/footer split');
 assert(tPane.includes('同陣容再戰') && tPane.includes('更換陣容'), 'free-battle buttons live in the pane');
 
+
+assert(css.includes('flex: 1 1 0%'), 'scroll area is flex 1 1 0% so it shrinks and ends above the footer');
+assert(css.includes('gap: 8px'), 'flex gap keeps footer from sitting flush on clipped scroll content');
+const scrollAt = css.lastIndexOf('[data-settlement-scroll]');
+const scrollBlock = css.slice(scrollAt, css.indexOf('}', scrollAt) + 1);
+assert(scrollBlock.includes('min-height: 0'), 'scroll min-height 0 allows shrinking');
+assert(/overflow-y:\s*auto/.test(scrollBlock), 'overflow is only inside the scroll area');
+
 console.log('beast-battle-settlement-pane PASS');
+

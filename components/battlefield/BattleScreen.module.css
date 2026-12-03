@@ -292,6 +292,7 @@
   z-index: 80;
   display: flex;
   flex-direction: column;
+  gap: 8px;
   overflow: hidden;
   box-sizing: border-box;
   background: linear-gradient(#0e1a2c, #09121f);
@@ -300,17 +301,20 @@
 }
 .settlementScroll,
 .split[data-dock='true'] > [data-settlement-pane] > [data-settlement-scroll] {
-  flex: 1 1 auto;
+  flex: 1 1 0%;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   padding: 12px 12px 8px;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
 }
 .split[data-dock='true'][data-finished='true'] > [data-settlement-pane] > .footer,
 .split[data-dock='true'][data-finished='true'] > [data-settlement-pane] > [data-settlement-footer] {
   position: static;
   flex: 0 0 auto;
+  flex-shrink: 0;
   z-index: auto;
   box-shadow: none;
   margin-top: 0;
