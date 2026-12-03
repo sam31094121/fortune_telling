@@ -536,7 +536,7 @@ function FrameV1Tile({
               style={ART_V2_POS[card.id] != null ? { objectPosition: `center ${ART_V2_POS[card.id]}%` } : undefined}
               src={src}
               srcSet={srcSet}
-              sizes="(max-width: 480px) 46vw, 200px"
+              sizes={face && isGuardian ? '(max-width: 480px) 100vw, 720px' : '(max-width: 480px) 46vw, 200px'}
               alt=""
               loading="lazy"
               decoding="async"
