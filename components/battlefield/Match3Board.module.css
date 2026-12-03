@@ -2324,3 +2324,8 @@ section.wrap { touch-action: manipulation !important; }
 .result { animation: gb12ResultIn .34s ease-out both; }
 @keyframes gb12ResultIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .result { animation-duration: .01s; } }
+
+/* 2026-12-03 寶石捷連線手機版：關卡／回合數字 14px→18px（高度仍 44px，不改棋盤預算）。桌面不變。 */
+@media (max-width: 640px), (orientation: landscape) and (max-height: 540px) {
+  .wrap[data-mode^="hard"] .head .round { font-size: 18px !important; font-weight: 700; }
+}
