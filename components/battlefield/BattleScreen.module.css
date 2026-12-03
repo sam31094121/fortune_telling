@@ -249,12 +249,36 @@
 /* 食物鏈 2026-11-15：「收藏不足五種」提示放在捲動區最後，留出底部空間（含 iOS safe-area），捲到底能完整看見、不被底部「返回選隊」列或黏底確認鈕壓住。 */
 .shortage { margin: 12px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); line-height: 1.6; scroll-margin-bottom: 16px; }
 
-/* 項目8（業主 12-03）：結算畫面改放在出戰卡列之上的獨立層，底部對齊 --battle-dock-h，不被卡列蓋住。
-   對戰中操作區幾何維持（高度仍用 --battle-controls-reserve），避免整塊從畫面中段跳到頂並引發大 CLS。 */
+/* 項目8（業主 12-03／12-03 補修）：結算畫面獨立層，底部對齊 --battle-dock-h，不被出戰卡列蓋住。
+   診斷：對方被擊倒的撕裂層是 OpponentShred → AsuraDeathFx，掛到 document.body、position:fixed、z-index 40
+   （引擎預設可達 60）。結算層原本 z-index 8，最後一擊同時進 FINISHED 時碎片會畫在「勝利／你贏了」上面。
+   不改阿修羅檔；把結算層疊到 80，並用全寬遮罩（z-index 70）蓋住撕裂層（寬螢幕結算欄只有 640px，碎片會從兩側露出），
+   已結束的戰場視覺藏在不透明結算層後面。頂欄提到 90，避免遮罩蓋住「回首頁」。
+   操作區幾何維持 --battle-controls-reserve，避免 76dvh 跳高。頁尾與捲動區分成兩欄，頁尾不得蓋住戰利碎片。 */
+.page:has([data-settlement-pane]) .header {
+  position: relative;
+  z-index: 90;
+  background: #050b18;
+}
+.split[data-dock='true'][data-finished='true']::before {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: var(--battle-dock-h, 164px);
+  z-index: 70;
+  background: #050b18;
+  pointer-events: none;
+}
 .split[data-dock='true'][data-finished='true']:has(> [data-settlement-pane]) > [data-battle-controls] {
   max-height: var(--battle-controls-reserve, 141.5px);
   min-height: var(--battle-controls-reserve, 141.5px);
   overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.split[data-dock='true'][data-finished='true'] > [data-battle-visual] {
   visibility: hidden;
   pointer-events: none;
 }
@@ -265,7 +289,7 @@
   left: 0;
   right: 0;
   bottom: var(--battle-dock-h, 164px);
-  z-index: 8;
+  z-index: 80;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -274,7 +298,8 @@
   color: #e7eef9;
   border-radius: 16px 16px 0 0;
 }
-.settlementScroll {
+.settlementScroll,
+.split[data-dock='true'] > [data-settlement-pane] > [data-settlement-scroll] {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -282,9 +307,12 @@
   padding: 12px 12px 8px;
   -webkit-overflow-scrolling: touch;
 }
-.split[data-dock='true'][data-finished='true'] > [data-settlement-pane] > .footer {
+.split[data-dock='true'][data-finished='true'] > [data-settlement-pane] > .footer,
+.split[data-dock='true'][data-finished='true'] > [data-settlement-pane] > [data-settlement-footer] {
   position: static;
   flex: 0 0 auto;
+  z-index: auto;
   box-shadow: none;
   margin-top: 0;
+  background: #09121f;
 }

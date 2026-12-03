@@ -211,7 +211,7 @@ function BeastTurnGameScreen({ initialStep = 'mode', preparationEntry = false }:
                   <button type="button" className={styles.easyAbility} aria-label="戰鬥說明與戰報" aria-expanded={helpOpen} onClick={() => { setHelpOpen(open => !open); setAutomatic(false); }}>ⓘ</button>
                 </div>
 
-                <BattlePanel showLog={false} match={match} view={battleView} onAction={act} busy={busy || playing} compact attackOnCard={Boolean(onAttack)} cards={cards} relaxed={automatic} onBrowse={() => { setAutomatic(false); scroll.current?.scrollTo({ top: 0 }); }} />
+                {!(match.status === 'FINISHED' && !playing) && <BattlePanel showLog={false} match={match} view={battleView} onAction={act} busy={busy || playing} compact attackOnCard={Boolean(onAttack)} cards={cards} relaxed={automatic} onBrowse={() => { setAutomatic(false); scroll.current?.scrollTo({ top: 0 }); }} />}
                 {/* 預覽用寶珠面板：魔珠與暴怒已由戰鬥引擎結算並顯示在戰場右欄，這裡隱藏。 */}
                 {(false as boolean) && match.status === 'PLAYING' && (() => {
                   const active = match.player.team[match.player.active];
@@ -244,13 +244,14 @@ function BeastTurnGameScreen({ initialStep = 'mode', preparationEntry = false }:
           </section>
           {match.status === 'FINISHED' && !playing && (
             <section className={battleStyles.settlementPane} data-settlement-pane role="region" aria-label="對戰結果">
-              <div className={battleStyles.settlementScroll}>
+              <div className={battleStyles.settlementScroll} data-settlement-scroll>
+                <BattlePanel showLog={false} match={match} view={battleView} onAction={act} busy={busy || playing} compact attackOnCard={Boolean(onAttack)} cards={cards} relaxed={automatic} />
                 <p className={styles.prepareRule} data-free-card-balance>本場押注 0 張、輸掉 0 張。免費戰鬥不發押卡獎勵；首戰贈卡另計。</p>
                 <p className={styles.pickHint} data-easy-replay-hint>想再試一次？選「同陣容再戰」直接開始；想換伙伴，就選「更換陣容」。</p>
                 <BeastBattleVoice id={`free:${match.seed}:${account?.revision}`} text={`${match.winner === 'player' ? '恭喜獲勝！' : match.winner === 'opponent' ? '本場易經獲勝。' : '本場平手。'}可以更換陣容再挑戰。`} />
-                <StarterPackAfterBattle completed="battlefield" />
               </div>
-              <div className={battleStyles.footer} data-free-result-actions>
+              <div className={battleStyles.footer} data-settlement-footer data-free-result-actions>
+                <StarterPackAfterBattle completed="battlefield" />
                 <div className={styles.resultActions}>
                   <button type="button" className={battleStyles.start} style={{ animation: 'none' }} disabled={busy} onClick={() => void send('START', { lineup: match.player.team.map(f => f.cardId) })}>同陣容再戰</button>
                   <button type="button" className={battleStyles.restart} disabled={busy} onClick={() => void send('LEAVE')}>更換陣容</button>

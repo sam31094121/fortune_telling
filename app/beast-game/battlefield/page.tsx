@@ -602,7 +602,7 @@ function BattlefieldScreen() {
                       <button type="button" className={styles.infoClose} onClick={() => setBattleHelp(false)}>收起</button>
                     </section>}
                     <BattlePace match={match} automatic={automatic} blocked={playing || Boolean(inspection)} canAct={legal.length > 0} onAutomatic={setAutomatic} onAuto={autoStep} onInfo={() => setBattleHelp(open => !open)} infoOpen={battleHelp} infoAlert={Boolean(liveNotice) && !battleHelp} />
-                    <BattlePanel match={match} view={battleView} onAction={act} busy={playing} compact cards={cards} showLog={false} />
+                    {!(match.status === 'FINISHED' && !playing) && <BattlePanel match={match} view={battleView} onAction={act} busy={playing} compact cards={cards} showLog={false} />}
                   </>
                 ) : (
                   <>
@@ -668,7 +668,8 @@ function BattlefieldScreen() {
             </section>
             {match?.status === 'FINISHED' && !playing && (
               <section className={styles.settlementPane} data-settlement-pane role="region" aria-label="對戰結果">
-                <div className={styles.settlementScroll}>
+                <div className={styles.settlementScroll} data-settlement-scroll>
+                  <BattlePanel match={match} view={battleView} onAction={act} busy={playing} compact cards={cards} showLog={false} />
                   {stakeError && <p role="alert" className={styles.notice}>{stakeError}<button type="button" className={styles.restart} onClick={() => {
                     if (readCollection().storageError) return;
                     setStakeError('');
@@ -684,7 +685,7 @@ function BattlefieldScreen() {
                   {isTrial && <BeastBattleVoice id={`trial:${battleVoiceId}`}
                     text={`${match.winner === 'player' ? '恭喜獲勝！' : match.winner === 'opponent' ? '本場對手獲勝。' : '本場平手。'}這是免押體驗戰。押注零張，贏得零張，輸掉零張。可以換一組戰術再挑戰。`} />}
                 </div>
-                <div className={styles.footer}>
+                <div className={styles.footer} data-settlement-footer>
                   {(isTrial || settlement?.saved) && <StarterPackAfterBattle completed="battlefield" onContinue={redeal} />}
                   <button type="button" className={styles.restart} disabled={settling || settlement?.saved === false} onClick={redeal}>{settling ? '正在保存卡片結算…' : settlement?.saved === false ? '請先重試保存結果' : match.winner === 'player' && !isTrial ? '保存完成・前往下一關選卡' : '重新選卡挑戰本關'}</button>
                   {!settling && settlement?.saved !== false && <Link href="/" className={styles.homeLink}>回首頁</Link>}
