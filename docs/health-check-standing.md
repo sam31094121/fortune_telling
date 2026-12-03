@@ -141,3 +141,6 @@
 
 ## 2026-12-03 特星必要時辰狀態
 修改神煞後須跑 npx tsx tests/dual-chart-iching-shensha-extension.test.ts：截路空亡、拱祿缺時柱必須BLOCKED_DATA，不能報未命中；保留全部既有命中/解讀斷言。npm run test:annual-shensha-paper 另覆蓋144個年度位置及男女V6契約，工程完整性不冒充原典核定。詳既有paper-compare報告。
+
+## 2026-12-03 福德伏吟／血刃老師來源補核
+僅既有JSON稽核段歸檔，不改計算與老師輸出。2 JSON解析、非稽核欄與HEAD深比、欄序96血刃及錯柱/重複/未知/無編造解讀回歸通過。完整來源和三層老師內容仍未取得，不稱全完成。詳card-function-freeze-2026-10-08末節；本輪未重跑全站健康，前輪神獸單次發布例外不延用。

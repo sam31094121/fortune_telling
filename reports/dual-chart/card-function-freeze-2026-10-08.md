@@ -379,3 +379,14 @@ f9e1e9b已推送，Vercel成功：https://vercel.com/sam31094121s-projects/heave
 |xueren／血刃|PENDING_POOL／READY|XUEREN_MULTI_REFERENCE_20261203_V2；https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html|問真月支與Starcrawler年／日支各自查四柱；完整分法證據見bloodbladeMethods。|MATCHED|
 |fude／福德|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數九位（歲神福德），查月日時；依 1965 男紙本（年支巳→日支寅），單一樣本；與披麻同位；只查表、不另寫解讀。|NOT_MATCHED|
 |fuyin／伏吟|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|後面柱的地支與前面柱相同，標在後面那一柱（年→月→日→時）；依 1965 男紙本（時支巳同年支巳），單一樣本；只查表、不另寫解讀。|NOT_MATCHED|
+
+## 2026-12-03 福德伏吟來源與血刃老師內容補核（未完成，不發布）
+
+本輪只修改既有八字.json、來源登記.json的稽核段，以及本紀錄/health-check-standing；無程式、命盤公式、畫面或列印改動。正式版仍a06ee17。
+
+- 新取得林國雄《八字精解》1996年11月第1版公開OCR（來源登記有連結），印176–177頁可定位甲午大運與甲午日柱；不是目前本命同支、只標後柱的依據。未核原頁影像，不提升狀態。
+- 福德已補劉賁書目ISBN9789868887022及2023-10-20版本；書店公開目錄可定位323頁，未公開條目正文。缺出生年支取主、本命三柱適用與年柱排除條件。需要該頁合法可讀正文或原軟體完整規格，不能由兩個紙本推導。
+- 血刃兩個原計算來源均有短提醒，原文、語言、位置與適用界線已入AUDIT-XUEREN-TEACHER-20261203；沒有本意/意境/落地三欄，現有老師庫沒有xueren，赤血刃印只有別名，血刃之鋒是羊刃。未生成或挪用內容，未改interpretationCard排除。
+- 可執行後續：具名老師提供血刃三欄定稿及適用條件，或另明定只顯原文一層的產品契約；目前不能宣稱三層老師解讀已完成。
+- 驗證：2份JSON解析；排除本輪稽核欄後與HEAD深比完全一致（含全部公式表/來源狀態/客戶文案）；git diff --check通過；node tests/dual-chart-shensha-column-order.test.cjs通過，包括96組血刃表/柱位、實際正反例、未知時間、screen/print參考標記與禁止捏造解讀。未另跑真機/瀏覽器/全站健康，無前端改動不重複既有驗證。
+- 未提交推送：本輪實作內容尚未完整；上輪兩項神獸失敗單次例外未沿用，亦不宣稱本輪健康全部通過。

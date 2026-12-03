@@ -1,4 +1,29 @@
 {
+  "bloodbladeTeacherSourceAudit": {
+    "id": "AUDIT-XUEREN-TEACHER-20261203",
+    "status": "PENDING_POOL",
+    "runtimeActivationChanged": false,
+    "skillPath": "八字.json#bloodbladeTeacherSourceAudit",
+    "evidence": [
+      {
+        "sourceId": "S-WENZHEN-XUEREN-TEACHER-NOTE",
+        "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html",
+        "location": "血刃／問真精評",
+        "language": "zh-Hans",
+        "quote": "注意身体健康、意外的事故。",
+        "scope": "該頁月支查表旁的原始簡短提醒；不擴張到另一方法或預測特定事件。"
+      },
+      {
+        "sourceId": "S-STARCRAWLER-XUEREN-TEACHER-NOTE",
+        "url": "https://suimei.starcrawler.net/word/ketsujin.php",
+        "location": "血刃とは／條件表前",
+        "language": "ja",
+        "quote": "事故やケガには特に注意してください。",
+        "scope": "該頁年支或日支法旁的短提醒；只存原文，不生成中文老師斷語。"
+      }
+    ],
+    "decision": "來源有短提醒，沒有本站三層語料；不以來源存在或使用者施工授權捏造缺少的內容。客戶輸出及既有排除保持不變。"
+  },
   "natalFudeFuyinAudit": {
     "id": "AUDIT-NATAL-FUDE-FUYIN-20261203",
     "status": "PENDING_POOL",
@@ -19,13 +44,23 @@
         "location": "書店公開目錄：福德、福德星323頁",
         "checked": "已開啟書目及目錄；未取得323頁條目正文",
         "supports": "存在可定位的八字福德詞條。",
-        "doesNotSupport": "書目不提供公式，不能據此核定本命取主與落柱。"
+        "doesNotSupport": "書目不提供公式，不能據此核定本命取主與落柱。",
+        "edition": "劉賁編著；進源網路事業有限公司；2023-10-20；ISBN 9789868887022"
+      },
+      {
+        "title": "林國雄《八字精解》",
+        "url": "https://www.scribd.com/document/1037731574/八字精解-林国雄-Z-Library",
+        "edition": "新疆科學技術出版社，1996年11月第1版（公開OCR版權頁；未核原頁影像）",
+        "location": "印176–177頁案例；甲午大運與甲午日柱",
+        "checked": "取得公開全文OCR，取代先前僅PDF開啟失敗狀態；不採平台AI摘要。",
+        "supports": "可定位整柱大運與日柱的伏吟案例。",
+        "doesNotSupport": "不能證明目前本命地支相同就命中、僅標較後柱；不採其事件／健康斷語。"
       }
     ],
     "excludedSubstitutions": [
       "協紀辨方書歲神福德表與易隱神煞表的歲支位序不能單獨證明本命四柱適用。",
       "福德貴人日干查支版本與現行年支順九位不是同一算法，未替換或拼表。",
-      "林國雄八字精解檢索到伏吟段落，但PDF開啟失敗且所見摘要涉及大運流年，未當成本命支伏吟核定來源。"
+      "林國雄八字精解現已取得公開OCR：印176–177頁是大運與日柱整柱比對，仍非本命支伏吟完整規則；原頁影像尚未核。"
     ],
     "releaseMeaning": "逐筆送達回歸可以維護現行18/20筆契約；不能把這項通過稱為福德伏吟來源已核定。"
   },

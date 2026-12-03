@@ -1,4 +1,19 @@
 {
+  "bloodbladeTeacherSourceAudit": {
+    "id": "AUDIT-XUEREN-TEACHER-20261203",
+    "status": "PENDING_POOL",
+    "runtimeEnabled": false,
+    "sourceRegistry": "來源登記.json#bloodbladeTeacherSourceAudit",
+    "existingEntry": "lib/iching-shensha-teacher-readings.ts:SHENSHA_TEACHER_READINGS",
+    "existingExclusion": "lib/dual-chart.ts:interpretationCard",
+    "available": "兩個已採計算來源各有簡短提醒原文，可供老師查證；不是本站三層老師內容。",
+    "missing": [
+      "本意、意境、落地三欄適用於血刃的核定原文／編輯內容",
+      "對兩套取法各自適用的解讀條件，而非因同名任意互用"
+    ],
+    "boundary": "血刃仍正常判定與逐柱顯示。沒有三層內容不代表沒有命中；不挪用羊刃血刃之鋒、不自動翻譯改寫、不生成事故或醫療預測。",
+    "nextInput": "需由具名內容負責老師提供適用條件及三欄定稿；可僅保留有來源的一層，須先明定呈現契約，不能偽造其餘兩層。"
+  },
   "id": "bazi",
   "natalReferenceAudit": {
     "checkedAt": "2026-12-03",
@@ -19,7 +34,8 @@
       "supportedBoundary": "吳鈞洋公開答讀者問180明述本命兩柱干支皆同；與目前只比地支版本不同，不借該文替現行版本背書。",
       "missing": "現行支伏吟版本及只標後柱的具名完整來源；不是未知何謂整柱伏吟。",
       "sourceAuditId": "AUDIT-NATAL-FUDE-FUYIN-20261203",
-      "example": "1965年柱乙巳、時柱丁巳僅支同，現行命中時柱；干支皆同版本不命中。"
+      "example": "1965年柱乙巳、時柱丁巳僅支同，現行命中時柱；干支皆同版本不命中。",
+      "additionalEvidence": "林國雄《八字精解》1996年11月第1版之公開OCR，印176–177頁案例為甲午大運與甲午日柱伏吟；是整柱、歲運與本命的比對，不能補成本命只比地支及只標後柱規則。尚未核原頁影像。"
     }
   },
   "pillarLifeStageDisplay": {
