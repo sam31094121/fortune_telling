@@ -84,7 +84,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   const iching = runIChingLayer({ input: baziInput, core: bazi, bazi: baziLayer, ziwei: ziweiLayer });
   // 血刃僅獲准參考查表，尚無核定話術；不讓通用敘事／數量推論替它補解讀。
   const interpretationCard = { ...shenSha.card, columns: shenSha.card.columns.map(column => ({
-    ...column, hits: column.hits.filter(hit => hit.id !== 'xueren'),
+    ...column, hits: column.hits.filter(hit => !['xueren', 'fude', 'fuyin'].includes(hit.id)),
   })) };
   const ichingView = buildShenShaIChing({ pillars: baziPillars, pillarCheckPassed: mismatches.length === 0, card: interpretationCard, iching });
   // 鬼魅老師（茅山道士話術分身）：同一張盤、同一個卦，後端另組一套說法。

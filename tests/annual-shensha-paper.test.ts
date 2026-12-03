@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { calculateDualChart } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
-import { buildAnnualShenSha } from '../lib/dual-chart-iching-shensha';
+import { buildAnnualShenSha, annualTwelveAt } from '../lib/dual-chart-iching-shensha';
 
 const names = (birthDate: string, birthTime: string, gender: 'male' | 'female') => {
   const r = calculateDualChart({ birthDate, birthTime, gender, calendarType: 'solar', timezone: 'Asia/Taipei' });
@@ -94,4 +94,30 @@ console.log('annual shensha paper golden: ok');
   assert.equal((r.bazi.professionalChart as any).structurePattern.primaryPattern, '正官格', '1965 male: 年干透乙');
   assert.deepEqual(r.specialStars.coverage.find(x => x.id === 'wangshen')!.matchedPillars.slice().sort(), ['hour', 'year'], '1965 male: 日支起亡神');
   console.log('1965 paper annual / pattern / wangshen: ok');
+}
+// 完整性而非原典認證：每種出生年支的十二年度均須有唯一位置，不能漏項或重複填同名。
+{
+ const branches=[...'子丑寅卯辰巳午未申酉戌亥'];
+ for(const natal of branches) {
+  const cycle=branches.map(flow=>annualTwelveAt(natal,flow,'male')!);
+  assert.equal(new Set(cycle.map(x=>x.position)).size,12);
+  assert.equal(new Set(cycle.map(x=>x.name)).size,12);
+  assert.equal(annualTwelveAt(natal,natal)?.name,'太歲');
+  for(const flow of branches) assert.deepEqual(annualTwelveAt(natal,flow,'male'),annualTwelveAt(natal,flow,'female'),'V6依出生年陰陽，性別不得讀取舊V5方向');
+ }
+ assert.equal(annualTwelveAt('未知','子'),null);
+ assert.equal(annualTwelveAt('子','未知'),null);
+ console.log('annual V6: 144 positions, both genders, invalid input: ok (not source certification)');
+}
+
+// 紙本一：1965-07-23 10:00 男，日柱要有福德、時柱要有伏吟（只加不減：本站原有神煞仍保留）。
+{
+  const r = calculateDualChart({ birthDate: '1965-07-23', birthTime: '10:00', gender: 'male', calendarType: 'solar', timezone: 'Asia/Taipei' });
+  const names = (k: 'year' | 'month' | 'day' | 'hour') => r.specialStars.byPillar[k].map((s: any) => s.name);
+  assert.ok(names('day').includes('福德'), '1965 male: 日柱福德');
+  assert.ok(names('hour').includes('伏吟'), '1965 male: 時柱伏吟');
+  assert.ok(names('day').includes('披麻') && names('month').includes('攀鞍'), '只加不減：原有神煞保留');
+  const w = calculateDualChart({ birthDate: '1987-08-12', birthTime: '08:00', gender: 'female', calendarType: 'solar', timezone: 'Asia/Taipei' });
+  assert.ok(!['year', 'month', 'day'].some(k => w.specialStars.byPillar[k as 'year'].some((s: any) => s.name === '福德' || s.name === '伏吟')), '1987 female: 無福德伏吟');
+  console.log('paper 福德/伏吟 added: ok');
 }

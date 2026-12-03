@@ -18,7 +18,7 @@ const LABEL: Record<ShenShaCardPillar, string> = { year: '年柱', month: '月�
  */
 export const SHENSHA_INSPECTED_PILLARS: Record<string, ShenShaCardPillar[]> = {
   tianyi: ALL, wenchang: ALL, yima: ALL, jiangxing: ALL, muyu: ALL,
-  tiande: ALL, yuede: ALL, tiandehe: ALL, xueren: ALL,
+  tiande: ALL, yuede: ALL, tiandehe: ALL, xueren: ALL, fude: ['month', 'day', 'hour'], fuyin: ALL,
   taohua: ['year', 'month', 'hour'], gejiao: ['year', 'month', 'hour'], ripo: ['year', 'month', 'hour'],
   huagai: ['year', 'month', 'hour'], yangren: ['year', 'month', 'hour'],
   longde: ['month', 'day', 'hour'], tiangou: ['month', 'day', 'hour'], wugui: ['month', 'day', 'hour'],

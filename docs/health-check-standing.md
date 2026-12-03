@@ -138,3 +138,6 @@
 
 ## 2026-11-30 特星狀態與年度視窗
 保留欄序96血刃與錯柱/重複負測；新增兩案正式卡狀態不被舊core誤報未提供、真實blocked仍披露。annual-shensha-paper保留原2026–2040黃金值並驗十五格前後7年與虛歲，bazi-single-path核對中心年。十二運柱位展示階段按key核對。全健康68/68、0警告、0flaky；工程通過不認證待核來源。證據見既有paper-compare報告。
+
+## 2026-12-03 特星必要時辰狀態
+修改神煞後須跑 npx tsx tests/dual-chart-iching-shensha-extension.test.ts：截路空亡、拱祿缺時柱必須BLOCKED_DATA，不能報未命中；保留全部既有命中/解讀斷言。npm run test:annual-shensha-paper 另覆蓋144個年度位置及男女V6契約，工程完整性不冒充原典核定。詳既有paper-compare報告。

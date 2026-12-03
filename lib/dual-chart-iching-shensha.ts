@@ -114,6 +114,7 @@ export const DUAL_SHENSHA_RULES: ReadonlyArray<readonly [string, string]> = [
   ['suipo', '歲破'], ['yuekong', '月空'], ['jielu', '截路空亡'], ['tianzhuan', '天轉'], ['dizhuan', '地轉'], ['shiling', '十靈'], ['ride', '日德'], ['rigui', '日貴'],
   ['panan', '攀鞍'], ['anlu', '暗祿'], ['jinshenDay', '進神'], ['tuishen', '退神'],
   ['gonglu', '拱祿'], ['xueren', '血刃'],
+  ['fude', '福德'], ['fuyin', '伏吟'],
 ];
 
 /** 八字與紫微四柱逐字核對結果；神煞從這兩張已核對的命盤衍生，不另排四柱。 */
@@ -186,6 +187,8 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     bazhuan: reference('日柱為甲寅、乙卯、丁未、戊戌、己未、庚申、辛酉、癸丑者。只看日柱。'),
     jiuchou: reference('日柱為戊子、戊午、壬子、壬午、乙卯、乙酉、己卯、己酉、辛卯、辛酉者。只看日柱。'),
     liuxiu: reference('日柱為丙午、丁未、戊子、戊午、己丑、己未者。只看日柱。'),
+    fude: reference('年支順數九位（歲神福德），查月日時；依 1965 男紙本（年支巳→日支寅），單一樣本；與披麻同位；只查表、不另寫解讀。'),
+    fuyin: reference('後面柱的地支與前面柱相同，標在後面那一柱（年→月→日→時）；依 1965 男紙本（時支巳同年支巳），單一樣本；只查表、不另寫解讀。'),
     sangmen: reference('年支順數兩位（歲神喪門），查月日時；讀法採本派提醒與轉化。'),
     baihu: reference('年支順數八位（歲神白虎），查月日時；讀法採本派提醒與轉化。'),
     bingfu: reference('年支順數十一位（歲神病符），查月日時；不作健康或醫療斷語。'),
@@ -254,6 +257,15 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
         else if (p.earthlyBranch === target) push(id, name, key, rule, `支${target}`);
       }
     };
+    // 伏吟：後柱地支與前柱地支相同，標在後柱（依 1965 男紙本）。
+    {
+      const order = ['year', 'month', 'day', 'hour'] as const;
+      order.forEach((key, i) => {
+        const cur = at(key); if (!cur) return;
+        const earlier = order.slice(0, i).find(k => at(k)?.earthlyBranch === cur.earthlyBranch);
+        if (earlier) push('fuyin', '伏吟', key, `${key === 'hour' ? '時' : key === 'day' ? '日' : '月'}支${cur.earthlyBranch}與${earlier === 'year' ? '年' : earlier === 'month' ? '月' : '日'}支相同；依紙本標在後柱`, `支${cur.earthlyBranch}`);
+      });
+    }
     const clash = (b: Branch) => BRANCHES[(BRANCHES.indexOf(b) + 6) % 12];
     const year = at('year'); const month = at('month'); const day = at('day');
     if (day) {
@@ -288,6 +300,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
         const target = BRANCHES[(yi + YEAR_OFFSET[id]) % 12];
         branchHit(id, name, target, rest, `年支${y}順數${label}位${name}在${target}；查月日時`);
       }
+      branchHit('fude', '福德', BRANCHES[(yi + 9) % 12], rest, `年支${y}順數九位福德在${BRANCHES[(yi + 9) % 12]}；查月日時（依紙本）`);
       branchHit('wugui', '五鬼', BRANCHES[(yi + YEAR_OFFSET.wugui) % 12], rest, `年支${y}順數四位五鬼在${BRANCHES[(yi + 4) % 12]}；查月日時`);
       branchHit('jinkui', '金匱', TRINE_TABLE.jiangxing[yearTrine], rest, `年支${y}（${yearTrine}）金匱在${TRINE_TABLE.jiangxing[yearTrine]}；查月日時`);
       branchHit('zaisha', '災煞', TRINE_TABLE.zaisha[yearTrine], rest, `年支${y}（${yearTrine}）災煞在${TRINE_TABLE.zaisha[yearTrine]}；查月日時`);
@@ -406,9 +419,10 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
   const coverage: DualShenShaCoverage[] = DUAL_SHENSHA_RULES.map(([id, name]) => {
     const rule = rules[id];
     const matchedPillars = pillars.filter(key => byPillar[key].some(s => s.id === id));
-    const dataBlocked = (id === 'yuanchen' && !yuanchenDataReady) || (id === 'waiTaohua' && !hourKnown);
+    const hourRequired = ['waiTaohua', 'jielu', 'gonglu'].includes(id);
+    const dataBlocked = (id === 'yuanchen' && !yuanchenDataReady) || (hourRequired && !hourKnown);
     return { id, name, status: !coreReady ? 'BLOCKED_CORE' : dataBlocked ? 'BLOCKED_DATA' : rule.outputStatus === 'READY' ? matchedPillars.length ? 'MATCHED' : 'NOT_MATCHED' : rule.outputStatus,
-      reason: pillarCheck?.passed === false ? `八字與紫微四柱不一致（${pillarCheck.mismatches.join('；')}）；不判定是否命中。` : !coreReady ? '基礎四柱尚未通過驗證；不判定是否命中。' : dataBlocked ? id === 'waiTaohua' ? '外桃花需要已確認的時柱；資料不足不判定未命中。' : '元辰需要已確認的性別、年柱與時柱；資料不足不判定未命中。' : rule.outputStatus === 'READY' ? `依已採用取法${matchedPillars.length ? '命中' : '未命中'}；不是所有流派皆無。` : rule.reasons.join('；'), matchedPillars };
+      reason: pillarCheck?.passed === false ? `八字與紫微四柱不一致（${pillarCheck.mismatches.join('；')}）；不判定是否命中。` : !coreReady ? '基礎四柱尚未通過驗證；不判定是否命中。' : dataBlocked ? hourRequired ? `${name}需要已確認的時柱；資料不足不判定未命中。` : '元辰需要已確認的性別、年柱與時柱；資料不足不判定未命中。' : rule.outputStatus === 'READY' ? `依已採用取法${matchedPillars.length ? '命中' : '未命中'}；不是所有流派皆無。` : rule.reasons.join('；'), matchedPillars };
   });
   // 卡片要顯示的內容在後端一次決定；前端只照印。
   // 未實作項另列，不混入既有判定集或下游命中；未提供不等於未命中。

@@ -210,15 +210,15 @@
   "sourceReview": {
     "registry": "docs/技能戰鬥檔案/八字/來源登記.json",
     "section": "researchNotes.bloodbladeMoonVoidReview",
-    "status": "歷史研究紀錄；血刃本機已依bloodbladeReference單項授權接入，保留PENDING_POOL，發布暫緩。月空及旺衰格局五神不變。",
+    "status": "2026-12-03現況：血刃已依bloodbladeReference單項授權接入並隨正式版本上線，保留PENDING_POOL；下列研究缺口不是停用狀態。年度現行V6按出生年陰陽，原典依據仍分開待核。",
     "batchReference": "researchNotes.sourceCompletionBatch20261130",
     "topics": [
       {
         "id": "XR-20261130",
         "topic": "血刃",
-        "status": "BLOCKED_SOURCE_RESEARCH",
-        "entry": "lib/dual-chart-iching-shensha.ts unavailableRules[xueren]",
-        "missing": "八字適用月制、閏月與查柱的完整方法依據"
+        "status": "ACTIVE_MODERN_REFERENCE_PENDING_CLASSICAL",
+        "entry": "lib/dual-chart-iching-shensha.ts rules.xueren；bloodbladeReference",
+        "missing": "已採問真月支查四柱；節月/閏月銜接屬明示參考推論，非古籍核定。缺核定解讀，不生成話術"
       },
       {
         "id": "YK-20261130",
@@ -232,7 +232,7 @@
         "topic": "年度單一神煞",
         "status": "PLATFORM_METHOD_NOT_CLASSICAL_CERTIFIED",
         "entry": "lib/dual-chart-iching-shensha.ts annualTwelveAt；lib/dual-chart.ts flowYearAt",
-        "missing": "本命年支取主、性別方向、立春年界的同版文獻；命理探原同位別稱仍須按版本原頁核對"
+        "missing": "V6本命年支取主、出生年陰陽方向及立春年界的完整同版文獻；死符/小耗同位不等於所有用途同義。三個紙本吻合不證完整取法"
       },
       {
         "id": "ST-20261130",
