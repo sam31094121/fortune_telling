@@ -484,21 +484,20 @@ export function buildFlowYearShenSha(core: BaziProfessionalResult, gate: BaziTra
 }
 
 // ── 流年單一神煞（業主定案 2026-11-24：採十二位表，流年地支起算、順排）──────────────
-// 流年地支起太歲（位 0），陽年生逆排、陰年生順排十二位；看「本命年支」落在第幾位，該位名稱就是這一年的單一神煞。
+// 流年地支起太歲（位 0），一律順排十二位（不分陰陽年、不分性別）；看「本命年支」落在第幾位，該位名稱就是這一年的單一神煞。
 // 與上方 FLOW_SUISHEN 同方向（流年支＋位序＝落點支）；本表是獨立的十二位年度單值，不改上方既有歲神。
 // 名稱：太歲、太陽、喪門、太陰、五鬼（官符）、死符（小耗）、歲破、龍德、白虎、福德、天狗（吊客）、病符。
 // 來源登記：《命理探原》流年歌、《星學大成》〈總論駕前神煞歌〉；原掃描頁尚未逐頁核對，故顯示端照實標「待原頁核對」。
 export const ANNUAL_TWELVE = ['太歲', '太陽', '喪門', '太陰', '五鬼', '死符', '歲破', '龍德', '白虎', '福德', '天狗', '病符'] as const;
 /** 純算：本命年支落在流年十二位的第幾位（不看時辰；buildAnnualShenSha 與阿修羅時辰未填路徑共用，只有這一份算法）。 */
-// 性別參數保留給既有呼叫端；方向只看出生年支陰陽（陽支必配陽干）。
+// 性別參數保留給既有呼叫端；方向一律順排，與性別、出生年陰陽無關。
 export function annualTwelveAt(natalBranch: string, flowBranch: string, _gender?: "male" | "female"): AnnualShenSha | null {
   if (!BRANCHES.includes(natalBranch as Branch) || !BRANCHES.includes(flowBranch as Branch)) return null;
-  // 業主定案 2026-11-30「照紙本修」：三張紙本（1965 乙年男順、1974 甲年男逆、1987 丁年女順）。陽年女命尚無紙本。
-  const yangYear = BRANCHES.indexOf(natalBranch as Branch) % 2 === 0;
+  // 業主定案 2026-12-03「照紙本修」：三張紙本（1965 乙年男、1974 甲年男 2023–2037、1987 丁年女）都是順排，不分陰陽年。
   const diff = BRANCHES.indexOf(natalBranch as Branch) - BRANCHES.indexOf(flowBranch as Branch);
-  const position = ((yangYear ? diff : -diff) % 12 + 12) % 12;
+  const position = ((-diff) % 12 + 12) % 12;
   const name = ANNUAL_TWELVE[position];
-  return { name, position, rule: `流年${flowBranch}起太歲，${yangYear ? "陽年生逆排" : "陰年生順排"}，本命年支${natalBranch}落第${position + 1}位為${name}` };
+  return { name, position, rule: `流年${flowBranch}起太歲，順排，本命年支${natalBranch}落第${position + 1}位為${name}` };
 }
 export interface AnnualShenSha { name: (typeof ANNUAL_TWELVE)[number]; position: number; rule: string }
 export function buildAnnualShenSha(core: BaziProfessionalResult, gate: BaziTraditionalOutputGate, pillarCheck: BaziZiweiPillarCheck | undefined, flowGanZhi: string, gender: "male" | "female"): AnnualShenSha | null {

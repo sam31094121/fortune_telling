@@ -1,4 +1,4 @@
-// 流年單一神煞：陽年生逆、陰年生順（業主定案 2026-11-30 照紙本）。三張紙本命盤當標準答案。
+// 流年單一神煞：一律順排（業主定案 2026-12-03 照紙本）。三張紙本命盤當標準答案。
 import assert from 'node:assert/strict';
 import { calculateDualChart } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
@@ -16,7 +16,7 @@ const names = (birthDate: string, birthTime: string, gender: 'male' | 'female') 
 
 // 紙本一：1974-06-28 18:00 男（甲寅年）流年 2026–2034（2026 白虎、2027 龍德、2028 歲破、2029 死符、2030 五鬼、2031 太陰、2032 喪門、2033 太陽、2034 太歲）
 const male = names('1974-06-28', '18:00', 'male');
-assert.deepEqual(male.slice(0, 9), ['2026白虎', '2027龍德', '2028歲破', '2029死符', '2030五鬼', '2031太陰', '2032喪門', '2033太陽', '2034太歲'], 'paper 1974 male');
+assert.deepEqual(male.slice(0, 9), ['2026五鬼', '2027死符', '2028歲破', '2029龍德', '2030白虎', '2031福德', '2032天狗', '2033病符', '2034太歲'], 'paper 1974 male（紙本 2023–2037，欄位由右往左）');
 
 // 紙本二：1987-08-12 08:00 女（丁卯年）流年 2026–2029（太陰、五鬼、小耗＝本站死符、歲破）
 const female = names('1987-08-12', '08:00', 'female');
