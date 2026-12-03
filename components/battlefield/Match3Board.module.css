@@ -2361,9 +2361,13 @@ section.wrap { touch-action: manipulation !important; }
   }
 }
 
-/* 2026-12-04 直向：棋盤貼近敵列把空隙還給珠子；不改神獸區高度、不改橫向與桌面。 */
+/* 2026-12-04 直向：棋盤貼近敵列（不再預留往下 36px／位移 58px），預算還給珠子；四張小卡在左側垂直置中。不改神獸區高度 226、大卡 147×218。橫向／桌面不變。 */
 @media (orientation: portrait) and (max-width: 640px) {
   .wrap[data-mode="hard45"][data-match3-battle-active="true"] > .board {
     margin-top: 8px !important;
+    margin-bottom: 0 !important;
+  }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] > :nth-child(-n+4) {
+    align-self: center;
   }
 }

@@ -916,13 +916,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
             chrome = (header?.getBoundingClientRect().height || 32) + foeHeight + baselineCard + 44 + 26 + 3 + 8 + number(style.marginBottom) + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + 4 * number(wrapStyle.rowGap);
           }
         }
-        let available = height - chrome - 1;
-        // 2026-12-04 直向：神獸區高度維持不變時，若敵列與棋盤之間還有多餘空隙，把空隙還給珠徑。不改橫向／桌面，不縮小神獸區。
-        if (!landscapePlay && window.innerWidth <= 640 && foesEl && boardElement && (cfg.id === 'hard45' || cfg.id === 'hard45b')) {
-          const gap = boardElement.getBoundingClientRect().top - foesEl.getBoundingClientRect().bottom;
-          const slack = Math.max(0, gap - 8);
-          if (slack > 0) available += slack;
-        }
+        const available = height - chrome - 1;
         const boardBudget = landscapePlay ? Math.max(160, contentWidth * 0.62) : contentWidth;
         // 直向敵方改為兩排後，改依實際列數算珠徑，避免把 8 列高度上限疊在加高的敵列上把棋盤縮小。珠徑仍受寬度上限約束，不會無故放大。
         const layoutRows = liveRows;
@@ -1011,9 +1005,11 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           const reservedTop = lastAllyOn ? teamEl.getBoundingClientRect().top : Math.min(...cards.map(card => card.getBoundingClientRect().top)) - 24;
           const nextTop = Math.min(reservedTop, ...controls.map(control => control.getBoundingClientRect().top));
           const cardExtra = Math.max(0, Math.min(48, teamEl.getBoundingClientRect().top - bounds.bottom + 48 - number(style.marginBottom) - 8));
-          const drop = Math.max(0, Math.min(60, nextTop - bounds.bottom - 2));
-          boardElement.style.transform = `translateY(${Math.floor(drop)}px)`;
-          element.style.setProperty('--board-preview-drop', `${Math.floor(cardExtra)}px`);
+          // 2026-12-04 直向手機：不再把棋盤往下推 58px（那段會在阿修羅卡與棋盤之間留下空隙，也讓棋盤預算少 36px）；橫向／桌面照舊。
+          const portraitPhone = !landscapePlay && window.innerWidth <= 640;
+          const drop = portraitPhone ? 0 : Math.max(0, Math.min(60, nextTop - bounds.bottom - 2));
+          boardElement.style.transform = drop ? `translateY(${Math.floor(drop)}px)` : '';
+          element.style.setProperty('--board-preview-drop', `${portraitPhone ? 0 : Math.floor(cardExtra)}px`);
         }
         rect = element.getBoundingClientRect();
       } else element.style.removeProperty('--compact-board-width');
