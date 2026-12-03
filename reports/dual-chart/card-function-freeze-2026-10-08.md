@@ -300,3 +300,82 @@ Vercel 部署管理頁要求登入，本輪未登入管理帳號，因此不能�
 - 產物在專案外既有visualizations目錄：bloodblade-production-mobile-390.png、bloodblade-production-desktop.pdf；實看手機圖時柱有「血刃＊」，並保留現代參考標記。
 - 老師接點：`lib/dual-chart.ts`的interpretationCard刻意排除xueren，原specialStars命中保留。`lib/iching-shensha-teacher-readings.ts`無xueren條目，阿修羅「血刃之鋒」屬羊刃，不能挪用。問真原頁 https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html 僅簡短健康／事故提醒與查表，未提供本專案本意／意境／行動三層老師內容；本輪未創作或啟用客戶斷語。要完成此部分需要內容權責者提供血刃專用三層文字及適用界線，不需要再修改查表提高命中。
 - 發布門檻仍失敗：`node tests/dual-chart-shensha-column-order.test.cjs:68`期望1965案14筆，現為16筆（他人新增福德、伏吟）；本輪不修改這兩項來源或放寬斷言。未重新聲稱全站健康通過，不提交本輪測試／紀錄。
+
+## 正式部署驗證與完整現有清單（2026-12-03）
+
+f9e1e9b已推送，Vercel成功：https://vercel.com/sam31094121s-projects/heaven-earth-humanity-pair/C3SQShVrY54kdnnEkaSYb6KcQF72 。正式站兩案後端精確時間、390手機模擬／1965桌面1280、逐柱DOM及列印資料一致，1987實際PDF一頁A4；未知時間拒排。不冒稱實體手機或使用者右側已重填。正式站已取得新血刃來源與命中，不僅push成功。
+
+追加授權紀錄：業主明確允許本命特星神煞補齊有完整來源的其他取法，無須逐項再問一般施工授權；血刃各法獨立運算後同柱去重並保留全部來源，多柱全顯示。不是無公式即啟用、不是宣稱已收全世界神煞、不是借陽刃話術。此次不再追加未驗規則，不延後已完成兩法上線。
+
+下表為現行68個規則識別，不是68項全部古籍核定。6項VERIFIED、62項PENDING_POOL/reference；已啟用只表示條件完整時會算。公式／取主／落柱欄照正式後端指定方法列出；未有獨立來源者明示，不把名稱清單充作新增公式。別名僅列實際顯示名稱差異，其他未建立完整別名庫。未知時辰欄是1987合成資料去時柱並清除預算命中後的回傳狀態，只作狀態稽核，不能推論所有缺資料情境。福德／伏吟精確來源缺口見八字.json#natalReferenceAudit。
+
+|ID／名稱（顯示別名）|來源狀態／啟用|指定版本與來源|公式、取主與落柱|本例未知時辰狀態|
+|---|---|---|---|---|
+|tiandehe／天德合|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|月支取天德之合，四柱天干地支皆查。|MATCHED|
+|tiande／天德|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|月支取天德，四柱天干地支皆查。|MATCHED|
+|yuede／月德|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|月支三合取月德，四柱天干皆查。|NOT_MATCHED|
+|longde／龍德|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數七位（歲神龍德），查月日時。|NOT_MATCHED|
+|tiangou／天狗|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數十位（歲神天狗），查月日時。|NOT_MATCHED|
+|jinkui／金匱|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支三合取中神（金匱），查月日時。|NOT_MATCHED|
+|wugui／五鬼|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數四位，查月日時。|NOT_MATCHED|
+|zaisha／災煞|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支三合取災煞（將星之沖），查月日時。|NOT_MATCHED|
+|liue／六厄|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支三合取六厄，查月日時。|NOT_MATCHED|
+|muyu／沐浴|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干十二運落在沐浴之柱，四柱皆查。|NOT_MATCHED|
+|yuepo／月破|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|與月支相沖者，查年日時。|NOT_MATCHED|
+|ripo／日破|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|與日支相沖者，查年月時。|NOT_MATCHED|
+|jiangxing／將星|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日支三合取將星，四柱皆查（含日柱）。|NOT_MATCHED|
+|yima／驛馬|VERIFIED／READY|MINGLI_TANYUAN_SHENSHA_V5；https://commons.wikimedia.org/wiki/File:NLC416-07jh011647-5318_命理探源.pdf?page=96#file|原頁兼載日主及年主法，兩種錨點分別查其他柱並記錄依據。|NOT_MATCHED|
+|gejiao／隔角|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日支順數兩位，查年月時。|NOT_MATCHED|
+|yuanchen／元辰|VERIFIED／READY|TAIJIN_V6_YUANCHEN_YEAR_HOUR_V1；https://commons.wikimedia.org/wiki/File:ZJLib-62836c27d8147868cc532705-4_太黅六卷_第4冊.pdf|出生年支起算；陽男或陰女取年支順移7位，陰男或陽女順移5位；只查時柱地支。|BLOCKED_DATA|
+|yangren／羊刃|VERIFIED／READY|MINGLI_TANYUAN_YANGREN_V1；https://commons.wikimedia.org/wiki/File:NLC416-07jh011647-5318_命理探源.pdf?page=103#file|日干取羊刃表：甲卯、乙辰、丙戊午、丁己未、庚酉、辛戌、壬子、癸丑；查年、月、時，不查日柱自身。|NOT_MATCHED|
+|taohua／桃花|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日支三合取咸池，查年月時；不加納音條件。|NOT_MATCHED|
+|waiTaohua／外桃花|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|桃花落在時柱，另稱外桃花（牆外桃花）。|BLOCKED_DATA|
+|tianyi／天乙／天乙貴人|VERIFIED／READY|MINGLI_TANYUAN_SHENSHA_V5；https://commons.wikimedia.org/wiki/File:NLC416-07jh011647-5318_命理探源.pdf?page=93#file|日干查四柱支，依本書古歌固定表，不分晝夜。|NOT_MATCHED|
+|wenchang／文昌／文昌貴人|VERIFIED／READY|MINGLI_TANYUAN_SHENSHA_V5；https://commons.wikimedia.org/wiki/File:NLC416-07jh011647-5318_命理探源.pdf?page=94#file|日干查四柱支：甲巳乙午、丙戊申、丁己酉、庚亥辛子、壬寅癸卯。|NOT_MATCHED|
+|huagai／華蓋|VERIFIED／READY|MINGLI_TANYUAN_SHENSHA_V5；https://commons.wikimedia.org/wiki/File:NLC416-07jh011647-5318_命理探源.pdf?page=95#file|日支取三合墓位，查年、月、時；不查日柱自身。|NOT_MATCHED|
+|kuigang／魁罡|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為庚辰、庚戌、壬辰、戊戌者；只看日柱（另有流派加壬戌，本派不採）。|NOT_MATCHED|
+|kongwang／空亡|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|依日柱所在旬取旬空兩支，查年月時。|NOT_MATCHED|
+|jinyu／金輿|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干取金輿（甲辰乙巳丙戊未丁己申庚戌辛亥壬丑癸寅），四柱皆查。|NOT_MATCHED|
+|xuetang／學堂|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干長生位為學堂，四柱皆查（另有以年納音長生取者，本派不採）。|MATCHED|
+|hongyan／紅艷|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干取紅艷（甲乙午、丙寅、丁未、戊己辰、庚戌、辛酉、壬子、癸申），四柱皆查。|MATCHED|
+|lushen／祿神|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干祿位（甲寅乙卯丙戊巳丁己午庚申辛酉壬亥癸子），四柱皆查。|NOT_MATCHED|
+|tianyiDoctor／天醫|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|月支前一位為天醫，查年日時。|NOT_MATCHED|
+|jiesha／劫煞|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支三合取劫煞（申子辰巳、寅午戌亥、巳酉丑寅、亥卯未申），查月日時。|MATCHED|
+|guchen／孤辰|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支所屬方局取孤辰（亥子丑寅、寅卯辰巳、巳午未申、申酉戌亥），查月日時；不分男女。|MATCHED|
+|guasu／寡宿|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支所屬方局取寡宿（亥子丑戌、寅卯辰丑、巳午未辰、申酉戌未），查月日時；不分男女。|NOT_MATCHED|
+|guoyin／國印|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干取國印（甲戌乙亥丙戊丑丁己寅庚辰辛巳壬未癸申），四柱皆查。|MATCHED|
+|tianchu／天廚|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干取天廚（甲丙巳乙丁午戊申己酉庚亥辛子壬寅癸卯），四柱皆查。|MATCHED|
+|tianshe／天赦|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|春戊寅、夏甲午、秋戊申、冬甲子日；季節依月支。只看日柱。|NOT_MATCHED|
+|sanqi／三奇|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|天上甲戊庚、地下乙丙丁、人中壬癸辛，於年月日或月日時三柱天干依序相連。|NOT_MATCHED|
+|wangshen／亡神|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支、日支三合取亡神（申子辰亥、寅午戌巳、巳酉丑申、亥卯未寅）；年支起查月日時，日支起查年月時。|MATCHED|
+|yinyangChacuo／陰陽差錯|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為丙子、丁丑、戊寅、辛卯、壬辰、癸巳、丙午、丁未、戊申、辛酉、壬戌、癸亥者。只看日柱。|MATCHED|
+|guluan／孤鸞|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為乙巳、丁巳、辛亥、戊申、甲寅、壬子、丙午、戊午者。只看日柱；不分男女。|NOT_MATCHED|
+|shieDabai／十惡大敗|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為甲辰、乙巳、丙申、丁亥、戊戌、己丑、庚辰、辛巳、壬申、癸亥者。只看日柱。|NOT_MATCHED|
+|liuxia／流霞|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干取流霞（甲酉乙戌丙未丁申戊巳己午庚辰辛卯壬亥癸寅），四柱皆查。|NOT_MATCHED|
+|sifei／四廢|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|春庚申辛酉、夏壬子癸亥、秋甲寅乙卯、冬丙午丁巳日；季節依月支。只看日柱。|NOT_MATCHED|
+|yuedehe／月德合|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|月支三合取月德，再取其天干之合（寅午戌辛、申子辰丁、亥卯未己、巳酉丑乙），四柱天干皆查。|MATCHED|
+|feiren／飛刃|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干羊刃之沖位為飛刃，查年月時。|NOT_MATCHED|
+|jinshen／金神|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱或時柱為乙丑、己巳、癸酉者。|NOT_MATCHED|
+|bazhuan／八專|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為甲寅、乙卯、丁未、戊戌、己未、庚申、辛酉、癸丑者。只看日柱。|NOT_MATCHED|
+|jiuchou／九醜|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為戊子、戊午、壬子、壬午、乙卯、乙酉、己卯、己酉、辛卯、辛酉者。只看日柱。|NOT_MATCHED|
+|liuxiu／六秀|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為丙午、丁未、戊子、戊午、己丑、己未者。只看日柱。|NOT_MATCHED|
+|sangmen／喪門|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數兩位（歲神喪門），查月日時；讀法採本派提醒與轉化。|MATCHED|
+|baihu／白虎|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數八位（歲神白虎），查月日時；讀法採本派提醒與轉化。|NOT_MATCHED|
+|bingfu／病符|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數十一位（歲神病符），查月日時；不作健康或醫療斷語。|NOT_MATCHED|
+|pima／披麻|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數九位（披麻），查月日時；讀法採本派提醒與轉化。|NOT_MATCHED|
+|suipo／歲破|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|與年支相沖者，查月日時。|NOT_MATCHED|
+|yuekong／月空|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|月支三合取月空（寅午戌壬、申子辰丙、亥卯未庚、巳酉丑甲），四柱天干皆查。|NOT_MATCHED|
+|jielu／截路空亡|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干取截路空亡（甲己申酉、乙庚午未、丙辛辰巳、丁壬寅卯、戊癸子丑），只查時柱。|BLOCKED_DATA|
+|tianzhuan／天轉|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|春乙卯、夏丙午、秋辛酉、冬壬子日；季節依月支。只看日柱。|NOT_MATCHED|
+|dizhuan／地轉|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|春辛卯、夏戊午、秋癸酉、冬丙子日；季節依月支。只看日柱。|NOT_MATCHED|
+|shiling／十靈|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為甲辰、乙亥、丙辰、丁酉、戊午、庚戌、庚寅、辛亥、壬寅、癸未者。只看日柱。|NOT_MATCHED|
+|ride／日德|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為甲寅、丙辰、戊辰、庚辰、壬戌者。只看日柱。|NOT_MATCHED|
+|rigui／日貴|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為丁酉、丁亥、癸巳、癸卯者。只看日柱。|MATCHED|
+|panan／攀鞍|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日支三合取攀鞍（申子辰丑、寅午戌未、巳酉丑戌、亥卯未辰），查年月時。|NOT_MATCHED|
+|anlu／暗祿|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日干祿位之六合為暗祿（甲亥乙戌丙戊申丁己未庚巳辛辰壬寅癸丑），四柱皆查。|NOT_MATCHED|
+|jinshenDay／進神|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為甲子、甲午、己卯、己酉者。只看日柱（另有兼看時柱者，本派不採）。|NOT_MATCHED|
+|tuishen／退神|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日柱為丁丑、丁未、壬辰、壬戌者。只看日柱（另有兼看時柱者，本派不採）；讀法採本派提醒與轉化。|NOT_MATCHED|
+|gonglu／拱祿|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|日時同干夾拱祿位：癸亥日癸丑時、癸丑日癸亥時拱子，丁巳日丁未時、己未日己巳時拱午，戊辰日戊午時拱巳；日柱與時柱同標（另有加「四柱不見所拱之祿」條件者，本派不採）。|BLOCKED_DATA|
+|xueren／血刃|PENDING_POOL／READY|XUEREN_MULTI_REFERENCE_20261203_V2；https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html|問真月支與Starcrawler年／日支各自查四柱；完整分法證據見bloodbladeMethods。|MATCHED|
+|fude／福德|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|年支順數九位（歲神福德），查月日時；依 1965 男紙本（年支巳→日支寅），單一樣本；與披麻同位；只查表、不另寫解讀。|NOT_MATCHED|
+|fuyin／伏吟|PENDING_POOL／READY|REFERENCE_CHART_1974_V1；太極紫微易經派取法|後面柱的地支與前面柱相同，標在後面那一柱（年→月→日→時）；依 1965 男紙本（時支巳同年支巳），單一樣本；只查表、不另寫解讀。|NOT_MATCHED|
