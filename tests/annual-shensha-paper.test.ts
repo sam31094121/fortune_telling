@@ -2,7 +2,63 @@
 import assert from 'node:assert/strict';
 import { calculateDualChart } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
-import { buildAnnualShenSha, annualTwelveAt } from '../lib/dual-chart-iching-shensha';
+import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../lib/dual-chart-iching-shensha';
+
+// 問真指定參考表的獨立抄表期望；合成四柱只測查表契約，不冒充真實出生排盤。
+{
+  const sample = calculateDualChart({birthDate:'1987-08-12',birthTime:'08:00',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+  const table = {寅:'丑',卯:'未',辰:'寅',巳:'申',午:'卯',未:'酉',申:'辰',酉:'戌',戌:'巳',亥:'亥',子:'午',丑:'子'};
+  const keys = ['year','month','day','hour'] as const;
+  let count = 0;
+  for (const [month,target] of Object.entries(table)) for (let mask=0;mask<8;mask++) {
+    const core = structuredClone(sample.core);
+    // Synthetic pillar fixtures must not carry the original chart's precomputed hit.
+    core.shenSha = core.shenSha.filter(x=>x.id!=='xueren');
+    const other = target === '子' ? '丑' : '子';
+    core.pillars.month.earthlyBranch = month as typeof core.pillars.month.earthlyBranch;
+    for (const [i,key] of (['year','day','hour'] as const).entries()) { const pillar=core.pillars[key]; assert(pillar !== 'UNKNOWN'); pillar.earthlyBranch = (mask & (1<<i) ? target : other) as typeof core.pillars.month.earthlyBranch; }
+    const secondTable: Record<string,string> = {子:'戌',丑:'酉',寅:'申',卯:'未',辰:'午',巳:'巳',午:'辰',未:'卯',申:'寅',酉:'丑',戌:'子',亥:'亥'};
+    const expected = keys.filter(key=>{ const pillar=core.pillars[key]; return pillar !== 'UNKNOWN' && [target,secondTable[core.pillars.year.earthlyBranch],secondTable[core.pillars.day.earthlyBranch]].includes(pillar.earthlyBranch); }).sort();
+    const result = buildDualChartShenSha(core,sample.bazi.professionalChart.traditionalInterpretationGate!,'female',{passed:true,mismatches:[]});
+    assert.deepEqual(result.coverage.find(x=>x.id==='xueren')!.matchedPillars.slice().sort(),expected);
+    assert.deepEqual(keys.filter(key=>result.byPillar[key].some(x=>x.id==='xueren')).sort(),expected);
+    assert.deepEqual(result.card.columns.filter(col=>col.hits.some(x=>x.id==='xueren')).map(col=>col.pillar).sort(),expected);
+    for(const key of keys) assert.equal(result.byPillar[key].filter(x=>x.id==='xueren').length,expected.includes(key)?1:0);
+    count++;
+  }
+  assert.deepEqual(sample.specialStars.coverage.find(x=>x.id==='xueren')!.matchedPillars.slice().sort(),['day','hour']);
+  assert.deepEqual(sample.specialStars.bloodbladeMethods[0].matchedPillars,['hour']);
+  const unknown=structuredClone(sample.core); unknown.pillars.hour='UNKNOWN';
+  const unknownResult=buildDualChartShenSha(unknown,sample.bazi.professionalChart.traditionalInterpretationGate!,'female',{passed:true,mismatches:[]});
+  assert(!unknownResult.byPillar.hour.some(x=>x.id==='xueren'));
+  assert(unknownResult.bloodbladeMethods.every(x=>x.unknownPillars.includes('hour')));
+  const blocked=buildDualChartShenSha(sample.core,sample.bazi.professionalChart.traditionalInterpretationGate!,'female',{passed:false,mismatches:[]});
+  assert(blocked.bloodbladeMethods.every(x=>x.status==='BLOCKED_CORE' && x.matchedPillars.length===0));
+  for(const [anchor,target] of Object.entries({子:'戌',丑:'酉',寅:'申',卯:'未',辰:'午',巳:'巳',午:'辰',未:'卯',申:'寅',酉:'丑',戌:'子',亥:'亥'})) for(const key of ['year','day'] as const) {
+    const core=structuredClone(sample.core); assert(core.pillars.hour!=='UNKNOWN');
+    core.pillars[key].earthlyBranch=anchor as typeof core.pillars.year.earthlyBranch;
+    core.pillars.hour.earthlyBranch=target as typeof core.pillars.year.earthlyBranch;
+    const result=buildDualChartShenSha(core,sample.bazi.professionalChart.traditionalInterpretationGate!,'female',{passed:true,mismatches:[]});
+    const method=result.bloodbladeMethods.find(x=>x.anchor===key)!;
+    assert.equal(method.target,target); assert(method.matchedPillars.includes('hour'));
+    assert(result.byPillar.hour.find(x=>x.id==='xueren')!.rule.includes(method.version));
+  }
+  const noHit=calculateDualChart({birthDate:'1991-02-15',birthTime:'08:00',gender:'male',calendarType:'solar',timezone:'Asia/Taipei'});
+  assert(noHit.specialStars.bloodbladeMethods.every(x=>x.status==='NOT_MATCHED'));
+  const secondOnly=calculateDualChart({birthDate:'1965-07-23',birthTime:'10:00',gender:'male',calendarType:'solar',timezone:'Asia/Taipei'});
+  assert.deepEqual(secondOnly.specialStars.coverage.find(x=>x.id==='xueren')!.matchedPillars.slice().sort(),['hour','year']);
+  assert.equal(secondOnly.specialStars.bloodbladeMethods[0].status,'NOT_MATCHED');
+  const overlap=structuredClone(sample.core);
+  for(const key of keys) { const pillar=overlap.pillars[key]; assert(pillar!=='UNKNOWN'); pillar.earthlyBranch='亥'; }
+  const overlapResult=buildDualChartShenSha(overlap,sample.bazi.professionalChart.traditionalInterpretationGate!,'female',{passed:true,mismatches:[]});
+  for(const key of keys) {
+    assert.equal(overlapResult.byPillar[key].filter(x=>x.id==='xueren').length,1);
+    const hit=overlapResult.byPillar[key].find(x=>x.id==='xueren')!;
+    assert(hit.rule.includes('WENZHEN_XUEREN_REFERENCE_20261130_V1') && hit.rule.includes('STARCRAWLER_XUEREN_REFERENCE_20261203_V1'));
+  }
+  assert(!('items' in sample.specialStars.iching && sample.specialStars.iching.items.some(x=>x.id==='xueren')),'無核定老師話術不可借用羊刃');
+  console.log(`bloodblade: ${count} twelve-month/multi-pillar combinations preserve every matched pillar`);
+}
 
 const names = (birthDate: string, birthTime: string, gender: 'male' | 'female') => {
   const r = calculateDualChart({ birthDate, birthTime, gender, calendarType: 'solar', timezone: 'Asia/Taipei' });
@@ -120,8 +176,8 @@ console.log('annual shensha paper golden: ok');
   const w = calculateDualChart({ birthDate: '1987-08-12', birthTime: '08:00', gender: 'female', calendarType: 'solar', timezone: 'Asia/Taipei' });
   assert.ok(!['year', 'month', 'day'].some(k => w.specialStars.byPillar[k as 'year'].some((s: any) => s.name === '福德' || s.name === '伏吟')), '1987 female: 無福德伏吟');
   console.log('paper 福德/伏吟 added: ok');
-  assert.deepEqual(w.specialStars.coverage.find(x=>x.id==='xueren')!.matchedPillars,['hour'],'申月查辰只落時柱，不補日柱');
-  assert.deepEqual(r.specialStars.coverage.find(x=>x.id==='xueren')!.matchedPillars,[],'未月查酉，本例四柱無酉');
+  assert.deepEqual(w.specialStars.bloodbladeMethods[0].matchedPillars,['hour'],'申月查辰只落時柱，不補日柱');
+  assert.deepEqual(r.specialStars.bloodbladeMethods[0].matchedPillars,[],'未月查酉，本例四柱無酉');
   assert.ok(w.baziSourceGuide.sections.find(x=>x.title==='血刃與月空')!.text.includes('本盤月支申，查表地支為辰；符合柱位：時柱。'));
   assert.ok(r.baziSourceGuide.sections.find(x=>x.title==='血刃與月空')!.text.includes('本盤月支未，查表地支為酉；符合柱位：無。'));
 }

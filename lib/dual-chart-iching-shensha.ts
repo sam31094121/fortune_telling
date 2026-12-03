@@ -9,6 +9,7 @@ import { BRANCHES, computeShenSha, type BaziPillarModel, type BaziProfessionalRe
 
 export const DUAL_SHENSHA_VERSION = 'DUAL_SHENSHA_REFERENCE_CHART_V6';
 const BLOODBLADE = baziSkill.bloodbladeReference;
+const BLOODBLADE_YEAR_DAY = baziSkill.bloodbladeYearDayReference;
 const YANGREN: Record<Stem, Branch> = { 甲: '卯', 乙: '辰', 丙: '午', 丁: '未', 戊: '午', 己: '未', 庚: '酉', 辛: '戌', 壬: '子', 癸: '丑' };
 
 // ── 太極紫微易經派取法（本站自家一派，業主定案 2026-09-27）──────────────
@@ -140,10 +141,10 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
   const rules: Record<string, DualShenShaRule> = {
     xueren: {
       status: 'PENDING_POOL', ready: coreReady, outputStatus: coreReady ? 'READY' : 'BLOCKED_CORE',
-      reasons: ['業主指定問真現代軟體參考取法；非古籍核定，不代表已通過原典交叉比對'],
+      reasons: ['業主指定問真月支法及Starcrawler年／日支法獨立判定；現代參考，非古籍核定'],
       verificationScope: 'SELECTED_EDITION', comparisons: [], referenceMethod: true,
-      method: { title: BLOODBLADE.title, edition: BLOODBLADE.version, ruleVersion: BLOODBLADE.version,
-        summary: BLOODBLADE.summary, sourceUrl: BLOODBLADE.url, printedPage: '官方網頁參考，非古籍印頁' },
+      method: { title: '血刃多版本現代參考', edition: 'XUEREN_MULTI_REFERENCE_20261203_V2', ruleVersion: 'XUEREN_MULTI_REFERENCE_20261203_V2',
+        summary: '問真月支與Starcrawler年／日支各自查四柱；完整分法證據見bloodbladeMethods。', sourceUrl: BLOODBLADE.url, printedPage: '官方網頁參考，非古籍印頁' },
     },
     ...gate.shenShaRules, yangren: yangrenGate, yuanchen: yuanchenGate,
     taohua: reference('日支三合取咸池，查年月時；不加納音條件。', gate.shenShaRules.taohua?.comparisons),
@@ -209,7 +210,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     hongyan: reference('日干取紅艷（甲乙午、丙寅、丁未、戊己辰、庚戌、辛酉、壬子、癸申），四柱皆查。'),
   };
   // 核心引擎的袁本桃花（含納音條件）只供其他卡片使用；本卡改依參考命盤取法重查。
-  const raw: DualShenShaItem[] = Array.isArray(core.shenSha) ? core.shenSha.filter(item => item.id !== 'taohua') : [];
+  const raw: DualShenShaItem[] = Array.isArray(core.shenSha) ? core.shenSha.filter(item => !['taohua', 'xueren'].includes(item.id)) : [];
   // Selected 1937 text, printed p72: day stem is anchor; inspect year/month/hour, not self.
   if (gate.coreReady && core.verification.readyForInterpretation && yangrenGate.status === 'VERIFIED') {
     for (const key of ['year', 'month', 'hour'] as const) {
@@ -236,12 +237,20 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     });
   }
 
+  const bloodbladeMethods = ([['month', BLOODBLADE], ['year', BLOODBLADE_YEAR_DAY], ['day', BLOODBLADE_YEAR_DAY]] as const).map(([anchor, method]) => {
+    const branch = core.pillars[anchor].earthlyBranch;
+    const target = method.table[branch];
+    const matchedPillars = coreReady ? pillars.filter(key => core.pillars[key] !== 'UNKNOWN' && core.pillars[key].earthlyBranch === target) : [];
+    return { version: method.version, title: method.title, sourceUrl: method.url, anchor, branch, target,
+      status: !coreReady ? 'BLOCKED_CORE' : matchedPillars.length ? 'MATCHED' : core.pillars.hour === 'UNKNOWN' ? 'INSUFFICIENT_DATA' : 'NOT_MATCHED',
+      unknownPillars: core.pillars.hour === 'UNKNOWN' ? ['hour'] : [], matchedPillars };
+  });
   // ── 太極紫微易經派取法：全部只讀已核對四柱，不重排 ──
   if (coreReady) {
     const at = (key: Pillar) => { const p = core.pillars[key]; return p === 'UNKNOWN' ? null : p; };
     const push = (id: string, name: string, key: Pillar, rule: string, evidence: string) => {
       if (!raw.some(s => s.id === id && s.evidence.startsWith(`${key.toUpperCase()} `))) {
-        raw.push({ id, name, rule, evidence: `${key.toUpperCase()} ${evidence}`, ruleVersion: id === 'xueren' ? BLOODBLADE.version : REFERENCE_RULE_VERSION });
+        raw.push({ id, name, rule, evidence: `${key.toUpperCase()} ${evidence}`, ruleVersion: id === 'xueren' ? 'XUEREN_MULTI_REFERENCE_20261203_V2' : REFERENCE_RULE_VERSION });
       }
     };
     /** 在指定柱位找地支等於 target 者。 */
@@ -268,6 +277,10 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     }
     const clash = (b: Branch) => BRANCHES[(BRANCHES.indexOf(b) + 6) % 12];
     const year = at('year'); const month = at('month'); const day = at('day');
+    for (const key of pillars) {
+      const matches = bloodbladeMethods.filter(method => method.matchedPillars.includes(key));
+      if (matches.length) push('xueren', '血刃', key, matches.map(method => `${method.title}：${method.anchor === 'month' ? '月' : method.anchor === 'year' ? '年' : '日'}支${method.branch}查${method.target}〔${method.version}；${method.sourceUrl}〕`).join('；'), `支${at(key)!.earthlyBranch}`);
+    }
     if (day) {
       const dayTrine = TRINE_OF[day.earthlyBranch];
       const taohua = TRINE_TABLE.taohua[dayTrine];
@@ -282,7 +295,6 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     }
     if (month) {
       const m = month.earthlyBranch;
-      branchHit('xueren', '血刃', BLOODBLADE.table[m] as Branch, pillars, `月支${m}血刃在${BLOODBLADE.table[m]}；問真現代軟體參考取法，查四柱地支，未知時柱不查`);
       stemOrBranchHit('tiandehe', '天德合', TIANDEHE[m], `月支${m}天德合在${TIANDEHE[m]}；四柱皆查`);
       stemOrBranchHit('tiande', '天德', TIANDE[m], `月支${m}天德在${TIANDE[m]}；四柱皆查`);
       stemOrBranchHit('yuede', '月德', YUEDE[m], `月支${m}月德在${YUEDE[m]}；四柱皆查`);
@@ -434,7 +446,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     zh: '特星神煞依本站太極紫微易經派取法；下方列袁樹珊取法作來源對照。',
     en: 'Special stars follow this site’s own Taiji–Ziwei–I Ching method; Yuan Shushan’s method is listed below for comparison. ',
   };
-  return { version: DUAL_SHENSHA_VERSION, raw, byPillar, coverage, unavailableRules, rules, card, sourceComparisonRules: gate.shenShaRules, sourceNote };
+  return { version: DUAL_SHENSHA_VERSION, raw, byPillar, coverage, unavailableRules, rules, card, bloodbladeMethods, sourceComparisonRules: gate.shenShaRules, sourceNote };
 }
 
 // ── 流年神煞（業主定案 2026-09-28：兩種取法都做、分兩段顯示；看今年＋明年）──────────

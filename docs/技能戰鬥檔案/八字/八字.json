@@ -1,5 +1,27 @@
 {
   "id": "bazi",
+  "natalReferenceAudit": {
+    "checkedAt": "2026-12-03",
+    "scope": "本命福德、伏吟現行方法稽核；不以送達測試通過提升來源狀態，不變更現行公式。",
+    "fude": {
+      "status": "PENDING_POOL",
+      "implementation": "lib/dual-chart-iching-shensha.ts:buildDualChartShenSha",
+      "currentRule": "年支順九位，查月、日、時地支；現行7c40b69以1965紙本校準。",
+      "supportedBoundary": "歲神表中福德順九位可作來源線索，但歲神方位不自動等於出生年支查本命三柱。",
+      "missing": "出生年支取主、查本命月日時及排除年柱的完整獨立依據。",
+      "sourceAuditId": "AUDIT-NATAL-FUDE-FUYIN-20261203",
+      "example": "巳年順九位為寅；1965案例日支寅符合現行平台公式，這不證明紙本廠商用同一公式。"
+    },
+    "fuyin": {
+      "status": "PENDING_POOL",
+      "implementation": "lib/dual-chart-iching-shensha.ts:buildDualChartShenSha",
+      "currentRule": "年→月→日→時，只比較地支；與較早柱同支則標較後柱。",
+      "supportedBoundary": "吳鈞洋公開答讀者問180明述本命兩柱干支皆同；與目前只比地支版本不同，不借該文替現行版本背書。",
+      "missing": "現行支伏吟版本及只標後柱的具名完整來源；不是未知何謂整柱伏吟。",
+      "sourceAuditId": "AUDIT-NATAL-FUDE-FUYIN-20261203",
+      "example": "1965年柱乙巳、時柱丁巳僅支同，現行命中時柱；干支皆同版本不命中。"
+    }
+  },
   "pillarLifeStageDisplay": {
     "basis": "2026-11-30業主指定之柱位人生階段展示區間；不是起運歲數、十年大運或十二長生計算公式。",
     "byPillar": { "year": "1–16歲", "month": "17–32歲", "day": "33–48歲", "hour": "49–64歲" }
@@ -14,9 +36,21 @@
       { "title": "旺衰與五行權重", "status": "平台定量方法", "text": "現行旺衰採加權比例與42／52門檻。古籍支持月令、生剋制化等定性原理，尚不能替這些數值與權重背書；不將平台參數稱為古籍公式。", "links": [{ "label": "相關傳統原理：三命通會卷二", "url": "https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v6ol1ufqd" }] },
       { "title": "格局與喜忌五神", "status": "部分原理有據，簡化方法仍待核", "text": "《子平真詮》論月令、透干、會合及格局變化。本站簡化透干優先序與五神分類並非該書完整算法；格局用神也不直接等於扶抑喜用。相關來源分歧保留，不以欄位存在宣稱已核定。", "links": [{ "label": "子平真詮館藏影印（第2卷）", "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf" }] },
       { "title": "逐柱特星神煞", "status": "逐項指定版本，不是全部同一古籍", "text": "羊刃、驛馬、天乙、文昌、華蓋沿指定《增訂命理探原》版本；元辰另採《太黅》卷六。其餘依本站已登記參考方法，標＊項不冒稱古籍已核。實際命中按年、月、日、時柱位傳遞。", "links": [{ "label": "命理探原館藏影印", "url": "https://commons.wikimedia.org/wiki/File:NLC416-07jh011647-5318_命理探源.pdf" }] },
-      { "title": "血刃與月空", "status": "兩項獨立參考規則", "text": "血刃採問真公開月支查四柱地支表，保留現代參考標記，沒有核定解讀便不補話術。月空月支對天干表可查《星學大成》，四柱皆查及時干適用仍屬本站參考範圍；兩者不互換，也未自行設定互斥。", "links": [{ "label": "問真：血刃完整查表", "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html" }, { "label": "問真：節氣月支通則", "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_100_6.html" }, { "label": "星學大成卷一・論月空", "url": "https://zh.wikisource.org/wiki/星學大成_(四庫全書本)/卷01" }] },
+      { "title": "血刃與月空", "status": "兩項獨立參考規則", "text": "血刃分別採問真月支法與Starcrawler年支／日支法，各自查四柱地支、保留全部命中來源與現代參考標記，沒有核定解讀便不補話術。月空月支對天干表可查《星學大成》，四柱皆查及時干適用仍屬本站參考範圍；兩者不互換，也未自行設定互斥。", "links": [{ "label": "問真：血刃完整查表", "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_0_25.html" }, { "label": "問真：節氣月支通則", "url": "https://www.iwzbz.com/artical/h5book/v5/3_1_100_6.html" }, { "label": "星學大成卷一・論月空", "url": "https://zh.wikisource.org/wiki/星學大成_(四庫全書本)/卷01" }] },
       { "title": "每年單一神煞", "status": "指定平台取法＋原典對照", "text": "原典有十二位歲神序列，但本站採用的本命年支取主、性別方向與立春年界，不能僅憑該序列宣稱全部獲原典支持。死符與小耗不因位置相同就自行換名。", "links": [{ "label": "星學大成卷二十八・流年論", "url": "https://www.shidianguji.com/zh/book/SK1609/chapter/1kg7bdj11j0ui" }] }
     ]
+  },
+  "bloodbladeYearDayReference": {
+    "title": "Starcrawler血刃年支／日支現代參考法",
+    "version": "STARCRAWLER_XUEREN_REFERENCE_20261203_V1",
+    "status": "PENDING_POOL",
+    "referenceMethod": true,
+    "url": "https://suimei.starcrawler.net/word/ketsujin.php",
+    "table": {"子":"戌","丑":"酉","寅":"申","卯":"未","辰":"午","巳":"巳","午":"辰","未":"卯","申":"寅","酉":"丑","戌":"子","亥":"亥"},
+    "scope": "官方條文明載年支或日支查各柱地支，兩取主獨立判定；同柱保留全部證據，不排除取主本柱。僅本命，不加入年度或老師斷語。",
+    "calendar": "消費本站唯一引擎已排定年日支；原頁沒有另訂年界或晚子算法，不宣稱複製該站排盤。非月支取主，閏月不另表。",
+    "unknown": "未知時柱不判定；核心核對失敗不當未命中。",
+    "authorization": "2026-12-03業主明確授權血刃多套完整現代參考方法獨立計算並納入，非古籍VERIFIED。"
   },
   "bloodbladeReference": {
     "title": "問真血刃現代軟體參考取法",

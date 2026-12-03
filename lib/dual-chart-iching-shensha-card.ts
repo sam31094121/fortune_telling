@@ -78,7 +78,7 @@ export function buildShenShaCardView(stars: SpecialStarsLike | undefined, coreRe
   const columns = CARD_ORDER.map((key): ShenShaCardColumn => {
     const hits = coreReady ? stars!.byPillar![key]!.map(hit => ({
       id: hit.id, name: hit.name, rule: hit.rule,
-      sourceLabel: hit.id === 'xueren' ? '問真血刃現代軟體參考取法（非古籍核定）' : hit.source ? `${hit.source.title}，${/^\d/.test(hit.source.printedPage) ? `印頁${hit.source.printedPage}` : hit.source.printedPage}` : '太極紫微易經派取法（原典頁碼待補）',
+      sourceLabel: hit.id === 'xueren' ? '血刃現代參考取法（各命中版本見推導，非古籍核定）' : hit.source ? `${hit.source.title}，${/^\d/.test(hit.source.printedPage) ? `印頁${hit.source.printedPage}` : hit.source.printedPage}` : '太極紫微易經派取法（原典頁碼待補）',
       reference: !hit.source,
       tone: toneOf(hit.id),
       anchor: hit.id === 'xueren' ? '' : shenShaItemAnchor(key, hit.id),
@@ -99,7 +99,7 @@ export function buildShenShaCardView(stars: SpecialStarsLike | undefined, coreRe
     : null;
   const hasReference = columns.some(col => col.hits.some(hit => hit.reference));
   const hasBloodblade = columns.some(col => col.hits.some(hit => hit.id === 'xueren'));
-  const referenceNotice = hasBloodblade ? '血刃＊採問真現代軟體參考取法，非古籍核定。' : null;
+  const referenceNotice = hasBloodblade ? '血刃＊採問真月支法及Starcrawler年／日支法，逐法判定，非古籍核定。' : null;
   const footnote = coreReady ? `神煞由已核對一致的八字、紫微四柱衍生。${hasReference ? `${hasBloodblade ? '其餘' : ''}標＊者依本站太極紫微易經派取法，原典頁碼待補。` : ''}` : null;
   const unavailableNotice = stars?.unavailableRules?.length
     ? stars.unavailableRules.map(item => `${item.name}尚未提供：${item.reason}`).join('；') : null;

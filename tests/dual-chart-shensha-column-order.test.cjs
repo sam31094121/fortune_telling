@@ -63,9 +63,45 @@ execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), 'lib/dual
   '--resolveJsonModule', '--esModuleInterop', '--types', 'node', '--skipLibCheck'], { stdio: 'pipe', windowsHide: true });
 const { calculateDualChart } = require(path.join(compiled, 'lib/dual-chart.js'));
 const { ShenShaStatusText } = load('app/dual-chart/BaziChart.tsx');
-for (const [birthDate, birthTime, gender, count] of [['1965-07-23','10:00','male',14], ['1987-08-12','08:00','female',19]]) {
+for (const [birthDate, birthTime, gender, count] of [['1965-07-23','10:00','male',18], ['1987-08-12','08:00','female',20]]) {
   const chart = calculateDualChart({birthDate,birthTime,gender,calendarType:'solar',timezone:'Asia/Taipei'});
-  assert.equal(chart.specialStars.raw.length, count, '紙本兩案命中數（含日支起亡神）');
+  // Delivery contract, not source certification: preserve the 7c40b69 platform
+  // references separately from the independently sourced bloodblade addition.
+  const expectedByPillar = birthDate === '1965-07-23' ? {
+    year: ['lushen','wangshen','liuxia','xueren'],
+    month: ['tianyi','jinyu','sangmen','panan'],
+    day: ['xuetang','jiesha','yinyangChacuo','pima','fude'],
+    hour: ['lushen','wangshen','liuxia','xueren','fuyin'],
+  } : {
+    year: ['tianyi','wenchang','xuetang','tianchu','yuedehe'],
+    month: ['tiandehe','hongyan','jiesha','guoyin','wangshen'],
+    day: ['tiande','yima','tianyi','guchen','yinyangChacuo','sangmen','rigui','xueren'],
+    hour: ['yuekong','xueren'],
+  };
+  for (const key of originalOrder) {
+    assert.deepEqual(chart.specialStars.byPillar[key].map(h=>h.id).sort(), expectedByPillar[key].slice().sort(), `${key}: no missing, extra or duplicated rule`);
+    assert.deepEqual(chart.specialStars.card.columns.find(c=>c.pillar===key).hits.map(h=>h.id).sort(), expectedByPillar[key].slice().sort(), `${key}: card delivers all backend results`);
+  }
+  for (const id of ['fude','fuyin']) {
+    assert.equal(chart.specialStars.rules[id].status,'PENDING_POOL','paper-derived reference must not become VERIFIED');
+    assert.equal(chart.specialStars.rules[id].referenceMethod,true);
+    assert(!chart.specialStars.iching.items.some(h=>h.id===id),'missing interpretation cannot be invented');
+  }
+  if (birthDate === '1965-07-23') {
+    assert.equal(chart.core.pillars.year.earthlyBranch,'巳');
+    assert.equal(chart.core.pillars.day.earthlyBranch,'寅');
+    assert.equal(chart.core.pillars.hour.earthlyBranch,'巳');
+    assert.notEqual(chart.core.pillars.year.heavenlyStem,chart.core.pillars.hour.heavenlyStem,'existing fuyin is branch-only, not whole-pillar identity');
+  }
+  const expectedBloodblade = birthDate === '1965-07-23' ? ['hour','year'] : ['day','hour'];
+  assert.deepEqual(chart.specialStars.card.columns.filter(c=>c.hits.some(h=>h.id==='xueren')).map(c=>c.pillar).sort(),expectedBloodblade);
+  for(const key of expectedBloodblade) {
+    const hits=chart.specialStars.byPillar[key].filter(h=>h.id==='xueren');
+    assert.equal(hits.length,1,'same-pillar bloodblade must not duplicate');
+    const version = birthDate === '1987-08-12' && key === 'hour' ? 'WENZHEN_XUEREN_REFERENCE_20261130_V1' : 'STARCRAWLER_XUEREN_REFERENCE_20261203_V1';
+    assert(hits[0].rule.includes(version),'each added hit must identify its actual adopted method');
+  }
+  assert.equal(chart.specialStars.raw.length, count, '逐筆核對後的送達數量；不代表每條來源已核定');
   const text = renderToStaticMarkup(React.createElement(ShenShaStatusText,{result:chart}));
   assert(!text.includes('本次神煞暫未提供'), '舊核心放行集合不能否定66項實際命中');
   assert(text.includes(chart.specialStars.sourceNote.zh), '採用後端本卡來源狀態');
@@ -124,10 +160,10 @@ console.log('PASS: embedded-layout health reads linked visible names and rejects
   const other=target==='子'?'丑':'子';for(const p of originalOrder)core.pillars[p].earthlyBranch=other;
   core.pillars.month.earthlyBranch=month;if(key!=='month')core.pillars[key].earthlyBranch=match?target:other;
   const stars=buildDualChartShenSha(core,positive.bazi.professionalChart.traditionalInterpretationGate,'female',{passed:true,mismatches:[]});
-  assert.deepEqual(stars.coverage.find(x=>x.id==='xueren').matchedPillars.slice().sort(),originalOrder.filter(p=>core.pillars[p].earthlyBranch===target).sort());cases++;
+  assert.deepEqual(stars.bloodbladeMethods[0].matchedPillars.slice().sort(),originalOrder.filter(p=>core.pillars[p].earthlyBranch===target).sort());cases++;
  }
- assert.deepEqual(positive.specialStars.coverage.find(x=>x.id==='xueren').matchedPillars,['hour']);
- assert.equal(negative.specialStars.coverage.find(x=>x.id==='xueren').status,'NOT_MATCHED');
+ assert.deepEqual(positive.specialStars.coverage.find(x=>x.id==='xueren').matchedPillars.slice().sort(),['day','hour']);
+ assert.equal(negative.specialStars.bloodbladeMethods[0].status,'NOT_MATCHED');
  const unknown=structuredClone(positive.core);unknown.shenSha=unknown.shenSha.filter(x=>x.id!=='xueren');unknown.pillars.hour='UNKNOWN';
  const stars=buildDualChartShenSha(unknown,positive.bazi.professionalChart.traditionalInterpretationGate,'female',{passed:true,mismatches:[]});
  assert(!stars.byPillar.hour.some(x=>x.id==='xueren'));
@@ -138,7 +174,7 @@ console.log('PASS: embedded-layout health reads linked visible names and rejects
  }
  for(const printMode of [false,true]){
   const html=renderToStaticMarkup(React.createElement(PillarGrid,{result:positive,shenshaCards:true,printMode}));
-  assert.equal((html.match(/data-shensha-result="xueren"/g)||[]).length,1);
+  assert.equal((html.match(/data-shensha-result="xueren"/g)||[]).length,2);
   assert(html.includes(positive.specialStars.card.referenceNotice));
   assert(!html.includes('血刃尚未提供'));
  }

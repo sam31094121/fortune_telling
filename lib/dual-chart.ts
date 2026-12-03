@@ -92,11 +92,12 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   const specialStars = { ...shenSha, iching: ichingView, ghost: sealedGhost(buildShenShaGhost(ichingView, iching.status === 'READY' ? iching.reading : null), options.revealSealedGhost), asura: buildShenShaAsura(ichingView, iching.status === 'READY' ? iching.reading : null) };
   const bloodbladeMonth = bazi.pillars.month.earthlyBranch;
   const bloodbladeTarget = baziSkill.bloodbladeReference.table[bloodbladeMonth];
-  const bloodbladePillars = specialStars.card.columns.filter(column => column.hits.some(hit => hit.id === 'xueren')).map(column => column.label);
+  const bloodbladePillars = specialStars.card.columns.filter(column => specialStars.bloodbladeMethods[0].matchedPillars.includes(column.pillar)).map(column => column.label);
   const bloodbladeCoverage = specialStars.coverage.find(item => item.id === 'xueren')!;
   const bloodbladeCalculation = !['MATCHED', 'NOT_MATCHED'].includes(bloodbladeCoverage.status) ? bloodbladeCoverage.reason : baziSkill.bloodbladeReference.calculationDisplay
     .replace('{month}', bloodbladeMonth).replace('{target}', bloodbladeTarget)
     .replace('{pillars}', bloodbladePillars.join('、') || baziSkill.bloodbladeReference.noMatchedPillars);
+  const bloodbladeAdditional = specialStars.bloodbladeMethods.slice(1).map(method => `${method.title}：${method.anchor === 'year' ? '年' : '日'}支${method.branch}查${method.target}；符合柱位：${specialStars.card.columns.filter(col=>method.matchedPillars.includes(col.pillar)).map(col=>col.label).join('、') || baziSkill.bloodbladeReference.noMatchedPillars}。`).join('');
   // Reuse the existing backend extension over the verified pillars; the UI only renders its results.
   // 參考取法項目沒有原典頁碼（source 省略）；所有讀取 source 的畫面都先判斷是否存在。
   const dualShenSha = specialStars.raw as BaziShenShaItem[];
@@ -133,7 +134,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   return {
     bazi: { input: professional.input, professionalChart: dualProfessionalChart, luckCycles: professional.luckCycles },
     pillarLifeStages: baziSkill.pillarLifeStageDisplay,
-    baziSourceGuide: { ...baziSkill.customerSourceGuide, sections: baziSkill.customerSourceGuide.sections.map(section => section.title === '血刃與月空' ? { ...section, text: `${section.text}${bloodbladeCalculation}` } : section), versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}` },
+    baziSourceGuide: { ...baziSkill.customerSourceGuide, sections: baziSkill.customerSourceGuide.sections.map(section => section.title === '血刃與月空' ? { ...section, text: `${section.text}${bloodbladeCalculation}${bloodbladeAdditional}`, links: [...section.links, {label:baziSkill.bloodbladeYearDayReference.title,url:baziSkill.bloodbladeYearDayReference.url}] } : section), versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}；血刃：XUEREN_MULTI_REFERENCE_20261203_V2` },
     core: dualCore,
     specialStars: { ...specialStars, flow, share: buildShenShaShare(specialStars.card, ichingView, flow) },
     annual: annual.map(a => ({ ...a, annualShenSha: buildAnnualShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, flowCheck, a.ganzhi, input.gender as "male" | "female") })),

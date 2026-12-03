@@ -12,7 +12,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 // 第三批：丙日天廚在巳（年柱）；巳年亡神在申；寅日亡神在巳（年柱，業主定案 2026-11-30 日支也查）。第四批：丙日羊刃午，沖子為飛刃（月柱）。第五批：巳年披麻在寅（日柱）、病符在辰。
 // 第六批：子月月空在丙（月柱、日柱天干丙）；丙日截路空亡辰巳；巳年歲破在亥。
 // 第七批：丙日祿在巳，巳申合，暗祿在申（時柱丙申）；寅日攀鞍在未，四柱無未。
-const fixedPillars = { year: ['天德', '祿神', '天廚', '亡神'], month: ['龍德', '六厄', '飛刃', '月空'], day: ['學堂', '紅艷', '劫煞', '披麻', '月空'] };
+// 血刃第二法：年巳查巳→年柱；日寅查申→申時。與問真子月查午各自保留。
+// 現行平台福德巳順九至寅→日柱；此為送達契約，不將紙本衍生法升格原典。
+const fixedPillars = { year: ['天德', '祿神', '天廚', '亡神', '血刃'], month: ['龍德', '六厄', '飛刃', '月空'], day: ['學堂', '紅艷', '劫煞', '披麻', '月空', '福德'] };
 const fixtures = [
   // 卯：天狗（巳順十）、災煞（巳酉丑在卯）、沐浴（丙至卯）、桃花（寅午戌咸池卯）、外桃花（桃花在時）
   ['05:30', '辛卯', ['天狗', '災煞', '沐浴', '桃花', '外桃花']],
@@ -21,7 +23,7 @@ const fixtures = [
   // 午：月破（子沖午）、將星（寅午戌將星午）、羊刃（丙刃午）；問真指定參考表子月查午＝血刃。
   ['11:30', '甲午', ['月破', '將星', '羊刃', '血刃']],
   // 申：天德合（子月合在申）、日破（寅沖申）、驛馬（寅日馬在申）、文昌（丙見申）
-  ['15:30', '丙申', ['天德合', '日破', '驛馬', '文昌貴人', '孤辰', '亡神', '月空', '暗祿']],
+  ['15:30', '丙申', ['天德合', '日破', '驛馬', '文昌貴人', '孤辰', '亡神', '月空', '暗祿', '血刃']],
   // 戌：元辰（己巳陰年男命順五至戌）、華蓋（寅午戌華蓋戌）
   ['19:30', '戊戌', ['元辰', '華蓋', '空亡']],
   // 亥：驛馬（巳年馬在亥）、天乙（丙見亥）
@@ -60,6 +62,13 @@ for (const [birthTime, hour, expected] of fixtures) {
   assert.deepEqual(pc.shenSha, data.core.shenSha);
   assert.deepEqual(data.specialStars.raw, data.core.shenSha, 'same backend result is reused, not regenerated for the card');
   const expectedByPillar = { ...fixedPillars, hour: expected };
+  assert.deepEqual(data.specialStars.bloodbladeMethods.map(m=>({anchor:m.anchor,target:m.target,matched:m.matchedPillars})), [
+    {anchor:'month',target:'午',matched:birthTime==='11:30'?['hour']:[]},
+    {anchor:'year',target:'巳',matched:['year']},
+    {anchor:'day',target:'申',matched:birthTime==='15:30'?['hour']:[]},
+  ],'independent source-table derivations, not only total counts');
+  assert.equal(data.specialStars.rules.fude.status,'PENDING_POOL');
+  assert(!data.specialStars.iching.items.some(h=>h.id==='fude'));
   for (const key of ['year', 'month', 'day', 'hour']) {
     assert.deepEqual(data.specialStars.byPillar[key].map(s => s.name), expectedByPillar[key], `${birthTime} ${key} hand-derived names`);
     const column = data.specialStars.card.columns.find(col => col.pillar === key);
@@ -71,7 +80,7 @@ for (const [birthTime, hour, expected] of fixtures) {
     // 有原典頁碼的（羊刃、元辰、天乙、文昌、驛馬、華蓋）必附完整來源；太極紫微易經派取法項目不得冒充原典。
     if (item.source) assert.ok(item.source.printedPage && item.source.url);
     else if (item.id === 'xueren') {
-      assert.equal(item.ruleVersion, 'WENZHEN_XUEREN_REFERENCE_20261130_V1');
+      assert.equal(item.ruleVersion, 'XUEREN_MULTI_REFERENCE_20261203_V2');
       assert.equal(data.specialStars.rules.xueren.status, 'PENDING_POOL');
       assert.equal(data.specialStars.rules.xueren.referenceMethod, true);
       assert(!data.specialStars.iching.items.some(hit => hit.id === 'xueren'), 'Lookup-only bloodblade must not acquire a teacher interpretation');

@@ -1,4 +1,45 @@
 {
+  "natalFudeFuyinAudit": {
+    "id": "AUDIT-NATAL-FUDE-FUYIN-20261203",
+    "status": "PENDING_POOL",
+    "runtimeActivationChanged": false,
+    "skillPath": "八字.json#natalReferenceAudit",
+    "evidence": [
+      {
+        "title": "吳鈞洋答讀者問180：何謂伏吟",
+        "url": "https://www.ngkwunyeung.com.hk/qa-4.htm",
+        "location": "第180問；原命五行伏吟第1項",
+        "checked": "已開啟作者網站全文",
+        "supports": "本命年月日時兩柱干支皆同的伏吟定義。",
+        "doesNotSupport": "只地支相同即為同一版本，或只標較後柱；不引用事件斷語，不替現行支伏吟公式背書。"
+      },
+      {
+        "title": "命理必讀辭典：八字詞庫・四柱詞彙",
+        "url": "https://www.chinyuan.com.tw/combook/more?id=10279",
+        "location": "書店公開目錄：福德、福德星323頁",
+        "checked": "已開啟書目及目錄；未取得323頁條目正文",
+        "supports": "存在可定位的八字福德詞條。",
+        "doesNotSupport": "書目不提供公式，不能據此核定本命取主與落柱。"
+      }
+    ],
+    "excludedSubstitutions": [
+      "協紀辨方書歲神福德表與易隱神煞表的歲支位序不能單獨證明本命四柱適用。",
+      "福德貴人日干查支版本與現行年支順九位不是同一算法，未替換或拼表。",
+      "林國雄八字精解檢索到伏吟段落，但PDF開啟失敗且所見摘要涉及大運流年，未當成本命支伏吟核定來源。"
+    ],
+    "releaseMeaning": "逐筆送達回歸可以維護現行18/20筆契約；不能把這項通過稱為福德伏吟來源已核定。"
+  },
+  "bloodbladeYearDayReferenceAdoption": {
+    "skillPath": "八字.json#bloodbladeYearDayReference",
+    "sourceId": "S-STARCRAWLER-XUEREN-PUBLIC",
+    "url": "https://suimei.starcrawler.net/word/ketsujin.php",
+    "checkedAt": "2026-12-03",
+    "location": "血刃となる条件：年支與日支各十二條",
+    "status": "PENDING_POOL",
+    "referenceMethod": true,
+    "evidence": "供應者自身四柱推命教材完整列出年支或日支與各柱地支對應；採現代參考，不冒稱古籍核定。",
+    "limits": "不採健康事故斷語，不宣稱本站曆法與該站相同，不挪用羊刃；完整表只存在八字技能檔。"
+  },
   "version": "1.0.0",
   "bloodbladeReferenceAdoption": {
     "version": "WENZHEN_XUEREN_REFERENCE_20261130_V1",
