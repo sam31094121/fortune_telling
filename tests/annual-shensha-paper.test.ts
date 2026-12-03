@@ -1,4 +1,4 @@
-// 流年單一神煞：男命逆、女命順（業主定案 2026-11-26）。兩張紙本命盤當標準答案。
+// 流年單一神煞：陽年生逆、陰年生順（業主定案 2026-11-30 照紙本）。三張紙本命盤當標準答案。
 import assert from 'node:assert/strict';
 import { calculateDualChart } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
@@ -83,4 +83,15 @@ console.log('annual shensha paper golden: ok');
  assert.deepEqual(uncertain.core.pillars,exact('09:30').core.pillars,'只修命宮，不重排四柱');
  assert.equal(calculateDualChart({...input,birthDate:'1987-08-12',birthTime:'08:00',gender:'female'}).core.mingGong,'乙巳');
  console.log('minggong middle-term exact/uncertain/unchanged pillars: ok');
+}
+
+// 紙本三：1965-07-23 10:00 男（乙巳年）流年 2012–2026 順排（紙本 2018「小耗」＝本站同位名「死符」）、格局、亡神。
+{
+  const r = calculateDualChart({ birthDate: '1965-07-23', birthTime: '10:00', gender: 'male', calendarType: 'solar', timezone: 'Asia/Taipei' });
+  const gate = r.bazi.professionalChart.traditionalInterpretationGate!;
+  assert.deepEqual(flowYears(r.core.dayMaster.stem, 2012, 15).map(a => buildAnnualShenSha(r.core, gate, { passed: true, mismatches: [] }, a.ganZhi, 'male')?.name),
+    ['病符', '太歲', '太陽', '喪門', '太陰', '五鬼', '死符', '歲破', '龍德', '白虎', '福德', '天狗', '病符', '太歲', '太陽'], 'paper 1965 male');
+  assert.equal((r.bazi.professionalChart as any).structurePattern.primaryPattern, '正官格', '1965 male: 年干透乙');
+  assert.deepEqual(r.specialStars.coverage.find(x => x.id === 'wangshen')!.matchedPillars.slice().sort(), ['hour', 'year'], '1965 male: 日支起亡神');
+  console.log('1965 paper annual / pattern / wangshen: ok');
 }

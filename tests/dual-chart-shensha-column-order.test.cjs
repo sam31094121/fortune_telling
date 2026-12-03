@@ -63,9 +63,9 @@ execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), 'lib/dual
   '--resolveJsonModule', '--esModuleInterop', '--types', 'node', '--skipLibCheck'], { stdio: 'pipe', windowsHide: true });
 const { calculateDualChart } = require(path.join(compiled, 'lib/dual-chart.js'));
 const { ShenShaStatusText } = load('app/dual-chart/BaziChart.tsx');
-for (const [birthDate, birthTime, gender, count] of [['1965-07-23','10:00','male',12], ['1987-08-12','08:00','female',18]]) {
+for (const [birthDate, birthTime, gender, count] of [['1965-07-23','10:00','male',14], ['1987-08-12','08:00','female',19]]) {
   const chart = calculateDualChart({birthDate,birthTime,gender,calendarType:'solar',timezone:'Asia/Taipei'});
-  assert.equal(chart.specialStars.raw.length, count, '紙本兩案原命中不改');
+  assert.equal(chart.specialStars.raw.length, count, '紙本兩案命中數（含日支起亡神）');
   const text = renderToStaticMarkup(React.createElement(ShenShaStatusText,{result:chart}));
   assert(!text.includes('本次神煞暫未提供'), '舊核心放行集合不能否定66項實際命中');
   assert(text.includes(chart.specialStars.sourceNote.zh), '採用後端本卡來源狀態');

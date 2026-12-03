@@ -169,7 +169,8 @@ for (let i=0;i<60;i++) for (const mb of BRANCHES) {
   assert.deepEqual(at('guoyin'),all(expGuoyin[stem]),`國印 ${gz}/${mb}`);
   assert.deepEqual(at('tianchu'),all(expTianchu[stem]),`天廚 ${gz}/${mb}`);
   assert.deepEqual(at('liuxia'),all(expLiuxia[stem]),`流霞 ${gz}/${mb}`);
-  assert.deepEqual(at('wangshen'),(['month','day','hour'] as const).filter(k=>(k==='day'?branch:mb)===expWangshen[mb]),`亡神 年${mb}/${gz}`);
+  // 年支起查月日時；日支起查年月時（照紙本 2026-11-30）。
+  assert.deepEqual(at('wangshen'),(['year','month','day','hour'] as const).filter(k=>{const b=k==='day'?branch:mb;return(k!=='year'&&b===expWangshen[mb])||(k!=='day'&&b===expWangshen[branch]);}),`亡神 年${mb}/${gz}`);
   assert.deepEqual(at('tianshe'),expTianshe[seasonOf(mb)]===gz?['day']:[],`天赦 ${seasonOf(mb)}/${gz}`);
   assert.deepEqual(at('sifei'),expSifei[seasonOf(mb)].includes(gz)?['day']:[],`四廢 ${seasonOf(mb)}/${gz}`);
   assert.deepEqual(at('yinyangChacuo'),expYinyang.includes(gz)?['day']:[],`陰陽差錯 ${gz}`);

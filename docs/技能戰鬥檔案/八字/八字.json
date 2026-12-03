@@ -193,16 +193,16 @@
       {
         "name": "格局：透干取格",
         "entry": "lib/bazi-engine.ts buildStructurePattern",
-        "rule": "月令藏干依本氣、中氣、餘氣順序，第一個在年干、月干、時干透出者為格；都沒透出取本氣；時辰未知時時柱不算",
-        "calibration": "紙本 1987-08-12 女＝正官格、1974-06-28 男＝正官格",
+        "rule": "月令藏干透於年干、月干、時干者為格，多干並透依年、月、時取先者；都沒透出取本氣；時辰未知時時柱不算",
+        "calibration": "紙本 1987-08-12 女、1974-06-28 男、1965-07-23 男皆正官格；多干並透的柱位順序僅由 1965 一張區分",
         "guard": "tests/annual-shensha-paper.test.ts",
-        "evidenceBoundary": "子平真詮論用神變化支持月令藏干透出可變格；本程式依藏干順序取第一個透出者，不含原書會合變格、兼格與成敗救應全套條件，不得稱完整原典算法。"
+        "evidenceBoundary": "子平真詮論用神變化支持月令藏干透出可變格；本程式依透出柱位順序取先者，不含原書會合變格、兼格與成敗救應全套條件，不得稱完整原典算法。"
       },
       {
-        "name": "流年單一神煞：男命逆排、女命順排",
+        "name": "流年單一神煞：陽年生逆排、陰年生順排",
         "entry": "lib/dual-chart-iching-shensha.ts annualTwelveAt",
-        "rule": "以流年地支起太歲；男命位序＝本命年支−流年支，女命＝流年支−本命年支（各取 12 餘數）",
-        "calibration": "紙本 1974-06-28 男（2026–2034）與 1987-08-12 女（2026–2029）",
+        "rule": "以流年地支起太歲；陽年生位序＝本命年支−流年支，陰年生＝流年支−本命年支（各取 12 餘數）",
+        "calibration": "紙本 1974-06-28 男（甲年逆）、1987-08-12 女（丁年順）、1965-07-23 男（乙年順 2012–2026）；陽年女命尚無紙本",
         "guard": "tests/annual-shensha-paper.test.ts；來源查核見 年度單一神煞來源查核.md"
       }
     ]
@@ -253,7 +253,7 @@
   "shenshaFormulaTable": {
     "file": "docs/技能戰鬥檔案/八字/特星神煞公式表.md",
     "engine": "lib/dual-chart-iching-shensha.ts",
-    "ruleVersion": "DUAL_SHENSHA_REFERENCE_CHART_V5",
+    "ruleVersion": "DUAL_SHENSHA_REFERENCE_CHART_V6",
     "generator": "node scripts/build-shensha-formula-table.cjs",
     "guard": "npm run test:shensha-formula-table",
     "note": "由後端實算彙整；本平台指定取法，未通過原典交叉比對者不得宣稱古籍核定"

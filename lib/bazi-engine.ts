@@ -444,10 +444,10 @@ function buildStrengthFactors(pillars: BaziPillars, counts: Record<TraditionalEl
 function buildStructurePattern(pillars: BaziPillars, hourKnown: boolean, distribution: BaziTenGodDistribution, strength: BaziProfessionalChart['strengthAnalysis']): BaziStructurePattern {
   const top = distribution.ranked[0]?.tenGod ?? '平衡';
   // 格局（本派固定取法，業主定案 2026-11-26「透干取格」）：
-  //   依《子平真詮》以月令為主、看月令藏干透出天干者取格——藏干依本氣、中氣、餘氣順序，
-  //   第一個在年干、月干、時干透出者為格；都沒透出，取月令本氣。（日干是自己，不算透出。）
-  const exposedStems = new Set<string>([pillars.year.stem, pillars.month.stem, ...(hourKnown ? [pillars.hour.stem] : [])]); // 時辰未知時時柱是替代資料，不算透出
-  const monthMain = (pillars.month.hiddenStems.find((h) => exposedStems.has(h.stem)) ?? pillars.month.hiddenStems[0])?.tenGod ?? pillars.month.stemTenGod;
+  //   依《子平真詮》以月令為主、看月令藏干透出天干者取格；多干並透時依透出柱位年、月、時取先者
+  //   （業主定案 2026-11-30 照紙本：1965 乙巳年未月取年干正官）；都沒透出，取月令本氣。日干不算透出。
+  const exposedStems: string[] = [pillars.year.stem, pillars.month.stem, ...(hourKnown ? [pillars.hour.stem] : [])]; // 時辰未知時時柱是替代資料，不算透出
+  const monthMain = (exposedStems.map((stem) => pillars.month.hiddenStems.find((h) => h.stem === stem)).find(Boolean) ?? pillars.month.hiddenStems[0])?.tenGod ?? pillars.month.stemTenGod;
   const mixed = distribution.dominant.length >= 3;
   const brokenBy = distribution.ranked.filter((item) => item.score >= 1.6 && item.tenGod !== top).map((item) => item.tenGod);
   return {

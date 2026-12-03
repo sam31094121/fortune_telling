@@ -3,7 +3,7 @@
  * Extend only together with a reviewed backend rule/version; no fixed UI count.
  */
 export const ASURA_SOURCE_CONTRACT = {
-  version: 'DUAL_SHENSHA_REFERENCE_CHART_V5',
+  version: 'DUAL_SHENSHA_REFERENCE_CHART_V6',
   /** 後端只供查表、沒有核定話術的項目：不進阿修羅解讀，也不借其他話術頂替。 */
   lookupOnlyIds: ['xueren'] as readonly string[],
   ruleIds: [
