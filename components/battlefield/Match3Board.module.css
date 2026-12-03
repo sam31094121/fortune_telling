@@ -2329,3 +2329,41 @@ section.wrap { touch-action: manipulation !important; }
 @media (max-width: 640px), (orientation: landscape) and (max-height: 540px) {
   .wrap[data-mode^="hard"] .head .round { font-size: 18px !important; font-weight: 700; }
 }
+
+/* 2026-12-04 直向：上方四張小敵卡改為一直線；右側大卡與神獸區高度維持原尺寸（226×大卡 147），不靠縮小神獸區來放大棋盤。不改橫向、不改桌面。 */
+@media (orientation: portrait) and (max-width: 640px) {
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 147px !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    align-items: end;
+    align-content: stretch;
+    justify-items: center;
+    column-gap: 6px;
+    row-gap: 0;
+    min-height: 226px;
+    height: 226px;
+    box-sizing: border-box;
+  }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] > :nth-child(2) { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] > :nth-child(3) { grid-column: 3; grid-row: 1; }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] > :nth-child(4) { grid-column: 4; grid-row: 1; margin-top: 0; }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] > :nth-child(5) {
+    grid-column: 5; grid-row: 1; width: 147px; max-width: 147px; justify-self: end; align-self: stretch;
+  }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] [data-testid="match3-enemy"][data-rank],
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] [data-rank="front"],
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"] [data-rank="back"] {
+    max-width: 84px;
+    width: 100%;
+    min-height: 90px;
+    scale: 1;
+  }
+}
+
+/* 2026-12-04 直向：棋盤貼近敵列把空隙還給珠子；不改神獸區高度、不改橫向與桌面。 */
+@media (orientation: portrait) and (max-width: 640px) {
+  .wrap[data-mode="hard45"][data-match3-battle-active="true"] > .board {
+    margin-top: 8px !important;
+  }
+}

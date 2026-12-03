@@ -291,7 +291,7 @@ function BeastTurnGameScreen({ initialStep = 'mode', preparationEntry = false }:
           })()}
           <p className={styles.modeNavLabel} role="status">請選擇戰場</p>
           <div className={styles.match3Row} role="list" aria-label="寶珠戰">
-            <Link href="/beast-game/match3-hard" className={styles.match3Mini} role="listitem" data-difficulty="match3-hard" data-testid="match3-hard-entry-card" aria-label="寶珠戰・困難：56 顆寶珠斜連，逐關挑戰">
+            <Link href="/beast-game/match3-hard" className={styles.match3Mini} role="listitem" data-difficulty="match3-hard" data-testid="match3-hard-entry-card" aria-label="寶珠戰・困難：49 顆寶珠斜連，逐關挑戰">
               <span aria-hidden="true">💎</span><strong>寶珠戰・困難</strong><small>49 珠斜連</small>
             </Link>
           </div>
