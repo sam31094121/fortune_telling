@@ -979,19 +979,22 @@
 /* 2026-11-12 效能：戰場底部融進操作區改用「內陰影」，不再用 mask-image（mask 會讓整個戰場每一幀都重新合成，手機掉幀） */
 [data-dock='true'] .arena { -webkit-mask-image: none; mask-image: none; box-shadow: inset 0 -72px 52px -28px #0a1424; }
 
-/* BA-30：戰場中央大卡（只作用在 .art 內的新卡面圖窗）把四大神獸的「臉」放到圖窗垂直中央。
-   原因：圖窗與四大神獸原圖都是 4:3，object-fit: cover 時 object-position 垂直方向沒有可移動餘量，
-   所以不用 object-position，改成把圖放大成 s 倍並用 left/top 平移（不用 transform，避免被 cardHit 動畫覆蓋）。
-   left/top 以圖窗為基準：top = 0.5 - s*臉部y（不夠就貼頂 0，不露底色）。 */
+/* BA-30／BA-32：戰場中央大卡（只作用在 .art 內的新卡面圖窗）讓四大神獸「露臉、不露身」。
+   原因：圖窗與四大神獸原圖都是 4:3，object-fit: cover 時 object-position 沒有可移動餘量，
+   所以把圖放大成 s 倍，再用 left/top 平移（不用 transform，避免被 cardHit 受擊動畫覆蓋）。
+   位置以圖窗為基準：left = 50% - s×臉x、top = 50% - s×臉y。
+   負值只會把圖的上／左緣裁到圖窗外（圖窗 overflow:hidden），只要 left ≥ 100% - s、top ≥ 100% - s 就不會露底；
+   真正的限制是 left、top 不能大於 0（否則左／上緣露底），所以臉越靠原圖邊緣，需要的放大倍數越大。
+   臉點為目測原圖眼睛到嘴的中點（720×540 原圖），可能有幾個百分點誤差。來源用 720 原圖（見 BeastCardTile sizes）。 */
 .art [data-frame='v1'] img[src*='guardian-qinglong']:not([aria-hidden]),
 .art [data-frame='v1'] img[src*='guardian-zhuque']:not([aria-hidden]),
 .art [data-frame='v1'] img[src*='guardian-baihu']:not([aria-hidden]),
 .art [data-frame='v1'] img[src*='guardian-xuanwu']:not([aria-hidden]) { position: absolute; max-width: none; }
-/* 青龍：臉(眼到嘴)約在原圖 x31% y31%，放大 1.63 倍後臉 y≈50% */
-.art [data-frame='v1'] img[src*='guardian-qinglong']:not([aria-hidden]) { width: 163%; height: 163%; left: -1%; top: 0; }
-/* 朱雀：臉在原圖 y≈16%，要置中需放大約 3 倍，畫質與裁切代價太大，取 2.6 倍，臉 y≈42%（取捨，非完全置中） */
-.art [data-frame='v1'] img[src*='guardian-zhuque']:not([aria-hidden]) { width: 260%; height: 260%; left: -33.7%; top: 0; }
-/* 白虎：臉在原圖 x24% y43.5%，放大 1.15 倍後臉 y≈50% */
-.art [data-frame='v1'] img[src*='guardian-baihu']:not([aria-hidden]) { width: 115%; height: 115%; left: 0; top: 0; }
-/* 玄武：以左側龜首（眼約 y43%）為主置中，放大 1.17 倍；上方蛇首（y≈14%→16%）仍在圖窗內，但不在中央 */
-.art [data-frame='v1'] img[src*='guardian-xuanwu']:not([aria-hidden]) { width: 117%; height: 117%; left: 0; top: 0; }
+/* 青龍：臉約在原圖 x30% y31%；放大 1.85 倍，臉到圖窗中央，頭部約佔圖窗 45% 高 */
+.art [data-frame='v1'] img[src*='guardian-qinglong']:not([aria-hidden]) { width: 185%; height: 185%; left: -5.5%; top: -7.4%; }
+/* 朱雀：臉約在原圖 x34.5% y16%（很靠上）；垂直置中至少要 3.1 倍，取 3.1 倍，top 貼 0 */
+.art [data-frame='v1'] img[src*='guardian-zhuque']:not([aria-hidden]) { width: 310%; height: 310%; left: -57%; top: 0; }
+/* 白虎：臉約在原圖 x24.5% y43%（偏左）；水平置中至少要 2.04 倍，取 2.1 倍，水平與垂直一起置中 */
+.art [data-frame='v1'] img[src*='guardian-baihu']:not([aria-hidden]) { width: 210%; height: 210%; left: -1.5%; top: -40.3%; }
+/* 玄武：兩個頭無法同時置中，以左側龜首（原圖 x16% y43%）為主；水平置中至少要 3.1 倍，龜首成為畫面主體，上方蛇首會出框 */
+.art [data-frame='v1'] img[src*='guardian-xuanwu']:not([aria-hidden]) { width: 310%; height: 310%; left: 0; top: -83.3%; }
