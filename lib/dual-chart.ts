@@ -1,4 +1,4 @@
-import { buildZhongQiMingGong, flowYearAt, flowYears, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
+import { buildZhongQiMingGong, flowYearAt, flowYears, calculateTenGod, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
 import { LunarUtil } from 'lunar-typescript';
 import baziSkill from '../docs/技能戰鬥檔案/八字/八字.json';
 import { getZodiacSign } from './zodiac';
@@ -23,6 +23,17 @@ export function evaluateSupplementaryMeetings(input: { dayStem: string; monthBra
       rule.exposedAll.every(stem => input.exposed.includes(stem)) &&
       !rule.excludedExposed.some(stem => input.exposed.includes(stem)) ? 'CONDITION_MATCHED' : 'NOT_MATCHED',
   }));
+}
+
+export function evaluateSupplementaryExternalGate(exposedGods: string[], complete: boolean) {
+  const rule = baziSkill.supplementaryClassification.externalGate;
+  const reasons = complete ? [
+    ...(exposedGods.some(god => rule.officials.includes(god)) ? ['EXPOSED_OFFICIAL_OR_KILLING'] : []),
+    ...(exposedGods.filter(god => rule.wealth.includes(god)).length >= rule.wealthExposureLimit ? ['MULTIPLE_EXPOSED_WEALTH'] : []),
+  ] : [];
+  return { version: rule.version, sourceUrl: rule.sourceUrl, chapter: rule.chapter,
+    status: !complete ? 'INSUFFICIENT_DATA' : reasons.length ? 'EXCLUDED_BY_EXPLICIT_CLAUSE' : 'PENDING_JUDGMENT',
+    reasons, scope: rule.scope };
 }
 
 // ── 五行分佈對比（後端運算，前端只照印）──────────────────────────────────────
@@ -159,6 +170,8 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     status: !supplementaryPatternReady ? 'BLOCKED_CORE' : names.length ? 'CLASSIFIED_PENDING_FORMATION' : 'PENDING_JUDGMENT',
     displayText: !supplementaryPatternReady ? classification.display.blocked : names.length ? names.join('、') + classification.display.suffix : classification.display.pending,
     classifications: names, classificationBasis, formationStatus: 'UNRESOLVED', meetingConditions,
+    externalGate: evaluateSupplementaryExternalGate(
+      [bazi.pillars.year, bazi.pillars.month, bazi.pillars.hour].map(p => calculateTenGod(bazi.dayMaster.stem as Stem, p.heavenlyStem)), supplementaryPatternReady),
     evidence: candidates.map(h => ({ stem: h.stem, tenGod: h.tenGod })),
   });
   // 補充判格只顯示一個格局名稱：由後端取名後去掉括號說明；沒有名稱時沿用後端的待判定字樣。

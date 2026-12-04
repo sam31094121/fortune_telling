@@ -240,3 +240,18 @@ annual-shensha-paper重跑通過（含命中及1974/1987未符合狀態）；本
 ### 2026-12-04 八字盤純視覺整理（與第二判格研究分開）
 業主指定修圖技能及整張八字盤視覺；僅dual-chart.module.css新增screen且page:not(printPreview)與baziReport限定規則，摘要標籤/數值分層、表格邊線/留白及干支去光暈；未改資料、四柱、神煞、紫微或列印樣式。原圖→最小CSS→同尺寸前後證據bazi-style-before/after-summary-{390,768,1024,1440}.png。純CSS無新圖片素材，圖片像素門檻不適用，截圖僅視覺證據。
 前後audit JSON深比完全一致，正例/反例/換人切回、API/DOM/列印逐柱一致，列印PNG逐位元相同，保留既有手機橫向捲動，非實機或實體印表機測試。首次本機session請求失敗，單獨檢查200後重測全過，未將首次記為通過；原因未確定。建置使用既有外部追蹤檔快照，不刪改他人ignored備份。全站兩神獸失敗未修改，未取得本輪例外，不提交推送。第二套完整判格來源研究未啟用，不隨視覺宣稱完成。
+
+
+### 2026-12-04 補充分類會支與外格排除（未完整成格）
+本輪維持子平真詮同體系，新增三條兼用透干條件，與已接四條會支條件各留sourceLocation；補論雜格干頭官煞／財透兩位排除，未排除仍待判。逐章與外格衝突邊界在來源登記secondPatternSourceReview20261204.activeLimitedClassification.clauseBoundaries及externalPatternBoundaries。不將方局齊全、無排除或單透等同全局成格。
+annual-shensha-paper通過（七條正反、缺支缺透與排除、缺資料，原有神煞保留）；traditional-gate編譯與守門通過；此前contract56/56、三核心111/111。全健康本次另執行，結果以最新產物為準，未授權神獸例外。
+並行提交28b4965包含先前暫停美化，本代理未提交或回滾；已核Production READY。正式與本機獨立瀏覽器390/768/1024/1440模擬、1972→1990→1972回切26/17/26、API與逐柱DOM/列印一致；外部產物supplementary-classification-production-audit.json及PDF。本機並行新增第二個dd導致第一次嚴格locator失敗，已分別核對分類displayText及detailText後通過，非刪斷言。沒有重現空名稱括號；不能由用戶HTML片段斷言已修錯。新三兼用與外格排除尚未發布；其他工程師BaziElementReading/detailText與新測試保留不混認自己工作。
+
+本輪health:check最終64/68，0 warnings/0 flaky：BEAST_ORB_AUTHORITY反擊未全滅且無權威敗北、BEAST_ORB_REPLAY 49!=56與回合等待、BEAST_ORB_DROP_RENDER_STABILITY未見掉珠stage、STAR_BEAST_SELF_ENTRY_API逾時。後兩項此次未有版本前後歸因證據，不宣稱已證與本輪無關。八字本輪相關檢查通過不代替全站門檻；本代理未提交推送剩餘改動。並行新增annual-pattern與detailText檔保留，不納為本輪成果。
+
+### 2026-12-04 補充判格限定發布範圍收束
+正式28b4965 READY：有限月令分類＋丁亥、癸寅、丙寅、丙申四條會支條件，成格仍待判。待提交八字.json第2行新增辛寅甲丙財官兼用、戊申庚壬食神生財、癸未乙己食神制殺三條；同節externalGate只排除干頭官煞、財透兩位，不判外格成立。來源登記第2行加入逐章／裁量／原文與徐注衝突邊界。lib/dual-chart.ts本輪diff僅calculateTenGod import、evaluateSupplementaryExternalGate及結果externalGate；tests/annual-shensha-paper.test.ts新增對應正反/缺資料。docs/health-check-standing.md為實測紀錄。以上五檔為本輪擬提交範圍，無需改客戶畫面。
+單項重查test:star-beast-entry-api PASS；test:beast-drop-render-stability PASS replay-only cases:4，未改程式或斷言。這證明原兩次失敗本次未重現，不代表已完成版本基準歸因，也不覆寫全健康64/68。已知終局及49/56失敗仍無本輪例外，未推送。
+當前main另有並行b59533b與af0cb9b兩未推祖先，包含annual-pattern、detailText、BaziChart、兩新測試及pre-push增測。本輪dirty hunk可辨識，但直接push會一併送兩祖先，不能聲稱隔離發布。保留並行工作、不reset、不改神獸；須由協調者確認整串發布範圍及本輪已知失敗例外後才能發布。全書仍非完整自動成格，外格原文／評注分歧及有力根深等不以工程閾值補造。
+即時更正：收束時並行新增f2a36c7，main現ahead3；其把補充判格改成單一名稱並去括號，與本輪已接受多候選/成格待判契約交疊。此前UI與回歸證據不涵蓋此最新改動，不能沿用通過結論。未覆蓋或回滾；發布需先協調單一/多候選及待判狀態契約，三筆祖先不可盲推。
+再核實f2a36c7實碼：提交訊息稱單一名稱，但shortName仍names.map(...).join(、)，並未實際刪多候選；真正交疊為前端改用shortName而不顯成格待判定。上行單一/多候選衝突須以此實碼更正，不能憑提交標題推定丟結果。

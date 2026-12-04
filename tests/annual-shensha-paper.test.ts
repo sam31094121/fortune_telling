@@ -1,8 +1,15 @@
 // 流年單一神煞：一律順排（業主定案 2026-12-03 照紙本）。三張紙本命盤當標準答案。
 import assert from 'node:assert/strict';
-import { calculateDualChart, evaluateSupplementaryMeetings } from '../lib/dual-chart';
+import { calculateDualChart, evaluateSupplementaryMeetings, evaluateSupplementaryExternalGate } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
 import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../lib/dual-chart-iching-shensha';
+
+{
+  for(const god of ['正官','七殺']) assert.deepEqual(evaluateSupplementaryExternalGate([god,'比肩','食神'],true).reasons,['EXPOSED_OFFICIAL_OR_KILLING']);
+  for(const gods of [['正財','正財'],['正財','偏財'],['偏財','偏財']]) assert.deepEqual(evaluateSupplementaryExternalGate(gods,true).reasons,['MULTIPLE_EXPOSED_WEALTH'],'同干兩次也是兩位，不能Set去重');
+  assert.equal(evaluateSupplementaryExternalGate(['正財','食神','比肩'],true).status,'PENDING_JUDGMENT','未排除不等於外格成立');
+  assert.equal(evaluateSupplementaryExternalGate(['正官'],false).status,'INSUFFICIENT_DATA');
+}
 
 // 論用神變化的具名起例：只測分類條件，不把合化及成格當已裁決。
 {
@@ -11,18 +18,21 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
     ['癸','寅',['寅','午','戌'],['丙'],['甲']],
     ['丙','寅',['寅','午','戌'],[],['甲','壬']],
     ['丙','申',['申','子','辰'],['壬'],['戊']],
+    ['辛','寅',['寅'],['甲','丙'],[]],
+    ['戊','申',['申'],['庚','壬'],[]],
+    ['癸','未',['未'],['乙','己'],[]],
   ] as const;
   for (const [index, [dayStem,monthBranch,branches,exposed,excluded]] of examples.entries()) {
     const input={dayStem,monthBranch,branches:[...branches],exposed:[...exposed] as string[],complete:true};
     const at=(value:typeof input)=>evaluateSupplementaryMeetings(value)[index].status;
     assert.equal(at(input),'CONDITION_MATCHED');
-    for(let missing=0;missing<3;missing++) assert.equal(at({...input,branches:input.branches.filter((_,i)=>i!==missing)}),'NOT_MATCHED','不外推半合');
+    for(let missing=0;missing<branches.length;missing++) assert.equal(at({...input,branches:input.branches.filter((_,i)=>i!==missing)}),'NOT_MATCHED','必要支不可省略');
     for(const stem of excluded) assert.equal(at({...input,exposed:[...input.exposed,stem]}),'NOT_MATCHED','原文變而不失本格排除');
     for(const stem of exposed) assert.equal(at({...input,exposed:input.exposed.filter(s=>s!==stem)}),'NOT_MATCHED','不能省略必要透干');
     assert.equal(at({...input,complete:false}),'INSUFFICIENT_DATA');
     assert.equal(at({...input,dayStem:'庚'}),'NOT_MATCHED','不可外推到其他日干');
   }
-  console.log('Supplementary meeting clauses: four source cases, incomplete branches, exposure exclusions and missing data passed');
+  console.log('Supplementary source clauses: seven meeting/compatible cases, incomplete branches, exposure exclusions and missing data passed');
 }
 
 // 桃花年支補法：獨立十二支表與原日支法聯集，不依樣例日期。
