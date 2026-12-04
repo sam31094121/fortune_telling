@@ -945,6 +945,35 @@
   ],
   "claims": [
     {
+      "claim_id": "C-BAZI-ANNUAL-PATTERN-NAME",
+      "title": "流年格局名稱｜沿用補充判格月令分類逐年取名",
+      "domain": "八字知識",
+      "files": [
+        "lib/bazi-annual-pattern.ts",
+        "tests/annual-pattern.test.ts"
+      ],
+      "authority_files": [
+        "S-ZIPING-ZHENQUAN"
+      ],
+      "big_data_sources": [
+        "S-ZIPING-ZHENQUAN"
+      ],
+      "cross_references": [
+        "S-ZIPING-ZHENQUAN"
+      ],
+      "conflicts": [],
+      "status": "PENDING_POOL",
+      "note": "流年只多算流年天干，其餘沿用命盤補充判格同一套月令分類取名；本站取法，不是古籍逐年條文；來源狀態待驗證，不冒稱古籍核定。",
+      "verification_scope": "SELECTED_EDITION",
+      "selected_method": {
+        "title": "流年格局名稱取法",
+        "edition": "業主定案 2026-12-04",
+        "ruleVersion": "ANNUAL_PATTERN_NAME_20261204_V2",
+        "summary": "月令條件（陽刃、建祿、月劫）每年名稱不變；雜氣月與單透依流年天干透出的月令藏干十神取名；判不出時沿用本命格名。"
+      },
+      "comparisons": []
+    },
+    {
       "claim_id": "C-BAZI-CHART",
       "title": "八字四柱排盤正確性（立春年界、節氣月界、晚子時、日主十神大運）",
       "domain": "八字排盤",
