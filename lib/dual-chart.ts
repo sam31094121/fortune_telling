@@ -48,6 +48,7 @@ function buildElementComparison(percentages: Record<string, number> | undefined,
 import { verifyFourPillars } from './four-pillar-verification';
 import { getBaziTraditionalOutputGate } from './bazi-traditional-gate';
 import { buildDualChartShenSha, buildFlowYearShenSha, buildAnnualShenSha } from './dual-chart-iching-shensha';
+import { buildAnnualPattern } from './bazi-annual-pattern';
 import { buildShenShaFlow } from './iching-shensha-flow-year';
 import { buildShenShaShare } from './iching-shensha-share';
 import { buildShenShaVisibility } from './dual-chart-shensha-visibility';
@@ -124,6 +125,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     displayText: !supplementaryPatternReady ? patternMethod.displayStatus.BLOCKED_CORE : patternTarget === bazi.pillars.month.earthlyBranch ? patternMethod.title : patternMethod.displayStatus.NOT_MATCHED,
     dayStem: bazi.dayMaster.stem, monthBranch: bazi.pillars.month.earthlyBranch,
     scope: patternMethod.scope, exclusions: patternMethod.exclusions,
+    detailText: null as string | null,
   };
   const classification = baziSkill.supplementaryClassification;
   const monthBranch = bazi.pillars.month.earthlyBranch;
@@ -159,6 +161,27 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     classifications: names, classificationBasis, formationStatus: 'UNRESOLVED', meetingConditions,
     evidence: candidates.map(h => ({ stem: h.stem, tenGod: h.tenGod })),
   });
+  // 補充判格的四柱事實說明：由後端依這位客戶實際四柱算出，只列事實（官殺透干、藏支、月令藏干透出），不判成格或破格。
+  {
+    const proPillars = professional.professionalChart.pillars;
+    const posName: Record<string, string> = { year: '年', month: '月', day: '日', hour: '時' };
+    const officerGods = ['正官', '七殺'];
+    const stemOfficers = (['year', 'month', 'hour'] as const).filter(k => officerGods.includes(proPillars[k].stemTenGod)).map(k => `${posName[k]}干${proPillars[k].stem}（${proPillars[k].stemTenGod}）`);
+    const hiddenOfficers = (['year', 'month', 'day', 'hour'] as const).flatMap(k => proPillars[k].hiddenStems.filter(h => officerGods.includes(h.tenGod)).map(h => `${posName[k]}支藏${h.stem}（${h.tenGod}）`));
+    const exposedFacts = candidates.map(h => `${h.stem}（${h.tenGod}）`);
+    const lines: string[] = [];
+    if (supplementaryPatternReady && names.length) {
+      if (classificationBasis === 'MONTH_YANGREN') {
+        lines.push(`日主${bazi.dayMaster.stem}、月支${monthBranch}為刃月`);
+        lines.push(`天干透出官殺：${stemOfficers.join('、') || '無'}`);
+        lines.push(`地支藏官殺：${hiddenOfficers.join('、') || '無'}`);
+      } else if (exposedFacts.length) {
+        lines.push(`月令${monthBranch}藏干透出：${exposedFacts.join('、')}`);
+      }
+      if (lines.length) lines.push('以上只列四柱事實，成格與否不在此判定');
+    }
+    Object.assign(supplementaryPattern, { detailText: lines.length ? lines.join('；') : null });
+  }
   const mingGongResolution = buildZhongQiMingGong(bazi, hourBranchIndex !== undefined);
   const dualCore = { ...bazi, shenSha: dualShenSha, mingGong: mingGongResolution.text, mingGongResolution };
   const dualProfessionalChart = { ...professional.professionalChart, shenSha: dualShenSha, mingGong: mingGongResolution.text, lifePalace: mingGongResolution.text,
@@ -196,7 +219,9 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     baziSourceGuide: { ...baziSkill.customerSourceGuide, sections: baziSkill.customerSourceGuide.sections.map(section => section.title === '血刃與月空' ? { ...section, text: `${section.text}${bloodbladeCalculation}${bloodbladeAdditional}`, links: [...section.links, {label:baziSkill.bloodbladeYearDayReference.title,url:baziSkill.bloodbladeYearDayReference.url}] } : section), versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}；血刃：XUEREN_MULTI_REFERENCE_20261203_V2` },
     core: dualCore,
     specialStars: { ...specialStars, flow, share: buildShenShaShare(specialStars.card, ichingView, flow) },
-    annual: annual.map(a => ({ ...a, annualShenSha: buildAnnualShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, flowCheck, a.ganzhi, input.gender as "male" | "female") })),
+    annual: annual.map(a => ({ ...a, annualShenSha: buildAnnualShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, flowCheck, a.ganzhi, input.gender as "male" | "female"),
+      // 流年格局：後端依本命主格與流年十神逐年算出；前端只顯示。
+      annualPattern: buildAnnualPattern({ primaryPattern: (professional.professionalChart as any).structurePattern?.primaryPattern ?? null, monthHidden: professional.professionalChart.pillars.month.hiddenStems.map(h => ({ stem: h.stem, tenGod: h.tenGod })),
     ziwei: ziweiWithPeriods,
     elementComparison: buildElementComparison(professional.professionalChart.elementStatistics?.percentages as Record<string, number> | undefined, String(raw.fiveElementsClass ?? "")),
     periods,

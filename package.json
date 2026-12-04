@@ -150,6 +150,8 @@
     "test:bazi-skill-file": "node tests/bazi-skill-file.test.cjs",
     "test:bazi-golden-50": "node tests/bazi-golden-50.test.cjs",
     "test:shensha-formula-table": "node scripts/build-shensha-formula-table.cjs --check",
+    "test:annual-pattern": "npx --yes tsx tests/annual-pattern.test.ts",
+    "test:supplementary-pattern-detail": "npx --yes tsx tests/supplementary-pattern-detail.test.ts",
     "test:bazi-single-path": "node tests/bazi-single-path.test.cjs",
     "test:bazi-independent-audit": "npx --yes tsx tests/bazi-independent-audit.test.ts",
     "test:annual-shensha-paper": "npx --yes tsx tests/annual-shensha-paper.test.ts",
