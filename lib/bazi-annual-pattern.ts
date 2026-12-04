@@ -2,7 +2,7 @@
 // 取名規則與命盤「補充判格」完全同一套（《子平真詮評注》月令分類，狀態 PENDING_POOL）：
 //   月令是刃月 → 陽刃格；月令是祿月 → 建祿格；陰干月令本氣劫財 → 月劫格；
 //   雜氣月（辰戌丑未）或單透 → 依「透出的月令藏干十神」取名。
-// 逐年的差別只有一處：把「該年流年天干」也算進透出的天干。月令條件（陽刃、建祿、月劫）
+// 逐年的差別只有一處：把「該年流年天干」也算進透出的天干（月令分類與會支／兼用透干條件都用這組透干）。月令條件（陽刃、建祿、月劫）
 // 不看透干，所以每年名稱不變，不會把戊日午月誤稱「劫財格」。本站取法，不冒稱古籍逐年條文。
 
 export const ANNUAL_PATTERN_VERSION = 'ANNUAL_PATTERN_NAME_20261204_V2';
@@ -54,7 +54,7 @@ export interface AnnualPattern {
   sourceStatus: string;
 }
 
-export function buildAnnualPattern(input: Omit<PatternNameInput, 'exposedStems'> & { natalExposedStems: readonly string[]; flowStem: string; ready: boolean }): AnnualPattern {
+export function buildAnnualPattern(input: Omit<PatternNameInput, 'exposedStems'> & { natalExposedStems: readonly string[]; flowStem: string; ready: boolean; /** 該年會支／兼用透干條件：exposed 已含流年天干時的命中標籤。 */ meetingLabels?: readonly string[] }): AnnualPattern {
   const base = { version: ANNUAL_PATTERN_VERSION, sourceStatus: ANNUAL_PATTERN_STATUS, flowStem: input.flowStem };
   if (!input.ready) return { ...base, name: null, displayText: '資料核對未通過', basis: 'BLOCKED_CORE' };
   const year = classifyPatternNames({ ...input, exposedStems: [...input.natalExposedStems, input.flowStem] });
@@ -62,7 +62,13 @@ export function buildAnnualPattern(input: Omit<PatternNameInput, 'exposedStems'>
   const natal = year.names.length ? year : classifyPatternNames({ ...input, exposedStems: input.natalExposedStems });
   const names = year.names.length ? year.names : natal.names;
   const basis = year.names.length ? year.basis : natal.names.length ? 'NATAL_FALLBACK' : year.basis;
-  if (!names.length) return { ...base, name: null, displayText: input.rules.pendingText, basis };
-  const shown = names.map(n => n.replace('（月令條件）', '')).join('、');
-  return { ...base, name: shown, displayText: shown, basis };
+  // 會支／兼用透干與補充判格同一套：排在月令分類之後。流年天干若觸發排除，該年不沿用本命命中。
+  const merged: string[] = [];
+  for (const label of [...names, ...(input.meetingLabels ?? [])]) {
+    if (label && !merged.includes(label)) merged.push(label);
+  }
+  const mergedBasis = names.length ? basis : merged.length ? 'MEETING_CONDITION' : basis;
+  if (!merged.length) return { ...base, name: null, displayText: input.rules.pendingText, basis: mergedBasis };
+  const shown = merged.map(n => n.replace('（月令條件）', '')).join('、');
+  return { ...base, name: shown, displayText: shown, basis: mergedBasis };
 }

@@ -186,6 +186,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   // 流年只用排盤核心的公式；起算年以立春為界（立春前仍屬上一年）。
   const [ty, tm, td] = today.split('-').map(Number);
   const currentFlowYear = flowYearAt(ty, tm, td);
+  const natalBranches = [bazi.pillars.year, bazi.pillars.month, bazi.pillars.day, bazi.pillars.hour].map(p => p.earthlyBranch);
   const annual = flowYears(bazi.dayMaster.stem, currentFlowYear - 7, 15).map(item => ({ year: item.year, age: item.year - y + 1, ganzhi: item.ganZhi, stemGod: item.stemTenGod, branchGod: item.branchTenGod }));
   // 流年神煞：今年＋明年（annual 以立春後的年干支為準），沿用本卡取法，後端算好話術。
   const flowCheck = { passed: mismatches.length === 0, mismatches };
@@ -215,7 +216,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     specialStars: { ...specialStars, flow, share: buildShenShaShare(specialStars.card, ichingView, flow) },
     annual: annual.map(a => ({ ...a, annualShenSha: buildAnnualShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, flowCheck, a.ganzhi, input.gender as "male" | "female"),
       // 流年格局名稱：與補充判格同一套取名，後端逐年算出；前端只顯示。
-      annualPattern: buildAnnualPattern({ dayStem: bazi.dayMaster.stem, dayYinYang: STEM_YINYANG[bazi.dayMaster.stem as Stem] as '陽' | '陰', monthBranch, monthHidden: professional.professionalChart.pillars.month.hiddenStems.map(h => ({ stem: h.stem, tenGod: h.tenGod })), natalExposedStems: [...exposed], flowStem: a.ganzhi.slice(0, 1), ready: supplementaryPatternReady, rules: { ordinary: classification.ordinary, zaqi: classification.zaqi, lu: classification.lu as Record<string, string>, yangren: patternMethod.table as Record<string, string>, yangrenTitle: patternMethod.title, pendingText: classification.display.pending } }) })),
+      annualPattern: buildAnnualPattern({ dayStem: bazi.dayMaster.stem, dayYinYang: STEM_YINYANG[bazi.dayMaster.stem as Stem] as '陽' | '陰', monthBranch, monthHidden: professional.professionalChart.pillars.month.hiddenStems.map(h => ({ stem: h.stem, tenGod: h.tenGod })), natalExposedStems: [...exposed], flowStem: a.ganzhi.slice(0, 1), meetingLabels: evaluateSupplementaryMeetings({ dayStem: bazi.dayMaster.stem, monthBranch, branches: natalBranches, exposed: [...exposed, a.ganzhi.slice(0, 1)], complete: supplementaryPatternReady }).filter(rule => rule.status === 'CONDITION_MATCHED').map(rule => rule.label), ready: supplementaryPatternReady, rules: { ordinary: classification.ordinary, zaqi: classification.zaqi, lu: classification.lu as Record<string, string>, yangren: patternMethod.table as Record<string, string>, yangrenTitle: patternMethod.title, pendingText: classification.display.pending } }) })),
     ziwei: ziweiWithPeriods,
     elementComparison: buildElementComparison(professional.professionalChart.elementStatistics?.percentages as Record<string, number> | undefined, String(raw.fiveElementsClass ?? "")),
     periods,

@@ -31,4 +31,75 @@ for (const [d, t, g] of [['1972-06-24', '17:30', 'female'], ['1965-07-23', '10:0
   }
   console.log(d, natal.classifications.join('、') || '待判定', '｜流年', r.annual.map((a: any) => a.annualPattern.name ?? '待').join(' '));
 }
+
+
+// 5) 流年格局與補充判格同一套會支／兼用透干取名。逐年只把該年流年天干算進透出天干。
+//    流年格不附加「（成格待判定）」。
+{
+  const onlyMeeting = buildAnnualPattern({
+    dayStem: '丙', dayYinYang: '陽', monthBranch: '申',
+    monthHidden: [],
+    natalExposedStems: ['庚', '甲', '壬'], flowStem: '己', ready: true, rules,
+    meetingLabels: ['七殺格（會支條件）'],
+  });
+  assert.equal(onlyMeeting.name, '七殺格（會支條件）', '本命只有會支條件時，流年不得變成待判定');
+  assert.equal(onlyMeeting.basis, 'MEETING_CONDITION');
+  assert.ok(!onlyMeeting.displayText.includes('（成格待判定）'), '流年格不加補充判格的成格待判定');
+
+  const excluded = buildAnnualPattern({
+    dayStem: '丙', dayYinYang: '陽', monthBranch: '申',
+    monthHidden: [],
+    natalExposedStems: ['庚', '甲', '壬'], flowStem: '戊', ready: true, rules,
+    meetingLabels: [],
+  });
+  assert.equal(excluded.name, null, '該年流年天干排除會支條件、且月令分類也沒有名稱時，維持待判定');
+}
+
+function annualNames(d: string, t: string, g: 'male' | 'female') {
+  const r: any = calculateDualChart({ birthDate: d, birthTime: t, gender: g, calendarType: 'solar', timezone: 'Asia/Taipei' });
+  return { natal: r.supplementaryPattern, rows: r.annual as any[] };
+}
+
+// 1960-09-05：本命 七殺格（會支條件）。2028 戊申的流年天干戊排除此條件。
+{
+  const { natal, rows } = annualNames('1960-09-05', '08:00', 'male');
+  assert.deepEqual(natal.classifications, ['七殺格（會支條件）']);
+  for (const a of rows) {
+    const flow = String(a.ganzhi).slice(0, 1);
+    const shown = a.annualPattern.name ?? a.annualPattern.displayText;
+    if (flow === '戊') assert.equal(shown, '待判定', a.year + a.ganzhi + ' 流年戊排除七殺會支');
+    else assert.equal(shown, '七殺格（會支條件）', a.year + a.ganzhi + ' 應與補充判格同列會支條件');
+    assert.ok(!String(a.annualPattern.displayText).includes('（成格待判定）'));
+  }
+}
+
+// 1962-11-25：本命 正官格、正印格（會支條件）。流年應兩項都在。
+{
+  const { natal, rows } = annualNames('1962-11-25', '14:00', 'male');
+  assert.deepEqual(natal.classifications, ['正官格', '正印格（會支條件）']);
+  for (const a of rows) {
+    assert.equal(a.annualPattern.name, '正官格、正印格（會支條件）', a.year + ' 兼列分類與會支條件');
+  }
+}
+
+// 1968-09-05：本命只有 食神生財（透干條件）。
+{
+  const { natal, rows } = annualNames('1968-09-05', '20:00', 'male');
+  assert.deepEqual(natal.classifications, ['食神生財（透干條件）']);
+  for (const a of rows) {
+    assert.equal(a.annualPattern.name, '食神生財（透干條件）', a.year + ' 透干條件不得漏');
+  }
+}
+
+// 1966-03-05：2024 甲辰流年天干甲排除「財格（會支條件）」，月令分類正財格仍在。
+{
+  const { natal, rows } = annualNames('1966-03-05', '20:00', 'male');
+  assert.ok(natal.classifications.includes('財格（會支條件）'));
+  const y2024 = rows.find((a: any) => a.year === 2024);
+  const other = rows.find((a: any) => a.year === 2025);
+  assert.equal(y2024.annualPattern.name, '正財格', '2024 甲排除財格會支，只留正財格');
+  assert.equal(other.annualPattern.name, '正財格、財格（會支條件）', '未排除的年份兼列會支條件');
+}
+
 console.log('annual pattern: ok');
+
