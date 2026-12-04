@@ -63,5 +63,6 @@ export function buildAnnualPattern(input: Omit<PatternNameInput, 'exposedStems'>
   const names = year.names.length ? year.names : natal.names;
   const basis = year.names.length ? year.basis : natal.names.length ? 'NATAL_FALLBACK' : year.basis;
   if (!names.length) return { ...base, name: null, displayText: input.rules.pendingText, basis };
-  return { ...base, name: names.join('、'), displayText: names.join('、'), basis };
+  const shown = names.map(n => n.replace('（月令條件）', '')).join('、');
+  return { ...base, name: shown, displayText: shown, basis };
 }

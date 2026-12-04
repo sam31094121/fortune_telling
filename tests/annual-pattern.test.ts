@@ -8,7 +8,7 @@ import { buildAnnualPattern, classifyPatternNames } from '../lib/bazi-annual-pat
 // 1) 陽刃格：戊日午月，不論流年天干為何，名稱都是陽刃格（不會變成「劫財格」）。
 for (const flowStem of ['甲', '乙', '丙', '丁', '己', '壬']) {
   const p = buildAnnualPattern({ dayStem: '戊', dayYinYang: '陽', monthBranch: '午', monthHidden: [{ stem: '丁', tenGod: '正印' }, { stem: '己', tenGod: '劫財' }], natalExposedStems: ['乙', '癸', '丁'], flowStem, ready: true, rules });
-  assert.equal(p.name, '陽刃格（月令條件）', `戊日午月 流年${flowStem}`);
+  assert.equal(p.name, '陽刃格', `戊日午月 流年${flowStem}`);
 }
 // 2) 雜氣月：流年天干透出月令藏干，才多出該十神格名。
 const zq = (flowStem: string) => buildAnnualPattern({ dayStem: '戊', dayYinYang: '陽', monthBranch: '未', monthHidden: [{ stem: '己', tenGod: '劫財' }, { stem: '丁', tenGod: '正印' }, { stem: '乙', tenGod: '正官' }], natalExposedStems: ['甲', '壬', '庚'], flowStem, ready: true, rules });
@@ -26,7 +26,7 @@ for (const [d, t, g] of [['1972-06-24', '17:30', 'female'], ['1965-07-23', '10:0
   const natal = r.bazi.professionalChart.supplementaryPattern ?? r.supplementaryPattern;
   const monthBasis = ['MONTH_YANGREN', 'MONTH_LU', 'MONTH_JIE'];
   for (const a of r.annual) {
-    if (monthBasis.includes(natal.classificationBasis)) assert.equal(a.annualPattern.name, natal.classifications[0], `${d} ${a.year} 月令條件每年相同`);
+    if (monthBasis.includes(natal.classificationBasis)) assert.equal(a.annualPattern.name, natal.classifications[0].replace('（月令條件）', ''), `${d} ${a.year} 月令條件每年相同`);
     seen.add(`${d}|${a.annualPattern.name}`);
   }
   console.log(d, natal.classifications.join('、') || '待判定', '｜流年', r.annual.map((a: any) => a.annualPattern.name ?? '待').join(' '));
