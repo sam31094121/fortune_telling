@@ -1,8 +1,29 @@
 // 流年單一神煞：一律順排（業主定案 2026-12-03 照紙本）。三張紙本命盤當標準答案。
 import assert from 'node:assert/strict';
-import { calculateDualChart } from '../lib/dual-chart';
+import { calculateDualChart, evaluateSupplementaryMeetings } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
 import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../lib/dual-chart-iching-shensha';
+
+// 論用神變化的具名起例：只測分類條件，不把合化及成格當已裁決。
+{
+  const examples = [
+    ['丁','亥',['亥','卯','未'],[],[]],
+    ['癸','寅',['寅','午','戌'],['丙'],['甲']],
+    ['丙','寅',['寅','午','戌'],[],['甲','壬']],
+    ['丙','申',['申','子','辰'],['壬'],['戊']],
+  ] as const;
+  for (const [index, [dayStem,monthBranch,branches,exposed,excluded]] of examples.entries()) {
+    const input={dayStem,monthBranch,branches:[...branches],exposed:[...exposed] as string[],complete:true};
+    const at=(value:typeof input)=>evaluateSupplementaryMeetings(value)[index].status;
+    assert.equal(at(input),'CONDITION_MATCHED');
+    for(let missing=0;missing<3;missing++) assert.equal(at({...input,branches:input.branches.filter((_,i)=>i!==missing)}),'NOT_MATCHED','不外推半合');
+    for(const stem of excluded) assert.equal(at({...input,exposed:[...input.exposed,stem]}),'NOT_MATCHED','原文變而不失本格排除');
+    for(const stem of exposed) assert.equal(at({...input,exposed:input.exposed.filter(s=>s!==stem)}),'NOT_MATCHED','不能省略必要透干');
+    assert.equal(at({...input,complete:false}),'INSUFFICIENT_DATA');
+    assert.equal(at({...input,dayStem:'庚'}),'NOT_MATCHED','不可外推到其他日干');
+  }
+  console.log('Supplementary meeting clauses: four source cases, incomplete branches, exposure exclusions and missing data passed');
+}
 
 // 桃花年支補法：獨立十二支表與原日支法聯集，不依樣例日期。
 {
@@ -143,16 +164,26 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
   assert.deepEqual(sample.specialStars.supplementaryMethods.filter(m=>['huagai','fuxing'].includes(m.id)).map(m=>[m.id,m.matchedPillars]),[['huagai',['day']],['fuxing',['day','year']]]);
   assert.equal(sample.bazi.professionalChart.structurePattern.primaryPattern,'劫財格','primary classification preserved');
   assert.equal(sample.supplementaryPattern.text,'陽刃格（月令條件）');
-  assert.equal(sample.supplementaryPattern.status,'MATCHED');
-  assert.equal(sample.supplementaryPattern.displayText,'陽刃格（月令條件）');
+  assert.equal(sample.supplementaryPattern.status,'CLASSIFIED_PENDING_FORMATION');
+  assert.equal(sample.supplementaryPattern.displayText,'陽刃格（月令條件）（成格待判定）');
   assert.equal(sample.supplementaryPattern.sourceStatus,'PENDING_POOL');
   for(const [birthDate,birthTime,gender] of [['1974-06-28','18:00','male'],['1987-08-12','08:00','female']]) {
     const other=calculateDualChart({birthDate,birthTime,gender,calendarType:'solar',timezone:'Asia/Taipei'});
-    assert.equal(other.supplementaryPattern.status,'NOT_MATCHED','庚午月、癸申月不是五陽日干刃月');
-    assert.equal(other.supplementaryPattern.text,null);
+    assert.equal(other.supplementaryPattern.status,birthDate==='1974-06-28'?'PENDING_JUDGMENT':'CLASSIFIED_PENDING_FORMATION');
+    assert.equal(other.supplementaryPattern.text,birthDate==='1974-06-28'?null:'正官格','1974午藏丁己無透保留待判；1987申藏戊單透正官');
     assert.equal(other.supplementaryPattern.label,'補充判格');
-    assert.equal(other.supplementaryPattern.displayText,'未符合已收錄補充條件');
+    assert.equal(other.supplementaryPattern.displayText,birthDate==='1974-06-28'?'待判定':'正官格（成格待判定）');
+    assert(!other.supplementaryPattern.displayText.startsWith('（'),'分類空缺必須回傳狀態，不可只剩括號');
+    if(other.supplementaryPattern.text) assert(other.supplementaryPattern.displayText.startsWith(other.supplementaryPattern.text),'API顯示必須保留分類名稱');
   }
+  // 雜氣兼透不按年時先後刪掉另一透干；只分類，不斷成格。
+  const mixedInput={birthDate:'1965-07-23',birthTime:'10:00',gender:'male',calendarType:'solar',timezone:'Asia/Taipei'};
+  const mixedPattern=calculateDualChart(mixedInput);
+  assert.equal(mixedPattern.bazi.professionalChart.structurePattern.primaryPattern,'正官格');
+  assert.equal(mixedPattern.supplementaryPattern.text,'正印格、正官格');
+  assert.equal(mixedPattern.supplementaryPattern.displayText,'正印格、正官格（成格待判定）');
+  assert.deepEqual(calculateDualChart(mixedInput).supplementaryPattern,mixedPattern.supplementaryPattern,'same input deterministic after another person');
+  assert.throws(()=>calculateDualChart({...mixedInput,timeUnknown:true}),/時辰/,'unknown hour never filled for classification');
   for(const column of sample.specialStars.card.columns) for(const hit of column.hits.filter(h=>h.id==='fuxing'||(h.id==='huagai'&&column.pillar==='day'))) {
     assert.equal(hit.reference,true,'source status retained in backend'); assert.equal(hit.displayOnlyName,true,'new customer hit shows name only'); assert.equal(hit.anchor,''); assert.equal(hit.tone,null);
   }

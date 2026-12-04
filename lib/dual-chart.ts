@@ -12,6 +12,19 @@ import { buildShenShaAsura, type ShenShaAsuraView } from './iching-shensha-asura
 
 const sealedGhost = (view: ShenShaGhostView, reveal?: boolean): ShenShaGhostView | ShenShaGhostSealed => GHOST_SEALED && !reveal ? sealShenShaGhost(view) : view;
 
+// 原文具名條件的有限匹配；不以三支齊備代替全局合化／成格裁決。
+export function evaluateSupplementaryMeetings(input: { dayStem: string; monthBranch: string; branches: string[]; exposed: string[]; complete: boolean }) {
+  return baziSkill.supplementaryClassification.meetingRules.map(rule => ({
+    ruleId: rule.id, label: rule.label, sourceUrl: baziSkill.supplementaryClassification.sourceUrl,
+    sourceLocation: rule.location,
+    status: !input.complete ? 'INSUFFICIENT_DATA' :
+      input.dayStem === rule.dayStem && input.monthBranch === rule.monthBranch &&
+      rule.branches.every(branch => input.branches.includes(branch)) &&
+      rule.exposedAll.every(stem => input.exposed.includes(stem)) &&
+      !rule.excludedExposed.some(stem => input.exposed.includes(stem)) ? 'CONDITION_MATCHED' : 'NOT_MATCHED',
+  }));
+}
+
 // ── 五行分佈對比（後端運算，前端只照印）──────────────────────────────────────
 // 八字：沿用八字卡同一份 elementStatistics 百分比（含藏干與月令權重），兩處數字一致。
 // 紫微：五行局依《紫微斗數全書》（水二局、木三局、金四局、土五局、火六局，見 data/ziwei/quanshu-rules.md），
@@ -112,6 +125,40 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     dayStem: bazi.dayMaster.stem, monthBranch: bazi.pillars.month.earthlyBranch,
     scope: patternMethod.scope, exclusions: patternMethod.exclusions,
   };
+  const classification = baziSkill.supplementaryClassification;
+  const monthBranch = bazi.pillars.month.earthlyBranch;
+  const exposed = new Set([bazi.pillars.year.heavenlyStem, bazi.pillars.month.heavenlyStem, bazi.pillars.hour.heavenlyStem]);
+  const candidates = professional.professionalChart.pillars.month.hiddenStems
+    .filter(h => exposed.has(h.stem as Stem) && classification.ordinary.includes(h.tenGod));
+  const names: string[] = [];
+  let classificationBasis = 'UNRESOLVED';
+  if (supplementaryPatternReady) {
+    if (patternTarget === monthBranch) { names.push(patternMethod.title); classificationBasis = 'MONTH_YANGREN'; }
+    else if ((classification.lu as Record<string, string>)[bazi.dayMaster.stem] === monthBranch) { names.push('建祿格（月令條件）'); classificationBasis = 'MONTH_LU'; }
+    else if (STEM_YINYANG[bazi.dayMaster.stem as Stem] === '陰' && !classification.zaqi.includes(monthBranch) && bazi.pillars.month.hiddenStems[0]?.tenGod === '劫財') {
+      // 《子平真詮評注》論建祿月劫：陽干為刃、陰干為劫。
+      // 只分類月令，不將財官煞食的後續取用冒稱已裁決。
+      names.push('月劫格（月令條件）'); classificationBasis = 'MONTH_JIE';
+    }
+    else if (classification.zaqi.includes(monthBranch)) {
+      names.push(...new Set(candidates.map(h => h.tenGod + '格'))); classificationBasis = 'ZAQI_EXPOSED';
+    } else if (candidates.length === 1) { names.push(candidates[0].tenGod + '格'); classificationBasis = 'SINGLE_EXPOSED'; }
+  }
+  const meetingConditions = evaluateSupplementaryMeetings({
+    dayStem: bazi.dayMaster.stem, monthBranch,
+    branches: [bazi.pillars.year, bazi.pillars.month, bazi.pillars.day, bazi.pillars.hour].map(p => p.earthlyBranch),
+    exposed: [...exposed], complete: supplementaryPatternReady,
+  });
+  names.push(...meetingConditions.filter(rule => rule.status === 'CONDITION_MATCHED').map(rule => rule.label));
+  Object.assign(supplementaryPattern, {
+    version: classification.version, sourceUrl: classification.sourceUrl,
+    scope: classification.scope, exclusions: classification.exclusions,
+    text: names.length ? names.join('、') : null,
+    status: !supplementaryPatternReady ? 'BLOCKED_CORE' : names.length ? 'CLASSIFIED_PENDING_FORMATION' : 'PENDING_JUDGMENT',
+    displayText: !supplementaryPatternReady ? classification.display.blocked : names.length ? names.join('、') + classification.display.suffix : classification.display.pending,
+    classifications: names, classificationBasis, formationStatus: 'UNRESOLVED', meetingConditions,
+    evidence: candidates.map(h => ({ stem: h.stem, tenGod: h.tenGod })),
+  });
   const mingGongResolution = buildZhongQiMingGong(bazi, hourBranchIndex !== undefined);
   const dualCore = { ...bazi, shenSha: dualShenSha, mingGong: mingGongResolution.text, mingGongResolution };
   const dualProfessionalChart = { ...professional.professionalChart, shenSha: dualShenSha, mingGong: mingGongResolution.text, lifePalace: mingGongResolution.text,
