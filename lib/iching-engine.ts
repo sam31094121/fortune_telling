@@ -52,9 +52,11 @@ const KING_WEN: number[][] = [
   [11, 19, 36, 24, 46, 7, 15, 2],
 ];
 
-// 易經知識庫（data/iching-hexagrams.json）：64 卦的卦義精要與行動語，
-// 起卦後由這裡取回真正的易經論述，不是憑空生成。
-import HEXAGRAM_KNOWLEDGE from '../data/iching-hexagrams.json';
+// 易經知識庫（易經技能檔〈十四之六〉→ data/iching-skill-file.generated.json 的 hexagramKnowledge）：
+// 64 卦的卦義精要與行動語，起卦後由這裡取回，不是憑空生成。
+import ichingSkillFile from '../data/iching-skill-file.generated.json';
+
+const HEXAGRAM_KNOWLEDGE = ichingSkillFile.hexagramKnowledge;
 
 type HexagramKnowledgeEntry = { name: string; essence: string; advice: string };
 

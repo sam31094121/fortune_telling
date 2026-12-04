@@ -3,7 +3,8 @@
  *
  * 「易經論數字」升級版：每一組數字輸入都經過與易經卜卦同等的精準交叉才輸出——
  *   1. 逐碼配卦：每一碼依先天卦數（乾一兌二離三震四巽五坎六艮七坤八；九用九、
- *      零歸藏）取得卦、五行、象意與心理學對應（素材：data/iching-number-map.json）。
+ *      零歸藏）取得卦、五行、象意與心理學對應（素材：易經技能檔〈十四之五〉，
+ *      由 data/iching-skill-file.generated.json 的 numberDigitMap 讀入）。
  *   2. 相鄰交叉：相鄰兩碼做五行生剋判定（相生＝氣順、相剋＝關卡、比和＝穩），
  *      形成整組數字的能量鏈。
  *   3. 整組起卦：梅花易數報數起卦（前半和取上卦、總和取下卦與動爻），
@@ -11,12 +12,14 @@
  * 全部決定性運算，同一組數字永遠同一份判定，可回查可驗證。
  */
 
-import NUMBER_MAP from '@/data/iching-number-map.json';
+import ichingSkillFile from '../data/iching-skill-file.generated.json';
 import { castHexagramFromNumber, formatHexagramLine, type IChingReading } from './iching-engine';
 import { buildGhostDecoding, patternNameOf, type GhostDecoding } from './iching-psychology';
 
 type DigitMaterial = { trigram: string; nature: string; element: string; image: string; tone: string; psych: string };
 
+// 逐碼對照唯一來源：易經技能檔〈十四之五〉→ 生成檔 numberDigitMap（provenance 不展開到每一碼）。
+const NUMBER_MAP = ichingSkillFile.numberDigitMap;
 const DIGITS = (NUMBER_MAP as { digits: Record<string, DigitMaterial> }).digits;
 
 /** 五行生剋（decidedly deterministic）：回傳「生／剋／比和」與方向說明。 */

@@ -24,6 +24,8 @@ const BLOCKS = {
   'opponent-archive': 'opponentArchive',
   'meihua-original-cases': 'meihuaOriginalCases',
   'banned-formal-use': 'bannedFormalUse',
+  'number-digit-map': 'numberDigitMap',
+  'hexagram-knowledge': 'hexagramKnowledge',
 };
 
 function parseIchingSkillMarkdown(text) {
