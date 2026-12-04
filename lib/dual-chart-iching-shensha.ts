@@ -12,7 +12,7 @@ const BLOODBLADE = baziSkill.bloodbladeReference;
 const BLOODBLADE_YEAR_DAY = baziSkill.bloodbladeYearDayReference;
 const NATAL_SUPPLEMENT = baziSkill.supplementaryNatalReferences20261204;
 const PILLAR_SUPPLEMENT = baziSkill.supplementaryNatalPillarReferences20261204;
-const SUPPLEMENT_IDS = ['huagai', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu', 'muku', 'gejiao'] as const;
+const SUPPLEMENT_IDS = ['huagai', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu', 'muku', 'gejiao', 'taohua'] as const;
 const YANGREN: Record<Stem, Branch> = { 甲: '卯', 乙: '辰', 丙: '午', 丁: '未', 戊: '午', 己: '未', 庚: '酉', 辛: '戌', 壬: '子', 癸: '丑' };
 
 // ── 太極紫微易經派取法（本站自家一派，業主定案 2026-09-27）──────────────
@@ -423,7 +423,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
   }
 
   // Separate modern-reference natal methods. Never feed these into synthetic annual pillars.
-  const supplementaryMethods = (includeNatalSupplement ? SUPPLEMENT_IDS : []).flatMap(id => (id === 'qiuyu' ? ['year','day'] as const : [id === 'huagai' ? 'month' : id === 'gejiao' ? 'year' : 'day'] as const).map(anchorKey => {
+  const supplementaryMethods = (includeNatalSupplement ? SUPPLEMENT_IDS : []).flatMap(id => (id === 'qiuyu' ? ['year','day'] as const : [id === 'huagai' ? 'month' : ['gejiao','taohua'].includes(id) ? 'year' : 'day'] as const).map(anchorKey => {
     const method = NATAL_SUPPLEMENT[id];
     const branchAnchor = method.anchor !== 'dayStem';
     const anchor = branchAnchor ? core.pillars[anchorKey].earthlyBranch : core.dayMaster.stem;
@@ -445,7 +445,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
       unknownPillars: core.pillars.hour === 'UNKNOWN' && id !== 'gejiao' ? ['hour'] : [],
       status: !coreReady ? 'BLOCKED_CORE' : id === 'muku' && !targets.length ? 'NOT_APPLICABLE' : core.pillars.hour === 'UNKNOWN' && id !== 'gejiao' ? 'PARTIAL' : matchedPillars.length ? 'MATCHED' : 'NOT_MATCHED' };
   }));
-  for (const id of SUPPLEMENT_IDS.filter(id=>id!=='huagai' && id!=='gejiao')) {
+  for (const id of SUPPLEMENT_IDS.filter(id=>id!=='huagai' && id!=='gejiao' && id!=='taohua')) {
     const method=NATAL_SUPPLEMENT[id];
     rules[id] = { ...reference(method.scope),
     reasons: [['tiantu','muku'].includes(id) ? '原掃描起例已對讀，未虛填雙人核定；只輸出原文限定條件匹配' : '2026-12-04業主採用官方現代參考，非古籍核定'],

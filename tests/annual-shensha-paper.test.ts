@@ -4,6 +4,25 @@ import { calculateDualChart } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
 import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../lib/dual-chart-iching-shensha';
 
+// 桃花年支補法：獨立十二支表與原日支法聯集，不依樣例日期。
+{
+ const base=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+ const table:Record<string,string>={子:'酉',丑:'午',寅:'卯',卯:'子',辰:'酉',巳:'午',午:'卯',未:'子',申:'酉',酉:'午',戌:'卯',亥:'子'};
+ let n=0; for(const y of '子丑寅卯辰巳午未申酉戌亥')for(const b of '子丑寅卯辰巳午未申酉戌亥')for(const k of ['year','month','day','hour'] as const){
+ const c=structuredClone(base.core);c.shenSha=[];c.pillars.year.earthlyBranch=y as any;assert(c.pillars[k]!=='UNKNOWN');c.pillars[k].earthlyBranch=b as any;
+ const expected=table[c.pillars.year.earthlyBranch]===b || (k!=='day' && table[c.pillars.day.earthlyBranch]===b);
+ const r=buildDualChartShenSha(c,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
+ assert.equal(r.byPillar[k].filter(h=>h.id==='taohua').length,expected?1:0,'union no duplicate');
+ assert.equal(r.supplementaryMethods.find(m=>m.id==='taohua')!.matchedPillars.includes(k),table[c.pillars.year.earthlyBranch]===b);n++;
+ }
+ assert(base.specialStars.byPillar.hour.some(h=>h.id==='taohua'&&h.supplementaryOnly));
+ assert(!base.specialStars.byPillar.hour.some(h=>h.id==='waiTaohua'),'do not expand old outer-peach rule');
+ assert(!base.specialStars.iching.items.some(h=>h.id==='taohua'),'do not borrow teacher wording');
+ const c=structuredClone(base.core);c.shenSha=[];c.pillars.hour='UNKNOWN';const r=buildDualChartShenSha(c,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
+ assert(!r.byPillar.hour.length);assert.equal(r.supplementaryMethods.find(m=>m.id==='taohua')!.status,'PARTIAL');
+ console.log('Peach year method: '+n+' combinations, union/unknown/teacher isolation passed');
+}
+
 // 官方隔角補法：十二年支只查日支，與原法取聯集，不污染原輸入。
 {
  const base=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
