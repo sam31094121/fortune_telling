@@ -70,7 +70,14 @@ for (const [birthTime, hour, expected] of fixtures) {
   assert.equal(data.specialStars.rules.fude.status,'PENDING_POOL');
   assert(!data.specialStars.iching.items.some(h=>h.id==='fude'));
   for (const key of ['year', 'month', 'day', 'hour']) {
-    assert.deepEqual(data.specialStars.byPillar[key].map(s => s.name), expectedByPillar[key], `${birthTime} ${key} hand-derived names`);
+    const actualHits=data.specialStars.byPillar[key];
+    assert.deepEqual(actualHits.filter(s=>!s.supplementaryOnly).map(s => s.name), expectedByPillar[key], `${birthTime} ${key} original hand-derived names`);
+    // Independent official tables for fixed 己巳/丙子/丙寅, plus the declared hour.
+    const branch={year:'巳',month:'子',day:'寅',hour:hour.slice(-1)}[key];
+    const extra=[['華蓋','辰'],['福星貴人','子戌'],['太極貴人','卯酉'],['天官貴人','巳'],['節度貴人','巳'],['囚獄','卯子']]
+      .filter(([,targets])=>targets.includes(branch)).map(([name])=>name).filter(name=>!expectedByPillar[key].includes(name));
+    if(key==='hour' && branch==='戌')extra.push('天屠煞');
+    assert.deepEqual(actualHits.filter(s=>s.supplementaryOnly).map(s=>s.name),extra,`${birthTime} ${key} exact supplemental methods`);
     const column = data.specialStars.card.columns.find(col => col.pillar === key);
     assert.deepEqual(column.hits.map(hit => `${hit.id}:${hit.name}`),
       data.specialStars.byPillar[key].map(hit => `${hit.id}:${hit.name}`), `${birthTime}: card preserves ${key} exactly`);
@@ -84,6 +91,9 @@ for (const [birthTime, hour, expected] of fixtures) {
       assert.equal(data.specialStars.rules.xueren.status, 'PENDING_POOL');
       assert.equal(data.specialStars.rules.xueren.referenceMethod, true);
       assert(!data.specialStars.iching.items.some(hit => hit.id === 'xueren'), 'Lookup-only bloodblade must not acquire a teacher interpretation');
+    } else if(item.supplementaryOnly) {
+      if(item.id==='tiantu')assert.equal(item.ruleVersion,'SANMING_NLC_V3_P44_DAY_HOUR_20261204_V1');else assert.match(item.ruleVersion,/^STARCRAWLER_/);assert(item.supplementaryEvidence?.length);
+      assert(!data.specialStars.iching.items.some(hit=>hit.id===item.id&&hit.pillar===({year:'年柱',month:'月柱',day:'日柱',hour:'時柱'}[item.evidence.split(' ')[0].toLowerCase()])),'no invented supplementary teacher reading');
     } else assert.equal(item.ruleVersion, 'REFERENCE_CHART_1974_V1');
   }
   const html = renderToStaticMarkup(React.createElement(component.PillarGrid, { result: data, shenshaCards: true }));

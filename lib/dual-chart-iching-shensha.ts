@@ -10,6 +10,8 @@ import { BRANCHES, computeShenSha, type BaziPillarModel, type BaziProfessionalRe
 export const DUAL_SHENSHA_VERSION = 'DUAL_SHENSHA_REFERENCE_CHART_V6';
 const BLOODBLADE = baziSkill.bloodbladeReference;
 const BLOODBLADE_YEAR_DAY = baziSkill.bloodbladeYearDayReference;
+const NATAL_SUPPLEMENT = baziSkill.supplementaryNatalReferences20261204;
+const SUPPLEMENT_IDS = ['huagai', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu'] as const;
 const YANGREN: Record<Stem, Branch> = { 甲: '卯', 乙: '辰', 丙: '午', 丁: '未', 戊: '午', 己: '未', 庚: '酉', 辛: '戌', 壬: '子', 癸: '丑' };
 
 // ── 太極紫微易經派取法（本站自家一派，業主定案 2026-09-27）──────────────
@@ -98,7 +100,7 @@ type Status = 'MATCHED' | 'NOT_MATCHED' | 'BLOCKED_VARIANT' | 'BLOCKED_SOURCE' |
 export interface DualShenShaCoverage { id: string; name: string; status: Status; reason: string; matchedPillars: Pillar[] }
 export type DualShenShaRule = BaziShenShaRuleGate & { referenceMethod?: true };
 /** 本卡專用：參考取法項目尚無原典頁碼，source 可省略（不更動八字核心的型別）。 */
-export type DualShenShaItem = Omit<BaziShenShaItem, 'source'> & { source?: BaziShenShaItem['source'] };
+export type DualShenShaItem = Omit<BaziShenShaItem, 'source'> & { source?: BaziShenShaItem['source']; supplementaryOnly?: boolean; supplementaryEvidence?: { version: string; sourceUrl: string; rule: string }[] };
 
 /** 顯示順序與名稱（同柱依此排列，與紙本排法相近）。 */
 export const DUAL_SHENSHA_RULES: ReadonlyArray<readonly [string, string]> = [
@@ -115,13 +117,14 @@ export const DUAL_SHENSHA_RULES: ReadonlyArray<readonly [string, string]> = [
   ['suipo', '歲破'], ['yuekong', '月空'], ['jielu', '截路空亡'], ['tianzhuan', '天轉'], ['dizhuan', '地轉'], ['shiling', '十靈'], ['ride', '日德'], ['rigui', '日貴'],
   ['panan', '攀鞍'], ['anlu', '暗祿'], ['jinshenDay', '進神'], ['tuishen', '退神'],
   ['gonglu', '拱祿'], ['xueren', '血刃'],
-  ['fude', '福德'], ['fuyin', '伏吟'],
+  ['fude', '福德'], ['fuyin', '伏吟'], ['fuxing', '福星貴人'],
+  ['taijiGuiren', '太極貴人'], ['tianguan', '天官貴人'], ['jiedu', '節度貴人'], ['qiuyu', '囚獄'], ['tiantu', '天屠煞'],
 ];
 
 /** 八字與紫微四柱逐字核對結果；神煞從這兩張已核對的命盤衍生，不另排四柱。 */
 export interface BaziZiweiPillarCheck { passed: boolean; mismatches: string[] }
 
-export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTraditionalOutputGate, gender?: 'male' | 'female', pillarCheck?: BaziZiweiPillarCheck) {
+export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTraditionalOutputGate, gender?: 'male' | 'female', pillarCheck?: BaziZiweiPillarCheck, includeNatalSupplement = true) {
   // Never trust a caller's ready gate over the actual core verification.
   // 呼叫端有提供八字紫微核對時，四柱必須逐字一致才衍生神煞；對不上就停在核對關，不自動改任何一套。
   const coreReady = gate.coreReady && core.verification.readyForInterpretation && pillarCheck?.passed !== false;
@@ -210,7 +213,9 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     hongyan: reference('日干取紅艷（甲乙午、丙寅、丁未、戊己辰、庚戌、辛酉、壬子、癸申），四柱皆查。'),
   };
   // 核心引擎的袁本桃花（含納音條件）只供其他卡片使用；本卡改依參考命盤取法重查。
-  const raw: DualShenShaItem[] = Array.isArray(core.shenSha) ? core.shenSha.filter(item => !['taohua', 'xueren'].includes(item.id)) : [];
+  const raw: DualShenShaItem[] = Array.isArray(core.shenSha) ? (core.shenSha as DualShenShaItem[])
+    .filter(item => !['taohua', 'xueren'].includes(item.id) && !item.supplementaryOnly)
+    .map(({ supplementaryEvidence, ...item }) => item) : [];
   // Selected 1937 text, printed p72: day stem is anchor; inspect year/month/hour, not self.
   if (gate.coreReady && core.verification.readyForInterpretation && yangrenGate.status === 'VERIFIED') {
     for (const key of ['year', 'month', 'hour'] as const) {
@@ -416,6 +421,36 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     }
   }
 
+  // Separate modern-reference natal methods. Never feed these into synthetic annual pillars.
+  const supplementaryMethods = (includeNatalSupplement ? SUPPLEMENT_IDS : []).flatMap(id => (id === 'qiuyu' ? ['year','day'] as const : [id === 'huagai' ? 'month' : 'day'] as const).map(anchorKey => {
+    const method = NATAL_SUPPLEMENT[id];
+    const branchAnchor = method.anchor !== 'dayStem';
+    const anchor = branchAnchor ? core.pillars[anchorKey].earthlyBranch : core.dayMaster.stem;
+    const targets = (method.table as Record<string, string[]>)[anchor];
+    const matchedPillars = coreReady ? pillars.filter(key => (id !== 'tiantu' || key === 'hour') && core.pillars[key] !== 'UNKNOWN' && targets.includes(core.pillars[key].earthlyBranch)) : [];
+    const ruleText = `${method.title}：${branchAnchor ? ({year:'年支',month:'月支',day:'日支'}[anchorKey]) : '日干'}${anchor}查${targets.join('、')}；${id === 'tiantu' ? '僅查時支，排除子午互見' : '四柱地支皆查'}〔${method.version}；${method.url}〕`;
+    if (coreReady) for (const key of matchedPillars) {
+      const existing = raw.find(hit => hit.id === id && hit.evidence.startsWith(`${key.toUpperCase()} `));
+      const evidence = { version: method.version, sourceUrl: method.url, rule: ruleText };
+      if (existing) {
+        // Core results are shared with other layers: never mutate the original item.
+        const index = raw.indexOf(existing);
+        raw[index] = { ...existing, supplementaryEvidence: [...(existing.supplementaryEvidence ?? []), evidence] };
+      } else raw.push({ id, name: method.name, rule: ruleText,
+        evidence: `${key.toUpperCase()} 支${core.pillars[key] === 'UNKNOWN' ? '' : core.pillars[key].earthlyBranch}`,
+        ruleVersion: method.version, supplementaryOnly: true, supplementaryEvidence: [evidence] });
+    }
+    return { id, version: method.version, sourceUrl: method.url, sourceStatus: method.status, anchorKey, anchor, targets, matchedPillars,
+      unknownPillars: core.pillars.hour === 'UNKNOWN' ? ['hour'] : [],
+      status: !coreReady ? 'BLOCKED_CORE' : core.pillars.hour === 'UNKNOWN' ? 'PARTIAL' : matchedPillars.length ? 'MATCHED' : 'NOT_MATCHED' };
+  }));
+  for (const id of SUPPLEMENT_IDS.filter(id=>id!=='huagai')) {
+    const method=NATAL_SUPPLEMENT[id];
+    rules[id] = { ...reference(method.scope),
+    reasons: [id === 'tiantu' ? '原掃描起例已對讀，未虛填雙人核定；只輸出日/時條件匹配' : '2026-12-04業主採用官方現代參考，非古籍核定'],
+    method: { title: method.title, edition: method.version, ruleVersion: method.version,
+      summary: method.scope, sourceUrl: method.url, printedPage: id === 'tiantu' ? '卷三印44／PDF186' : '官方網頁條件表' } };
+  }
   const byPillar = Object.fromEntries(pillars.map(key => [key, [] as DualShenShaItem[]])) as Record<Pillar, DualShenShaItem[]>;
   const rank = new Map(DUAL_SHENSHA_RULES.map(([id], index) => [id, index]));
   for (const hit of raw) {
@@ -431,7 +466,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
   const coverage: DualShenShaCoverage[] = DUAL_SHENSHA_RULES.map(([id, name]) => {
     const rule = rules[id];
     const matchedPillars = pillars.filter(key => byPillar[key].some(s => s.id === id));
-    const hourRequired = ['waiTaohua', 'jielu', 'gonglu'].includes(id);
+    const hourRequired = ['waiTaohua', 'jielu', 'gonglu', 'tiantu'].includes(id);
     const dataBlocked = (id === 'yuanchen' && !yuanchenDataReady) || (hourRequired && !hourKnown);
     return { id, name, status: !coreReady ? 'BLOCKED_CORE' : dataBlocked ? 'BLOCKED_DATA' : rule.outputStatus === 'READY' ? matchedPillars.length ? 'MATCHED' : 'NOT_MATCHED' : rule.outputStatus,
       reason: pillarCheck?.passed === false ? `八字與紫微四柱不一致（${pillarCheck.mismatches.join('；')}）；不判定是否命中。` : !coreReady ? '基礎四柱尚未通過驗證；不判定是否命中。' : dataBlocked ? hourRequired ? `${name}需要已確認的時柱；資料不足不判定未命中。` : '元辰需要已確認的性別、年柱與時柱；資料不足不判定未命中。' : rule.outputStatus === 'READY' ? `依已採用取法${matchedPillars.length ? '命中' : '未命中'}；不是所有流派皆無。` : rule.reasons.join('；'), matchedPillars };
@@ -446,7 +481,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     zh: '特星神煞依本站太極紫微易經派取法；下方列袁樹珊取法作來源對照。',
     en: 'Special stars follow this site’s own Taiji–Ziwei–I Ching method; Yuan Shushan’s method is listed below for comparison. ',
   };
-  return { version: DUAL_SHENSHA_VERSION, raw, byPillar, coverage, unavailableRules, rules, card, bloodbladeMethods, sourceComparisonRules: gate.shenShaRules, sourceNote };
+  return { version: DUAL_SHENSHA_VERSION, raw, byPillar, coverage, unavailableRules, rules, card, bloodbladeMethods, supplementaryMethods, sourceComparisonRules: gate.shenShaRules, sourceNote };
 }
 
 // ── 流年神煞（業主定案 2026-09-28：兩種取法都做、分兩段顯示；看今年＋明年）──────────
@@ -476,7 +511,7 @@ export function buildFlowYearShenSha(core: BaziProfessionalResult, gate: BaziTra
   const flowPillar: BaziPillarModel = { ...(hour as BaziPillarModel), key: 'HOUR', heavenlyStem: stem, earthlyBranch: branch, ganZhi: flow.ganZhi };
   const pillarsWithFlow = [year, month, day, flowPillar] as BaziPillarModel[];
   const synthetic = { ...core, pillars: { ...core.pillars, hour: flowPillar }, shenSha: computeShenSha(core.dayMaster.stem, year.earthlyBranch, day.earthlyBranch, pillarsWithFlow) } as BaziProfessionalResult;
-  const touchedRaw = buildDualChartShenSha(synthetic, gate, gender, pillarCheck).byPillar.hour.filter(hit => (FLOW_TOUCH_IDS as readonly string[]).includes(hit.id));
+  const touchedRaw = buildDualChartShenSha(synthetic, gate, gender, pillarCheck, false).byPillar.hour.filter(hit => (FLOW_TOUCH_IDS as readonly string[]).includes(hit.id));
   const touched: FlowShenShaHit[] = [];
   for (const hit of touchedRaw) {
     const rule = hit.rule.split('；')[0];

@@ -1,4 +1,48 @@
 {
+  "supplementaryNatalReferences20261204": {
+    "tiantu": {"name":"天屠煞","version":"SANMING_NLC_V3_P44_DAY_HOUR_20261204_V1","title":"三命通會卷三天屠日支查時支","url":"https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf?page=186#file","status":"PENDING_POOL","anchor":"dayBranch","table":{"子":[],"丑":["亥"],"寅":["戌"],"卯":["酉"],"辰":["申"],"巳":["未"],"午":[],"未":["巳"],"申":["辰"],"酉":["卯"],"戌":["寅"],"亥":["丑"]},"scope":"卷三印44／PDF186原掃描與公開轉錄對讀：只日支查時支；子日午時、午日子時排除。未知時辰為資料不足。只輸出古名匹配，不採疾病、事故或刑罰斷語；不擴年/月柱。"},
+    "taijiGuiren": {"name":"太極貴人","alias":"大極貴人（來源原名）","version":"STARCRAWLER_TAIJI_DAY_20261204_V1","title":"Starcrawler太極貴人日干參考法","url":"https://suimei.starcrawler.net/word/taikyokukijin.php","status":"PENDING_POOL","anchor":"dayStem","table":{"甲":["子","午"],"乙":["子","午"],"丙":["卯","酉"],"丁":["卯","酉"],"戊":["丑","辰","未","戌"],"己":["丑","辰","未","戌"],"庚":["寅","亥"],"辛":["寅","亥"],"壬":["巳","申"],"癸":["巳","申"]},"scope":"官方條件表日干查四柱；年柱重視度及空亡屬作用論，本次不生成解讀。"},
+    "tianguan": {"name":"天官貴人","version":"STARCRAWLER_TIANGUAN_DAY_20261204_V1","title":"Starcrawler天官貴人日干參考法","url":"https://suimei.starcrawler.net/word/tenkankijin.php","status":"PENDING_POOL","anchor":"dayStem","table":{"甲":["未"],"乙":["辰"],"丙":["巳"],"丁":["酉"],"戊":["戌"],"己":["卯"],"庚":["亥"],"辛":["申"],"壬":["寅"],"癸":["午"]},"scope":"官方條件表日干查各柱地支；不採職業或人生斷語。"},
+    "jiedu": {"name":"節度貴人","version":"STARCRAWLER_JIEDU_DAY_20261204_V1","title":"Starcrawler節度貴人日干參考法","url":"https://suimei.starcrawler.net/word/setsudokijin.php","status":"PENDING_POOL","anchor":"dayStem","table":{"甲":["巳"],"乙":["未"],"丙":["巳"],"丁":["未"],"戊":["巳"],"己":["未"],"庚":["亥"],"辛":["丑"],"壬":["亥"],"癸":["丑"]},"scope":"官方條件表日干查各柱地支；不採人格推斷。"},
+    "qiuyu": {"name":"囚獄","version":"STARCRAWLER_QIUYU_YEAR_DAY_20261204_V1","title":"Starcrawler囚獄年日支參考法","url":"https://suimei.starcrawler.net/word/syuugoku.php","status":"PENDING_POOL","anchor":"yearDayBranch","table":{"子":["午"],"丑":["卯"],"寅":["子"],"卯":["酉"],"辰":["午"],"巳":["卯"],"午":["子"],"未":["酉"],"申":["午"],"酉":["卯"],"戌":["子"],"亥":["酉"]},"scope":"官方分列年支及日支表，各自查各柱；保留兩路命中，同柱只顯一次。不推斷犯罪、事故或事件。"},
+    "yangrenPattern": {
+      "version": "ZIPING_YANGREN_MONTH_CONDITION_20261204_V1",
+      "title": "陽刃格（月令條件）",
+      "url": "https://www.ncc.com.tw/fate/paleo/bg/bg_035.htm",
+      "status": "PENDING_POOL",
+      "source": "沈孝瞻原著、徐樂吾評注《子平真詮評注》第四十三論陽刃，公開轉錄；未以轉錄冒稱原頁逐字核定。",
+      "table": {"甲":"卯","丙":"午","戊":"午","庚":"酉","壬":"子"},
+      "label": "補充判格",
+      "scope": "僅記五陽干生刃月的月令基礎條件；不取代既有主格局，不據此改旺衰喜忌。年日時見刃不算月令條件。",
+      "exclusions": "本項不判成格、破格、化格或吉凶。戊午另有化刃為印等條件，故不得把月令符合宣稱最終成格。",
+      "example": "1972壬子丙午丙戌丁酉：丙日午月符合月令條件，主格局仍為劫財格。"
+    },
+    "authorization": "2026-12-04 業主先指定華蓋、福星貴人、墓庫、陽刃格，後擴充本命特星完整來源盤點及有依據補項；保留原法、原命中與主格局。現代公開參考獨立記版，不冒稱古籍核定。",
+    "huagai": {
+      "name": "華蓋",
+      "version": "STARCRAWLER_HUAGAI_MONTH_20261204_V1",
+      "title": "Starcrawler華蓋月支參考法",
+      "url": "https://suimei.starcrawler.net/word/kagai.php",
+      "status": "PENDING_POOL",
+      "anchor": "monthBranch",
+      "table": {"寅":["戌"],"卯":["未"],"辰":["辰"],"巳":["丑"],"午":["戌"],"未":["未"],"申":["辰"],"酉":["丑"],"戌":["戌"],"亥":["未"],"子":["辰"],"丑":["丑"]},
+      "scope": "官方頁〈華蓋となる条件〉明列月支查各柱地支，包含日柱；不改原日支法。月支沿用既有節月四柱，不另用農曆月序。",
+      "example": "1972-06-24女17:30：月午查戌，日柱戌命中。"
+    },
+    "fuxing": {
+      "name": "福星貴人",
+      "version": "STARCRAWLER_FUXING_DAY_20261204_V1",
+      "title": "Starcrawler福星貴人日干參考法",
+      "url": "https://suimei.starcrawler.net/word/hukuseikijin.php",
+      "status": "PENDING_POOL",
+      "anchor": "dayStem",
+      "table": {"甲":["寅"],"乙":["丑","亥"],"丙":["子","戌"],"丁":["酉"],"戊":["申"],"己":["未"],"庚":["午"],"辛":["巳"],"壬":["辰"],"癸":["卯"]},
+      "scope": "官方頁〈福星貴人となる条件〉日干查各柱地支。空亡同柱影響其傳統作用描述，不刪除查表命中；本次不採吉凶話術。",
+      "example": "1972-06-24女17:30：日丙查子或戌，年子、日戌命中；月午、時酉不命中。"
+    },
+    "unknownTime": "只查已知柱；未知時柱不填值，方法狀態保留未完成範圍。",
+    "exclusions": "只補本命特星，不進年度合成柱、不改原華蓋規則或老師解讀；新法無核定話術。墓庫未啟用；陽刃僅補月令基本條件，不作成敗斷語。"
+  },
   "bloodbladeTeacherSourceAudit": {
     "id": "AUDIT-XUEREN-TEACHER-20261203",
     "status": "PENDING_POOL",

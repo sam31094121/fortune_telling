@@ -24,7 +24,7 @@ export const SHENSHA_INSPECTED_PILLARS: Record<string, ShenShaCardPillar[]> = {
   longde: ['month', 'day', 'hour'], tiangou: ['month', 'day', 'hour'], wugui: ['month', 'day', 'hour'],
   jinkui: ['month', 'day', 'hour'], zaisha: ['month', 'day', 'hour'], liue: ['month', 'day', 'hour'],
   yuepo: ['year', 'day', 'hour'],
-  yuanchen: ['hour'], waiTaohua: ['hour'],
+  yuanchen: ['hour'], tiantu: ['hour'], waiTaohua: ['hour'],
   kuigang: ['day'], kongwang: ['year', 'month', 'hour'], jinyu: ALL, xuetang: ALL, hongyan: ALL,
   suipo: ['month', 'day', 'hour'], yuekong: ALL, jielu: ['hour'], tianzhuan: ['day'], dizhuan: ['day'], shiling: ['day'], ride: ['day'], rigui: ['day'],
   panan: ['year', 'month', 'hour'], anlu: ALL, jinshenDay: ['day'], tuishen: ['day'], gonglu: ['day', 'hour'],
@@ -38,7 +38,7 @@ export const SHENSHA_INSPECTED_PILLARS: Record<string, ShenShaCardPillar[]> = {
 /** reference＝依太極紫微易經派取法（本站自家一派），尚無原典頁碼；前端以＊標註。 */
 /** 四柱格子與逐項細看共用的跳轉錨點（後端給，前端不自己組）。 */
 export const shenShaItemAnchor = (pillar: ShenShaCardPillar, id: string) => `shensha-item-${pillar}-${id}`;
-export interface ShenShaCardHit { id: string; name: string; rule: string; sourceLabel: string; reference: boolean; tone: ShenShaTone | null; anchor: string }
+export interface ShenShaCardHit { displayOnlyName?: boolean; id: string; name: string; rule: string; sourceLabel: string; reference: boolean; tone: ShenShaTone | null; anchor: string }
 export interface ShenShaCardColumn {
   pillar: ShenShaCardPillar;
   label: string;
@@ -62,7 +62,7 @@ export interface ShenShaCardView {
 }
 
 interface CoverageLike { id: string; name: string; status: string }
-type CardItem = Omit<BaziShenShaItem, 'source'> & { source?: BaziShenShaItem['source'] };
+type CardItem = Omit<BaziShenShaItem, 'source'> & { source?: BaziShenShaItem['source']; supplementaryOnly?: boolean; supplementaryEvidence?: { version: string; sourceUrl: string; rule: string }[] };
 interface SpecialStarsLike { byPillar?: Partial<Record<ShenShaCardPillar, CardItem[]>>; coverage?: CoverageLike[]; raw?: unknown; unavailableRules?: { id: string; name: string; status: 'BLOCKED_SOURCE'; reason: string }[] }
 
 const DONE = new Set(['MATCHED', 'NOT_MATCHED']);
@@ -77,11 +77,11 @@ export function buildShenShaCardView(stars: SpecialStarsLike | undefined, coreRe
 
   const columns = CARD_ORDER.map((key): ShenShaCardColumn => {
     const hits = coreReady ? stars!.byPillar![key]!.map(hit => ({
-      id: hit.id, name: hit.name, rule: hit.rule,
-      sourceLabel: hit.id === 'xueren' ? '血刃現代參考取法（各命中版本見推導，非古籍核定）' : hit.source ? `${hit.source.title}，${/^\d/.test(hit.source.printedPage) ? `印頁${hit.source.printedPage}` : hit.source.printedPage}` : '太極紫微易經派取法（原典頁碼待補）',
-      reference: !hit.source,
-      tone: toneOf(hit.id),
-      anchor: hit.id === 'xueren' ? '' : shenShaItemAnchor(key, hit.id),
+      displayOnlyName: Boolean(hit.supplementaryOnly), id: hit.id, name: hit.name, rule: hit.supplementaryEvidence ? (hit.supplementaryOnly ? hit.supplementaryEvidence.map(item=>item.rule) : [hit.rule,...hit.supplementaryEvidence.map(item => item.rule)]).join('；') : hit.rule,
+      sourceLabel: hit.supplementaryOnly ? (hit.id === 'tiantu' ? '三命通會卷三印44起例；未冒稱全面核定' : 'Starcrawler官方公開現代參考（非古籍核定；版本及連結見推導）') : hit.id === 'xueren' ? '血刃現代參考取法（各命中版本見推導，非古籍核定）' : hit.source ? `${hit.source.title}，${/^\d/.test(hit.source.printedPage) ? `印頁${hit.source.printedPage}` : hit.source.printedPage}${hit.supplementaryEvidence?.length ? '；另有現代參考命中，見推導' : ''}` : '太極紫微易經派取法（原典頁碼待補）',
+      reference: !hit.source || Boolean(hit.supplementaryEvidence?.length),
+      tone: hit.supplementaryOnly ? null : toneOf(hit.id),
+      anchor: hit.id === 'xueren' || hit.supplementaryOnly ? '' : shenShaItemAnchor(key, hit.id),
     })) : [];
     const pendingNames = coreReady ? pendingFor(key) : [];
     const state = hits.length ? 'HIT' : !coreReady || pendingNames.length ? 'PENDING' : 'NONE';

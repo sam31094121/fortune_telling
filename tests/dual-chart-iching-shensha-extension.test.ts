@@ -44,7 +44,7 @@ assert.equal(scoped.rules.tianyi.outputStatus,'READY');
 assert.equal(scoped.rules.wenchang.outputStatus,'READY');
 // No gender supplied: 元辰 is withheld as BLOCKED_DATA, every other paper-chart item still appears.
 assert.deepEqual(scoped.byPillar.hour.map(s=>s.name),['龍德','六厄','羊刃','桃花','外桃花']);
-assert.deepEqual(scoped.byPillar.year.map(s=>s.name),['天德合','驛馬','隔角']);
+assert.deepEqual(scoped.byPillar.year.map(s=>s.name),['天德合','驛馬','隔角','太極貴人']); // 庚日查寅
 assert.equal(scoped.coverage.find(s=>s.id==='taohua')?.status,'MATCHED');
 assert.equal(scoped.coverage.some(s=>!['MATCHED','NOT_MATCHED','BLOCKED_DATA'].includes(s.status)),false,'adopted scope contains no reference-only gaps');
 assert.equal(scoped.coverage.find(s=>s.id==='yuanchen')?.status,'BLOCKED_DATA','missing gender is not a miss');
@@ -424,7 +424,12 @@ assert.deepEqual(actual.core.pillars,base.pillars,'extension cannot change the f
 assert.deepEqual(actual.core.shenSha,actual.bazi.professionalChart.shenSha);
 // Golden: owner's paper chart 1974-06-28 18:00 male (甲寅／庚午／庚子／乙酉), 17 items pillar by pillar.
 const paper={ year:['天德合','驛馬','隔角'], month:['金匱','五鬼','沐浴','日破'], day:['天狗','災煞','月破','將星'], hour:['龍德','六厄','元辰','羊刃','桃花','外桃花'] };
-for (const key of ['year','month','day','hour'] as const) assert.deepEqual(actual.specialStars.byPillar[key].map(s=>s.name),paper[key],`paper chart ${key}`);
+for (const key of ['year','month','day','hour'] as const) {
+  assert.deepEqual(actual.specialStars.byPillar[key].filter(s=>!s.supplementaryOnly).map(s=>s.name),paper[key],`unchanged original paper chart ${key}`);
+  // Independent added method: 庚日查午，1974月柱午；其餘寅子酉皆非午。
+  const additions={year:['太極貴人'],month:['福星貴人','囚獄'],day:['囚獄'],hour:[]}; // 庚查寅/午，年寅查子、日子查午
+  assert.deepEqual(actual.specialStars.byPillar[key].filter(s=>s.supplementaryOnly).map(s=>s.name),additions[key],`supplementary reference ${key}`);
+}
 assert.equal(actual.specialStars.card.state,'received');
 assert.ok(actual.specialStars.coverage.every(s=>['MATCHED','NOT_MATCHED'].includes(s.status)),'every rule evaluated for the paper chart');
 // 《神煞易經》第④層：同一張盤起卦，每一個命中的神煞都逐項延伸，順序固定 八字→紫微→特星神煞→易經。
@@ -464,7 +469,7 @@ if(ic.state==='READY'){
   // 導師解盤：每一個神煞都有本派話術（本意→意境→柱位→落地），不嚇人、不下定論。
   for (const [id,name] of DUAL_SHENSHA_RULES) {
     const t=SHENSHA_TEACHER_READINGS[id];
-    if (['xueren', 'fude', 'fuyin'].includes(id)) { assert.equal(t, undefined, 'Reference-only bloodblade has no invented teacher reading'); continue; }
+    if (['xueren', 'fude', 'fuyin', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu'].includes(id)) { assert.equal(t, undefined, 'Reference-only bloodblade has no invented teacher reading'); continue; }
     assert.ok(t&&t.essence&&t.imagery&&t.action&&t.theme,`${name} has a complete teacher reading`);
     assert.ok(!Object.values(t).join('').match(/必定|一定會|註定|大凶|血光|死/),`${name} reading avoids fatalistic words`);
   }
@@ -592,7 +597,7 @@ if(ic.state==='READY'){
   assert.ok(onionClaim,'onion psychology is registered');
   for (const [id,name] of DUAL_SHENSHA_RULES) {
     const entry=SHENSHA_ONION[id];
-    if (['xueren', 'fude', 'fuyin'].includes(id)) { assert.equal(entry, undefined, 'Reference-only bloodblade has no invented onion reading'); continue; }
+    if (['xueren', 'fude', 'fuyin', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu'].includes(id)) { assert.equal(entry, undefined, 'Reference-only bloodblade has no invented onion reading'); continue; }
     assert.ok(entry&&entry.shell&&entry.heart&&entry.gift,`${name} has shell, heart and gift`);
     assert.ok(!Object.values(entry).map(v=>typeof v==='string'?v:JSON.stringify(v)).join('').match(/症|疾患|障礙|診斷|病/),`${name} onion never diagnoses`);
     if (entry.term) {

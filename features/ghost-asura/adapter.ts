@@ -107,7 +107,15 @@ export function adaptVerifiedShenSha(
   };
 
   const coverage = Array.isArray(stars.coverage)
-    ? stars.coverage.filter(row => !ASURA_SOURCE_CONTRACT.lookupOnlyIds.includes(row?.id as string))
+    ? stars.coverage.filter(row => !ASURA_SOURCE_CONTRACT.lookupOnlyIds.includes(row?.id as string)).map(row => {
+      // The new natal-only method has no approved teacher interpretation. Preserve
+      // existing HuaGai interpretation evidence without turning a new lookup into a reading.
+      if (!row || row.id !== 'huagai' || !Array.isArray(row.matchedPillars) || !Array.isArray(stars.raw)) return row;
+      const excluded = stars.raw.filter(hit=>hit.id==='huagai' && hit.supplementaryOnly)
+        .map(hit=>hit.evidence.split(' ')[0].toLowerCase());
+      const matchedPillars=row.matchedPillars.filter(key=>!excluded.includes(key));
+      return {...row,matchedPillars,status:row.status==='MATCHED' && !matchedPillars.length?'NOT_MATCHED':row.status};
+    })
     : stars.coverage;
   if (!Array.isArray(coverage) || coverage.some(row => !row ||
       typeof row.id !== 'string' || !row.id.trim() ||

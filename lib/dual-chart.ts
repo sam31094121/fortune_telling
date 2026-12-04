@@ -84,7 +84,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   const iching = runIChingLayer({ input: baziInput, core: bazi, bazi: baziLayer, ziwei: ziweiLayer });
   // 血刃僅獲准參考查表，尚無核定話術；不讓通用敘事／數量推論替它補解讀。
   const interpretationCard = { ...shenSha.card, columns: shenSha.card.columns.map(column => ({
-    ...column, hits: column.hits.filter(hit => !['xueren', 'fude', 'fuyin'].includes(hit.id)),
+    ...column, hits: column.hits.filter(hit => !['xueren', 'fude', 'fuyin', 'fuxing'].includes(hit.id) && !shenSha.byPillar[column.pillar].find(raw => raw.id === hit.id)?.supplementaryOnly),
   })) };
   const ichingView = buildShenShaIChing({ pillars: baziPillars, pillarCheckPassed: mismatches.length === 0, card: interpretationCard, iching });
   // 鬼魅老師（茅山道士話術分身）：同一張盤、同一個卦，後端另組一套說法。
@@ -101,6 +101,16 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   // Reuse the existing backend extension over the verified pillars; the UI only renders its results.
   // 參考取法項目沒有原典頁碼（source 省略）；所有讀取 source 的畫面都先判斷是否存在。
   const dualShenSha = specialStars.raw as BaziShenShaItem[];
+  const patternMethod = baziSkill.supplementaryNatalReferences20261204.yangrenPattern;
+  const patternTarget = (patternMethod.table as Record<string, string>)[bazi.dayMaster.stem];
+  const supplementaryPatternReady = professional.professionalChart.traditionalInterpretationGate.coreReady && mismatches.length === 0;
+  const supplementaryPattern = {
+    version: patternMethod.version, sourceStatus: patternMethod.status, sourceUrl: patternMethod.url,
+    label: patternMethod.label, text: supplementaryPatternReady && patternTarget === bazi.pillars.month.earthlyBranch ? patternMethod.title : null,
+    status: !supplementaryPatternReady ? 'BLOCKED_CORE' : patternTarget === bazi.pillars.month.earthlyBranch ? 'MATCHED' : 'NOT_MATCHED',
+    dayStem: bazi.dayMaster.stem, monthBranch: bazi.pillars.month.earthlyBranch,
+    scope: patternMethod.scope, exclusions: patternMethod.exclusions,
+  };
   const mingGongResolution = buildZhongQiMingGong(bazi, hourBranchIndex !== undefined);
   const dualCore = { ...bazi, shenSha: dualShenSha, mingGong: mingGongResolution.text, mingGongResolution };
   const dualProfessionalChart = { ...professional.professionalChart, shenSha: dualShenSha, mingGong: mingGongResolution.text, lifePalace: mingGongResolution.text,
@@ -132,6 +142,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   };
 
   return {
+    supplementaryPattern,
     bazi: { input: professional.input, professionalChart: dualProfessionalChart, luckCycles: professional.luckCycles },
     pillarLifeStages: baziSkill.pillarLifeStageDisplay,
     baziSourceGuide: { ...baziSkill.customerSourceGuide, sections: baziSkill.customerSourceGuide.sections.map(section => section.title === '血刃與月空' ? { ...section, text: `${section.text}${bloodbladeCalculation}${bloodbladeAdditional}`, links: [...section.links, {label:baziSkill.bloodbladeYearDayReference.title,url:baziSkill.bloodbladeYearDayReference.url}] } : section), versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}；血刃：XUEREN_MULTI_REFERENCE_20261203_V2` },

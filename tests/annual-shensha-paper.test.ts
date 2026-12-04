@@ -4,6 +4,89 @@ import { calculateDualChart } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
 import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../lib/dual-chart-iching-shensha';
 
+
+// 三命通會卷三印44／PDF186：日支查時支，明文排除子午互見。
+{
+ const s=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+ const targets:Record<string,string>={丑:'亥',寅:'戌',卯:'酉',辰:'申',巳:'未',未:'巳',申:'辰',酉:'卯',戌:'寅',亥:'丑'};
+ for(const d of '子丑寅卯辰巳午未申酉戌亥') for(const h of '子丑寅卯辰巳午未申酉戌亥') {
+  const c=structuredClone(s.core);c.shenSha=[];c.pillars.day.earthlyBranch=d as typeof c.pillars.day.earthlyBranch;assert(c.pillars.hour!=='UNKNOWN');c.pillars.hour.earthlyBranch=h as typeof c.pillars.hour.earthlyBranch;
+  const r=buildDualChartShenSha(c,s.bazi.professionalChart.traditionalInterpretationGate!,'female');
+  assert.deepEqual(r.supplementaryMethods.find(x=>x.id==='tiantu')!.matchedPillars,targets[d]===h?['hour']:[]);
+  for(const k of ['year','month','day'] as const)assert(!r.byPillar[k].some(x=>x.id==='tiantu'),'never attach day/hour relation to other columns');
+ }
+ const c=structuredClone(s.core);c.shenSha=[];c.pillars.hour='UNKNOWN';
+ const r=buildDualChartShenSha(c,s.bazi.professionalChart.traditionalInterpretationGate!,'female');
+ assert.equal(r.coverage.find(x=>x.id==='tiantu')!.status,'BLOCKED_DATA');assert(!r.raw.some(x=>x.id==='tiantu'));
+ console.log('Tiantu original-scan 144 day/hour pairs + unknown time passed');
+}
+
+// 2026-12-04 independent official condition tables: all anchors × branches × columns.
+{
+  const sample=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+  const anchors={huagai:{寅:['戌'],卯:['未'],辰:['辰'],巳:['丑'],午:['戌'],未:['未'],申:['辰'],酉:['丑'],戌:['戌'],亥:['未'],子:['辰'],丑:['丑']},fuxing:{甲:['寅'],乙:['丑','亥'],丙:['子','戌'],丁:['酉'],戊:['申'],己:['未'],庚:['午'],辛:['巳'],壬:['辰'],癸:['卯']}};
+  const keys=['year','month','day','hour'] as const;
+  let cases=0;
+  for(const id of ['huagai','fuxing'] as const) for(const [anchor,targets] of Object.entries(anchors[id])) for(const branch of '子丑寅卯辰巳午未申酉戌亥') for(const key of keys) {
+    const core=structuredClone(sample.core); core.shenSha=[];
+    if(id==='huagai') core.pillars.month.earthlyBranch=anchor as typeof core.pillars.month.earthlyBranch;
+    else core.dayMaster.stem=anchor as typeof core.dayMaster.stem;
+    const p=core.pillars[key]; assert(p!=='UNKNOWN'); p.earthlyBranch=branch as typeof p.earthlyBranch;
+    // Mutating the month target also changes the month anchor; calculate independent expectation accordingly.
+    const actualAnchor=id==='huagai'?core.pillars.month.earthlyBranch:anchor;
+    const expected=(anchors[id] as Record<string,string[]>)[actualAnchor].includes(branch);
+    const before=JSON.stringify(core);
+    const result=buildDualChartShenSha(core,sample.bazi.professionalChart.traditionalInterpretationGate!,'female');
+    assert.equal(result.supplementaryMethods.find(m=>m.id===id)!.matchedPillars.includes(key),expected,`${id}/${actualAnchor}/${key}/${branch}`);
+    assert.equal(JSON.stringify(core),before,'shared core unchanged');
+    assert.equal(result.byPillar[key].filter(h=>h.id===id).length,expected?1:0,'no duplicate same-column hit'); cases++;
+  }
+  assert.deepEqual(sample.specialStars.supplementaryMethods.filter(m=>['huagai','fuxing'].includes(m.id)).map(m=>[m.id,m.matchedPillars]),[['huagai',['day']],['fuxing',['day','year']]]);
+  assert.equal(sample.bazi.professionalChart.structurePattern.primaryPattern,'劫財格','primary classification preserved');
+  assert.equal(sample.supplementaryPattern.text,'陽刃格（月令條件）');
+  assert.equal(sample.supplementaryPattern.status,'MATCHED');
+  assert.equal(sample.supplementaryPattern.sourceStatus,'PENDING_POOL');
+  for(const [birthDate,birthTime,gender] of [['1974-06-28','18:00','male'],['1987-08-12','08:00','female']]) {
+    const other=calculateDualChart({birthDate,birthTime,gender,calendarType:'solar',timezone:'Asia/Taipei'});
+    assert.equal(other.supplementaryPattern.status,'NOT_MATCHED','庚午月、癸申月不是五陽日干刃月');
+    assert.equal(other.supplementaryPattern.text,null);
+  }
+  for(const column of sample.specialStars.card.columns) for(const hit of column.hits.filter(h=>h.id==='fuxing'||(h.id==='huagai'&&column.pillar==='day'))) {
+    assert.equal(hit.reference,true,'source status retained in backend'); assert.equal(hit.displayOnlyName,true,'new customer hit shows name only'); assert.equal(hit.anchor,''); assert.equal(hit.tone,null);
+  }
+  const unknown=structuredClone(sample.core); unknown.pillars.hour='UNKNOWN'; unknown.shenSha=unknown.shenSha.filter(h=>!h.evidence.startsWith('HOUR '));
+  const partial=buildDualChartShenSha(unknown,sample.bazi.professionalChart.traditionalInterpretationGate!,'female');
+  assert(partial.supplementaryMethods.every(m=>m.status==='PARTIAL'&&m.unknownPillars.includes('hour')));
+  assert.equal(partial.byPillar.hour.length,0);
+  const blocked=buildDualChartShenSha(sample.core,sample.bazi.professionalChart.traditionalInterpretationGate!,'female',{passed:false,mismatches:['test']});
+  assert(blocked.supplementaryMethods.every(m=>m.status==='BLOCKED_CORE'&&m.matchedPillars.length===0));
+  const legacy=buildDualChartShenSha(sample.core,sample.bazi.professionalChart.traditionalInterpretationGate!,'female',undefined,false);
+  assert.equal(legacy.supplementaryMethods.length,0,'annual caller disables natal-only methods');
+  for(const key of keys) assert.deepEqual(sample.specialStars.byPillar[key].filter(h=>!h.supplementaryOnly).map(h=>[h.id,h.ruleVersion]),legacy.byPillar[key].map(h=>[h.id,h.ruleVersion]),'existing hits retained');
+  console.log(`supplementary natal methods: ${cases} anchor/branch/column checks + actual 1972, unknown, blocked, original preservation passed`);
+}
+
+// Independent transcription of the four additional official condition tables.
+{
+  const sample=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+  const tables={taijiGuiren:{甲:'子午',乙:'子午',丙:'卯酉',丁:'卯酉',戊:'丑辰未戌',己:'丑辰未戌',庚:'寅亥',辛:'寅亥',壬:'巳申',癸:'巳申'},tianguan:{甲:'未',乙:'辰',丙:'巳',丁:'酉',戊:'戌',己:'卯',庚:'亥',辛:'申',壬:'寅',癸:'午'},jiedu:{甲:'巳',乙:'未',丙:'巳',丁:'未',戊:'巳',己:'未',庚:'亥',辛:'丑',壬:'亥',癸:'丑'},qiuyu:{子:'午',丑:'卯',寅:'子',卯:'酉',辰:'午',巳:'卯',午:'子',未:'酉',申:'午',酉:'卯',戌:'子',亥:'酉'}};
+  const keys=['year','month','day','hour'] as const;let count=0;
+  for(const id of ['taijiGuiren','tianguan','jiedu','qiuyu'] as const) for(const anchor of Object.keys(tables[id])) for(const branch of '子丑寅卯辰巳午未申酉戌亥') for(const key of keys) {
+    const core=structuredClone(sample.core);core.shenSha=[];
+    if(id==='qiuyu') {core.pillars.year.earthlyBranch=anchor as typeof core.pillars.year.earthlyBranch;core.pillars.day.earthlyBranch=anchor as typeof core.pillars.day.earthlyBranch;} else core.dayMaster.stem=anchor as typeof core.dayMaster.stem;
+    const p=core.pillars[key];assert(p!=='UNKNOWN');p.earthlyBranch=branch as typeof p.earthlyBranch;
+    const table=tables[id] as Record<string,string>;
+    const targets=id==='qiuyu'?table[core.pillars.year.earthlyBranch]+table[core.pillars.day.earthlyBranch]:table[anchor];
+    const result=buildDualChartShenSha(core,sample.bazi.professionalChart.traditionalInterpretationGate!,'female');
+    const hits=result.byPillar[key].filter(h=>h.id===id);
+    assert.equal(hits.length,targets.includes(branch)?1:0,`${id}/${anchor}/${key}/${branch}`);
+    if(hits.length) {assert(hits[0].supplementaryOnly);assert(hits[0].supplementaryEvidence?.every(e=>e.sourceUrl.startsWith('https://suimei.starcrawler.net/word/')));}
+    count++;
+  }
+  assert.deepEqual(sample.specialStars.supplementaryMethods.filter(m=>m.id==='qiuyu').map(m=>[m.anchorKey,m.matchedPillars]),[['year',['month']],['day',['year']]]);
+  console.log(`additional official catalog tables: ${count} checks passed`);
+}
+
 // 問真指定參考表的獨立抄表期望；合成四柱只測查表契約，不冒充真實出生排盤。
 {
   const sample = calculateDualChart({birthDate:'1987-08-12',birthTime:'08:00',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});

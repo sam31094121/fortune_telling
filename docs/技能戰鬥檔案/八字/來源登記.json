@@ -1,4 +1,19 @@
 {
+  "supplementaryNatalReferences20261204": {
+    "status": "PENDING_POOL",
+    "authority": "2026-12-04 業主限定授權有完整公開公式的補充取法；現代參考不升為古籍VERIFIED。",
+    "skillPath": "八字.json#supplementaryNatalReferences20261204",
+    "boundedChapterInventory": {"status":"CHAPTER_INVENTORY_COMPLETE_RULESET_PARTIAL","scope":"三命通會卷三公開轉錄23節及總論子條讀至卷末；完整映射見shensha-rule-integrity/references/特星神煞擴充.md。局部掃描對讀，非全卷逐字校勘。","url":"https://zh.wikisource.org/wiki/三命通會/卷三","existingFamilies":["十干祿","金輿","驛馬","天乙","三奇","天月德","學堂","劫煞亡神","羊刃","空亡","元辰","災煞","六厄","孤辰寡宿","十惡大敗"],"referenceSupplement":["太極貴人：本輪先依獨立現代官方完整表，不聲稱此卷原文核定"],"notYetAdopted":{"詞館":"須核納音取主與目標完整干支，不能只比地支。","正印":"此節納音印不是十神正印；需獨立命名與完整定位。","德秀":"須核德/秀多干成立的組合條件及落柱，不任取一干算成。","暗金的煞":"與破碎等同名異表先比對原掃描，不疊成一個新表。","勾絞":"須核男女陰陽起算及原文排除條件、落柱範圍。","天羅地網":"原文分性別、納音與互見；不能只見戌亥辰巳就成立。","總論諸神煞":"含複合條件與事件斷語，子條目已逐項列採用/未足；天屠原頁起例已接，其他精確缺口見擴充紀錄，不生成事件預言。"},"limits":"目錄覆蓋不等於算法全部驗證。現代官方條件表與古籍候選分開，既有公式不替換。"},
+    "implementation": "lib/dual-chart-iching-shensha.ts#supplementaryMethods",
+    "sources": [
+      {"id":"S-STARCRAWLER-HUAGAI-MONTH-20261204","url":"https://suimei.starcrawler.net/word/kagai.php","location":"華蓋となる条件，十二月支查各柱地支","version":"STARCRAWLER_HUAGAI_MONTH_20261204_V1","verifiedClaim":"官方頁完整列十二支表，明確月支取主，各柱均查","limits":"只採客觀查表，不採網站人生斷語；與原袁本日支法分開保留"},
+      {"id":"S-STARCRAWLER-FUXING-DAY-20261204","url":"https://suimei.starcrawler.net/word/hukuseikijin.php","location":"福星貴人となる条件，十日干查各柱地支","version":"STARCRAWLER_FUXING_DAY_20261204_V1","verifiedClaim":"官方頁十干完整表；乙、丙各有兩個目標","limits":"空亡影響作用描述不等於取消查表命中；不提供未核定老師話術"}
+    ],
+    "ancientTiantu": {"id":"SANMING_NLC_V3_P44_DAY_HOUR_20261204_V1","url":"https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf?page=186#file","location":"三命通會卷三印44，PDF186","review":"本輪目視原掃描並對讀卷三總論諸神煞，十組日支/時支與兩個排除條件完整；未虛填雙人簽核，保持PENDING_POOL","scope":"卷三印44／PDF186原掃描與公開轉錄對讀：只日支查時支；子日午時、午日子時排除。未知時辰為資料不足。只輸出古名匹配，不採疾病、事故或刑罰斷語；不擴年/月柱。"},
+    "additionalOfficialSources": [{"id":"S-STARCRAWLER_TAIJI_DAY_20261204_V1","url":"https://suimei.starcrawler.net/word/taikyokukijin.php","location":"官方頁「となる条件」完整查表","version":"STARCRAWLER_TAIJI_DAY_20261204_V1","verifiedClaim":"官方條件表日干查四柱；年柱重視度及空亡屬作用論，本次不生成解讀。","limits":"現代參考PENDING_POOL；非古籍核定、不採事件斷語；未知柱不代填。"},{"id":"S-STARCRAWLER_TIANGUAN_DAY_20261204_V1","url":"https://suimei.starcrawler.net/word/tenkankijin.php","location":"官方頁「となる条件」完整查表","version":"STARCRAWLER_TIANGUAN_DAY_20261204_V1","verifiedClaim":"官方條件表日干查各柱地支；不採職業或人生斷語。","limits":"現代參考PENDING_POOL；非古籍核定、不採事件斷語；未知柱不代填。"},{"id":"S-STARCRAWLER_JIEDU_DAY_20261204_V1","url":"https://suimei.starcrawler.net/word/setsudokijin.php","location":"官方頁「となる条件」完整查表","version":"STARCRAWLER_JIEDU_DAY_20261204_V1","verifiedClaim":"官方條件表日干查各柱地支；不採人格推斷。","limits":"現代參考PENDING_POOL；非古籍核定、不採事件斷語；未知柱不代填。"},{"id":"S-STARCRAWLER_QIUYU_YEAR_DAY_20261204_V1","url":"https://suimei.starcrawler.net/word/syuugoku.php","location":"官方頁「となる条件」完整查表","version":"STARCRAWLER_QIUYU_YEAR_DAY_20261204_V1","verifiedClaim":"官方分列年支及日支表，各自查各柱；保留兩路命中，同柱只顯一次。不推斷犯罪、事故或事件。","limits":"現代參考PENDING_POOL；非古籍核定、不採事件斷語；未知柱不代填。"}],
+    "yangrenPattern": {"id":"S-ZIPING-YANGREN-MONTH-TRANSCRIPTION-20261204","url":"https://www.ncc.com.tw/fate/paleo/bg/bg_035.htm","location":"第四十三論陽刃，沈孝瞻原著及徐樂吾評注公開轉錄","version":"ZIPING_YANGREN_MONTH_CONDITION_20261204_V1","adoptedClaim":"五陽日干與月令刃位的基礎條件；甲卯、丙午、戊午、庚酉、壬子","notClaimed":"不以此判格局成敗化格；不取代現行主格局，不改旺衰或喜忌。原掃描逐字核對未完成，保持參考狀態。"},
+    "pending": {"muku":"紙本墓庫取主及落柱規則未知。已查sityuu.com/hosi15/的財五行墓庫法，其丙丁查丑而非紙本丙日戌；不得混成同法或由紙本反推。該頁未提供可核原書版頁，尚不足採為此案獨立墓庫規則。","yangrenPattern":"已接月令基礎條件；成格、破格、戊午化刃為印等全盤判定未接，不稱完整子平格局引擎。"}
+  },
   "bloodbladeTeacherSourceAudit": {
     "id": "AUDIT-XUEREN-TEACHER-20261203",
     "status": "PENDING_POOL",

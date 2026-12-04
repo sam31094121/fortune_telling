@@ -63,20 +63,20 @@ execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), 'lib/dual
   '--resolveJsonModule', '--esModuleInterop', '--types', 'node', '--skipLibCheck'], { stdio: 'pipe', windowsHide: true });
 const { calculateDualChart } = require(path.join(compiled, 'lib/dual-chart.js'));
 const { ShenShaStatusText } = load('app/dual-chart/BaziChart.tsx');
-for (const [birthDate, birthTime, gender, count] of [['1965-07-23','10:00','male',18], ['1987-08-12','08:00','female',20]]) {
+for (const [birthDate, birthTime, gender, count] of [['1965-07-23','10:00','male',22], ['1987-08-12','08:00','female',25]]) {
   const chart = calculateDualChart({birthDate,birthTime,gender,calendarType:'solar',timezone:'Asia/Taipei'});
   // Delivery contract, not source certification: preserve the 7c40b69 platform
   // references separately from the independently sourced bloodblade addition.
   const expectedByPillar = birthDate === '1965-07-23' ? {
-    year: ['lushen','wangshen','liuxia','xueren'],
-    month: ['tianyi','jinyu','sangmen','panan'],
+    year: ['lushen','wangshen','liuxia','xueren','jiedu'], // 戊查巳
+    month: ['tianyi','jinyu','sangmen','panan','huagai','taijiGuiren'], // 月未查未；戊查四庫
     day: ['xuetang','jiesha','yinyangChacuo','pima','fude'],
-    hour: ['lushen','wangshen','liuxia','xueren','fuyin'],
+    hour: ['lushen','wangshen','liuxia','xueren','fuyin','jiedu'],
   } : {
-    year: ['tianyi','wenchang','xuetang','tianchu','yuedehe'],
-    month: ['tiandehe','hongyan','jiesha','guoyin','wangshen'],
-    day: ['tiande','yima','tianyi','guchen','yinyangChacuo','sangmen','rigui','xueren'],
-    hour: ['yuekong','xueren'],
+    year: ['tianyi','wenchang','xuetang','tianchu','yuedehe','fuxing','qiuyu'], // 癸日查卯；日巳查卯
+    month: ['tiandehe','hongyan','jiesha','guoyin','wangshen','taijiGuiren'], // 癸查巳申
+    day: ['tiande','yima','tianyi','guchen','yinyangChacuo','sangmen','rigui','xueren','taijiGuiren'],
+    hour: ['yuekong','xueren','huagai'], // 月申查辰
   };
   for (const key of originalOrder) {
     assert.deepEqual(chart.specialStars.byPillar[key].map(h=>h.id).sort(), expectedByPillar[key].slice().sort(), `${key}: no missing, extra or duplicated rule`);

@@ -306,7 +306,7 @@ function openShenShaItemCard(anchor: string) {
 /** Independent card. The pillar grid is always visible; the three teacher readings fold. Every word comes from the backend. */
 function ShenShaPillarCard({ column: col, showHeading = true }: { column: DualChartResult['specialStars']['card']['columns'][number]; showHeading?: boolean }) {
   return <div data-shensha-column={col.pillar} data-shensha-column-state={col.state}>{showHeading && <h4>{col.label}</h4>}
-    {col.hits.length > 0 && <ul aria-label={`${col.label}神煞`}>{col.hits.map(hit => <li key={`${hit.id}:${hit.name}`} data-shensha-result={hit.id} data-shensha-method={hit.reference ? 'reference' : 'source'} data-shensha-tone={hit.tone ?? undefined} aria-label={hit.tone ? `${hit.name}（${hit.tone}）` : undefined} title={`${hit.name}${hit.tone ? `（${hit.tone}）` : ''}｜${hit.rule}｜${hit.sourceLabel}`}>{hit.anchor ? <a href={`#${hit.anchor}`} onClick={event => { if (openShenShaItemCard(hit.anchor)) event.preventDefault(); }}>{hit.name}</a> : hit.name}</li>)}</ul>}
+    {col.hits.length > 0 && <ul aria-label={`${col.label}神煞`}>{col.hits.map(hit => <li key={`${hit.id}:${hit.name}`} data-shensha-result={hit.id} data-shensha-method={hit.displayOnlyName ? 'supplement' : hit.reference ? 'reference' : 'source'} data-shensha-tone={hit.tone ?? undefined} aria-label={hit.tone ? `${hit.name}（${hit.tone}）` : undefined} title={hit.displayOnlyName ? hit.name : `${hit.name}${hit.tone ? `（${hit.tone}）` : ''}｜${hit.rule}｜${hit.sourceLabel}`}>{hit.anchor ? <a href={`#${hit.anchor}`} onClick={event => { if (openShenShaItemCard(hit.anchor)) event.preventDefault(); }}>{hit.name}</a> : hit.name}</li>)}</ul>}
     {col.emptyText && <span className={styles.shenshaEmpty} aria-label={col.state === 'PENDING' ? `結果尚未完整：${col.pendingNames.join('、')}` : '本次未命中本站既有規則'}>{col.emptyText}</span>}
     {col.note && <small className={styles.shenshaPillarNote}>{col.note}</small>}
   </div>;
@@ -455,7 +455,7 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
     <div className={styles.baziColumns}>
       <aside className={styles.baziSidebar}>
         <ElementRing percentages={pc.elementStatistics.percentages} monochrome={monochrome} hideCircle />
-        <BaziElementReading chart={pc} core={core} tianYun={result.tianYun} zodiac={result.zodiac} />
+        <BaziElementReading chart={pc} core={core} tianYun={result.tianYun} zodiac={result.zodiac} supplementaryPattern={result.supplementaryPattern} />
         <h3 className={styles.subheading}>流年 · {annual[0].year}–{annual.at(-1)?.year}</h3>
         {[0, 5, 10].map(start => <table key={start} className={styles.annualGrid} aria-label={`流年 ${annual[start].year} 年起`}><tbody>
           <tr>{annual.slice(start, start + 5).reverse().map(a => <th key={a.year}>{a.year}<small>{a.age}虛歲</small></th>)}</tr>

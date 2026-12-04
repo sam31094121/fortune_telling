@@ -2,7 +2,7 @@ import type { DualChartResult } from '@/lib/dual-chart';
 import styles from './dual-chart.module.css';
 
 /** Owner-authorized local-method reference display; source status and shared gates stay unchanged. */
-export default function BaziElementReading({ chart, core, tianYun, zodiac }: { chart: DualChartResult['bazi']['professionalChart']; core: DualChartResult['core']; tianYun?: DualChartResult['tianYun']; zodiac?: string }) {
+export default function BaziElementReading({ chart, core, tianYun, zodiac, supplementaryPattern }: { chart: DualChartResult['bazi']['professionalChart']; core: DualChartResult['core']; tianYun?: DualChartResult['tianYun']; zodiac?: string; supplementaryPattern?: DualChartResult['supplementaryPattern'] }) {
   const ready = chart.traditionalInterpretationGate?.coreReady === true;
   const value = (input: unknown) => ready && typeof input === 'string' && input.trim() && !['UNKNOWN', 'NOT_CALCULATED'].includes(input)
     ? input : '';
@@ -13,6 +13,7 @@ export default function BaziElementReading({ chart, core, tianYun, zodiac }: { c
       ['喜用神', [value(chart.gods?.joyGod), value(chart.gods?.usefulGod)].filter(Boolean).join('、')],
       ['忌神', value(chart.gods?.avoidGod)],
       ['格局', value(chart.structurePattern?.primaryPattern)],
+      [supplementaryPattern?.label ?? '補充判格', ready && supplementaryPattern?.status === 'MATCHED' ? supplementaryPattern.text ?? '' : ''],
       ['天運五行', ready && tianYun?.element && ['金', '木', '水', '火', '土'].includes(tianYun.element) ? tianYun.element : ''],
       ['星座', ready ? zodiac ?? '' : ''],
       ['命宮', core.mingGong], ['身宮', core.shenGong],
