@@ -36,7 +36,7 @@
   "sourceOfTruth": "docs/技能戰鬥檔案/紫微斗數/紫微斗數.json",
   "wordingDoc": "docs/技能戰鬥檔案/紫微斗數/話術強化.md",
   "newbieDoc": "docs/技能戰鬥檔案/紫微斗數/新人檔案.md",
-  "sourceGovernance": "docs/技能戰鬥檔案/易經/來源治理.md",
+  "sourceGovernance": "docs/技能戰鬥檔案/易經/易經技能檔.md",
   "sourceRegistry": "docs/技能戰鬥檔案/紫微斗數/來源登記.json",
   "sourceGate": "lib/iching-source-gate.ts",
   "layerOrder": "八字命盤（lib/bazi/engine.ts）→ 紫微斗數 → 易經卜卦 → 前端只顯示",

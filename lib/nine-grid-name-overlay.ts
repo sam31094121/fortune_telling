@@ -5,7 +5,7 @@
  * 不含主命數、天賦數、八十一靈動數。
  *
  * 來源標記（NINE_GRID_SOURCE_NOTES）：畫面上每個步驟／關鍵數字旁的「來源」小標，點開只顯示這一則。
- * sourceIds 必須在 docs/技能戰鬥檔案/易經/來源登記.json 找得到（tests/nine-grid-name-overlay.test.mjs 檢查）；
+ * sourceIds 必須在 docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之四〉 找得到（tests/nine-grid-name-overlay.test.mjs 檢查）；
  * 沒有出處的步驟 sourceIds 為空、tier 為 'site'，畫面照實標「本站交叉對照（非古法）」。
  */
 import type { NineGridStudy } from './nine-grid-numbers';

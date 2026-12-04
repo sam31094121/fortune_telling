@@ -5,7 +5,7 @@
  * 後端運算、前端只顯示：每一句話、每一條連線、來源說明都在這裡算好，前端只照印。
  *
  * 來源與公信力（業主定案：凡有「易經」兩個字都要有來源）：
- *   - 登記：docs/技能戰鬥檔案/易經/來源登記.json 的 C-NAMEOLOGY-GRIDS
+ *   - 登記：docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之四〉 的 C-NAMEOLOGY-GRIDS
  *   - 狀態：由 lib/iching-source-gate.ts 的 evaluateClaim 算，這裡不手填 VERIFIED
  *   - 資料：data/nameology-81-numbers.json（本站依流派意象的白話改寫，不是古籍原文）
  *
@@ -13,7 +13,7 @@
  * 與河圖「一六水、二七火…」是兩套不同配法，彼此不互為來源（與 nameology-engine 的 elementFromNumber 一致，測試會核對）。
  */
 import { NAMEOLOGY_ARCHIVE, type InputTierId, type Provenance } from './nameology-skill-archive';
-import registryData from '../docs/技能戰鬥檔案/易經/來源登記.json';
+import ichingSkillFile from '../data/iching-skill-file.generated.json';
 import { evaluateClaim, indexSources, type SourceRegistry } from './iching-source-gate';
 import { deriveNameologyTotalBeast } from './nameology-total-beast';
 import { getCard } from './beast-game/registry';
@@ -370,7 +370,7 @@ export function buildGridLinkage(grids: GridInput[]): NameologyGridLinkage {
 }
 
 export function buildGridCredibility(): NameologyGridCredibility {
-  const registry = registryData as unknown as SourceRegistry;
+  const registry = ichingSkillFile.sourceRegistry as unknown as SourceRegistry;
   const claim = registry.claims.find((c) => c.claim_id === 'C-NAMEOLOGY-GRIDS');
   const index = indexSources(registry);
   if (!claim) {

@@ -9,18 +9,18 @@
  * 只有 VERIFIED 才能說「已通過交叉比對」。
  *
  * 前端只能透過 GET /api/credibility 取結果照印，不得匯入本檔（它會把三份登記表打包進網頁）。
- * 規格：docs/技能戰鬥檔案/易經/公信力話術.md；守門：npm run test:credibility-wording
+ * 規格：docs/技能戰鬥檔案/易經/易經技能檔.md〈十三之二〉；守門：npm run test:credibility-wording
  */
 import baziRegistry from '../docs/技能戰鬥檔案/八字/來源登記.json';
 import ziweiRegistry from '../docs/技能戰鬥檔案/紫微斗數/來源登記.json';
-import ichingRegistry from '../docs/技能戰鬥檔案/易經/來源登記.json';
+import ichingSkillFile from '../data/iching-skill-file.generated.json';
 import { evaluateClaim, indexSources, type GateStatus, type SourceRegistry } from './iching-source-gate';
 import { APPROVED_PHRASES, CORE_ORDER, STATUS_WORDING, type CoreName } from './credibility-phrases';
 
 const REGISTRIES: Record<CoreName, SourceRegistry> = {
   八字: baziRegistry as unknown as SourceRegistry,
   紫微斗數: ziweiRegistry as unknown as SourceRegistry,
-  易經: ichingRegistry as unknown as SourceRegistry,
+  易經: ichingSkillFile.sourceRegistry as unknown as SourceRegistry,
 };
 
 export interface ClaimCredibility {

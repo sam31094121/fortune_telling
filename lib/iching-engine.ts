@@ -117,7 +117,7 @@ export function castHexagram(...inputs: Array<string | number | null | undefined
 /**
  * 《梅花易數》卷一「年月日時起例」的取數層。
  * 僅接受已核對的年支序數及月日、時數；不自行決定年界、閏月或占問用途。
- * 原典獨立算例見 docs/技能戰鬥檔案/易經/梅花年月日時原典算例.json。
+ * 原典獨立算例見 docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之二〉。
  * 返回卦象結構，不夾帶尚未核實的現代解讀文字。
  */
 export function calculateMeihuaTimeNumbers(input: {

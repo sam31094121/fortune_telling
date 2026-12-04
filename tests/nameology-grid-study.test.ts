@@ -20,7 +20,8 @@ function check(name: string, fn: () => void) { fn(); passed += 1; console.log(` 
 
 const archiveRaw = JSON.parse(fs.readFileSync('docs/技能戰鬥檔案/姓名學/姓名學.json', 'utf8')) as { numbers: { items: { n: number; keyword: string; reading: string; caution: string }[]; source_ids: string[] } };
 const data = { numbers: archiveRaw.numbers.items, sources: archiveRaw.numbers.source_ids };
-const registry = JSON.parse(fs.readFileSync('docs/技能戰鬥檔案/易經/來源登記.json', 'utf8')) as SourceRegistry;
+// 來源登記已併入易經技能檔〈十四之四〉，直接讀 .md 的機器可讀區塊。
+const registry = JSON.parse(/^```json iching-skill:source-registry\r?\n([\s\S]*?)\r?\n```/m.exec(fs.readFileSync('docs/技能戰鬥檔案/易經/易經技能檔.md', 'utf8'))![1]) as SourceRegistry;
 const FORBIDDEN = ['必定', '註定', '大凶', '血光', '剋夫', '剋妻', '短命', '災難', '兇', '凶', '大吉', '絕症', '橫禍'];
 
 console.log('易經姓名學五格數理守門');

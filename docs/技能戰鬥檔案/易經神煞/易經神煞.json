@@ -6,8 +6,8 @@
   "updatedAt": "2026-09-27",
   "sourceOfTruth": "業主定案 2026-09-27：八字、紫微、神煞、易經有邏輯地融會貫通，叫做《神煞易經》；本站自家一派，以後獨立門派。",
   "newbieDoc": "docs/技能戰鬥檔案/神煞易經/新人檔案.md",
-  "sourceGovernance": "docs/技能戰鬥檔案/易經/來源治理.md",
-  "sourceRegistry": "docs/技能戰鬥檔案/易經/來源登記.json",
+  "sourceGovernance": "docs/技能戰鬥檔案/易經/易經技能檔.md",
+  "sourceRegistry": "docs/技能戰鬥檔案/易經/易經技能檔.md",
   "sourceGate": "lib/iching-source-gate.ts",
   "claims": [
     "C-SHENSHA-ICHING",

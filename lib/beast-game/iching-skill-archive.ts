@@ -1,8 +1,8 @@
 /**
  * 《易經》對手智能讀取層
  *
- * 正式檔：docs/技能戰鬥檔案/易經/易經.json
- * 新人導讀：docs/技能戰鬥檔案/易經/新人檔案.md
+ * 正式檔：docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之一〉（網頁打包讀不了 .md，改讀由技能檔生成的 data/iching-skill-file.generated.json 的 opponentArchive）
+ * 新人導讀：同檔〈十三之一〉
  *
  * 給 interactive.ts 的 chooseAI／暴怒判斷用——只提供政策門檻，不改傷害公式。
  */
@@ -13,7 +13,7 @@ import type { FusionDifficulty } from './fusion';
   網頁打包讀到伺服器模組直接 UnhandledSchemeError，本機 /beast-game 整頁 500。
   匯入 JSON 伺服器與網頁都讀得到，也不必再靠讀檔失敗的後備。
 */
-import archiveJson from '../../docs/技能戰鬥檔案/易經/易經.json';
+import ichingSkillFile from '../../data/iching-skill-file.generated.json';
 
 export type IchingDifficulty = FusionDifficulty;
 
@@ -54,7 +54,9 @@ export interface IchingArchive {
   difficultyDefaults: unknown;
 }
 
-const ARCHIVE_PATH = 'docs/技能戰鬥檔案/易經/易經.json';
+const archiveJson = ichingSkillFile.opponentArchive;
+
+const ARCHIVE_PATH = 'docs/技能戰鬥檔案/易經/易經技能檔.md';
 
 /** 檔案讀不到時的嵌入後備（與正式 JSON 的暴怒門檻對齊）。 */
 const FALLBACK_POLICIES: Record<IchingDifficulty, IchingLevelPolicy> = {

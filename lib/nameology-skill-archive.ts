@@ -4,7 +4,7 @@
  *
  * 正式檔：docs/技能戰鬥檔案/姓名學/姓名學.json
  * 新人導讀：docs/技能戰鬥檔案/姓名學/新人檔案.md
- * 來源登記：docs/技能戰鬥檔案/易經/來源登記.json（C-NAMEOLOGY-GRIDS）；來源閘門：lib/iching-source-gate.ts
+ * 來源登記：docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之四〉（C-NAMEOLOGY-GRIDS）；來源閘門：lib/iching-source-gate.ts
  *
  * 業主定案（2026-10-20）：檔案 → 技能 → 話術 → 後端運算 → 前端美化。
  * 客人讀得到的解說只能來自正式檔，程式不得自己寫；每一句都要標出處層級與來源編號。禁止造假。

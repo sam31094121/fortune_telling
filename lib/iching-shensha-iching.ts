@@ -10,9 +10,9 @@
  * - 神煞的吉凶含義尚無登記來源，一律不寫；只寫可回查的事實（名稱、柱位、推導）。
  * - 公信力句子由來源閘門重算（C-SHENSHA-ICHING），只有 VERIFIED 才能說「已通過交叉比對」。
  *
- * 來源登記：docs/技能戰鬥檔案/易經/來源登記.json 的 C-SHENSHA-ICHING。
+ * 來源登記：docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之四〉 的 C-SHENSHA-ICHING。
  */
-import ichingRegistry from '../docs/技能戰鬥檔案/易經/來源登記.json';
+import ichingSkillFile from '../data/iching-skill-file.generated.json';
 import { evaluateClaim, indexSources, type GateStatus, type SourceRegistry } from './iching-source-gate';
 import { STATUS_WORDING } from './credibility-phrases';
 import type { ThreeCoreIChingLayer } from './three-core-engine';
@@ -157,7 +157,7 @@ export function buildShenShaIChing(params: {
     `易經以同一份生辰起卦，得「${r.hexagramName}」：${r.essence.replace(/[。．.]?$/, '。')}行動建議：${r.advice}`,
   ];
 
-  const registry = ichingRegistry as unknown as SourceRegistry;
+  const registry = ichingSkillFile.sourceRegistry as unknown as SourceRegistry;
   const claim = registry.claims.find(c => c.claim_id === SHENSHA_ICHING_CLAIM);
   const status: GateStatus = claim ? evaluateClaim(claim, indexSources(registry)).status : 'PENDING_POOL';
   return {

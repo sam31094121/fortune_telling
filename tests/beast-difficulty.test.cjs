@@ -232,11 +232,12 @@ check('中等易經勝率約六成（對隨機組陣的基礎玩家），隨機�
 
 /* ── 《易經》檔案＋turns difficulty 接線 ── */
 check('易經正式檔與新人檔存在，且載入層讀得到政策', () => {
-  const archivePath = 'docs/技能戰鬥檔案/易經/易經.json';
-  const newbiePath = 'docs/技能戰鬥檔案/易經/新人檔案.md';
-  assert.ok(fs.existsSync(archivePath), '缺正式易經.json');
-  assert.ok(fs.existsSync(newbiePath), '缺新人檔案.md');
-  const archive = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
+  // 易經.json、新人檔案.md 已併入易經技能檔（〈十四之一〉對手智能、〈十三之一〉新人導讀）。
+  const { readIchingSkillFile, ICHING_SKILL_FILE } = require('../scripts/iching-skill-file.cjs');
+  assert.ok(fs.existsSync(ICHING_SKILL_FILE), '缺易經技能檔.md');
+  const skillFile = readIchingSkillFile();
+  assert.ok(skillFile.headings.some((h) => h.startsWith('十三之一、對手智能新人導讀')), '技能檔缺對手智能新人導讀');
+  const archive = skillFile.blocks['opponent-archive'];
   assert.equal(archive.name, '易經');
   assert.ok(archive.intelligencePolicies.EASY.rage);
   assert.ok(archive.intelligencePolicies.NORMAL.rage);

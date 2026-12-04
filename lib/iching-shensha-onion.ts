@@ -8,13 +8,13 @@
  *   殼＝別人看到的你 → 心＝其實的你 → 禮物＝這個神煞送你的東西
  *
  * 權威性規則（沿用易經來源治理，同一個閘門）：
- * - 只有「已登記在 docs/技能戰鬥檔案/易經/來源登記.json、A 級、而且真的對得上」的心理學概念才掛名詞，
+ * - 只有「已登記在 docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之四〉、A 級、而且真的對得上」的心理學概念才掛名詞，
  *   出處（作者、期刊、年份）由後端從登記表讀出，不手寫。對不上的神煞不掛名詞，不硬湊。
  * - 來源狀態由 C-SHENSHA-ONION 經閘門重算；只有 VERIFIED 才能說「已通過交叉比對」。
  * - 不診斷、不治療、不貼標籤；測試擋「症、疾患、障礙、診斷、病」等字。
  * - 刻意不用「自我耗竭／決策疲勞」（Baumeister 1998 與 Hagger 2016 重大衝突，閘門不准進核心）。
  */
-import ichingRegistry from '../docs/技能戰鬥檔案/易經/來源登記.json';
+import ichingSkillFile from '../data/iching-skill-file.generated.json';
 import { evaluateClaim, indexSources, type GateStatus, type SourceRegistry } from './iching-source-gate';
 import { STATUS_WORDING } from './credibility-phrases';
 
@@ -130,7 +130,7 @@ export const SHENSHA_ONION: Record<string, OnionEntry> = {
 export interface ShenShaOnionTerm { name: string; link: string; citation: string }
 export interface ShenShaOnionView { layers: { layer: '殼' | '心' | '禮物'; label: string; text: string }[]; term: ShenShaOnionTerm | null }
 
-const registry = ichingRegistry as unknown as SourceRegistry;
+const registry = ichingSkillFile.sourceRegistry as unknown as SourceRegistry;
 type RegistrySource = { source_id: string; author: string; locator: string; trust: string };
 const sourceById = new Map((registry.sources as unknown as RegistrySource[]).map(s => [s.source_id, s]));
 

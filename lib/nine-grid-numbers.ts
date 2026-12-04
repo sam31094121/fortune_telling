@@ -5,9 +5,9 @@ import { buildPlaybackGuide, type PlaybackGuide } from './nine-grid-playback';
  *
  * 後端運算、前端只顯示：每一句解說都來自技能檔案（docs/技能戰鬥檔案/九宮格靈動數字/九宮格靈動數字.json），
  * 程式只負責「算出來的事實」（數字出現幾次、哪些線亮起）與標出處標籤，不自己寫解說。
- * 來源與公信力：登記 C-NINEGRID-NUMBERS（docs/技能戰鬥檔案/易經/來源登記.json），狀態由 lib/iching-source-gate.ts 算。
+ * 來源與公信力：登記 C-NINEGRID-NUMBERS（docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之四〉），狀態由 lib/iching-source-gate.ts 算。
  */
-import registryData from '../docs/技能戰鬥檔案/易經/來源登記.json';
+import ichingSkillFile from '../data/iching-skill-file.generated.json';
 import { evaluateClaim, indexSources, type SourceRegistry } from './iching-source-gate';
 import { elementOfNumber, staticEdges, GRID_ELEMENT_ORDER, type GridElement } from './nameology-number-reading';
 import { STATUS_WORDING } from './credibility-phrases';
@@ -131,7 +131,7 @@ export function parseBirthDate(input: unknown, today: Date = new Date()): Parsed
 }
 
 export function buildNineGridCredibility(claimId: string = NINEGRID_ARCHIVE.claimId, lines: ArchiveEntry[] = NINEGRID_ARCHIVE.credibilityLines, labels: Record<string, string> = NINEGRID_ARCHIVE.sourceLabels): NineGridCredibility {
-  const registry = registryData as unknown as SourceRegistry;
+  const registry = ichingSkillFile.sourceRegistry as unknown as SourceRegistry;
   const claim = registry.claims.find((c) => c.claim_id === claimId);
   if (!claim) return { status: 'PENDING_POOL', headline: '來源登記尚未建立，僅供自我反思參考。', lines: [], sources: [] };
   const index = indexSources(registry);

@@ -23,8 +23,11 @@ const check = (name, fn) => { fn(); passed += 1; console.log(`PASS: ${name}`); }
 const REGISTRY_FILES = {
   八字: 'docs/技能戰鬥檔案/八字/來源登記.json',
   紫微斗數: 'docs/技能戰鬥檔案/紫微斗數/來源登記.json',
-  易經: 'docs/技能戰鬥檔案/易經/來源登記.json',
+  易經: 'docs/技能戰鬥檔案/易經/易經技能檔.md',
 };
+// 易經的來源登記已併入技能檔〈十四之四〉，從 .md 讀；八字、紫微仍是 JSON。
+const { readIchingSkillFile } = require('../scripts/iching-skill-file.cjs');
+const loadRegistry = (core) => (core === '易經' ? readIchingSkillFile().blocks['source-registry'] : JSON.parse(fs.readFileSync(REGISTRY_FILES[core], 'utf8')));
 const report = credibilityReport(new Date('2026-09-16T00:00:00Z'));
 
 check('三核心依口令《易經》順序：① 八字 ② 紫微斗數 ③ 易經', () => {
@@ -34,7 +37,7 @@ check('三核心依口令《易經》順序：① 八字 ② 紫微斗數 ③ �
 
 check('後端重算的每一項狀態都等於來源閘門算出的狀態', () => {
   for (const core of report.cores) {
-    const registry = JSON.parse(fs.readFileSync(REGISTRY_FILES[core.core], 'utf8'));
+    const registry = loadRegistry(core.core);
     const index = indexSources(registry);
     assert.equal(core.claims.length, registry.claims.length, `${core.core} 登記項目數不符`);
     for (const claim of core.claims) {

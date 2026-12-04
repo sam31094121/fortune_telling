@@ -441,7 +441,7 @@ export default function NumerologyPage() {
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="text-[10px] font-black tracking-[0.2em] text-amber-200/85">數字文化解讀</p>
-              <h1 className="mt-2 font-serif text-3xl font-black leading-tight text-amber-50">易經論數字</h1>
+              <h1 className="mt-2 font-serif text-3xl font-black leading-tight text-amber-50">易經八卦</h1>
               <p className="mt-2 text-sm font-bold leading-6 text-amber-50/[0.82]">免費輸入一組數字，30 秒看它的節奏訊號。</p>
             </div>
             <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-amber-200/35 bg-amber-300/[0.12] font-serif text-3xl font-black text-amber-100 shadow-[0_0_24px_rgba(251,191,36,0.2)]">

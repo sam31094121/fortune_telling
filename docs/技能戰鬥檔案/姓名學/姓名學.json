@@ -8,8 +8,8 @@
   "newbieDoc": "docs/技能戰鬥檔案/姓名學/新人檔案.md",
   "engine": "lib/nameology-number-reading.ts",
   "loader": "lib/nameology-skill-archive.ts",
-  "sourceGovernance": "docs/技能戰鬥檔案/易經/來源治理.md",
-  "sourceRegistry": "docs/技能戰鬥檔案/易經/來源登記.json",
+  "sourceGovernance": "docs/技能戰鬥檔案/易經/易經技能檔.md",
+  "sourceRegistry": "docs/技能戰鬥檔案/易經/易經技能檔.md",
   "sourceGate": "lib/iching-source-gate.ts",
   "claimId": "C-NAMEOLOGY-GRIDS",
   "pipeline": [

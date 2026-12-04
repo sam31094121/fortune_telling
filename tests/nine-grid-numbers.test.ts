@@ -13,7 +13,8 @@ import { STATUS_WORDING } from '../lib/credibility-phrases';
 let passed = 0;
 function check(name: string, fn: () => void) { fn(); passed += 1; console.log(`  ✓ ${name}`); }
 
-const registry = JSON.parse(fs.readFileSync('docs/技能戰鬥檔案/易經/來源登記.json', 'utf8')) as SourceRegistry;
+// 來源登記已併入易經技能檔〈十四之四〉，直接讀 .md 的機器可讀區塊。
+const registry = JSON.parse(/^```json iching-skill:source-registry\r?\n([\s\S]*?)\r?\n```/m.exec(fs.readFileSync('docs/技能戰鬥檔案/易經/易經技能檔.md', 'utf8'))![1]) as SourceRegistry;
 const registryIds = registry.sources.map((s) => s.source_id);
 const registryNotes = Object.fromEntries(registry.sources.map((s) => [s.source_id, String(s.note ?? '')]));
 const TODAY = new Date(2026, 9, 21);

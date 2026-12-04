@@ -68,7 +68,8 @@ await check('曾威燕／1974-06-28：每字筆畫、拆數、來源格子都來
   console.log('    ', ov.chars.map((c) => c.char + c.strokes).join(' '), ov.grids.map((g) => g.label + g.value).join(' '), ov.contributors.find((c) => c.digit === 1).text);
 });
 await check('每個來源標記都對得到登記表與技能檔標籤', async () => {
-  const reg = JSON.parse(readFileSync(new URL('../docs/技能戰鬥檔案/易經/來源登記.json', import.meta.url), 'utf8'));
+  // 來源登記已併入易經技能檔〈十四之四〉，直接讀 .md 的機器可讀區塊。
+  const reg = JSON.parse(/^```json iching-skill:source-registry\r?\n([\s\S]*?)\r?\n```/m.exec(readFileSync(new URL('../docs/技能戰鬥檔案/易經/易經技能檔.md', import.meta.url), 'utf8'))[1]);
   const labels = { ...JSON.parse(readFileSync(new URL('../docs/技能戰鬥檔案/九宮格靈動數字/九宮格靈動數字.json', import.meta.url), 'utf8')).sourceLabels, ...JSON.parse(readFileSync(new URL('../docs/技能戰鬥檔案/姓名學/姓名學.json', import.meta.url), 'utf8')).sourceLabels };
   for (const note of Object.values(NINE_GRID_SOURCE_NOTES)) {
     if (note.tier === 'site') { assert.equal(note.cites.length, 0); continue; }

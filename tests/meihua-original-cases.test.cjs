@@ -10,7 +10,8 @@ const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKi
 vm.runInNewContext(code, { module: compiledModule, exports: compiledModule.exports,
   require: id => require(id.startsWith('.') ? path.join(root, 'lib', id) : id) });
 const { calculateMeihuaTimeNumbers } = compiledModule.exports;
-const fixtures = JSON.parse(fs.readFileSync(path.join(root, 'docs/技能戰鬥檔案/易經/梅花年月日時原典算例.json'), 'utf8'));
+// 原典算例已併入易經技能檔〈十四之二〉，直接讀 .md。
+const fixtures = require('../scripts/iching-skill-file.cjs').readIchingSkillFile(root).blocks['meihua-original-cases'];
 for (const item of fixtures.cases) {
   assert.deepEqual(JSON.parse(JSON.stringify(calculateMeihuaTimeNumbers(item.input))), item.expected, item.name);
 }

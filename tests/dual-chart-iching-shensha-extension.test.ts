@@ -586,7 +586,8 @@ if(ic.state==='READY'){
     assert.ok(!ghostAll.includes(ic.summary)&&!ghostAll.includes(ic.items[0].teacher!.text),'ghost voice is a different telling, not a copy of the I Ching teacher');
   }
   // 洋蔥心理學：殼→心→禮物；名詞只掛已登記 A 級文獻，出處由登記表讀出；不診斷。
-  const reg=JSON.parse(fs.readFileSync('docs/技能戰鬥檔案/易經/來源登記.json','utf8'));
+  // 來源登記已併入易經技能檔〈十四之四〉，直接讀 .md 的機器可讀區塊。
+  const reg=JSON.parse(/^```json iching-skill:source-registry\r?\n([\s\S]*?)\r?\n```/m.exec(fs.readFileSync('docs/技能戰鬥檔案/易經/易經技能檔.md', 'utf8'))![1]);
   const onionClaim=reg.claims.find((c:{claim_id:string})=>c.claim_id==='C-SHENSHA-ONION');
   assert.ok(onionClaim,'onion psychology is registered');
   for (const [id,name] of DUAL_SHENSHA_RULES) {

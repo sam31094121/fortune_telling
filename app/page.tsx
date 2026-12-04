@@ -3049,7 +3049,7 @@ export default function HomePage() {
             
               <div className={numberArtwork.scenery} data-lazy-art="1" aria-hidden="true" />
               <img loading="lazy" decoding="async" className={numberArtwork.artwork} src="/home-entry/number-young-foreground-v1.thumb.webp" alt="" aria-hidden="true" draggable={false} />
-              <span className={numberArtwork.title}><HomeTranslatedText text="易經論數字" /></span>
+              <span className={numberArtwork.title}><HomeTranslatedText text="易經八卦" /></span>
             <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-4.5">
 
               <div className="min-w-0 flex-1">

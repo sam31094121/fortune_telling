@@ -30,7 +30,7 @@ alwaysApply: true
 1. 八字命盤（填入出生資料）— 專屬技能檔 `docs/技能戰鬥檔案/八字/八字.json`（另 `來源登記.json`）
 2. 紫微斗數命盤 — 專屬技能檔 `docs/技能戰鬥檔案/紫微斗數/紫微斗數.json`（另 `來源登記.json`）
 3. 易經姓名學 — 專屬技能檔 `docs/技能戰鬥檔案/姓名學/姓名學.json`
-4. 易經卜卦 — 專屬技能檔 `docs/技能戰鬥檔案/易經/易經.json`（另 `來源登記.json`、`梅花年月日時原典算例.json`）
+4. 易經卜卦 — 專屬技能檔 `docs/技能戰鬥檔案/易經/易經技能檔.md`（對手智能、來源登記、梅花年月日時原典算例都在〈十四〉機器可讀區塊；網頁與後端讀生成檔 `data/iching-skill-file.generated.json`）
 5. 鬼滅阿修羅 — 專屬技能檔 `docs/技能戰鬥檔案/鬼魅阿修羅/`（`SKILL_LOCK.md`、`權威來源/`）
 
 每種方式各有自己的技能檔；五種方式可整合、互相交叉驗證，但每一筆輸出都必須追溯到這五種方式之一；永久禁止 AI 生成內容。本規則取代任何先前「四種方式」的說法。LOCKED: backend has exactly these five methods; every output must trace to one of them; no AI generation.

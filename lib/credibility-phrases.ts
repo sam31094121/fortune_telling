@@ -7,7 +7,7 @@
  *
  * 這支檔案只放「已核准可以說的話」與「不准說的話」，不做任何運算——前端匯入它不算自己編結論。
  * 需要依來源登記狀態動態組句的，一律走後端 lib/credibility-wording.ts（GET /api/credibility）。
- * 規格：docs/技能戰鬥檔案/易經/公信力話術.md；守門：npm run test:credibility-wording
+ * 規格：docs/技能戰鬥檔案/易經/易經技能檔.md〈十三之二〉；守門：npm run test:credibility-wording
  */
 
 /** 口令《易經》先後順序：① 八字命盤 ② 紫微斗數命盤 ③ 易經心理學。 */

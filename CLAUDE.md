@@ -68,18 +68,18 @@ id 唯一、圖片存在、元素合法、數值合法、技能存在、平衡�
 **說「易經」＝打開 `docs/技能戰鬥檔案/易經/`**（業主定案 2026-09-15：易經就是這個技能檔案），**並一併帶出八字、紫微斗數，融會貫通**（2026-09-16 業主定案：八字、紫微、易經融會貫通，列為技能檔案，口令《易經》）。
 
 - **口令《易經》先後順序（業主批准，不可顛倒）：① 填寫資料 → 八字命盤 → ② 紫微斗數命盤 → ③ 易經心理學、洋蔥心理學、權威心理學大數據**
-- 公信力話術（大數據・公信力・權威性）：`docs/技能戰鬥檔案/易經/公信力話術.md`——**後端運算、交叉比對**（`lib/credibility-wording.ts` 用來源閘門重算狀態組句，`GET /api/credibility`）；**前端只負責視覺感官**（照印＋WCAG／老年視覺／Fitts／完形等視覺心理學規則）；只有 VERIFIED 能說「已通過交叉比對」，前端不得寫「大數據將…」「判定準確度」等誇大句，守門 `npm run test:credibility-wording`（推送閘內）
-- 融會貫通總覽：`docs/技能戰鬥檔案/易經/三核心融會貫通.md`（三層資料線、貫通點、來源總表、公信力三分法、守門一覽）
+- 公信力話術（大數據・公信力・權威性）：`docs/技能戰鬥檔案/易經/易經技能檔.md`〈十三之二、公信力話術〉——**後端運算、交叉比對**（`lib/credibility-wording.ts` 用來源閘門重算狀態組句，`GET /api/credibility`）；**前端只負責視覺感官**（照印＋WCAG／老年視覺／Fitts／完形等視覺心理學規則）；只有 VERIFIED 能說「已通過交叉比對」，前端不得寫「大數據將…」「判定準確度」等誇大句，守門 `npm run test:credibility-wording`（推送閘內）
+- 融會貫通總覽：`docs/技能戰鬥檔案/易經/易經技能檔.md〈十二、三核心融會貫通〉`（三層資料線、貫通點、來源總表、公信力三分法、守門一覽）
 - 三個技能資料夾：`docs/技能戰鬥檔案/八字/`（第一層核心）、`docs/技能戰鬥檔案/紫微斗數/`（第二層）、`docs/技能戰鬥檔案/易經/`（第三層＋易經洋蔥心理學＋神獸卡對手智能）；三份來源登記共用同一個閘門
 
-- 全球權威來源與大數據總覽：`易經/來源治理.md`〈八〉（易經原典書目、APA／PubMed／PMC／OSF 心理學大數據、心理學證據上限）；紫微斗數見 `紫微斗數/新人檔案.md`〈三〉〈四〉。
+- 全球權威來源與大數據總覽：`易經/易經技能檔.md`〈十一〉之〈八〉（易經原典書目、APA／PubMed／PMC／OSF 心理學大數據、心理學證據上限）；紫微斗數見 `紫微斗數/新人檔案.md`〈三〉〈四〉。
 
 **鐵律：凡有「易經」兩個字，都要有交叉比對的來源、權威性的檔案、大數據的來源**——易經洋蔥心理學一樣列入。
 
-- `來源治理.md`：五級來源閘門（A 原典／研究圖書館書目、B 大學出版與學術、C 公開數位文本、D 以下只進候選區）、SOURCE_PERMISSION_GATE 必填欄位、三方交叉（VERIFIED／CONFLICT）、通過標準（授權 PASS、可信度 ≥ 90、交叉 ≥ 3、原典 ≥ 1、版本可追溯、重大衝突 0）；沒過只能放「待驗證資料池」，不得學進《易經》核心。公開網站不等於可以大量抓資料。
-- `來源登記.json`：全站每個掛「易經」的功能都要登記；狀態由 `lib/iching-source-gate.ts` 算，不得手填 VERIFIED；外部條款未經人工確認一律「待查核」。
-- `易經.json`＋`新人檔案.md`：神獸卡對手智能正式檔與導讀；制度章在 `docs/beast-game-skill.md`〈二十四〉（遵守「神獸卡只有一份制度檔、不得第二套核心」）。
-- 程式：`lib/beast-game/interactive.ts`（`chooseAI` 三級、首領反制、`bossNotice`）、`lib/beast-game/series.ts`（`chooseSeriesOpponent`）、`lib/beast-game/iching-skill-archive.ts`（讀 `易經.json`，網頁與伺服器共用，不得用 node:fs）、`lib/iching-source-gate.ts`
+- `易經技能檔.md`〈十一、來源治理〉：五級來源閘門（A 原典／研究圖書館書目、B 大學出版與學術、C 公開數位文本、D 以下只進候選區）、SOURCE_PERMISSION_GATE 必填欄位、三方交叉（VERIFIED／CONFLICT）、通過標準（授權 PASS、可信度 ≥ 90、交叉 ≥ 3、原典 ≥ 1、版本可追溯、重大衝突 0）；沒過只能放「待驗證資料池」，不得學進《易經》核心。公開網站不等於可以大量抓資料。
+- `易經技能檔.md`〈十四之四、來源登記〉（原易經 `來源登記.json` 已併入；網頁與後端讀 `data/iching-skill-file.generated.json`，改完執行 `npm run gen:iching-skill-file`）：全站每個掛「易經」的功能都要登記；狀態由 `lib/iching-source-gate.ts` 算，不得手填 VERIFIED；外部條款未經人工確認一律「待查核」。
+- `易經技能檔.md`〈十四之一〉＋〈十三之一〉：神獸卡對手智能正式資料與導讀；制度章在 `docs/beast-game-skill.md`〈二十四〉（遵守「神獸卡只有一份制度檔、不得第二套核心」）。
+- 程式：`lib/beast-game/interactive.ts`（`chooseAI` 三級、首領反制、`bossNotice`）、`lib/beast-game/series.ts`（`chooseSeriesOpponent`）、`lib/beast-game/iching-skill-archive.ts`（讀技能檔生成的 `data/iching-skill-file.generated.json`，網頁與伺服器共用，不得用 node:fs）、`lib/iching-source-gate.ts`
 - 對手鐵律：只變聰明、不改數值；不偷看玩家決策、陣容與種子；不假裝真人；首領反制先預告、畫面看得到。
 - **後端運算、前端只顯示（米其林分工）：後端負責品質穩定與服務——技能、易經判斷、勝負、押注結算、來源治理全部在後端算完再送出；前端負責視覺感官與價值——把結果與有權威來源的易經洋蔥心理學好好呈現，不做任何運算。**
   - 困難戰場運算在 `app/api/beast-game/battlefield/route.ts`（每回合回傳 HMAC 戰局票 `lib/beast-game/battle-session.ts`，任何一台機器都能接續；網頁端不得匯入）；簡單的自動下一招走 turns API `AUTO_STEP`。
@@ -95,7 +95,7 @@ id 唯一、圖片存在、元素合法、數值合法、技能存在、平衡�
 
 - `紫微斗數.json`：正式檔——排盤引擎、所用套件與授權、守門測試、鐵律。
 - `新人檔案.md`：導讀＋權威來源總覽＋公信力說明（古籍權威、排盤正確性、科學效度三件事分開講）。
-- `來源登記.json`：走同一個來源閘門 `lib/iching-source-gate.ts`、同一份規格 `易經/來源治理.md`；狀態由程式算，外部條款未人工確認一律「待查核」。
+- `來源登記.json`：走同一個來源閘門 `lib/iching-source-gate.ts`、同一份規格 `易經/易經技能檔.md`〈十一、來源治理〉；狀態由程式算，外部條款未人工確認一律「待查核」。
 - 公信力鐵律：紫微斗數可以有古籍權威與排盤正確性，**不得寫成科學已證實**；排盤結果以三合一交叉核對為準（四柱來自 `lib/bazi/engine.ts`）。
 - 守門：`npm run test:iching-sources`（兩份登記表都檢查；名稱含 ziwei／紫微 的檔案沒登記就擋）、`npm run test:ziwei`、`npm run test:three-core`。
 - **古籍為準、交叉精準（業主定案 2026-10-12）**：星曜位置、亮度、四化一律以《紫微斗數全書》為準，iztro 只提供計算；與古籍不同處在 `lib/ziwei/engine.ts` 的 `createZiweiAstrolabe` 源頭改正，只留一個版本。口訣存檔 `data/ziwei/quanshu-rules.md`，每顆星的依據分類 `data/ziwei/quanshu-coverage.json`（古籍查無口訣者不得宣稱出自古籍）。**沒有國家級認證機構，禁止宣稱國家認證。** **只留一個版本**：古籍對齊只在 `createZiweiAstrolabe` 一處，只有 `lib/ziwei/engine.ts` 可以直接用 iztro，iztro 釘死 2.5.8（升級前必須重新對照古籍）。守門 `npm run test:ziwei-quanshu`（亮度四化、獨立計算對照、單一版本三支，已進推送閘）。
@@ -110,7 +110,7 @@ id 唯一、圖片存在、元素合法、數值合法、技能存在、平衡�
 - 洋蔥心理學層：`lib/iching-shensha-onion.ts`，每個神煞剝三層 殼→心→禮物；心理學名詞只掛已登記 A 級原始文獻（10 項），出處由程式從登記表讀出；來源登記 `C-ICHING-SHENSHA-ONION`，不診斷。
 
 - 衍生鏈（本站自家一派「太極紫微易經派」，順序不可顛倒）：客戶填寫資料 → ①八字運算 → ②生成紫微斗數，四柱逐字核對（沿用三合一 `runZiweiLayer`＋`verifyFourPillars`）→ ③有邏輯地衍生特星神煞 → ④易經（沿用三合一 `runIChingLayer` 起卦，每一個命中的神煞都逐項延伸進解盤）→ 前端只顯示。對不上就停在核對關，不自動改任一套。
-- 第④層：`lib/iching-shensha-iching.ts`，來源登記 `docs/技能戰鬥檔案/易經/來源登記.json` 的 `C-ICHING-SHENSHA`（閘門算狀態，不手填）。導師解盤話術：`lib/iching-shensha-teacher-readings.ts`，22 個神煞各有本派話術（本意→意境→柱位→落地），例：外桃花＝牆外的好人緣（異性緣、外面的貴人）。這是本派自撰，不是古籍原文，卡片照實標「僅作自我反思參考」；凶煞只講提醒與轉化（殼與禮物），禁止「必定、註定、大凶、血光」等字（測試會擋）。
+- 第④層：`lib/iching-shensha-iching.ts`，來源登記 `docs/技能戰鬥檔案/易經/易經技能檔.md`〈十四之四〉的 `C-ICHING-SHENSHA`（閘門算狀態，不手填）。導師解盤話術：`lib/iching-shensha-teacher-readings.ts`，22 個神煞各有本派話術（本意→意境→柱位→落地），例：外桃花＝牆外的好人緣（異性緣、外面的貴人）。這是本派自撰，不是古籍原文，卡片照實標「僅作自我反思參考」；凶煞只講提醒與轉化（殼與禮物），禁止「必定、註定、大凶、血光」等字（測試會擋）。
 - 老師解盤「字有字的意境」：取姓名學字庫字義（`lib/iching-shensha-char-imagery.ts`＋`data/iching-shensha-char-imagery.json`，由 `scripts/build-iching-shensha-char-imagery.mjs` 抽出）。教育部辭典 CC BY-ND：只挑義項、原文照引、標出處，不改字；找不到合適義項只寫五行。
 - 取法與標準答案：`references/參考命盤取法.md`（紙本命盤 1974-06-28 18:00 男，17 項逐柱）。
 - **後端只負責運算，前端只負責顯示，前端禁止生成**（業主定案 2026-09-27）：卡片上每一句話（話術、字義說明、爻位、來源說明）都由後端產出，前端只照印；守門 `tests/dual-chart-iching-shensha-output.test.cjs` 掃卡片前端程式碼，含「，。；」的中文句子一律擋下。
@@ -202,7 +202,7 @@ SKIP_PUSH_GATE=1 git push # 真的要跳過（只推文件、或正在救火）
 1. 八字命盤（填入出生資料）— 專屬技能檔 `docs/技能戰鬥檔案/八字/八字.json`（另 `來源登記.json`）
 2. 紫微斗數命盤 — 專屬技能檔 `docs/技能戰鬥檔案/紫微斗數/紫微斗數.json`（另 `來源登記.json`）
 3. 易經姓名學 — 專屬技能檔 `docs/技能戰鬥檔案/姓名學/姓名學.json`
-4. 易經卜卦 — 專屬技能檔 `docs/技能戰鬥檔案/易經/易經.json`（另 `來源登記.json`、`梅花年月日時原典算例.json`）
+4. 易經卜卦 — 專屬技能檔 `docs/技能戰鬥檔案/易經/易經技能檔.md`（對手智能、來源登記、梅花年月日時原典算例都在〈十四〉機器可讀區塊；網頁與後端讀生成檔 `data/iching-skill-file.generated.json`）
 5. 鬼滅阿修羅 — 專屬技能檔 `docs/技能戰鬥檔案/鬼魅阿修羅/`（`SKILL_LOCK.md`、`權威來源/`）
 
 每種方式各有自己的技能檔；五種方式可整合、互相交叉驗證，但每一筆輸出都必須追溯到這五種方式之一；永久禁止 AI 生成內容。本規則取代任何先前「四種方式」的說法。LOCKED: backend has exactly these five methods; every output must trace to one of them; no AI generation.

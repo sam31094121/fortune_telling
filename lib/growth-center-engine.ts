@@ -535,7 +535,7 @@ export function buildGrowthCenter(input: GrowthCenterInput): GrowthCenterResult 
         message: `本週能量色是 ${color.colorName}。可用在 ${color.usage.slice(0, 2).join('、')}——心理學叫「環境線索」：把提醒放進每天會看到的地方，大腦就會自動幫你記得補強 ${themeData.label}，不用靠意志力。`,
       },
       weeklyInspiration: quote,
-      // 每週卜卦已停用（GROWTH_WEEK_HASH，禁止正式使用清單）：週次與個人種子的文字雜湊不是任何原典的起卦法。
+      // 每週卜卦已停用（GROWTH_WEEK_HASH，禁止正式使用清單：docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之三〉）：週次與個人種子的文字雜湊不是任何原典的起卦法。
       // 不再另起卦，也不以預設文案頂替；畫面顯示明確的中文狀態。
       chiefPsychologist: null,
       fiveElement: {

@@ -8,22 +8,27 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import {
   evaluateClaim, indexSources, permissionPass,
   REQUIRED_SOURCE_FIELDS, PERMISSION_VALUES, TRUST_SCORE, GATE_THRESHOLDS,
 } from '../lib/iching-source-gate.ts';
 
-const GOVERNANCE = 'docs/技能戰鬥檔案/易經/來源治理.md';
+// 2026-12-04：易經舊檔（來源治理、來源登記、三核心融會貫通、新人檔案、易經.json）已併入易經技能檔.md。
+const { readIchingSkillFile, ICHING_SKILL_FILE, ICHING_SKILL_GENERATED } = createRequire(import.meta.url)('../scripts/iching-skill-file.cjs');
+const GOVERNANCE = ICHING_SKILL_FILE;
 /** 每個技能資料夾一份登記表；檔名比對規則決定哪些專案檔案必須登記。 */
 const REGISTRIES = [
   {
     label: '易經',
-    registry: 'docs/技能戰鬥檔案/易經/來源登記.json',
+    registry: ICHING_SKILL_FILE,
+    load: () => readIchingSkillFile().blocks['source-registry'],
     // 2026-09-17：紅鸞卡檔名不含 iching，以前閘門完全看不到它的心理學話術；一併納入。
     pattern: /iching|易經|red-luan|紅鸞/i,
     minClaims: 5,
     // 治理工具本身（規格、登記表、閘門程式）不是要登記來源的內容。
-    governance: new Set(['docs/技能戰鬥檔案/易經/來源登記.json', GOVERNANCE, 'lib/iching-source-gate.ts', 'docs/技能戰鬥檔案/易經/三核心融會貫通.md']),
+    // 技能檔本身（含來源治理規格與登記區塊）與由它生成的資料檔，是治理工具，不是要登記來源的內容。
+    governance: new Set([ICHING_SKILL_FILE, ICHING_SKILL_GENERATED, 'lib/iching-source-gate.ts']),
   },
   {
     label: '紫微斗數',
@@ -54,8 +59,8 @@ check('八字輸出治理包裝對應已核定技能入口，不能冒充原典�
   assert.doesNotMatch(source, /createBaziCore\(|castHexagram\(|calculateMeihuaTimeNumbers\(/);
 });
 
-for (const { label, registry: REGISTRY, pattern, minClaims, governance } of REGISTRIES) {
-  const registry = JSON.parse(fs.readFileSync(REGISTRY, 'utf8'));
+for (const { label, registry: REGISTRY, load, pattern, minClaims, governance } of REGISTRIES) {
+  const registry = load ? load() : JSON.parse(fs.readFileSync(REGISTRY, 'utf8'));
   const sources = indexSources(registry);
 
   check(`［${label}］每一筆來源都有 SOURCE_PERMISSION_GATE 全部欄位，值合法、id 不重複`, () => {
@@ -137,25 +142,28 @@ check('閘門本身：三要素齊全才 VERIFIED；有衝突就 CONFLICT；待�
   assert.equal(evaluateClaim({ ...claim({}), domain: '紫微斗數排盤', authority_files: ['E3'], big_data_sources: ['E1'], cross_references: ['E1', 'E2', 'E3'] }, eng).status, 'VERIFIED', '紫微排盤工程證據齊全');
 });
 
-check('口令與文件接好：CLAUDE.md、新人檔案、正式檔都指到來源治理與登記表', () => {
+check('口令與文件接好：CLAUDE.md、易經技能檔、正式檔都指到來源治理與登記表', () => {
   const claude = fs.readFileSync('CLAUDE.md', 'utf8');
   assert.match(claude, /口令：「易經」/);
   assert.match(claude, /口令：「紫微斗數」/);
   assert.match(claude, /來源登記\.json/);
   assert.match(claude, /交叉比對的來源、權威性的檔案、大數據的來源/);
-  assert.match(fs.readFileSync('docs/技能戰鬥檔案/易經/新人檔案.md', 'utf8'), /來源治理\.md/);
-  const archive = JSON.parse(fs.readFileSync('docs/技能戰鬥檔案/易經/易經.json', 'utf8'));
-  assert.equal(archive.sourceRegistry, 'docs/技能戰鬥檔案/易經/來源登記.json');
+  const skill = readIchingSkillFile();
+  assert.ok(skill.headings.some((h) => h.startsWith('十一、來源治理')), '易經技能檔要有來源治理一節');
+  assert.ok(skill.headings.some((h) => h.startsWith('十三之一、對手智能新人導讀')), '易經技能檔要有對手智能新人導讀');
+  const archive = skill.blocks['opponent-archive'];
+  assert.equal(archive.sourceRegistry, ICHING_SKILL_FILE);
   assert.match(fs.readFileSync(GOVERNANCE, 'utf8'), /待驗證資料池/);
-  assert.match(fs.readFileSync('docs/技能戰鬥檔案/紫微斗數/新人檔案.md', 'utf8'), /來源治理\.md/);
+  assert.match(fs.readFileSync('docs/技能戰鬥檔案/紫微斗數/新人檔案.md', 'utf8'), /易經技能檔\.md〈十一、來源治理〉/);
   const ziwei = JSON.parse(fs.readFileSync('docs/技能戰鬥檔案/紫微斗數/紫微斗數.json', 'utf8'));
   assert.equal(ziwei.sourceRegistry, 'docs/技能戰鬥檔案/紫微斗數/來源登記.json');
   const bazi = JSON.parse(fs.readFileSync('docs/技能戰鬥檔案/八字/八字.json', 'utf8'));
   assert.equal(bazi.sourceRegistry, 'docs/技能戰鬥檔案/八字/來源登記.json');
   // 三核心融會貫通：口令「易經」一次帶出八字、紫微、易經。
-  const integration = fs.readFileSync('docs/技能戰鬥檔案/易經/三核心融會貫通.md', 'utf8');
+  const integration = skill.text.slice(skill.text.indexOf('\n## 十二、三核心融會貫通'), skill.text.indexOf('\n## 十三、'));
+  assert.ok(integration.length > 1000, '易經技能檔要有三核心融會貫通一節');
   for (const part of ['八字/', '紫微斗數/', '易經/']) assert.ok(integration.includes(part), `融會貫通檔要連到 ${part}`);
-  assert.match(claude, /三核心融會貫通.md/);
+  assert.match(claude, /易經技能檔\.md〈十二、三核心融會貫通〉/);
   // 業主批准的先後順序：① 填寫資料→八字命盤 ② 紫微斗數命盤 ③ 易經心理學、洋蔥心理學、權威心理學大數據。
   const order = ['填寫資料', '紫微斗數命盤', '易經心理學、洋蔥心理學、權威心理學大數據'].map((s) => integration.indexOf(s));
   assert.ok(order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2], '融會貫通檔要依序寫明 八字→紫微→易經心理學');

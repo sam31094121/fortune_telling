@@ -4,7 +4,7 @@
  *
  * 正式檔：docs/技能戰鬥檔案/九宮格靈動數字/九宮格靈動數字.json
  * 新人導讀：docs/技能戰鬥檔案/九宮格靈動數字/新人檔案.md
- * 來源登記：docs/技能戰鬥檔案/易經/來源登記.json（通行版 C-NINEGRID-NUMBERS、古籍版 C-LUOSHU-JIUGONG）；來源閘門：lib/iching-source-gate.ts
+ * 來源登記：docs/技能戰鬥檔案/易經/易經技能檔.md〈十四之四〉（通行版 C-NINEGRID-NUMBERS、古籍版 C-LUOSHU-JIUGONG）；來源閘門：lib/iching-source-gate.ts
  *
  * 檔案 → 技能 → 話術 → 後端運算 → 前端美化。客人讀得到的解說只能來自正式檔，程式不得自己寫；
  * 每一句都標出處層級與來源編號；「引自來源」的每一句必須附篇章，且能在登記表的來源備註裡逐字找到。禁止造假。

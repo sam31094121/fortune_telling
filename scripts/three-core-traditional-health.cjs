@@ -1,7 +1,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const registry = JSON.parse(fs.readFileSync(path.join(root, 'docs/技能戰鬥檔案/易經/禁止正式使用清單.json'), 'utf8'));
+// 禁止正式使用清單已併入易經技能檔〈十四之三〉，直接讀 .md。
+const registry = require('./iching-skill-file.cjs').readIchingSkillFile(root).blocks['banned-formal-use'];
 let failed = false;
 for (const item of registry.items) {
   for (const file of item.paths ?? [item.path]) {
