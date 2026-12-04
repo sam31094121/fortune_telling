@@ -11,7 +11,8 @@ export const DUAL_SHENSHA_VERSION = 'DUAL_SHENSHA_REFERENCE_CHART_V6';
 const BLOODBLADE = baziSkill.bloodbladeReference;
 const BLOODBLADE_YEAR_DAY = baziSkill.bloodbladeYearDayReference;
 const NATAL_SUPPLEMENT = baziSkill.supplementaryNatalReferences20261204;
-const SUPPLEMENT_IDS = ['huagai', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu'] as const;
+const PILLAR_SUPPLEMENT = baziSkill.supplementaryNatalPillarReferences20261204;
+const SUPPLEMENT_IDS = ['huagai', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu', 'muku'] as const;
 const YANGREN: Record<Stem, Branch> = { 甲: '卯', 乙: '辰', 丙: '午', 丁: '未', 戊: '午', 己: '未', 庚: '酉', 辛: '戌', 壬: '子', 癸: '丑' };
 
 // ── 太極紫微易經派取法（本站自家一派，業主定案 2026-09-27）──────────────
@@ -118,7 +119,7 @@ export const DUAL_SHENSHA_RULES: ReadonlyArray<readonly [string, string]> = [
   ['panan', '攀鞍'], ['anlu', '暗祿'], ['jinshenDay', '進神'], ['tuishen', '退神'],
   ['gonglu', '拱祿'], ['xueren', '血刃'],
   ['fude', '福德'], ['fuyin', '伏吟'], ['fuxing', '福星貴人'],
-  ['taijiGuiren', '太極貴人'], ['tianguan', '天官貴人'], ['jiedu', '節度貴人'], ['qiuyu', '囚獄'], ['tiantu', '天屠煞'],
+  ['taijiGuiren', '太極貴人'], ['tianguan', '天官貴人'], ['jiedu', '節度貴人'], ['qiuyu', '囚獄'], ['tiantu', '天屠煞'], ['yinyangSha', '陰陽煞'], ['muku', '墓庫'],
 ];
 
 /** 八字與紫微四柱逐字核對結果；神煞從這兩張已核對的命盤衍生，不另排四柱。 */
@@ -440,17 +441,34 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
         evidence: `${key.toUpperCase()} 支${core.pillars[key] === 'UNKNOWN' ? '' : core.pillars[key].earthlyBranch}`,
         ruleVersion: method.version, supplementaryOnly: true, supplementaryEvidence: [evidence] });
     }
-    return { id, version: method.version, sourceUrl: method.url, sourceStatus: method.status, anchorKey, anchor, targets, matchedPillars,
+    return { id, version: method.version, sourceUrl: method.url, sourceStatus: method.status, applicable: id !== 'muku' || targets.length > 0, anchorKey, anchor, targets, matchedPillars,
       unknownPillars: core.pillars.hour === 'UNKNOWN' ? ['hour'] : [],
-      status: !coreReady ? 'BLOCKED_CORE' : core.pillars.hour === 'UNKNOWN' ? 'PARTIAL' : matchedPillars.length ? 'MATCHED' : 'NOT_MATCHED' };
+      status: !coreReady ? 'BLOCKED_CORE' : id === 'muku' && !targets.length ? 'NOT_APPLICABLE' : core.pillars.hour === 'UNKNOWN' ? 'PARTIAL' : matchedPillars.length ? 'MATCHED' : 'NOT_MATCHED' };
   }));
   for (const id of SUPPLEMENT_IDS.filter(id=>id!=='huagai')) {
     const method=NATAL_SUPPLEMENT[id];
     rules[id] = { ...reference(method.scope),
-    reasons: [id === 'tiantu' ? '原掃描起例已對讀，未虛填雙人核定；只輸出日/時條件匹配' : '2026-12-04業主採用官方現代參考，非古籍核定'],
+    reasons: [['tiantu','muku'].includes(id) ? '原掃描起例已對讀，未虛填雙人核定；只輸出原文限定條件匹配' : '2026-12-04業主採用官方現代參考，非古籍核定'],
     method: { title: method.title, edition: method.version, ruleVersion: method.version,
-      summary: method.scope, sourceUrl: method.url, printedPage: id === 'tiantu' ? '卷三印44／PDF186' : '官方網頁條件表' } };
+      summary: method.scope, sourceUrl: method.url, printedPage: id === 'tiantu' ? '卷三印44／PDF186' : id === 'muku' ? '子平真詮印13–14／PDF22–23' : '官方網頁條件表' } };
   }
+  const supplementaryPillarMethods = (includeNatalSupplement ? Object.values(PILLAR_SUPPLEMENT) : []).map(method => {
+    const key = method.pillar as 'day' | 'hour';
+    const pillar = core.pillars[key];
+    const value = pillar === 'UNKNOWN' ? null : pillar.heavenlyStem + pillar.earthlyBranch;
+    const matched = coreReady && value !== null && method.targets.includes(value);
+    const ruleText = `${method.title}：${key === 'day' ? '日柱' : '時柱'}${value ?? '未知'}，查${method.targets.join('、')}〔${method.version}；${method.url}〕`;
+    if (matched) {
+      const evidence = { version: method.version, sourceUrl: method.url, rule: ruleText };
+      const index = raw.findIndex(hit => hit.id === method.id && hit.evidence.startsWith(`${key.toUpperCase()} `));
+      if (index >= 0) raw[index] = { ...raw[index], supplementaryEvidence: [...(raw[index].supplementaryEvidence ?? []), evidence] };
+      else raw.push({ id: method.id, name: method.name, rule: ruleText, evidence: `${key.toUpperCase()} 干支${value}`, ruleVersion: method.version, supplementaryOnly: true, supplementaryEvidence: [evidence] });
+    }
+    if (method.id !== 'bazhuan') rules[method.id] = { ...reference(method.scope), reasons: ['已對讀原掃描起例，未冒稱全面核定；只輸出客觀匹配'], method: { title: method.title, edition: method.version, ruleVersion: method.version, summary: method.scope, sourceUrl: method.url, printedPage: method.location } };
+    return { id: method.id, version: method.version, sourceUrl: method.url, sourceStatus: method.status, pillar: key, value, targets: method.targets, matchedPillars: matched ? [key] : [], status: !coreReady ? 'BLOCKED_CORE' : value === null ? 'BLOCKED_DATA' : matched ? 'MATCHED' : 'NOT_MATCHED' };
+  });
+  // The rule remains known to coverage when this natal-only method is excluded from annual calculations.
+  if (!rules.yinyangSha) rules.yinyangSha = { ...reference(PILLAR_SUPPLEMENT.yinyangSha.scope), ready: false, outputStatus: 'BLOCKED_SOURCE', reasons: ['本命補充法不供年度合成柱使用'] };
   const byPillar = Object.fromEntries(pillars.map(key => [key, [] as DualShenShaItem[]])) as Record<Pillar, DualShenShaItem[]>;
   const rank = new Map(DUAL_SHENSHA_RULES.map(([id], index) => [id, index]));
   for (const hit of raw) {
@@ -481,7 +499,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     zh: '特星神煞依本站太極紫微易經派取法；下方列袁樹珊取法作來源對照。',
     en: 'Special stars follow this site’s own Taiji–Ziwei–I Ching method; Yuan Shushan’s method is listed below for comparison. ',
   };
-  return { version: DUAL_SHENSHA_VERSION, raw, byPillar, coverage, unavailableRules, rules, card, bloodbladeMethods, supplementaryMethods, sourceComparisonRules: gate.shenShaRules, sourceNote };
+  return { version: DUAL_SHENSHA_VERSION, raw, byPillar, coverage, unavailableRules, rules, card, bloodbladeMethods, supplementaryMethods, supplementaryPillarMethods, sourceComparisonRules: gate.shenShaRules, sourceNote };
 }
 
 // ── 流年神煞（業主定案 2026-09-28：兩種取法都做、分兩段顯示；看今年＋明年）──────────

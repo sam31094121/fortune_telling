@@ -7,13 +7,14 @@
  * 用法：BASE=http://127.0.0.1:PORT node tests/beast-match3-no-text.cjs
  *       可選 VIEWPORTS=360,390  PHASES=idle,attack,result,help
  */
-const { chromium } = require('/workspace/accept-boss-v4/node_modules/playwright');
+const runtime = require('./browser-runtime.cjs');
+const { chromium } = runtime.loadPlaywright();
 const fs = require('node:fs');
 const path = require('node:path');
 
-const BASE = process.env.BASE || 'http://127.0.0.1:3145';
-const OUT = process.env.OUT || '/dev/shm/gem-layout-r4-shots/no-text';
-const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const BASE = runtime.resolveBase();
+const OUT = runtime.resolveOut('/dev/shm/gem-layout-r4-shots/no-text');
+const CHROME = runtime.resolveChrome();
 fs.mkdirSync(OUT, { recursive: true });
 
 const ALL_VP = [
@@ -160,7 +161,8 @@ async function enterBattle(page, base) {
 
 function findPath(cells, n) {
   const map = new Map(cells.map((c) => [`${c.r},${c.c}`, c]));
-  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  // 困難模式可斜連：上下左右與四個斜角都算相鄰。
+  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
   for (const start of cells) {
     const path = [start];
     const used = new Set([`${start.r},${start.c}`]);
@@ -170,7 +172,7 @@ function findPath(cells, n) {
       for (const [dr, dc] of dirs) {
         const k = `${last.r + dr},${last.c + dc}`;
         const nxt = map.get(k);
-        if (!nxt || used.has(k) || nxt.el !== start.el) continue;
+        if (!nxt || used.has(k) || !start.el || !nxt.el || nxt.el !== start.el) continue;
         used.add(k); path.push(nxt);
         if (dfs()) return true;
         path.pop(); used.delete(k);
@@ -246,10 +248,14 @@ async function measure(page) {
 }
 
 async function dragAttack(page, context) {
-  const cells = await page.locator('[data-testid="match3-board"] [data-r]').evaluateAll((es) =>
-    es.map((e) => ({ r: +e.dataset.r, c: +e.dataset.c, el: e.dataset.el })),
-  );
-  const chain = findPath(cells, 6) || findPath(cells, 5) || findPath(cells, 4) || findPath(cells, 3);
+  let chain = null;
+  for (let attempt = 0; attempt < 8 && !chain; attempt++) {
+    const cells = await page.locator('[data-testid="match3-board"] [data-r]').evaluateAll((es) =>
+      es.map((e) => ({ r: +e.dataset.r, c: +e.dataset.c, el: e.dataset.el })),
+    );
+    chain = findPath(cells, 6) || findPath(cells, 5) || findPath(cells, 4) || findPath(cells, 3);
+    if (!chain) await page.waitForTimeout(400);
+  }
   if (!chain) throw new Error('no 3+ path on board');
   const points = [];
   for (const p of chain) {

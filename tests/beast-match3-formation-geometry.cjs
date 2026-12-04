@@ -5,16 +5,17 @@
  * 靜止與攻擊鎖定（data-attack-lock）兩態，涵蓋 360/384/390/412 與 844x390，以及 1280。
  * R8：敵數 5→1 本體都在、1–4 面積大於 5、相接保持、棋盤頂／側不跳（手機列高 reserve）。
  */
-const { chromium } = require('/workspace/accept-boss-v4/node_modules/playwright');
+const runtime = require('./browser-runtime.cjs');
+const { chromium } = runtime.loadPlaywright();
 const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
 require.extensions['.ts'] = (m, f) => m._compile(ts.transpileModule(fs.readFileSync(f, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText, f);
 const { boxFromRect, pairwiseOverlaps, artHitsForeignHp, asuraBoardJoin, minGap } = require('../lib/beast-game/match3/formation-geometry.ts');
 
-const BASE = process.env.BASE || 'http://127.0.0.1:3145';
-const OUT = process.env.OUT || '/dev/shm/gem-layout-r6-shots/geometry';
-const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const BASE = runtime.resolveBase();
+const OUT = runtime.resolveOut('/dev/shm/gem-layout-r6-shots/geometry');
+const CHROME = runtime.resolveChrome();
 const JOIN_TOL = Number(process.env.JOIN_TOL || 1.5);
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -191,7 +192,7 @@ async function measure(page) {
   const results = [];
   for (const vp of VIEWPORTS) {
     const args = ['--disable-dev-shm-usage', '--no-sandbox', '--renderer-process-limit=1'];
-    let browser = await chromium.launch({ executablePath: CHROME, args });
+    let browser = await chromium.launch({ executablePath: CHROME || undefined, args });
     let context = await browser.newContext({
       viewport: { width: vp.width, height: vp.height },
       isMobile: !!vp.isMobile,
@@ -210,7 +211,7 @@ async function measure(page) {
         await context.close().catch(() => {});
         await browser.close().catch(() => {});
         await new Promise((r) => setTimeout(r, 4000));
-        browser = await chromium.launch({ executablePath: CHROME, args });
+        browser = await chromium.launch({ executablePath: CHROME || undefined, args });
         context = await browser.newContext({
           viewport: { width: vp.width, height: vp.height },
           isMobile: !!vp.isMobile,

@@ -4,6 +4,63 @@ import { calculateDualChart } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
 import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../lib/dual-chart-iching-shensha';
 
+// 子平真詮印13–14明文三組；不由財庫、十二運墓推補未見條文。
+{
+ const base=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+ const pairs:Record<string,string>={甲:'未',丙:'戌',壬:'辰'};
+ let count=0;
+ for(const stem of '甲乙丙丁戊己庚辛壬癸')for(const branch of '子丑寅卯辰巳午未申酉戌亥')for(const key of ['year','month','day','hour'] as const){
+  const core=structuredClone(base.core);core.shenSha=[];core.dayMaster.stem=stem as any;
+  const p=core.pillars[key];assert(p!=='UNKNOWN');p.earthlyBranch=branch as any;
+  const r=buildDualChartShenSha(core,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
+  assert.equal(r.byPillar[key].filter(h=>h.id==='muku').length,pairs[stem]===branch?1:0);
+  count++;
+ }
+ assert.deepEqual(base.specialStars.supplementaryMethods.find(m=>m.id==='muku')!.matchedPillars,['day']);
+ assert.equal(base.specialStars.byPillar.day.filter(h=>h.id==='muku').length,1);
+ assert(!base.specialStars.iching.items.some(h=>h.id==='muku'),'no fabricated teacher reading');
+ const c=structuredClone(base.core);assert(c.pillars.hour!=='UNKNOWN');
+ for(const k of ['year','month','hour'] as const){assert(c.pillars[k]!=='UNKNOWN');c.pillars[k].earthlyBranch='戌';}
+ let r=buildDualChartShenSha(c,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
+ assert.deepEqual(r.coverage.find(m=>m.id==='muku')!.matchedPillars,['hour','day','month','year'],'all matched columns retained');
+ c.pillars.hour='UNKNOWN';r=buildDualChartShenSha(c,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
+ assert(!r.byPillar.hour.some(h=>h.id==='muku'));assert.equal(r.supplementaryMethods.find(m=>m.id==='muku')!.status,'PARTIAL');
+ console.log(`Muku original-scan explicit three-pair method: ${count} checks, multi-column/unknown/teacher exclusion passed`);
+}
+
+// 原掃描印46–47：八專日時分列；陰陽煞不能錯當陰陽差錯或只取原文一種性別。
+{
+ const base=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+ const eight=new Set(['甲寅','乙卯','己未','丁未','庚申','辛酉','戊戌','癸丑']);
+ const yinYang=new Set(['丙子','戊午']);
+ let count=0;
+ for(let i=0;i<60;i++) for(const gender of ['male','female'] as const) {
+  const gz='甲乙丙丁戊己庚辛壬癸'[i%10]+'子丑寅卯辰巳午未申酉戌亥'[i%12];
+  const core=structuredClone(base.core); core.shenSha=[]; assert(core.pillars.hour!=='UNKNOWN');
+  for(const key of ['day','hour'] as const) {core.pillars[key].heavenlyStem=gz[0] as any;core.pillars[key].earthlyBranch=gz[1] as any;core.pillars[key].ganZhi=gz;}
+  const before=JSON.stringify(core);
+  const result=buildDualChartShenSha(core,base.bazi.professionalChart.traditionalInterpretationGate!,gender);
+  assert.equal(JSON.stringify(core),before);
+  assert.deepEqual(result.supplementaryPillarMethods.find(m=>m.id==='bazhuan')!.matchedPillars,eight.has(gz)?['hour']:[]);
+  assert.deepEqual(result.supplementaryPillarMethods.find(m=>m.id==='yinyangSha')!.matchedPillars,yinYang.has(gz)?['day']:[]);
+  assert.equal(result.byPillar.hour.filter(h=>h.id==='bazhuan').length,eight.has(gz)?1:0);
+  assert.equal(result.byPillar.day.filter(h=>h.id==='yinyangSha').length,yinYang.has(gz)?1:0);
+  for(const key of ['year','month','hour'] as const) assert(!result.byPillar[key].some(h=>h.id==='yinyangSha'));
+  // Existing day-based 八專 is still calculated independently.
+  assert.equal(result.byPillar.day.filter(h=>h.id==='bazhuan').length,eight.has(gz)?1:0);
+  const old=buildDualChartShenSha(core,base.bazi.professionalChart.traditionalInterpretationGate!,gender,undefined,false);
+  for(const key of ['year','month','day','hour'] as const) for(const hit of old.byPillar[key]) assert(result.byPillar[key].some(h=>h.id===hit.id && h.name===hit.name));
+  assert.equal(old.supplementaryPillarMethods.length,0,'annual opt-out');
+  count++;
+ }
+ const unknown=structuredClone(base.core);unknown.pillars.hour='UNKNOWN';
+ const r=buildDualChartShenSha(unknown,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
+ assert.equal(r.supplementaryPillarMethods.find(m=>m.id==='bazhuan')!.status,'BLOCKED_DATA');
+ assert(!r.byPillar.hour.some(h=>h.id==='bazhuan'));
+ assert.equal(r.supplementaryPillarMethods.find(m=>m.id==='yinyangSha')!.status,'NOT_MATCHED');
+ console.log(`original-scan pillar methods: ${count} full-cycle/gender cases, original union and unknown passed`);
+}
+
 
 // 三命通會卷三印44／PDF186：日支查時支，明文排除子午互見。
 {

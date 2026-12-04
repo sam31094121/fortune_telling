@@ -6,14 +6,15 @@
  * 盒角內 6px 對盒外 6px < CROSS_MAX（預設 22）。
  * 同時確認戰鬥畫面不渲染 orb-drop-credited / orb-drop-scoreboard。
  */
-const { chromium } = require('/workspace/accept-boss-v4/node_modules/playwright');
+const runtime = require('./browser-runtime.cjs');
+const { chromium } = runtime.loadPlaywright();
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
 
-const BASE = process.env.BASE || 'http://127.0.0.1:3145';
-const OUT = process.env.OUT || '/dev/shm/gem-layout-r7-shots/edge';
-const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const BASE = runtime.resolveBase();
+const OUT = runtime.resolveOut('/dev/shm/gem-layout-r7-shots/edge');
+const CHROME = runtime.resolveChrome();
 const CORNER_BG_MAX = Number(process.env.CORNER_BG_MAX || 22);
 const CROSS_MAX = Number(process.env.CROSS_MAX || 22);
 const INK = { r: 0x14, g: 0x12, b: 0x1a };
@@ -209,7 +210,7 @@ async function analyzeShot(pngBuf, info, dpr) {
   for (const vp of VIEWPORTS) {
     let browser;
     try {
-      browser = await chromium.launch({ executablePath: CHROME, args: ['--disable-dev-shm-usage', '--no-sandbox', '--renderer-process-limit=1'] });
+      browser = await chromium.launch({ executablePath: CHROME || undefined, args: ['--disable-dev-shm-usage', '--no-sandbox', '--renderer-process-limit=1'] });
       const context = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
         isMobile: !!vp.isMobile,

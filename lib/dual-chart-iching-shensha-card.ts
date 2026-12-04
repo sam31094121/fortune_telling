@@ -29,7 +29,7 @@ export const SHENSHA_INSPECTED_PILLARS: Record<string, ShenShaCardPillar[]> = {
   suipo: ['month', 'day', 'hour'], yuekong: ALL, jielu: ['hour'], tianzhuan: ['day'], dizhuan: ['day'], shiling: ['day'], ride: ['day'], rigui: ['day'],
   panan: ['year', 'month', 'hour'], anlu: ALL, jinshenDay: ['day'], tuishen: ['day'], gonglu: ['day', 'hour'],
   sangmen: ['month', 'day', 'hour'], baihu: ['month', 'day', 'hour'], bingfu: ['month', 'day', 'hour'], pima: ['month', 'day', 'hour'],
-  yuedehe: ALL, feiren: ['year', 'month', 'hour'], jinshen: ['day', 'hour'], bazhuan: ['day'], jiuchou: ['day'], liuxiu: ['day'],
+  yuedehe: ALL, feiren: ['year', 'month', 'hour'], jinshen: ['day', 'hour'], bazhuan: ['day', 'hour'], yinyangSha: ['day'], jiuchou: ['day'], liuxiu: ['day'],
   guoyin: ALL, tianchu: ALL, liuxia: ALL, sanqi: ALL, wangshen: ALL,
   tianshe: ['day'], yinyangChacuo: ['day'], guluan: ['day'], shieDabai: ['day'], sifei: ['day'],
   lushen: ALL, tianyiDoctor: ['year', 'day', 'hour'], jiesha: ['month', 'day', 'hour'], guchen: ['month', 'day', 'hour'], guasu: ['month', 'day', 'hour'],
@@ -78,7 +78,7 @@ export function buildShenShaCardView(stars: SpecialStarsLike | undefined, coreRe
   const columns = CARD_ORDER.map((key): ShenShaCardColumn => {
     const hits = coreReady ? stars!.byPillar![key]!.map(hit => ({
       displayOnlyName: Boolean(hit.supplementaryOnly), id: hit.id, name: hit.name, rule: hit.supplementaryEvidence ? (hit.supplementaryOnly ? hit.supplementaryEvidence.map(item=>item.rule) : [hit.rule,...hit.supplementaryEvidence.map(item => item.rule)]).join('；') : hit.rule,
-      sourceLabel: hit.supplementaryOnly ? (hit.id === 'tiantu' ? '三命通會卷三印44起例；未冒稱全面核定' : 'Starcrawler官方公開現代參考（非古籍核定；版本及連結見推導）') : hit.id === 'xueren' ? '血刃現代參考取法（各命中版本見推導，非古籍核定）' : hit.source ? `${hit.source.title}，${/^\d/.test(hit.source.printedPage) ? `印頁${hit.source.printedPage}` : hit.source.printedPage}${hit.supplementaryEvidence?.length ? '；另有現代參考命中，見推導' : ''}` : '太極紫微易經派取法（原典頁碼待補）',
+      sourceLabel: hit.supplementaryOnly ? (hit.id === 'muku' ? '子平真詮印13–14明文墓庫通根三組；未冒稱全面核定' : ['tiantu', 'bazhuan', 'yinyangSha'].includes(hit.id) ? '三命通會卷三原頁起例；版本及位置見後端推導，未冒稱全面核定' : 'Starcrawler官方公開現代參考（非古籍核定；版本及連結見推導）') : hit.id === 'xueren' ? '血刃現代參考取法（各命中版本見推導，非古籍核定）' : hit.source ? `${hit.source.title}，${/^\d/.test(hit.source.printedPage) ? `印頁${hit.source.printedPage}` : hit.source.printedPage}${hit.supplementaryEvidence?.length ? '；另有現代參考命中，見推導' : ''}` : '太極紫微易經派取法（原典頁碼待補）',
       reference: !hit.source || Boolean(hit.supplementaryEvidence?.length),
       tone: hit.supplementaryOnly ? null : toneOf(hit.id),
       anchor: hit.id === 'xueren' || hit.supplementaryOnly ? '' : shenShaItemAnchor(key, hit.id),

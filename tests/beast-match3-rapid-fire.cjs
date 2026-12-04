@@ -3,13 +3,14 @@
  * 連發命中精度：四個尺寸各打三發獨立彈道，落點必須對準該敵獸當下中心（live bounding rect）。
  * 用 ?m3debug=1 的 spawnFlights（只播彈道，不改傷害公式）。
  */
-const { chromium } = require('/workspace/accept-boss-v4/node_modules/playwright');
+const runtime = require('./browser-runtime.cjs');
+const { chromium } = runtime.loadPlaywright();
 const fs = require('node:fs');
 const path = require('node:path');
 
-const BASE = process.env.BASE || 'http://127.0.0.1:3145';
-const OUT = process.env.OUT || '/dev/shm/gem-layout-r5-shots/rapid-fire';
-const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const BASE = runtime.resolveBase();
+const OUT = runtime.resolveOut('/dev/shm/gem-layout-r5-shots/rapid-fire');
+const CHROME = runtime.resolveChrome();
 const TOL = Number(process.env.AIM_TOL || 12);
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -134,7 +135,7 @@ async function measure(page) {
 (async () => {
   const failed = [];
   for (const vp of VIEWPORTS) {
-    let browser = await chromium.launch({ executablePath: CHROME, args: ['--disable-dev-shm-usage', '--no-sandbox', '--renderer-process-limit=1'] });
+    let browser = await chromium.launch({ executablePath: CHROME || undefined, args: ['--disable-dev-shm-usage', '--no-sandbox', '--renderer-process-limit=1'] });
     let context = await browser.newContext({
       viewport: { width: vp.width, height: vp.height },
       isMobile: !!vp.isMobile,
@@ -153,7 +154,7 @@ async function measure(page) {
         await context.close().catch(() => {});
         await browser.close().catch(() => {});
         await new Promise((r) => setTimeout(r, 5000));
-        browser = await chromium.launch({ executablePath: CHROME, args: ['--disable-dev-shm-usage', '--no-sandbox', '--renderer-process-limit=1'] });
+        browser = await chromium.launch({ executablePath: CHROME || undefined, args: ['--disable-dev-shm-usage', '--no-sandbox', '--renderer-process-limit=1'] });
         context = await browser.newContext({
           viewport: { width: vp.width, height: vp.height },
           isMobile: !!vp.isMobile,

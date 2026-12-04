@@ -382,8 +382,12 @@ console.log('\n【080-17】coverage 65 全量＋使用者畫面零原始名');
   const { DUAL_SHENSHA_RULES } = await import(
     pathToFileURL(path.join(root, 'lib/dual-chart-iching-shensha.ts')).href
   );
-  // 血刃只供查表，沒有核定話術，不進阿修羅。
-  const coverageRecords = DUAL_SHENSHA_RULES.filter(([id]) => id !== 'xueren').map(([id, name], index) =>
+  const { ASURA_SOURCE_CONTRACT } = await import(
+    pathToFileURL(path.join(root, 'features/ghost-asura/sourceContract.ts')).href
+  );
+  // 只供查表、沒有核定話術的項目（血刃、福德、伏吟）不進阿修羅。
+  const lookupOnly = new Set(ASURA_SOURCE_CONTRACT.lookupOnlyIds);
+  const coverageRecords = DUAL_SHENSHA_RULES.filter(([id]) => !lookupOnly.has(id)).map(([id, name], index) =>
     record({
       resultId: id,
       ruleId: id,

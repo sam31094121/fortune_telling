@@ -1,5 +1,6 @@
 {
   "supplementaryNatalReferences20261204": {
+    "muku": {"name":"墓庫","version":"ZIPING_NLC_P13_14_EXPLICIT_ROOT_PAIRS_V1","title":"子平真詮日主墓庫通根明文三組","url":"https://commons.wikimedia.org/wiki/File:NLC416-11jh010455-35296_子平真詮.pdf?page=22#file","status":"PENDING_POOL","anchor":"dayStem","table":{"甲":["未"],"乙":[],"丙":["戌"],"丁":[],"戊":[],"己":[],"庚":[],"辛":[],"壬":["辰"],"癸":[]},"scope":"只採印13–14原文明載日主甲逢未、丙逢戌、壬逢辰，查四柱地支；是墓庫通根關係，不是財庫、十二運墓或七煞入墓。其餘日干不在此限定方法適用範圍，不代表所有墓庫法不成立。未知時柱不補。","excluded":"乙戌、丁丑原文明言不作此論；不推算土/金及其他陰干完整墓表，不推財富、健康或事件，不調旺衰權重。"},
     "tiantu": {"name":"天屠煞","version":"SANMING_NLC_V3_P44_DAY_HOUR_20261204_V1","title":"三命通會卷三天屠日支查時支","url":"https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf?page=186#file","status":"PENDING_POOL","anchor":"dayBranch","table":{"子":[],"丑":["亥"],"寅":["戌"],"卯":["酉"],"辰":["申"],"巳":["未"],"午":[],"未":["巳"],"申":["辰"],"酉":["卯"],"戌":["寅"],"亥":["丑"]},"scope":"卷三印44／PDF186原掃描與公開轉錄對讀：只日支查時支；子日午時、午日子時排除。未知時辰為資料不足。只輸出古名匹配，不採疾病、事故或刑罰斷語；不擴年/月柱。"},
     "taijiGuiren": {"name":"太極貴人","alias":"大極貴人（來源原名）","version":"STARCRAWLER_TAIJI_DAY_20261204_V1","title":"Starcrawler太極貴人日干參考法","url":"https://suimei.starcrawler.net/word/taikyokukijin.php","status":"PENDING_POOL","anchor":"dayStem","table":{"甲":["子","午"],"乙":["子","午"],"丙":["卯","酉"],"丁":["卯","酉"],"戊":["丑","辰","未","戌"],"己":["丑","辰","未","戌"],"庚":["寅","亥"],"辛":["寅","亥"],"壬":["巳","申"],"癸":["巳","申"]},"scope":"官方條件表日干查四柱；年柱重視度及空亡屬作用論，本次不生成解讀。"},
     "tianguan": {"name":"天官貴人","version":"STARCRAWLER_TIANGUAN_DAY_20261204_V1","title":"Starcrawler天官貴人日干參考法","url":"https://suimei.starcrawler.net/word/tenkankijin.php","status":"PENDING_POOL","anchor":"dayStem","table":{"甲":["未"],"乙":["辰"],"丙":["巳"],"丁":["酉"],"戊":["戌"],"己":["卯"],"庚":["亥"],"辛":["申"],"壬":["寅"],"癸":["午"]},"scope":"官方條件表日干查各柱地支；不採職業或人生斷語。"},
@@ -393,5 +394,45 @@
     "definedIn": "lib/bazi/engine.ts BAZI_RULE_SET",
     "guard": "npm run test:bazi-skill-file",
     "note": "本平台鎖定的唯一規則版本；改規則只改此處並換版本號"
+  },
+  "supplementaryNatalPillarReferences20261204": {
+    "bazhuanHour": {
+      "id": "bazhuan",
+      "name": "八專",
+      "version": "SANMING_V3_P47_BAZHUAN_HOUR_V1",
+      "title": "三命通會卷三印47八專時柱起例",
+      "url": "https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf",
+      "status": "PENDING_POOL",
+      "pillar": "hour",
+      "targets": [
+        "甲寅",
+        "乙卯",
+        "己未",
+        "丁未",
+        "庚申",
+        "辛酉",
+        "戊戌",
+        "癸丑"
+      ],
+      "scope": "完整時柱干支屬八組之一；原日柱八專獨立保留，不查年/月。未知時辰不判有無。",
+      "location": "卷三印47／PDF189",
+      "excluded": "不接原書婚姻、性別或健康斷語；不將時柱命中送入原日柱老師解讀"
+    },
+    "yinyangSha": {
+      "id": "yinyangSha",
+      "name": "陰陽煞",
+      "version": "SANMING_V3_P46_47_YINYANG_DAY_V1",
+      "title": "三命通會卷三印46–47陰陽煞日柱起例",
+      "url": "https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf",
+      "status": "PENDING_POOL",
+      "pillar": "day",
+      "targets": [
+        "丙子",
+        "戊午"
+      ],
+      "scope": "只查日柱丙子或戊午；原文同時論男女兩種組合，性別不排除客觀名稱。未知時辰不影響已知日柱。",
+      "location": "卷三印46–47／PDF188–189",
+      "excluded": "與陰陽差錯分開；元辰咸池同宮是後續斷語條件，非抹除本項的條件；不接原文關係或性別斷語"
+    }
   }
 }

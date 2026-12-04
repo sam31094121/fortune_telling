@@ -200,7 +200,7 @@ for (let i=0;i<60;i++) for (const mb of BRANCHES) for (const ys of ['甲','丁',
   assert.deepEqual(at('yuedehe'),(['year','month','day','hour'] as const).filter(k=>stemOf(k)===expYuedehe[mb]),`月德合 月${mb}/${ys}${gz}`);
   assert.deepEqual(at('feiren'),(['year','month','hour'] as const).filter(()=>mb===expFeiren[stem]),`飛刃 ${stem}/${mb}`);
   assert.deepEqual(at('jinshen'),[...(['乙丑','己巳','癸酉'].includes(gz)?['day']:[]),...(['乙丑','己巳','癸酉'].includes('癸'+mb)?['hour']:[])],`金神 ${gz}/癸${mb}`);
-  assert.deepEqual(at('bazhuan'),expBazhuan.includes(gz)?['day']:[],`八專 ${gz}`);
+  assert.deepEqual(at('bazhuan'),[...(expBazhuan.includes(gz)?['day']:[]),...(expBazhuan.includes('癸'+mb)?['hour']:[])],`八專 ${gz}`);
   assert.deepEqual(at('jiuchou'),expJiuchou.includes(gz)?['day']:[],`九醜 ${gz}`);
   assert.deepEqual(at('liuxiu'),expLiuxiu.includes(gz)?['day']:[],`六秀 ${gz}`);
   batch4Cases++;
@@ -469,7 +469,7 @@ if(ic.state==='READY'){
   // 導師解盤：每一個神煞都有本派話術（本意→意境→柱位→落地），不嚇人、不下定論。
   for (const [id,name] of DUAL_SHENSHA_RULES) {
     const t=SHENSHA_TEACHER_READINGS[id];
-    if (['xueren', 'fude', 'fuyin', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu'].includes(id)) { assert.equal(t, undefined, 'Reference-only bloodblade has no invented teacher reading'); continue; }
+    if (['xueren', 'fude', 'fuyin', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu', 'yinyangSha', 'muku'].includes(id)) { assert.equal(t, undefined, 'Reference-only bloodblade has no invented teacher reading'); continue; }
     assert.ok(t&&t.essence&&t.imagery&&t.action&&t.theme,`${name} has a complete teacher reading`);
     assert.ok(!Object.values(t).join('').match(/必定|一定會|註定|大凶|血光|死/),`${name} reading avoids fatalistic words`);
   }
@@ -597,7 +597,7 @@ if(ic.state==='READY'){
   assert.ok(onionClaim,'onion psychology is registered');
   for (const [id,name] of DUAL_SHENSHA_RULES) {
     const entry=SHENSHA_ONION[id];
-    if (['xueren', 'fude', 'fuyin', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu'].includes(id)) { assert.equal(entry, undefined, 'Reference-only bloodblade has no invented onion reading'); continue; }
+    if (['xueren', 'fude', 'fuyin', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu', 'yinyangSha', 'muku'].includes(id)) { assert.equal(entry, undefined, 'Reference-only bloodblade has no invented onion reading'); continue; }
     assert.ok(entry&&entry.shell&&entry.heart&&entry.gift,`${name} has shell, heart and gift`);
     assert.ok(!Object.values(entry).map(v=>typeof v==='string'?v:JSON.stringify(v)).join('').match(/症|疾患|障礙|診斷|病/),`${name} onion never diagnoses`);
     if (entry.term) {

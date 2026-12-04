@@ -5,13 +5,14 @@
  *  2) 落點：每發飛行中逐幀比對落點與目標卡當下中心（live bounding rect），命中當幀誤差 ≤ AIM_TOL（預設 1.5px）。
  *  3) 結算：連點 3 發 → 3 個獨立動畫、3 筆結算（FIFO、各一次）；結算時間＝命中當幀（≤ 40ms），命中前傷害數字不可見、敵方 HP 不可先變。
  */
-const { chromium } = require('/workspace/accept-boss-v4/node_modules/playwright');
+const runtime = require('./browser-runtime.cjs');
+const { chromium } = runtime.loadPlaywright();
 const fs = require('node:fs');
 const path = require('node:path');
 
-const BASE = process.env.BASE || 'http://127.0.0.1:3145';
-const OUT = process.env.OUT || '/dev/shm/gem-r9-weapon';
-const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const BASE = runtime.resolveBase();
+const OUT = runtime.resolveOut('/dev/shm/gem-r9-weapon');
+const CHROME = runtime.resolveChrome();
 const TOL = Number(process.env.AIM_TOL || 1.5);
 const SHOTS = Number(process.env.SHOTS || 3);
 fs.mkdirSync(OUT, { recursive: true });
@@ -90,7 +91,7 @@ const RECORDER = () => {
 };
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  const browser = await chromium.launch({ executablePath: CHROME || undefined, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   const summary = [];
   let failed = 0;
   for (const vp of VIEWPORTS) {

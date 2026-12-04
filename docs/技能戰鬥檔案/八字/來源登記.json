@@ -1941,5 +1941,116 @@
         }
       ]
     }
+  },
+  "supplementaryNatalPillarReferences20261204": {
+    "source": "https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf",
+    "transcription": "https://zh.wikisource.org/wiki/三命通會/卷三",
+    "scan": "NLC416-13jh000156-94145館藏識別掃描；未由識別號推定刊年/版次",
+    "review": "已視讀PDF188–189印46–47並對讀錄文；未虛填人工雙人核定或VERIFIED",
+    "methods": {
+      "bazhuanHour": {
+        "id": "bazhuan",
+        "name": "八專",
+        "version": "SANMING_V3_P47_BAZHUAN_HOUR_V1",
+        "title": "三命通會卷三印47八專時柱起例",
+        "url": "https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf",
+        "status": "PENDING_POOL",
+        "pillar": "hour",
+        "targets": [
+          "甲寅",
+          "乙卯",
+          "己未",
+          "丁未",
+          "庚申",
+          "辛酉",
+          "戊戌",
+          "癸丑"
+        ],
+        "scope": "完整時柱干支屬八組之一；原日柱八專獨立保留，不查年/月。未知時辰不判有無。",
+        "location": "卷三印47／PDF189",
+        "excluded": "不接原書婚姻、性別或健康斷語；不將時柱命中送入原日柱老師解讀"
+      },
+      "yinyangSha": {
+        "id": "yinyangSha",
+        "name": "陰陽煞",
+        "version": "SANMING_V3_P46_47_YINYANG_DAY_V1",
+        "title": "三命通會卷三印46–47陰陽煞日柱起例",
+        "url": "https://commons.wikimedia.org/wiki/File:NLC416-13jh000156-94145_三命通會.pdf",
+        "status": "PENDING_POOL",
+        "pillar": "day",
+        "targets": [
+          "丙子",
+          "戊午"
+        ],
+        "scope": "只查日柱丙子或戊午；原文同時論男女兩種組合，性別不排除客觀名稱。未知時辰不影響已知日柱。",
+        "location": "卷三印46–47／PDF188–189",
+        "excluded": "與陰陽差錯分開；元辰咸池同宮是後續斷語條件，非抹除本項的條件；不接原文關係或性別斷語"
+      }
+    },
+    "implementation": "lib/dual-chart-iching-shensha.ts；只消費既有可信四柱，年度停用補充法",
+    "examples": [
+      "八專：甲寅時成立，甲子時不成立；未知時辰BLOCKED_DATA",
+      "陰陽煞：丙子、戊午日成立，丙午日不成立；男女皆查，年/月/時同字不落柱"
+    ],
+    "limits": "僅客觀名稱/柱位，不輸出古文事件預測，不冒稱全卷或全流派已收齊"
+  },
+  "mukuExplicitReference20261204": {
+    "method": {
+      "name": "墓庫",
+      "version": "ZIPING_NLC_P13_14_EXPLICIT_ROOT_PAIRS_V1",
+      "title": "子平真詮日主墓庫通根明文三組",
+      "url": "https://commons.wikimedia.org/wiki/File:NLC416-11jh010455-35296_子平真詮.pdf?page=22#file",
+      "status": "PENDING_POOL",
+      "anchor": "dayStem",
+      "table": {
+        "甲": [
+          "未"
+        ],
+        "乙": [],
+        "丙": [
+          "戌"
+        ],
+        "丁": [],
+        "戊": [],
+        "己": [],
+        "庚": [],
+        "辛": [],
+        "壬": [
+          "辰"
+        ],
+        "癸": []
+      },
+      "scope": "只採印13–14原文明載日主甲逢未、丙逢戌、壬逢辰，查四柱地支；是墓庫通根關係，不是財庫、十二運墓或七煞入墓。其餘日干不在此限定方法適用範圍，不代表所有墓庫法不成立。未知時柱不補。",
+      "excluded": "乙戌、丁丑原文明言不作此論；不推算土/金及其他陰干完整墓表，不推財富、健康或事件，不調旺衰權重。"
+    },
+    "sourceLocation": "國圖識別NLC416-11jh010455-35296《子平真詮》印13–14／PDF22–23，已視讀原頁；未由檔案識別推刊年",
+    "directSupport": [
+      "十干…只要四柱有根",
+      "甲逢未丙逢戌之類",
+      "陽干逢庫如壬逢辰丙坐戌之類"
+    ],
+    "scopeDecision": "本次限定採原文明載三組，不將舉例推廣成十干全表。名稱墓庫表示客觀通根位置，不是原書另立的獨立星曜，也不是吉祥坊私有公式認證。",
+    "negative": [
+      "丙日無戌不命中",
+      "乙日戌不適用本法",
+      "丁日丑不適用本法"
+    ],
+    "example": "1972-06-24女17:30壬子丙午丙戌丁酉，日主丙，四支僅日戌符合；原十二運保持不變",
+    "otherSources": [
+      {
+        "url": "https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v6uzk41f6",
+        "finding": "卷三論十干祿之庫者祿之聚：甲乙未、丙丁戌、戊己壬癸辰、庚辛丑。該段未明日主及查柱全範圍，不混入本法。"
+      },
+      {
+        "url": "https://zh.wikisource.org/wiki/三命通會_(四庫全書本)/卷06",
+        "finding": "墓煞是日主七煞干配辰戌丑未二十組，不能改名墓庫；丙查壬辰壬戌不支持丙戌自坐。"
+      },
+      {
+        "url": "https://wiki.openfate.ai/zh-hant/bazi/twelve-life-stages/tomb",
+        "finding": "官方現代十干墓位自述十二長生，不作獨立墓庫來源；本輪未採。"
+      }
+    ],
+    "status": "ACTIVE_LIMITED_CLASSICAL_REFERENCE_PENDING_REVIEW",
+    "teacher": "無核定斷語，不生成，不影響原旺衰格局"
   }
 }

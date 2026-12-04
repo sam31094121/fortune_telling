@@ -77,6 +77,8 @@ for (const [birthTime, hour, expected] of fixtures) {
     const extra=[['華蓋','辰'],['福星貴人','子戌'],['太極貴人','卯酉'],['天官貴人','巳'],['節度貴人','巳'],['囚獄','卯子']]
       .filter(([,targets])=>targets.includes(branch)).map(([name])=>name).filter(name=>!expectedByPillar[key].includes(name));
     if(key==='hour' && branch==='戌')extra.push('天屠煞');
+    if(key==='hour' && ['甲寅','乙卯','己未','丁未','庚申','辛酉','戊戌','癸丑'].includes(hour))extra.unshift('八專');
+    if(branch==='戌')extra.push('墓庫');
     assert.deepEqual(actualHits.filter(s=>s.supplementaryOnly).map(s=>s.name),extra,`${birthTime} ${key} exact supplemental methods`);
     const column = data.specialStars.card.columns.find(col => col.pillar === key);
     assert.deepEqual(column.hits.map(hit => `${hit.id}:${hit.name}`),
@@ -92,7 +94,7 @@ for (const [birthTime, hour, expected] of fixtures) {
       assert.equal(data.specialStars.rules.xueren.referenceMethod, true);
       assert(!data.specialStars.iching.items.some(hit => hit.id === 'xueren'), 'Lookup-only bloodblade must not acquire a teacher interpretation');
     } else if(item.supplementaryOnly) {
-      if(item.id==='tiantu')assert.equal(item.ruleVersion,'SANMING_NLC_V3_P44_DAY_HOUR_20261204_V1');else assert.match(item.ruleVersion,/^STARCRAWLER_/);assert(item.supplementaryEvidence?.length);
+      if(item.id==='tiantu')assert.equal(item.ruleVersion,'SANMING_NLC_V3_P44_DAY_HOUR_20261204_V1');else if(item.id==='bazhuan')assert.equal(item.ruleVersion,'SANMING_V3_P47_BAZHUAN_HOUR_V1');else if(item.id==='muku')assert.equal(item.ruleVersion,'ZIPING_NLC_P13_14_EXPLICIT_ROOT_PAIRS_V1');else assert.match(item.ruleVersion,/^STARCRAWLER_/);assert(item.supplementaryEvidence?.length);
       assert(!data.specialStars.iching.items.some(hit=>hit.id===item.id&&hit.pillar===({year:'年柱',month:'月柱',day:'日柱',hour:'時柱'}[item.evidence.split(' ')[0].toLowerCase()])),'no invented supplementary teacher reading');
     } else assert.equal(item.ruleVersion, 'REFERENCE_CHART_1974_V1');
   }
