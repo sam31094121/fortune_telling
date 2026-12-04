@@ -72,7 +72,7 @@ const BattleDock = memo(function BattleDock({ match, view, cards, busy = false, 
 
   return (
     <>
-      <nav ref={nav} className={styles.dock} aria-label="出戰神獸・點卡上場或出擊" data-battle-dock data-count={team.length} data-last-ally={lastAlly || undefined}>
+      <nav ref={nav} className={styles.dock} aria-label="出戰神獸・點卡上場或出擊" data-battle-dock data-count={team.length} data-last-ally={lastAlly || undefined} style={{ '--dock-count': team.length } as CSSProperties}>
         {team.map((fighter, index) => {
           const action = switches.get(index);
           const active = index === match.player.active;

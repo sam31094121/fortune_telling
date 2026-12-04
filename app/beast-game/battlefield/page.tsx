@@ -670,6 +670,8 @@ function BattlefieldScreen() {
               <section className={styles.settlementPane} data-settlement-pane role="region" aria-label="對戰結果">
                 <div className={styles.settlementScroll} data-settlement-scroll>
                   <BattlePanel match={match} view={battleView} onAction={act} busy={playing} compact cards={cards} showLog={false} />
+                  {/* 項目8（12-04）：戰利碎片緊接在勝負橫幅之後，首屏就能看到整個碎片框（含下框線）。 */}
+                  {(isTrial || settlement?.saved === true) && <FreeBattleShards reward={reward} />}
                   {stakeError && <p role="alert" className={styles.notice}>{stakeError}<button type="button" className={styles.restart} onClick={() => {
                     if (readCollection().storageError) return;
                     setStakeError('');
@@ -681,7 +683,6 @@ function BattlefieldScreen() {
                   {isTrial && (
                     <p role="status" className={styles.notice} data-battle-result={match.winner}>體驗戰結束：押注 0 張・贏得 0 張・輸掉 0 張。</p>
                   )}
-                  {(isTrial || settlement?.saved === true) && <FreeBattleShards reward={reward} />}
                   {isTrial && <BeastBattleVoice id={`trial:${battleVoiceId}`}
                     text={`${match.winner === 'player' ? '恭喜獲勝！' : match.winner === 'opponent' ? '本場對手獲勝。' : '本場平手。'}這是免押體驗戰。押注零張，贏得零張，輸掉零張。可以換一組戰術再挑戰。`} />}
                 </div>

@@ -650,3 +650,8 @@
 }
 .primaryActions .actionButton:active:not(:disabled), .primaryActions .skillButton:active:not(:disabled) { transform: translateY(1px) scale(.97); filter: brightness(1.08); }
 .primaryActions .actionButton:disabled, .primaryActions .skillButton:disabled { opacity: .5; filter: saturate(.7); }
+
+
+/* 項目10（業主 12-04）：「繼續，阿修羅換卡」只有 27px 高（精簡模式不在 .panel 裡，--height-action-button 沒有值）。
+   給 44px 可按高度；操作區已保留三鍵列高度（約 141.5px），放得下，版面不動。 */
+.compactActions > .actionButton { min-height: 44px; padding: 8px 16px; }

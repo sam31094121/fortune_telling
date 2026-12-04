@@ -107,3 +107,7 @@
 .infoBtn { position: relative; width: 22px; height: 22px; min-height: 22px; min-width: 22px; padding: 0; margin-right: 2px; border-radius: 50%; border: 1px solid #ffd479a6; background: #ffffff10; color: #ffd479; font-size: 12px; font-weight: 900; line-height: 1; cursor: pointer; touch-action: manipulation; }
 .infoBtn[data-alert]::after { content: ''; position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: #ff6b5a; box-shadow: 0 0 6px #ff6b5a; }
 .pace, .heading strong { white-space: nowrap; } @media (max-width: 380px) { .heading strong { font-size: 11px; letter-spacing: 0; } }
+
+/* 項目10（業主 12-04）：標題列 12-04 已壓扁（28px），「？」外觀維持 22×22，不放大圓圈、不加高標題列。
+   只用看不見的點擊範圍補到 44×44：上緣到螢幕頂，往下 20px、往右 19px；左邊只到與「自動」鈕之間的間距，不搶「自動」。 */
+.infoBtn::before { content: ''; position: absolute; top: -4px; bottom: -20px; left: -4px; right: -19px; }

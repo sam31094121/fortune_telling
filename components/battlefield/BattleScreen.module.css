@@ -293,7 +293,13 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  overflow: hidden;
+  /* 12-04：整個結算層只有一條捲動。頁尾（首戰贈卡＋再戰鈕）接在戰利碎片後面，
+     不再固定佔住下半部（贈卡送出後頁尾高達 478px，捲動窗只剩 189px，碎片框整塊被切掉）。 */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
   box-sizing: border-box;
   background: linear-gradient(#0e1a2c, #09121f);
   color: #e7eef9;
@@ -301,14 +307,10 @@
 }
 .settlementScroll,
 .split[data-dock='true'] > [data-settlement-pane] > [data-settlement-scroll] {
-  flex: 1 1 0%;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  padding: 12px 12px 8px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow: visible;
+  padding: 8px 12px 0;
 }
 .split[data-dock='true'][data-finished='true'] > [data-settlement-pane] > .footer,
 .split[data-dock='true'][data-finished='true'] > [data-settlement-pane] > [data-settlement-footer] {
@@ -320,3 +322,19 @@
   margin-top: 0;
   background: #09121f;
 }
+
+/* 項目8（業主 12-04）：首屏要看到整個戰利碎片框（含下框線），360／390／768／1280 都一樣。
+   只在結算層裡：勝負橫幅收緊（圖示 64→28、字 36px、內距收小，四樣區分線索都保留），
+   碎片兌換兩顆鈕並排（仍 56px 高，長輩好按）。不動對戰中畫面、不動碎片帳本與兌換邏輯。 */
+.settlementScroll [data-battle-result-banner] { padding: 10px 12px 8px; gap: 0; }
+.settlementScroll [data-battle-result-banner] > span:first-child { font-size: 28px; }
+.settlementScroll [data-battle-result-banner] > strong { font-size: 36px; }
+.settlementScroll [data-free-battle-shards] { margin-top: 8px; padding: 10px 12px 12px; gap: 6px; }
+.settlementScroll [data-free-battle-shards] div:has(> button + button) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.settlementScroll [data-free-battle-shards] div:has(> button + button) > button { padding: 4px 8px; font-size: 15px; line-height: 1.3; letter-spacing: 0; }
+/* 勝場最多 5 條戰績（勝利、完勝／穩健、速戰、合體、連勝）：在結算層改成置中小籤並排，「＋N 片」字收小，
+   最多 5 條時 360 首屏仍放得下整個碎片框。只改排列與字級，條目與數字照帳本原樣。 */
+.settlementScroll [data-free-battle-shards] > p:has(+ ul) { font-size: 28px; }
+.settlementScroll [data-free-battle-shards] ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.settlementScroll [data-free-battle-shards] ul > li { padding: 1px 7px; font-size: 14px; line-height: 1.45; }
+.settlementScroll [data-winner] { padding: 10px 10px; }
