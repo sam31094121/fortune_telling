@@ -12,7 +12,7 @@ const BLOODBLADE = baziSkill.bloodbladeReference;
 const BLOODBLADE_YEAR_DAY = baziSkill.bloodbladeYearDayReference;
 const NATAL_SUPPLEMENT = baziSkill.supplementaryNatalReferences20261204;
 const PILLAR_SUPPLEMENT = baziSkill.supplementaryNatalPillarReferences20261204;
-const SUPPLEMENT_IDS = ['huagai', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu', 'muku'] as const;
+const SUPPLEMENT_IDS = ['huagai', 'fuxing', 'taijiGuiren', 'tianguan', 'jiedu', 'qiuyu', 'tiantu', 'muku', 'gejiao'] as const;
 const YANGREN: Record<Stem, Branch> = { 甲: '卯', 乙: '辰', 丙: '午', 丁: '未', 戊: '午', 己: '未', 庚: '酉', 辛: '戌', 壬: '子', 癸: '丑' };
 
 // ── 太極紫微易經派取法（本站自家一派，業主定案 2026-09-27）──────────────
@@ -423,13 +423,13 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
   }
 
   // Separate modern-reference natal methods. Never feed these into synthetic annual pillars.
-  const supplementaryMethods = (includeNatalSupplement ? SUPPLEMENT_IDS : []).flatMap(id => (id === 'qiuyu' ? ['year','day'] as const : [id === 'huagai' ? 'month' : 'day'] as const).map(anchorKey => {
+  const supplementaryMethods = (includeNatalSupplement ? SUPPLEMENT_IDS : []).flatMap(id => (id === 'qiuyu' ? ['year','day'] as const : [id === 'huagai' ? 'month' : id === 'gejiao' ? 'year' : 'day'] as const).map(anchorKey => {
     const method = NATAL_SUPPLEMENT[id];
     const branchAnchor = method.anchor !== 'dayStem';
     const anchor = branchAnchor ? core.pillars[anchorKey].earthlyBranch : core.dayMaster.stem;
     const targets = (method.table as Record<string, string[]>)[anchor];
-    const matchedPillars = coreReady ? pillars.filter(key => (id !== 'tiantu' || key === 'hour') && core.pillars[key] !== 'UNKNOWN' && targets.includes(core.pillars[key].earthlyBranch)) : [];
-    const ruleText = `${method.title}：${branchAnchor ? ({year:'年支',month:'月支',day:'日支'}[anchorKey]) : '日干'}${anchor}查${targets.join('、')}；${id === 'tiantu' ? '僅查時支，排除子午互見' : '四柱地支皆查'}〔${method.version}；${method.url}〕`;
+    const matchedPillars = coreReady ? pillars.filter(key => (id !== 'tiantu' || key === 'hour') && (id !== 'gejiao' || key === 'day') && core.pillars[key] !== 'UNKNOWN' && targets.includes(core.pillars[key].earthlyBranch)) : [];
+    const ruleText = `${method.title}：${branchAnchor ? ({year:'年支',month:'月支',day:'日支'}[anchorKey]) : '日干'}${anchor}查${targets.join('、')}；${id === 'tiantu' ? '僅查時支，排除子午互見' : id === 'gejiao' ? '只查日支' : '四柱地支皆查'}〔${method.version}；${method.url}〕`;
     if (coreReady) for (const key of matchedPillars) {
       const existing = raw.find(hit => hit.id === id && hit.evidence.startsWith(`${key.toUpperCase()} `));
       const evidence = { version: method.version, sourceUrl: method.url, rule: ruleText };
@@ -442,10 +442,10 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
         ruleVersion: method.version, supplementaryOnly: true, supplementaryEvidence: [evidence] });
     }
     return { id, version: method.version, sourceUrl: method.url, sourceStatus: method.status, applicable: id !== 'muku' || targets.length > 0, anchorKey, anchor, targets, matchedPillars,
-      unknownPillars: core.pillars.hour === 'UNKNOWN' ? ['hour'] : [],
-      status: !coreReady ? 'BLOCKED_CORE' : id === 'muku' && !targets.length ? 'NOT_APPLICABLE' : core.pillars.hour === 'UNKNOWN' ? 'PARTIAL' : matchedPillars.length ? 'MATCHED' : 'NOT_MATCHED' };
+      unknownPillars: core.pillars.hour === 'UNKNOWN' && id !== 'gejiao' ? ['hour'] : [],
+      status: !coreReady ? 'BLOCKED_CORE' : id === 'muku' && !targets.length ? 'NOT_APPLICABLE' : core.pillars.hour === 'UNKNOWN' && id !== 'gejiao' ? 'PARTIAL' : matchedPillars.length ? 'MATCHED' : 'NOT_MATCHED' };
   }));
-  for (const id of SUPPLEMENT_IDS.filter(id=>id!=='huagai')) {
+  for (const id of SUPPLEMENT_IDS.filter(id=>id!=='huagai' && id!=='gejiao')) {
     const method=NATAL_SUPPLEMENT[id];
     rules[id] = { ...reference(method.scope),
     reasons: [['tiantu','muku'].includes(id) ? '原掃描起例已對讀，未虛填雙人核定；只輸出原文限定條件匹配' : '2026-12-04業主採用官方現代參考，非古籍核定'],

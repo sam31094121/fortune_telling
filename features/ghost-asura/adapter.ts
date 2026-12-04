@@ -110,7 +110,7 @@ export function adaptVerifiedShenSha(
     ? stars.coverage.filter(row => !ASURA_SOURCE_CONTRACT.lookupOnlyIds.includes(row?.id as string)).map(row => {
       // The new natal-only method has no approved teacher interpretation. Preserve
       // existing HuaGai interpretation evidence without turning a new lookup into a reading.
-      if (!row || !['huagai', 'bazhuan'].includes(row.id) || !Array.isArray(row.matchedPillars) || !Array.isArray(stars.raw)) return row;
+      if (!row || !['huagai', 'bazhuan', 'gejiao'].includes(row.id) || !Array.isArray(row.matchedPillars) || !Array.isArray(stars.raw)) return row;
       const excluded = stars.raw.filter(hit=>hit.id===row.id && hit.supplementaryOnly)
         .map(hit=>hit.evidence.split(' ')[0].toLowerCase());
       const matchedPillars=row.matchedPillars.filter(key=>!excluded.includes(key));

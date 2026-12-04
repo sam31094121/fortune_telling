@@ -4,6 +4,29 @@ import { calculateDualChart } from '../lib/dual-chart';
 import { flowYears, flowYearAt } from '../lib/bazi/engine';
 import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../lib/dual-chart-iching-shensha';
 
+// 官方隔角補法：十二年支只查日支，與原法取聯集，不污染原輸入。
+{
+ const base=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+ const expected:Record<string,string>={子:'卯',丑:'卯',寅:'午',卯:'午',辰:'午',巳:'酉',午:'酉',未:'酉',申:'子',酉:'子',戌:'子',亥:'卯'};
+ let checks=0;
+ for(const y of '子丑寅卯辰巳午未申酉戌亥') for(const d of '子丑寅卯辰巳午未申酉戌亥') {
+  const c=structuredClone(base.core); c.shenSha=[]; c.pillars.year.earthlyBranch=y as any;c.pillars.day.earthlyBranch=d as any;
+  const before=JSON.stringify(c); const r=buildDualChartShenSha(c,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
+  assert.equal(JSON.stringify(c),before);
+  assert.deepEqual(r.supplementaryMethods.find(m=>m.id==='gejiao')!.matchedPillars,expected[y]===d?['day']:[]);
+  assert.equal(r.byPillar.day.filter(h=>h.id==='gejiao').length,expected[y]===d?1:0);
+  const oldTarget='子丑寅卯辰巳午未申酉戌亥'[('子丑寅卯辰巳午未申酉戌亥'.indexOf(d)+2)%12];
+  for(const k of ['year','month','hour'] as const){assert(c.pillars[k]!=='UNKNOWN');assert.equal(r.byPillar[k].some(h=>h.id==='gejiao'),c.pillars[k].earthlyBranch===oldTarget);}
+  c.pillars.hour='UNKNOWN'; const u=buildDualChartShenSha(c,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
+  assert.deepEqual(u.supplementaryMethods.find(m=>m.id==='gejiao')!.matchedPillars,expected[y]===d?['day']:[]);
+  assert(!u.byPillar.hour.length); checks++;
+ }
+ const live=calculateDualChart({birthDate:'1990-01-08',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
+ assert(live.specialStars.byPillar.day.some(h=>h.id==='gejiao' && h.supplementaryOnly));
+ assert(!live.specialStars.iching.items.some(h=>h.id==='gejiao'),'new method must not borrow old-method teacher text');
+ console.log('Gejiao year/day supplemental table: '+checks+' pairs, old-method union and unknown-hour passed');
+}
+
 // 子平真詮印13–14明文三組；不由財庫、十二運墓推補未見條文。
 {
  const base=calculateDualChart({birthDate:'1972-06-24',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
@@ -113,7 +136,9 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
   }
   const unknown=structuredClone(sample.core); unknown.pillars.hour='UNKNOWN'; unknown.shenSha=unknown.shenSha.filter(h=>!h.evidence.startsWith('HOUR '));
   const partial=buildDualChartShenSha(unknown,sample.bazi.professionalChart.traditionalInterpretationGate!,'female');
-  assert(partial.supplementaryMethods.every(m=>m.status==='PARTIAL'&&m.unknownPillars.includes('hour')));
+  assert.equal(partial.supplementaryMethods.find(m=>m.id==='gejiao')!.status,'NOT_MATCHED');
+  assert.deepEqual(partial.supplementaryMethods.find(m=>m.id==='gejiao')!.unknownPillars,[]);
+  assert(partial.supplementaryMethods.filter(m=>m.id!=='gejiao').every(m=>m.status==='PARTIAL'&&m.unknownPillars.includes('hour')));
   assert.equal(partial.byPillar.hour.length,0);
   const blocked=buildDualChartShenSha(sample.core,sample.bazi.professionalChart.traditionalInterpretationGate!,'female',{passed:false,mismatches:['test']});
   assert(blocked.supplementaryMethods.every(m=>m.status==='BLOCKED_CORE'&&m.matchedPillars.length===0));
