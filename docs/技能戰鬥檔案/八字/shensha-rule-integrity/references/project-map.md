@@ -73,3 +73,43 @@
 - 外部對讀入口：[國家圖書館《增訂命理探原》1938再版](https://taiwanebook.ncl.edu.tw/zh-tw/book/NCL-9910006747)。書目已核為袁樹珊著、潤德堂出版，僅作既定1937取法的校對參考；書目存在不證每條公式或預測效度。
 
 本批接點恢復後已驗：八字81、八字紫微交叉104、API到元件6組、後端到顯示3組、輸出可用性及型別檢查。新加的健康反例另驗移除延伸、同時縮減規則與coverage、缺柱、重複coverage，防止「少算也通過」。最新結果與未測項記錄於 `reports/dual-chart/shensha-source-ui-2026-09-26.md`，不把快照當永久保證。
+
+
+## 現行整合契約（2026-12-04）
+
+正式指紋 c08bbaa46cce9e09a4b488a6dcb8d8f6bd802f9a（Production READY，已實測）。此節優先於歷史未發布描述；不是來源核定或永久零錯保證。
+
+- **入口**：本技能SKILL.md → 本接點表。八字.json提供已採補充方法資料；來源登記.json保存原文定位及限制；buildDualChartShenSha是唯一現行本命神煞組裝入口。原有硬編指定版本公式仍位於該既有引擎，沒有假稱全部已移入JSON，也不在本次搬移公式。
+- **原規則清單**：lib/dual-chart-iching-shensha.ts的DUAL_SHENSHA_RULES與REFERENCE_RULE_VERSION；完整名稱及採用條件見 [特星神煞公式表](../../特星神煞公式表.md)。該表是scripts/build-shensha-formula-table.cjs產物，不可手改或當第二運算來源；抽樣彙整不代替全條件測試。
+- **多方法契約**：僅已授權方法獨立判定後聯集，按神煞ID＋pillar去重；supplementaryEvidence或bloodbladeMethods保留方法證據，不能因去重丟柱。未取得時柱不補造；不命中、資料不足、來源受限分開。
+- **下游**：specialStars.byPillar → card.columns（column.pillar）→ BaziChart畫面及既有列印。同一後端結果，前端不查表、不另加來源長文。補充命中沒有適用老師內容時只顯名稱，不借原法話術，也不因此刪除命中。年度合成柱不自動取得本命補法。
+- **責任界線**：本次只整理；原四柱、格局、旺衰、命宮、流年與其他卡片不改。下列是指標，不複製公式；取主、表值、柱位、例外、未知處理以對應JSON條目及實際引擎為準，兩者不符須報可重現差異，不能任選其一。
+
+| 八字.json入口 | 方法 | 版本 | 狀態 |
+|---|---|---|---|
+| `bloodbladeReference` | 問真血刃現代軟體參考取法 | `WENZHEN_XUEREN_REFERENCE_20261130_V1` | PENDING_POOL |
+| `bloodbladeYearDayReference` | Starcrawler血刃年支／日支現代參考法 | `STARCRAWLER_XUEREN_REFERENCE_20261203_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.taohua` | 桃花 | `STARCRAWLER_TAOHUA_YEAR_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.gejiao` | 隔角 | `STARCRAWLER_GEJIAO_YEAR_DAY_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.muku` | 墓庫 | `ZIPING_NLC_P13_14_EXPLICIT_ROOT_PAIRS_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.tiantu` | 天屠煞 | `SANMING_NLC_V3_P44_DAY_HOUR_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.taijiGuiren` | 太極貴人 | `STARCRAWLER_TAIJI_DAY_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.tianguan` | 天官貴人 | `STARCRAWLER_TIANGUAN_DAY_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.jiedu` | 節度貴人 | `STARCRAWLER_JIEDU_DAY_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.qiuyu` | 囚獄 | `STARCRAWLER_QIUYU_YEAR_DAY_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.yangrenPattern` | 陽刃格（月令條件） | `ZIPING_YANGREN_MONTH_CONDITION_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.authorization` | undefined | `undefined` | undefined |
+| `supplementaryNatalReferences20261204.huagai` | 華蓋 | `STARCRAWLER_HUAGAI_MONTH_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.fuxing` | 福星貴人 | `STARCRAWLER_FUXING_DAY_20261204_V1` | PENDING_POOL |
+| `supplementaryNatalReferences20261204.unknownTime` | undefined | `undefined` | undefined |
+| `supplementaryNatalReferences20261204.exclusions` | undefined | `undefined` | undefined |
+| `supplementaryNatalPillarReferences20261204.bazhuanHour` | 八專 | `SANMING_V3_P47_BAZHUAN_HOUR_V1` | PENDING_POOL |
+| `supplementaryNatalPillarReferences20261204.yinyangSha` | 陰陽煞 | `SANMING_V3_P46_47_YINYANG_DAY_V1` | PENDING_POOL |
+
+### 固定驗收入口
+
+- tests/annual-shensha-paper.test.ts：補充表正反例、桃花576條件、隔角144條件、未知時辰與原法聯集。
+- tests/dual-chart-iching-shensha-extension.test.ts：原指定方法全表、柱位及隔離；隔角預期含已採補法，不刪原斷言。
+- tests/iching-shensha-live-api.test.mjs：七個實際API案例、四種缺時辰、原命中與補充命中分別精確斷言，再核對真實元件與列印契約。
+- 正式頁已於本日獨立瀏覽器驗1972女17:30：原25筆逐柱保留，只新增hour:taohua為26；換1990-01-09女17:30為17且無桃花，再切回26。390/768/1024/1440模擬視窗、實際API與列印DOM一致；不是實機。專案外taohua-production-1972-audit.json及PDF保存證據，未改使用者右側表單。
+- 來源PENDING_POOL不因工程測試通過升VERIFIED。全站原health65/68中的舊API預期已修並重跑通過，神獸終局與補珠仍失敗；本輪無例外，不以既有並行發布冒稱門檻全過。

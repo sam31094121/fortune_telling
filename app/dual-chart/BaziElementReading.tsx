@@ -13,7 +13,6 @@ export default function BaziElementReading({ chart, core, tianYun, zodiac, suppl
       ['喜用神', [value(chart.gods?.joyGod), value(chart.gods?.usefulGod)].filter(Boolean).join('、')],
       ['忌神', value(chart.gods?.avoidGod)],
       ['格局', value(chart.structurePattern?.primaryPattern)],
-      [supplementaryPattern?.label ?? '補充判格', ready && supplementaryPattern?.status === 'MATCHED' ? supplementaryPattern.text ?? '' : ''],
       ['天運五行', ready && tianYun?.element && ['金', '木', '水', '火', '土'].includes(tianYun.element) ? tianYun.element : ''],
       ['星座', ready ? zodiac ?? '' : ''],
       ['命宮', core.mingGong], ['身宮', core.shenGong],
@@ -23,5 +22,6 @@ export default function BaziElementReading({ chart, core, tianYun, zodiac, suppl
       // 版面整齊：整格字數少的排上面、最多的排最下面；字數相同維持原順序（Array.sort 為穩定排序）
       .sort((x, y) => (x[0].length + String(x[1]).length) - (y[0].length + String(y[1]).length))
       .map(([label, input]) => <div key={label} data-reading={['強弱', '喜用神', '忌神', '格局', '天運五行', '星座'].includes(label) || undefined}><dt>{label}</dt><dd>{input}</dd></div>)}
+    {supplementaryPattern && <div data-reading="supplementary-pattern"><dt>{supplementaryPattern.label}</dt><dd>{supplementaryPattern.displayText}</dd></div>}
   </dl>;
 }

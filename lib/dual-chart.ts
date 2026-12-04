@@ -108,6 +108,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     version: patternMethod.version, sourceStatus: patternMethod.status, sourceUrl: patternMethod.url,
     label: patternMethod.label, text: supplementaryPatternReady && patternTarget === bazi.pillars.month.earthlyBranch ? patternMethod.title : null,
     status: !supplementaryPatternReady ? 'BLOCKED_CORE' : patternTarget === bazi.pillars.month.earthlyBranch ? 'MATCHED' : 'NOT_MATCHED',
+    displayText: !supplementaryPatternReady ? patternMethod.displayStatus.BLOCKED_CORE : patternTarget === bazi.pillars.month.earthlyBranch ? patternMethod.title : patternMethod.displayStatus.NOT_MATCHED,
     dayStem: bazi.dayMaster.stem, monthBranch: bazi.pillars.month.earthlyBranch,
     scope: patternMethod.scope, exclusions: patternMethod.exclusions,
   };

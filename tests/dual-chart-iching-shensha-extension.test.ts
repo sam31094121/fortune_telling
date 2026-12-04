@@ -385,8 +385,10 @@ for (const day of BRANCHES) for (const key of ['year','month','hour'] as const) 
   const output=buildDualChartShenSha(fixture,gate,'male');
   const matched=candidate===target;
   assert.equal(output.rules.gejiao.outputStatus,'READY');
-  assert.deepEqual(output.coverage.find(s=>s.id==='gejiao')?.matchedPillars,matched?[key==='year'?'year':key]:[]);
-  assert.equal(output.byPillar.day.some(s=>s.id==='gejiao'),false,'day is anchor, never target');
+  const supplementalDay=({子:'卯',丑:'卯',寅:'午',卯:'午',辰:'午',巳:'酉',午:'酉',未:'酉',申:'子',酉:'子',戌:'子',亥:'卯'} as Record<string,string>)[fixture.pillars.year.earthlyBranch]===day;
+  const expected=['hour','day','month','year'].filter(p=>(matched&&p===key)||(supplementalDay&&p==='day'));
+  assert.deepEqual(output.coverage.find(s=>s.id==='gejiao')?.matchedPillars,expected);
+  assert.equal(output.byPillar.day.some(s=>s.id==='gejiao'),supplementalDay,'day receives only independently sourced year/day supplement');
   gejiaoCases++;
 }
 assert.equal(blocked.raw.some(s=>s.id==='gejiao'),false);

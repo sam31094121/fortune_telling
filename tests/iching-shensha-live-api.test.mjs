@@ -79,6 +79,8 @@ for (const [birthTime, hour, expected] of fixtures) {
     if(key==='hour' && branch==='戌')extra.push('天屠煞');
     if(key==='hour' && ['甲寅','乙卯','己未','丁未','庚申','辛酉','戊戌','癸丑'].includes(hour))extra.unshift('八專');
     if(branch==='戌')extra.push('墓庫');
+    // 官方年支巳查午；只新增參考命中，不混入原日支法。
+    if(branch==='午' && !expectedByPillar[key].includes('桃花'))extra.push('桃花');
     assert.deepEqual(actualHits.filter(s=>s.supplementaryOnly).map(s=>s.name),extra,`${birthTime} ${key} exact supplemental methods`);
     const column = data.specialStars.card.columns.find(col => col.pillar === key);
     assert.deepEqual(column.hits.map(hit => `${hit.id}:${hit.name}`),

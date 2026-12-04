@@ -144,11 +144,14 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
   assert.equal(sample.bazi.professionalChart.structurePattern.primaryPattern,'劫財格','primary classification preserved');
   assert.equal(sample.supplementaryPattern.text,'陽刃格（月令條件）');
   assert.equal(sample.supplementaryPattern.status,'MATCHED');
+  assert.equal(sample.supplementaryPattern.displayText,'陽刃格（月令條件）');
   assert.equal(sample.supplementaryPattern.sourceStatus,'PENDING_POOL');
   for(const [birthDate,birthTime,gender] of [['1974-06-28','18:00','male'],['1987-08-12','08:00','female']]) {
     const other=calculateDualChart({birthDate,birthTime,gender,calendarType:'solar',timezone:'Asia/Taipei'});
     assert.equal(other.supplementaryPattern.status,'NOT_MATCHED','庚午月、癸申月不是五陽日干刃月');
     assert.equal(other.supplementaryPattern.text,null);
+    assert.equal(other.supplementaryPattern.label,'補充判格');
+    assert.equal(other.supplementaryPattern.displayText,'未符合已收錄補充條件');
   }
   for(const column of sample.specialStars.card.columns) for(const hit of column.hits.filter(h=>h.id==='fuxing'||(h.id==='huagai'&&column.pillar==='day'))) {
     assert.equal(hit.reference,true,'source status retained in backend'); assert.equal(hit.displayOnlyName,true,'new customer hit shows name only'); assert.equal(hit.anchor,''); assert.equal(hit.tone,null);
