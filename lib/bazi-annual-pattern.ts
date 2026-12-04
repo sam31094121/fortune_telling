@@ -1,62 +1,67 @@
-// 流年格局（後端運算，前端只顯示）。
-// 依據：《三命通會》引徐子平論格局，以印、食、官、財為綱——官怕傷、財怕劫、印怕財、食怕梟
-// （維基文庫《三命通會（四庫全書本）》卷五）。來源狀態 PENDING_POOL：尚未逐頁核對原掃描，
-// 不冒稱古籍核定；只收這四組，七殺、傷官、比劫等格沒有收錄的條文，一律如實標「本站未收錄」。
-// 流年引動：流年天干等於月令藏干之一，視為該年引動該十神之格（本站取法，非古籍條文）。
+// 流年格局名稱（後端運算，前端只顯示名稱）。
+// 取名規則與命盤「補充判格」完全同一套（《子平真詮評注》月令分類，狀態 PENDING_POOL）：
+//   月令是刃月 → 陽刃格；月令是祿月 → 建祿格；陰干月令本氣劫財 → 月劫格；
+//   雜氣月（辰戌丑未）或單透 → 依「透出的月令藏干十神」取名。
+// 逐年的差別只有一處：把「該年流年天干」也算進透出的天干。月令條件（陽刃、建祿、月劫）
+// 不看透干，所以每年名稱不變，不會把戊日午月誤稱「劫財格」。本站取法，不冒稱古籍逐年條文。
 
-export const ANNUAL_PATTERN_VERSION = 'SANMING_FOUR_FEARS_ANNUAL_20261204_V1';
+export const ANNUAL_PATTERN_VERSION = 'ANNUAL_PATTERN_NAME_20261204_V2';
 export const ANNUAL_PATTERN_STATUS = 'PENDING_POOL';
-export const ANNUAL_PATTERN_SOURCE = '《三命通會》引徐子平論格局：官怕傷、財怕劫、印怕財、食怕梟（原掃描頁待核對）';
 
-/** 本命主格 → 該格所怕的十神（只含出處明載的四組）。 */
-const FEARS: Record<string, { fear: readonly string[]; rule: string }> = {
-  正官格: { fear: ['傷官'], rule: '官怕傷' },
-  正財格: { fear: ['劫財'], rule: '財怕劫' },
-  偏財格: { fear: ['劫財'], rule: '財怕劫' },
-  正印格: { fear: ['正財', '偏財'], rule: '印怕財' },
-  偏印格: { fear: ['正財', '偏財'], rule: '印怕財' },
-  食神格: { fear: ['偏印'], rule: '食怕梟' },
-};
+export interface PatternRules {
+  ordinary: readonly string[];
+  zaqi: readonly string[];
+  lu: Readonly<Record<string, string>>;
+  /** 陽刃表：日干 → 刃月地支。 */
+  yangren: Readonly<Record<string, string>>;
+  yangrenTitle: string;
+  pendingText: string;
+}
 
-export interface AnnualPatternInput {
-  /** 本命主格局，例如「正官格」；沒有則 null。 */
-  primaryPattern: string | null;
-  /** 月令藏干（天干＋十神）。 */
+export interface PatternNameInput {
+  dayStem: string;
+  dayYinYang: '陽' | '陰';
+  monthBranch: string;
+  /** 月令藏干，依本氣、中氣、餘氣順序。 */
   monthHidden: ReadonlyArray<{ stem: string; tenGod: string }>;
-  flowStem: string;
-  flowStemGod: string;
-  flowBranchGod: string;
+  /** 已透出的天干（年干、月干、時干；流年再加該年天干）。 */
+  exposedStems: readonly string[];
+  rules: PatternRules;
+}
+
+/** 命盤與流年共用的取名函式：回傳格名清單與取名依據。 */
+export function classifyPatternNames(input: PatternNameInput): { names: string[]; basis: string } {
+  const { rules, dayStem, monthBranch, monthHidden } = input;
+  if (rules.yangren[dayStem] === monthBranch) return { names: [rules.yangrenTitle], basis: 'MONTH_YANGREN' };
+  if (rules.lu[dayStem] === monthBranch) return { names: ['建祿格（月令條件）'], basis: 'MONTH_LU' };
+  if (input.dayYinYang === '陰' && !rules.zaqi.includes(monthBranch) && monthHidden[0]?.tenGod === '劫財') {
+    return { names: ['月劫格（月令條件）'], basis: 'MONTH_JIE' };
+  }
+  const exposed = new Set(input.exposedStems);
+  const candidates = monthHidden.filter(h => exposed.has(h.stem) && rules.ordinary.includes(h.tenGod));
+  if (rules.zaqi.includes(monthBranch)) return { names: [...new Set(candidates.map(h => h.tenGod + '格'))], basis: 'ZAQI_EXPOSED' };
+  if (candidates.length === 1) return { names: [candidates[0].tenGod + '格'], basis: 'SINGLE_EXPOSED' };
+  return { names: [], basis: 'UNRESOLVED' };
 }
 
 export interface AnnualPattern {
-  status: 'COVERED_CLEAR' | 'COVERED_HIT' | 'NOT_COVERED' | 'NO_PATTERN';
-  /** 畫面小格用的短字。 */
-  shortText: string;
-  /** 完整一句，後端組好。 */
+  /** 這一年的格局名稱；沒有可取的名稱時為 null，前端顯示後端給的待判定字樣。 */
+  name: string | null;
   displayText: string;
-  activated: string | null;
-  rule: string | null;
+  basis: string;
+  flowStem: string;
   version: string;
   sourceStatus: string;
-  source: string;
 }
 
-export function buildAnnualPattern(input: AnnualPatternInput): AnnualPattern {
-  const base = { version: ANNUAL_PATTERN_VERSION, sourceStatus: ANNUAL_PATTERN_STATUS, source: ANNUAL_PATTERN_SOURCE };
-  const activatedGod = input.monthHidden.find(h => h.stem === input.flowStem)?.tenGod ?? null;
-  const activated = activatedGod ? `${activatedGod}格被引動` : null;
-  const activatedNote = activated ? `；流年天干${input.flowStem}透出月令藏干，${activated}` : '';
-  if (!input.primaryPattern) {
-    return { ...base, status: 'NO_PATTERN', shortText: activated ?? '無格局', displayText: `本命格局未定${activatedNote}`, activated, rule: null };
-  }
-  const covered = FEARS[input.primaryPattern];
-  if (!covered) {
-    return { ...base, status: 'NOT_COVERED', shortText: activated ?? '未收錄', displayText: `${input.primaryPattern}：本站未收錄流年條文${activatedNote}`, activated, rule: null };
-  }
-  const hits = [input.flowStemGod, input.flowBranchGod].filter(g => covered.fear.includes(g));
-  if (hits.length) {
-    const where = [input.flowStemGod, input.flowBranchGod].map((g, i) => (covered.fear.includes(g) ? (i === 0 ? '天干' : '地支') + g : null)).filter(Boolean).join('、');
-    return { ...base, status: 'COVERED_HIT', shortText: `犯${hits[0]}`, displayText: `${input.primaryPattern}：流年${where}，${covered.rule}${activatedNote}`, activated, rule: covered.rule };
-  }
-  return { ...base, status: 'COVERED_CLEAR', shortText: activated ?? '無犯', displayText: `${input.primaryPattern}：流年未見${covered.fear.join('、')}（${covered.rule}）${activatedNote}`, activated, rule: covered.rule };
+export function buildAnnualPattern(input: Omit<PatternNameInput, 'exposedStems'> & { natalExposedStems: readonly string[]; flowStem: string; ready: boolean }): AnnualPattern {
+  const base = { version: ANNUAL_PATTERN_VERSION, sourceStatus: ANNUAL_PATTERN_STATUS, flowStem: input.flowStem };
+  if (!input.ready) return { ...base, name: null, displayText: '資料核對未通過', basis: 'BLOCKED_CORE' };
+  const year = classifyPatternNames({ ...input, exposedStems: [...input.natalExposedStems, input.flowStem] });
+  // 該年多透一個藏干而判不出單一格名時，沿用本命盤的格名，不留空白。
+  const natal = year.names.length ? year : classifyPatternNames({ ...input, exposedStems: input.natalExposedStems });
+  const names = year.names.length ? year.names : natal.names;
+  const basis = year.names.length ? year.basis : natal.names.length ? 'NATAL_FALLBACK' : year.basis;
+  if (!names.length) return { ...base, name: null, displayText: input.rules.pendingText, basis };
+  return { ...base, name: names.join('、'), displayText: names.join('、'), basis };
 }
