@@ -199,3 +199,24 @@
 @media(prefers-reduced-motion:reduce){.landMark{animation:r9-land .46s var(--impact-ms,828ms) both;opacity:1}.landMark::before{animation-duration:.5s}}
 /* r9：選中框改用 outline（不被棋盤側的 box-shadow 規則蓋掉），2px 元素色、內縮 2px。 */
 .slots button[data-selected="true"]:not(:disabled){outline:2px solid var(--treasure-color);outline-offset:-2px}
+
+/* ===== GB-13 空間比例（業主 12-04 語音）：寶器列「有多大就有多大」 =====
+   只改可見尺寸與可讀性，不改寶器玩法、數量、點擊邏輯。
+   1) 數量 0 的待機圖示原本 saturate(.45)＋opacity .52 偏暗看不清細節；提高到仍可分辨「空」但看得清紋路。
+   2) 手機直向：格高 26→34、圖示 18→26；透明 ::before 往上延伸改 -11px，點擊區仍 ≥45px（不縮小）。
+   3) 平板／手機橫向（≥641）：格高 44 不變，圖示 18→26。
+   4) 寬螢幕分欄（≥1000 橫式、高 >540）：扁格子改成接近方形的 80px 高（約 87×80），圖示 36px。 */
+.slots button[data-count="0"]{filter:saturate(.85);opacity:.86}
+@media (max-width:640px){
+  .inventory:not([data-side-dock="true"]):not([data-solo-weapon="true"]) .slots button{height:34px;min-height:34px}
+  .inventory:not([data-side-dock="true"]):not([data-solo-weapon="true"]) .slots button::before{top:-11px}
+  .inventory:not([data-side-dock="true"]):not([data-solo-weapon="true"]) .slots button:not([data-long="true"]) svg{width:26px;height:26px}
+}
+@media (min-width:641px){
+  .inventory:not([data-side-dock="true"]):not([data-solo-weapon="true"]) .slots button:not([data-long="true"]) svg{width:26px;height:26px}
+}
+@media (orientation: landscape) and (min-width: 1000px) and (min-aspect-ratio: 5/4) and (min-height: 541px){
+  .inventory:not([data-side-dock="true"]):not([data-solo-weapon="true"]) .slots button{height:80px;min-height:80px;border-radius:10px}
+  .inventory:not([data-side-dock="true"]):not([data-solo-weapon="true"]) .slots button:not([data-long="true"]) svg{width:36px;height:36px}
+  .inventory:not([data-side-dock="true"]):not([data-solo-weapon="true"]) .slots span{font-size:16px;line-height:18px}
+}

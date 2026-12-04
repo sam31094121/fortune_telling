@@ -38,6 +38,7 @@ function FlightPath({ f, side, refinedLightning }: { f: ElementFlight; side: 'al
     const dur = reduce ? 0 : (enemy ? 400 : 650);
     const start = performance.now();
     let raf = 0;
+    let settle = 0; // GB-13：尺寸改變後多畫幾幀，等棋盤／側欄重新量測完成
     const samples: { x: number; y: number }[] = [];
     const sourceSel = enemy
       ? `[data-testid="match3-enemy"][data-id="${f.sourceId}"]`
@@ -78,10 +79,11 @@ function FlightPath({ f, side, refinedLightning }: { f: ElementFlight; side: 'al
         impactRef.current.setAttribute('data-impact-y', String(Math.round(y2 * 10) / 10));
         impactRef.current.setAttribute('opacity', t >= 0.82 || reduce ? '1' : String(Math.max(0, (t - 0.55) / 0.27)));
       }
-      if (t < 1) raf = requestAnimationFrame(paint);
+      if (t < 1 || settle-- > 0) raf = requestAnimationFrame(paint);
     };
     raf = requestAnimationFrame(paint);
-    const relayout = () => { /* 下一幀 paint 會重讀 live rect */ };
+    // GB-13：飛行結束後（t≥1 已停 rAF）視窗尺寸改變時再畫一幀，命中點跟著重讀的 live rect 走（分欄版面改高度會移動目標）。
+    const relayout = () => { settle = 4; cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
     window.addEventListener('resize', relayout);
     window.addEventListener('orientationchange', relayout);
     window.addEventListener('scroll', relayout, true);

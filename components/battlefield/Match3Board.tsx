@@ -899,7 +899,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         // 每次「多隻小卡」的量測都更新間距（在棋盤寬度設定之後），放大那一刻棋盤停在前一刻的位置。
         if (teamEl && !lastAllyOn && !foeEnlarged) compactReserve.current = { chrome: liveChrome, wrapH: flowHeight, teamH: teamEl.getBoundingClientRect().height, hold: compactReserve.current?.hold };
         let chrome = (lastAllyOn || foeEnlarged) && compactReserve.current ? compactReserve.current.chrome : liveChrome;
-        const landscapePlay = window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches;
+        // GB-13：寬螢幕橫式（≥1000、寬高比 ≥5:4，例如 1280×800）也走左右分欄，與 CSS 同一條媒體查詢。
+        const landscapePlay = window.matchMedia('(orientation: landscape) and (max-height: 540px), (orientation: landscape) and (min-width: 1000px) and (min-aspect-ratio: 5/4)').matches;
         element.setAttribute('data-landscape-play', landscapePlay ? 'true' : 'false');
         const liveRows = Math.max(1, (board?.length || cfg.rows));
         if (cfg.id === 'hard45' || cfg.id === 'hard45b') {
@@ -911,13 +912,19 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           const foeHeight = window.innerWidth >= 1000 ? Math.max(measuredFoeHeight, (contentWidth - 16) / 5 + 14) : measuredFoeHeight;
           if (landscapePlay) {
             // 橫向改為左右分欄：敵我在側欄，棋盤可用幾乎整段高度，珠子不再縮到無法連線。
-            chrome = (header?.getBoundingClientRect().height || 28) + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + number(style.marginBottom) + 8;
+            // GB-13：標題列只佔左側欄，棋盤欄用滿整段高度（只扣外殼上下內距與 1px 安全量）。
+            chrome = number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + number(style.marginTop) + number(style.marginBottom);
           } else {
-            chrome = (header?.getBoundingClientRect().height || 32) + foeHeight + baselineCard + 44 + 26 + 3 + 8 + number(style.marginBottom) + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + 4 * number(wrapStyle.rowGap);
+            // GB-13 空間比例：原本固定預留「44＋26＋3＋8」給能量列與寶器列，比實際多約 29px。改成實際的能量列（26）與寶器格高，
+            // 棋盤只受寬度上限約束時就撐到外殼內寬（手機 360／390 單珠變大，棋盤底仍貼我方能量列）。
+            // 用固定的 CSS 尺寸（能量列 26、寶器格 手機 34／≥641 為 44），不讀即時高度：最後一隻／決戰放大時預算不變，棋盤不跳。
+            const reserveBelow = cfg.id === 'hard45' ? 26 + (window.innerWidth <= 640 ? 34 : 44) + 4 + number(style.marginBottom) : 44 + 26 + 3 + 8 + number(style.marginBottom);
+            chrome = (header?.getBoundingClientRect().height || 32) + foeHeight + baselineCard + reserveBelow + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + 4 * number(wrapStyle.rowGap);
           }
         }
         const available = height - chrome - 1;
-        const boardBudget = landscapePlay ? Math.max(160, contentWidth * 0.62) : contentWidth;
+        // GB-13：分欄時棋盤可吃到 63.5% 寬，1280×800 改由高度決定（上下右三邊只留外殼內距）；844×390 本來就由高度決定，不受影響。
+        const boardBudget = landscapePlay ? Math.max(160, contentWidth * 0.635) : contentWidth;
         // 直向敵方改為兩排後，改依實際列數算珠徑，避免把 8 列高度上限疊在加高的敵列上把棋盤縮小。珠徑仍受寬度上限約束，不會無故放大。
         const layoutRows = liveRows;
         const cell = Math.max(18, Math.min((boardBudget - horizontal - (cfg.cols - 1) * number(style.columnGap)) / cfg.cols, (available - vertical - (layoutRows - 1) * number(style.rowGap)) / layoutRows));
@@ -1025,8 +1032,9 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       if (asuraEl && boardJoin && foesJoin) {
         const ab = asuraEl.getBoundingClientRect();
         const bb = boardJoin.getBoundingClientRect();
-        const gapY = `${Math.max(0, Math.round((bb.top - ab.bottom) * 100) / 100)}px`;
-        const gapX = `${Math.max(0, Math.round((bb.left - ab.right) * 100) / 100)}px`;
+        // GB-13：取到 1/64px（瀏覽器排版單位）向下取整，延伸後只會貼齊、不會因四捨五入多出半像素壓進棋盤。
+        const gapY = `${Math.max(0, Math.floor((bb.top - ab.bottom) * 64) / 64)}px`;
+        const gapX = `${Math.max(0, Math.floor((bb.left - ab.right) * 64) / 64)}px`;
         if (foesJoin.style.getPropertyValue('--asura-board-gap') !== gapY) foesJoin.style.setProperty('--asura-board-gap', gapY);
         if (foesJoin.style.getPropertyValue('--asura-board-gap-x') !== gapX) foesJoin.style.setProperty('--asura-board-gap-x', gapX);
       }
