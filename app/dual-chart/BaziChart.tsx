@@ -29,7 +29,6 @@ export function PillarGrid({ result, compact = false, language = 'zh', shenshaCa
   const hasData = Array.isArray(result.core.shenSha);
   const row = (title: string, render: (key: typeof order[number]) => ReactNode, className?: string) => <tr className={className}>{order.map(key => <td key={key}>{render(key)}</td>)}<th scope="row">{title}</th></tr>;
   return <table className={`${styles.pillarGrid} ${compact ? styles.compactGrid : ''}`} aria-label={compact ? '中央八字摘要' : '八字四柱時日月年主表'}>
-    {!compact && shenshaCards && result.specialStars?.card?.referenceNotice && <caption data-shensha-reference-note style={{ captionSide: 'bottom', textAlign: 'left', fontSize: '12px', lineHeight: 1.5 }}>{result.specialStars.card.referenceNotice}</caption>}
     {!compact && shenshaCards && result.specialStars?.card?.unavailableNotice && <caption className={result.specialStars.unavailableRules?.length === 1 && result.specialStars.unavailableRules[0].id === 'xueren' ? styles.bloodbladeUnavailableNotice : undefined} style={{ captionSide: 'bottom', textAlign: 'left', padding: '6px 0', fontSize: '12px', lineHeight: 1.5 }}>{result.specialStars.card.unavailableNotice}</caption>}
     <thead><tr>{order.map(key => <th key={key} scope="col">{labels[key]}柱</th>)}<th>項目</th></tr></thead>
     <tbody>
@@ -456,11 +455,12 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
       <aside className={styles.baziSidebar}>
         <ElementRing seasonal={result.seasonalElements} percentages={pc.elementStatistics.percentages} monochrome={monochrome} hideCircle />
         <BaziElementReading chart={pc} core={core} tianYun={result.tianYun} zodiac={result.zodiac} supplementaryPattern={result.supplementaryPattern} />
-        <h3 className={styles.subheading}>流年 · {annual[0].year}–{annual.at(-1)?.year}</h3>
-        {[0, 5, 10].map(start => <table key={start} className={styles.annualGrid} aria-label={`流年 ${annual[start].year} 年起`}><tbody>
-          <tr>{annual.slice(start, start + 5).reverse().map(a => <th key={a.year}>{a.year}<small>{a.age}虛歲</small></th>)}</tr>
-          <tr>{annual.slice(start, start + 5).reverse().map(a => <td key={a.year}><b>{a.ganzhi}</b><span>{a.stemGod}</span><span>{a.branchGod}</span></td>)}</tr>
-          <tr>{annual.slice(start, start + 5).reverse().map(a => <td key={a.year} className={styles.annualShensha} title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>)}</tr>
+        {[0, 5, 10].map(start => <table key={start} className={styles.annualGrid} aria-label={`流年 ${annual[start === 0 ? 1 : start].year} 年起`}><tbody>
+          <tr>{annual.slice(start, start + 5).reverse().map(a => a === annual[0]
+            ? <th key="range" rowSpan={3} className={styles.annualRange} aria-label={`流年 ${annual[1].year} 至 ${annual.at(-1)?.year}`}><span>流年</span><span>{annual[1].year}</span><span className={styles.annualRangeDivider} aria-hidden="true">～</span><span>{annual.at(-1)?.year}</span></th>
+            : <th key={a.year}>{a.year}<small>{a.age}虛歲</small></th>)}</tr>
+          <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => <td key={a.year}><b>{a.ganzhi}</b><span>{a.stemGod}</span><span>{a.branchGod}</span></td>)}</tr>
+          <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => <td key={a.year} className={styles.annualShensha} title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>)}</tr>
         </tbody></table>)}
         <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>
       </aside>

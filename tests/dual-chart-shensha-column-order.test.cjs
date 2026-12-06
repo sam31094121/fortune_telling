@@ -175,7 +175,8 @@ console.log('PASS: embedded-layout health reads linked visible names and rejects
  for(const printMode of [false,true]){
   const html=renderToStaticMarkup(React.createElement(PillarGrid,{result:positive,shenshaCards:true,printMode}));
   assert.equal((html.match(/data-shensha-result="xueren"/g)||[]).length,2);
-  assert(html.includes(positive.specialStars.card.referenceNotice));
+  assert(positive.specialStars.card.referenceNotice, '後端保留血刃取法來源');
+  assert(!html.includes(positive.specialStars.card.referenceNotice), '客戶四柱表不顯示血刃取法說明');
   assert(!html.includes('血刃尚未提供'));
  }
  console.log('PASS bloodblade: '+cases+' lookup/placement fixtures, real positive/negative, unknown hour, reference status, screen/print source label, no invented interpretation');
