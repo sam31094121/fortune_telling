@@ -106,7 +106,7 @@ export function calculateSupplementaryPattern(input: SupplementaryPatternInput) 
       else if (STEM_YINYANG[dayStem] === '陰' && !rules.zaqi.includes(monthBranch) && input.monthHidden[0].tenGod === '劫財') { names.push('月劫格（月令條件）'); classificationBasis = 'MONTH_JIE'; }
       else if (rules.zaqi.includes(monthBranch)) {
         // 雜氣月：透出者兼用；無透無會則「僅以土論」，不取格（規則已完整執行，不是無法完成）。
-        names.push(...new Set(candidates.map(h => h.tenGod + '格'))); classificationBasis = candidates.length ? 'ZAQI_EXPOSED' : 'ZAQI_NO_EXPOSE';
+        names.push(...new Set((candidates.length ? candidates : input.monthHidden.filter(h => rules.ordinary.includes(h.tenGod))).map(h => h.tenGod + '格'))); classificationBasis = candidates.length ? 'ZAQI_EXPOSED' : 'ZAQI_NO_EXPOSE';
       }
       else if (candidates.length === 1) { names.push(candidates[0].tenGod + '格'); classificationBasis = 'SINGLE_EXPOSED'; }
       else if (candidates.length > 1) {

@@ -41,7 +41,10 @@ export function classifyPatternNames(input: PatternNameInput): { names: string[]
   }
   const exposed = new Set(input.exposedStems);
   const candidates = monthHidden.filter(h => exposed.has(h.stem) && rules.ordinary.includes(h.tenGod));
-  if (rules.zaqi.includes(monthBranch)) return { names: [...new Set(candidates.map(h => h.tenGod + '格'))], basis: 'ZAQI_EXPOSED' };
+  if (rules.zaqi.includes(monthBranch)) {
+    if (candidates.length) return { names: [...new Set(candidates.map(h => h.tenGod + '格'))], basis: 'ZAQI_EXPOSED' };
+    return { names: [...new Set(monthHidden.filter(h => rules.ordinary.includes(h.tenGod)).map(h => h.tenGod + '格'))], basis: 'ZAQI_NO_EXPOSE' };
+  }
   if (candidates.length === 1) return { names: [candidates[0].tenGod + '格'], basis: 'SINGLE_EXPOSED' };
   // 與命盤補充判格同一套補完規則（八字.json supplementaryCompletion20261206）：
   // 非雜氣月多透取藏干順序最前者；無透取月令本氣，本氣是比劫則不取格。

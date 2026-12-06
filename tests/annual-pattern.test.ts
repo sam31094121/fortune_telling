@@ -12,8 +12,8 @@ for (const flowStem of ['甲', '乙', '丙', '丁', '己', '壬']) {
 }
 // 2) 雜氣月：流年天干透出月令藏干，才多出該十神格名。
 const zq = (flowStem: string) => buildAnnualPattern({ dayStem: '戊', dayYinYang: '陽', monthBranch: '未', monthHidden: [{ stem: '己', tenGod: '劫財' }, { stem: '丁', tenGod: '正印' }, { stem: '乙', tenGod: '正官' }], natalExposedStems: ['甲', '壬', '庚'], flowStem, ready: true, rules });
-assert.equal(zq('丁').name, '正印格'); assert.equal(zq('乙').name, '正官格'); assert.equal(zq('辛').name, null, '本命也無單一格名時才留待判定');
-assert.equal(zq('辛').displayText, '待判定');
+assert.equal(zq('丁').name, '正印格'); assert.equal(zq('乙').name, '正官格'); assert.equal(zq('辛').name, '正印格、正官格', '雜氣月無透：多派並列，列出藏干所有正格十神');
+assert.equal(zq('辛').displayText, '正印格、正官格');
 // 3) 資料核對未通過：不給名稱。
 assert.equal(buildAnnualPattern({ dayStem: '戊', dayYinYang: '陽', monthBranch: '午', monthHidden: [], natalExposedStems: [], flowStem: '甲', ready: false, rules }).displayText, '資料核對未通過');
 
