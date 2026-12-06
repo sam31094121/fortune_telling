@@ -298,6 +298,7 @@
           "version": "PARTY_SHARE_2026_11_26",
           "weakMaximum": 0.42,
           "strongMinimum": 0.52,
+          "strongMinimumInSeason": 0.45,
           "ratioPrecision": 1000
         },
         "evidenceBoundary": "現行產品參考方法；先將加權比例四捨五入至三位小數再比較含等號門檻。42/52及藏干1/0.5/0.3、月令1.5權重尚無逐條原典定量依據；案例吻合不等於核定原典。"

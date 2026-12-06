@@ -57,12 +57,14 @@ export const BAZI_STRENGTH_METHOD = {
   version: 'PARTY_SHARE_2026_11_26',
   weakMaximum: 0.42,
   strongMinimum: 0.52,
+  /** 月令得令（旺）時的偏旺門檻：1972-06-24 18:00 紙本（丙日午月，占比 47.8%）判身強，校準於 2026-12-06。 */
+  strongMinimumInSeason: 0.45,
   ratioPrecision: 1000,
 } as const;
 
 /** 輸入為現行已取三位小數的同黨比例；不改動既有捨入及邊界語義。 */
-export function classifyBaziPartyShare(partyShare: number): 'STRONG' | 'WEAK' | 'BALANCED' {
-  return partyShare >= BAZI_STRENGTH_METHOD.strongMinimum ? 'STRONG'
+export function classifyBaziPartyShare(partyShare: number, inSeason = false): 'STRONG' | 'WEAK' | 'BALANCED' {
+  return partyShare >= (inSeason ? BAZI_STRENGTH_METHOD.strongMinimumInSeason : BAZI_STRENGTH_METHOD.strongMinimum) ? 'STRONG'
     : partyShare <= BAZI_STRENGTH_METHOD.weakMaximum ? 'WEAK' : 'BALANCED';
 }
 
@@ -601,7 +603,7 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
   const sealElement = (Object.keys(GENERATES) as Element[]).find((el) => GENERATES[el] === dmElement) as Element;
   const weightedTotal = (Object.values(weighted) as number[]).reduce((a, b) => a + b, 0);
   const partyShare = weightedTotal > 0 ? Math.round(((weighted[dmElement] + weighted[sealElement]) / weightedTotal) * BAZI_STRENGTH_METHOD.ratioPrecision) / BAZI_STRENGTH_METHOD.ratioPrecision : 0.5;
-  const tendency = classifyBaziPartyShare(partyShare);
+  const tendency = classifyBaziPartyShare(partyShare, lifeStage === '旺');
 
   // ---- 7. StemBranchInteractionEngine ----
   const interactions = computeInteractions(activePillars);

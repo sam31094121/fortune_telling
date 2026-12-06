@@ -441,6 +441,8 @@ function buildStrengthFactors(pillars: BaziPillars, counts: Record<TraditionalEl
   ];
 }
 
+const YANGREN_MONTH: Record<string, string> = { 甲: '卯', 丙: '午', 戊: '午', 庚: '酉', 壬: '子' };
+
 function buildStructurePattern(pillars: BaziPillars, hourKnown: boolean, distribution: BaziTenGodDistribution, strength: BaziProfessionalChart['strengthAnalysis']): BaziStructurePattern {
   const top = distribution.ranked[0]?.tenGod ?? '平衡';
   // 格局（本派固定取法，業主定案 2026-11-26「透干取格」）：
@@ -451,7 +453,8 @@ function buildStructurePattern(pillars: BaziPillars, hourKnown: boolean, distrib
   const mixed = distribution.dominant.length >= 3;
   const brokenBy = distribution.ranked.filter((item) => item.score >= 1.6 && item.tenGod !== top).map((item) => item.tenGod);
   return {
-    primaryPattern: monthMain + '格',
+    // 陽干日主逢月支為其羊刃（甲卯、丙午、戊午、庚酉、壬子）：紙本（1972-06-24 丙午月）取名陽刃格。
+    primaryPattern: YANGREN_MONTH[pillars.day.stem] === pillars.month.branch ? '陽刃格' : monthMain + '格',
     supportingPattern: top + '主導',
     stability: mixed ? 'mixed' : strength.verdict === '中和' ? 'stable' : 'unstable',
     mixed,

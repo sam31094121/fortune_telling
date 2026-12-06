@@ -175,7 +175,7 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
     assert.equal(result.byPillar[key].filter(h=>h.id===id).length,expected?1:0,'no duplicate same-column hit'); cases++;
   }
   assert.deepEqual(sample.specialStars.supplementaryMethods.filter(m=>['huagai','fuxing'].includes(m.id)).map(m=>[m.id,m.matchedPillars]),[['huagai',['day']],['fuxing',['day','year']]]);
-  assert.equal(sample.bazi.professionalChart.structurePattern.primaryPattern,'劫財格','primary classification preserved');
+  assert.equal(sample.bazi.professionalChart.structurePattern.primaryPattern,'陽刃格','1972 丙午月紙本：陽刃格（2026-12-06 校準）');
   assert.equal(sample.supplementaryPattern.text,'陽刃格（月令條件）');
   assert.equal(sample.supplementaryPattern.legacyStatus,'CLASSIFIED_PENDING_FORMATION');
   assert.equal(sample.supplementaryPattern.status,'CALCULATED');
@@ -418,4 +418,16 @@ console.log('annual shensha paper golden: ok');
   assert.deepEqual(r.specialStars.bloodbladeMethods[0].matchedPillars,[],'未月查酉，本例四柱無酉');
   assert.ok(w.baziSourceGuide.sections.find(x=>x.title==='血刃與月空')!.text.includes('本盤月支申，查表地支為辰；符合柱位：時柱。'));
   assert.ok(r.baziSourceGuide.sections.find(x=>x.title==='血刃與月空')!.text.includes('本盤月支未，查表地支為酉；符合柱位：無。'));
+}
+
+// 1972-06-24 18:00 紙本（丙日午月）：身強、喜用土金、忌火、格局陽刃格、天運木
+{
+  const r: any = calculateDualChart({ birthDate: '1972-06-24', birthTime: '18:00', gender: 'male', calendarType: 'solar', timezone: 'Asia/Taipei' });
+  const pc = r.bazi.professionalChart;
+  assert.equal(pc.strengthAnalysis.verdict, '偏旺');
+  assert.equal(pc.structurePattern.primaryPattern, '陽刃格');
+  assert.deepEqual([pc.gods.joyGod, pc.gods.usefulGod].sort(), ['土', '金']);
+  assert.equal(pc.gods.avoidGod, '火');
+  assert.equal(r.tianYun?.element, '木');
+  console.log('1972 paper strength / pattern / gods: ok');
 }
