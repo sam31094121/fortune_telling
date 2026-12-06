@@ -2,7 +2,7 @@ import type { DualChartResult } from '@/lib/dual-chart';
 import styles from './dual-chart.module.css';
 
 /** Owner-authorized local-method reference display; source status and shared gates stay unchanged. */
-export default function BaziElementReading({ chart, core, tianYun, zodiac, supplementaryPattern, elementPattern }: { chart: DualChartResult['bazi']['professionalChart']; core: DualChartResult['core']; tianYun?: DualChartResult['tianYun']; zodiac?: string; supplementaryPattern?: DualChartResult['supplementaryPattern']; elementPattern?: DualChartResult['elementPattern'] }) {
+export default function BaziElementReading({ chart, core, tianYun, zodiac, supplementaryPattern }: { chart: DualChartResult['bazi']['professionalChart']; core: DualChartResult['core']; tianYun?: DualChartResult['tianYun']; zodiac?: string; supplementaryPattern?: DualChartResult['supplementaryPattern'] }) {
   const ready = chart.traditionalInterpretationGate?.coreReady === true;
   const value = (input: unknown) => ready && typeof input === 'string' && input.trim() && !['UNKNOWN', 'NOT_CALCULATED'].includes(input)
     ? input : '';
@@ -23,6 +23,5 @@ export default function BaziElementReading({ chart, core, tianYun, zodiac, suppl
       .sort((x, y) => (x[0].length + String(x[1]).length) - (y[0].length + String(y[1]).length))
       .map(([label, input]) => <div key={label} data-reading={['強弱', '喜用神', '忌神', '格局', '天運五行', '星座'].includes(label) || undefined}><dt>{label}</dt><dd>{input}</dd></div>)}
     {supplementaryPattern && <div data-reading="supplementary-pattern"><dt>{supplementaryPattern.label}</dt><dd>{supplementaryPattern.displayText}</dd></div>}
-    {elementPattern && <div data-reading="element-pattern"><dt>五行成局</dt><dd>{elementPattern.displayText}</dd></div>}
   </dl>;
 }
