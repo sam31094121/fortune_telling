@@ -118,7 +118,7 @@ export const DUAL_SHENSHA_RULES: ReadonlyArray<readonly [string, string]> = [
   ['suipo', '歲破'], ['yuekong', '月空'], ['jielu', '截路空亡'], ['tianzhuan', '天轉'], ['dizhuan', '地轉'], ['shiling', '十靈'], ['ride', '日德'], ['rigui', '日貴'],
   ['panan', '攀鞍'], ['anlu', '暗祿'], ['jinshenDay', '進神'], ['tuishen', '退神'],
   ['gonglu', '拱祿'], ['xueren', '血刃'],
-  ['fude', '福德'], ['fuyin', '伏吟'], ['fuxing', '福星貴人'],
+  ['fude', '福德'], ['tianxi', '天喜'], ['fuyin', '伏吟'], ['fuxing', '福星貴人'],
   ['taijiGuiren', '太極貴人'], ['tianguan', '天官貴人'], ['jiedu', '節度貴人'], ['qiuyu', '囚獄'], ['tiantu', '天屠煞'], ['yinyangSha', '陰陽煞'], ['muku', '墓庫'],
 ];
 
@@ -192,6 +192,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     bazhuan: reference('日柱為甲寅、乙卯、丁未、戊戌、己未、庚申、辛酉、癸丑者。只看日柱。'),
     jiuchou: reference('日柱為戊子、戊午、壬子、壬午、乙卯、乙酉、己卯、己酉、辛卯、辛酉者。只看日柱。'),
     liuxiu: reference('日柱為丙午、丁未、戊子、戊午、己丑、己未者。只看日柱。'),
+    tianxi: reference('年支對沖紅鸞之位（子年酉、丑年申…），查月日時；依 1972 男紙本（年支子→時支酉），單一樣本；只查表、不另寫解讀。'),
     fude: reference('年支順數九位（歲神福德），查月日時；依 1965 男紙本（年支巳→日支寅），單一樣本；與披麻同位；只查表、不另寫解讀。'),
     fuyin: reference('後面柱的地支與前面柱相同，標在後面那一柱（年→月→日→時）；依 1965 男紙本（時支巳同年支巳），單一樣本；只查表、不另寫解讀。'),
     sangmen: reference('年支順數兩位（歲神喪門），查月日時；讀法採本派提醒與轉化。'),
@@ -318,6 +319,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
         const target = BRANCHES[(yi + YEAR_OFFSET[id]) % 12];
         branchHit(id, name, target, rest, `年支${y}順數${label}位${name}在${target}；查月日時`);
       }
+      branchHit('tianxi', '天喜', BRANCHES[(21 - yi) % 12], rest, `年支${y}天喜在${BRANCHES[(21 - yi) % 12]}；查月日時（依紙本）`);
       branchHit('fude', '福德', BRANCHES[(yi + 9) % 12], rest, `年支${y}順數九位福德在${BRANCHES[(yi + 9) % 12]}；查月日時（依紙本）`);
       branchHit('wugui', '五鬼', BRANCHES[(yi + YEAR_OFFSET.wugui) % 12], rest, `年支${y}順數四位五鬼在${BRANCHES[(yi + 4) % 12]}；查月日時`);
       branchHit('jinkui', '金匱', TRINE_TABLE.jiangxing[yearTrine], rest, `年支${y}（${yearTrine}）金匱在${TRINE_TABLE.jiangxing[yearTrine]}；查月日時`);

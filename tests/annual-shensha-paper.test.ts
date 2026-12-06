@@ -431,3 +431,17 @@ console.log('annual shensha paper golden: ok');
   assert.equal(r.tianYun?.element, '木');
   console.log('1972 paper strength / pattern / gods: ok');
 }
+
+// 1972-06-24 18:00 紙本逐柱特星神煞（只增不減：紙本有的後端一定要有）
+{
+  const r: any = calculateDualChart({ birthDate: '1972-06-24', birthTime: '18:00', gender: 'male', calendarType: 'solar', timezone: 'Asia/Taipei' });
+  const names = (k: string) => (r.specialStars.byPillar[k] ?? []).map((h: any) => h.name);
+  const must: Record<string, string[]> = {
+    year: ['月破', '飛刃', '血刃', '隔角'],
+    month: ['歲破', '災煞', '月德', '羊刃', '將星'],
+    day: ['天狗', '血刃', '寡宿', '月德', '墓庫', '華蓋', '福星貴人'],
+    hour: ['天喜', '福德', '桃花', '天乙貴人'],
+  };
+  for (const [k, list] of Object.entries(must)) for (const n of list) assert.ok(names(k).includes(n), `1972 紙本 ${k} 柱應有 ${n}，實際 ${names(k).join('、')}`);
+  console.log('1972 paper special stars by pillar: ok');
+}
