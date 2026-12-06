@@ -1,5 +1,6 @@
 'use client';
 import { useId } from 'react';
+import { ElementTreasureOrb } from '@/components/bazi/customer/ElementTreasureOrb';
 import styles from './dual-chart.module.css';
 
 const elements = ['木', '火', '土', '金', '水'] as const;
@@ -12,8 +13,31 @@ function sectorPath(start: number, share: number) {
   return `M${point(74, start)} A74 74 0 0 1 ${point(74, mid)} A74 74 0 0 1 ${point(74, end)} L${point(50, end)} A50 50 0 0 0 ${point(50, mid)} A50 50 0 0 0 ${point(50, start)} Z`;
 }
 
-export default function ElementRing({ percentages, monochrome = false, hideCircle = false }: { percentages: Record<typeof elements[number], number>; monochrome?: boolean; hideCircle?: boolean }) {
+export default function ElementRing({ percentages, seasonal, monochrome = false, hideCircle = false }: { percentages: Record<typeof elements[number], number>; seasonal?: { title: string; note: string; elements: { element: string; text: string; tenGodText: string; tenGodShares: { name: string; percentage: number }[] }[] }; monochrome?: boolean; hideCircle?: boolean }) {
   const id = useId().replace(/:/g, '');
+  // 五行直列表依業主確認採金木水火土；各列數值直接顯示後端值。
+  if (hideCircle) {
+    const points = [
+      { element: '金' },
+      { element: '木' },
+      { element: '水' },
+      { element: '火' },
+      { element: '土' },
+    ] as const;
+    const orbElement = { 土: '地', 火: '火', 木: '風', 水: '水', 金: '空' } as const;
+    return <section className={styles.elementSummary} aria-label={seasonal?.title}>
+      <p className={styles.micro}><strong>{seasonal?.title}</strong></p>
+
+      <table aria-label="五行季節旺衰與現有加權統計對照" className={styles.elementComparisonTable}>
+        <thead><tr><th>五行</th><th>季節旺衰</th><th>加權比例</th></tr></thead>
+        <tbody>{points.map(p => <tr key={p.element} data-element={p.element}>
+          <th scope="row"><span className={styles.elementRowOrb}>{!monochrome && <ElementTreasureOrb element={orbElement[p.element]} released animated={false} preview visualScale={.7} />}<span className={styles.elementRowName}>{p.element}</span></span><small style={{ display: 'block', fontWeight: 400, fontSize: 12 }}>{seasonal?.elements.find(item => item.element === p.element)?.tenGodShares.map(god => <span key={god.name} className={styles.elementGodShare}><span>{god.name}</span><span>{god.percentage}%</span></span>)}</small></th>
+          <td>{seasonal?.elements.find(item => item.element === p.element)?.text}</td>
+          <td>{percentages[p.element]}%</td>
+        </tr>)}</tbody>
+      </table>
+    </section>;
+  }
   const total = elements.reduce((sum, el) => sum + percentages[el], 0);
   let accumulated = 0;
   const sectors = elements.map((element, index) => {

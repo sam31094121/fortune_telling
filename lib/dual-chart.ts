@@ -1,4 +1,4 @@
-import { buildZhongQiMingGong, flowYearAt, flowYears, calculateTenGod, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
+import { buildZhongQiMingGong, flowYearAt, flowYears, calculateTenGod, BAZI_ENGINE, type BaziPillarModel, STEMS, STEM_ELEMENT, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
 import { LunarUtil } from 'lunar-typescript';
 import baziSkill from '../docs/技能戰鬥檔案/八字/八字.json';
 import { getZodiacSign } from './zodiac';
@@ -9,6 +9,26 @@ import { runBaziLayer, runIChingLayer, runZiweiLayer } from './three-core-engine
 import { buildShenShaIChing } from './iching-shensha-iching';
 import { buildShenShaGhost, GHOST_SEALED, sealShenShaGhost, type ShenShaGhostView, type ShenShaGhostSealed } from './iching-shensha-ghost';
 import { buildShenShaAsura, type ShenShaAsuraView } from './iching-shensha-asura';
+
+export function buildSeasonalElementDisplay(monthBranch?: string, dayStem?: Stem, pillars: BaziPillarModel[] = []) {
+  const method = baziSkill.seasonalElementDisplay;
+  const scores: Record<string, number> = {};
+  if (dayStem) for (const pillar of pillars) {
+    const add = (stem: Stem, weight: number) => { const god = calculateTenGod(dayStem, stem); scores[god] = (scores[god] ?? 0) + weight; };
+    add(pillar.heavenlyStem, 1);
+    for (const hidden of pillar.hiddenStems) add(hidden.stem, hidden.weight * (pillar.key === 'MONTH' ? BAZI_ENGINE.monthQiMultiplier : 1));
+  }
+  const total = Object.values(scores).reduce((sum, score) => sum + score, 0);
+  const season = (Object.keys(method.monthGroups) as (keyof typeof method.monthGroups)[]).find(key => (method.monthGroups[key] as string[]).includes(monthBranch ?? ''));
+  return { status: season ? 'CALCULATED' as const : 'INSUFFICIENT_DATA' as const,
+    title: method.title, note: method.note, version: method.version, source: method.source,
+    monthBranch: monthBranch ?? null, season: season ?? null,
+    elements: (['木', '火', '土', '金', '水'] as const).map(element => ({ element,
+      classicalText: season ? method.table[season][element] : null,
+      text: season ? (method.table[season][element] === '死' ? method.displayAliases['死'] : method.table[season][element]) : method.unavailable,
+      tenGodShares: dayStem && total > 0 ? STEMS.filter(stem => STEM_ELEMENT[stem] === element).map(stem => { const name = calculateTenGod(dayStem, stem); return { name, score: Number((scores[name] ?? 0).toFixed(2)), percentage: Number((((scores[name] ?? 0) / total) * 100).toFixed(1)) }; }) : [],
+      tenGodText: dayStem ? STEMS.filter(stem => STEM_ELEMENT[stem] === element).map(stem => calculateTenGod(dayStem, stem)).join('、') : method.unavailable })) };
+}
 
 const sealedGhost = (view: ShenShaGhostView, reveal?: boolean): ShenShaGhostView | ShenShaGhostSealed => GHOST_SEALED && !reveal ? sealShenShaGhost(view) : view;
 
@@ -300,6 +320,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
       // 流年格局名稱：與補充判格同一套取名，後端逐年算出；前端只顯示。
       annualPattern: buildAnnualPattern({ dayStem: bazi.dayMaster.stem, dayYinYang: STEM_YINYANG[bazi.dayMaster.stem as Stem] as '陽' | '陰', monthBranch, monthHidden: professional.professionalChart.pillars.month.hiddenStems.map(h => ({ stem: h.stem, tenGod: h.tenGod })), natalExposedStems: [...exposed], flowStem: a.ganzhi.slice(0, 1), meetingLabels: evaluateSupplementaryMeetings({ dayStem: bazi.dayMaster.stem, monthBranch, branches: natalBranches, exposed: [...exposed, a.ganzhi.slice(0, 1)], complete: supplementaryPatternReady }).filter(rule => rule.status === 'CONDITION_MATCHED').map(rule => rule.label), ready: supplementaryPatternReady, rules: { ordinary: classification.ordinary, zaqi: classification.zaqi, lu: classification.lu as Record<string, string>, yangren: patternMethod.table as Record<string, string>, yangrenTitle: patternMethod.title, pendingText: classification.display.pending, cardinalBase: baziSkill.supplementaryFourCardinalBase.table as Record<string, string> } }) })),
     ziwei: ziweiWithPeriods,
+    seasonalElements: buildSeasonalElementDisplay(monthBranch, bazi.dayMaster.stem as Stem, [bazi.pillars.year, bazi.pillars.month, bazi.pillars.day, bazi.pillars.hour]),
     elementComparison: buildElementComparison(professional.professionalChart.elementStatistics?.percentages as Record<string, number> | undefined, String(raw.fiveElementsClass ?? "")),
     periods,
     ziweiProfile,

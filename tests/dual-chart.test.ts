@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { createSession, gateConfigured, passwordMatches, validSession, takeLoginAttempt, sameOrigin } from '../lib/dual-chart-auth';
-import { calculateDualChart } from '../lib/dual-chart';
+import { calculateDualChart, buildSeasonalElementDisplay } from '../lib/dual-chart';
 import { createZiweiAstrolabe } from '../lib/ziwei/engine';
 import { assertReusableExactBaziCore } from '../lib/bazi-reuse';
 
@@ -9,11 +9,15 @@ delete process.env.DUAL_CHART_PASSWORD;
 delete process.env.DUAL_CHART_SESSION_SECRET;
 assert.equal(gateConfigured(), false);
 assert.equal(passwordMatches('anything'), false);
-assert.equal(validSession('anything'), false);
+// 既有公開模式：未設定門禁時頁面與 API 都允許進入。
+assert.equal(validSession('anything'), true);
+assert.equal(validSession(), true);
 assert.throws(() => createSession());
 const temporaryPassword = randomBytes(24).toString('hex');
 process.env.DUAL_CHART_PASSWORD = temporaryPassword;
 process.env.DUAL_CHART_SESSION_SECRET = randomBytes(48).toString('hex');
+assert.equal(validSession(), false);
+assert.equal(validSession('anything'), false);
 assert.equal(passwordMatches(temporaryPassword), true);
 assert.equal(passwordMatches('wrong'), false);
 assert.equal(passwordMatches({}), false);
@@ -85,3 +89,36 @@ for (const change of [{ birthTime: '09:31' }, { birthDate: '1974-07-29' }, { gen
 const oldLateZi = calculateDualChart({ ...input, birthTime: '23:30' });
 assert.throws(() => assertReusableExactBaziCore({ ...oldLateZi.core.input, birthTime: '00:30' }, oldLateZi.core), 'late and early Zi cannot share a cached core');
 console.log('PASS: dual-chart gate, expiry, tampering, rotation, throttle, 12 palaces/14 stars, known pillars, validation and midnight boundary.');
+
+// 五行定稿契約：跨客戶重算、十神分項與原五行總比例一致，不固定示例。
+const elementInputs = [
+  { ...input, birthDate: '1974-06-28', birthTime: '17:30' },
+  { ...input, birthDate: '1972-06-24', birthTime: '17:30', gender: 'female' },
+  { ...input, birthDate: '1987-08-12', birthTime: '08:00', gender: 'female' },
+];
+const elementResults = elementInputs.map(value => calculateDualChart(value));
+for (const result of elementResults) {
+  const display = result.seasonalElements;
+  assert.equal(display.status, 'CALCULATED');
+  assert.equal(new Set(display.elements.flatMap(e => e.tenGodShares.map(g => g.name))).size, 10);
+  for (const element of display.elements) {
+    assert.ok(element.tenGodShares.every(g => g.percentage >= 0 && g.score >= 0));
+    const grouped = element.tenGodShares.reduce((sum, g) => sum + g.percentage, 0);
+    assert.ok(Math.abs(grouped - result.bazi.professionalChart.elementStatistics.percentages[element.element]) <= 0.11);
+  }
+}
+assert.equal(elementResults[0].seasonalElements.elements.find(e => e.element === '火')?.tenGodText, '七殺、正官');
+assert.equal(elementResults[1].seasonalElements.elements.find(e => e.element === '火')?.tenGodText, '比肩、劫財');
+assert.equal(elementResults[2].seasonalElements.season, '秋');
+for (const result of elementResults) {
+  for (const element of result.seasonalElements.elements) {
+    assert.equal(element.text, element.classicalText === '死' ? '弱' : element.classicalText);
+  }
+}
+assert.deepEqual(calculateDualChart(elementInputs[0]).seasonalElements, elementResults[0].seasonalElements);
+assert.equal(buildSeasonalElementDisplay().status, 'INSUFFICIENT_DATA');
+assert.ok(buildSeasonalElementDisplay().elements.every(e => e.tenGodShares.length === 0));
+for (const [branches, season] of [['寅卯辰', '春'], ['巳午', '夏'], ['未', '六月土旺'], ['申酉戌', '秋'], ['亥子丑', '冬']]) {
+  for (const branch of branches) assert.equal(buildSeasonalElementDisplay(branch).season, season);
+}
+console.log('PASS: seasonal display twelve months, three clients, ten-god totals, missing data and repeat isolation.');

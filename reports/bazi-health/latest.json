@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-12-06T05:00:28.033Z",
-  "gitHead": "968b17d",
+  "measuredAt": "2026-12-06T06:58:01.033Z",
+  "gitHead": "e574bfe",
   "passed": 19,
   "failed": 0,
   "hooksOk": false,
@@ -51,7 +51,7 @@
       "label": "獨立審查（400 組）",
       "script": "test:bazi-independent-audit",
       "ok": true,
-      "seconds": 21,
+      "seconds": 24,
       "summary": "{\"charts\":400,\"failureKinds\":{}}"
     },
     {
@@ -65,22 +65,22 @@
       "label": "單一路徑（各入口一致）",
       "script": "test:bazi-single-path",
       "ok": true,
-      "seconds": 1,
+      "seconds": 2,
       "summary": "PASS"
     },
     {
       "label": "特星神煞公式表（與後端一致）",
       "script": "test:shensha-formula-table",
       "ok": true,
-      "seconds": 10,
-      "summary": "PASS shensha formula table: 76 項與後端一致"
+      "seconds": 12,
+      "summary": "PASS shensha formula table: 77 項與後端一致"
     },
     {
       "label": "紙本流年神煞與旺衰格局",
       "script": "test:annual-shensha-paper",
       "ok": true,
       "seconds": 5,
-      "summary": "paper 福德/伏吟 added: ok"
+      "summary": "stem/branch interactions vs paper: ok"
     },
     {
       "label": "技能檔自身一致",
@@ -93,7 +93,7 @@
       "label": "其餘八字守門（7 支）",
       "script": "test:bazi-extra",
       "ok": true,
-      "seconds": 6,
+      "seconds": 5,
       "summary": "PASS: unknown time has no hour pillar; all 12 hours match existing core and are reproducible"
     },
     {
@@ -128,7 +128,7 @@
       "label": "來源登記閘門",
       "script": "test:iching-sources",
       "ok": true,
-      "seconds": 1,
+      "seconds": 0,
       "summary": "iching source gate — PASS 18"
     },
     {

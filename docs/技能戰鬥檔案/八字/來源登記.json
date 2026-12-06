@@ -1,4 +1,27 @@
 {
+  "seasonalElementDisplay": {"version":"WUXING_DAYI_SEASONAL_V1_20261206","title":"隋蕭吉《五行大義》卷二第四論相生·三者論四時休王","url":"https://zh.wikisource.org/zh-hant/五行大義/2#三者論四時休王","status":"REFERENCE_TEXT","evidence":"已讀公開錄文完整春夏六月秋冬五組；原書影印未完成視讀，不標VERIFIED。","boundary":"原文為季節五行體休王，非個人全局強弱及百分比；六月土旺按既有節月未月銜接，非現代國曆六月。使用者2026-12-06最終批准季節分類與既有加權比例及十神比重並列；加權統計為平台方法，非本古籍原分數，不因並列提升來源等級。","implementation":"lib/dual-chart.ts buildSeasonalElementDisplay；只讀唯一核心月支；缺失不代填。"},
+  "classicalFormulaAudit20261206": {
+    "status": "PENDING_POOL",
+    "runtimeEnabled": false,
+    "authority": "八字.json#classicalFormulaAudit20261206",
+    "sources": [
+      {"title":"尚書·洪範","url":"https://ctext.org/shang-shu/great-plan/zh","review":"公開檢索錄文已見五行名稱與性質；非本輪原頁影印校勘","supports":"五行概念與性質","doesNotSupport":"本站百分比、藏干數值權重或旺衰門檻"},
+      {"title":"白虎通·五行","url":"https://www.shidianguji.com/zh/mid-page/7557103540939046958","review":"公開檢索錄文已見相生相勝；原書版本頁碼待核","supports":"生剋關係的文獻線索","doesNotSupport":"五行量化分數與寶珠方位"},
+      {"title":"隋蕭吉·五行大義卷二·論四時休王","url":"https://www.shidianguji.com/book/CZBZZ173/chapter/1kxs2rz09pul7","review":"已開啟公開錄文；NTL-9900007914影印入口已找到，相關原頁尚未視讀","supports":"四時休王及相生分類","doesNotSupport":"將分類擅定為固定全盤百分比"},
+      {"title":"明萬民英·三命通會卷二·論人元司事","url":"https://www.shidianguji.com/book/SK1610/chapter/1kf5v6o9by5o3","review":"已讀全文錄文，含不同司事日數與醉醒子對固定日數之議論；錄文疑字須原頁校勘","supports":"月令人元司事及各說差異","doesNotSupport":"把任一司事日數表直接當四柱五行權重；亦不能將同篇不同說拼接"},
+      {"title":"子平真詮·論十干得時不旺失時不弱","url":"https://upload.wikimedia.org/wikipedia/commons/d/d5/NLC416-13jh002326-46443_%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE_%E7%AC%AC2%E5%8D%B7.pdf#page=21","review":"國圖標識影印入口與篇名已定位，本輪尚未視讀該頁","supports":"得時與全局強弱不能混同的待核原頁線索","doesNotSupport":"42/52及固定藏干權重之出處認證"}
+    ],
+    "paperScoreLead": {
+      "tableUrl":"https://zq.eeeshu.com/officialWeb/getTopic/108/6007649.html",
+      "level":"論壇公開表，非古籍權威",
+      "review":"搜尋返回全文可讀，直接開頁失敗；月丑辛21分與總分矛盾，不擅自修成候選正式表",
+      "method":"四天干各5，非月支各8，月支16；只獨立驗算本案例用到的寅午子酉條目",
+      "example":{"pillars":["甲寅","庚午","庚子","乙酉"],"scores":{"木":15,"火":12,"土":7,"金":18,"水":8}},
+      "bookLead":"黃恆堉《大師教你學八字》第十一章第十四節本命八字五行分數算法；僅目錄定位，正文與古籍引據未取得",
+      "bookUrl":"https://www.silkbook.com/book_detail.asp?flag=%2C1&goods_ser=kk0508913",
+      "limitation":"數字吻合不證明供應商公式相同，也不證明出自古籍；未接入正式運算。"
+    }
+  },
   "supplementaryFourCardinalBase": {"id":"ZIPING_FOUR_CARDINAL_BASE_20261206_V1","authority":"八字.json#supplementaryFourCardinalBase","sourceUrl":"https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf#page=31","location":"國圖標識NLC416-11jh010455-35296 子平真詮，PDF31，印頁二十三，論用神變化；配論用神日干配月令地支","status":"PENDING_POOL","verifiedScope":"本次親讀PDF31影像；只支持四正月基礎分類分層，不是全書成格核定。","implementation":"calculateSupplementaryPattern FOUR_CARDINAL_BASE_UNEXPOSED"},
   "supplementaryPatternContract": {"id":"SUPPLEMENTARY_PATTERN_RESULT_20261206_V2","authority":"八字.json#supplementaryPatternContract","implementation":"lib/dual-chart.ts calculateSupplementaryPattern / resolveSupplementaryPatternStatus","scope":"既有已採分類的結果契約，不新增取法、不升級來源；primaryPattern保留原主格，secondaryPatterns保留實際匹配分類","formationStatus":"UNRESOLVED保持，CALCULATED不代表全局成格","ruleGap":"RULE_COVERAGE_INCOMPLETE對應CALCULATION_ERROR，不誤報客戶不符合或缺資料","tests":"tests/supplementary-pattern-detail.test.ts；普通、兼用、缺資料、規則缺口、錯誤與無匹配狀態契約"},
   "supplementaryNatalContinuations20261206": {"id":"ZIPING_NATAL_CONTINUATIONS_20261206_V1","status":"PENDING_POOL","sourceUrl":"https://www.ncc.com.tw/fate/paleo/bg/bg_033.htm","location":"子平真詮評注（三），十、論用神變化，變而不失本格及其徐注","ruleAuthority":"八字.json#supplementaryNatalContinuations20261206","verifiedScope":"本輪已讀公開錄文條件；非原書影像全面校勘，PENDING_POOL保留","ruleIds":[{"id":"ZP_RETAIN_BING_YIN_JIA","layer":"沈氏原文","location":"十、論用神變化，變而不失本格：丙生寅月午戌會劫，而又或透甲，或透壬，則仍為印"},{"id":"ZP_RETAIN_BING_YIN_REN","layer":"沈氏原文","location":"十、論用神變化，同一條「或透甲，或透壬」的壬透分支；兩者同透同名去重但證據並存"},{"id":"ZP_RETAIN_BING_SHEN_WU","layer":"沈氏原文","location":"十、論用神變化，變而不失本格：丙生申月，逢壬化煞，而又透戊，食神能制煞生財，仍為財格"},{"id":"ZP_XU_GUI_YIN_JIA_BING","layer":"徐樂吾評注","location":"十、論用神變化，辛寅甲丙兼用後評注：癸生寅月，甲丙並透，先甲後丙，仍為傷官生財；不冒稱沈氏原句"}],"implementation":"lib/dual-chart.ts evaluateSupplementaryNatalContinuations；只本命，年度仍用原evaluateSupplementaryMeetings","limitations":["此四條只斷條件分類，合化有力、身強及全局成敗仍UNRESOLVED","未以四條推廣成任意日主、多透或無透的通則","公開錄文存在其他段落訛字，本次只採所列定位可辨的條件，未宣稱原書影像全面校勘"],"tests":"tests/supplementary-pattern-detail.test.ts：逐條必要支/透干缺失、日主/月令反例、缺資料、同名雙來源；實測結果另記健康紀錄"},
