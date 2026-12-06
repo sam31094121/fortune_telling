@@ -23,7 +23,7 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
     ['癸','未',['未'],['乙','己'],[]],
   ] as const;
   for (const [index, [dayStem,monthBranch,branches,exposed,excluded]] of examples.entries()) {
-    const input={dayStem,monthBranch,branches:[...branches],exposed:[...exposed] as string[],complete:true};
+    const input: Parameters<typeof evaluateSupplementaryMeetings>[0]={dayStem,monthBranch,branches:[...branches],exposed:[...exposed],complete:true};
     const at=(value:typeof input)=>evaluateSupplementaryMeetings(value)[index].status;
     assert.equal(at(input),'CONDITION_MATCHED');
     for(let missing=0;missing<branches.length;missing++) assert.equal(at({...input,branches:input.branches.filter((_,i)=>i!==missing)}),'NOT_MATCHED','必要支不可省略');
@@ -48,6 +48,7 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
  }
  assert(base.specialStars.byPillar.hour.some(h=>h.id==='taohua'&&h.supplementaryOnly));
  assert(!base.specialStars.byPillar.hour.some(h=>h.id==='waiTaohua'),'do not expand old outer-peach rule');
+ assert(base.specialStars.iching.state==='READY');
  assert(!base.specialStars.iching.items.some(h=>h.id==='taohua'),'do not borrow teacher wording');
  const c=structuredClone(base.core);c.shenSha=[];c.pillars.hour='UNKNOWN';const r=buildDualChartShenSha(c,base.bazi.professionalChart.traditionalInterpretationGate!,'female');
  assert(!r.byPillar.hour.length);assert.equal(r.supplementaryMethods.find(m=>m.id==='taohua')!.status,'PARTIAL');
@@ -73,6 +74,7 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
  }
  const live=calculateDualChart({birthDate:'1990-01-08',birthTime:'17:30',gender:'female',calendarType:'solar',timezone:'Asia/Taipei'});
  assert(live.specialStars.byPillar.day.some(h=>h.id==='gejiao' && h.supplementaryOnly));
+ assert(live.specialStars.iching.state==='READY');
  assert(!live.specialStars.iching.items.some(h=>h.id==='gejiao'),'new method must not borrow old-method teacher text');
  console.log('Gejiao year/day supplemental table: '+checks+' pairs, old-method union and unknown-hour passed');
 }
@@ -91,6 +93,7 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
  }
  assert.deepEqual(base.specialStars.supplementaryMethods.find(m=>m.id==='muku')!.matchedPillars,['day']);
  assert.equal(base.specialStars.byPillar.day.filter(h=>h.id==='muku').length,1);
+ assert(base.specialStars.iching.state==='READY');
  assert(!base.specialStars.iching.items.some(h=>h.id==='muku'),'no fabricated teacher reading');
  const c=structuredClone(base.core);assert(c.pillars.hour!=='UNKNOWN');
  for(const k of ['year','month','hour'] as const){assert(c.pillars[k]!=='UNKNOWN');c.pillars[k].earthlyBranch='戌';}
@@ -110,7 +113,7 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
  for(let i=0;i<60;i++) for(const gender of ['male','female'] as const) {
   const gz='甲乙丙丁戊己庚辛壬癸'[i%10]+'子丑寅卯辰巳午未申酉戌亥'[i%12];
   const core=structuredClone(base.core); core.shenSha=[]; assert(core.pillars.hour!=='UNKNOWN');
-  for(const key of ['day','hour'] as const) {core.pillars[key].heavenlyStem=gz[0] as any;core.pillars[key].earthlyBranch=gz[1] as any;core.pillars[key].ganZhi=gz;}
+  for(const key of ['day','hour'] as const) {const pillar=core.pillars[key];assert(pillar!=='UNKNOWN');pillar.heavenlyStem=gz[0] as typeof pillar.heavenlyStem;pillar.earthlyBranch=gz[1] as typeof pillar.earthlyBranch;pillar.ganZhi=gz;}
   const before=JSON.stringify(core);
   const result=buildDualChartShenSha(core,base.bazi.professionalChart.traditionalInterpretationGate!,gender);
   assert.equal(JSON.stringify(core),before);
@@ -174,15 +177,21 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
   assert.deepEqual(sample.specialStars.supplementaryMethods.filter(m=>['huagai','fuxing'].includes(m.id)).map(m=>[m.id,m.matchedPillars]),[['huagai',['day']],['fuxing',['day','year']]]);
   assert.equal(sample.bazi.professionalChart.structurePattern.primaryPattern,'劫財格','primary classification preserved');
   assert.equal(sample.supplementaryPattern.text,'陽刃格（月令條件）');
-  assert.equal(sample.supplementaryPattern.status,'CLASSIFIED_PENDING_FORMATION');
-  assert.equal(sample.supplementaryPattern.displayText,'陽刃格（月令條件）（成格待判定）');
+  assert.equal(sample.supplementaryPattern.legacyStatus,'CLASSIFIED_PENDING_FORMATION');
+  assert.equal(sample.supplementaryPattern.status,'CALCULATED');
+  assert.equal(sample.supplementaryPattern.detailText,'陽刃格（月令條件）（成格待判定）');
+  assert.equal(sample.supplementaryPattern.displayText,'陽刃格');
+  assert.equal(sample.supplementaryPattern.formationStatus,'UNRESOLVED');
   assert.equal(sample.supplementaryPattern.sourceStatus,'PENDING_POOL');
   for(const [birthDate,birthTime,gender] of [['1974-06-28','18:00','male'],['1987-08-12','08:00','female']]) {
     const other=calculateDualChart({birthDate,birthTime,gender,calendarType:'solar',timezone:'Asia/Taipei'});
-    assert.equal(other.supplementaryPattern.status,birthDate==='1974-06-28'?'PENDING_JUDGMENT':'CLASSIFIED_PENDING_FORMATION');
-    assert.equal(other.supplementaryPattern.text,birthDate==='1974-06-28'?null:'正官格','1974午藏丁己無透保留待判；1987申藏戊單透正官');
+    assert.equal(other.supplementaryPattern.legacyStatus,'CLASSIFIED_PENDING_FORMATION');
+    assert.equal(other.supplementaryPattern.status,'CALCULATED');
+    if(birthDate==='1974-06-28')assert.equal(other.supplementaryPattern.classificationBasis,'FOUR_CARDINAL_BASE_UNEXPOSED');
+    assert.equal(other.supplementaryPattern.text,'正官格','1974四正午月主氣丁正官；1987申藏戊單透正官');
     assert.equal(other.supplementaryPattern.label,'補充判格');
-    assert.equal(other.supplementaryPattern.displayText,birthDate==='1974-06-28'?'待判定':'正官格（成格待判定）');
+    assert.equal(other.supplementaryPattern.detailText,'正官格（成格待判定）');
+    assert.equal(other.supplementaryPattern.displayText,'正官格');
     assert(!other.supplementaryPattern.displayText.startsWith('（'),'分類空缺必須回傳狀態，不可只剩括號');
     if(other.supplementaryPattern.text) assert(other.supplementaryPattern.displayText.startsWith(other.supplementaryPattern.text),'API顯示必須保留分類名稱');
   }
@@ -191,7 +200,8 @@ import { buildAnnualShenSha, annualTwelveAt, buildDualChartShenSha } from '../li
   const mixedPattern=calculateDualChart(mixedInput);
   assert.equal(mixedPattern.bazi.professionalChart.structurePattern.primaryPattern,'正官格');
   assert.equal(mixedPattern.supplementaryPattern.text,'正印格、正官格');
-  assert.equal(mixedPattern.supplementaryPattern.displayText,'正印格、正官格（成格待判定）');
+  assert.equal(mixedPattern.supplementaryPattern.detailText,'正印格、正官格（成格待判定）');
+  assert.equal(mixedPattern.supplementaryPattern.displayText,'正印格、正官格');
   assert.deepEqual(calculateDualChart(mixedInput).supplementaryPattern,mixedPattern.supplementaryPattern,'same input deterministic after another person');
   assert.throws(()=>calculateDualChart({...mixedInput,timeUnknown:true}),/時辰/,'unknown hour never filled for classification');
   for(const column of sample.specialStars.card.columns) for(const hit of column.hits.filter(h=>h.id==='fuxing'||(h.id==='huagai'&&column.pillar==='day'))) {

@@ -25,6 +25,20 @@ export function evaluateSupplementaryMeetings(input: { dayStem: string; monthBra
   }));
 }
 
+// 本命接續條件獨立於流年規則；分類命中不等於完整成格。
+export function evaluateSupplementaryNatalContinuations(input: Parameters<typeof evaluateSupplementaryMeetings>[0]) {
+  const method = baziSkill.supplementaryNatalContinuations20261206;
+  return method.rules.map(rule => ({
+    ruleId: rule.id, label: rule.label, sourceUrl: method.sourceUrl,
+    sourceLocation: rule.location, sourceLayer: rule.layer, version: method.version,
+    status: !input.complete ? 'INSUFFICIENT_DATA' :
+      input.dayStem === rule.dayStem && input.monthBranch === rule.monthBranch &&
+      rule.branches.every(branch => input.branches.includes(branch)) &&
+      rule.exposedAll.every(stem => input.exposed.includes(stem)) &&
+      !rule.excludedExposed.some(stem => input.exposed.includes(stem)) ? 'CONDITION_MATCHED' : 'NOT_MATCHED',
+  }));
+}
+
 export function evaluateSupplementaryExternalGate(exposedGods: string[], complete: boolean) {
   const rule = baziSkill.supplementaryClassification.externalGate;
   const reasons = complete ? [
@@ -34,6 +48,111 @@ export function evaluateSupplementaryExternalGate(exposedGods: string[], complet
   return { version: rule.version, sourceUrl: rule.sourceUrl, chapter: rule.chapter,
     status: !complete ? 'INSUFFICIENT_DATA' : reasons.length ? 'EXCLUDED_BY_EXPLICIT_CLAUSE' : 'PENDING_JUDGMENT',
     reasons, scope: rule.scope };
+}
+
+type SupplementaryEvaluation = 'MATCHED' | 'NO_MATCH' | 'MISSING_DATA' | 'RULE_GAP' | 'ERROR';
+// 無命中只有在已完整執行適用規則時才是 NOT_APPLICABLE。
+export function resolveSupplementaryPatternStatus(evaluation: SupplementaryEvaluation, names: string[]) {
+  const display = baziSkill.supplementaryPatternContract.display;
+  const status = evaluation === 'MISSING_DATA' ? 'INSUFFICIENT_DATA' : evaluation === 'NO_MATCH' ? 'NOT_APPLICABLE' : evaluation === 'MATCHED' && names.length ? 'CALCULATED' : 'CALCULATION_ERROR';
+  return { status, displayText: status === 'CALCULATED' ? names.join('、') : display[status as keyof typeof display],
+    reasonCode: evaluation === 'RULE_GAP' ? 'RULE_COVERAGE_INCOMPLETE' : evaluation === 'ERROR' || evaluation === 'MATCHED' && !names.length ? 'EVALUATION_FAILED' : evaluation };
+}
+
+export interface SupplementaryPatternInput {
+  dayStem?: Stem;
+  monthBranch?: string;
+  monthHidden: { stem: string; tenGod: string }[];
+  branches: string[];
+  exposedStems: string[];
+  primaryPattern: string | null;
+  complete: boolean;
+  coreVerified: boolean;
+}
+
+// 僅補充分類引擎：輸入既有四柱證據，不重排盤、不改主格或流年。
+export function calculateSupplementaryPattern(input: SupplementaryPatternInput) {
+  const method = baziSkill.supplementaryNatalReferences20261204.yangrenPattern;
+  const rules = baziSkill.supplementaryClassification;
+  const contract = baziSkill.supplementaryPatternContract;
+  const cardinal = baziSkill.supplementaryFourCardinalBase;
+  const completion = baziSkill.supplementaryCompletion20261206;
+  const ruleVersion = `${rules.version}+${baziSkill.supplementaryNatalContinuations20261206.version}+${contract.version}+${cardinal.version}+${completion.version}`;
+  const base = {
+    label: method.label, version: rules.version, ruleSet: contract.ruleSet, ruleVersion,
+    primaryPattern: input.primaryPattern, sourceStatus: rules.status, sourceUrl: rules.sourceUrl,
+    scope: rules.scope, exclusions: rules.exclusions, dayStem: input.dayStem ?? null, monthBranch: input.monthBranch ?? null,
+    formationStatus: 'UNRESOLVED' as const,
+  };
+  type Evidence = { ruleId: string; sourceUrl: string; sourceLocation: string; stem?: string; tenGod?: string };
+  const evidence: Evidence[] = [];
+  const names: string[] = [];
+  let classificationBasis = 'UNRESOLVED';
+  let meetingConditions: ReturnType<typeof evaluateSupplementaryMeetings> = [];
+  let natalContinuations: ReturnType<typeof evaluateSupplementaryNatalContinuations> = [];
+  let externalGate = evaluateSupplementaryExternalGate([], false);
+  let evaluation: SupplementaryEvaluation = 'RULE_GAP';
+  try {
+    if (!input.complete || !input.dayStem || !input.monthBranch || input.branches.length !== 4 || input.exposedStems.length !== 3 || !input.monthHidden.length) {
+      evaluation = 'MISSING_DATA';
+    } else if (!input.coreVerified) {
+      evaluation = 'ERROR';
+    } else {
+      const { dayStem, monthBranch } = input;
+      const exposed = new Set(input.exposedStems);
+      const candidates = input.monthHidden.filter(h => exposed.has(h.stem) && rules.ordinary.includes(h.tenGod));
+      if ((method.table as Record<string,string>)[dayStem] === monthBranch) { names.push(method.title); classificationBasis = 'MONTH_YANGREN'; }
+      else if ((rules.lu as Record<string,string>)[dayStem] === monthBranch) { names.push('建祿格（月令條件）'); classificationBasis = 'MONTH_LU'; }
+      else if (STEM_YINYANG[dayStem] === '陰' && !rules.zaqi.includes(monthBranch) && input.monthHidden[0].tenGod === '劫財') { names.push('月劫格（月令條件）'); classificationBasis = 'MONTH_JIE'; }
+      else if (rules.zaqi.includes(monthBranch)) {
+        // 雜氣月：透出者兼用；無透無會則「僅以土論」，不取格（規則已完整執行，不是無法完成）。
+        names.push(...new Set(candidates.map(h => h.tenGod + '格'))); classificationBasis = candidates.length ? 'ZAQI_EXPOSED' : 'ZAQI_NO_EXPOSE';
+      }
+      else if (candidates.length === 1) { names.push(candidates[0].tenGod + '格'); classificationBasis = 'SINGLE_EXPOSED'; }
+      else if (candidates.length > 1) {
+        // 非雜氣月多透：依補完規則取藏干順序最前者（本氣、中氣、餘氣；四正月本氣依四正月表）。
+        const baseStem = (cardinal.table as Record<string,string>)[monthBranch] ?? input.monthHidden[0].stem;
+        const ordered = [...input.monthHidden].sort((a, b) => Number(b.stem === baseStem) - Number(a.stem === baseStem));
+        const strongest = ordered.find(h => candidates.some(c => c.stem === h.stem))!;
+        names.push(strongest.tenGod + '格'); classificationBasis = 'MULTI_EXPOSED_STRONGEST';
+      }
+      else {
+        // 非雜氣月無透：取月令本氣；本氣是比劫則不取格。
+        const baseStem = (cardinal.table as Record<string,string>)[monthBranch] ?? input.monthHidden[0].stem;
+        const baseGod = input.monthHidden.find(h => h.stem === baseStem);
+        if (baseGod && rules.ordinary.includes(baseGod.tenGod)) {
+          names.push(baseGod.tenGod + '格'); classificationBasis = (cardinal.table as Record<string,string>)[monthBranch] ? 'FOUR_CARDINAL_BASE_UNEXPOSED' : 'MONTH_BASE_UNEXPOSED';
+          const ref = (cardinal.table as Record<string,string>)[monthBranch] ? { url: cardinal.sourceUrl, loc: cardinal.location } : { url: completion.sourceUrl, loc: completion.rules.MONTH_BASE_UNEXPOSED.sourceLocation };
+          evidence.push({stem:baseGod.stem,tenGod:baseGod.tenGod,ruleId:classificationBasis,sourceUrl:ref.url,sourceLocation:ref.loc});
+        } else classificationBasis = 'BASE_IS_BIJIE';
+      }
+      const completionRule = (completion.rules as Record<string, { sourceLocation: string }>)[classificationBasis];
+      const clause = classificationBasis === 'MONTH_YANGREN' ? rules.sources.ren : ['MONTH_LU','MONTH_JIE'].includes(classificationBasis) ? rules.sources.lu : classificationBasis === 'ZAQI_EXPOSED' ? rules.sources.zaqi : completionRule?.sourceLocation ?? rules.sources.month;
+      if (names.length && !['FOUR_CARDINAL_BASE_UNEXPOSED', 'MONTH_BASE_UNEXPOSED'].includes(classificationBasis)) evidence.push({ruleId:classificationBasis,sourceUrl:rules.sourceUrl,sourceLocation:clause});
+      evidence.push(...candidates.map(h => ({...h,ruleId:classificationBasis,sourceUrl:rules.sourceUrl,sourceLocation:clause})));
+      const conditionInput = {dayStem,monthBranch,branches:input.branches,exposed:[...exposed],complete:true};
+      meetingConditions = evaluateSupplementaryMeetings(conditionInput);
+      natalContinuations = evaluateSupplementaryNatalContinuations(conditionInput);
+      for (const rule of [...meetingConditions,...natalContinuations]) if (rule.status === 'CONDITION_MATCHED') {
+        if (!names.includes(rule.label)) names.push(rule.label);
+        evidence.push({ruleId:rule.ruleId,sourceUrl:rule.sourceUrl,sourceLocation:rule.sourceLocation});
+      }
+      externalGate = evaluateSupplementaryExternalGate(input.exposedStems.map(stem => calculateTenGod(dayStem, stem as Stem)), true);
+      // 規則已依技能檔 supplementaryCompletion20261206 完整執行：沒有命中就是「無符合條件」，不是暫時無法完成。
+      evaluation = names.length ? 'MATCHED' : 'NO_MATCH';
+    }
+  } catch {
+    names.length = 0;
+    evidence.length = 0;
+    evaluation = 'ERROR';
+  }
+  const secondaryPatterns = [...new Set(names.map(name => contract.labelSuffixes.reduce((text,suffix) => text.replace(suffix,''),name)))];
+  const resolved = resolveSupplementaryPatternStatus(evaluation, secondaryPatterns);
+  return {...base,...resolved, secondaryPatterns, text:names.length ? names.join('、') : null,
+    shortName:resolved.displayText, classifications:names, classificationBasis, evidence,
+    meetingConditions,natalContinuations,externalGate,
+    detailText:names.length ? names.join('、') + rules.display.suffix : rules.display.pending,
+    legacyStatus:evaluation === 'MATCHED' ? 'CLASSIFIED_PENDING_FORMATION' : evaluation === 'MISSING_DATA' || evaluation === 'ERROR' ? 'BLOCKED_CORE' : 'PENDING_JUDGMENT'};
 }
 
 // ── 五行分佈對比（後端運算，前端只照印）──────────────────────────────────────
@@ -127,55 +246,18 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
   // 參考取法項目沒有原典頁碼（source 省略）；所有讀取 source 的畫面都先判斷是否存在。
   const dualShenSha = specialStars.raw as BaziShenShaItem[];
   const patternMethod = baziSkill.supplementaryNatalReferences20261204.yangrenPattern;
-  const patternTarget = (patternMethod.table as Record<string, string>)[bazi.dayMaster.stem];
   const supplementaryPatternReady = professional.professionalChart.traditionalInterpretationGate.coreReady && mismatches.length === 0;
-  const supplementaryPattern = {
-    version: patternMethod.version, sourceStatus: patternMethod.status, sourceUrl: patternMethod.url,
-    label: patternMethod.label, text: supplementaryPatternReady && patternTarget === bazi.pillars.month.earthlyBranch ? patternMethod.title : null,
-    status: !supplementaryPatternReady ? 'BLOCKED_CORE' : patternTarget === bazi.pillars.month.earthlyBranch ? 'MATCHED' : 'NOT_MATCHED',
-    displayText: !supplementaryPatternReady ? patternMethod.displayStatus.BLOCKED_CORE : patternTarget === bazi.pillars.month.earthlyBranch ? patternMethod.title : patternMethod.displayStatus.NOT_MATCHED,
-    dayStem: bazi.dayMaster.stem, monthBranch: bazi.pillars.month.earthlyBranch,
-    scope: patternMethod.scope, exclusions: patternMethod.exclusions,
-    shortName: null as string | null,
-  };
   const classification = baziSkill.supplementaryClassification;
   const monthBranch = bazi.pillars.month.earthlyBranch;
   const exposed = new Set([bazi.pillars.year.heavenlyStem, bazi.pillars.month.heavenlyStem, bazi.pillars.hour.heavenlyStem]);
-  const candidates = professional.professionalChart.pillars.month.hiddenStems
-    .filter(h => exposed.has(h.stem as Stem) && classification.ordinary.includes(h.tenGod));
-  const names: string[] = [];
-  let classificationBasis = 'UNRESOLVED';
-  if (supplementaryPatternReady) {
-    if (patternTarget === monthBranch) { names.push(patternMethod.title); classificationBasis = 'MONTH_YANGREN'; }
-    else if ((classification.lu as Record<string, string>)[bazi.dayMaster.stem] === monthBranch) { names.push('建祿格（月令條件）'); classificationBasis = 'MONTH_LU'; }
-    else if (STEM_YINYANG[bazi.dayMaster.stem as Stem] === '陰' && !classification.zaqi.includes(monthBranch) && bazi.pillars.month.hiddenStems[0]?.tenGod === '劫財') {
-      // 《子平真詮評注》論建祿月劫：陽干為刃、陰干為劫。
-      // 只分類月令，不將財官煞食的後續取用冒稱已裁決。
-      names.push('月劫格（月令條件）'); classificationBasis = 'MONTH_JIE';
-    }
-    else if (classification.zaqi.includes(monthBranch)) {
-      names.push(...new Set(candidates.map(h => h.tenGod + '格'))); classificationBasis = 'ZAQI_EXPOSED';
-    } else if (candidates.length === 1) { names.push(candidates[0].tenGod + '格'); classificationBasis = 'SINGLE_EXPOSED'; }
-  }
-  const meetingConditions = evaluateSupplementaryMeetings({
-    dayStem: bazi.dayMaster.stem, monthBranch,
-    branches: [bazi.pillars.year, bazi.pillars.month, bazi.pillars.day, bazi.pillars.hour].map(p => p.earthlyBranch),
-    exposed: [...exposed], complete: supplementaryPatternReady,
+  const supplementaryPattern = calculateSupplementaryPattern({
+    dayStem: bazi.dayMaster.stem as Stem, monthBranch,
+    monthHidden: professional.professionalChart.pillars.month.hiddenStems,
+    branches: [bazi.pillars.year,bazi.pillars.month,bazi.pillars.day,bazi.pillars.hour].map(p => p.earthlyBranch),
+    exposedStems: [bazi.pillars.year.heavenlyStem,bazi.pillars.month.heavenlyStem,bazi.pillars.hour.heavenlyStem],
+    primaryPattern: professional.professionalChart.structurePattern.primaryPattern,
+    complete: true, coreVerified: supplementaryPatternReady,
   });
-  names.push(...meetingConditions.filter(rule => rule.status === 'CONDITION_MATCHED').map(rule => rule.label));
-  Object.assign(supplementaryPattern, {
-    version: classification.version, sourceUrl: classification.sourceUrl,
-    scope: classification.scope, exclusions: classification.exclusions,
-    text: names.length ? names.join('、') : null,
-    status: !supplementaryPatternReady ? 'BLOCKED_CORE' : names.length ? 'CLASSIFIED_PENDING_FORMATION' : 'PENDING_JUDGMENT',
-    displayText: !supplementaryPatternReady ? classification.display.blocked : names.length ? names.join('、') + classification.display.suffix : classification.display.pending,
-    classifications: names, classificationBasis, formationStatus: 'UNRESOLVED', meetingConditions,
-    externalGate: evaluateSupplementaryExternalGate(
-      [bazi.pillars.year, bazi.pillars.month, bazi.pillars.hour].map(p => calculateTenGod(bazi.dayMaster.stem as Stem, p.heavenlyStem)), supplementaryPatternReady),
-    evidence: candidates.map(h => ({ stem: h.stem, tenGod: h.tenGod })),
-  });
-  // 補充判格只顯示一個格局名稱：由後端取名後去掉括號說明；沒有名稱時沿用後端的待判定字樣。
-  Object.assign(supplementaryPattern, { shortName: names.length ? names.map(n => n.replace('（月令條件）', '')).join('、') : supplementaryPattern.displayText });
   const mingGongResolution = buildZhongQiMingGong(bazi, hourBranchIndex !== undefined);
   const dualCore = { ...bazi, shenSha: dualShenSha, mingGong: mingGongResolution.text, mingGongResolution };
   const dualProfessionalChart = { ...professional.professionalChart, shenSha: dualShenSha, mingGong: mingGongResolution.text, lifePalace: mingGongResolution.text,
@@ -216,7 +298,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     specialStars: { ...specialStars, flow, share: buildShenShaShare(specialStars.card, ichingView, flow) },
     annual: annual.map(a => ({ ...a, annualShenSha: buildAnnualShenSha(bazi, professional.professionalChart.traditionalInterpretationGate!, flowCheck, a.ganzhi, input.gender as "male" | "female"),
       // 流年格局名稱：與補充判格同一套取名，後端逐年算出；前端只顯示。
-      annualPattern: buildAnnualPattern({ dayStem: bazi.dayMaster.stem, dayYinYang: STEM_YINYANG[bazi.dayMaster.stem as Stem] as '陽' | '陰', monthBranch, monthHidden: professional.professionalChart.pillars.month.hiddenStems.map(h => ({ stem: h.stem, tenGod: h.tenGod })), natalExposedStems: [...exposed], flowStem: a.ganzhi.slice(0, 1), meetingLabels: evaluateSupplementaryMeetings({ dayStem: bazi.dayMaster.stem, monthBranch, branches: natalBranches, exposed: [...exposed, a.ganzhi.slice(0, 1)], complete: supplementaryPatternReady }).filter(rule => rule.status === 'CONDITION_MATCHED').map(rule => rule.label), ready: supplementaryPatternReady, rules: { ordinary: classification.ordinary, zaqi: classification.zaqi, lu: classification.lu as Record<string, string>, yangren: patternMethod.table as Record<string, string>, yangrenTitle: patternMethod.title, pendingText: classification.display.pending } }) })),
+      annualPattern: buildAnnualPattern({ dayStem: bazi.dayMaster.stem, dayYinYang: STEM_YINYANG[bazi.dayMaster.stem as Stem] as '陽' | '陰', monthBranch, monthHidden: professional.professionalChart.pillars.month.hiddenStems.map(h => ({ stem: h.stem, tenGod: h.tenGod })), natalExposedStems: [...exposed], flowStem: a.ganzhi.slice(0, 1), meetingLabels: evaluateSupplementaryMeetings({ dayStem: bazi.dayMaster.stem, monthBranch, branches: natalBranches, exposed: [...exposed, a.ganzhi.slice(0, 1)], complete: supplementaryPatternReady }).filter(rule => rule.status === 'CONDITION_MATCHED').map(rule => rule.label), ready: supplementaryPatternReady, rules: { ordinary: classification.ordinary, zaqi: classification.zaqi, lu: classification.lu as Record<string, string>, yangren: patternMethod.table as Record<string, string>, yangrenTitle: patternMethod.title, pendingText: classification.display.pending, cardinalBase: baziSkill.supplementaryFourCardinalBase.table as Record<string, string> } }) })),
     ziwei: ziweiWithPeriods,
     elementComparison: buildElementComparison(professional.professionalChart.elementStatistics?.percentages as Record<string, number> | undefined, String(raw.fiveElementsClass ?? "")),
     periods,

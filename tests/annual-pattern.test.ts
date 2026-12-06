@@ -63,12 +63,12 @@ function annualNames(d: string, t: string, g: 'male' | 'female') {
 // 1960-09-05：本命 七殺格（會支條件）。2028 戊申的流年天干戊排除此條件。
 {
   const { natal, rows } = annualNames('1960-09-05', '08:00', 'male');
-  assert.deepEqual(natal.classifications, ['七殺格（會支條件）']);
+  assert.deepEqual(natal.classifications, ['偏財格', '七殺格（會支條件）']);
   for (const a of rows) {
     const flow = String(a.ganzhi).slice(0, 1);
     const shown = a.annualPattern.name ?? a.annualPattern.displayText;
-    if (flow === '戊') assert.equal(shown, '待判定', a.year + a.ganzhi + ' 流年戊排除七殺會支');
-    else assert.equal(shown, '七殺格（會支條件）', a.year + a.ganzhi + ' 應與補充判格同列會支條件');
+    if (flow === '戊') assert.equal(shown, '偏財格', a.year + a.ganzhi + ' 流年戊排除七殺會支');
+    else assert.equal(shown, '偏財格、七殺格（會支條件）', a.year + a.ganzhi + ' 應與補充判格同列會支條件');
     assert.ok(!String(a.annualPattern.displayText).includes('（成格待判定）'));
   }
 }
@@ -85,9 +85,9 @@ function annualNames(d: string, t: string, g: 'male' | 'female') {
 // 1968-09-05：本命只有 食神生財（透干條件）。
 {
   const { natal, rows } = annualNames('1968-09-05', '20:00', 'male');
-  assert.deepEqual(natal.classifications, ['食神生財（透干條件）']);
+  assert.deepEqual(natal.classifications, ['食神格', '食神生財（透干條件）']);
   for (const a of rows) {
-    assert.equal(a.annualPattern.name, '食神生財（透干條件）', a.year + ' 透干條件不得漏');
+    assert.ok(String(a.annualPattern.name).includes('食神生財（透干條件）'), a.year + ' 透干條件不得漏');
   }
 }
 

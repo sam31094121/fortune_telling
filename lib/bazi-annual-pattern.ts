@@ -16,6 +16,8 @@ export interface PatternRules {
   yangren: Readonly<Record<string, string>>;
   yangrenTitle: string;
   pendingText: string;
+  /** 四正月（子午卯酉）的本氣天干，缺少時用月令藏干第一位。 */
+  cardinalBase?: Readonly<Record<string, string>>;
 }
 
 export interface PatternNameInput {
@@ -41,7 +43,17 @@ export function classifyPatternNames(input: PatternNameInput): { names: string[]
   const candidates = monthHidden.filter(h => exposed.has(h.stem) && rules.ordinary.includes(h.tenGod));
   if (rules.zaqi.includes(monthBranch)) return { names: [...new Set(candidates.map(h => h.tenGod + '格'))], basis: 'ZAQI_EXPOSED' };
   if (candidates.length === 1) return { names: [candidates[0].tenGod + '格'], basis: 'SINGLE_EXPOSED' };
-  return { names: [], basis: 'UNRESOLVED' };
+  // 與命盤補充判格同一套補完規則（八字.json supplementaryCompletion20261206）：
+  // 非雜氣月多透取藏干順序最前者；無透取月令本氣，本氣是比劫則不取格。
+  const baseStem = rules.cardinalBase?.[monthBranch] ?? monthHidden[0]?.stem;
+  if (candidates.length > 1) {
+    const ordered = [...monthHidden].sort((a, b) => Number(b.stem === baseStem) - Number(a.stem === baseStem));
+    const strongest = ordered.find(h => candidates.some(c => c.stem === h.stem));
+    return strongest ? { names: [strongest.tenGod + '格'], basis: 'MULTI_EXPOSED_STRONGEST' } : { names: [], basis: 'UNRESOLVED' };
+  }
+  const baseGod = monthHidden.find(h => h.stem === baseStem);
+  if (baseGod && rules.ordinary.includes(baseGod.tenGod)) return { names: [baseGod.tenGod + '格'], basis: 'MONTH_BASE_UNEXPOSED' };
+  return { names: [], basis: 'BASE_IS_BIJIE' };
 }
 
 export interface AnnualPattern {
@@ -59,9 +71,11 @@ export function buildAnnualPattern(input: Omit<PatternNameInput, 'exposedStems'>
   if (!input.ready) return { ...base, name: null, displayText: '資料核對未通過', basis: 'BLOCKED_CORE' };
   const year = classifyPatternNames({ ...input, exposedStems: [...input.natalExposedStems, input.flowStem] });
   // 該年多透一個藏干而判不出單一格名時，沿用本命盤的格名，不留空白。
-  const natal = year.names.length ? year : classifyPatternNames({ ...input, exposedStems: input.natalExposedStems });
-  const names = year.names.length ? year.names : natal.names;
-  const basis = year.names.length ? year.basis : natal.names.length ? 'NATAL_FALLBACK' : year.basis;
+  const natal = classifyPatternNames({ ...input, exposedStems: input.natalExposedStems });
+  // 流年天干讓原本單透變成多透時，沿用本命已定的格名（流年只是路過，不改本命格）。
+  const keepNatal = year.basis === 'MULTI_EXPOSED_STRONGEST' && natal.names.length > 0 && natal.basis !== 'MULTI_EXPOSED_STRONGEST';
+  const names = !keepNatal && year.names.length ? year.names : natal.names;
+  const basis = !keepNatal && year.names.length ? year.basis : natal.names.length ? 'NATAL_FALLBACK' : year.basis;
   // 會支／兼用透干與補充判格同一套：排在月令分類之後。流年天干若觸發排除，該年不沿用本命命中。
   const merged: string[] = [];
   for (const label of [...names, ...(input.meetingLabels ?? [])]) {
