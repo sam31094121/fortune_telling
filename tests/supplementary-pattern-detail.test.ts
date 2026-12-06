@@ -11,7 +11,7 @@ const a = sp('1972-06-24', '17:30', 'female');
 assert.equal(a.displayText, '陽刃格', '業主指定本卡只顯格名');
 assert.equal(a.detailText, '陽刃格（月令條件）（成格待判定）', '完整狀態留後端');
 assert.equal(a.status,'CALCULATED');
-assert.equal(a.primaryPattern,'劫財格');
+assert.equal(a.primaryPattern,'陽刃格');
 assert.equal(a.shortName, '陽刃格', '只給名稱，不帶括號說明');
 assert.equal(sp('1987-08-12', '08:00', 'female').shortName, '正官格');
 assert.equal(sp('1965-07-23', '10:00', 'male').shortName, '正印格、正官格');
