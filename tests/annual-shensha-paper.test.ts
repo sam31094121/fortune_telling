@@ -468,3 +468,14 @@ for (const [d, t, want] of [
 // 海外時區：基礎版明確拒絕，不得默默當成台灣時間算出四柱
 assert.throws(() => calculateDualChart({ birthDate: '1990-05-05', birthTime: '08:00', gender: 'male', calendarType: 'solar', timezone: 'America/New_York' }), /台灣標準時間/);
 console.log('zi-hour / lichun boundary / overseas rejection: ok');
+
+// 干支合沖刑害對紙本：1972 女（丁壬合、丙壬剋/沖、午子沖、酉戌害、午戌半三合）與 1974 男（乙庚合、甲庚剋/沖、午子沖、寅午半三合）
+for (const [d, g, want] of [
+  ['1972-06-24', 'female', ['丁壬合木', '丙壬相沖', '子午相沖', '酉戌相害', '午戌半三合火局']],
+  ['1974-06-28', 'male', ['乙庚合金', '甲庚相沖', '子午相沖', '寅午半三合火局']],
+] as const) {
+  const r: any = calculateDualChart({ birthDate: d, birthTime: '18:00', gender: g, calendarType: 'solar', timezone: 'Asia/Taipei' });
+  const have = new Set(r.bazi.professionalChart.interactions.map((x: any) => x.interactionType));
+  for (const w of want) assert.ok(have.has(w), `${d} 紙本有「${w}」，後端應有；實際 ${[...have].join('、')}`);
+}
+console.log('stem/branch interactions vs paper: ok');

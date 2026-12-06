@@ -820,6 +820,16 @@ export function computeInteractions(pillars: BaziPillarModel[]): BaziInteraction
     }
   };
   trioScan(BRANCH_TRINE, 'BRANCH_TRINE_COMBINE');
+  // 半三合：三合局取旺支（子午卯酉）加生支或墓支兩支；三支齊全時已由三合局涵蓋，不重複。依紙本（1972 戌午、1974 寅午標「半三合」），來源狀態待驗證。
+  for (const [a1, mid, c1, label] of BRANCH_TRINE) {
+    const pivot = ({ 申子辰三合水局: '子', 亥卯未三合木局: '卯', 寅午戌三合火局: '午', 巳酉丑三合金局: '酉' } as Record<string, Branch>)[label];
+    if ([a1, mid, c1].every((x) => branchSet.includes(x))) continue;
+    for (const other of [a1, mid, c1].filter((x) => x !== pivot)) {
+      if (branchSet.includes(pivot) && branchSet.includes(other)) {
+        out.push({ participants: [pivot, other], interactionType: `${[pivot, other].sort((x, y) => BRANCHES.indexOf(x) - BRANCHES.indexOf(y)).join('')}半三合${label.slice(-2, -1)}局`, sourceRule: 'BRANCH_HALF_TRINE', affectedPillars: branches.filter((x) => x.v === pivot || x.v === other).map((x) => x.key) });
+      }
+    }
+  }
   trioScan(BRANCH_DIRECTIONAL, 'BRANCH_DIRECTIONAL_COMBINE');
   trioScan(BRANCH_PUNISH_TRIO, 'BRANCH_PUNISH_TRIO');
   for (const sb of BRANCH_SELF_PUNISH) {
