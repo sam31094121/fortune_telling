@@ -192,7 +192,7 @@ export function buildDualChartShenSha(core: BaziProfessionalResult, gate: BaziTr
     bazhuan: reference('日柱為甲寅、乙卯、丁未、戊戌、己未、庚申、辛酉、癸丑者。只看日柱。'),
     jiuchou: reference('日柱為戊子、戊午、壬子、壬午、乙卯、乙酉、己卯、己酉、辛卯、辛酉者。只看日柱。'),
     liuxiu: reference('日柱為丙午、丁未、戊子、戊午、己丑、己未者。只看日柱。'),
-    tianxi: reference('年支對沖紅鸞之位（子年酉、丑年申…），查月日時；依 1972 男紙本（年支子→時支酉），單一樣本；只查表、不另寫解讀。'),
+    tianxi: reference('年支對沖紅鸞之位（子年酉、丑年申…），查月日時；依 1972 男紙本（年支子→時支酉，單一樣本）；通行說法天喜永在紅鸞對宮（參考 https://www.masterseanchan.com/zh-hant/bazi-auxiliary-star-heavenly-joy/ ，D 級，未找到古籍原文頁碼，來源狀態待驗證）；只查表、不另寫解讀。'),
     fude: reference('年支順數九位（歲神福德），查月日時；依 1965 男紙本（年支巳→日支寅），單一樣本；與披麻同位；只查表、不另寫解讀。'),
     fuyin: reference('後面柱的地支與前面柱相同，標在後面那一柱（年→月→日→時）；依 1965 男紙本（時支巳同年支巳），單一樣本；只查表、不另寫解讀。'),
     sangmen: reference('年支順數兩位（歲神喪門），查月日時；讀法採本派提醒與轉化。'),
