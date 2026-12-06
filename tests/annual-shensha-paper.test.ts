@@ -445,3 +445,26 @@ console.log('annual shensha paper golden: ok');
   for (const [k, list] of Object.entries(must)) for (const n of list) assert.ok(names(k).includes(n), `1972 紙本 ${k} 柱應有 ${n}，實際 ${names(k).join('、')}`);
   console.log('1972 paper special stars by pillar: ok');
 }
+
+// 起運年齡對紙本：1974-06-28 男「3年0個月又11天」、1972-06-24 女「6年3個月又8天」，首運與年齡區間一致
+for (const [d, g, y, mo, dd, first, ages] of [['1974-06-28', 'male', 3, 0, 11, '辛未', '4-13歲'], ['1972-06-24', 'female', 6, 3, 8, '乙巳', '7-16歲']] as const) {
+  const r: any = calculateDualChart({ birthDate: d, birthTime: '18:00', gender: g, calendarType: 'solar', timezone: 'Asia/Taipei' });
+  const meta = r.bazi.professionalChart.daYunMeta ?? r.bazi.luckCycles.daYunMeta;
+  assert.deepEqual([meta.startAgeYears, meta.startAgeMonths, meta.startAgeDays], [y, mo, dd], d + ' 起運');
+  const c0 = r.bazi.luckCycles.cycles?.[0] ?? r.bazi.luckCycles[0];
+  assert.equal(c0.pillar, first); assert.equal(c0.ageRange, ages);
+}
+console.log('luck start age vs paper: ok');
+
+// 子時換日與立春分秒邊界（對照獨立套件 lunar-typescript，晚子時日柱不換日）：
+for (const [d, t, want] of [
+  ['1990-05-05', '23:30', '庚午／庚辰／庚午／戊子'], ['1990-05-06', '00:30', '庚午／庚辰／辛未／戊子'],
+  ['2024-02-04', '16:00', '癸卯／乙丑／戊戌／庚申'], ['2024-02-04', '17:30', '甲辰／丙寅／戊戌／辛酉'],
+] as const) {
+  const r: any = calculateDualChart({ birthDate: d, birthTime: t, gender: 'male', calendarType: 'solar', timezone: 'Asia/Taipei' });
+  const p = r.core.pillars;
+  assert.equal(['year', 'month', 'day', 'hour'].map(k => p[k].ganZhi).join('／'), want, `${d} ${t}`);
+}
+// 海外時區：基礎版明確拒絕，不得默默當成台灣時間算出四柱
+assert.throws(() => calculateDualChart({ birthDate: '1990-05-05', birthTime: '08:00', gender: 'male', calendarType: 'solar', timezone: 'America/New_York' }), /台灣標準時間/);
+console.log('zi-hour / lichun boundary / overseas rejection: ok');

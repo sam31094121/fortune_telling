@@ -62,6 +62,14 @@ export const BAZI_STRENGTH_METHOD = {
   ratioPrecision: 1000,
 } as const;
 
+/** 起運年齡顯示到「天」：不足一天的時數滿 12 小時進一天（紙本 1974-06-28 男 10天22時＝11天；1972-06-24 6年3月8天6時＝8天，兩張紙本一致）。 */
+export function roundStartAge(years: number, months: number, days: number, hours: number) {
+  let d = days + (hours >= 12 ? 1 : 0), m = months, y = years;
+  if (d >= 30) { d -= 30; m += 1; }
+  if (m >= 12) { m -= 12; y += 1; }
+  return { startAgeYears: y, startAgeMonths: m, startAgeDays: d };
+}
+
 /** 輸入為現行已取三位小數的同黨比例；不改動既有捨入及邊界語義。 */
 export function classifyBaziPartyShare(partyShare: number, inSeason = false): 'STRONG' | 'WEAK' | 'BALANCED' {
   return partyShare >= (inSeason ? BAZI_STRENGTH_METHOD.strongMinimumInSeason : BAZI_STRENGTH_METHOD.strongMinimum) ? 'STRONG'
@@ -630,9 +638,7 @@ export function createBaziCore(input: BaziBirthInput): BaziProfessionalResult {
     daYun = steps;
     daYunMeta = {
       direction: yun.isForward() ? 'FORWARD' : 'BACKWARD',
-      startAgeYears: yun.getStartYear(),
-      startAgeMonths: yun.getStartMonth(),
-      startAgeDays: yun.getStartDay(),
+      ...roundStartAge(yun.getStartYear(), yun.getStartMonth(), yun.getStartDay(), yun.getStartHour()),
     };
   }
 
