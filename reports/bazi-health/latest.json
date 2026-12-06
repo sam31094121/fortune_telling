@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-12-03T10:17:49.865Z",
-  "gitHead": "9850cf7",
+  "measuredAt": "2026-12-06T05:00:28.033Z",
+  "gitHead": "968b17d",
   "passed": 19,
   "failed": 0,
   "hooksOk": false,
@@ -23,7 +23,7 @@
       "label": "欄位涵蓋",
       "script": "test:bazi-coverage",
       "ok": true,
-      "seconds": 2,
+      "seconds": 1,
       "summary": "BAZI FIELD COVERAGE — PASS 51 / FAIL 0"
     },
     {
@@ -73,13 +73,13 @@
       "script": "test:shensha-formula-table",
       "ok": true,
       "seconds": 10,
-      "summary": "PASS shensha formula table: 68 項與後端一致"
+      "summary": "PASS shensha formula table: 76 項與後端一致"
     },
     {
       "label": "紙本流年神煞與旺衰格局",
       "script": "test:annual-shensha-paper",
       "ok": true,
-      "seconds": 4,
+      "seconds": 5,
       "summary": "paper 福德/伏吟 added: ok"
     },
     {
@@ -93,7 +93,7 @@
       "label": "其餘八字守門（7 支）",
       "script": "test:bazi-extra",
       "ok": true,
-      "seconds": 5,
+      "seconds": 6,
       "summary": "PASS: unknown time has no hour pillar; all 12 hours match existing core and are reproducible"
     },
     {
@@ -128,7 +128,7 @@
       "label": "來源登記閘門",
       "script": "test:iching-sources",
       "ok": true,
-      "seconds": 0,
+      "seconds": 1,
       "summary": "iching source gate — PASS 18"
     },
     {

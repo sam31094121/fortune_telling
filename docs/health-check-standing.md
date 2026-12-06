@@ -255,3 +255,41 @@ annual-shensha-paper通過（七條正反、缺支缺透與排除、缺資料，
 當前main另有並行b59533b與af0cb9b兩未推祖先，包含annual-pattern、detailText、BaziChart、兩新測試及pre-push增測。本輪dirty hunk可辨識，但直接push會一併送兩祖先，不能聲稱隔離發布。保留並行工作、不reset、不改神獸；須由協調者確認整串發布範圍及本輪已知失敗例外後才能發布。全書仍非完整自動成格，外格原文／評注分歧及有力根深等不以工程閾值補造。
 即時更正：收束時並行新增f2a36c7，main現ahead3；其把補充判格改成單一名稱並去括號，與本輪已接受多候選/成格待判契約交疊。此前UI與回歸證據不涵蓋此最新改動，不能沿用通過結論。未覆蓋或回滾；發布需先協調單一/多候選及待判狀態契約，三筆祖先不可盲推。
 再核實f2a36c7實碼：提交訊息稱單一名稱，但shortName仍names.map(...).join(、)，並未實際刪多候選；真正交疊為前端改用shortName而不顯成格待判定。上行單一/多候選衝突須以此實碼更正，不能憑提交標題推定丟結果。
+
+### 2026-12-04 補充判格即時整合收尾
+正式54b7a5d Production READY，9013a2c已由並行提交收錄七條會支/兼用及兩外格排除，非仍待發公式。本輪只修BaziElementReading由shortName改回後端displayText，使UNRESOLVED不被客戶名稱掩蓋；短名契約保留不改流年。補supplementary-pattern-detail四例驗證完整名稱、多分類、不空括號、成格待判；原測試仍保留。初次直接tsc發現新測試tuple spread錯誤，已改明確索引並重驗，未改期望。
+本機真瀏覽器390/768/1024/1440模擬與列印、1972→1990→1972回切26/17/26，後端displayText與DOM一致；未改使用者頁面。annual-shensha-paper通過，含1965不同分類及原命中保留/未知時辰。
+即時test:beast-orb-authority再次失敗：counter.team.every hp===0不成立、無authoritative player defeat，最後match3-result等待20秒逾時；保留原失敗，不擴修神獸、不套單次例外。未執行本輪提交推送。reports/bazi-health/latest.json為先存他人產物不納入本輪。全書裁量限制與來源狀態保持不升格。
+
+### 2026-12-06 流年格局十五格移除（限定顯示）
+只刪BaziChart.tsx原464行共用tr，三組5年各少一列，沒有空列；後端annualPattern及全部公式不變。主格局、補充判格、本命特星、流年年份年齡干支十神及年度神煞保留。獨立瀏覽器320/375/390/430/768/1024/1440模擬、1972女17:30→1990女17:30→1972，三表各3列各5格，所有data-annual-pattern及流年格局列為0；逐年其他值比API一致，原神煞26/17/26及上方補充結果保留，列印同核且視讀無空列。外部證據annual-pattern-row-removed-audit.json、-print.png及PDF；非使用者現有表單。
+本輪test:bazi89/89、contract56/56、traditional-gate通過、diff-check通過。全專案tsc失敗：既有annual-shensha-paper.test.ts第33行literal型別、第51/76/94行union未收窄、第113行UNKNOWN未收窄，及ignored tmp/yijing-rewire-backup-20261204缺模組等；這些檔未改，未為本輪刪列放寬或修改。Vercel部署API本次403 Not authorized，不能沿用舊READY當新發布證據。
+當前main與origin/main分岔：本地ec9c3ba一筆流年後端補充、遠端5筆神獸視覺更新。未reset、未force push、未盲合併發布；本輪程式只有1行刪除。既有health-standing未提交前段及bazi-health產物保留不混入本輪。健康本次執行中，最終結果待補。
+
+本次最終health:check於2026-12-06 08:34:58完成66/68，0 warnings、1 flaky（神獸入口重試通過）。失敗為神獸權威終局counter.team.every(hp===0)/無敗北結果，以及補珠49!==56（320/390/820/1440）；未改神獸或放寬斷言。右側原生視窗唯讀截圖確認正式網址仍有流年格局列，本機刪除尚未發布；IAB不可存取DOM，未動使用者表單/刷新。音訊排查確認本次補珠e2e以headless Edge啟動但未指定mute-audio，可能發聲但無錄音證明因果；測試已結束且程序清單沒有Edge或健康/補珠測試殘留，未操作全系統音量或使用者頁。未宣稱已手動靜音或音訊驗收通過。因型別及健康門檻失敗，本輪未提交推送，分岔保持不破壞。
+
+### 2026-12-06 本命補充判格接續條件（與十五格刪列分開）
+限定修改lib/dual-chart.ts、八字.json、來源登記.json、tests/supplementary-pattern-detail.test.ts及本紀錄；未修改主格、四柱、神煞、流年算法或前端文案。採公開《子平真詮評注（三）》十、論用神變化：沈氏原文丙寅會午戌透甲／透壬仍印、丙申壬戊並透仍財；徐注癸寅甲丙並透傷官生財。四條以supplementaryNatalContinuations20261206為唯一新規則表，PENDING_POOL不升級；evaluateSupplementaryNatalContinuations只供本命，年度不調用。原有分類保留，同名只顯一次，ruleId與來源層各自保留。不是全部多透/無透或全局成格裁決。
+新測試四條各自正反、缺必要支/透干、錯日主/月令、缺資料、同名雙來源，四個實際出生案例（1950-02-20午、1952-02-10午、1952-08-18子、1953-02-11辰）、未知時辰拒絕、換人返回皆通過。既有annual-shensha-paper、bazi89/89、contract56/56、traditional-gate含新後端編譯通過。1972/1965/1987/1974四組修改前完整結果對比：除補充欄、每次生成ID/時間與既有阿修羅random closing外全部一致；這些排除已明列，不能稱全回應逐位元相同，阿修羅未改。
+無聲真瀏覽器(--mute-audio)本機1950女午時代表11:30→1972女酉17:30→1950回切；390/768/1440顯示與本次API一致、列印DOM一致並輸出PDF。印格接續分類實際可見；原1972陽刃分類及下方流年格局0列保留。首次午時locator匹配上午/下午多元素，已僅修外部測試選擇器為^午時，未改產品。產物在專案外supplementary-new-condition-ui.json、supplementary-new-condition-390.png、supplementary-new-condition-print.pdf；原資料未覆蓋。
+全專案tsc本次仍失敗，僅既有tests/annual-shensha-paper.test.ts型別及ignored tmp/yijing-rewire-backup-20261204；本輪後端獨立編譯通過。沿用同日08:34:58全健康66/68（神獸終局、49/56補珠失敗，入口重試通過），未為本輪再啟有聲神獸測試、未假稱新功能全健康已重跑通過。發布受現存門檻阻擋，未提交/推送。本機與遠端分岔仍ahead1/behind5，不覆蓋他人工作。
+正式頁本輪獨立唯讀驗證：1972 API顯示完整陽刃月令分類待判、客戶DOM為短名陽刃格，流年格局tr=0；此與先前使用者留存舊頁不同，不能宣稱自己已完成正式部署或變更由自己推送。新四條仍只在本機。
+尚未處理的界線：非雜氣任意多透、無透一律取本氣缺少已核通則；全局身強、有力、合化與成敗不以平台閾值補造。已有四條不代表全書成格算法完成。
+### 2026-12-06 發布前型別與整合準備（不更改取法）
+新增必要檔案範圍只有tests/annual-shensha-paper.test.ts與tsconfig.json。測試以Parameters<typeof evaluateSupplementaryMeetings>[0]標註反例輸入，READY判別收窄後仍執行原三條老師不借用斷言；逐柱先取局部變數並assert非UNKNOWN，欄位用既有型別，不新增any/ts-ignore、不改期望。tsconfig只排除已由.gitignore第26行/tmp/忽略的tmp/yijing-rewire-backup-20261204；未刪備份、不排除正式tests/src。
+全專案npx tsc --noEmit --pretty false本次exit0；annual-shensha-paper所有原有組合與斷言PASS；supplementary-pattern-detail四條正反與四實例PASS；annual-pattern原七案例及兼用回歸PASS；diff-check PASS。沒有以刪測例或改期望取得通過。
+fetch後main仍ahead1/behind5。本地ec9c3ba為既有流年後端兼用及補充displayText修正六檔，非本輪新增；遠端816c2ef等五筆僅神獸檔，保留不改。git merge-tree --write-tree HEAD origin/main回傳e3d3d09343be21d69ee5f7b9a6020bf57cdb79cf且exit0，已提交兩側無文字衝突，沒有變更index/工作樹、沒有建立merge commit。真正整合後仍須對合併樹驗證，不以模擬當已發布。
+本輪待審提交範圍：本命四條接續的lib/dual-chart.ts、八字.json、來源登記.json、supplementary-pattern-detail.test.ts；以上型別修復兩檔；BaziChart.tsx十五格刪列為先前已授權獨立hunk；本紀錄只stage本輪相應段。既有reports/bazi-health/latest.json、beast-production/release-summary.json與其他歷史紀錄不盲混入。
+現存健康66/68的神獸終局與49/56補珠未豁免，不提交推送，不修改神獸。隔離production build另執行中，結果續記。
+隔離 npm run build 已完成exit0，61/61靜態頁生成；保留既有named JSON export及lint警告，未稱零警告。沒有覆寫dev的.next。發布前可自主處理的型別與本地建置阻點已解除；兩項已知健康失敗仍需本批明確處置，且正式合併後需再核合併版。
+
+### 2026-12-06 補充判格結果契約專項修復與可見驗收
+沿用既有規則，從calculateDualChart抽出calculateSupplementaryPattern與resolveSupplementaryPatternStatus；前端原displayText綁定不改樣式。後端新增四狀態、primaryPattern、secondaryPatterns、evidence、ruleSet/ruleVersion，保留legacyStatus/detailText及原分類。成功只顯格名，formationStatus仍UNRESOLVED；普通多透/無透未收齊為RULE_COVERAGE_INCOMPLETE，不冒稱客戶不符。NOT_APPLICABLE僅測引擎無匹配狀態契約，未捏造不存在的真實生日負例。
+本卡測試、annual-shensha-paper與traditional-gate通過。既有四命盤非補充分類資料對照一致（扣除時間/ID及原阿修羅random closing，該功能不改）。正官、七殺、正印、偏財與兼用均有真實四柱案例及來源證據，缺資料/錯誤/規則缺口分開驗證。
+無聲獨立瀏覽器1972女17:30→1965男巳時代表09:30→1972切回，390/768/1440與列印均逐次對API displayText一致。1972主劫財、補充陽刃；1965主正官、補充正印/正官；後端保留來源證據且不宣稱成格。下方流年格局0列保留。未操作使用者表單。專案外產物supplementary-contract-ui.json、supplementary-contract-61-390.png、supplementary-contract-54-390.png及各自print.pdf。這是本機驗收，未部署。
+保留已知66/68健康的神獸終局及49/56補珠失敗，未重啟有聲測試，未獲本批例外所以未提交推送。既有分岔與他人檔保留。
+本次新契約完成後重新npm run build，exit0；保留既有警告，不宣稱零警告。
+
+### 2026-12-06 真實1974案例：四正月無透分類修復
+1974-06-28男酉時17:30，甲寅/庚午/庚子/乙酉；月藏丁己未透年/月/時干，舊補充函式只收透干造成RULE_COVERAGE_INCOMPLETE。核讀國圖標識NLC416-11jh010455-35296《子平真詮》PDF31印頁二十三論用神變化「除子午卯酉外」及論用神；以技能supplementaryFourCardinalBase記四正月基礎分類，僅原祿刃/月劫/透干未匹配且本氣存在於真實藏干時適用。保留午己、原主格、所有神煞與formationStatus UNRESOLVED，未外推所有月無透或完整成格。來源PENDING_POOL不升級。
+本輪supplementary-pattern-detail、annual-shensha-paper及tsc通過；四正正例、原陽刃優先及非四正亥月無透仍規則缺口反例通過。本機真API200：CALCULATED、正官格、FOUR_CARDINAL_BASE_UNEXPOSED、丁正官來源證據；獨立Chrome實際送出1974酉時17:30，畫面主正官/補充正官，未改使用者既有分頁。專案外supplementary-1974-fixed-api.json與supplementary-1974-fixed-native.png留存。本次畫面不含待判定/不成格。正式仍舊版，不將本機結果冒稱已上線；健康兩神獸失敗與main分岔待處理，未提交推送。

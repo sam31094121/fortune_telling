@@ -43,6 +43,7 @@
   "exclude": [
     "node_modules",
     "_engine-puppet-install",
-    "_tmp_asura_perf"
+    "_tmp_asura_perf",
+    "tmp/yijing-rewire-backup-20261204"
   ]
 }
