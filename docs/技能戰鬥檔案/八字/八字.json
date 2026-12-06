@@ -444,5 +444,6 @@
       "location": "卷三印46–47／PDF188–189",
       "excluded": "與陰陽差錯分開；元辰咸池同宮是後續斷語條件，非抹除本項的條件；不接原文關係或性別斷語"
     }
-  }
+  },
+  "branchCombineAuthority20261206": {"version":"BRANCH_COMBINE_AUTHORITY_20261206","registry":"來源登記.json 的 branchCombineSourceAudit20261206","grade_A":[{"rule":"地支三合局（申子辰水、亥卯未木、寅午戌火、巳酉丑金）","engineTable":"lib/bazi/engine.ts BRANCH_TRINE","source":"三命通會（1926 影印本）卷二〈論合〉PDF134，書頁頁碼五六","image":"docs/技能戰鬥檔案/八字/原典影像/三命通會-1926-PDF134.png","gate":"逐頁人工讀圖，原典影像存檔，可回查"},{"rule":"三合咸池（桃花）對照","source":"三命通會（1926 影印本）卷二〈論咸池〉PDF135，書頁頁碼五七","image":"docs/技能戰鬥檔案/八字/原典影像/三命通會-1926-PDF135.png","gate":"逐頁人工讀圖"}],"pending":[{"rule":"半三合","engineRule":"BRANCH_HALF_TRINE","status":"PENDING_POOL","basis":"兩張紙本樣本加通行說法，已存影像查無專條，不得宣稱出自古籍"},{"rule":"天干五合、天干相沖、六合、六沖、害、破、刑","status":"通行規則表，無頁碼"}],"wording":"規則來源與版本明確；不說古籍保證準確"}
 }
