@@ -2462,3 +2462,51 @@ section.wrap { touch-action: manipulation !important; }
   height: 20px;
 }
 /* 2) 原本的兩排小怪 translate 已不用：正式站 1dfa2503 直向改一直線且 678123bc 已垂直置中，再加位移會把同一排錯開。 */
+
+/* ═══ DOCK-SQUARE-1206（業主 12-06 語音）：直向（手機／平板）卡列＝兩欄兩排「四張正方小卡」＋右側一張阿修羅大卡，三欄一體鋪滿，邊緣對齊。
+   只動版面／尺寸 CSS，不動消珠規則、引擎數字、結算、受保護檔。橫向分欄（e4d392b7，≥1000 橫式／手機橫向）不在此區塊。
+   比例：欄寬 = 小卡邊長 s、s、k·s（≤640：k=1.00 三欄等寬；641–1000 直向：k=1.16（讓 768 列高 ≤ 修前 349px，珠徑不縮）），大卡高 = 兩排小卡 + 排距（上下對齊），
+   小卡邊長由欄寬直接決定（s=(列寬−2×欄距)/(2+k)），不寫死像素，360／390／768 皆自動吃滿。小卡以 object-fit:cover 填滿方框（原圖 4:3 左右各裁約 1/6）。
+   卡面下緣對齊：阿修羅本體自帶 12px 底座接到棋盤（JS 量 --asura-board-gap），卡面下緣＝棋盤上緣−12px；列底留 4px（棋盤上緣距列 8px）讓小卡卡面下緣與大卡卡面下緣同在一條線，大卡底座剛好貼到盤面。
+   欄距 12px、排距 15px（扣掉血條底座懸出 3px 後，視覺間隙同為 12px），與修前小卡之間的視覺間隙 12px 相同。 ═══ */
+@media (orientation: portrait) {
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 12px;
+    row-gap: 15px;
+    padding: 0 0 4px;
+    align-items: start;
+    align-content: stretch;
+    justify-items: stretch;
+    height: var(--foe-row-reserve, auto);
+    min-height: var(--foe-row-reserve, 0px);
+    box-sizing: border-box;
+  }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) > [data-foe-slot="1"] { grid-column: 1; grid-row: 1; }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) > [data-foe-slot="2"] { grid-column: 1; grid-row: 2; }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) > [data-foe-slot="3"] { grid-column: 2; grid-row: 1; }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) > [data-foe-slot="4"] { grid-column: 2; grid-row: 2; }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) > [data-foe-slot] {
+    width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important;
+    aspect-ratio: 1 / 1; padding: 0 !important; margin: 0 !important; scale: 1; align-self: start; justify-self: stretch;
+  }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) > [data-foe-slot] .fusedUnit > .foeArt > img:first-child {
+    object-fit: cover; object-position: 50% 50%;
+  }
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) > [data-asura-body="true"] {
+    grid-column: 3; grid-row: 1 / span 2; width: 100% !important; max-width: none !important; min-height: 0 !important;
+    margin: 0 !important; align-self: stretch; height: 100% !important; justify-self: stretch;
+  }
+}
+@media (orientation: portrait) and (min-width: 641px) {
+  .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:not([data-foe-count="1"]):not([data-guardian-duel="true"]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.16fr) !important;
+  }
+}
+/* 寬螢幕橫式分欄（e4d392b7，1280）：版型不動（左欄大卡在上、四張小卡一排在下）；小卡改 object-fit:cover 讓卡面本身是正方形（原圖 4:3），
+   內距歸零使卡面左右緣與大卡（x=14）、列右緣對齊，卡與卡間隙（欄距 8px）不變。不在此區放大大卡：左欄高度已被大卡＋小卡一排吃滿，縮小大卡只會留下空白。 */
+@media (orientation: landscape) and (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+  .wrap[data-landscape-play="true"][data-mode^="hard"] > .foes[data-formation="back3-front2"] > [data-foe-slot] { padding-left: 0 !important; padding-right: 0 !important; }
+  .wrap[data-landscape-play="true"][data-mode^="hard"] > .foes[data-formation="back3-front2"] > [data-foe-slot] .fusedUnit > .foeArt > img:first-child { object-fit: cover; object-position: 50% 50%; }
+}
