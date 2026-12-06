@@ -1650,10 +1650,10 @@ details[open] > summary .moreHint::after {
 }
 
 /* 命局合沖刑害破：兩到三行的標籤流（只改排版，資料與順序不動）。螢幕與列印共用，A4 不換亂、不裁切。 */
-.page .relations,.printPreview .relations,.printPreview .baziMain>.relations{display:block!important;padding:8px 10px!important;font-size:13px}
-.page .relations h3,.printPreview .relations h3{font-size:16px;text-align:left;margin:0 0 6px;letter-spacing:.06em}
+.page .relations,.printPreview .relations,.printPreview .baziMain>.relations{display:block!important;padding:8px 10px!important;font-size:calc(13px * var(--ts, 1))}
+.page .relations h3,.printPreview .relations h3{font-size:calc(16px * var(--ts, 1));text-align:left;margin:0 0 6px;letter-spacing:.06em}
 .relationFlow{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center}
 .relationChip{display:inline-flex;align-items:baseline;gap:4px;border:1px solid #a697ad;border-radius:999px;padding:2px 9px;line-height:1.45;white-space:nowrap;break-inside:avoid}
-.relationChip b{font-size:14px;font-weight:800}
-.relationChip small{display:inline!important;margin:0!important;font-size:11px;color:#6b5a73}
+.relationChip b{font-size:calc(14px * var(--ts, 1));font-weight:800}
+.relationChip small{display:inline!important;margin:0!important;font-size:calc(11px * var(--ts, 1));color:#6b5a73}
 @media print{.relationFlow{gap:4px 5px}.relationChip{border-color:#555;padding:1px 8px}.relationChip small{color:#333}.relations{break-inside:avoid;page-break-inside:avoid}}
