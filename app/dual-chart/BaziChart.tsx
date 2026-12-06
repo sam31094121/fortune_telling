@@ -455,7 +455,7 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
     <div className={styles.baziColumns}>
       <aside className={styles.baziSidebar}>
         <ElementRing percentages={pc.elementStatistics.percentages} monochrome={monochrome} hideCircle />
-        <BaziElementReading chart={pc} core={core} tianYun={result.tianYun} zodiac={result.zodiac} supplementaryPattern={result.supplementaryPattern} />
+        <BaziElementReading chart={pc} core={core} tianYun={result.tianYun} zodiac={result.zodiac} supplementaryPattern={result.supplementaryPattern} elementPattern={result.elementPattern} />
         <h3 className={styles.subheading}>流年 · {annual[0].year}–{annual.at(-1)?.year}</h3>
         {[0, 5, 10].map(start => <table key={start} className={styles.annualGrid} aria-label={`流年 ${annual[start].year} 年起`}><tbody>
           <tr>{annual.slice(start, start + 5).reverse().map(a => <th key={a.year}>{a.year}<small>{a.age}虛歲</small></th>)}</tr>

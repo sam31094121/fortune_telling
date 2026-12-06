@@ -178,6 +178,7 @@ function buildElementComparison(percentages: Record<string, number> | undefined,
 import { verifyFourPillars } from './four-pillar-verification';
 import { getBaziTraditionalOutputGate } from './bazi-traditional-gate';
 import { buildDualChartShenSha, buildFlowYearShenSha, buildAnnualShenSha } from './dual-chart-iching-shensha';
+import { buildElementPattern } from './bazi-element-pattern';
 import { buildAnnualPattern } from './bazi-annual-pattern';
 import { buildShenShaFlow } from './iching-shensha-flow-year';
 import { buildShenShaShare } from './iching-shensha-share';
@@ -258,6 +259,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
     primaryPattern: professional.professionalChart.structurePattern.primaryPattern,
     complete: true, coreVerified: supplementaryPatternReady,
   });
+  const elementPattern = buildElementPattern({ dayStem: bazi.dayMaster.stem, monthBranch, branches: [bazi.pillars.year, bazi.pillars.month, bazi.pillars.day, bazi.pillars.hour].map(p => p.earthlyBranch), ready: supplementaryPatternReady });
   const mingGongResolution = buildZhongQiMingGong(bazi, hourBranchIndex !== undefined);
   const dualCore = { ...bazi, shenSha: dualShenSha, mingGong: mingGongResolution.text, mingGongResolution };
   const dualProfessionalChart = { ...professional.professionalChart, shenSha: dualShenSha, mingGong: mingGongResolution.text, lifePalace: mingGongResolution.text,
@@ -291,6 +293,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
 
   return {
     supplementaryPattern,
+    elementPattern,
     bazi: { input: professional.input, professionalChart: dualProfessionalChart, luckCycles: professional.luckCycles },
     pillarLifeStages: baziSkill.pillarLifeStageDisplay,
     baziSourceGuide: { ...baziSkill.customerSourceGuide, sections: baziSkill.customerSourceGuide.sections.map(section => section.title === '血刃與月空' ? { ...section, text: `${section.text}${bloodbladeCalculation}${bloodbladeAdditional}`, links: [...section.links, {label:baziSkill.bloodbladeYearDayReference.title,url:baziSkill.bloodbladeYearDayReference.url}] } : section), versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}；血刃：XUEREN_MULTI_REFERENCE_20261203_V2` },

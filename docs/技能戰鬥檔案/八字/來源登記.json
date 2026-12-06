@@ -947,6 +947,7 @@
     }
   ],
   "claims": [
+    {"claim_id":"C-BAZI-ELEMENT-PATTERN","title":"五行成局格（曲直、炎上、稼穡、從革、潤下）｜另一派判格，與月令十神取格並列","domain":"八字知識","files":["lib/bazi-element-pattern.ts","tests/element-pattern.test.ts"],"authority_files":["S-SANMING-TONGHUI-1926-YUANCHEN"],"big_data_sources":["S-SANMING-TONGHUI-1926-YUANCHEN"],"cross_references":["S-SANMING-TONGHUI-1926-YUANCHEN"],"conflicts":[],"status":"PENDING_POOL","note":"依《三命通會（四庫全書本）》維基文庫轉錄，卷六〈曲直〉〈炎上〉〈從革〉〈潤下〉〈稼穡〉條文取成格名稱：甲乙日亥卯未局、丙丁日寅午戌局、庚辛日巳酉丑局、壬癸日申子辰全、戊己日逢四季月。轉錄經子代理逐段讀取，尚未用原典影像頁碼核對，來源狀態待驗證；各格忌諱原文另列，不在此判斷。","verification_scope":"SELECTED_EDITION","selected_method":{"title":"五行成局格取法","edition":"本站 2026-12-06","ruleVersion":"ELEMENT_PATTERN_20261206_V2_SANMING_VOL6","summary":"日干（甲乙、丙丁、庚辛、壬癸）加地支三合局三支齊全成曲直、炎上、從革、潤下；戊己日逢四季月成稼穡；否則顯示未成五行專旺格。"},"comparisons":[]},
     {
       "claim_id": "C-BAZI-ANNUAL-PATTERN-NAME",
       "title": "流年格局名稱｜沿用補充判格月令分類逐年取名",
