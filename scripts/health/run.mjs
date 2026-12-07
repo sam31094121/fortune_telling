@@ -275,6 +275,8 @@ async function checkPage(ctx, base, card, vp, a, shotsDir, ro, homeCards) {
     let whatIf = null;
     if (!vp.mobile && nav.ok && checks.tap?.status !== 'SKIP') { const alt = desktop ? T : { ...T, ...C.DESKTOP_PROFILE }; whatIf = { profile: desktop ? 'mobile' : 'desktop', tap: judgeTap(m, alt).status, font: judgeFont(m, alt).status }; }
     if (card.id === 'home' && nav.ok) {
+      // 阿修羅入口改為捲到附近才掛載（GhostAsuraHomeEntryLazy 的 IntersectionObserver）：先快速捲過一輪再數，否則會把延後掛載誤判成缺卡。
+      await page.evaluate(async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y <= h; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); await new Promise((r) => setTimeout(r, 600)); }).catch(() => {});
       // 依畫面上的實際位置排序（DOM 順序與視覺順序不同，CSS order 會重排）
       const hrefs = await page.$$eval(C.HOME_CARD_SELECTOR, (els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: r.top + scrollY, left: r.left, href: e.getAttribute('href') || e.querySelector('a')?.getAttribute('href') || '' }; })
         .sort((x, y) => x.top - y.top || x.left - y.left).map((x) => x.href)).catch(() => []);

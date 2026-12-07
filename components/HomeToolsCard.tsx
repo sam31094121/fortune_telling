@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import HomeTranslatedText from '@/components/HomeTranslatedText';
 import { InterfaceLanguagePicker } from '@/components/InterfaceLanguage';
 import {
@@ -32,9 +32,12 @@ import styles from './HomeToolsCard.module.css';
  */
 export default function HomeToolsCard() {
   const [current, setCurrent] = useState<TextSizeId>(TEXT_SIZE_DEFAULT);
+  const shieldSlotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setCurrent(readTextSize());
+    // 水合完成才開放認領：盾牌若在水合前就搬進空位，伺服器 HTML 與客戶端不一致（React #418）。
+    shieldSlotRef.current?.setAttribute('data-slot-ready', '1');
     window.dispatchEvent(new Event('tdh:install-slots'));
     return () => {
       window.dispatchEvent(new Event('tdh:install-slots'));
@@ -54,7 +57,7 @@ export default function HomeToolsCard() {
           <InterfaceLanguagePicker variant="card" />
         </div>
         <div className={styles.bar}>
-          <div className={styles.shieldSlot} data-install-shield-slot />
+          <div ref={shieldSlotRef} className={styles.shieldSlot} data-install-shield-slot />
           <div className={styles.sizeGroup} role="group" aria-label="字體大小">
             <span className={styles.label}><HomeTranslatedText text="字體大小" /></span>
             <div className={styles.options}>
