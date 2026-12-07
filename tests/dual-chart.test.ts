@@ -112,7 +112,7 @@ assert.equal(elementResults[1].seasonalElements.elements.find(e => e.element ===
 assert.equal(elementResults[2].seasonalElements.season, '秋');
 for (const result of elementResults) {
   for (const element of result.seasonalElements.elements) {
-    assert.equal(element.text, element.classicalText === '死' ? '弱' : element.classicalText);
+    assert.equal(element.text, element.classicalText);
   }
 }
 assert.deepEqual(calculateDualChart(elementInputs[0]).seasonalElements, elementResults[0].seasonalElements);
