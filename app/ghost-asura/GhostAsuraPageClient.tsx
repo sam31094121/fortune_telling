@@ -437,10 +437,10 @@ export default function GhostAsuraPageClient({
       </nav>
 
       <header className={styles.header}>
-        <p className={styles.eyebrow}>本命阿修羅 · 四柱隱影解盤</p>
+        <p className={styles.eyebrow}>本命阿修羅 · 四有隱影解盤</p>
         <h1 className={brandStyles.brush} data-asura-brand-title>鬼魅阿修羅</h1>
         <p className={styles.intro}>
-          剖析四柱陰影、隱性衝突與內在力量。
+          剖析四有陰影、隱性衝突與內在力量。
           點印記名稱查看其力量與駕馭之道。
         </p>
       </header>
