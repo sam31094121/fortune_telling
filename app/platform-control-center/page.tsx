@@ -1,4 +1,8 @@
 import Link from 'next/link';
+import { cookies, headers } from 'next/headers';
+import { notFound } from 'next/navigation';
+import { ADMIN_COOKIE } from '@/lib/admin-auth';
+import { platformCenterAllowed } from '@/lib/platform-center-guard';
 import { buildPlatformControlCenter } from '@/lib/platform-control-center';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +29,11 @@ function statusClass(status: keyof typeof STATUS_LABEL) {
   return 'border-white/15 bg-white/5 text-[color:var(--text-sub)]';
 }
 
-export default function PlatformControlCenterPage() {
+export default async function PlatformControlCenterPage() {
+  // 頁面本身也要守門：只靠 layout 的 notFound，頁面內容仍會被串流進 RSC 回應（2026-12-07 實測）。
+  const jar = await cookies();
+  const h = await headers();
+  if (!platformCenterAllowed(jar.get(ADMIN_COOKIE)?.value, h)) notFound();
   const { data } = buildPlatformControlCenter();
 
   return (
