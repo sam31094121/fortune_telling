@@ -6,7 +6,11 @@
  "list": "reports/iching/六十四卦待核分工/第三位工程師.md",
  "listedPassages": 84,
  "searchedFor": "reports/iching/ 下第三位工程師之獨立校記（檔名含 engineer-3 或 第三位）及其標「自審完成」之段",
- "foundSubmissions": [],
- "result": "截至 2026-12-07 本輪結束，第三位工程師尚未提交任何獨立校記，無標「自審完成」之段可回查；本紀錄不對任何段作複審通過或退補。待其提交後再回查原頁。",
+ "foundSubmissions": [
+  "collation-engineer-3.json",
+  "review-by-engineer-3-of-engineer-2.json",
+  "review-engineer-3-by-engineer-4-20261207.json"
+ ],
+ "result": "見 entries",
  "entries": []
 }
