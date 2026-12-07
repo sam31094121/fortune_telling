@@ -656,7 +656,7 @@ export function computeGhostAsuraDisplay(raw: unknown, now: Date = new Date()): 
   // 三卡：同一翻譯層只換字＋依 natureKey／riskKeys 加一句故事線（新增 story 欄），篩選與項目不動。
   const nature = computeNatureCard(engineInput, hourAssumed === true);
   // 話術含金量一句：後端依客戶資料從句庫挑一句，前端只照印（新增欄位，只增不改）。
-  const goldWording = goldWordingViewFor(engineInput, hourAssumed === true);
+  const goldWording = asuraDeepScrub(goldWordingViewFor(engineInput, hourAssumed === true));
   const goldClosing = asuraDeepScrub(ownerGoldClosingViewFor(engineInput, hourAssumed === true));
   const viewer = computeViewer(engineInput.name, typeof engineInput.birthDate === 'string' ? engineInput.birthDate : undefined, now);
   const ageGate = evaluateAsuraAgeGate(
@@ -696,7 +696,7 @@ function annualCustomerView(data: NonNullable<AsuraDisplay['annualReading']>): N
   const text = (value: string) => {
     const translated = asuraScrub(value);
     return ASURA_FORBIDDEN_TERMS.some(term => translated.includes(term)) || ASURA_GANZHI_PAIR.test(translated)
-      || /[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]{2}.*(?:合|沖|刑|害|破)|宮內星|夫妻位/.test(translated)
+      || /[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]{2}.*(?:合|會|沖|刑|害|破)|宮內星|夫妻位/.test(translated)
       ? '暫時無法取得' : translated;
   };
   return { ...data, years: data.years.map(year => ({ ...year,

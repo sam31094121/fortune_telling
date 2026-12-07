@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { load } = require('./fixtures/ghost-asura-nature/load.cjs');
 const { goldWordingViewFor } = load('lib/ghost-asura-gold-wording.ts');
-const { ASURA_FORBIDDEN_TERMS } = load('lib/asura-display-alias.ts');
+const { ASURA_FORBIDDEN_TERMS, asuraDeepScrub } = load('lib/asura-display-alias.ts');
 const { validateGoldWording, scanGoldWording } = require('./helpers/asura-gold-contract.cjs');
 const scan = (label, text) => ASURA_FORBIDDEN_TERMS.filter(t => text.includes(t)).map(t => `${label}:${t}`);
 test('Oct 24 gold contract is exact; the exception cannot hide arbitrary or wrong-person content', () => {
@@ -11,7 +11,7 @@ test('Oct 24 gold contract is exact; the exception cannot hide arbitrary or wron
     { birthDate:'1974-07-02',birthTime:'03:30',gender:'female' },
     { birthDate:'1974-06-28',timeUnknown:true,gender:'male' },
   ]) {
-    const value = goldWordingViewFor({ ...birth, timezone:'Asia/Taipei' }, birth.timeUnknown === true);
+    const value = asuraDeepScrub(goldWordingViewFor({ ...birth, timezone:'Asia/Taipei' }, birth.timeUnknown === true));
     validateGoldWording(value, birth);
     assert.deepEqual(scanGoldWording(value, birth, scan), []);
     for (const field of ['label','text','basis']) {

@@ -1,13 +1,15 @@
 const assert = require('node:assert/strict');
 const { load } = require('../fixtures/ghost-asura-nature/load.cjs');
 const { goldWordingViewFor } = load('lib/ghost-asura-gold-wording.ts');
+const { asuraDeepScrub } = load('lib/asura-display-alias.ts');
 
 /** Oct 24's additive public contract. Validate the exact backend-derived value,
  * not a blanket exception for any text placed under this field. */
 function validateGoldWording(actual, birth) {
   assert(actual && typeof actual === 'object', 'goldWording must be present');
   assert.deepEqual(Object.keys(actual), ['label', 'text', 'basis'], 'goldWording public fields');
-  const expected = goldWordingViewFor({ ...birth, timezone: 'Asia/Taipei' }, birth.timeUnknown === true);
+  // 2026-12-07 業主：阿修羅不顯示八字、紫微字眼 → 後端送出前套阿修羅語彙
+  const expected = asuraDeepScrub(goldWordingViewFor({ ...birth, timezone: 'Asia/Taipei' }, birth.timeUnknown === true));
   assert.deepEqual(actual, expected, 'goldWording must match the frozen backend contract for this customer');
   return expected;
 }
