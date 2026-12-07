@@ -12,8 +12,8 @@
  "counts": {
   "assigned": 84,
   "skippedVerified": 0,
-  "selfReviewed": 37,
-  "pending": 47
+  "selfReviewed": 44,
+  "pending": 40
  },
  "selfReviewed": [
   "18-0",
@@ -24,6 +24,13 @@
   "19-4",
   "19-5",
   "19-6",
+  "20-0",
+  "20-1",
+  "20-2",
+  "20-3",
+  "20-4",
+  "20-5",
+  "20-6",
   "28-0",
   "28-1",
   "28-2",
@@ -55,13 +62,6 @@
   "38-6"
  ],
  "pending": [
-  "20-0",
-  "20-1",
-  "20-2",
-  "20-3",
-  "20-4",
-  "20-5",
-  "20-6",
   "21-0",
   "21-1",
   "21-2",
@@ -712,21 +712,43 @@
   {
    "id": "20-0",
    "label": "觀 卦辭與經注",
-   "status": "待核",
+   "status": "自審完成",
    "reviewer": "第一位工程師",
    "edition": "四部備要・周易正義",
    "pages": [
     155,
     156
    ],
-   "pageBasis": "沿用已交回件頁碼（collation-team-18-22.json），本輪未重新逐字目讀",
+   "pageBasis": "本輪自原回件頁碼起逐字重讀",
    "imageLocations": [
-    "reports/iching/source-scans/team-18-22-page-155.png",
-    "reports/iching/source-scans/team-18-22-page-156.png"
+    {
+     "page": 155,
+     "clip": "0.025,0.155,0.51,0.905",
+     "zoom": 1.7,
+     "what": "卦名卦辭、注疏",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    },
+    {
+     "page": 156,
+     "clip": "0.49,0.155,0.965,0.905",
+     "zoom": 1.7,
+     "what": "疏末、彖及注疏、經及注、疏",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    },
+    {
+     "page": 156,
+     "clip": "0.025,0.155,0.51,0.905",
+     "zoom": 1.7,
+     "what": "疏末、象及象疏",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    }
    ],
    "transcriptionSha256": "5fee256c9027efd394721f56ae2c58c1090522f25904235279314305f31d966e",
    "transcriptionText": "坤下巽上。觀：盥而不薦，有孚顒若。〈王道之可觀者，莫盛乎宗廟。宗廟之可觀者，莫盛於盥也。至薦簡略，不足復觀，故觀盥而不觀薦也。孔子曰：「禘自既灌而往者，吾不欲觀之矣。」盡夫觀盛，則「下觀而化」矣。故觀至盥則「有孚顒若」也。 〉\n[疏]「觀盥而」至「顒若」。○正義曰：「觀」者，王者道德之美而可觀也，故謂之觀。「觀盥而不薦」者，可觀之事，莫過宗廟之祭盥，其禮盛也。薦者，謂既灌之後，陳薦籩豆之事，故云「觀盥而不薦」也。「有孚顒若」者，孚，信也。但下觀此盛禮，莫不皆化，悉有孚信而顒然，故云「有孚顒若」。○注「王道之可觀」至「有孚顒若也」。○正義曰：「盡夫觀盛則下觀而化」者，「觀盛」謂觀盥禮盛則休而止，是觀其大，不觀其細，此是下之效上，因「觀」而皆化之矣。故「觀至盥則有孚顒若」者，顒是嚴正之貌，「若」為語辭，言「下觀而化」，皆孚信容貌儼然也。 \n《彖》曰：大觀在上，〈下賤而上貴也。 〉\n[疏]正義曰：謂大為在下，所觀唯在於上，由在上既貴，故在下大觀。今大觀在於上。 \n順而巽，中正以觀天下，觀。「盥而不薦，有孚顒若」，下觀而化也。觀天之神道，而四時不忒。聖人以神道設教，而天下服矣。〈統說觀之為道，不以刑制使物，而以觀感化物者也。神則無形者也。不見天之使四時，「而四時不忒」，不見聖人使百姓，而百姓自服也。 〉\n[疏]「順而巽」至「天下服矣」。○正義曰：順而和巽，居中得正，以觀於天下，謂之「觀」也。此釋觀卦之名。「觀盥而不薦，有孚顒若，下觀而化」者，釋「有孚顒若」之義，本由在下，觀效在上而變化，故「有孚顒若」也。「觀天之神道而四時不忒」者，此盛名觀卦之美，言「觀盥」與天之神道相合，觀此天之神道而四時不有差忒。「神道」者，微妙無方，理不可知，目不可見，不知所以然而然，謂之「神道」，而四時之節氣見矣。豈見天之所為，不知從何而來邪？蓋四時流行，不有差忒，故云「觀天之神道而四時不忒」也。「聖人以神道設教，而天下服矣」者，此明聖人用此天之神道，以「觀」設教而天下服矣。天既不言而行，不為而成，聖人法則天之神道，本身自行善，垂化於人，不假言語教戒，不須威刑恐逼，在下自然觀化服從，故云「天下服矣」。 \n《象》曰：風行地上，觀。先王以省方觀民設教。 \n[疏]正義曰：「風行地上」者，風主號令行於地上，猶如先王設教在於民上，故云「風行地上觀」也。「先王以省方觀民設教」者，以省視萬方，觀看民之風俗，以設於教，非諸侯以下之所為，故云「先王」也。",
-   "imageReadings": [],
+   "imageReadings": [
+    "自「坤下巽上觀盥而不。薦。有孚顒若」至象疏「故云先王也」全段讀畢，跨頁 155→156，與錄文相合。",
+    "經「聖人以。神道設教」旁有圈記。"
+   ],
    "secondEdition": {
     "edition": "文淵閣四庫全書本《周易註疏》（Kanripo）",
     "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L433-L462",
@@ -745,37 +767,75 @@
     "differences": [],
     "unresolved": [],
     "observations": []
-   },
-   "pendingReason": "已有回件全段讀過；本輪只做疑點與第二版本查核，尚未由第四位工程師逐字重讀全段，不標自審完成。"
+   }
   },
   {
    "id": "20-1",
    "label": "觀 初六",
-   "status": "待核",
+   "status": "自審完成",
    "reviewer": "第一位工程師",
    "edition": "四部備要・周易正義",
    "pages": [
     156,
     157
    ],
-   "pageBasis": "沿用已交回件頁碼（collation-team-18-22.json），本輪未重新逐字目讀",
+   "pageBasis": "本輪自原回件頁碼起逐字重讀",
    "imageLocations": [
-    "reports/iching/source-scans/team-18-22-page-156.png",
-    "reports/iching/source-scans/team-18-22-page-157.png",
-    "reports/iching/source-scans/team-18-22-detail-d-p156.png"
+    {
+     "page": 156,
+     "clip": "0.025,0.155,0.51,0.905",
+     "zoom": 1.7,
+     "what": "初六經注、疏首",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    },
+    {
+     "page": 157,
+     "clip": "0.49,0.155,0.965,0.905",
+     "zoom": 1.7,
+     "what": "疏、象",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    }
    ],
    "transcriptionSha256": "889c93d366e175ef656158413439bf8afdc04adc2f4a3f8b8062e9c18908709b",
    "transcriptionText": "初六：童觀，小人無咎，君子吝。〈處於觀時，而最遠朝美，體於陰柔，不能自進，無所鑒見，故曰「童觀」。巽順而巳，無所能為，小人之道也，故曰「小人無咎」。君子處大觀之時而為「童觀」，不亦鄙乎？〉 \n[疏]正義曰：「童觀」者，處於觀時而最遠朝廷之美觀，是柔弱不能自進，無所鑒見，唯如童稚之子而觀之。為「小人無咎君子吝」者，為此觀看，趣在順從而巳，無所能為，於小人行之，才得無咎，若君子行之，則鄙吝也。 \n象曰：「初六童觀」，小人道也。",
-   "imageReadings": [],
+   "imageReadings": [
+    "經「初六童觀小人无咎君子吝」、王注、正義、象「初六童觀小人道也」全段讀畢，跨頁 156→157。",
+    "王注作「處於觀。盥而最遠。德美」，盥、德旁有圈記；正義則作「處於觀時而最遠朝廷之美觀」。",
+    "王注「巽順而已」、正義「順從而已」作「已」；正義「纔得无咎」作「纔」。"
+   ],
    "secondEdition": {
     "edition": "文淵閣四庫全書本《周易註疏》（Kanripo）",
     "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L463-L470",
-    "readings": [
-     "文淵閣本 L463 王注「處於觀時而最遠朝美」，與錄文同；四部備要作「觀盥…德美」（有圈記）。"
-    ],
+    "readings": [],
     "mechanicalComparison": "reports/iching/kanripo-passage-comparison.json（僅機械比對，不作影像判定）"
    },
-   "differences": [],
+   "differences": [
+    {
+     "before": "處於觀時，而最遠朝美",
+     "after": "處於觀盥，而最遠德美",
+     "page": 156,
+     "kind": "版本異文，保留兩讀",
+     "note": "王注；四部備要有圈記；文淵閣本同錄文"
+    },
+    {
+     "before": "巽順而巳",
+     "after": "巽順而已",
+     "page": 156,
+     "kind": "已／巳字形"
+    },
+    {
+     "before": "順從而巳",
+     "after": "順從而已",
+     "page": 157,
+     "kind": "已／巳字形"
+    },
+    {
+     "before": "才得無咎",
+     "after": "纔得無咎",
+     "page": 157,
+     "kind": "用字"
+    }
+   ],
    "uncertainties": [],
    "carriedForward": {
     "file": "collation-team-18-22.json",
@@ -814,32 +874,54 @@
     "unresolved": [],
     "observations": []
    },
-   "notes": "兩讀保留。",
-   "pendingReason": "已有回件全段讀過；本輪只做疑點與第二版本查核（見 secondEdition.readings），尚未由第四位工程師逐字重讀全段，不標自審完成。"
+   "notes": "兩讀保留。"
   },
   {
    "id": "20-2",
    "label": "觀 六二",
-   "status": "待核",
+   "status": "自審完成",
    "reviewer": "第一位工程師",
    "edition": "四部備要・周易正義",
    "pages": [
     157
    ],
-   "pageBasis": "沿用已交回件頁碼（collation-team-18-22.json），本輪未重新逐字目讀",
+   "pageBasis": "本輪自原回件頁碼起逐字重讀",
    "imageLocations": [
-    "reports/iching/source-scans/team-18-22-page-157.png"
+    {
+     "page": 157,
+     "clip": "0.49,0.155,0.965,0.905",
+     "zoom": 1.7,
+     "what": "六二經注疏、象",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    }
    ],
    "transcriptionSha256": "98f6de249065c3ea1005e07f95193828b614c1e0c1bc2602802fc4a896d293fc",
    "transcriptionText": "六二：闚觀，利女貞。〈處在於內，無所鑒見。體性柔弱，從順而巳。猶有應焉，不為全蒙，所見者狹，故曰「闚觀」。居觀得位，柔順寡見，故曰「利女貞」，婦人之道也。處「大觀」之時，居中得位，不能大觀廣鑒，闚觀而巳，誠「可醜」也。〉 \n[疏]「象曰」至「利女貞」。○正義曰：「闚觀利女貞」者，既是陰爻，又處在卦內，性又柔弱，唯闚竊而觀。如此之事，唯利女之所貞，非丈夫所為之事也。注「處在於內」至「誠可醜也」。○正義曰：「猶有應焉，不為全蒙」者，六二以柔弱在內，猶有九五剛陽與之為應，則為有闚竊，不為全蒙。童蒙如初六也，故能闚而外觀。此童「觀」、闚「觀」，皆讀為去聲也。 \n《象》曰：「闚觀，女貞」，亦可醜也。",
-   "imageReadings": [],
+   "imageReadings": [
+    "經「六二闚。觀利女貞」、王注、正義兩節、象「闚觀女貞亦可醜也」全段讀畢。",
+    "疏標目影像確作「象曰至利女貞」，與錄文同。",
+    "王注「從順而已」「闚觀而已」作「已」。"
+   ],
    "secondEdition": {
     "edition": "文淵閣四庫全書本《周易註疏》（Kanripo）",
     "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L471-L479",
     "readings": [],
     "mechanicalComparison": "reports/iching/kanripo-passage-comparison.json（僅機械比對，不作影像判定）"
    },
-   "differences": [],
+   "differences": [
+    {
+     "before": "從順而巳",
+     "after": "從順而已",
+     "page": 157,
+     "kind": "已／巳字形"
+    },
+    {
+     "before": "闚觀而巳",
+     "after": "闚觀而已",
+     "page": 157,
+     "kind": "已／巳字形"
+    }
+   ],
    "uncertainties": [],
    "carriedForward": {
     "file": "collation-team-18-22.json",
@@ -863,32 +945,62 @@
     ],
     "unresolved": [],
     "observations": []
-   },
-   "pendingReason": "已有回件全段讀過；本輪只做疑點與第二版本查核，尚未由第四位工程師逐字重讀全段，不標自審完成。"
+   }
   },
   {
    "id": "20-3",
    "label": "觀 六三",
-   "status": "待核",
+   "status": "自審完成",
    "reviewer": "第一位工程師",
    "edition": "四部備要・周易正義",
    "pages": [
     157
    ],
-   "pageBasis": "沿用已交回件頁碼（collation-team-18-22.json），本輪未重新逐字目讀",
+   "pageBasis": "本輪自原回件頁碼起逐字重讀",
    "imageLocations": [
-    "reports/iching/source-scans/team-18-22-page-157.png"
+    {
+     "page": 157,
+     "clip": "0.49,0.155,0.965,0.905",
+     "zoom": 1.7,
+     "what": "六三經注、疏首",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    },
+    {
+     "page": 157,
+     "clip": "0.025,0.155,0.51,0.905",
+     "zoom": 1.7,
+     "what": "疏、象及象疏",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    }
    ],
    "transcriptionSha256": "14e8c76d5dc22a476eeb965bff182d13ef598fc0c0b2095e732c29dafa2b4494",
    "transcriptionText": "六三：觀我生進退。〈居下體之極，處二卦之際，近不比尊，遠不「童觀」，觀風者也。居此時也，可以「觀我生進退」也。 〉\n[疏]「象曰」至「進退」。○正義曰：「觀我生進退」者，「我生」，我身所動出。三居下體之極，是有可進之時；又居上體之下，復是可退之地。遠則不為童觀，近則未為觀國，居在進退之處，可以自觀我之動出也。故時可則進，時不可則退，觀風相幾，未失其道，故曰「觀我生進退」也。道得名「生」者，道是開通生利萬物。故《系辭》云「生生之謂易」，是道為「生」也。 \n《象》曰：「觀我生進退」，未失道也。處進退之時，以觀進退之幾，「未失道」也。",
-   "imageReadings": [],
+   "imageReadings": [
+    "經「六三觀我生進退」、王注、正義、象「觀我生進退未失道也」及其下疏全段讀畢。",
+    "疏標目作「象曰至進退」，與錄文同；正義「故繫辭云」作「繫」。",
+    "象下影像有「疏」標記及「正義曰處進退之時以觀進退之幾未失道也」，錄文將此句接於象傳之後，缺「[疏]正義曰」。"
+   ],
    "secondEdition": {
     "edition": "文淵閣四庫全書本《周易註疏》（Kanripo）",
     "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L480-L487",
     "readings": [],
     "mechanicalComparison": "reports/iching/kanripo-passage-comparison.json（僅機械比對，不作影像判定）"
    },
-   "differences": [],
+   "differences": [
+    {
+     "before": "《系辭》",
+     "after": "《繫辭》",
+     "page": 157,
+     "kind": "用字"
+    },
+    {
+     "before": "未失道也。處進退之時",
+     "after": "未失道也。〔疏〕正義曰：處進退之時",
+     "page": 157,
+     "kind": "結構（疏標記與「正義曰」缺）",
+     "note": "錄文將象疏併入象傳"
+    }
+   ],
    "uncertainties": [],
    "carriedForward": {
     "file": "collation-team-18-22.json",
@@ -913,35 +1025,55 @@
     ],
     "unresolved": [],
     "observations": []
-   },
-   "pendingReason": "已有回件全段讀過；本輪只做疑點與第二版本查核，尚未由第四位工程師逐字重讀全段，不標自審完成。"
+   }
   },
   {
    "id": "20-4",
    "label": "觀 六四",
-   "status": "待核",
+   "status": "自審完成",
    "reviewer": "第一位工程師",
    "edition": "四部備要・周易正義",
    "pages": [
     157
    ],
-   "pageBasis": "沿用已交回件頁碼（collation-team-18-22.json），本輪未重新逐字目讀",
+   "pageBasis": "本輪自原回件頁碼起逐字重讀",
    "imageLocations": [
-    "reports/iching/source-scans/team-18-22-page-157.png",
-    "reports/iching/source-scans/team-18-22-detail-e-p157.png"
+    {
+     "page": 157,
+     "clip": "0.025,0.155,0.51,0.905",
+     "zoom": 1.7,
+     "what": "六四經注疏、象疏",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    }
    ],
    "transcriptionSha256": "51094ff8b47282090b9bf3d78053c332cbcf0a188de74444d091d1610bc91380",
    "transcriptionText": "六四：觀國之光，利用賓于王。〈居觀之時，最近至尊，「觀國之光」者也。居近得位，明習國儀者也，故曰「利用賓于王」也。 〉\n[疏]正義曰：最近至尊，是「觀國之光」。「利用賓于王」者，居在親近而得其位，明習國之禮儀，故曰利用賓于王庭也。 \n《象》曰：「觀國之光」，尚賓也。 \n[疏]正義曰：釋「觀國之光」義。以居近至尊之道，志意慕尚為王賓也。",
-   "imageReadings": [],
+   "imageReadings": [
+    "經「六四觀國之光利用賓于王」、王注、正義、象「觀國之光尚賓也」、象疏全段讀畢。",
+    "王注「最近至五」、正義「最近至五」作「五」；象疏則作「以居近至尊之道」，與錄文同。"
+   ],
    "secondEdition": {
     "edition": "文淵閣四庫全書本《周易註疏》（Kanripo）",
     "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L488-L492",
-    "readings": [
-     "文淵閣本 L488 王注、L491 正義均作「最近至尊」，與錄文同；四部備要作「至五」。"
-    ],
+    "readings": [],
     "mechanicalComparison": "reports/iching/kanripo-passage-comparison.json（僅機械比對，不作影像判定）"
    },
-   "differences": [],
+   "differences": [
+    {
+     "before": "最近至尊，「觀國之光」者也",
+     "after": "最近至五，「觀國之光」者也",
+     "page": 157,
+     "kind": "版本異文，保留兩讀",
+     "note": "王注；文淵閣本作尊"
+    },
+    {
+     "before": "最近至尊，是「觀國之光」",
+     "after": "最近至五，是「觀國之光」",
+     "page": 157,
+     "kind": "版本異文，保留兩讀",
+     "note": "正義"
+    }
+   ],
    "uncertainties": [],
    "carriedForward": {
     "file": "collation-team-18-22.json",
@@ -968,37 +1100,56 @@
     "unresolved": [],
     "observations": []
    },
-   "notes": "兩讀保留。",
-   "pendingReason": "已有回件全段讀過；本輪只做疑點與第二版本查核（見 secondEdition.readings），尚未由第四位工程師逐字重讀全段，不標自審完成。"
+   "notes": "兩讀保留。"
   },
   {
    "id": "20-5",
    "label": "觀 九五",
-   "status": "待核",
+   "status": "自審完成",
    "reviewer": "第一位工程師",
    "edition": "四部備要・周易正義",
    "pages": [
     157,
     158
    ],
-   "pageBasis": "沿用已交回件頁碼（collation-team-18-22.json），本輪未重新逐字目讀",
+   "pageBasis": "本輪自原回件頁碼起逐字重讀",
    "imageLocations": [
-    "reports/iching/source-scans/team-18-22-page-157.png",
-    "reports/iching/source-scans/team-18-22-page-158.png",
-    "reports/iching/source-scans/team-18-22-detail-f-p157.png"
+    {
+     "page": 157,
+     "clip": "0.025,0.155,0.51,0.905",
+     "zoom": 1.7,
+     "what": "九五經注、疏首",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    },
+    {
+     "page": 158,
+     "clip": "0.49,0.155,0.965,0.905",
+     "zoom": 1.7,
+     "what": "疏、象及象疏",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    }
    ],
    "transcriptionSha256": "6429d231d979ef1cbfc8f42bc6cbb2e25bed84dc763d7f54390f5bd29c58b85a",
    "transcriptionText": "九五：觀我生，君子無咎。〈居於尊位，為觀之主，宣弘大化，光於四表，觀之極者也。上之化下，猶風之靡草，故觀民之俗，以察己道，百姓有罪，在於一人。君子風著，己乃「無咎」。上為觀主，將欲自觀乃觀民也。〉 \n[疏]正義曰：九五居尊，為觀之主。四海之內，由我而觀，而教化善，則天下有君子之風；教化不善，則天下著小人之俗，故則民以察我道，有君子之風著，則無咎也。故曰：「觀我生，君子無咎」也。 \n《象》曰：「觀我生」，觀民也。 \n[疏]正義曰：謂觀民以觀我，故觀我即觀民也。",
-   "imageReadings": [],
+   "imageReadings": [
+    "經「九五觀我生君子无咎」、王注、正義、象「觀我生觀民也」、象疏全段讀畢，跨頁 157→158。",
+    "王注作「以察己。之百姓有罪」，「己」旁有圈記；正義「故。則民以察我道」有圈記。"
+   ],
    "secondEdition": {
     "edition": "文淵閣四庫全書本《周易註疏》（Kanripo）",
     "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L494-L500",
-    "readings": [
-     "文淵閣本 L496 王注「以察已道」（已即己形）；四部備要「以察己之」有圈記。"
-    ],
+    "readings": [],
     "mechanicalComparison": "reports/iching/kanripo-passage-comparison.json（僅機械比對，不作影像判定）"
    },
-   "differences": [],
+   "differences": [
+    {
+     "before": "以察己道",
+     "after": "以察己之",
+     "page": 157,
+     "kind": "版本異文，保留兩讀",
+     "note": "四部備要有圈記；文淵閣本作「已道」"
+    }
+   ],
    "uncertainties": [],
    "carriedForward": {
     "file": "collation-team-18-22.json",
@@ -1019,38 +1170,75 @@
     "unresolved": [],
     "observations": []
    },
-   "notes": "兩讀保留。",
-   "pendingReason": "已有回件全段讀過；本輪只做疑點與第二版本查核（見 secondEdition.readings），尚未由第四位工程師逐字重讀全段，不標自審完成。"
+   "notes": "兩讀保留。"
   },
   {
    "id": "20-6",
    "label": "觀 上九",
-   "status": "待核",
+   "status": "自審完成",
    "reviewer": "第一位工程師",
    "edition": "四部備要・周易正義",
    "pages": [
     158
    ],
-   "pageBasis": "沿用已交回件頁碼（collation-team-18-22.json），本輪未重新逐字目讀",
+   "pageBasis": "本輪自原回件頁碼起逐字重讀",
    "imageLocations": [
-    "reports/iching/source-scans/team-18-22-page-158.png",
-    "reports/iching/source-scans/team-18-22-detail-g-p158.png",
-    "reports/iching/source-scans/team-18-22-detail-g2-p158.png"
+    {
+     "page": 158,
+     "clip": "0.49,0.155,0.965,0.905",
+     "zoom": 1.7,
+     "what": "上九經注疏、象及注疏",
+     "how": "PDF 頁面依比例裁切（x0,y0,x1,y1 為頁寬／頁高比例）以 PyMuPDF 重繪；裁圖僅存於本機暫存，可依此參數重現"
+    }
    ],
    "transcriptionSha256": "07fcbb33402747f160ea8f95924abfa80c47323e13605fc627f2f4ea516f9e56",
    "transcriptionText": "上九：觀其生，君子無咎。〈「觀我生」，自觀其道也。「觀其生」，為民所觀者也。不在於位，最處上極，高尚其志，為天下所觀者也。處天下所觀之地，可不慎乎？故君子德見，乃得「無咎」。「生」，猶動出也。 〉\n[疏]「上九」至「無咎」。○正義曰：「觀其生」者，最處上極，高尚其志，生亦道也。為天下觀其巳之道，故云「觀其生」也。「君子無咎」者，既居天下可觀之地，可不慎乎？故居子謹慎，乃得「無咎」也。注「觀我生」至「動出也」。○正義曰：「生猶勸出」者，或動、或出，是生長之義。故云「生猶動出」。六三、九五皆云「觀我生」，上九云「觀其生」，此等云「生」皆為「動出」，故於卦末，《注》總明之也。 \n《象》曰：「觀其生」，志未平也。〈將處異地，為眾所觀，不為平易，和光流通，「志未平」也。 〉\n[疏]正義曰：釋「觀其生」之義。以特處異地，為無所觀，不為平易。和光流通，志未與世俗均平。世無危懼之憂，我有符同之慮，故曰「志未平」也。",
    "imageReadings": [
-    "本輪重看 detail-g2：印本作「故於卦主。主。總明之也」，兩「主」旁有圈記。"
+    "經「上九觀其生君子无咎」、王注、正義兩節、象「觀其生志未平也」及注、象疏全段讀畢。",
+    "正義「觀其己之道」作「己」、「故君子謹慎」作「君」；注疏「生猶動出者」作「動」。",
+    "象疏「以特處異地為衆所觀」作「衆」，同王注「為衆所觀」。",
+    "注疏末句影像作「故於卦主。主總明之也」，第二「主」旁有圈記，與錄文「故於卦末注總明之也」不同。"
    ],
    "secondEdition": {
     "edition": "文淵閣四庫全書本《周易註疏》（Kanripo）",
     "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L501-L514",
-    "readings": [
-     "文淵閣本 L514 正義作「故於卦末註總明之也」，與錄文同。"
-    ],
+    "readings": [],
     "mechanicalComparison": "reports/iching/kanripo-passage-comparison.json（僅機械比對，不作影像判定）"
    },
-   "differences": [],
+   "differences": [
+    {
+     "before": "觀其巳之道",
+     "after": "觀其己之道",
+     "page": 158,
+     "kind": "已／巳／己字形"
+    },
+    {
+     "before": "故居子謹慎",
+     "after": "故君子謹慎",
+     "page": 158,
+     "kind": "錄文誤字"
+    },
+    {
+     "before": "生猶勸出",
+     "after": "生猶動出",
+     "page": 158,
+     "kind": "錄文誤字"
+    },
+    {
+     "before": "為無所觀",
+     "after": "為衆所觀",
+     "page": 158,
+     "kind": "錄文誤字",
+     "note": "象疏；同頁王注作衆"
+    },
+    {
+     "before": "故於卦末，《注》總明之也",
+     "after": "故於卦主主總明之也",
+     "page": 158,
+     "kind": "版本異文，保留兩讀",
+     "note": "四部備要有圈記；文淵閣本作「卦末註」"
+    }
+   ],
    "uncertainties": [],
    "carriedForward": {
     "file": "collation-team-18-22.json",
@@ -1096,8 +1284,7 @@
     ],
     "observations": []
    },
-   "notes": "四部備要疑排印訛；兩讀保留，交主責裁定。",
-   "pendingReason": "已有回件全段讀過；本輪只做疑點與第二版本查核（見 secondEdition.readings），尚未由第四位工程師逐字重讀全段，不標自審完成。"
+   "notes": "四部備要疑排印訛；兩讀保留，交主責裁定。"
   },
   {
    "id": "21-0",
