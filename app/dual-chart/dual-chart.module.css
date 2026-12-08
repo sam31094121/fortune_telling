@@ -91,6 +91,7 @@
 .printPreview{max-width:calc(210mm + 32px);background:#e8e6eb!important;color:#222!important;font-family:'Microsoft JhengHei','PingFang TC',sans-serif}
 .printPreview .nav,.printPreview .header,.printPreview .inputPanel{display:none}
 .printPreview .results{overflow-x:auto;padding:0;max-width:100%;overscroll-behavior-x:contain}
+@media screen { .printPreview .results:has(>.fusedChart) { zoom:var(--a4-screen-scale,1); } }
 .printPreview .results>.panel{width:210mm;max-width:none;min-height:297mm;box-sizing:border-box;background:#fdfbf7!important;border:0;border-radius:0;padding:14mm 12mm;margin:0 auto 24px;color:#2a2235!important;box-shadow:0 3px 10px #0002;print-color-adjust:exact;-webkit-print-color-adjust:exact;display:flex;flex-direction:column}
 .printPreview .panel h2{color:#51355f!important;font-size:23px;line-height:1.4;border-bottom:2px solid #c8a563;padding-bottom:10px;margin-bottom:14px;letter-spacing:1.5px;flex-shrink:0}
 .printPreview .note{color:#565064!important;font-size:12px;line-height:1.7}
