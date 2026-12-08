@@ -441,15 +441,19 @@ export function ShenShaStatusText({ result, language = 'zh' }: { result: DualCha
   return <>{result.specialStars?.sourceNote?.[language === 'en' ? 'en' : 'zh']}</>;
 }
 
-export default function BaziChart({ result, monochrome = false, language = 'zh', hideShenShaCard = false }: { result: DualChartResult; monochrome?: boolean; language?: string; hideShenShaCard?: boolean }) {
-  const { core, bazi, annual } = result;
-  const pc = bazi.professionalChart;
-  const traditionalGate = pc.traditionalInterpretationGate;
+export function BaziSourceNotes({result, language = 'zh'}: {result: DualChartResult; language?: string}) {
+  const traditionalGate = result.bazi.professionalChart.traditionalInterpretationGate;
   const copy = shenShaDisplayCopy[language === 'en' ? 'en' : 'zh'];
   // 來源對照只讀後端保留的原核心規則；本卡採用的參考取法不冒充原典已核對。
   const comparisonRules = result.specialStars?.sourceComparisonRules ?? traditionalGate?.shenShaRules;
-  const sourceNotes = <><p className={`${styles.micro} ${styles.shenshaNote}`}><ShenShaStatusText result={result} language={language} />{copy.compactScope} {!result.specialStars?.card && <ShenShaRestrictions result={result} language={language} />}<ShenShaComparisonSummary rules={comparisonRules} language={language} includeMatched={false} /></p>
+  return <><p className={`${styles.micro} ${styles.shenshaNote}`}><ShenShaStatusText result={result} language={language} />{copy.compactScope} {!result.specialStars?.card && <ShenShaRestrictions result={result} language={language} />}<ShenShaComparisonSummary rules={comparisonRules} language={language} includeMatched={false} /></p>
     <ShenShaSourceEvidence rules={comparisonRules} language={language} className={styles.shenshaEvidence} /></>;
+}
+
+export default function BaziChart({ result, monochrome = false, language = 'zh', hideShenShaCard = false }: { result: DualChartResult; monochrome?: boolean; language?: string; hideShenShaCard?: boolean }) {
+  const { core, bazi, annual } = result;
+  const pc = bazi.professionalChart;
+  const sourceNotes = <BaziSourceNotes result={result} language={language} />;
   const seasonalElements = <ElementRing seasonal={result.seasonalElements} percentages={pc.elementStatistics.percentages} monochrome={monochrome} showStar hideCircle />;
   const relations = <section className={styles.relations} data-density={core.interactions.length > 6 ? 'dense' : core.interactions.length > 4 ? 'compact' : 'regular'}><h3>命局合沖刑害破</h3>{core.interactions.length ? <div className={styles.relationFlow}>{core.interactions.map((r, index) => <span key={index} className={styles.relationChip} title={r.participants.join('、')}><b>{r.interactionType}</b><small>{r.affectedPillars.map(key => ({ YEAR: '年', MONTH: '月', DAY: '日', HOUR: '時' })[key] ?? key).join('・')}</small></span>)}</div> : <p>本系統規則未命中</p>}</section>;
   return <><div className={styles.reportScroll}><div className={styles.baziReport}>

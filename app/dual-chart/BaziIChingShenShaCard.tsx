@@ -3,7 +3,7 @@
 import type { DualChartResult } from '@/lib/dual-chart';
 import { useEffect, useRef, type ReactNode } from 'react';
 import BaziChart from './BaziChart';
-import { ShenShaCard } from './BaziChart';
+import { BaziSourceNotes, ShenShaCard } from './BaziChart';
 import styles from './dual-chart.module.css';
 
 /**
@@ -49,5 +49,5 @@ export default function BaziIChingShenShaCard({ result, language = 'zh', monochr
       </section>
   </>;
   const sheet = <article {...props}>{title}{chart}</article>;
-  return screenPaper ? <><ScreenPaper>{sheet}</ScreenPaper>{extras}</> : <article {...props}>{title}{chart}{extras.props.children}</article>;
+  return screenPaper ? <><ScreenPaper>{sheet}</ScreenPaper><section className={styles.screenShenShaNotes} aria-label={language === 'en' ? 'Shensha source status' : '神煞來源狀態'}><BaziSourceNotes result={result} language={language} /></section>{extras}</> : <article {...props}>{title}{chart}{extras.props.children}</article>;
 }

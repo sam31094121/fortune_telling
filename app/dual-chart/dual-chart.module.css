@@ -1353,9 +1353,6 @@ details[open] > summary .moreHint::after {
    不改字級、不改排版、不改資料與運算；列印版 .printPreview 不受影響） */
 .page:not(.printPreview) .fusedChart h2{letter-spacing:.14em;text-shadow:0 1px 18px rgba(217,190,245,.28)}
 .page:not(.printPreview) .fusedSubtitle{letter-spacing:.12em;color:#c7b8d8}
-.page:not(.printPreview) .baziReport{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;letter-spacing:.02em}
-.page:not(.printPreview) .baziReport .birthBand{border:1px solid rgba(201,169,97,.55);border-radius:10px;background:linear-gradient(135deg,rgba(201,169,97,.10),rgba(188,160,232,.06));box-shadow:inset 0 2px 0 rgba(201,169,97,.7)}
-.page:not(.printPreview) .baziReport .birthBand>b{letter-spacing:.14em;color:#f6e3b8}
 .page:not(.printPreview) .baziReport :is(.pillarGrid,.luckGrid,.annualGrid) :is(th,td){border-color:rgba(166,151,173,.38)}
 .page:not(.printPreview) .baziReport :is(.pillarGrid,.luckGrid,.annualGrid) th{background:linear-gradient(180deg,#54446a,#3f3252);color:#f3e8ff;letter-spacing:.1em}
 .page:not(.printPreview) .baziReport .pillarGrid td{background:rgba(255,255,255,.015)}
@@ -1685,9 +1682,7 @@ details[open] > summary .moreHint::after {
 
 /* 2026-12-04 八字盤視覺整理：僅螢幕，資料、欄序及列印契約不變。 */
 @media screen {
-  .page:not(.printPreview) .baziReport {line-height:1.65}
   .page:not(.printPreview) .baziReport .baziColumns {gap:18px;align-items:start}
-  .page:not(.printPreview) .baziReport .birthBand {padding:12px 16px;margin-bottom:14px;border-color:rgba(201,169,97,.45);box-shadow:none}
   .page:not(.printPreview) .baziReport .elementReading {border-color:rgba(177,157,198,.32);border-radius:12px;box-shadow:none;overflow:hidden}
   .page:not(.printPreview) .baziReport .elementReading>div {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:11px 12px;border-color:rgba(177,157,198,.2)}
   .page:not(.printPreview) .baziReport .elementReading dt {font-size:calc(13px * var(--ts,1));letter-spacing:.06em;line-height:1.5;color:#c7b9d6;white-space:normal}
