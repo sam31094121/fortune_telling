@@ -38,7 +38,7 @@ const fs = require('fs');
   assert.equal(await page.locator('dl[aria-label="五行與命盤摘要"]').count(),1);
   assert.equal(await page.locator('table[aria-label^="流年 "]').count(),3);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'No page overflow at '+width);
-  await page.getByRole('heading',{name:'八字易經神煞命盤',exact:true}).scrollIntoViewIfNeeded();
+  await page.getByRole('heading',{name:'八字神煞命盤',exact:true}).scrollIntoViewIfNeeded();
   await page.screenshot({path:output+'/screen-'+width+'.png'});
   if(width===1200) await page.locator('[class*=baziSidebar]').screenshot({path:output+'/annual-detail.png'});
  }

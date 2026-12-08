@@ -625,7 +625,7 @@ details[open]>summary .moreHint::after{content:' ▴'}
 .ghostSealedHead{padding:14px 16px;opacity:.55;filter:saturate(.6)}
 .ghostSealNotice{display:block;margin-top:6px;font-size:13px;letter-spacing:.2em;color:#ff9aa4}
 .ghostSealed :global(.space-seal-paper){top:-18%;left:auto;right:10%;width:58px;height:136%;padding-top:10px}
-/* 融合卡片：八字易經神煞命盤 */
+/* 融合卡片：八字神煞命盤 */
 .fusedChart{position:relative}
 .fusedChart h2{font-size:24px;font-weight:900;margin-bottom:4px;color:#f5e6ff;text-align:center;letter-spacing:.02em}
 .fusedSubtitle{text-align:center;font-size:13px;color:#b8a8c8;margin-bottom:20px;letter-spacing:.05em;font-weight:400}
@@ -1349,7 +1349,7 @@ details[open] > summary .moreHint::after {
 .printPreview.monochrome .summaryGrid.elementReading>div[data-reading]{background:#f1f1f1}
 .printPreview.monochrome .summaryGrid.elementReading dt,.printPreview.monochrome .summaryGrid.elementReading>div[data-reading] dd{color:#000!important}
 
-/* 畫面版（手機＋筆電）八字易經神煞命盤質感美化（2026-10-20，只改顏色、邊框、底色、字距、圓角；
+/* 畫面版（手機＋筆電）八字神煞命盤質感美化（2026-10-20，只改顏色、邊框、底色、字距、圓角；
    不改字級、不改排版、不改資料與運算；列印版 .printPreview 不受影響） */
 .page:not(.printPreview) .fusedChart h2{letter-spacing:.14em;text-shadow:0 1px 18px rgba(217,190,245,.28)}
 .page:not(.printPreview) .fusedSubtitle{letter-spacing:.12em;color:#c7b8d8}
@@ -1886,7 +1886,12 @@ details[open] > summary .moreHint::after {
 }
 .printPreview .fusedChart .seasonStar { background: transparent; }
 
-.baziPrintTitle { display: block; width: 64mm; max-width: 100%; height: auto; margin: 0 auto; }
+.baziPrintTitle { display: block; width: 48mm; max-width: 100%; height: auto; margin: 0 auto; }
+.page:not(.printPreview) .baziPrintTitle { filter: brightness(0) invert(.94); }
+.page:not(.printPreview) .reportScroll { container-type: inline-size; }
+.page:not(.printPreview) .birthBand { max-width: 100cqw; box-sizing: border-box; }
+.page:not(.printPreview) .ownerNameField { display:grid; place-items:center; text-align:center; min-width:5em; max-width:100%; min-height:2.4em; box-sizing:border-box; padding:.2em .5em; border:1px solid #9a845a; border-radius:3px; }
+.page:not(.printPreview) .ownerNameText { font-size:1.25em; line-height:1.2; overflow-wrap:anywhere; }
 .printPreview .baziPrintTitle { height: 8mm; }
 .printPreview.monochrome .baziPrintTitle { filter: grayscale(1); }
 .seasonBrush,
@@ -1953,6 +1958,3 @@ details[open] > summary .moreHint::after {
 
 .printPreview .compactGrid [data-element] { --bazi-display-ink: var(--paper-ink); }
 .printPreview.monochrome .compactGrid [data-element] { --bazi-display-ink: currentColor; }
-
-.screenPaper { width:100%; max-width:210mm; margin-inline:auto; }
-.screenPaper .results > .fusedChart { margin-bottom:0; }
