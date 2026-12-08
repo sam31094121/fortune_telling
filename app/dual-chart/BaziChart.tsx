@@ -456,14 +456,12 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
     <div className={styles.birthBand}>
       <b className={styles.ownerNameField}>
         <span className={styles.printOwnerLabel}>命主 </span>
-        {bazi.input.name?.trim()
-          ? <span className={styles.ownerNameText}>{bazi.input.name.trim()}</span>
-          : <span className={styles.screenNameFallback}>命主</span>}
+        {bazi.input.name?.trim() && <span className={styles.ownerNameText}>{bazi.input.name.trim()}</span>}
       </b>
-      <span className={styles.birthIdentity}><span className={styles.screenLunarBirth}>{bazi.input.gender === 'male' ? '男' : '女'} · {core.pillars.year.yinYang}年</span><span className={styles.printIdentity}>{core.pillars.year.yinYang}{bazi.input.gender === 'male' ? '男' : '女'}</span></span>
+      <span className={styles.birthIdentity}>{core.pillars.year.yinYang}{bazi.input.gender === 'male' ? '男' : '女'}</span>
       <div className={styles.birthDates}>
+      <span className={styles.printLunarBirth}>農曆 {result.printLunarBirth ?? (core.pillars.hour === 'UNKNOWN' ? '時辰未提供' : printLunarBirth(core.calendar.lunarDate, core.pillars.hour.earthlyBranch))}</span>
       <span className={styles.solarBirth}>國曆 {bazi.input.birthDate}　{bazi.input.birthTime}</span>
-      <span><span className={styles.screenLunarBirth}>農曆 {core.calendar.lunarDate}</span><span className={styles.printLunarBirth}>農曆 {result.printLunarBirth ?? (core.pillars.hour === 'UNKNOWN' ? '時辰未提供' : printLunarBirth(core.calendar.lunarDate, core.pillars.hour.earthlyBranch))}</span></span>
       </div>
     </div>
     <div className={styles.baziColumns}>

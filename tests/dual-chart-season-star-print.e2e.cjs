@@ -28,6 +28,24 @@ const fs = require('fs');
  await page.getByRole('button',{name:/^酉/}).click();
  await page.getByRole('button',{name:'排出神煞易經',exact:true}).click();
  await page.getByRole('button',{name:'列印八字',exact:true}).waitFor({timeout:90000});
+ const expectedBirth='農曆 民國六十三年五月初九 時辰：酉時';
+ const chart=page.locator('[data-card="bazi-iching-shensha"]');
+ const rows=chart.locator('[class*=pillarGrid] tr, [class*=luckGrid] tr');
+ const screenRows=await rows.allInnerTexts();
+ assert(screenRows.length>0);
+ for (const width of [390,820,1200]) {
+   await page.setViewportSize({width,height:900});
+   const band=page.locator('[class*=birthBand]:visible').first();
+   await band.getByText(expectedBirth,{exact:true}).waitFor({state:'visible'});
+   const text=await band.innerText();
+   assert(text.indexOf(expectedBirth)<text.indexOf('國曆'));
+   assert(text.includes('陽男'));
+   assert((await band.locator('b').first().innerText()).includes(testName));
+   const dateBox=await band.getByText(expectedBirth,{exact:true}).boundingBox();
+   assert(dateBox.x>=0 && dateBox.x+dateBox.width<=width,'Lunar date must fit on screen');
+   assert(await chart.getByRole('img',{name:'八字易經神煞命盤',exact:true}).isVisible());
+   assert(await chart.getByText('備註：',{exact:true}).isVisible());
+ }
  fs.mkdirSync(output,{recursive:true});
  await page.getByRole('button',{name:'列印八字',exact:true}).click();
  for (const mono of [false,true]) {
@@ -35,6 +53,7 @@ const fs = require('fs');
    await page.getByRole('button',{name:mono?'黑白日常版':'彩色客戶版',exact:true}).click();
    const star=page.locator('svg[aria-label="五行相生相剋、季節旺衰與加權比例"]');
    await page.emulateMedia({media:'print'});
+   assert.deepEqual(await rows.allInnerTexts(),screenRows);
    const lunarBirth=page.getByText('農曆 民國六十三年五月初九 時辰：酉時',{exact:true});
    assert(await lunarBirth.isVisible(),'ROC lunar birth date and hour must appear on the printed page');
    assert(await lunarBirth.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16),'Lunar birth text must be legible');
