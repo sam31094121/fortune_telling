@@ -1880,12 +1880,12 @@ details[open] > summary .moreHint::after {
 .printPreview .fusedChart .baziMain > .startLuck { display: none; }
 
 .printPreview .fusedChart .baziColumns { column-gap: 2.5mm; padding-top: 1.5mm; }
-.printPreview .fusedChart .baziMain > .pillarGrid { font-size: 17px; }
+.printPreview .fusedChart .baziMain > .pillarGrid { font-size: 12.75pt; }
 .printPreview .fusedChart .baziMain > .pillarGrid .largeGlyph td {
-  font-size: 31px;
+  font-size: 23.25pt;
   padding-block: 6px;
 }
-.printPreview .fusedChart .baziSidebar .summaryGrid { font-size: 13px; }
+.printPreview .fusedChart .baziSidebar .summaryGrid { font-size: 9.75pt; }
 .printPreview .fusedChart .baziMain > .elementSummary {
   margin-top: 1mm;
   border-top: 1px solid #ae986b;
