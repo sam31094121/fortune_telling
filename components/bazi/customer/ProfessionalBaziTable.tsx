@@ -1,4 +1,5 @@
-'use client';import HomeTranslatedText from '@/components/HomeTranslatedText';
+'use client';import BaziInk from '@/components/bazi/BaziInk';
+import HomeTranslatedText from '@/components/HomeTranslatedText';
 import type { BaziShenShaItem } from '@/lib/bazi/engine';
 import { useInterfaceLanguage } from '@/components/InterfaceLanguage';
 import ShenShaSourceEvidence, { ShenShaComparisonSummary, ShenShaEvidenceLinks } from './ShenShaSourceEvidence';
@@ -31,6 +32,11 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
   const conflictedShenSha = restrictedShenSha.filter(([id]) => isShenShaConflict(id)).map(([, name]) => name);
   const pendingShenSha = restrictedShenSha.filter(([id]) => !isShenShaConflict(id)).map(([, name]) => name);
   const shenShaItems: BaziShenShaItem[] = Array.isArray(pc.shenSha) ? pc.shenSha.filter((item: BaziShenShaItem) => allowedShenSha.has(item.id) && !(hourUnknown && item.evidence.startsWith('HOUR '))) : [];
+  const pillarGlyph = (key: typeof PILLAR_ORDER[number]) => {
+    const detail = pc.pillarDetails[key];
+    if (typeof detail.ganzhi !== 'string' || detail.ganzhi.length !== 2) return detail.ganzhi;
+    return <><BaziInk element={detail.stemElement}>{detail.ganzhi[0]}</BaziInk><BaziInk element={detail.branchElement}>{detail.ganzhi[1]}</BaziInk></>;
+  };
   const shenShaSummary = <section aria-label="神煞逐柱結果" className="space-y-2 text-sm leading-7">
     <h3 className="font-bold text-amber-100">神煞</h3>
     {!allowedShenSha.size ? <p>{conflictedShenSha.length ? '取法分歧，暫未提供' : '尚待核對，暫未提供'}；不代表沒有神煞。</p>
@@ -84,7 +90,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
     <table className="w-full table-fixed border-collapse text-center text-sm leading-7" aria-label="八字四柱表">
       <thead><tr>{PILLAR_ORDER.map(key => <th key={key} scope="col" className="border border-white/20 p-2 text-amber-100">{pc.pillarDetails[key].label}</th>)}</tr></thead>
       <tbody>
-        <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 px-1 py-4 font-serif text-2xl text-amber-100">{pc.pillarDetails[key].ganzhi}</td>)}</tr>
+        <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 px-1 py-4 font-serif text-2xl text-amber-100">{pillarGlyph(key)}</td>)}</tr>
         <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 p-2"><small className="block text-white/50"><HomeTranslatedText text={"天干十神"} /></small>{pc.pillarDetails[key].stemTenGod}</td>)}</tr>
         <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 p-2"><small className="block text-white/50"><HomeTranslatedText text={"藏干"} /></small>{(pc.hiddenStemStructure[key] ?? []).map((h: { stem: string; tenGod: string }) => <span key={h.stem} className="block">{h.stem} · {h.tenGod}</span>)}</td>)}</tr>
         <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 p-2"><small className="block text-white/50"><HomeTranslatedText text={"十二長生"} /></small>{pc.twelveStages[key]}</td>)}</tr>
@@ -131,7 +137,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
               <div key={key} className="rounded-2xl bg-black/20 px-4 py-3">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="text-sm font-black text-white/80">{detail.label}</span>
-                  <span className="font-serif text-xl font-black text-amber-100">{isUnknown ? '時辰未提供' : detail.ganzhi}</span>
+                  <span className="font-serif text-xl font-black text-amber-100">{isUnknown ? '時辰未提供' : pillarGlyph(key)}</span>
                 </div>
                 {!isUnknown && (
                   <div className="mt-2 space-y-1 text-sm font-semibold leading-6 text-white/55">

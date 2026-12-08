@@ -14,6 +14,8 @@ export interface CustomerPillar {
   label: string;
   stem: string;
   branch: string;
+  stemElement?: string;
+  branchElement?: string;
   stemTenGod: string;
   hiddenStems: Array<{ stem: string; element: string; tenGod: string }>;
 }

@@ -1,3 +1,4 @@
+import BaziInk from '@/components/bazi/BaziInk';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DualChartResult } from '@/lib/dual-chart';
 import type { ShenShaFlowYear } from '@/lib/iching-shensha-flow-year';
@@ -33,8 +34,8 @@ export function PillarGrid({ result, compact = false, language = 'zh', shenshaCa
     <thead><tr>{order.map(key => <th key={key} scope="col">{labels[key]}柱</th>)}<th>項目</th></tr></thead>
     <tbody>
       {row('主星', key => pc.pillarDetails[key].stemTenGod)}
-      {row('天干', key => <>{pc.pillarDetails[key].ganzhi[0]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement} data-element={core.pillars[key].element}>{core.pillars[key].element}</small>}</>, styles.largeGlyph)}
-      {row('地支', key => <>{pc.pillarDetails[key].ganzhi[1]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement} data-element={core.pillars[key].branchElement}>{core.pillars[key].branchElement}</small>}</>, styles.largeGlyph)}
+      {row('天干', key => <>{compact ? <BaziInk element={pc.pillarDetails[key].stemElement}>{pc.pillarDetails[key].ganzhi[0]}</BaziInk> : pc.pillarDetails[key].ganzhi[0]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement} data-element={core.pillars[key].element}>{core.pillars[key].element}</small>}</>, styles.largeGlyph)}
+      {row('地支', key => <>{compact ? <BaziInk element={pc.pillarDetails[key].branchElement}>{pc.pillarDetails[key].ganzhi[1]}</BaziInk> : pc.pillarDetails[key].ganzhi[1]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement} data-element={core.pillars[key].branchElement}>{core.pillars[key].branchElement}</small>}</>, styles.largeGlyph)}
       {row('藏干', key => pc.hiddenStemStructure[key].map(h => h.stem).join('　'))}
       {row('副星', key => pc.hiddenStemStructure[key].map(h => <span className={styles.stack} key={h.stem}>{h.tenGod}</span>))}
       {row('十二運', key => <>{core.twelveStages[key]}{!compact && shenshaCards && result.pillarLifeStages && <span className={styles.stack} data-pillar-life-stage={key} title={result.pillarLifeStages.basis}>{result.pillarLifeStages.byPillar[key]}</span>}</>)}

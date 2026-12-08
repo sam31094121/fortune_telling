@@ -1,5 +1,6 @@
 'use client';
 
+import BaziInk from '@/components/bazi/BaziInk';
 import { GhostAsuraCardResponse } from '@/lib/types/ghost-asura-response';
 import styles from './GhostAsuraCard.module.css';
 
@@ -55,11 +56,11 @@ export default function GhostAsuraCard({ data, isLoading }: GhostAsuraCardProps)
             >
               <div className={styles.pillarName}>{pillar.name}</div>
               <div className={styles.pillarStemBranch}>
-                {pillar.stem}
+                <BaziInk>{pillar.stem}</BaziInk>
                 <br />
-                {pillar.branch}
+                <BaziInk>{pillar.branch}</BaziInk>
               </div>
-              <div className={styles.pillarElement}>{pillar.element}</div>
+              <div className={styles.pillarElement}><BaziInk element={pillar.element}>{pillar.element}</BaziInk></div>
             </div>
           ))}
         </div>

@@ -15,11 +15,6 @@ import { BaziTeacherModes } from './BaziTeacherModes';
 import { ProfessionalBaziTable } from './ProfessionalBaziTable';
 import { BaziBottomActions } from './BaziBottomActions';
 
-/** 天干五行對照（顯示用標識色，非計算） */
-const STEM_ELEMENT_LABEL: Record<string, string> = {
-  甲: '木', 乙: '木', 丙: '火', 丁: '火', 戊: '土', 己: '土', 庚: '金', 辛: '金', 壬: '水', 癸: '水',
-};
-
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function BaziCustomerShell({ result, hourUnknown }: { result: any; hourUnknown: boolean }) {
   // 命盤一旦通過資料驗證，就優先穩定呈現兩位老師；避免重新渲染後又回到空白收合狀態。
@@ -28,7 +23,6 @@ export function BaziCustomerShell({ result, hourUnknown }: { result: any; hourUn
 
   const view = toBaziCustomerView(result, hourUnknown);
   const pipelineIssues = validateBaziCustomerViewPipeline(result, view, hourUnknown);
-  const elementOf = (stem: string) => STEM_ELEMENT_LABEL[stem];
 
   const openLevel = (next: 'teacher' | 'full') => {
     setLevel(next);
@@ -48,7 +42,7 @@ export function BaziCustomerShell({ result, hourUnknown }: { result: any; hourUn
   return (
     <div className="space-y-6">
       {/* LEVEL 1｜命工卡 */}
-      <BaziHeroCard view={view} elementOf={elementOf} />
+      <BaziHeroCard view={view} />
 
       {/* LEVEL 2 / 3 */}
       <div ref={detailRef} className="scroll-mt-24">

@@ -1,9 +1,9 @@
 'use client';
+import BaziInk from '@/components/bazi/BaziInk';
 import CatalogBeastCard from '@/components/battlefield/CatalogBeastCard';
 
 import HomeTranslatedText from '@/components/HomeTranslatedText';
 import type { CustomerPillar } from './adapter';
-import { ELEMENT_COLOR } from './adapter';
 import { deriveBaziPillarBeast } from '@/lib/bazi-four-pillar-beasts';
 import styles from './FourPillarsCard.module.css';
 
@@ -12,10 +12,9 @@ import styles from './FourPillarsCard.module.css';
  * 320px 仍四欄並排（縮間距），禁止橫向捲動。
  * 時辰未知：誠實顯示「時辰未提供」，不顯示假干支。
  */
-export function FourPillarsCard({ pillars, hourUnknown, elementOf }: {
+export function FourPillarsCard({ pillars, hourUnknown }: {
   pillars: CustomerPillar[];
   hourUnknown: boolean;
-  elementOf: (stem: string) => string | undefined;
 }) {
   return (
     <div>
@@ -23,7 +22,6 @@ export function FourPillarsCard({ pillars, hourUnknown, elementOf }: {
         {pillars.map((p) => {
           const isDay = p.key === 'day';
           const isUnknownHour = p.key === 'hour' && hourUnknown;
-          const stemColor = ELEMENT_COLOR[elementOf(p.stem) ?? '']?.text ?? 'text-[color:var(--text-main)]';
           const beastLink = isUnknownHour ? null : deriveBaziPillarBeast(p);
           return (
             <div
@@ -38,8 +36,8 @@ export function FourPillarsCard({ pillars, hourUnknown, elementOf }: {
                 </>
               ) : (
                 <>
-                  <p className={`${styles.stemText} ${stemColor}`}>{p.stem}</p>
-                  <p className={styles.branchText}>{p.branch}</p>
+                  <p className={styles.stemText}><BaziInk element={p.stemElement}>{p.stem}</BaziInk></p>
+                  <p className={styles.branchText}><BaziInk element={p.branchElement}>{p.branch}</BaziInk></p>
                   <p className={`${styles.tenGodText} ${isDay ? styles.isDay : styles.isHour}`}>{isDay ? '日主' : p.stemTenGod}</p>
                   {beastLink && (
                     <div className={`${styles.beastSection} ${isDay ? styles.isDay : styles.isHour}`}>

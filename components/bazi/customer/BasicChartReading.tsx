@@ -1,3 +1,4 @@
+import BaziInk from '@/components/bazi/BaziInk';
 import type { BaziCustomerView } from './adapter';
 
 /** 僅呈現已核對的排盤欄位；不引用被扣住的 AI 段落或喜用結論。 */
@@ -11,7 +12,7 @@ export function BasicChartReading({ view }: { view: BaziCustomerView }) {
     <p>日主為{view.dayMaster.stem}{view.dayMaster.element}。日主取自日柱天干，是這張命盤排列十神的參照。</p>
     <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       {pillars.map(p => <div key={p.key} className="rounded-xl border border-white/10 p-3">
-        <dt className="font-bold">{p.label}：{p.stem}{p.branch}</dt>
+        <dt className="font-bold">{p.label}：<BaziInk element={p.stemElement}>{p.stem}</BaziInk><BaziInk element={p.branchElement}>{p.branch}</BaziInk></dt>
         <dd>天干十神：{p.stemTenGod || '未提供'}</dd>
         <dd>藏干：{p.hiddenStems.map(h => `${h.stem}（${h.tenGod}）`).join('、') || '未提供'}</dd>
       </div>)}

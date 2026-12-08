@@ -270,22 +270,11 @@ function scoreWidth(score: number | undefined) {
 
 /**
  * DEPRECATED（Layout Lock V3｜2026-08-11）
- * 以下舊版扁平版面 helper（LayerBadge/PillarCard/InfoItem/ReinforcementCard）已被
+ * 以下舊版扁平版面 helper（LayerBadge/InfoItem/ReinforcementCard）已被
  * components/bazi/customer/* 三層架構取代，禁止新功能引用；保留僅作版本歷史。
  */
 function LayerBadge({ label }: { label: string }) {
   return <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200">{label}</p>;
-}
-
-function PillarCard({ pillar }: { pillar: BaziPillar }) {
-  return (
-    <div className="min-w-0 rounded-2xl border border-white/10 bg-black/18 p-4 text-center">
-      <p className="text-[11px] font-black text-[color:var(--text-sub)]">{pillar.label}</p>
-      <p className="mt-2 font-serif text-3xl font-black text-amber-100">{pillar.stem}{pillar.branch}</p>
-      <p className="mt-2 text-xs font-semibold leading-5 text-[color:var(--text-sub)]"><HomeTranslatedText text={"天干"} />{pillar.stemElement}<HomeTranslatedText text={"· 地支"} />{pillar.branchElement}</p>
-      <p className="mt-1 text-xs font-bold text-cyan-100"><HomeTranslatedText text={"十神"} />{pillar.stemTenGod}</p>
-    </div>
-  );
 }
 
 function InfoItem({ label, value }: { label: string; value: string | number }) {

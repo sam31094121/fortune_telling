@@ -1,5 +1,6 @@
 'use client';
 
+import BaziInk from '@/components/bazi/BaziInk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import LunarBirthdayInput from '@/components/LunarBirthdayInput';
@@ -892,12 +893,12 @@ function ResultPanel({ analysis, fiveElement }: { analysis: NameologyAnalysis; f
           <p className="mt-4 text-sm leading-7 text-[color:var(--text-sub)]">{analysis.baziCrossCheck.summary}</p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {(['year', 'month', 'day', 'hour'] as const).map((key, index) => (
-              <p key={key} className="rounded-xl bg-black/20 p-3 text-center text-sm">{['年柱', '月柱', '日柱', '時柱'][index]}<br />{analysis.baziCrossCheck!.pillars[key] ?? '未知，不推定'}</p>
+              <p key={key} className="rounded-xl bg-black/20 p-3 text-center text-sm">{['年柱', '月柱', '日柱', '時柱'][index]}<br />{analysis.baziCrossCheck!.pillars[key] ? <BaziInk>{analysis.baziCrossCheck!.pillars[key]}</BaziInk> : '未知，不推定'}</p>
             ))}
           </div>
-          <p className="mt-3 text-sm">日主：{analysis.baziCrossCheck.dayMaster.stem}（{analysis.baziCrossCheck.dayMaster.element}）</p>
+          <p className="mt-3 text-sm">日主：<BaziInk element={analysis.baziCrossCheck.dayMaster.element}>{analysis.baziCrossCheck.dayMaster.stem}（{analysis.baziCrossCheck.dayMaster.element}）</BaziInk></p>
           <ul className="mt-2 space-y-1 text-sm leading-6 text-[color:var(--text-sub)]">
-            {analysis.baziCrossCheck.comparison.map(row => <li key={row.element}>{row.element}：姓名字「{row.nameCharacters.join('、') || '無'}」；已知柱干支計數 {row.baziCount}</li>)}
+            {analysis.baziCrossCheck.comparison.map(row => <li key={row.element}><BaziInk element={row.element}>{row.element}</BaziInk>：姓名字「{row.nameCharacters.join('、') || '無'}」；已知柱干支計數 {row.baziCount}</li>)}
           </ul>
           <p className="mt-3 text-xs leading-6 text-cyan-100/70">{analysis.baziCrossCheck.limitation}</p>
         </details>

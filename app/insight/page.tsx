@@ -1,5 +1,6 @@
 'use client';
 
+import BaziInk from '@/components/bazi/BaziInk';
 import './insight-ziwei-page.css';
 
 import { useState, useEffect, useMemo, useRef, type Ref } from 'react';
@@ -1046,7 +1047,7 @@ function InsightTrustCard({
               >
                 <p className="text-xs text-[color:var(--text-muted)]">{pillar.label}</p>
                 <p className={`mt-1 font-serif text-lg font-black ${pillar.value === '待補' ? 'text-amber-200/80' : 'text-cyan-100'}`}>
-                  {pillar.value || '—'}
+                  {pillar.value && pillar.value !== '待補' ? <BaziInk>{pillar.value}</BaziInk> : pillar.value || '—'}
                 </p>
               </div>
             ))}
@@ -1165,7 +1166,7 @@ function NoHourTrendCard({
         {threePillars.map((pillar) => (
           <div key={pillar.label} className="rounded-2xl border border-cyan-400/20 bg-cyan-950/20 px-3 py-4 text-center">
             <p className="text-xs text-[color:var(--text-muted)]">{pillar.label}</p>
-            <p className="mt-1.5 font-serif text-xl font-black text-cyan-100">{pillar.value || '—'}</p>
+            <p className="mt-1.5 font-serif text-xl font-black text-cyan-100">{pillar.value && pillar.value !== '待補' ? <BaziInk>{pillar.value}</BaziInk> : pillar.value || '—'}</p>
           </div>
         ))}
         <div className="rounded-2xl border border-dashed border-amber-400/40 bg-amber-950/15 px-3 py-4 text-center">

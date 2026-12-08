@@ -1928,3 +1928,6 @@ details[open] > summary .moreHint::after {
   padding-top: .7mm;
   line-height: 1.25;
 }
+
+.printPreview .compactGrid [data-element] { --bazi-display-ink: var(--paper-ink); }
+.printPreview.monochrome .compactGrid [data-element] { --bazi-display-ink: currentColor; }

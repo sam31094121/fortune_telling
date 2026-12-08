@@ -1,0 +1,14 @@
+.ink {
+  font-family: "STXingkai", "華文行楷", "华文行楷", "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+.ink[data-element] { color: var(--bazi-display-ink, var(--screen-ink, inherit)); }
+.ink[data-element="木"] { --screen-ink: #83d5b1; --paper-ink: #176e50; }
+.ink[data-element="火"] { --screen-ink: #f0a5ba; --paper-ink: #a12e4d; }
+.ink[data-element="土"] { --screen-ink: #e8c878; --paper-ink: #896414; }
+.ink[data-element="金"] { --screen-ink: #c6b3e5; --paper-ink: #66528d; }
+.ink[data-element="水"] { --screen-ink: #83d2ed; --paper-ink: #176c88; }
+@media print {
+  .ink[data-element] { color: var(--bazi-display-ink, var(--paper-ink, inherit)); }
+}

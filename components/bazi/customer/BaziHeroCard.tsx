@@ -1,5 +1,6 @@
 'use client';
 
+import BaziInk from '@/components/bazi/BaziInk';
 import HomeTranslatedText from '@/components/HomeTranslatedText';
 import type { BaziCustomerView } from './adapter';
 import { FourPillarsCard } from './FourPillarsCard';
@@ -10,9 +11,8 @@ import { FiveElementOrbit } from './FiveElementOrbit';
  * 只顯示：姓名、出生摘要、日主、四柱、五行主調、一句主題、一個 CTA。
  * 3 秒內知道日主與核心主題。
  */
-export function BaziHeroCard({ view, elementOf }: {
+export function BaziHeroCard({ view }: {
   view: BaziCustomerView;
-  elementOf: (stem: string) => string | undefined;
 }) {
   return (
     <section className="rounded-[24px] border border-white/10 bg-[linear-gradient(165deg,rgba(16,16,20,0.96),rgba(24,22,18,0.92))] p-5 sm:p-6">
@@ -23,13 +23,13 @@ export function BaziHeroCard({ view, elementOf }: {
         </div>
         <div className="shrink-0 text-right">
           <p className="text-xs font-bold text-white/40"><HomeTranslatedText text={"日主"} /></p>
-          <p className="font-serif text-3xl font-black leading-none text-amber-100">{view.dayMaster.stem}{view.dayMaster.element}</p>
+          <p className="font-serif text-3xl font-black leading-none text-amber-100"><BaziInk element={view.dayMaster.element}>{view.dayMaster.stem}{view.dayMaster.element}</BaziInk></p>
         </div>
       </div>
       <p className="mt-2 text-sm font-semibold text-white/50">{view.birthSummary}</p>
 
       <div className="mt-5">
-        <FourPillarsCard pillars={view.pillars} hourUnknown={view.hourUnknown} elementOf={elementOf} />
+        <FourPillarsCard pillars={view.pillars} hourUnknown={view.hourUnknown} />
       </div>
 
       <div className="mt-5">
