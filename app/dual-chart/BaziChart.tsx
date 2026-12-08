@@ -459,7 +459,6 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
   return <><div className={styles.reportScroll}><div className={styles.baziReport}>
     <div className={styles.birthBand}>
       <b className={styles.ownerNameField}>
-        <span className={styles.printOwnerLabel}>命主 </span>
         {bazi.input.name?.trim() && <span className={styles.ownerNameText}>{bazi.input.name.trim()}</span>}
       </b>
       <span className={styles.birthIdentity}>{core.pillars.year.yinYang}{bazi.input.gender === 'male' ? '男' : '女'}</span>

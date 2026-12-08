@@ -51,9 +51,12 @@ const fs = require('fs');
    const text=await band.innerText();
    assert(text.indexOf(expectedBirth)<text.indexOf('國曆'));
    assert(text.includes('陽男'));
-   assert((await band.locator('b').first().innerText()).includes(testName));
-   const dateBox=await band.getByText(expectedBirth,{exact:true}).boundingBox();
-   assert(dateBox.x>=0 && dateBox.x+dateBox.width<=width,'Lunar date must fit on screen');
+   assert.equal((await band.locator('b').first().innerText()).trim(),testName.trim());
+   const date=await band.getByText(expectedBirth,{exact:true}).elementHandle();
+   await page.waitForFunction(el=>{
+     const box=el.getBoundingClientRect();
+     return box.width>0 && box.left>=0 && box.right<=window.innerWidth;
+   },date);
    assert(await chart.getByRole('img',{name:'八字易經神煞命盤',exact:true}).isVisible());
    assert(await chart.getByText('備註：',{exact:true}).isVisible());
  }
@@ -73,7 +76,13 @@ const fs = require('fs');
    assert(await solarBirth.isVisible());
    const header=page.locator('[class*=birthBand]');
    const printedName=header.locator('b').first();
-   assert.equal((await printedName.innerText()).trim(),('命主 '+testName).trim());
+   assert.equal((await printedName.innerText()).trim(),testName.trim());
+   assert(await printedName.evaluate(el=>{
+     if(!el.firstElementChild) return el.offsetHeight>=12*96/25.4-1;
+     const box=el.getBoundingClientRect(), name=el.firstElementChild.getBoundingClientRect();
+     return Math.abs(box.left+box.right-name.left-name.right)<2 &&
+       Math.abs(box.top+box.bottom-name.top-name.bottom)<2;
+   }),'Name must be centered and an empty field must retain signing space');
    if(testName) assert(await printedName.locator('[class*=ownerNameText]').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=21));
    assert(await printedName.evaluate(el=>el.getBoundingClientRect().width>=20*96/25.4-1));
    assert(await header.evaluate(el=>{

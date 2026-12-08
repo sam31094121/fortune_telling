@@ -1475,10 +1475,9 @@ details[open] > summary .moreHint::after {
 .birthDates{display:contents}
 .birthDates>span{white-space:nowrap}
 .printPreview .birthBand{display:flex;flex-wrap:nowrap;align-items:center;column-gap:4px}
-.printPreview .birthBand>.ownerNameField{flex:1 1 0;min-width:20mm;min-height:12mm;box-sizing:border-box;align-content:center;margin-right:2px;padding:1mm 1.5mm 1.5mm;border:1px solid #9a845a;border-radius:3px;line-height:1.2;background:#fffaf0}
+.printPreview .birthBand>.ownerNameField{flex:1 1 0;min-width:20mm;min-height:12mm;box-sizing:border-box;display:grid;place-items:center;text-align:center;margin-right:2px;padding:1mm 1.5mm;border:1px solid #9a845a;border-radius:3px;line-height:1.2;background:#fffaf0}
 .printPreview .ownerNameText{font-size:19pt;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .printPreview.monochrome .ownerNameField{border-color:#555;background:white}
-.printPreview .printOwnerLabel{font-size:10pt}
 .printPreview .solarBirth{order:1}
 .printPreview .birthDates{display:flex;align-items:baseline;gap:7px;flex-shrink:0}
 .printPreview .birthIdentity,.printPreview .solarBirth,.printPreview .printLunarBirth{font-size:12pt;font-weight:650;line-height:1.25}
