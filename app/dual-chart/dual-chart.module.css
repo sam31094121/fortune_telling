@@ -1474,6 +1474,22 @@ details[open] > summary .moreHint::after {
 .birthBand{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:6px 12px;margin-bottom:8px;line-height:1.5;font-size:calc(13.5px * var(--ts, 1))}
 .birthBand>b{font-size:calc(16px * var(--ts, 1));margin-right:4px}
 .birthBand>span,.birthBand>span:nth-last-child(-n+2){grid-column:auto;white-space:nowrap}
+.printLunarBirth,.printPreview .screenLunarBirth{display:none}
+.printPreview .printLunarBirth{display:inline}
+.birthDates{display:contents}
+.birthDates>span{white-space:nowrap}
+.printPreview .birthBand{display:flex;flex-wrap:nowrap;align-items:center;column-gap:4px}
+.printPreview .birthBand>.ownerNameField{flex:1 1 0;min-width:20mm;min-height:12mm;box-sizing:border-box;align-content:center;margin-right:2px;padding:1mm 1.5mm 1.5mm;border:1px solid #9a845a;border-radius:3px;line-height:1.2;background:#fffaf0}
+.printPreview .ownerNameText{font-size:19pt;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.printPreview.monochrome .ownerNameField{border-color:#555;background:white}
+.printPreview .screenNameFallback{display:none}
+.printOwnerLabel,.printIdentity{display:none}
+.printPreview .printOwnerLabel,.printPreview .printIdentity{display:inline}
+.printPreview .printOwnerLabel{font-size:10pt}
+.printPreview .solarBirth{order:1}
+.printPreview .birthDates{display:flex;align-items:baseline;gap:7px;flex-shrink:0}
+.printPreview .birthIdentity,.printPreview .solarBirth,.printPreview .printLunarBirth{font-size:12pt;font-weight:650;line-height:1.25}
+.printPreview .printLunarBirth{font-size:14pt}
 
 /* Relationship section only: preserve every backend row and its column pairing. */
 .page:not(.printPreview) .baziReport .relations{border-color:rgba(201,169,97,.32);background:linear-gradient(150deg,#231e30,#191824);box-shadow:inset 0 1px 0 rgba(255,239,198,.06)}
@@ -1863,7 +1879,13 @@ details[open] > summary .moreHint::after {
 .printPreview .fusedChart .baziMain > .shenshaNote,
 .printPreview .fusedChart .baziMain > .startLuck { display: none; }
 
-.printPreview .fusedChart .baziColumns { column-gap: 2.5mm; }
+.printPreview .fusedChart .baziColumns { column-gap: 2.5mm; padding-top: 1.5mm; }
+.printPreview .fusedChart .baziMain > .pillarGrid { font-size: 17px; }
+.printPreview .fusedChart .baziMain > .pillarGrid .largeGlyph td {
+  font-size: 31px;
+  padding-block: 6px;
+}
+.printPreview .fusedChart .baziSidebar .summaryGrid { font-size: 13px; }
 .printPreview .fusedChart .baziMain > .elementSummary {
   margin-top: 1mm;
   border-top: 1px solid #ae986b;
@@ -1874,6 +1896,10 @@ details[open] > summary .moreHint::after {
 }
 .printPreview .fusedChart .seasonStar { background: transparent; }
 
+.baziPrintTitle { display: none; }
+.printPreview .baziScreenTitle { display: none; }
+.printPreview .baziPrintTitle { display: block; width: 64mm; height: 8mm; margin: 0 auto; }
+.printPreview.monochrome .baziPrintTitle { filter: grayscale(1); }
 .seasonBrush,
 .printPreview .baziReport .pillarElement[data-element],
 .printPreview .ziweiPrintSheet .cellTitle,
@@ -1915,23 +1941,25 @@ details[open] > summary .moreHint::after {
 .printPreview .fusedChart .printNotes {
   display: flex;
   align-items: center;
-  gap: 1.2mm;
+  gap: 1.5mm;
   margin-top: 2mm;
   padding-bottom: 18mm;
-  font-size: 10pt;
+  font-size: 12pt;
   font-weight: 600;
   color: #443c40;
 }
-.printNotes img { width: 1.5em; height: 1.5em; object-fit: contain; }
+.printNotes img { width: 9mm; height: 9mm; object-fit: contain; }
+.printPreview .results > .fusedChart { padding-bottom: 3mm; }
+.printPreview .fusedChart .reportScroll { display:flex; flex-direction:column; flex:1; }
 .printPreview .fusedChart .baziReport .reportFooter {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 2mm;
-  margin-top: 1mm;
+  margin-top: .4mm;
   border-top-color: #a5a4a6;
-  padding-top: .7mm;
-  line-height: 1.25;
+  padding-top: .4mm;
+  line-height: 1.15;
 }
 
 .printPreview .compactGrid [data-element] { --bazi-display-ink: var(--paper-ink); }

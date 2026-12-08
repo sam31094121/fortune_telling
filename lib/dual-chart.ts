@@ -1,3 +1,4 @@
+import { printLunarBirth } from './dual-chart-print-label';
 import { buildZhongQiMingGong, flowYearAt, flowYears, calculateTenGod, BAZI_ENGINE, type BaziPillarModel, STEMS, STEM_ELEMENT, STEM_YINYANG, type Stem, type BaziShenShaItem } from './bazi/engine';
 import { LunarUtil } from 'lunar-typescript';
 import baziSkill from '../docs/技能戰鬥檔案/八字/八字.json';
@@ -311,6 +312,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
 
   return {
     supplementaryPattern,
+    printLunarBirth: printLunarBirth(bazi.calendar.lunarDate, bazi.pillars.hour.earthlyBranch),
     bazi: { input: professional.input, professionalChart: dualProfessionalChart, luckCycles: professional.luckCycles },
     pillarLifeStages: baziSkill.pillarLifeStageDisplay,
     baziSourceGuide: { ...baziSkill.customerSourceGuide, sections: baziSkill.customerSourceGuide.sections.map(section => section.title === '血刃與月空' ? { ...section, text: `${section.text}${bloodbladeCalculation}${bloodbladeAdditional}`, links: [...section.links, {label:baziSkill.bloodbladeYearDayReference.title,url:baziSkill.bloodbladeYearDayReference.url}] } : section), versionText: `本盤八字引擎：${bazi.engine.version}；神煞版本：${specialStars.version}；血刃：XUEREN_MULTI_REFERENCE_20261203_V2` },

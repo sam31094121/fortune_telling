@@ -1,3 +1,4 @@
+import { printLunarBirth } from '@/lib/dual-chart-print-label';
 import BaziInk from '@/components/bazi/BaziInk';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DualChartResult } from '@/lib/dual-chart';
@@ -452,7 +453,19 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
   const seasonalElements = <ElementRing seasonal={result.seasonalElements} percentages={pc.elementStatistics.percentages} monochrome={monochrome} showStar hideCircle />;
   const relations = <section className={styles.relations} data-density={core.interactions.length > 6 ? 'dense' : core.interactions.length > 4 ? 'compact' : 'regular'}><h3>命局合沖刑害破</h3>{core.interactions.length ? <div className={styles.relationFlow}>{core.interactions.map((r, index) => <span key={index} className={styles.relationChip} title={r.participants.join('、')}><b>{r.interactionType}</b><small>{r.affectedPillars.map(key => ({ YEAR: '年', MONTH: '月', DAY: '日', HOUR: '時' })[key] ?? key).join('・')}</small></span>)}</div> : <p>本系統規則未命中</p>}</section>;
   return <><div className={styles.reportScroll}><div className={styles.baziReport}>
-    <div className={styles.birthBand}><b>{bazi.input.name || '命主'}</b><span>{bazi.input.gender === 'male' ? '男' : '女'} · {core.pillars.year.yinYang}年</span><span>國曆 {bazi.input.birthDate}　{bazi.input.birthTime}</span><span>農曆 {core.calendar.lunarDate}</span></div>
+    <div className={styles.birthBand}>
+      <b className={styles.ownerNameField}>
+        <span className={styles.printOwnerLabel}>命主 </span>
+        {bazi.input.name?.trim()
+          ? <span className={styles.ownerNameText}>{bazi.input.name.trim()}</span>
+          : <span className={styles.screenNameFallback}>命主</span>}
+      </b>
+      <span className={styles.birthIdentity}><span className={styles.screenLunarBirth}>{bazi.input.gender === 'male' ? '男' : '女'} · {core.pillars.year.yinYang}年</span><span className={styles.printIdentity}>{core.pillars.year.yinYang}{bazi.input.gender === 'male' ? '男' : '女'}</span></span>
+      <div className={styles.birthDates}>
+      <span className={styles.solarBirth}>國曆 {bazi.input.birthDate}　{bazi.input.birthTime}</span>
+      <span><span className={styles.screenLunarBirth}>農曆 {core.calendar.lunarDate}</span><span className={styles.printLunarBirth}>農曆 {result.printLunarBirth ?? (core.pillars.hour === 'UNKNOWN' ? '時辰未提供' : printLunarBirth(core.calendar.lunarDate, core.pillars.hour.earthlyBranch))}</span></span>
+      </div>
+    </div>
     <div className={styles.baziColumns}>
       <aside className={styles.baziSidebar}>
         {relations}
@@ -465,7 +478,7 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
           <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => <td key={a.year} className={styles.annualShensha} title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>)}</tr>
         </tbody></table>)}
         <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>
-        <div className={styles.printNotes}><img src="/pwa/save-shield-080.png" width="20" height="20" alt="" /><span>備註：</span></div>
+        <div className={styles.printNotes}><img src="/scroll-top-080-shield.png" width="34" height="34" alt="" /><span>備註：</span></div>
       </aside>
       <section className={styles.baziMain}>
         <PillarGrid result={result} language={language} shenshaCards />

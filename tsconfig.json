@@ -33,12 +33,13 @@
     "**/*.tsx",
     ".next-contact-ribs-check/types/**/*.ts",
     ".next-e2e/types/**/*.ts",
+    ".next-orb-variants-build/types/**/*.ts",
     ".next-production-final-duel-ritual/types/**/*.ts",
     ".next-production/types/**/*.ts",
     ".next-review/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next-orb-variants-build/types/**/*.ts"
+    ".next-qa-roc-release/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

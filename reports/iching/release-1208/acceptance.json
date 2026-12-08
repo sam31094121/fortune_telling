@@ -1,0 +1,137 @@
+{
+  "base": "https://heaven-earth-humanity-pair.vercel.app",
+  "at": "2026-12-08T07:45:49.352Z",
+  "throws": [
+    [
+      "字",
+      "字",
+      "字"
+    ],
+    [
+      "背",
+      "背",
+      "背"
+    ],
+    [
+      "字",
+      "背",
+      "背"
+    ],
+    [
+      "字",
+      "字",
+      "背"
+    ],
+    [
+      "背",
+      "背",
+      "背"
+    ],
+    [
+      "字",
+      "背",
+      "字"
+    ]
+  ],
+  "primary": "天水訟",
+  "changed": "火雷噬嗑",
+  "moving": [
+    "初爻",
+    "二爻",
+    "五爻"
+  ],
+  "links": [
+    {
+      "text": "《周易正義》上經需傳卷二·訟・固定版本",
+      "href": "https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%E6%AD%A3%E7%BE%A9/02%E8%A8%9F&oldid=2404945",
+      "status": 200
+    },
+    {
+      "text": "《周易正義》上經隨傳卷三·噬嗑・固定版本",
+      "href": "https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%E6%AD%A3%E7%BE%A9/03%E5%99%AC%E5%97%91&oldid=2404948",
+      "status": 200
+    },
+    {
+      "text": "取辭依據：易學啟蒙通釋·考變占第四",
+      "href": "https://www.shidianguji.com/zh/book/SK0061/chapter/1l9qr24ok8562",
+      "status": 200
+    },
+    {
+      "text": "三爻變圖序注解",
+      "href": "https://zh.wikisource.org/w/index.php?title=Page:%E6%96%87%E6%B7%B5%E9%96%A3%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8_0039%E5%86%8A.djvu/640&oldid=12935391",
+      "status": 200
+    },
+    {
+      "text": "《增刪卜易》卷一・占卦法",
+      "href": "https://www.shidianguji.com/zh/book/SDZJ0627/chapter/1lctz64upgl55",
+      "status": 200
+    }
+  ],
+  "steps": [
+    {
+      "name": "首頁有易經入口連結 /numerology",
+      "ok": true,
+      "detail": "[\"/numerology\",\"/numerology\",\"/numerology\"]"
+    },
+    {
+      "name": "首頁可見的易經入口卡片",
+      "ok": true,
+      "detail": "可見數=1/4"
+    },
+    {
+      "name": "進入易經八卦頁並載入六次紀錄表單",
+      "ok": true,
+      "detail": "https://heaven-earth-humanity-pair.vercel.app/numerology"
+    },
+    {
+      "name": "六次確認全部完成",
+      "ok": true,
+      "detail": "已確認=6"
+    },
+    {
+      "name": "送出鈕可按",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "排卦 API 回應 CALCULATED 且經注有來源",
+      "ok": true,
+      "detail": "http=200 status=CALCULATED reading=SOURCED_CLASSICAL_TEXT passages=2"
+    },
+    {
+      "name": "本卦顯示",
+      "ok": true,
+      "detail": "本卦=天水訟"
+    },
+    {
+      "name": "動爻顯示",
+      "ok": true,
+      "detail": "動爻=初爻、二爻、五爻 文字=初爻、二爻、五爻動"
+    },
+    {
+      "name": "變卦顯示",
+      "ok": true,
+      "detail": "變卦=火雷噬嗑"
+    },
+    {
+      "name": "經注原文顯示",
+      "ok": true,
+      "detail": "本卦・訟・卦辭與經注 / 變卦・噬嗑・卦辭與經注"
+    },
+    {
+      "name": "經注與來源連結可開啟",
+      "ok": true,
+      "detail": "連結=5 失敗=[]"
+    },
+    {
+      "name": "舊評分沒有出現",
+      "ok": true,
+      "detail": "只見停用聲明"
+    },
+    {
+      "name": "頁面無 JS 錯誤",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
