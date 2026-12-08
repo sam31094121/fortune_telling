@@ -1,0 +1,428 @@
+{
+  "scope": "23剝、24復，14完整段落的獨立初校；須整合者覆核後才能升正式VERIFIED。",
+  "edition": "四部備要・周易正義",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "method": "以PDF頁面2.5倍影像逐段目視對讀經文、王注、正義，疑處另以4倍或3倍局部圖覆看；未用OCR作判定。忽略現代標點與編輯標籤；无／無、于／於、牀／床、羣／群、衆／眾等字形差異保留錄文慣例。印本旁圈記含義未經查證。多數段落僅以整頁圖目視，同形近字（已／己／巳等）整合者宜抽查。",
+  "entries": [
+    {
+      "id": "23-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        164,
+        165
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-164.png",
+        "reports/iching/source-scans/team-23-24-page-165.png",
+        "reports/iching/source-scans/team-23-24-detail-a-houxia-p165.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-164.png": "5402599d22c03eb534562d973e4d9b6cbc3a7ff7c0cefe0fc017d79edd76260a",
+        "reports/iching/source-scans/team-23-24-page-165.png": "998598106cbcbe773ce4c23299a8e99555227dbb7ef78ed139dd84d5b1d4b824",
+        "reports/iching/source-scans/team-23-24-detail-a-houxia-p165.png": "9620c40dfe30b912f4f9acea0c08e253703e76b809b8ab3f6b5595fe69470139"
+      },
+      "transcriptionSha256": "1db2788f745623740ca9e381dcfd7fb9c797abda9855ef1cf23055799d1c944b",
+      "displaySha256": "1db2788f745623740ca9e381dcfd7fb9c797abda9855ef1cf23055799d1c944b",
+      "differences": [
+        {
+          "before": "無不見剝也",
+          "after": "牀不見剝也",
+          "page": 165,
+          "occurrences": 1,
+          "note": "王注「厚下者」下；印本「牀」清晰。"
+        }
+      ],
+      "observations": [
+        "印本「强亢激拂」作「强」，錄文「強」，字形差異。",
+        "頁面卦畫「坤下艮上」起於164頁左側。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "23-1",
+      "label": "初六",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        165
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-165.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-165.png": "998598106cbcbe773ce4c23299a8e99555227dbb7ef78ed139dd84d5b1d4b824"
+      },
+      "transcriptionSha256": "a74dd1e7845439a60629d874688aa83a69f5eacc4c46a526b0b743fe7b26908a",
+      "displaySha256": "a74dd1e7845439a60629d874688aa83a69f5eacc4c46a526b0b743fe7b26908a",
+      "differences": [],
+      "observations": [
+        "「床」印本作「牀」（全組通例，未列異文）。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "23-2",
+      "label": "六二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        165,
+        166
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-165.png",
+        "reports/iching/source-scans/team-23-24-page-166.png",
+        "reports/iching/source-scans/team-23-24-detail-b-bianshen-p166.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-165.png": "998598106cbcbe773ce4c23299a8e99555227dbb7ef78ed139dd84d5b1d4b824",
+        "reports/iching/source-scans/team-23-24-page-166.png": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a",
+        "reports/iching/source-scans/team-23-24-detail-b-bianshen-p166.png": "9f01c4ddb70a7b3a122ad9a29b63b7b92e995ccec6a2d892edb4b30d176f165e"
+      },
+      "transcriptionSha256": "dff50e8704a8b07fcc6904b00b065069764379a66f120d6be92e7e808dd06bb7",
+      "displaySha256": "dff50e8704a8b07fcc6904b00b065069764379a66f120d6be92e7e808dd06bb7",
+      "differences": [
+        {
+          "before": "無足之上",
+          "after": "牀足之上",
+          "page": 166,
+          "occurrences": 1
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "23-3",
+      "label": "六三",
+      "status": "READ_WITH_UNRESOLVED",
+      "fullPassageRead": true,
+      "pages": [
+        166
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-166.png",
+        "reports/iching/source-scans/team-23-24-detail-c-erdu-p166.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-166.png": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a",
+        "reports/iching/source-scans/team-23-24-detail-c-erdu-p166.png": "3f1b19841667211bcb19793c807de1107bc97ace58cd93ed4d0857709a2224a1"
+      },
+      "transcriptionSha256": "161d70136c3b62c8e4d0e058a2cec4d141d6547c3bd4e3b8aa35f8240432336d",
+      "displaySha256": "161d70136c3b62c8e4d0e058a2cec4d141d6547c3bd4e3b8aa35f8240432336d",
+      "differences": [],
+      "observations": [],
+      "unresolved": [
+        "166頁王注印本字形似「主上下各有二陰，而二獨應於陽」，錄文作「三上下…而三獨應於陽」。依爻位應為「三」，疑印版或掃描筆畫缺損／訛誤；未提改字，待他本覆核。見 detail-c。"
+      ],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "23-4",
+      "label": "六四",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        166
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-166.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-166.png": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a"
+      },
+      "transcriptionSha256": "a7a576e887f15d103266cfd42856ae77799930a81c31fd4840f983b17c11d6f0",
+      "displaySha256": "a7a576e887f15d103266cfd42856ae77799930a81c31fd4840f983b17c11d6f0",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "23-5",
+      "label": "六五",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        166
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-166.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-166.png": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a"
+      },
+      "transcriptionSha256": "04dc0ee639571d8fb0b1d35be1fb15eb01613dc386d437a42fba52af98184626",
+      "displaySha256": "04dc0ee639571d8fb0b1d35be1fb15eb01613dc386d437a42fba52af98184626",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "23-6",
+      "label": "上九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        166,
+        167
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-166.png",
+        "reports/iching/source-scans/team-23-24-page-167.png",
+        "reports/iching/source-scans/team-23-24-detail-d-ruojun-p167.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-166.png": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a",
+        "reports/iching/source-scans/team-23-24-page-167.png": "2e0a0acaeae2df625d8da320ed368aa7b650c4d2b7766db56446a1fff870cf11",
+        "reports/iching/source-scans/team-23-24-detail-d-ruojun-p167.png": "2536ba7ef927ea24488163f27f98a1fd7b160f6799917acf84479d97040f7733"
+      },
+      "transcriptionSha256": "ef8f2ba9e8339d0f9fb3c8ffb4f3e38132f3278957b31d6186cf966128054c2c",
+      "displaySha256": "ef8f2ba9e8339d0f9fb3c8ffb4f3e38132f3278957b31d6186cf966128054c2c",
+      "differences": [
+        {
+          "before": "若君，剝徹民之廬舍",
+          "after": "若君子居處此位，養育其民，民所仰載也。「小人剝廬，終不可用」者，言小人處此位為君，剝徹民之廬舍",
+          "page": 167,
+          "occurrences": 1,
+          "note": "錄文跳行漏抄；新增標點為本組擬加，非印本所有。"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "24-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_UNRESOLVED",
+      "fullPassageRead": true,
+      "pages": [
+        167,
+        168,
+        169
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-167.png",
+        "reports/iching/source-scans/team-23-24-page-168.png",
+        "reports/iching/source-scans/team-23-24-page-169.png",
+        "reports/iching/source-scans/team-23-24-detail-e-wubie-p168.png",
+        "reports/iching/source-scans/team-23-24-detail-guanye-p169.png",
+        "reports/iching/source-scans/team-23-24-detail-h-sifang-p169.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-167.png": "2e0a0acaeae2df625d8da320ed368aa7b650c4d2b7766db56446a1fff870cf11",
+        "reports/iching/source-scans/team-23-24-page-168.png": "a635c8da541ae84590465fa647dbfbb5b1f52db87fa0c7eca23e3bd1b42c5088",
+        "reports/iching/source-scans/team-23-24-page-169.png": "c22e8ecfd0f200bf871f352bb421ff9057dd6c98fe3fe5c641fe16b460b2623f",
+        "reports/iching/source-scans/team-23-24-detail-e-wubie-p168.png": "2be8cb8ee56524bbb4e0e875c456c0bdf6b009d757a1ff50d7f2ce5ae862d946",
+        "reports/iching/source-scans/team-23-24-detail-guanye-p169.png": "d0214408e38323480a6cb451b886c28a2b27d4a213aa3486f319458ee85fc816",
+        "reports/iching/source-scans/team-23-24-detail-h-sifang-p169.png": "fc8f91af9ba7074e7fcf5dac9d87529077fefdb0bf7bf50c46b1531e6ef84d19"
+      },
+      "transcriptionSha256": "9324a0ce6f41e0ef5c18608d1461e0315ec75fb8b90a721c6074c06a1345d2b4",
+      "displaySha256": "9324a0ce6f41e0ef5c18608d1461e0315ec75fb8b90a721c6074c06a1345d2b4",
+      "differences": [
+        {
+          "before": "寂然至於其內也",
+          "after": "寂然至无於其內也",
+          "page": 169,
+          "occurrences": 1,
+          "note": "印本用「无」；整合時依錄文慣例可寫「無」。"
+        },
+        {
+          "before": "而地別體",
+          "after": "而无別體",
+          "page": 168,
+          "occurrences": 1,
+          "note": "整合時依慣例可寫「無」。"
+        },
+        {
+          "before": "閉塞其關，使商旅",
+          "after": "閉塞其關也，商旅",
+          "page": 169,
+          "occurrences": 1,
+          "note": "印本「關」「也」間有墨點，字作「也」。逗號位置為本組擬加。"
+        },
+        {
+          "before": "君後掩閉於事",
+          "after": "君后掩閉於事",
+          "page": 169,
+          "occurrences": 1
+        },
+        {
+          "before": "恐「方」是四方境域",
+          "after": "恐「方」是因方境域",
+          "page": 169,
+          "occurrences": 1,
+          "note": "印本作「因」；文義上「四方」較順，疑印本訛字，整合者請以他本覆核後決定是否改。"
+        }
+      ],
+      "observations": [],
+      "unresolved": [
+        "「恐方是因方境域」：印本字形確為「因」，是否訛字待他本覆核（已列 differences）。"
+      ],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "24-1",
+      "label": "初九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        169
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-169.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-169.png": "c22e8ecfd0f200bf871f352bb421ff9057dd6c98fe3fe5c641fe16b460b2623f"
+      },
+      "transcriptionSha256": "f549f30045fc9a924c8fc29a6db34a514411541de8da06ac48042f650909cadc",
+      "displaySha256": "f549f30045fc9a924c8fc29a6db34a514411541de8da06ac48042f650909cadc",
+      "differences": [
+        {
+          "before": "其始庶幾乎",
+          "after": "其殆庶幾乎",
+          "page": 169,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "「祗／祇」字形相近，保留錄文「祗」。",
+        "小象「脩身」印本同；王注「修身」。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "24-2",
+      "label": "六二",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        169,
+        170
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-169.png",
+        "reports/iching/source-scans/team-23-24-page-170.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-169.png": "c22e8ecfd0f200bf871f352bb421ff9057dd6c98fe3fe5c641fe16b460b2623f",
+        "reports/iching/source-scans/team-23-24-page-170.png": "0e17a8962c2133bfd1e4127f484e3daf904a074b62e918cee3e7ccc4c64b6459"
+      },
+      "transcriptionSha256": "d6095ad6732d203d638a0aaf5d69f99a27dff12c2fbb2da122e58cbcbaf17fc2",
+      "displaySha256": "d6095ad6732d203d638a0aaf5d69f99a27dff12c2fbb2da122e58cbcbaf17fc2",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "24-3",
+      "label": "六三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        170
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-170.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-170.png": "0e17a8962c2133bfd1e4127f484e3daf904a074b62e918cee3e7ccc4c64b6459"
+      },
+      "transcriptionSha256": "f765f15453957dedeec408c40855bdd571b476b7a7e56d185a1a9a2dc235340b",
+      "displaySha256": "f765f15453957dedeec408c40855bdd571b476b7a7e56d185a1a9a2dc235340b",
+      "differences": [
+        {
+          "before": "巳失復遠矣",
+          "after": "已失復遠矣",
+          "page": 170,
+          "occurrences": 1
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "24-4",
+      "label": "六四",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        170
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-170.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-170.png": "0e17a8962c2133bfd1e4127f484e3daf904a074b62e918cee3e7ccc4c64b6459"
+      },
+      "transcriptionSha256": "49f34018a45d523932e116377bd940365aea5ec5653fa9b2c26bca100410f473",
+      "displaySha256": "49f34018a45d523932e116377bd940365aea5ec5653fa9b2c26bca100410f473",
+      "differences": [
+        {
+          "before": "巳獨應初",
+          "after": "己獨應初",
+          "page": 170,
+          "occurrences": 1
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "24-5",
+      "label": "六五",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        170
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-170.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-170.png": "0e17a8962c2133bfd1e4127f484e3daf904a074b62e918cee3e7ccc4c64b6459"
+      },
+      "transcriptionSha256": "ab797e6a33857f26e91ade890830dd51cf6f39191526ea4bab063fd108222e4a",
+      "displaySha256": "ab797e6a33857f26e91ade890830dd51cf6f39191526ea4bab063fd108222e4a",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "24-6",
+      "label": "上六",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        170,
+        171
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-23-24-page-170.png",
+        "reports/iching/source-scans/team-23-24-page-171.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-23-24-page-170.png": "0e17a8962c2133bfd1e4127f484e3daf904a074b62e918cee3e7ccc4c64b6459",
+        "reports/iching/source-scans/team-23-24-page-171.png": "9c7abf253f0c37b26fb0d19d9f755efd68f294f6ef898435732d2e05236b40ed"
+      },
+      "transcriptionSha256": "2d19cd8974b8b02b9245f0ea2738be44f2462f4fc6b0bad04bf65a29e5ab580e",
+      "displaySha256": "2d19cd8974b8b02b9245f0ea2738be44f2462f4fc6b0bad04bf65a29e5ab580e",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    }
+  ]
+}

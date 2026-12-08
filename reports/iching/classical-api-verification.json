@@ -1,0 +1,66 @@
+{
+  "base": "http://localhost:8888",
+  "checkedAt": "2026-12-08T05:54:45.666Z",
+  "cases": [
+    {
+      "movingCount": 0,
+      "primary": "乾為天",
+      "changed": "乾為天",
+      "titles": [
+        "本卦・乾・卦辭與經注"
+      ]
+    },
+    {
+      "movingCount": 1,
+      "primary": "乾為天",
+      "changed": "天風姤",
+      "titles": [
+        "本卦・乾・初九"
+      ]
+    },
+    {
+      "movingCount": 2,
+      "primary": "乾為天",
+      "changed": "天山遯",
+      "titles": [
+        "本卦・乾・九二",
+        "本卦・乾・初九"
+      ]
+    },
+    {
+      "movingCount": 3,
+      "primary": "乾為天",
+      "changed": "天地否",
+      "titles": [
+        "本卦・乾・卦辭與經注",
+        "變卦・否・卦辭與經注"
+      ]
+    },
+    {
+      "movingCount": 4,
+      "primary": "乾為天",
+      "changed": "風地觀",
+      "titles": [
+        "變卦・觀・九五",
+        "變卦・觀・上九"
+      ]
+    },
+    {
+      "movingCount": 5,
+      "primary": "乾為天",
+      "changed": "山地剝",
+      "titles": [
+        "變卦・剝・上九"
+      ]
+    },
+    {
+      "movingCount": 6,
+      "primary": "乾為天",
+      "changed": "坤為地",
+      "titles": [
+        "本卦・乾・用九"
+      ]
+    }
+  ],
+  "invalidInputs": 3
+}

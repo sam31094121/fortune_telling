@@ -1,0 +1,78 @@
+{
+  "note": "AI 擬稿、業主 2026-12-07 整批核准。依據分類與參考頁面見 候選話術-缺12神煞.md；非古籍、未交叉比對。",
+  "approvedOn": "2026-12-07",
+  "seals": {
+    "xueren": {
+      "name": "赤鋒之誡",
+      "declaration": "鋒在近處。我看見了。",
+      "action": "動手之前，先看清刃向哪邊。",
+      "basis": "丙"
+    },
+    "fude": {
+      "name": "厚土之福",
+      "declaration": "你腳下有厚土。站得住。",
+      "action": "受過的好，記下來，再給出去。",
+      "basis": "丙"
+    },
+    "tianxi": {
+      "name": "天鼓報喜",
+      "declaration": "鼓聲起了。喜事敲門。",
+      "action": "好事到面前，開門接住。",
+      "basis": "甲[1]"
+    },
+    "fuyin": {
+      "name": "迴聲之陣",
+      "declaration": "同一聲，在你這裡響了兩回。",
+      "action": "舊招用過一次，換一招。",
+      "basis": "丙"
+    },
+    "fuxing": {
+      "name": "隨身福燈",
+      "declaration": "有一盞燈，跟著你走。",
+      "action": "燈亮時，把路走遠。",
+      "basis": "丙"
+    },
+    "taijiGuiren": {
+      "name": "窮源之眼",
+      "declaration": "你看事情，要看到根。",
+      "action": "起了頭的事，做到尾。",
+      "basis": "甲[2]"
+    },
+    "tianguan": {
+      "name": "天階之印",
+      "declaration": "階在眼前。一步一步上。",
+      "action": "先守規矩，再爭位置。",
+      "basis": "丙"
+    },
+    "jiedu": {
+      "name": "持節之將",
+      "declaration": "節在你手。兵聽你調。",
+      "action": "權到手，先管住自己。",
+      "basis": "甲[3]"
+    },
+    "qiuyu": {
+      "name": "鐵欄之影",
+      "declaration": "欄影落在身上。門還開得了。",
+      "action": "約定寫清楚，界線不踩。",
+      "basis": "丙"
+    },
+    "tiantu": {
+      "name": "屠場之風",
+      "declaration": "風裡有腥。別硬闖。",
+      "action": "身子要緊，不舒服就去看醫生。",
+      "basis": "甲[3]（原說法偏恐嚇，未採用）"
+    },
+    "yinyangSha": {
+      "name": "晝夜錯行",
+      "declaration": "一晝一夜，步子沒對上。",
+      "action": "要緊的情分，慢一點定。",
+      "basis": "乙[3]"
+    },
+    "muku": {
+      "name": "地藏之庫",
+      "declaration": "庫門深。東西收在裡面。",
+      "action": "藏久的本事，挑一樣拿出來用。",
+      "basis": "乙[4]"
+    }
+  }
+}

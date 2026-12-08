@@ -249,7 +249,8 @@ function getLevel(score: number) {
   };
 }
 
-export default function NumerologyPage() {
+// 舊數字評分頁暫停啟用，保留供追溯；本卡改接六次實際代筮結果。
+function LegacyNumerologyPage() {
   const [value, setValue] = useState('');
   const [result, setResult] = useState<NumberResult | null>(null);
   const [error, setError] = useState('');
@@ -819,3 +820,5 @@ export default function NumerologyPage() {
     </main>
   );
 }
+
+export { default } from '@/components/iching/DaishiCard';

@@ -9,14 +9,17 @@ import { acquireBgm, primeBgm, releaseBgm } from '@/components/audio/site-bgm';
 
 const NOW_TILE_OWNER = 'asura-now-tile';
 
+/** 業主 2026-12-07：阿修羅配音先停用，以後換新的；改回 true 即恢復。 */
+export const ASURA_SOUND_ENABLED: boolean = false;
+
 /** 卡片出現後閒置時預載並解碼（不播放）。 */
 export function primeAsuraNowSfx(): void {
-  primeBgm('asura');
+  if (ASURA_SOUND_ENABLED) primeBgm('asura');
 }
 
 /** 使用者按「現在」展開時呼叫（點擊事件內）：要求播放阿修羅背景音（遠方貓頭鷹）；已在播就不重來。 */
 export function playAsuraNowSfx(): void {
-  acquireBgm('asura', NOW_TILE_OWNER);
+  if (ASURA_SOUND_ENABLED) acquireBgm('asura', NOW_TILE_OWNER);
 }
 
 /** 收起「現在」、切到別格、卸載或離開頁面時呼叫：放開「現在」的播放要求（阿修羅頁本身仍持有時繼續播）。 */

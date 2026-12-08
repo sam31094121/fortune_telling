@@ -1,0 +1,3629 @@
+{
+  "scope": "《易經八卦四人協作總計畫》第一位工程師分配 84 段（屯蒙需訟師、夬、萃、革、剝、復既有回件 65 段＋坎、晉、乾九二至上九首次核對 19 段）。本檔只標「待核」「自審完成」，不含複審通過或主責核定；待第二位工程師複審。",
+  "engineer": "第一位工程師",
+  "reviewer": "第二位工程師",
+  "readDate": "2026-12-07",
+  "edition": "四部備要・周易正義，中華書局聚珍倣宋版",
+  "pdf": "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "secondEdition": {
+    "name": "文淵閣四庫全書本《周易注疏》",
+    "source": "kanripo/KR1a0007",
+    "commit": "0fa05af11e9229b6cc6febe312d541fc6d4ec3bf",
+    "fileMap": {
+      "乾": "_012",
+      "屯蒙需訟": "_014",
+      "師": "_016",
+      "剝復坎": "_020",
+      "晉": "_022",
+      "夬": "_024",
+      "萃革": "_026"
+    }
+  },
+  "priorRecordCheck": {
+    "path": "reports/iching/manual-scan-collations.json",
+    "sha256": "e3e1954e7fd70cc119e562f378753137eea510f61fd9dcc271080d679ab32da3",
+    "alreadyApprovedInMyAssignment": []
+  },
+  "normalizationIgnored": [
+    "標點",
+    "[疏]標籤",
+    "于/於",
+    "无/無",
+    "衆/眾",
+    "爲/為",
+    "係/系",
+    "羣/群",
+    "恒/恆",
+    "凶/兇",
+    "疏/踈",
+    "覩/睹",
+    "寧/甯",
+    "阱/穽",
+    "峭/陗",
+    "洩/泄",
+    "脩/修",
+    "閒/間"
+  ],
+  "recordedAsDifference": "實際異字、脫字、衍字；巳/已/己只記本版實際字形，不以語意定字。",
+  "summary": {
+    "total": 84,
+    "skippedApproved": 0,
+    "selfReviewedMatch": 28,
+    "selfReviewedWithDifferences": 42,
+    "pending": 14,
+    "carriedOverWithoutFullReRead": 52
+  },
+  "pendingList": [
+    {
+      "id": "3-3",
+      "pages": [
+        67,
+        68
+      ],
+      "reason": "p68「是巳成之事，事巳顯者」兩字形近己而非全封口，1-bit 影像不能定為已或己（文淵閣作已）。"
+    },
+    {
+      "id": "4-2",
+      "pages": [
+        70,
+        71
+      ],
+      "reason": "p71 四部備要作「○王氏曰親而得中者」，文淵閣作「注正義曰親而」，兩本不同，待主責裁定。"
+    },
+    {
+      "id": "5-6",
+      "pages": [
+        91,
+        92
+      ],
+      "reason": "p92 首欄末字「三來之已」近乎封口，形介巳/已之間（文淵閣作已）。"
+    },
+    {
+      "id": "7-3",
+      "pages": [
+        99
+      ],
+      "reason": "p99「乘二之剛已又以陰居陽」三倍放大形近「己」（文淵閣作已）；1-bit 字形細差，列待核。"
+    },
+    {
+      "id": "49-0",
+      "pages": [
+        281,
+        282
+      ],
+      "reason": "p281 卦辭大字「革巳日」及注疏多處「巳日」字形近乎封口或半開，三倍放大仍不能逐字定為巳/已/己；文淵閣卦辭作「已日」、彖疏作「為革己日乃孚」、又「已日乃信」。錄文「巳曰乃孚」之「曰」待覆核。"
+    },
+    {
+      "id": "49-2",
+      "pages": [
+        282
+      ],
+      "reason": "p282「巳日乃革」「革巳」等多處未逐字高倍確認；文淵閣作「已日乃革」。"
+    },
+    {
+      "id": "49-3",
+      "pages": [
+        282,
+        283
+      ],
+      "reason": "p282-283「巳處火極」「從革巳矣」未逐字高倍確認；文淵閣作「已處火極」。"
+    },
+    {
+      "id": "49-6",
+      "pages": [
+        283,
+        284
+      ],
+      "reason": "p283-284「變道巳成」「革道巳成」「而巳」未逐字高倍確認；文淵閣作「變道已成」「革道已成」「而已」。"
+    },
+    {
+      "id": "23-3",
+      "pages": [
+        166
+      ],
+      "reason": "p166 四部備要印「主上下各有二陰而二獨應於陽」；文淵閣、汲古閣作「三…三」。兩本並存，待主責裁定。"
+    },
+    {
+      "id": "24-0",
+      "pages": [
+        167,
+        168,
+        169
+      ],
+      "reason": "p169 四部備要印「恐方是因方境域」；文淵閣作「四方」。兩本並存，待主責裁定。"
+    },
+    {
+      "id": "29-0",
+      "pages": [
+        183,
+        184,
+        185
+      ],
+      "reason": "p184「二者人之行險」影像只見一橫，似「一」（文淵閣作「二」），疑印版缺筆，不改字。"
+    },
+    {
+      "id": "29-3",
+      "pages": [
+        186
+      ],
+      "reason": "p186「者」「不」之間有一點，未能確定為「可」字殘損或校點；文淵閣作「不可出行」。"
+    },
+    {
+      "id": "35-5",
+      "pages": [
+        223
+      ],
+      "reason": "p223 注影像清楚作「柔」，文淵閣作「察」，兩本不同；是否錄文改字需主責裁定。"
+    },
+    {
+      "id": "1-6",
+      "pages": [
+        38,
+        39
+      ],
+      "reason": "「无祗悔」祗/祇 1-bit 影像不能分辨（文淵閣作祗）。"
+    }
+  ],
+  "needsOutsideHelp": [
+    {
+      "id": "49-0",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "49-2",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "49-3",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "49-6",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "3-3",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "5-6",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "7-3",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "29-0",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "29-3",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    },
+    {
+      "id": "1-6",
+      "need": "較高解析度掃描或第三本（如阮刻本／汲古閣本）以定巳/已/己、殘筆字形"
+    }
+  ],
+  "citationCheck17_0": {
+    "question": "17-0 隨卦正義校記「其革卦巳日乃孚有四德」是否誤引（革為第49卦）",
+    "finding": "非誤引。該句屬 17-0 隨卦正義錄文本身，係孔穎達引革卦卦辭「巳日乃孚，元亨利貞，悔亡」說「有四德」；17-0 校記所記只是本版字形（p147 作「已日」）。對照 49-0：四部備要 p281 革卦卦辭大字印作近封口之「巳/已」形（見 engineer-1-p281-49-0-ge-siri-a.png），文淵閣 _026 L471 作「革已日乃孚」。字形仍屬 49-0 待核項；17-0 原檔不作任何修改。",
+    "collationTeam13_17Modified": false
+  },
+  "method": "有回件段落接續原證據，只回原頁覆核未解疑點並以文淵閣本對照；首次核對段落自底本逐字讀。OCR 只供定位。",
+  "entries": [
+    {
+      "id": "3-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        64,
+        65,
+        66
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "057fdb8d21478b1813c06dc0071f7a61cc551f8abc343b1086f34e28f5119341",
+      "displaySha256": "057fdb8d21478b1813c06dc0071f7a61cc551f8abc343b1086f34e28f5119341",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-064.png",
+          "sha256": "8e4c35c0695848e120a05369c97a06298fc3f68f4075ac401047914e6db8825d"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-065.png",
+          "sha256": "bf1612060036dd1b0194fcc1c189da8076377da509563ac0544bde170a160206"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-066.png",
+          "sha256": "c0ff0a2b3f84b6c7a7104241949b03af79574f3a971e517b14eb04048f43ef2c"
+        }
+      ],
+      "differences": [
+        {
+          "before": "而不得安居於事",
+          "after": "而不得安居于事",
+          "page": 66,
+          "note": "影像「居于事」，于字清楚。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-066-juyushi.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "卦辭與彖、象、注疏全段已讀；「此已上說屯之自然之四德」與影像相合。",
+        "「此己下說屯之自然之象也」的己/已在65頁下半，未另做高倍裁切。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "3-1",
+      "label": "初九",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        66
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "6890c0db654ad551d7d8a03ffc46664d69387994ee4f916a79ea9909b9e38582",
+      "displaySha256": "6890c0db654ad551d7d8a03ffc46664d69387994ee4f916a79ea9909b9e38582",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-066.png",
+          "sha256": "c0ff0a2b3f84b6c7a7104241949b03af79574f3a971e517b14eb04048f43ef2c"
+        }
+      ],
+      "differences": [
+        {
+          "before": "言巳止為前進有難",
+          "after": "言已止為前進有難",
+          "page": 66,
+          "note": "影像作已（非全封口之巳）。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-066-yanyi.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "磐桓、息亂以靜、守靜以侯、弘正在謙、以貴下賤各段相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "3-2",
+      "label": "六二",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        66,
+        67
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "47d5748d1347cf8351e18326c057ed17e2aa23a633bde4e65083bb377a3edd7a",
+      "displaySha256": "47d5748d1347cf8351e18326c057ed17e2aa23a633bde4e65083bb377a3edd7a",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-066.png",
+          "sha256": "c0ff0a2b3f84b6c7a7104241949b03af79574f3a971e517b14eb04048f43ef2c"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-067.png",
+          "sha256": "cfd7b9964c11210f910136ce2d21cda0efc9509d467bfab09a226d62b27e3324"
+        }
+      ],
+      "differences": [
+        {
+          "before": "言二非有初九與巳作寇害",
+          "after": "言二非有初九與己作寇害",
+          "page": 67,
+          "note": "影像非全封口之巳，形近己。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-yiqian-yuji.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "即初不害巳也",
+          "after": "即初不害己也",
+          "page": 67,
+          "note": "高倍裁切己字開口清楚。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-haiji.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "巳前有難",
+          "after": "已前有難",
+          "page": 67,
+          "note": "影像作已。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-yiqian-yuji.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "經夕之後",
+          "after": "經久之後",
+          "page": 67,
+          "note": "影像右行「所陵經久之後乃得與應相合」，作久不作夕。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-jingjiu-naji-fangji.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "非唯男女而巳",
+          "after": "非唯男女而已",
+          "page": 67,
+          "note": "影像作已。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-zhuji-eryi.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "義皆仿於此",
+          "after": "義皆倣於此",
+          "page": 67,
+          "note": "影像亻＋方＋攵作倣；倣/仿屬異體，是否統一請依整合政策。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-fang.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "注「故屯邅屯時方屯難」高倍核對，影像確有「屯」字（故屯邅、屯時方屯難），錄文正確。",
+        "子夏傳、馬季長、鄭玄引文與影像相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "3-3",
+      "label": "六三",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "pages": [
+        67,
+        68
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "549ca1c060d0bb1d6417408672f5e91464053db4380be97b080a1d406eb4cca8",
+      "displaySha256": "549ca1c060d0bb1d6417408672f5e91464053db4380be97b080a1d406eb4cca8",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-067.png",
+          "sha256": "cfd7b9964c11210f910136ce2d21cda0efc9509d467bfab09a226d62b27e3324"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-068.png",
+          "sha256": "f7489079f54bb084053a8596dff9c8075cf9041a39f6f251b8588758b1463ff8"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p068-3-3-yi-cheng.png",
+          "sha256": "ece83d785cfa8a9f90b1212231b309039d7917605e395a0caaff9e739134cc48"
+        }
+      ],
+      "differences": [
+        {
+          "before": "不妨已路",
+          "after": "不妨己路",
+          "page": 67,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-jingjiu-naji-fangji.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "當有虞官助已",
+          "after": "當有虞官助己",
+          "page": 67,
+          "note": "影像己字開口清楚。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-zhuji-eryi.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "不自揆度彼五之情納已以否",
+          "after": "不自揆度彼五之情納己以否",
+          "page": 67,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-jingjiu-naji-fangji.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "三雖比四，四不害已",
+          "after": "三雖比四，四不害己",
+          "page": 68,
+          "note": "影像作己。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "揆度五之情意納已以否",
+          "after": "揆度五之情意納己以否",
+          "page": 68,
+          "note": "影像作己。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "是巳成之事，事巳顯者",
+          "after": "是已成之事，事已顯者",
+          "page": 68,
+          "note": "影像兩字均非全封口之巳；高倍裁切見開口，已/己需覆核。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-068-yicheng.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_REQUIRES_RESOLUTION）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "「必不得虞故云唯入于林中」影像亦作虞，錄文不改。",
+        "「身夫屯邅」影像亦作夫，不按語意改為失。",
+        "本輪 p68（右起第8行（疏，頁座標 x≈935-1065,y≈440-960））：兩字三倍放大：左豎約自中橫起，上左開口，形近「己」而非全封之「巳」；1-bit 影像不能確定為已或己。文淵閣 _014 L301 作「是已成之事事已顯著」。維持待核，不改字。"
+      ],
+      "uncertainties": [
+        "「是已成之事，事已顯者」高倍下開口較大，形亦近己；本組按已提出，需整合者以同頁其他已/己對照定字。",
+        "本輪：p68「是巳成之事，事巳顯者」兩字形近己而非全封口，1-bit 影像不能定為已或己（文淵閣作已）。"
+      ]
+    },
+    {
+      "id": "3-4",
+      "label": "六四",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        68
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "d7fa97c77b75498d2b147a25ee3a3e8405bd2ab00903f79cd4e5b625e0e2fd8b",
+      "displaySha256": "d7fa97c77b75498d2b147a25ee3a3e8405bd2ab00903f79cd4e5b625e0e2fd8b",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-068.png",
+          "sha256": "f7489079f54bb084053a8596dff9c8075cf9041a39f6f251b8588758b1463ff8"
+        }
+      ],
+      "differences": [
+        {
+          "before": "不害巳志者也",
+          "after": "不害己志者也",
+          "page": 68,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "慮二妨巳路",
+          "after": "慮二妨己路",
+          "page": 68,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "知初納巳",
+          "after": "知初納己",
+          "page": 68,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "知二不害巳志",
+          "after": "知二不害己志",
+          "page": 68,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "經注疏全段相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "3-5",
+      "label": "九五",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        68
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "b8421e9431497faec1bac48f80e9aaf3d927eba9eb797bfc0006af6ef4e05bce",
+      "displaySha256": "b8421e9431497faec1bac48f80e9aaf3d927eba9eb797bfc0006af6ef4e05bce",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-068.png",
+          "sha256": "f7489079f54bb084053a8596dff9c8075cf9041a39f6f251b8588758b1463ff8"
+        }
+      ],
+      "differences": [
+        {
+          "before": "在於同好",
+          "after": "在于同好",
+          "page": 68,
+          "note": "影像正義「在于同好」作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "錄文「系應」，影像作「繫應」；錄文「群小」，影像作「羣小」；屬既定字形轉寫，不另列校記。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "3-6",
+      "label": "上六",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        68,
+        69
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "a85fa61b0d320101221936352ec3a4f06b60f024aa7d69058fd5093ba9630292",
+      "displaySha256": "a85fa61b0d320101221936352ec3a4f06b60f024aa7d69058fd5093ba9630292",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-068.png",
+          "sha256": "f7489079f54bb084053a8596dff9c8075cf9041a39f6f251b8588758b1463ff8"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-069.png",
+          "sha256": "2b6809196ca49b260b3edfb7f481069f618163ddea659609d09a77d5f0f2de91"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "窮困闉厄、泣血漣如、何可久長全段相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "4-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        69,
+        70
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "e17f3eca372dd0c427f196a782818b8beae20c3c9b3a7161fdb8c12a803d8750",
+      "displaySha256": "e17f3eca372dd0c427f196a782818b8beae20c3c9b3a7161fdb8c12a803d8750",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-069.png",
+          "sha256": "2b6809196ca49b260b3edfb7f481069f618163ddea659609d09a77d5f0f2de91"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-070.png",
+          "sha256": "55749b9dabf3646cb8566eb5b668f5e77c65d47f2f4cd78c45cc4d1471c04bcb"
+        }
+      ],
+      "differences": [
+        {
+          "before": "唯原亨通",
+          "after": "唯願亨通",
+          "page": 69,
+          "note": "影像「物皆蒙昧唯願亨通」作願。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-069.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "意原亨通",
+          "after": "意願亨通",
+          "page": 69,
+          "note": "影像「物既闇弱而意願亨通」作願。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-069.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "初筮告、再三瀆、利貞、彖、象各段與影像相合。",
+        "錄文《系辭》影像作繫辭，屬字形轉寫。",
+        "「自此以上，《彖》辭總釋」高倍見彖字，相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "4-1",
+      "label": "初六",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        70
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "f8e3274576be1e62b1f7acc8b0ed29787024cdd0151f477c4c9d4fb5c0e33b0d",
+      "displaySha256": "f8e3274576be1e62b1f7acc8b0ed29787024cdd0151f477c4c9d4fb5c0e33b0d",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-070.png",
+          "sha256": "55749b9dabf3646cb8566eb5b668f5e77c65d47f2f4cd78c45cc4d1471c04bcb"
+        }
+      ],
+      "differences": [
+        {
+          "before": "故利用刑戮於人",
+          "after": "故利用刑戮于人",
+          "page": 70,
+          "note": "高倍裁切作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-070-xingluyu.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "鞭撲不可不施於家",
+          "after": "鞭扑不可不施於家",
+          "page": 70,
+          "note": "影像作扑（手旁卜）。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-070-bianpu.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "在足曰桎、在手曰梏、小雅杻械之訓與影像相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "4-2",
+      "label": "九二",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "pages": [
+        70,
+        71
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "24386c3055c518f5d12f58920e447dc6aa17730fc6d6e112aab624df733f7dcf",
+      "displaySha256": "24386c3055c518f5d12f58920e447dc6aa17730fc6d6e112aab624df733f7dcf",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-070.png",
+          "sha256": "55749b9dabf3646cb8566eb5b668f5e77c65d47f2f4cd78c45cc4d1471c04bcb"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-071.png",
+          "sha256": "b70c2e09a2dbf87ac5cd7ba0f6ece049c4a3d3d9fee0e82afb473cb34eb7410e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p071-4-2-wangshi.png",
+          "sha256": "1f1c6e17f20d166c05b1a5b6dce98d3fe00f7155d13297493a8ba5b9b984fcd9"
+        }
+      ],
+      "differences": [
+        {
+          "before": "婦者，配巳而成德者也",
+          "after": "婦者，配己而成德者也",
+          "page": 71,
+          "note": "影像「配己」。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-071.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_REQUIRES_RESOLUTION）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "童蒙悉來歸己、以己之兩陽、幹了其任與影像相合。",
+        "本輪 p71（右起第5行（疏標目，x≈880-1000,y≈480-980））：影像「○注親而得中○王氏曰親而得中者」，王字左上有小圈，王、氏、曰三字清楚。文淵閣 _014 L389 作「注正義曰親而」。兩本不同，並存，不改錄文；列待核由主責裁定。"
+      ],
+      "uncertainties": [
+        "錄文注疏「○注「親而得中」。○正義曰：「親而得中」者」，影像此處讀作「○注親而得中○王氏曰親而得中者」，王字清楚、氏字可辨；與本書通例「正義曰」不同，不按通例改，也不直接改錄文，請以他本核對。",
+        "本輪：p71 四部備要作「○王氏曰親而得中者」，文淵閣作「注正義曰親而」，兩本不同，待主責裁定。"
+      ]
+    },
+    {
+      "id": "4-3",
+      "label": "六三",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        71
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "3ea86e150f56b7c83cb2af51d26a07adaff7c38f3fbb78719f4cf80139e2a9b9",
+      "displaySha256": "3ea86e150f56b7c83cb2af51d26a07adaff7c38f3fbb78719f4cf80139e2a9b9",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-071.png",
+          "sha256": "b70c2e09a2dbf87ac5cd7ba0f6ece049c4a3d3d9fee0e82afb473cb34eb7410e"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "勿用取女、見金夫、女之為禮、不有躬無攸利全段相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "4-4",
+      "label": "六四",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        71,
+        72
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "f1f1f55b14118f5e5281c0c16aa088709f954af3321111efc4221eee636cfbf3",
+      "displaySha256": "f1f1f55b14118f5e5281c0c16aa088709f954af3321111efc4221eee636cfbf3",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-071.png",
+          "sha256": "b70c2e09a2dbf87ac5cd7ba0f6ece049c4a3d3d9fee0e82afb473cb34eb7410e"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-072.png",
+          "sha256": "1f6ce2d24e2cf2ab9605119b27cd6b18c40fc4f778ae38b2b1b1d681b817edd6"
+        }
+      ],
+      "differences": [
+        {
+          "before": "故曰困於蒙昧而有鄙吝",
+          "after": "故曰困于蒙昧而有鄙吝",
+          "page": 71,
+          "note": "高倍裁切作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-071-kunyu.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "注陽實也及陽主生息、陰主消損一段在72頁，相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "4-5",
+      "label": "六五",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        72
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "70084cc51f6ad5b17286a853c394d210196980e9481f6c1eb0a3e9091c1ba36c",
+      "displaySha256": "70084cc51f6ad5b17286a853c394d210196980e9481f6c1eb0a3e9091c1ba36c",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-072.png",
+          "sha256": "1f6ce2d24e2cf2ab9605119b27cd6b18c40fc4f778ae38b2b1b1d681b817edd6"
+        }
+      ],
+      "differences": [
+        {
+          "before": "不勞巳之聰明",
+          "after": "不勞己之聰明",
+          "page": 72,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-072.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "錄文「外跡」影像作「外迹」，屬異體轉寫。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "4-6",
+      "label": "上九",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        72
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "b7056ed7987cc7f981ef156c986719a3add583e2855e575a4fedbee087d83ead",
+      "displaySha256": "b7056ed7987cc7f981ef156c986719a3add583e2855e575a4fedbee087d83ead",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-072.png",
+          "sha256": "1f6ce2d24e2cf2ab9605119b27cd6b18c40fc4f778ae38b2b1b1d681b817edd6"
+        }
+      ],
+      "differences": [
+        {
+          "before": "童蒙原發而已能擊去之",
+          "after": "童蒙願發而己能擊去之",
+          "page": 72,
+          "note": "影像「童蒙願發而己能擊去之」：原作願，已作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-072.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "為之捍禦，則物咸附之。若欲",
+          "after": "為之扞禦，則物咸附之。若欲",
+          "page": 72,
+          "note": "王注影像作扞（手旁干）。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-072.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "為之捍禦，則物咸附之，故",
+          "after": "為之扞禦，則物咸附之，故",
+          "page": 72,
+          "note": "正義影像亦作扞。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-072.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "象及疏「所宜利為物禦寇者」至「上下彌更順從也」相合；72頁止於「周易兼義卷第一」。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "5-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        89,
+        90
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "6716f5a2bcc9f9dfee28c9d06295e43fb4db42bbfb79c463e67ceef26e192136",
+      "displaySha256": "6716f5a2bcc9f9dfee28c9d06295e43fb4db42bbfb79c463e67ceef26e192136",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-089.png",
+          "sha256": "de110ebf6b9ac28211214aff49d7fac890e4c3938081dfaf98719b8497a1862c"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-090.png",
+          "sha256": "8205260138fae0e8276293ec881146d9d02a5ec02cd2ee22e9129af8cfe78262"
+        }
+      ],
+      "differences": [
+        {
+          "before": "雨是巳下之物",
+          "after": "雨是已下之物",
+          "page": 90,
+          "note": "影像作已。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-090.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "卷二自89頁起；73至88頁為阮元校勘記，非本組經注疏正文，未作對讀。",
+        "錄文「系辭」三處影像均作「繫辭」，「剛彊」相合。",
+        "注「童蒙已發」與影像相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "5-1",
+      "label": "初九",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        90
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "6d88304b64a24981bbfe0d3b9b4c1ae776e578a643b25f3ec0255ba2b71f5e91",
+      "displaySha256": "6d88304b64a24981bbfe0d3b9b4c1ae776e578a643b25f3ec0255ba2b71f5e91",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-090.png",
+          "sha256": "8205260138fae0e8276293ec881146d9d02a5ec02cd2ee22e9129af8cfe78262"
+        }
+      ],
+      "differences": [
+        {
+          "before": "《象》曰：「需於郊」",
+          "after": "《象》曰：「需于郊」",
+          "page": 90,
+          "note": "影像象辭作需于郊。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-090.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "居需之時、遠難待時、得無咎而已相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "5-2",
+      "label": "九二",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        90
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "2ae9979b23dcaf688a7c0fa117cd900b6a08cb092ea1900f90c600324a9671b7",
+      "displaySha256": "2ae9979b23dcaf688a7c0fa117cd900b6a08cb092ea1900f90c600324a9671b7",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-090.png",
+          "sha256": "8205260138fae0e8276293ec881146d9d02a5ec02cd2ee22e9129af8cfe78262"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "注「故曰需於沙也」影像亦作於，與經「需于沙」不同，均原樣保留。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "5-3",
+      "label": "九三",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        90,
+        91
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "61a0ef8a97309e79cc38e3652f789aa8957524863fc6aea3f413d0a4de7b5d8f",
+      "displaySha256": "61a0ef8a97309e79cc38e3652f789aa8957524863fc6aea3f413d0a4de7b5d8f",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-090.png",
+          "sha256": "8205260138fae0e8276293ec881146d9d02a5ec02cd2ee22e9129af8cfe78262"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-091.png",
+          "sha256": "f870ff0b281bd33559326477d4c700b85c38c32d667dceee3fe6c05edbd1207d"
+        }
+      ],
+      "differences": [
+        {
+          "before": "九三：需於泥",
+          "after": "九三：需于泥",
+          "page": 90,
+          "note": "影像經文作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-090.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "難必害已",
+          "after": "難必害己",
+          "page": 90,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-090.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "《象》曰：「需於泥」",
+          "after": "《象》曰：「需于泥」",
+          "page": 91,
+          "note": "影像象辭作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "釋「需於泥」之義",
+          "after": "釋「需于泥」之義",
+          "page": 91,
+          "note": "影像正義作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "已若敬慎",
+          "after": "己若敬慎",
+          "page": 91,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "泥猶居水之外、未陷其剛、自由也各句相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "5-4",
+      "label": "六四",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        91
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "f51db0926deaab024df389cb97c4a22d0eced8067367027895f81729ca53472a",
+      "displaySha256": "f51db0926deaab024df389cb97c4a22d0eced8067367027895f81729ca53472a",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-091.png",
+          "sha256": "f870ff0b281bd33559326477d4c700b85c38c32d667dceee3fe6c05edbd1207d"
+        }
+      ],
+      "differences": [
+        {
+          "before": "六四：需於血",
+          "after": "六四：需于血",
+          "page": 91,
+          "note": "影像經文作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "故曰「需於血，出自穴」也",
+          "after": "故曰「需于血，出自穴」也",
+          "page": 91,
+          "note": "王注影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "「六四需於血出自穴」",
+          "after": "「六四需于血出自穴」",
+          "page": 91,
+          "note": "正義標目影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "「需於血」者，謂陰陽",
+          "after": "「需于血」者，謂陰陽",
+          "page": 91,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "言待時於血",
+          "after": "言待時于血",
+          "page": 91,
+          "note": "影像「言待時于血，猶待時於難中也」，前于後於。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "故《象》云「需於血，順以聽命」也",
+          "after": "故《象》云「需于血，順以聽命」也",
+          "page": 91,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "《象》曰：「需於血」",
+          "after": "《象》曰：「需于血」",
+          "page": 91,
+          "note": "影像象辭作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "三來逼己、坤上六其血玄黃、戰鬭/戰鬥字形相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "5-5",
+      "label": "九五",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        91
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "2a7d4e48d5e53919c1dbaae3d93e45508c431a943c97fdd6924725d94523be3d",
+      "displaySha256": "2a7d4e48d5e53919c1dbaae3d93e45508c431a943c97fdd6924725d94523be3d",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-091.png",
+          "sha256": "f870ff0b281bd33559326477d4c700b85c38c32d667dceee3fe6c05edbd1207d"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "已得天位、酒食而已獲貞吉、遞相宴樂相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "5-6",
+      "label": "上六",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "pages": [
+        91,
+        92
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "2229c24bbc3c828cb2963ace33d719f33e2af7acc6086390411e23e07e31619c",
+      "displaySha256": "2229c24bbc3c828cb2963ace33d719f33e2af7acc6086390411e23e07e31619c",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-091.png",
+          "sha256": "f870ff0b281bd33559326477d4c700b85c38c32d667dceee3fe6c05edbd1207d"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-092.png",
+          "sha256": "0fb00038009d8cea7f9c288d534cdcd3f87cf1e7930d95b9d476ab154469f8f5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p092-5-6-san-lai.png",
+          "sha256": "3bc1763a06329a2bc5194079656f309c3702692139c75696ef829485a680cebe"
+        }
+      ],
+      "differences": [
+        {
+          "before": "上六：入於穴",
+          "after": "上六：入于穴",
+          "page": 91,
+          "note": "影像經文作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "與三為應，三來之已，乃為己援",
+          "after": "與三為應，三來之己，乃為己援",
+          "page": 91,
+          "note": "王注影像「三來之己乃為己援」，兩字同形。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "「上六入於穴」者",
+          "after": "「上六入于穴」者",
+          "page": 92,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-092.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "乃「入於穴」而居也",
+          "after": "乃「入于穴」而居也",
+          "page": 92,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-092.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "但畏於險難",
+          "after": "但畏于險難",
+          "page": 92,
+          "note": "高倍裁切作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-092-weiyu.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "言已雖不當位",
+          "after": "言己雖不當位",
+          "page": 92,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-092-yanji.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_REQUIRES_RESOLUTION）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "今由己能敬之、需之一卦、並皆放此相合。",
+        "本輪 p92（右起第1行末字（x≈1150-1290,y≈1900-2200））：三倍放大：左豎幾至頂，近乎封口，形介於巳/已之間；文淵閣 _014 L510 作「三來之已不為禍害」。維持待核。"
+      ],
+      "uncertainties": [
+        "正義「上六與三相應，三來之已，不為禍害」：影像在92頁首欄末字，高倍見上橫與中橫間左側近乎封口，形介於巳/已/己之間，無法定字，錄文維持已，列未解。",
+        "本輪：p92 首欄末字「三來之已」近乎封口，形介巳/已之間（文淵閣作已）。"
+      ]
+    },
+    {
+      "id": "6-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        92,
+        93,
+        94
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "eaf33c36b349717a792fd711db7f3a56b733b887eaae1eb49c758dd5f17076a5",
+      "displaySha256": "eaf33c36b349717a792fd711db7f3a56b733b887eaae1eb49c758dd5f17076a5",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-092.png",
+          "sha256": "0fb00038009d8cea7f9c288d534cdcd3f87cf1e7930d95b9d476ab154469f8f5"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-093.png",
+          "sha256": "dad9d6dc1a9f4567478a57cb385b370f4c3c11b223d45fc307507d4781bbf182"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-094.png",
+          "sha256": "5794c383fbc556d5072f3a3ff68a1f9b0a4a479162d78f3cdc95c70217247b66"
+        }
+      ],
+      "differences": [
+        {
+          "before": "不利涉大川」，入於淵也",
+          "after": "不利涉大川」，入于淵也",
+          "page": 92,
+          "note": "影像彖辭作入于淵。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-092.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "至「入於淵也」",
+          "after": "至「入于淵也」",
+          "page": 93,
+          "note": "影像正義標目作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-093.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "「不利涉大川，入於淵」者",
+          "after": "「不利涉大川，入于淵」者",
+          "page": 93,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-093.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "若以訟事往涉於川，即必墜於深淵而陷於難也",
+          "after": "若以訟事往涉于川，即必墜于深淵而陷于難也",
+          "page": 93,
+          "note": "影像三處均作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-093.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "他皆仿此",
+          "after": "他皆倣此",
+          "page": 93,
+          "note": "影像作倣；異體，是否統一請依整合政策。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-093.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "王注「唯有信而見塞懼者」至「應斯任也」與影像相合；注疏「己且不可」相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "6-1",
+      "label": "初六",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        94
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "f5dcf2155db54a7fbe410f26b83d1951ae6ce87fd210a600dcf31e7155d01b40",
+      "displaySha256": "f5dcf2155db54a7fbe410f26b83d1951ae6ce87fd210a600dcf31e7155d01b40",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-094.png",
+          "sha256": "5794c383fbc556d5072f3a3ff68a1f9b0a4a479162d78f3cdc95c70217247b66"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "犯己、不獲己、言己是陰柔、己能辯訟均與影像相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "6-2",
+      "label": "九二",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        94,
+        95
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "94db2ecb0a1e8d070b15e0e81c716822485c1561dcd9f9d477be04ccc55bb0a5",
+      "displaySha256": "94db2ecb0a1e8d070b15e0e81c716822485c1561dcd9f9d477be04ccc55bb0a5",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-094.png",
+          "sha256": "5794c383fbc556d5072f3a3ff68a1f9b0a4a479162d78f3cdc95c70217247b66"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-095.png",
+          "sha256": "961ee0dc4f8f7bcaa37737e97e20565bc274fd480983874b528a47a5c41ac5a9"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "鄭注禮記、周禮小司徒、不易一易再易之田、王肅云等全段相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "6-3",
+      "label": "六三",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        95
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "55099659e891527348daff5c1f14ac3edc15133444310f129d8f34710aff4b46",
+      "displaySha256": "55099659e891527348daff5c1f14ac3edc15133444310f129d8f34710aff4b46",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-095.png",
+          "sha256": "961ee0dc4f8f7bcaa37737e97e20565bc274fd480983874b528a47a5c41ac5a9"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "錄文「系應」影像作「繫應」，屬字形轉寫；閒/間未逐字區分。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "6-4",
+      "label": "九四",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        95,
+        96
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "e7233494aa972bfaff75e1cfcc491e9e3d768e6c6aa1143789ae30c9ff6776ac",
+      "displaySha256": "e7233494aa972bfaff75e1cfcc491e9e3d768e6c6aa1143789ae30c9ff6776ac",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-095.png",
+          "sha256": "961ee0dc4f8f7bcaa37737e97e20565bc274fd480983874b528a47a5c41ac5a9"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-096.png",
+          "sha256": "4e4dbc962a96362f50069163f36ffe44b0263f21626444b62322ed7502e5ef93"
+        }
+      ],
+      "differences": [
+        {
+          "before": "「為仁猶已」",
+          "after": "「為仁猶己」",
+          "page": 95,
+          "note": "王注影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-095.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "正義「為仁由己」、初不犯己、己莫陵於初相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "6-5",
+      "label": "九五",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        96
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "51b5ec13debe464fd0dfe9272d520c023f8b099e6fc82e7e7c2663d5ec14f9ee",
+      "displaySha256": "51b5ec13debe464fd0dfe9272d520c023f8b099e6fc82e7e7c2663d5ec14f9ee",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-096.png",
+          "sha256": "4e4dbc962a96362f50069163f36ffe44b0263f21626444b62322ed7502e5ef93"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "一卦兩主、復卦、六卿春官秋官、賁卦柔來而文剛、需上六三人來各段相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "6-6",
+      "label": "上九",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        96,
+        97
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "4a2ed8bfe956fd010063986756927f9c4bd3d14e213f7bfb6f415e4be770b4fd",
+      "displaySha256": "4a2ed8bfe956fd010063986756927f9c4bd3d14e213f7bfb6f415e4be770b4fd",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-096.png",
+          "sha256": "4e4dbc962a96362f50069163f36ffe44b0263f21626444b62322ed7502e5ef93"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-097.png",
+          "sha256": "a41fd1bd3639a4e169abc4e9b13c6f6db9b0a9fba93ec7fb667012810c524e0f"
+        }
+      ],
+      "differences": [
+        {
+          "before": "注云：「盤，大帶也。」",
+          "after": "注云：「鞶，大帶也。」",
+          "page": 97,
+          "note": "影像作鞶，與上文鞶厲同字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-097.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "鞶厲旒纓、杜元凱桓二年傳相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "7-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        97,
+        98
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "d0c62c5b7dfdd1cdafb3a8163411d00f3da77dc41a19ea9a03b2b9095af1a70f",
+      "displaySha256": "d0c62c5b7dfdd1cdafb3a8163411d00f3da77dc41a19ea9a03b2b9095af1a70f",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-097.png",
+          "sha256": "a41fd1bd3639a4e169abc4e9b13c6f6db9b0a9fba93ec7fb667012810c524e0f"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-098.png",
+          "sha256": "75c5935d7bad68ffa185ea1c35a3c70a3f83c26284ce850c410ca5f6d20b2546"
+        }
+      ],
+      "differences": [
+        {
+          "before": "若不得丈人監臨之，無不畏懼",
+          "after": "若不得丈人監臨之，眾不畏懼",
+          "page": 97,
+          "note": "高倍裁切「監臨之眾不畏懼」，作眾。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-097-zhongbuwei.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "疏標目「丈人嚴戒之稱也」影像亦作戒，與王注「嚴莊」不同，均原樣保留。",
+        "其義已見於此相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "7-1",
+      "label": "初六",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        98
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "ad4d3c5c09d595782924f3c36801f71cf311c334b81deceb6d76a45d47b6d63f",
+      "displaySha256": "ad4d3c5c09d595782924f3c36801f71cf311c334b81deceb6d76a45d47b6d63f",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-098.png",
+          "sha256": "75c5935d7bad68ffa185ea1c35a3c70a3f83c26284ce850c410ca5f6d20b2546"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "否臧、閫外之事、將軍所載、事不可赦耳全段相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "7-2",
+      "label": "九二",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        98,
+        99
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "cd9207ebb035dbba114bf5af6e891960b86125bd283306c14b2962579b7cc3bf",
+      "displaySha256": "cd9207ebb035dbba114bf5af6e891960b86125bd283306c14b2962579b7cc3bf",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-098.png",
+          "sha256": "75c5935d7bad68ffa185ea1c35a3c70a3f83c26284ce850c410ca5f6d20b2546"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-099.png",
+          "sha256": "d6c9103d908255a9a34e7bf54c245bc61b58dc440a1f32d3045e1710165d9b37"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "曲禮三賜不及車馬、一命受爵等相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "7-3",
+      "label": "六三",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "pages": [
+        99
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "0325c7deb8c257f87d2a3b412470a106596175f0000099d12531bd957c7d88b8",
+      "displaySha256": "0325c7deb8c257f87d2a3b412470a106596175f0000099d12531bd957c7d88b8",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-099.png",
+          "sha256": "d6c9103d908255a9a34e7bf54c245bc61b58dc440a1f32d3045e1710165d9b37"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p099-7-3-ji-you.png",
+          "sha256": "02514b5d2cc1f6fb126ce2cdf52db4a943d4e6462cc4722032f512641c8351ef"
+        }
+      ],
+      "differences": [
+        {
+          "before": "乘二之剛，已又以陰居陽",
+          "after": "乘二之剛，己又以陰居陽",
+          "page": 99,
+          "imageLocation": "右起第6行上段（疏左行第2字，x≈715-805,y≈420-640）",
+          "evidence": "本輪（第一位工程師）：三倍放大：上左開口，左豎自中橫起，形作「己」。文淵閣 _016 L66 作「已又以陰居陽」。兩本並存；1-bit 字形差細，列待核。",
+          "source": "engineer-1"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_REQUIRES_RESOLUTION）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "錄文「輿屍」影像作「輿尸」，屬字形轉寫，各卦相同。"
+      ],
+      "uncertainties": [
+        "正義「乘二之剛，已又以陰居陽」：1.45倍影像形近己，未以高倍裁切確認，列未解。",
+        "本輪：p99「乘二之剛已又以陰居陽」三倍放大形近「己」（文淵閣作已）；1-bit 字形細差，列待核。"
+      ]
+    },
+    {
+      "id": "7-4",
+      "label": "六四",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        99
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "ed57982a670d21838efa4d39b6e697a8814c02eb3be53b890c88a7ad7ee0a492",
+      "displaySha256": "ed57982a670d21838efa4d39b6e697a8814c02eb3be53b890c88a7ad7ee0a492",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-099.png",
+          "sha256": "d6c9103d908255a9a34e7bf54c245bc61b58dc440a1f32d3045e1710165d9b37"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "漢書韓信「兵法欲右背山陵，前左水澤」相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "7-5",
+      "label": "六五",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "pages": [
+        99,
+        100
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "0887f40077ba3edb358accae22e3701f403ce5dd33d7f7fee3c2ba1843933f82",
+      "displaySha256": "0887f40077ba3edb358accae22e3701f403ce5dd33d7f7fee3c2ba1843933f82",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-099.png",
+          "sha256": "d6c9103d908255a9a34e7bf54c245bc61b58dc440a1f32d3045e1710165d9b37"
+        },
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-100.png",
+          "sha256": "280f95cc010efa82af07f476a057ecccb8a615f6279a2ebe18c5c33e6bdc38b0"
+        }
+      ],
+      "differences": [
+        {
+          "before": "已不直則有咎",
+          "after": "己不直則有咎",
+          "page": 100,
+          "note": "影像作己，與下句己今得直同形。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-100.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "以已是柔",
+          "after": "以己是柔",
+          "page": 100,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-100.png",
+          "source": "collation-team-03-07.json"
+        },
+        {
+          "before": "已又是陰",
+          "after": "己又是陰",
+          "page": 100,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-100.png",
+          "source": "collation-team-03-07.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "物先犯己、莊氏云、注至往必得直相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "7-6",
+      "label": "上六",
+      "basis": "有回件，接續原證據（collation-team-03-07.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        100
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "864f6ead595eeda5423ae586327df569d23aa37a150909e9d59076c06590721a",
+      "displaySha256": "864f6ead595eeda5423ae586327df569d23aa37a150909e9d59076c06590721a",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-03-07-page-100.png",
+          "sha256": "280f95cc010efa82af07f476a057ecccb8a615f6279a2ebe18c5c33e6bdc38b0"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-03-07.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "大君有命、開國承家、小人勿用全段相合；師卦止於100頁。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "43-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-worker-40-44.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        262,
+        263
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "edd4949c491cc75b40f46b71b6abb53334f17a216c127546f4ba0061ef5d06df",
+      "displaySha256": "edd4949c491cc75b40f46b71b6abb53334f17a216c127546f4ba0061ef5d06df",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-262.png",
+          "sha256": "344099061afd6419807ad724a5d28f08b5dcef0927d02013da28b70b290ccc4e"
+        },
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-263.png",
+          "sha256": "7b5813607bca994dfef108d11701fe5ca82ca54b1762dc2ba17cd4648f33dd57"
+        }
+      ],
+      "differences": [
+        {
+          "before": "一柔為逆，無所同誅",
+          "after": "一柔為逆，眾所同誅",
+          "page": 262,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        },
+        {
+          "before": "法明斷嚴，不以慢",
+          "after": "法明斷嚴，不可以慢",
+          "page": 263,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-40-44.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "印本衆對應現代眾。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "43-1",
+      "label": "初九",
+      "basis": "有回件，接續原證據（collation-worker-40-44.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        263
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "90cd2921e248aafcc413c66e325c6ebffe67c7c94c8dc2207b91aaeda28a5d1d",
+      "displaySha256": "90cd2921e248aafcc413c66e325c6ebffe67c7c94c8dc2207b91aaeda28a5d1d",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-263.png",
+          "sha256": "7b5813607bca994dfef108d11701fe5ca82ca54b1762dc2ba17cd4648f33dd57"
+        }
+      ],
+      "differences": [
+        {
+          "before": "孰知",
+          "after": "熟知",
+          "page": 263,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-40-44.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "263頁放大，熟字下有四點。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "43-2",
+      "label": "九二",
+      "basis": "有回件，接續原證據（collation-worker-40-44.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        263,
+        264
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "fee20d6ffa85cbda43830a611cd7e574528ee42d653bd01e2a253a9307bedf9f",
+      "displaySha256": "fee20d6ffa85cbda43830a611cd7e574528ee42d653bd01e2a253a9307bedf9f",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-263.png",
+          "sha256": "7b5813607bca994dfef108d11701fe5ca82ca54b1762dc2ba17cd4648f33dd57"
+        },
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-264.png",
+          "sha256": "4e0a6ab1d743daf5f0ce8f3f023c67b1489ed2dfe462a703fcaa3ca254924b2d"
+        }
+      ],
+      "differences": [
+        {
+          "before": "能審已度",
+          "after": "能審己度",
+          "page": 263,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        },
+        {
+          "before": "來害已",
+          "after": "來害己",
+          "page": 263,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        },
+        {
+          "before": "能番已度",
+          "after": "能審己度",
+          "page": 263,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-40-44.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "43-3",
+      "label": "九三",
+      "basis": "有回件，接續原證據（collation-worker-40-44.json）",
+      "priorStatus": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "pages": [
+        264
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "9a7870cad4f9d9b115556a2edf473c1fbf3f3b04f3874032545c8f386947544d",
+      "displaySha256": "9a7870cad4f9d9b115556a2edf473c1fbf3f3b04f3874032545c8f386947544d",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-264.png",
+          "sha256": "4e0a6ab1d743daf5f0ce8f3f023c67b1489ed2dfe462a703fcaa3ca254924b2d"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-40-44.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "43-4",
+      "label": "九四",
+      "basis": "有回件，接續原證據（collation-worker-40-44.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        264,
+        265
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "712331b17b72c3425547672b3bfd8eeb266f42612afc8f6ab1ae2acabe053e79",
+      "displaySha256": "712331b17b72c3425547672b3bfd8eeb266f42612afc8f6ab1ae2acabe053e79",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-264.png",
+          "sha256": "4e0a6ab1d743daf5f0ce8f3f023c67b1489ed2dfe462a703fcaa3ca254924b2d"
+        },
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-265.png",
+          "sha256": "972ed3a85bd932072f54f760b8490094a50f4200d4ac4c886fbf93beb19d6f14"
+        }
+      ],
+      "differences": [
+        {
+          "before": "不剛而進，非已所據",
+          "after": "下剛而進，非己所據",
+          "page": 264,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        },
+        {
+          "before": "[疏]「無不明也」",
+          "after": "[疏]「聰不明也」",
+          "page": 264,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-40-44.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "疏末跨265頁首欄，已讀。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "43-5",
+      "label": "九五",
+      "basis": "有回件，接續原證據（collation-worker-40-44.json）",
+      "priorStatus": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "pages": [
+        265
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "d1ad207e983539e73ac48afb90ec0deb678d566d9ba032a7fd191f58edd035ce",
+      "displaySha256": "d1ad207e983539e73ac48afb90ec0deb678d566d9ba032a7fd191f58edd035ce",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-265.png",
+          "sha256": "972ed3a85bd932072f54f760b8490094a50f4200d4ac4c886fbf93beb19d6f14"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-40-44.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "43-6",
+      "label": "上六",
+      "basis": "有回件，接續原證據（collation-worker-40-44.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        265
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "7ea84ad579469e3332c8003ed25876877eb3c736f54e74fb9ce5cb6eeac198fd",
+      "displaySha256": "7ea84ad579469e3332c8003ed25876877eb3c736f54e74fb9ce5cb6eeac198fd",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker40-44-page-265.png",
+          "sha256": "972ed3a85bd932072f54f760b8490094a50f4200d4ac4c886fbf93beb19d6f14"
+        }
+      ],
+      "differences": [
+        {
+          "before": "無所共棄",
+          "after": "眾所共棄",
+          "page": 265,
+          "occurrences": 1,
+          "source": "collation-worker-40-44.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-40-44.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "45-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "pages": [
+        268,
+        269
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "08f1130be5147f08b0226d4538392ce35de0a487732550b985afb32731a027bf",
+      "displaySha256": "08f1130be5147f08b0226d4538392ce35de0a487732550b985afb32731a027bf",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-268.png",
+          "sha256": "1d78de75cf6c1a0369bbedcec906757ff211bbae3148be2c7d14bed6a816e579"
+        },
+        {
+          "path": "reports/iching/source-scans/worker45-49-269.png",
+          "sha256": "bf22ab8f4587c79527348007ed8a72d6473cdf884ebcd04d70f403a1eb1fab89"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p268-270-45-ji-yi.png",
+          "sha256": "07c2db7af7d5bc30ac86db60df258b1179f986abdef907e5a4cb24d4af3d94b4"
+        }
+      ],
+      "differences": [
+        {
+          "before": "使物歸而聚已",
+          "after": "使物歸而聚己",
+          "page": 268,
+          "imageLocation": "C 塊 x280（疏左行第6字）",
+          "evidence": "本輪（第一位工程師）：三倍放大：開口，左豎自中橫起，作「己」。文淵閣 _026 L107 作「而聚已」。兩本並存。",
+          "source": "engineer-1"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_PENDING_VARIANT_REVIEW）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "完整自坤下兌上至脩治戎器以戒備不虞也。",
+        "本輪 p268 三倍放大確認「聚己」開口（見 engineer-1-p268-270-45-ji-yi.png），已列 differences；原疑點解除。"
+      ],
+      "uncertainties": [
+        "[已覆核，見 notes] 268「使物歸而聚已」影像末字呈己，需較大影像覆核已/己後才放行。"
+      ]
+    },
+    {
+      "id": "45-1",
+      "label": "初六",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "pages": [
+        269,
+        270
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "aba4d64b255ce0e534329654c6eb16f3ca0a37e45b026a5ddcacca6169a78d60",
+      "displaySha256": "f7358f9eb6aa31075530db52c6837143f017c3032300cdaa66a240103142b085",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-269.png",
+          "sha256": "bf22ab8f4587c79527348007ed8a72d6473cdf884ebcd04d70f403a1eb1fab89"
+        },
+        {
+          "path": "reports/iching/source-scans/worker45-49-270.png",
+          "sha256": "e70d7410912f37f3764b87edcc2f799cc31bb0557a2803093c770f4f100ab800"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p268-270-45-ji-yi.png",
+          "sha256": "07c2db7af7d5bc30ac86db60df258b1179f986abdef907e5a4cb24d4af3d94b4"
+        }
+      ],
+      "differences": [
+        {
+          "before": "賓士而行",
+          "after": "奔馳而行",
+          "page": 270,
+          "source": "collation-worker-45-49.json"
+        },
+        {
+          "before": "一握之問",
+          "after": "一握之間",
+          "page": 270,
+          "source": "collation-worker-45-49.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_PENDING_VARIANT_REVIEW）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "本輪 p269（269 D 塊 x0 左行第13字；270 B 塊 x375 右行第10字）：兩處三倍放大均近乎封口、僅上左小缺，與同頁 270 D「己又是陰」之明顯開口不同，判讀為「已」，與錄文同；文淵閣 _026 L139/L146 亦作「已」。前組「影像為己」之疑未獲印證。",
+        "本輪 p269 D/x0 與 p270 B/x375 三倍放大，兩處「已為正配」近乎封口，與同圖 270「己又是陰」明顯不同，判讀為「已」與錄文同；原「影像為己」之疑未獲印證，不提改字。"
+      ],
+      "uncertainties": [
+        "[已覆核，見 notes] 兩處已為正配，影像為己；請放大確認字形後建立校記。"
+      ]
+    },
+    {
+      "id": "45-2",
+      "label": "六二",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "pages": [
+        270
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "b8fac043599f7c64153e5762d91ae388ad12338acbda58a08d11f65c1891456f",
+      "displaySha256": "b8fac043599f7c64153e5762d91ae388ad12338acbda58a08d11f65c1891456f",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-270.png",
+          "sha256": "e70d7410912f37f3764b87edcc2f799cc31bb0557a2803093c770f4f100ab800"
+        }
+      ],
+      "differences": [
+        {
+          "before": "禴，殷者祭名也",
+          "after": "禴，殷春祭名也",
+          "page": 270,
+          "source": "collation-worker-45-49.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_CORRECTIONS_REQUIRED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "己獨處正影像與錄文相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "45-3",
+      "label": "六三",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "pages": [
+        270,
+        271
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "d7effa5dcd43baf616c968b735ffafb7753e59d681fa90652f8f16fb9b500afc",
+      "displaySha256": "d7effa5dcd43baf616c968b735ffafb7753e59d681fa90652f8f16fb9b500afc",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-270.png",
+          "sha256": "e70d7410912f37f3764b87edcc2f799cc31bb0557a2803093c770f4f100ab800"
+        },
+        {
+          "path": "reports/iching/source-scans/worker45-49-271.png",
+          "sha256": "5dd588c145405136f9cdae1e20bb7144710d7140573ac81179042d1abca0afb3"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p268-270-45-ji-yi.png",
+          "sha256": "07c2db7af7d5bc30ac86db60df258b1179f986abdef907e5a4cb24d4af3d94b4"
+        }
+      ],
+      "differences": [
+        {
+          "before": "以上六是陰，已又是陰",
+          "after": "以上六是陰，己又是陰",
+          "page": 270,
+          "imageLocation": "D 塊 x0 左行第14字",
+          "evidence": "本輪（第一位工程師）：三倍放大：明顯開口作「己」。文淵閣 _026 L168 作「是隂已又是隂」。兩本並存。",
+          "source": "engineer-1"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_PENDING_VARIANT_REVIEW）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "兩處幹人之應影像作干人之應，屬錄文轉繁與原刻差別，應保留校記。",
+        "本輪 p270 D/x0 三倍放大確認「己又是陰」，已列 differences；原疑點解除。"
+      ],
+      "uncertainties": [
+        "[已覆核，見 notes] 已又是陰影像為己，待放大字形確認。"
+      ]
+    },
+    {
+      "id": "45-5",
+      "label": "九五",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "pages": [
+        271
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "c9aa5d368a5d68fdfc82ee373db049d34c44ed5bcdefb7a3c4692d7ecdd58708",
+      "displaySha256": "c9aa5d368a5d68fdfc82ee373db049d34c44ed5bcdefb7a3c4692d7ecdd58708",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-271.png",
+          "sha256": "5dd588c145405136f9cdae1e20bb7144710d7140573ac81179042d1abca0afb3"
+        }
+      ],
+      "differences": [
+        {
+          "before": "自守而己",
+          "after": "自守而已",
+          "page": 271,
+          "source": "collation-worker-45-49.json"
+        },
+        {
+          "before": "已德化不行",
+          "after": "己德化不行",
+          "page": 271,
+          "source": "collation-worker-45-49.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_CORRECTIONS_REQUIRED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "注之己德不行與疏之己德化不行分別保存，不合併。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "49-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "pages": [
+        281,
+        282
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "1e4067c9d857565efa6e42bd276a0429c665f115aa3608a8318bcac7a259af39",
+      "displaySha256": "1e4067c9d857565efa6e42bd276a0429c665f115aa3608a8318bcac7a259af39",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-281.png",
+          "sha256": "d1e86a513ab4a7715a6609b2e3b66ac550e2f8d6a1bdd6e5f61dc563081c570e"
+        },
+        {
+          "path": "reports/iching/source-scans/worker45-49-282.png",
+          "sha256": "34431ddf10d593e9da9609f0b2e5ff8ae35a8579bea62f2cabfca33d5b09d372"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p281-49-0-ge-siri-a.png",
+          "sha256": "1a30636d0a95d588650b6de4c4fc0c2c68484cff37c98562380fd8c8c45dc4d1"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p281-49-0-ge-siri-b.png",
+          "sha256": "e13bee8122257ed5d0df3a044f48f294d9d6f30139aa157b2b413645a26717f2"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_PENDING_VARIANT_REVIEW）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "順乎天而應乎。人計王者的標點錯位；影像連續文字為順乎天而應乎人計王者，應把人歸前句但不當字詞缺漏。"
+      ],
+      "uncertainties": [
+        "多處己/巳/已日字形需較大裁圖或另一版本；巳曰乃孚錄文曰與影像日須覆核。",
+        "本輪：p281 卦辭大字「革巳日」及注疏多處「巳日」字形近乎封口或半開，三倍放大仍不能逐字定為巳/已/己；文淵閣卦辭作「已日」、彖疏作「為革己日乃孚」、又「已日乃信」。錄文「巳曰乃孚」之「曰」待覆核。"
+      ]
+    },
+    {
+      "id": "49-1",
+      "label": "初九",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        282
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "1a11b6951d57460df09a4fbc18c847bb4f5740a6c7e2fae0b8d625ec2dd3d61c",
+      "displaySha256": "1a11b6951d57460df09a4fbc18c847bb4f5740a6c7e2fae0b8d625ec2dd3d61c",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-282.png",
+          "sha256": "34431ddf10d593e9da9609f0b2e5ff8ae35a8579bea62f2cabfca33d5b09d372"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "堅仞、不肯變、既堅忍自固均與影像相合，不能同義統一成韌。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "49-2",
+      "label": "六二",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "pages": [
+        282
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "ea28af58f19c15c865ac84acb26303438975e57e66a8394b4e490754135beb6b",
+      "displaySha256": "ea28af58f19c15c865ac84acb26303438975e57e66a8394b4e490754135beb6b",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-282.png",
+          "sha256": "34431ddf10d593e9da9609f0b2e5ff8ae35a8579bea62f2cabfca33d5b09d372"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_PENDING_VARIANT_REVIEW）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "完整經注及象疏已讀。"
+      ],
+      "uncertainties": [
+        "巳日、革巳等字形需與全卦己日版式一致性核對。",
+        "本輪：p282「巳日乃革」「革巳」等多處未逐字高倍確認；文淵閣作「已日乃革」。"
+      ]
+    },
+    {
+      "id": "49-3",
+      "label": "九三",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "pages": [
+        282,
+        283
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "da27e326f23f841e0bdf73a3b8144a5ea421a4c59b430636eb2822a77fc1e8c6",
+      "displaySha256": "da27e326f23f841e0bdf73a3b8144a5ea421a4c59b430636eb2822a77fc1e8c6",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-282.png",
+          "sha256": "34431ddf10d593e9da9609f0b2e5ff8ae35a8579bea62f2cabfca33d5b09d372"
+        },
+        {
+          "path": "reports/iching/source-scans/worker45-49-283.png",
+          "sha256": "3ef0968459bf5a93ce1756cac8aaec6a692debde873d7819d002a6a43234d48c"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_PENDING_VARIANT_REVIEW）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "厲貞為疏文影像原有，經文貞厲保持，不因順序不一自行改字。"
+      ],
+      "uncertainties": [
+        "巳處火極、從革巳矣的巳/已待覆核。",
+        "本輪：p282-283「巳處火極」「從革巳矣」未逐字高倍確認；文淵閣作「已處火極」。"
+      ]
+    },
+    {
+      "id": "49-4",
+      "label": "九四",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        283
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "43aea75d2305df5862f8251ceb2eea6b339d8c0e8c4d351cdce84deed27357a9",
+      "displaySha256": "43aea75d2305df5862f8251ceb2eea6b339d8c0e8c4d351cdce84deed27357a9",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-283.png",
+          "sha256": "3ef0968459bf5a93ce1756cac8aaec6a692debde873d7819d002a6a43234d48c"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "49-5",
+      "label": "九五",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_MATCH",
+      "pages": [
+        283
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "486e7b2eb05e68451feca082b19d22021455cbad8ec4a76c118f3ef0084cbcb1",
+      "displaySha256": "486e7b2eb05e68451feca082b19d22021455cbad8ec4a76c118f3ef0084cbcb1",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-283.png",
+          "sha256": "3ef0968459bf5a93ce1756cac8aaec6a692debde873d7819d002a6a43234d48c"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_MATCH）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "未佔有孚影像作未占有孚；應屬轉繁問題，保留校記；全文其他相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "49-6",
+      "label": "上六",
+      "basis": "有回件，接續原證據（collation-worker-45-49.json）",
+      "priorStatus": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "pages": [
+        283,
+        284
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "1441053d312c2da64bd4424d79e61ecab1c417dbad20d88453b5ff3df0597848",
+      "displaySha256": "1441053d312c2da64bd4424d79e61ecab1c417dbad20d88453b5ff3df0597848",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/worker45-49-283.png",
+          "sha256": "3ef0968459bf5a93ce1756cac8aaec6a692debde873d7819d002a6a43234d48c"
+        },
+        {
+          "path": "reports/iching/source-scans/worker45-49-284.png",
+          "sha256": "fd44891d747b1049d6664a9c28498eb5db63a4cfd2645ca77be65390405f988e"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-worker-45-49.json（原狀態 IMAGE_READ_PENDING_VARIANT_REVIEW）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "完整至但順而從君也讀過。"
+      ],
+      "uncertainties": [
+        "多處變道巳成、革道巳成、而巳字形需覆核；非自動整卦取代。",
+        "本輪：p283-284「變道巳成」「革道巳成」「而巳」未逐字高倍確認；文淵閣作「變道已成」「革道已成」「而已」。"
+      ]
+    },
+    {
+      "id": "23-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        164,
+        165
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "1db2788f745623740ca9e381dcfd7fb9c797abda9855ef1cf23055799d1c944b",
+      "displaySha256": "45c81c1c0af9f33b5c50a365262e49f5971aa819f5718f670f0800cf4a7e7cfa",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-164.png",
+          "sha256": "5402599d22c03eb534562d973e4d9b6cbc3a7ff7c0cefe0fc017d79edd76260a"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-165.png",
+          "sha256": "998598106cbcbe773ce4c23299a8e99555227dbb7ef78ed139dd84d5b1d4b824"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-detail-a-houxia-p165.png",
+          "sha256": "9620c40dfe30b912f4f9acea0c08e253703e76b809b8ab3f6b5595fe69470139"
+        }
+      ],
+      "differences": [
+        {
+          "before": "無不見剝也",
+          "after": "牀不見剝也",
+          "page": 165,
+          "occurrences": 1,
+          "note": "王注「厚下者」下；印本「牀」清晰。",
+          "source": "collation-team-23-24.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "印本「强亢激拂」作「强」，錄文「強」，字形差異。",
+        "頁面卦畫「坤下艮上」起於164頁左側。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "23-1",
+      "label": "初六",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "pages": [
+        165
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "a74dd1e7845439a60629d874688aa83a69f5eacc4c46a526b0b743fe7b26908a",
+      "displaySha256": "a74dd1e7845439a60629d874688aa83a69f5eacc4c46a526b0b743fe7b26908a",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-165.png",
+          "sha256": "998598106cbcbe773ce4c23299a8e99555227dbb7ef78ed139dd84d5b1d4b824"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "「床」印本作「牀」（全組通例，未列異文）。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "23-2",
+      "label": "六二",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        165,
+        166
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "dff50e8704a8b07fcc6904b00b065069764379a66f120d6be92e7e808dd06bb7",
+      "displaySha256": "32b0ef4b28596a5f796ffe200b40e61687da94ab5f77e208a766b00af767e7b9",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-165.png",
+          "sha256": "998598106cbcbe773ce4c23299a8e99555227dbb7ef78ed139dd84d5b1d4b824"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-166.png",
+          "sha256": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-detail-b-bianshen-p166.png",
+          "sha256": "9f01c4ddb70a7b3a122ad9a29b63b7b92e995ccec6a2d892edb4b30d176f165e"
+        }
+      ],
+      "differences": [
+        {
+          "before": "無足之上",
+          "after": "牀足之上",
+          "page": 166,
+          "occurrences": 1,
+          "source": "collation-team-23-24.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "23-3",
+      "label": "六三",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_WITH_UNRESOLVED",
+      "pages": [
+        166
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "161d70136c3b62c8e4d0e058a2cec4d141d6547c3bd4e3b8aa35f8240432336d",
+      "displaySha256": "161d70136c3b62c8e4d0e058a2cec4d141d6547c3bd4e3b8aa35f8240432336d",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-166.png",
+          "sha256": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-detail-c-erdu-p166.png",
+          "sha256": "3f1b19841667211bcb19793c807de1107bc97ace58cd93ed4d0857709a2224a1"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p166-23-3-zhu-er.png",
+          "sha256": "b707caf8689e2f1f7aa40bd265a063cd6e4785fcd4564c555db828e88458c07a"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_WITH_UNRESOLVED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "本輪 p166（王注（象曰剝之无咎失上下也之注，x≈700-810,y≈1180-1900））：放大確認四部備要印作「主上下各有二陰而二獨應於陽」；文淵閣 _020 L55-56 作「三上下各有二隂而三獨應於陽」。兩本並存，不改錄文，待主責裁定。",
+        "補充件 collation-team-23-24-supplement.json：{\"sibu\": {\"pdfPage\": 166, \"printed\": \"主上下各有二陰，而二獨應於陽\", \"chars\": [\"主\", \"二\"], \"images\": [{\"path\": \"reports/iching/source-scans/team-23-24-supp-sibu-bo-column-p166.png\", \"sha256\": \"934c0df29a40768686453e0431d243fb26ab972ef303ffee8b8728b47c698943\"}, {\"path\": \"reports/iching/source-scans/team-23-24-supp-sibu-bo-zoom-p166.png\", \"sha256\": \"d42e517a9c33b07f7c9b08f690689321be36b6d57b7a7bb45f9340f8d9189158\"}]}, \"najda\": {\"volume\": \"卷三\", \"leaf\": \"第28葉後半至第29葉前半\", \"pdfPage\": 30, \"printed\": \"三上下各有二陰，而三獨應於陽\", \"chars\": [\"三\", \"三\"], \"images\": [{\"path\": \"reports/iching/source-scans/team-23-24-supp-najda3-page-30；建議：建議保留錄文「三／三」：汲古閣本清晰作三，且合爻位。四部備要所印「主／二」並列為異文（是否印版缺損屬推測）。"
+      ],
+      "uncertainties": [
+        "166頁王注印本字形似「主上下各有二陰，而二獨應於陽」，錄文作「三上下…而三獨應於陽」。依爻位應為「三」，疑印版或掃描筆畫缺損／訛誤；未提改字，待他本覆核。見 detail-c。",
+        "本輪：p166 四部備要印「主上下各有二陰而二獨應於陽」；文淵閣、汲古閣作「三…三」。兩本並存，待主責裁定。"
+      ]
+    },
+    {
+      "id": "23-4",
+      "label": "六四",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "pages": [
+        166
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "a7a576e887f15d103266cfd42856ae77799930a81c31fd4840f983b17c11d6f0",
+      "displaySha256": "a7a576e887f15d103266cfd42856ae77799930a81c31fd4840f983b17c11d6f0",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-166.png",
+          "sha256": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "23-5",
+      "label": "六五",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "pages": [
+        166
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "04dc0ee639571d8fb0b1d35be1fb15eb01613dc386d437a42fba52af98184626",
+      "displaySha256": "04dc0ee639571d8fb0b1d35be1fb15eb01613dc386d437a42fba52af98184626",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-166.png",
+          "sha256": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "23-6",
+      "label": "上九",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        166,
+        167
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "ef8f2ba9e8339d0f9fb3c8ffb4f3e38132f3278957b31d6186cf966128054c2c",
+      "displaySha256": "7def6924e192757e0b2a92ec1053a018fc0954a43a0048f8f4373607e4dc9d92",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-166.png",
+          "sha256": "41a64a9eba4e7472b3a44b9467137a57b289150984b3b93fe1e38678950fc64a"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-167.png",
+          "sha256": "2e0a0acaeae2df625d8da320ed368aa7b650c4d2b7766db56446a1fff870cf11"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-detail-d-ruojun-p167.png",
+          "sha256": "2536ba7ef927ea24488163f27f98a1fd7b160f6799917acf84479d97040f7733"
+        }
+      ],
+      "differences": [
+        {
+          "before": "若君，剝徹民之廬舍",
+          "after": "若君子居處此位，養育其民，民所仰載也。「小人剝廬，終不可用」者，言小人處此位為君，剝徹民之廬舍",
+          "page": 167,
+          "occurrences": 1,
+          "note": "錄文跳行漏抄；新增標點為本組擬加，非印本所有。",
+          "source": "collation-team-23-24.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "24-0",
+      "label": "卦辭與經注",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_WITH_UNRESOLVED",
+      "pages": [
+        167,
+        168,
+        169
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "9324a0ce6f41e0ef5c18608d1461e0315ec75fb8b90a721c6074c06a1345d2b4",
+      "displaySha256": "45581072f5cfb4b928bf6e4dc948a9d2ccaa52357bd2c791ad02f200b34e7721",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-167.png",
+          "sha256": "2e0a0acaeae2df625d8da320ed368aa7b650c4d2b7766db56446a1fff870cf11"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-168.png",
+          "sha256": "a635c8da541ae84590465fa647dbfbb5b1f52db87fa0c7eca23e3bd1b42c5088"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-169.png",
+          "sha256": "c22e8ecfd0f200bf871f352bb421ff9057dd6c98fe3fe5c641fe16b460b2623f"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-detail-e-wubie-p168.png",
+          "sha256": "2be8cb8ee56524bbb4e0e875c456c0bdf6b009d757a1ff50d7f2ce5ae862d946"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-detail-guanye-p169.png",
+          "sha256": "d0214408e38323480a6cb451b886c28a2b27d4a213aa3486f319458ee85fc816"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-detail-h-sifang-p169.png",
+          "sha256": "fc8f91af9ba7074e7fcf5dac9d87529077fefdb0bf7bf50c46b1531e6ef84d19"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p169-24-0-yin-fang.png",
+          "sha256": "d3dcf98efc283031bee631f73b37214f8d4aeddf3e7836c302d75848bfd055bd"
+        }
+      ],
+      "differences": [
+        {
+          "before": "寂然至於其內也",
+          "after": "寂然至无於其內也",
+          "page": 169,
+          "occurrences": 1,
+          "note": "印本用「无」；整合時依錄文慣例可寫「無」。",
+          "source": "collation-team-23-24.json"
+        },
+        {
+          "before": "而地別體",
+          "after": "而无別體",
+          "page": 168,
+          "occurrences": 1,
+          "note": "整合時依慣例可寫「無」。",
+          "source": "collation-team-23-24.json"
+        },
+        {
+          "before": "閉塞其關，使商旅",
+          "after": "閉塞其關也，商旅",
+          "page": 169,
+          "occurrences": 1,
+          "note": "印本「關」「也」間有墨點，字作「也」。逗號位置為本組擬加。",
+          "source": "collation-team-23-24.json"
+        },
+        {
+          "before": "君後掩閉於事",
+          "after": "君后掩閉於事",
+          "page": 169,
+          "occurrences": 1,
+          "source": "collation-team-23-24.json"
+        },
+        {
+          "before": "恐「方」是四方境域",
+          "after": "恐「方」是因方境域",
+          "page": 169,
+          "occurrences": 1,
+          "note": "印本作「因」；文義上「四方」較順，疑印本訛字，整合者請以他本覆核後決定是否改。",
+          "source": "collation-team-23-24.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_WITH_UNRESOLVED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "本輪 p169（疏（x≈610-720,y≈1000-1460））：放大確認四部備要印作「恐方是因方」；文淵閣 _020 L135 作「恐方是四方境域」。兩本並存，不改錄文，待主責裁定。",
+        "補充件 collation-team-23-24-supplement.json：{\"sibu\": {\"pdfPage\": 169, \"printed\": \"恐方是因方境域\", \"chars\": [\"因\"], \"images\": [{\"path\": \"reports/iching/source-scans/team-23-24-supp-sibu-fu-columns-p169.png\", \"sha256\": \"1fdc17b689ecac906938191cfa198b8b6375d4db1c553d0ee52913af59ad142d\"}, {\"path\": \"reports/iching/source-scans/team-23-24-supp-sibu-fu-zoom-p169.png\", \"sha256\": \"c19df6500237b6c446eb946d6dff2b24e01d8f7213f6e6e8264d29c084118a52\"}]}, \"najda\": {\"volume\": \"卷三\", \"leaf\": \"第32葉後半（句末「爲事也」在第33葉前半）\", \"pdfPage\": 34, \"printed\": \"恐方是四方境域\", \"chars\": [\"四\"], \"images\": [{\"path\": \"reports/iching/source-scans/team-23-24-supp-najda3-page-34.png\", \"sha256；建議：建議保留錄文「四」，不要套用原報告 24-0 differences 中「四方→因方」那一筆；「因」列為四部備要異文。"
+      ],
+      "uncertainties": [
+        "「恐方是因方境域」：印本字形確為「因」，是否訛字待他本覆核（已列 differences）。",
+        "本輪：p169 四部備要印「恐方是因方境域」；文淵閣作「四方」。兩本並存，待主責裁定。"
+      ]
+    },
+    {
+      "id": "24-1",
+      "label": "初九",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        169
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "f549f30045fc9a924c8fc29a6db34a514411541de8da06ac48042f650909cadc",
+      "displaySha256": "1c10cc4ff8d545bb55f0771da969ad07a1562d37e396a78e5feb4ab81364b104",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-169.png",
+          "sha256": "c22e8ecfd0f200bf871f352bb421ff9057dd6c98fe3fe5c641fe16b460b2623f"
+        }
+      ],
+      "differences": [
+        {
+          "before": "其始庶幾乎",
+          "after": "其殆庶幾乎",
+          "page": 169,
+          "occurrences": 1,
+          "source": "collation-team-23-24.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。",
+        "「祗／祇」字形相近，保留錄文「祗」。",
+        "小象「脩身」印本同；王注「修身」。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "24-2",
+      "label": "六二",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "pages": [
+        169,
+        170
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "d6095ad6732d203d638a0aaf5d69f99a27dff12c2fbb2da122e58cbcbaf17fc2",
+      "displaySha256": "d6095ad6732d203d638a0aaf5d69f99a27dff12c2fbb2da122e58cbcbaf17fc2",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-169.png",
+          "sha256": "c22e8ecfd0f200bf871f352bb421ff9057dd6c98fe3fe5c641fe16b460b2623f"
+        },
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-170.png",
+          "sha256": "0e17a8962c2133bfd1e4127f484e3daf904a074b62e918cee3e7ccc4c64b6459"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "24-3",
+      "label": "六三",
+      "basis": "有回件，接續原證據（collation-team-23-24.json）",
+      "priorStatus": "READ_WITH_IMAGE_DIFFERENCES",
+      "pages": [
+        170
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "接續原組全段目視讀記錄；本輪只就未解疑點回到原頁影像三倍放大覆核，並以文淵閣本對照；未解者照實標待核。",
+      "transcriptionSha256": "f765f15453957dedeec408c40855bdd571b476b7a7e56d185a1a9a2dc235340b",
+      "displaySha256": "9f0772ec3c992707455594f1329868186bd224c2648a3c916c426caf9c36c7aa",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-23-24-page-170.png",
+          "sha256": "0e17a8962c2133bfd1e4127f484e3daf904a074b62e918cee3e7ccc4c64b6459"
+        }
+      ],
+      "differences": [
+        {
+          "before": "巳失復遠矣",
+          "after": "已失復遠矣",
+          "page": 170,
+          "occurrences": 1,
+          "source": "collation-team-23-24.json"
+        }
+      ],
+      "notes": [
+        "承接 collation-team-23-24.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）之全段讀記錄與證據圖；本輪核對錄文雜湊仍為現行版，原校記、異文與位置全部保留；本輪未再逐字重讀全段。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "29-0",
+      "label": "卦辭與經注",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        183,
+        184,
+        185
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "d5262838bf873d2cf293cb9b81a7bb8c7e4f9688952961649f9b5a5bc1402be7",
+      "displaySha256": "d5262838bf873d2cf293cb9b81a7bb8c7e4f9688952961649f9b5a5bc1402be7",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-183.png",
+          "sha256": "9355989de8ebcb8b5420870d3b972e3202f9b289b28a0cccfa35ed4eacd26bf6"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-184.png",
+          "sha256": "078971074e9ea2457ee4333cab0a1e9c3535a8ecfc6693dfd62ca1d8efce1162"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-185.png",
+          "sha256": "f55399edb65b1a9247a3405611a4a00ebbf7080b23943b87fd1dd92c7c51f9e0"
+        }
+      ],
+      "differences": [
+        {
+          "before": "澗穀洩漏",
+          "after": "澗谷泄漏",
+          "page": 184,
+          "imageLocation": "p184 左半末行左小字",
+          "evidence": "影像作「谷」（非穀）；洩/泄屬異體。"
+        },
+        {
+          "before": "水亦相仿而至",
+          "after": "水亦相仍而至",
+          "page": 185,
+          "imageLocation": "p185 左半第3行右小字",
+          "evidence": "象傳正義影像作「相仍而至」，與王注「相仍而至」同；錄文「仿」誤。"
+        }
+      ],
+      "notes": [
+        "p184：p183末行至p184讀畢（卦辭、正義、彖傳、注疏至「維心亨乃以剛中也」大字）；錄文「坑阱」影像作「坑穽」、錄文「險峭」正義影像作「險陗」，皆屬異體，不列差異。",
+        "p185：p185讀畢（行有尚往有功、天險、地險、王公設險、險之時用、象傳及注疏），餘字與錄文相合；于/於字形。全段p183末行至p185第5行。",
+        "二本對照：文淵閣 _020 作「二者人之行險」「相仍而至」。"
+      ],
+      "uncertainties": [
+        "p184：錄文「二者人之行險」之「二」，影像僅見一橫，作「一」形（上有小圈句讀）；是否印本缺筆或作「一」，待第二版本覆核。",
+        "p184「二者人之行險」影像只見一橫，似「一」（文淵閣作「二」），疑印版缺筆，不改字。"
+      ]
+    },
+    {
+      "id": "29-1",
+      "label": "初六",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        185
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "1dc6fd20664e937bb60b270ff06ba99759d6fed78dc9e0eeec0a5d7851c18cf4",
+      "displaySha256": "1dc6fd20664e937bb60b270ff06ba99759d6fed78dc9e0eeec0a5d7851c18cf4",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-185.png",
+          "sha256": "f55399edb65b1a9247a3405611a4a00ebbf7080b23943b87fd1dd92c7c51f9e0"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p185：經、王注、正義、象傳全段讀畢（p185左半第5至7行），與錄文相合；于/於字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "29-2",
+      "label": "九二",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        186
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "7103001c3c738b36693c12ab20d1c5ca0bb8f7798dba12aaa257a5edbf8b02c7",
+      "displaySha256": "7103001c3c738b36693c12ab20d1c5ca0bb8f7798dba12aaa257a5edbf8b02c7",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-186.png",
+          "sha256": "97c27206b693f33e2eb46c22547cdb7e4921528a9a5278dede0b692c33df220e"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p186：經、王注、正義、象傳全段讀畢（p186第1至3行），與錄文相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "29-3",
+      "label": "六三",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        186
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "cf838ab1c74b6cac6ecb852619395ca3d3a49f2de5dc1481aae97c83c18fac17",
+      "displaySha256": "cf838ab1c74b6cac6ecb852619395ca3d3a49f2de5dc1481aae97c83c18fac17",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-186.png",
+          "sha256": "97c27206b693f33e2eb46c22547cdb7e4921528a9a5278dede0b692c33df220e"
+        }
+      ],
+      "differences": [
+        {
+          "before": "勿用」者，不可出行",
+          "after": "勿用」者，不出行",
+          "page": 186,
+          "imageLocation": "p186 第6行左小字（A／B 交界處）",
+          "evidence": "影像正義作「勿用者不出行若其出行」，「者」「不」之間僅見一細點，無「可」字。"
+        }
+      ],
+      "notes": [
+        "p186：經、王注、正義、象傳全段讀畢（p186第3至7行）；閒/間、于/於字形。",
+        "二本對照：文淵閣 _020 作「勿用者不可出行」（有「可」）。"
+      ],
+      "uncertainties": [
+        "p186：「者」「不」之間有一細墨點，是否為脫字標記或印痕未明；錄文「不可出行」文義較順，是否刪「可」待第二版本及整合者覆核。",
+        "p186「者」「不」之間有一點，未能確定為「可」字殘損或校點；文淵閣作「不可出行」。"
+      ]
+    },
+    {
+      "id": "29-4",
+      "label": "六四",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        186
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "89ba65fa3825b6dab7b5a01e8d24aa1a56e54c4888a70cd22a93ae67b27faa95",
+      "displaySha256": "89ba65fa3825b6dab7b5a01e8d24aa1a56e54c4888a70cd22a93ae67b27faa95",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-186.png",
+          "sha256": "97c27206b693f33e2eb46c22547cdb7e4921528a9a5278dede0b692c33df220e"
+        }
+      ],
+      "differences": [
+        {
+          "before": "故云「樽酒簋貳」也",
+          "after": "故云「樽酒簋二」也",
+          "page": 186,
+          "imageLocation": "p186 左半第4行左小字末",
+          "evidence": "正義影像作「簋二」。"
+        },
+        {
+          "before": "既有「樽酒簋貳",
+          "after": "既有「樽酒簋二",
+          "page": 186,
+          "imageLocation": "p186 左半第4行左小字下段",
+          "evidence": "正義影像作「簋二」。"
+        },
+        {
+          "before": "釋「樽酒簋貳」義",
+          "after": "釋「樽酒簋二」義",
+          "page": 186,
+          "imageLocation": "p186 左半第6行右小字",
+          "evidence": "象傳正義影像作「簋二」。"
+        },
+        {
+          "before": "一樽之酒、貳簋之食",
+          "after": "一樽之酒、二簋之食",
+          "page": 186,
+          "imageLocation": "p186 左半第6行右小字下段",
+          "evidence": "影像作「二簋」。"
+        }
+      ],
+      "notes": [
+        "p186：經、王注、正義、象傳、王注、正義全段讀畢（p186第7行至左半第7行），經文及象傳大字作「簋貳」與錄文同，正義四處作「二」。",
+        "二本對照：文淵閣 _020 經、疏均作「簋貳」，四部備要正義作「簋二／二簋」，兩本並存。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "29-5",
+      "label": "九五",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        186,
+        187
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "9e213ff815e64efb8b63ed0ba2fce3ab74446d9b096681d01d858541f32d7627",
+      "displaySha256": "9e213ff815e64efb8b63ed0ba2fce3ab74446d9b096681d01d858541f32d7627",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-186.png",
+          "sha256": "97c27206b693f33e2eb46c22547cdb7e4921528a9a5278dede0b692c33df220e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-187.png",
+          "sha256": "c6d1829eb559550448cb937540be6be480331fcb4ea739c8de1b29e56ef6ee90"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p187：經、王注、正義、象傳、正義全段讀畢（p186左半第7行至p187第3行），與錄文相合；祗/祇字形在影像中不能細分，按錄文。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "29-6",
+      "label": "上六",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        187
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "72992f63e8d0a13e7b6c82d42e370430f47949d1c70e45d55c5e8edd2d3f57b9",
+      "displaySha256": "72992f63e8d0a13e7b6c82d42e370430f47949d1c70e45d55c5e8edd2d3f57b9",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-187.png",
+          "sha256": "c6d1829eb559550448cb937540be6be480331fcb4ea739c8de1b29e56ef6ee90"
+        }
+      ],
+      "differences": [
+        {
+          "before": "置於叢棘，三歲不得",
+          "after": "寘于叢棘，三歲不得",
+          "page": 187,
+          "imageLocation": "p187 第3至4行大字",
+          "evidence": "經文大字影像作「寘于叢棘」（寘字旁有小圈）；于/於屬字形不計，置→寘為實字差異。"
+        },
+        {
+          "before": "徽纆置於叢棘」者",
+          "after": "徽纆寘於叢棘」者",
+          "page": 187,
+          "imageLocation": "p187 第5行右小字",
+          "evidence": "正義標目影像作「寘于叢棘」；其後「置於叢棘謂囚執之處」影像作「置」，與錄文同。"
+        }
+      ],
+      "notes": [
+        "p187：經、王注、正義、象傳全段讀畢（p187第3至7行），其後為離卦；脩/修、係/系、陗/峭字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "35-0",
+      "label": "卦辭與經注",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        220,
+        221
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "5088172821adf1334de177cb3cc6fdd0f54f3c7c8f224df4316d2443f9b24828",
+      "displaySha256": "5088172821adf1334de177cb3cc6fdd0f54f3c7c8f224df4316d2443f9b24828",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-220.png",
+          "sha256": "6b45822fba95507d33a85171660ec1839f325cca584d573f2585f365a6a66904"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-221.png",
+          "sha256": "52da9298ebaf7a822fad8654d60528ba5bd71057dc0ff278d739fda1676aaaa5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p221-35-0-xian-zhu.png",
+          "sha256": "b98c1960111e19ca59bbac44d7a24e1cc65dbcf2bd1cfa276cd1518064bdedbf"
+        }
+      ],
+      "differences": [
+        {
+          "before": "以順著明，自顯之道",
+          "after": "以顯著明，自顯之道",
+          "page": 221,
+          "imageLocation": "B x95 下段（注第2-3字）",
+          "evidence": "注文影像作「以。顯著明自顯之道」（以下有圈），錄文作「以順著明」；同頁疏引「王注此云以順著明自顯之道」影像作「順」，兩處不同，照錄。"
+        }
+      ],
+      "notes": [
+        "二本對照：文淵閣 _022 L355 注作「以順著眀自顯之道」；四部備要注作「顯」，疏引作「順」，兩本並存。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "35-1",
+      "label": "初六",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        221,
+        222
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "6e92f7ac669667544be7097b486325298af27cc3984468c7278b29d57eee3afe",
+      "displaySha256": "6e92f7ac669667544be7097b486325298af27cc3984468c7278b29d57eee3afe",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-221.png",
+          "sha256": "52da9298ebaf7a822fad8654d60528ba5bd71057dc0ff278d739fda1676aaaa5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-222.png",
+          "sha256": "7c6b32f581e67a35b9480c2fd668670e2e876ff3dd37391e0feceb68fed308c1"
+        }
+      ],
+      "differences": [],
+      "notes": [],
+      "uncertainties": []
+    },
+    {
+      "id": "35-2",
+      "label": "六二",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        222
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "083a9997a8d98c292776d376a9128a17645774ec224aabe451a2d83d79eb93f8",
+      "displaySha256": "083a9997a8d98c292776d376a9128a17645774ec224aabe451a2d83d79eb93f8",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-222.png",
+          "sha256": "7c6b32f581e67a35b9480c2fd668670e2e876ff3dd37391e0feceb68fed308c1"
+        }
+      ],
+      "differences": [],
+      "notes": [],
+      "uncertainties": []
+    },
+    {
+      "id": "35-3",
+      "label": "六三",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        222
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "1d61c88344f139eb35074813ca4b012faf564c7914fb0c4d7598be88201ef8f0",
+      "displaySha256": "1d61c88344f139eb35074813ca4b012faf564c7914fb0c4d7598be88201ef8f0",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-222.png",
+          "sha256": "7c6b32f581e67a35b9480c2fd668670e2e876ff3dd37391e0feceb68fed308c1"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p222-35-3-ji-ying.png",
+          "sha256": "9689e7231cec2ab73a56e7542b610fff6b77683b820a0231d480c2bae51c7af8"
+        }
+      ],
+      "differences": [
+        {
+          "before": "眾皆欲進，巳應於上",
+          "after": "眾皆欲進，己應於上",
+          "page": 222,
+          "imageLocation": "C x375 第6字（疏右行）",
+          "evidence": "影像作「己」（開口），錄文作「巳」。"
+        }
+      ],
+      "notes": [
+        "二本對照：文淵閣 _022 L388-389 作「衆皆欲進巳應於上」；四部備要作「己」，並存。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "35-4",
+      "label": "九四",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        222,
+        223
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "383f17e5be7c468ac4f3f7b6b8994dcabff1cf4a0d21cdf878263129617f462a",
+      "displaySha256": "383f17e5be7c468ac4f3f7b6b8994dcabff1cf4a0d21cdf878263129617f462a",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-222.png",
+          "sha256": "7c6b32f581e67a35b9480c2fd668670e2e876ff3dd37391e0feceb68fed308c1"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-223.png",
+          "sha256": "c721863ba8a25628d62f990399cf4e51a59b54de17744f8059955fdf65cbe032"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p222-35-4-wang-zhu.png",
+          "sha256": "502e111ea69b32c67cf62b14c9135321679cf3efdd0e456493a0b0253505d830"
+        }
+      ],
+      "differences": [
+        {
+          "before": "一伎術。」《注》曰",
+          "after": "一伎。」王《注》曰",
+          "page": 222,
+          "imageLocation": "C x95 左行第5-6字",
+          "evidence": "影像「伎。王注曰」，錄文作「術注曰」。"
+        },
+        {
+          "before": "能綠不能窮木",
+          "after": "能緣不能窮木",
+          "page": 222,
+          "imageLocation": "D x95 左行第1字",
+          "evidence": "影像作「緣」，錄文作「綠」。"
+        },
+        {
+          "before": "能游不能度穀",
+          "after": "能游不能度谷",
+          "page": 222,
+          "imageLocation": "D x95 左行第12字",
+          "evidence": "影像作「谷」，錄文作「穀」。"
+        }
+      ],
+      "notes": [
+        "二本對照：文淵閣 _022 L397 作「一伎王注曰…能縁不能窮木…不能度谷」，與四部備要影像同；錄文「術」「綠」「穀」三處宜依兩本覆核。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "35-5",
+      "label": "六五",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        223
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "1f7f5454311c23cd484e4dd10ea2c135e77e00085c59b3436582d57e59cb7ab3",
+      "displaySha256": "1f7f5454311c23cd484e4dd10ea2c135e77e00085c59b3436582d57e59cb7ab3",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-223.png",
+          "sha256": "c721863ba8a25628d62f990399cf4e51a59b54de17744f8059955fdf65cbe032"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p223-35-5-rou.png",
+          "sha256": "38c0c280750796e8c2c41f68a0ba2e58f9781d40492dba60ff828756cd6693a3"
+        }
+      ],
+      "differences": [
+        {
+          "before": "能不用察，不代下任也",
+          "after": "能不用柔，不代下任也",
+          "page": 223,
+          "imageLocation": "B x560 下段注左行第3字",
+          "evidence": "影像作「用。柔不代下任也」（用下有圈），錄文作「察」。屬待核：需二本確認。"
+        }
+      ],
+      "notes": [
+        "二本對照：文淵閣 _022 L401 作「能不用察不代下任也」；四部備要影像作「柔」，兩本不同，並存待核。"
+      ],
+      "uncertainties": [
+        "p223 注影像清楚作「柔」，文淵閣作「察」，兩本不同；是否錄文改字需主責裁定。"
+      ]
+    },
+    {
+      "id": "35-6",
+      "label": "上九",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        223
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "7355c8937d1388707259b259a15066959801cc4f9f5e588540dbf68122aee394",
+      "displaySha256": "7355c8937d1388707259b259a15066959801cc4f9f5e588540dbf68122aee394",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-223.png",
+          "sha256": "c721863ba8a25628d62f990399cf4e51a59b54de17744f8059955fdf65cbe032"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-p223-35-6-er-you.png",
+          "sha256": "0c4ed0683d0d559e2c8475a4bdf465d29420c4670212aa41dd63d50246684c39"
+        }
+      ],
+      "differences": [
+        {
+          "before": "巳在乎角，在猶進之",
+          "after": "巳在乎角，而猶進之",
+          "page": 223,
+          "imageLocation": "B x185 注右行",
+          "evidence": "影像作「角而猶」，錄文作「角在猶」；注「巳」字影像閉口，與錄文同。"
+        },
+        {
+          "before": "其猶日過於中，巳在於角",
+          "after": "其猶日過於中，已在於角",
+          "page": 223,
+          "imageLocation": "B x95 疏左行末2字",
+          "evidence": "影像疏文作「已」（上方開口），錄文作「巳」；1-bit 影像，字形偏細，列為較確定。"
+        }
+      ],
+      "notes": [
+        "二本對照：文淵閣 _022 L409 注作「巳在乎角而猶進之」（同四部備要之「而」），L413 疏作「巳在於角」；四部備要疏影像作「已」，並存。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "1-2",
+      "label": "九二",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        35,
+        36
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "1bca386569f0808a0b704d0b61a441b4962cd1d4e250bba72bad64a238ab1077",
+      "displaySha256": "7b66dabdbd7e5f8ede1e515163addd30f10b0d4874956e5d02bda00963a0c052",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-035.png",
+          "sha256": "1f212b87bb1cfeb9af540ff13d70a36518fb96af62263787623275793bd62e8d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-036.png",
+          "sha256": "674d2c7d1da70562029cfeb179379003b923be765adb0f7a7889e51658ded44e"
+        }
+      ],
+      "differences": [
+        {
+          "before": "以人事?之，言龍見在田之時",
+          "after": "以人事託之，言龍見在田之時",
+          "page": 35,
+          "imageLocation": "p35 正義第3行左小字下段",
+          "evidence": "影像作「以人事託之言龍見」，錄文脫「託」。"
+        },
+        {
+          "before": "二為大人，己居二位",
+          "after": "二為大人，已居二位",
+          "page": 36,
+          "imageLocation": "p36 第1行右小字第10字",
+          "evidence": "影像左豎上連，作「已」形（非開口之己）。"
+        },
+        {
+          "before": "非唯二五而己。故",
+          "after": "非唯二五而已。故",
+          "page": 36,
+          "imageLocation": "p36 第3行右小字第7字",
+          "evidence": "影像作「已」。"
+        }
+      ],
+      "notes": [
+        "p36：經、王注、正義、注疏全段讀畢（p35第4行至p36左半第2行「為此與臨復不同」止）；羣/群、无/無字形；p35多處句讀小圈不計。",
+        "二本對照：文淵閣 _012 作「以人事託之言」，與本版同；「周而普徧」文淵閣亦作「徧」。",
+        "（原列疑點，已以文淵閣本對照解決）p35：錄文「周而普遍」之「遍」，影像字形左旁似彳、右似扁，疑作「徧」（遍之異體），1-bit 影像解析度不足以定字。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "1-3",
+      "label": "九三",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        36,
+        37
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "7fbc4ef99d74f9d11a5554c30a349ef1977fbc2b9aa6ab16b3a3b58043b63609",
+      "displaySha256": "7fbc4ef99d74f9d11a5554c30a349ef1977fbc2b9aa6ab16b3a3b58043b63609",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-036.png",
+          "sha256": "674d2c7d1da70562029cfeb179379003b923be765adb0f7a7889e51658ded44e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-037.png",
+          "sha256": "173d7cb50267e5b06977e68d82bd289f185ca0c2447c1eff883a523c5b332bdf"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p37：經、王注、正義、注疏全段讀畢（p36左半第2行至p37第9行「卑勝於尊」止）。錄文「甯」影像作「寧」（兩處），按異體記錄不列差異；「四則已入」影像形近已。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "1-4",
+      "label": "九四",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        37,
+        38
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "aea88957fa7ca5079cf03da0d3559be5747fa30a1ee56898ce6ff3bf6bda8455",
+      "displaySha256": "5801e41685e30ba9faa6eb3490772bdea08d617faeabbc277d7a3ebef927536b",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-037.png",
+          "sha256": "173d7cb50267e5b06977e68d82bd289f185ca0c2447c1eff883a523c5b332bdf"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-038.png",
+          "sha256": "fa471a569aaf36992f195083835457df96c6f23d9736b78c102b182254bb8e76"
+        }
+      ],
+      "differences": [
+        {
+          "before": "猶豫鷃疑，在於故位",
+          "after": "猶豫遲疑，在於故位",
+          "page": 37,
+          "imageLocation": "p37 第12行右小字",
+          "evidence": "影像作「遲」（旁有小圈）。錄文「鷃」誤。"
+        },
+        {
+          "before": "以其鷃疑進退",
+          "after": "以其遲疑進退",
+          "page": 37,
+          "imageLocation": "p37 第12行右小字下段",
+          "evidence": "影像作「遲」。"
+        },
+        {
+          "before": "謂欲進已聖道",
+          "after": "謂欲進己聖道",
+          "page": 38,
+          "imageLocation": "p38 第3行左小字末／第3行下段首字",
+          "evidence": "影像作「己」（開口）。"
+        }
+      ],
+      "notes": [
+        "p38：經、王注、正義、注疏全段讀畢（p37第9行至p38第6行「而致敗亡是也」止）。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "1-5",
+      "label": "九五",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        38
+      ],
+      "status": "自審完成",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "796c0aca6b653da75a0efc4e5ad1dfede4a022aaccc39a26d2a8af241bbe56e3",
+      "displaySha256": "796c0aca6b653da75a0efc4e5ad1dfede4a022aaccc39a26d2a8af241bbe56e3",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-038.png",
+          "sha256": "fa471a569aaf36992f195083835457df96c6f23d9736b78c102b182254bb8e76"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p38：經、王注、正義、注疏全段讀畢（p38第6至10行），與錄文相合；覩/睹、无/無字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "1-6",
+      "label": "上九",
+      "basis": "首次核對（自底本起）",
+      "pages": [
+        38,
+        39
+      ],
+      "status": "待核",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（1-bit 反相、右七欄／左欄分塊放大，疑字三倍裁切），經、注、疏（卦辭段含彖、象）逐字讀，雙行小字先右後左；OCR 不作判定；疑處以文淵閣本（kanripo KR1a0007 @0fa05af）對照。",
+      "transcriptionSha256": "e296a912cda8cc3bb438858f263991d1a6f79bd03465a38731b105e31a79c543",
+      "displaySha256": "e296a912cda8cc3bb438858f263991d1a6f79bd03465a38731b105e31a79c543",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-038.png",
+          "sha256": "fa471a569aaf36992f195083835457df96c6f23d9736b78c102b182254bb8e76"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-1-page-039.png",
+          "sha256": "e4740d6ba76bd1fc33d902d187b60a71f21ac929b2c38c9e2a660661ed549ff8"
+        }
+      ],
+      "differences": [
+        {
+          "before": "但有悔吝而己",
+          "after": "但有悔吝而已",
+          "page": 38,
+          "imageLocation": "p38 左半第5行右小字末",
+          "evidence": "影像作「已」。"
+        }
+      ],
+      "notes": [
+        "p39：經、正義全段讀畢（p38左半第4行至p39第2行「以戒之也」止），其後為用九（已核定段，不在本份）。",
+        "二本對照：文淵閣 _012 作「祗」。"
+      ],
+      "uncertainties": [
+        "p39：錄文引復卦「無祗悔」之「祗」，影像示偏旁為示、右半細部（氏／氐）在1-bit影像下無法分辨，待覆核。",
+        "「无祗悔」祗/祇 1-bit 影像不能分辨（文淵閣作祗）。"
+      ]
+    }
+  ]
+}

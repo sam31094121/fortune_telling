@@ -1,0 +1,7341 @@
+{
+ "scope": "四組回件獨立複核（不修改原回件、技能檔或程式）",
+ "date": "2026-12-07",
+ "status": "PARTIAL_REVIEW_NOT_APPROVAL",
+ "sourcePdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+ "reviewedFiles": [
+  {
+   "file": "collation-team-03-07.json",
+   "sha256": "f4629ad1fccf9123a62bc077ba28865ea849775d94f28dc2512071672b2242c9"
+  },
+  {
+   "file": "collation-team-08-12.json",
+   "sha256": "bf5894552d560b7df4a3eafc4a9a69636897b015d089653301db43d7dde3a662"
+  },
+  {
+   "file": "collation-team-13-17.json",
+   "sha256": "f8038951b585066545cd4c0738c8eb639bd77f319f2826e6753ba4fd694e9920"
+  },
+  {
+   "file": "collation-team-18-22.json",
+   "sha256": "ebd026b2d1f11eebefe48ad95e1f1b82a662bdc2933dc4d5cbf327da01cda84f"
+  },
+  {
+   "file": "collation-team-23-24.json",
+   "sha256": "8ae6e3746924a6d15f855e8b9d4ce99514b22a8531c8468f24c50f74dc407f00"
+  },
+  {
+   "file": "collation-team-25-27.json",
+   "sha256": "9e0d37365ffd66249fad1da634fb0b1aecd6b99b0106226614fa150000ada565"
+  },
+  {
+   "file": "collation-worker-40-44.json",
+   "sha256": "32f68c170b6441de28a272989bb06dddfcc62e0ce41328837dfa7420912b919c"
+  },
+  {
+   "file": "collation-worker-45-49.json",
+   "sha256": "e6da4b31ab0e6f917f4aae55fab545560f02147e9fbcc32200211847e797d9b6"
+  },
+  {
+   "file": "collation-worker-50-53.json",
+   "sha256": "5a9e3df56d5c96c60f030b45c8368e0708af209363259489c570ea299e5da233"
+  }
+ ],
+ "method": {
+  "mechanical": "全部回件段號、錄文指紋、證據圖路徑與有填寫的圖片雜湊、原錄文引句：未發現不符。",
+  "visual": "只逐條對讀 checkedOnImage 所列差異。沒有任何一段由本次複核從段首到段末通讀，故經、注、疏齊全與跨頁漏文、鄰爻混入均仍待核。",
+  "hint": "electronicWitnessHint 為文淵閣電子錄文的程式比對，只供排序，不是影像證據，不作判定。",
+  "secondEdition": "本次未另查第二版本。"
+ },
+ "forLead": [
+  "team-03-07、team-08-12 把於／于列為差異，其他組視為字形不計；請主責統一準則。",
+  "己／已／巳在此版筆形相近，電子錄文常與回件不同；請逐字放大定案。",
+  "team-23-24、team-25-27 與補件為本複核者原作，需另一人複審；23-24 的「四方→因方」依補件建議不套用。",
+  "guimei-unresolved-image-notes.json（第54卦）仍待核。"
+ ],
+ "summary": {
+  "records": 273,
+  "byResult": {
+   "待核（僅通過機械檢查，原頁未複讀）": 189,
+   "部分差異已對圖相符；其餘待核": 10,
+   "所提差異已對圖相符；全段起訖及漏文未複讀": 4,
+   "待核": 2,
+   "主責已核定，本次未重審": 31,
+   "本人原校，非獨立複審；須另派複審": 35,
+   "退補": 2
+  },
+  "imageCheckedItems": 30,
+  "uncheckedItems": 264,
+  "unverifiedPassagesWithoutReturn": 94
+ },
+ "passagesWithoutReturn": [
+  "1-2",
+  "1-3",
+  "1-4",
+  "1-5",
+  "1-6",
+  "28-0",
+  "28-1",
+  "28-2",
+  "28-3",
+  "28-4",
+  "28-5",
+  "28-6",
+  "29-0",
+  "29-1",
+  "29-2",
+  "29-3",
+  "29-4",
+  "29-5",
+  "29-6",
+  "30-0",
+  "31-0",
+  "31-1",
+  "31-2",
+  "31-3",
+  "31-4",
+  "31-5",
+  "31-6",
+  "32-0",
+  "32-1",
+  "32-2",
+  "32-3",
+  "32-4",
+  "32-5",
+  "32-6",
+  "33-0",
+  "33-1",
+  "33-2",
+  "33-3",
+  "33-4",
+  "33-5",
+  "33-6",
+  "34-0",
+  "34-1",
+  "34-2",
+  "34-3",
+  "34-4",
+  "34-5",
+  "34-6",
+  "35-0",
+  "35-1",
+  "35-2",
+  "35-3",
+  "35-4",
+  "35-5",
+  "35-6",
+  "36-0",
+  "36-1",
+  "36-2",
+  "36-3",
+  "36-4",
+  "36-5",
+  "36-6",
+  "37-0",
+  "37-1",
+  "37-2",
+  "37-3",
+  "37-4",
+  "37-5",
+  "37-6",
+  "38-0",
+  "38-1",
+  "38-2",
+  "38-3",
+  "38-4",
+  "38-5",
+  "38-6",
+  "39-0",
+  "39-1",
+  "39-2",
+  "39-3",
+  "39-4",
+  "39-5",
+  "39-6",
+  "54-0",
+  "54-1",
+  "54-3",
+  "55-0",
+  "56-0",
+  "57-0",
+  "57-2",
+  "59-4",
+  "60-2",
+  "62-2",
+  "63-6"
+ ],
+ "records": [
+  {
+   "id": "3-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    64,
+    65,
+    66
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=64",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=65",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=66"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 66,
+     "transcription": "而不得安居於事",
+     "proposed": "而不得安居于事",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "3-1",
+   "label": "初九",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    66
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=66"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 66,
+     "transcription": "言巳止為前進有難",
+     "proposed": "言已止為前進有難",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "3-2",
+   "label": "六二",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    66,
+    67
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=66",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=67"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 67,
+     "transcription": "言二非有初九與巳作寇害",
+     "proposed": "言二非有初九與己作寇害",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 67,
+     "transcription": "即初不害巳也",
+     "proposed": "即初不害己也",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 67,
+     "transcription": "巳前有難",
+     "proposed": "已前有難",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 67,
+     "transcription": "經夕之後",
+     "proposed": "經久之後",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 67,
+     "transcription": "非唯男女而巳",
+     "proposed": "非唯男女而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 67,
+     "transcription": "義皆仿於此",
+     "proposed": "義皆倣於此",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "3-3",
+   "label": "六三",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    67,
+    68
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=67",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=68"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 67,
+     "transcription": "不妨已路",
+     "proposed": "不妨己路",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 67,
+     "transcription": "當有虞官助已",
+     "proposed": "當有虞官助己",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 67,
+     "transcription": "不自揆度彼五之情納已以否",
+     "proposed": "不自揆度彼五之情納己以否",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 68,
+     "transcription": "三雖比四，四不害已",
+     "proposed": "三雖比四，四不害己",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 68,
+     "transcription": "揆度五之情意納已以否",
+     "proposed": "揆度五之情意納己以否",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 68,
+     "transcription": "是巳成之事，事巳顯者",
+     "proposed": "是已成之事，事已顯者",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "「是已成之事，事已顯者」高倍下開口較大，形亦近己；本組按已提出，需整合者以同頁其他已/己對照定字。"
+   ]
+  },
+  {
+   "id": "3-4",
+   "label": "六四",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    68
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=68"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 68,
+     "transcription": "不害巳志者也",
+     "proposed": "不害己志者也",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 68,
+     "transcription": "慮二妨巳路",
+     "proposed": "慮二妨己路",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 68,
+     "transcription": "知初納巳",
+     "proposed": "知初納己",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 68,
+     "transcription": "知二不害巳志",
+     "proposed": "知二不害己志",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "3-5",
+   "label": "九五",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    68
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=68"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 68,
+     "transcription": "在於同好",
+     "proposed": "在于同好",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "3-6",
+   "label": "上六",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    68,
+    69
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=68",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=69"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "4-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    69,
+    70
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=69",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=70"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 69,
+     "transcription": "唯原亨通",
+     "proposed": "唯願亨通",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 69,
+     "transcription": "意原亨通",
+     "proposed": "意願亨通",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "4-1",
+   "label": "初六",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    70
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=70"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 70,
+     "transcription": "故利用刑戮於人",
+     "proposed": "故利用刑戮于人",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 70,
+     "transcription": "鞭撲不可不施於家",
+     "proposed": "鞭扑不可不施於家",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "4-2",
+   "label": "九二",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    70,
+    71
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=70",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=71"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 71,
+     "transcription": "婦者，配巳而成德者也",
+     "proposed": "婦者，配己而成德者也",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "錄文注疏「○注「親而得中」。○正義曰：「親而得中」者」，影像此處讀作「○注親而得中○王氏曰親而得中者」，王字清楚、氏字可辨；與本書通例「正義曰」不同，不按通例改，也不直接改錄文，請以他本核對。"
+   ]
+  },
+  {
+   "id": "4-3",
+   "label": "六三",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    71
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=71"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "4-4",
+   "label": "六四",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    71,
+    72
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=71",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=72"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 71,
+     "transcription": "故曰困於蒙昧而有鄙吝",
+     "proposed": "故曰困于蒙昧而有鄙吝",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "4-5",
+   "label": "六五",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    72
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=72"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 72,
+     "transcription": "不勞巳之聰明",
+     "proposed": "不勞己之聰明",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "4-6",
+   "label": "上九",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    72
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=72"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 72,
+     "transcription": "童蒙原發而已能擊去之",
+     "proposed": "童蒙願發而己能擊去之",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 72,
+     "transcription": "為之捍禦，則物咸附之。若欲",
+     "proposed": "為之扞禦，則物咸附之。若欲",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 72,
+     "transcription": "為之捍禦，則物咸附之，故",
+     "proposed": "為之扞禦，則物咸附之，故",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "5-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    89,
+    90
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=89",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=90"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 90,
+     "transcription": "雨是巳下之物",
+     "proposed": "雨是已下之物",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "5-1",
+   "label": "初九",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    90
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=90"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 90,
+     "transcription": "《象》曰：「需於郊」",
+     "proposed": "《象》曰：「需于郊」",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "5-2",
+   "label": "九二",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    90
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=90"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "5-3",
+   "label": "九三",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    90,
+    91
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=90",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=91"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 90,
+     "transcription": "九三：需於泥",
+     "proposed": "九三：需于泥",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 90,
+     "transcription": "難必害已",
+     "proposed": "難必害己",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "《象》曰：「需於泥」",
+     "proposed": "《象》曰：「需于泥」",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "釋「需於泥」之義",
+     "proposed": "釋「需于泥」之義",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "已若敬慎",
+     "proposed": "己若敬慎",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "5-4",
+   "label": "六四",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    91
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=91"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 91,
+     "transcription": "六四：需於血",
+     "proposed": "六四：需于血",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "故曰「需於血，出自穴」也",
+     "proposed": "故曰「需于血，出自穴」也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "「六四需於血出自穴」",
+     "proposed": "「六四需于血出自穴」",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "「需於血」者，謂陰陽",
+     "proposed": "「需于血」者，謂陰陽",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "言待時於血",
+     "proposed": "言待時于血",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "故《象》云「需於血，順以聽命」也",
+     "proposed": "故《象》云「需于血，順以聽命」也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "《象》曰：「需於血」",
+     "proposed": "《象》曰：「需于血」",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "5-5",
+   "label": "九五",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    91
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=91"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "5-6",
+   "label": "上六",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    91,
+    92
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=91",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=92"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 91,
+     "transcription": "上六：入於穴",
+     "proposed": "上六：入于穴",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 91,
+     "transcription": "與三為應，三來之已，乃為己援",
+     "proposed": "與三為應，三來之己，乃為己援",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 92,
+     "transcription": "「上六入於穴」者",
+     "proposed": "「上六入于穴」者",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 92,
+     "transcription": "乃「入於穴」而居也",
+     "proposed": "乃「入于穴」而居也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 92,
+     "transcription": "但畏於險難",
+     "proposed": "但畏于險難",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 92,
+     "transcription": "言已雖不當位",
+     "proposed": "言己雖不當位",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "正義「上六與三相應，三來之已，不為禍害」：影像在92頁首欄末字，高倍見上橫與中橫間左側近乎封口，形介於巳/已/己之間，無法定字，錄文維持已，列未解。"
+   ]
+  },
+  {
+   "id": "6-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    92,
+    93,
+    94
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=92",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=93",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=94"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 92,
+     "transcription": "不利涉大川」，入於淵也",
+     "proposed": "不利涉大川」，入于淵也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 93,
+     "transcription": "至「入於淵也」",
+     "proposed": "至「入于淵也」",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 93,
+     "transcription": "「不利涉大川，入於淵」者",
+     "proposed": "「不利涉大川，入于淵」者",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 93,
+     "transcription": "若以訟事往涉於川，即必墜於深淵而陷於難也",
+     "proposed": "若以訟事往涉于川，即必墜于深淵而陷于難也",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 93,
+     "transcription": "他皆仿此",
+     "proposed": "他皆倣此",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "6-1",
+   "label": "初六",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    94
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=94"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "6-2",
+   "label": "九二",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    94,
+    95
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=94",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=95"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "6-3",
+   "label": "六三",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    95
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=95"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "6-4",
+   "label": "九四",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    95,
+    96
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=95",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=96"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 95,
+     "transcription": "「為仁猶已」",
+     "proposed": "「為仁猶己」",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "6-5",
+   "label": "九五",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    96
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=96"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "6-6",
+   "label": "上九",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    96,
+    97
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=96",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=97"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 97,
+     "transcription": "注云：「盤，大帶也。」",
+     "proposed": "注云：「鞶，大帶也。」",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "7-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    97,
+    98
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=97",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=98"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 97,
+     "transcription": "若不得丈人監臨之，無不畏懼",
+     "proposed": "若不得丈人監臨之，眾不畏懼",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "7-1",
+   "label": "初六",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    98
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=98"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "7-2",
+   "label": "九二",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    98,
+    99
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=98",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=99"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "7-3",
+   "label": "六三",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    99
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=99"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "正義「乘二之剛，已又以陰居陽」：1.45倍影像形近己，未以高倍裁切確認，列未解。"
+   ]
+  },
+  {
+   "id": "7-4",
+   "label": "六四",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    99
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=99"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "7-5",
+   "label": "六五",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    99,
+    100
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=99",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=100"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 100,
+     "transcription": "已不直則有咎",
+     "proposed": "己不直則有咎",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 100,
+     "transcription": "以已是柔",
+     "proposed": "以己是柔",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 100,
+     "transcription": "已又是陰",
+     "proposed": "己又是陰",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "7-6",
+   "label": "上六",
+   "sourceReport": "collation-team-03-07.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    100
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=100"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "8-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    100,
+    101
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=100",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=101"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 100,
+     "transcription": "得具吉",
+     "proposed": "得其吉",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 100,
+     "transcription": "人皆親已",
+     "proposed": "人皆親己",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 101,
+     "transcription": "涉於明黨",
+     "proposed": "涉於朋黨",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 101,
+     "transcription": "無內咎也",
+     "proposed": "無凶咎也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 101,
+     "transcription": "成，已獨在後",
+     "proposed": "成，己獨在後",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "8-1",
+   "label": "初六",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    101,
+    102
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=101",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=102"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "8-2",
+   "label": "六二",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    102
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=102"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 102,
+     "transcription": "而系應",
+     "proposed": "而繫應",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 102,
+     "transcription": "得位，系應",
+     "proposed": "得位，係應",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "8-3",
+   "label": "六三",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    102
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=102"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 102,
+     "transcription": "為五貞，近",
+     "proposed": "為五應，近",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 102,
+     "transcription": "皆非巳親",
+     "proposed": "皆非己親",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "8-4",
+   "label": "六四",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    102,
+    103
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=102",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=103"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "8-5",
+   "label": "九五",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    103,
+    104
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=103",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=104"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 104,
+     "transcription": "位正中」者",
+     "proposed": "位在中」者",
+     "pageReading": "位在中者",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 103,
+     "transcription": "趣已則舍之",
+     "proposed": "趣己則舍之",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 103,
+     "transcription": "背已而走",
+     "proposed": "背己而走",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 103,
+     "transcription": "不能普遍",
+     "proposed": "不能普偏",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 103,
+     "transcription": "向已者",
+     "proposed": "向己者",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 103,
+     "transcription": "背已者",
+     "proposed": "背己者",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 103,
+     "transcription": "至於「邑人不誡",
+     "proposed": "至于「邑人不誡",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "8-6",
+   "label": "上六",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    104
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=104"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    {
+     "page": 104,
+     "text": "注「親道已成」之「已」：影像字形近「己」，無法確定，錄文不改"
+    }
+   ]
+  },
+  {
+   "id": "9-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    104,
+    105,
+    106
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=104",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=105",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=106"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 105,
+     "transcription": "周遍",
+     "proposed": "周偏",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 105,
+     "transcription": "必雲在西郊",
+     "proposed": "必云在西郊",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 106,
+     "transcription": "施末得行",
+     "proposed": "施未得行",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "9-1",
+   "label": "初九",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    106
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=106"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 106,
+     "transcription": "為已應",
+     "proposed": "為己應",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 106,
+     "transcription": "不距已者",
+     "proposed": "不距己者",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 106,
+     "transcription": "自用已道",
+     "proposed": "自用己道",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 106,
+     "transcription": "於已無咎",
+     "proposed": "於己無咎",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "9-2",
+   "label": "九二",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    106
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=106"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 106,
+     "transcription": "非固已者",
+     "proposed": "非固己者",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 106,
+     "transcription": "於已，可自",
+     "proposed": "於己，可自",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 106,
+     "transcription": "亦於已不自",
+     "proposed": "亦於己不自",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "9-3",
+   "label": "九三",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    106
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=106"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 106,
+     "transcription": "也。已為陽極",
+     "proposed": "也。己為陽極",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 106,
+     "transcription": "此假像以喻",
+     "proposed": "此假象以喻",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "9-4",
+   "label": "六四",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    107
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=107"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 107,
+     "transcription": "進，而已隔之",
+     "proposed": "進，而己隔之",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 107,
+     "transcription": "進，而已固之",
+     "proposed": "進，而己固之",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "9-5",
+   "label": "九五",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    107
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=107"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 107,
+     "transcription": "牽已攣",
+     "proposed": "牽己攣",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 107,
+     "transcription": "而來，已又",
+     "proposed": "而來，己又",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "9-6",
+   "label": "上九",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    107,
+    108,
+    109
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=107",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=108",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=109"
+   ],
+   "result": "所提差異已對圖相符；全段起訖及漏文未複讀",
+   "checkedOnImage": [
+    {
+     "page": 108,
+     "transcription": "能畜者也」者。已處",
+     "proposed": "能畜者也」又。已處",
+     "pageReading": "能畜者也。又已處小畜盛極",
+     "verdict": "相符"
+    },
+    {
+     "page": 108,
+     "transcription": "至於上九，道乃大行",
+     "proposed": "至于上九，道乃大行",
+     "pageReading": "至于上九道乃大行",
+     "verdict": "相符"
+    },
+    {
+     "page": 108,
+     "transcription": "盛在於四五，",
+     "proposed": "盛在于四五，",
+     "pageReading": "盛在于四五",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "10-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    109
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=109"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 109,
+     "transcription": "應於剛，故得吉也",
+     "proposed": "應於剛，无得吉也",
+     "pageReading": "以說應於剛无得吉也（疑為版刻異文，保留兩讀）",
+     "verdict": "相符"
+    },
+    {
+     "page": 109,
+     "transcription": "不咥害於人",
+     "proposed": "不咥害于人",
+     "pageReading": "不咥害于人",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 109,
+     "transcription": "咥齧於人",
+     "proposed": "咥齧于人",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 109,
+     "transcription": "德養之美",
+     "proposed": "德義之美",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "10-1",
+   "label": "初九",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    109,
+    110
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=109",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=110"
+   ],
+   "result": "所提差異已對圖相符；全段起訖及漏文未複讀",
+   "checkedOnImage": [
+    {
+     "page": 110,
+     "transcription": "獨行原也",
+     "proposed": "獨行願也",
+     "pageReading": "獨行願也",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "10-2",
+   "label": "九二",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    110
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=110"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    {
+     "page": 110,
+     "text": "疏「謙退已能」之「已」：影像模糊，己/已難辨，錄文不改"
+    }
+   ]
+  },
+  {
+   "id": "10-3",
+   "label": "六三",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    110,
+    111
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=110",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=111"
+   ],
+   "result": "待核",
+   "checkedOnImage": [
+    {
+     "page": 110,
+     "transcription": "陵武於人，「為於大君」",
+     "proposed": "陵武於人，「為于大君」",
+     "pageReading": "為于大君",
+     "verdict": "相符"
+    },
+    {
+     "page": 110,
+     "transcription": "志存於五",
+     "proposed": "志存于五",
+     "pageReading": "志存于五",
+     "verdict": "相符"
+    },
+    {
+     "page": 110,
+     "transcription": "履虎尾，咥齧於人",
+     "proposed": "履虎尾，至齧於人",
+     "pageReading": "字形作「至」，未見口旁；可能版面缺筆，請以第二版本定字",
+     "verdict": "待核"
+    }
+   ],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "10-4",
+   "label": "九四",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    111
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=111"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "10-5",
+   "label": "九五",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    111
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=111"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "10-6",
+   "label": "上九",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    111
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=111"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 111,
+     "transcription": "生乎無所履",
+     "proposed": "生乎所履",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "11-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    111,
+    112
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=111",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=112"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 112,
+     "transcription": "楊州",
+     "proposed": "揚州",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "11-1",
+   "label": "初九",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    112,
+    113
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=112",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=113"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 113,
+     "transcription": "下，應於乾，己去",
+     "proposed": "下，應於乾，已去",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 113,
+     "transcription": "在於外，己行",
+     "proposed": "在於外，已行",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "11-2",
+   "label": "九二",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    113
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=113"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 113,
+     "transcription": "得尚於中行。〈",
+     "proposed": "得尚于中行。〈",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 113,
+     "transcription": "可以「得尚於中行」",
+     "proposed": "可以「得尚于中行」",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 113,
+     "transcription": "「包荒」，「得尚於中行」",
+     "proposed": "「包荒」，「得尚于中行」",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 113,
+     "transcription": "馮陵於河",
+     "proposed": "馮陵于河",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "11-3",
+   "label": "九三",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    113,
+    114
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=113",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=114"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 113,
+     "transcription": "孚，於食",
+     "proposed": "孚，于食",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 113,
+     "transcription": "至「於食有福",
+     "proposed": "至「于食有福",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 113,
+     "transcription": "艱貞無咎」者，已居",
+     "proposed": "艱貞無咎」者，己居",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 114,
+     "transcription": "自今巳後",
+     "proposed": "自今已後",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "11-4",
+   "label": "六四",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    114
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=114"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 114,
+     "transcription": "莫不與已同",
+     "proposed": "莫不與己同",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    {
+     "page": 114,
+     "text": "疏「以從已也」之「已」：影像字形己/已難辨，錄文不改"
+    }
+   ]
+  },
+  {
+   "id": "11-5",
+   "label": "六五",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    114,
+    115
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=114",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=115"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 114,
+     "transcription": "行原以祉",
+     "proposed": "行願以祉",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "11-6",
+   "label": "上六",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    115
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=115"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 115,
+     "transcription": "城復於隍",
+     "proposed": "城復于隍",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 115,
+     "transcription": "否道己成",
+     "proposed": "否道已成",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 115,
+     "transcription": "自已之邑",
+     "proposed": "自己之邑",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "12-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    115,
+    116
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=115",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=116"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    {
+     "page": 115,
+     "text": "「彖曰」之「彖」：影像2倍放大字形近「象」，與本版第100頁比卦「彖」字形不同；可能為本版刻印/字形問題，未據文意判定，錄文不改"
+    }
+   ]
+  },
+  {
+   "id": "12-1",
+   "label": "初六",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    116
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=116"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "12-2",
+   "label": "六二",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    116
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=116"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "12-3",
+   "label": "六三",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    116
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=116"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 116,
+     "transcription": "羞辱己",
+     "proposed": "羞辱已",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    {
+     "page": 116,
+     "text": "注「而位不當」之「位」：影像字形近「但」，解析度不足，錄文不改"
+    }
+   ]
+  },
+  {
+   "id": "12-4",
+   "label": "九四",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    116,
+    117
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=116",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=117"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 117,
+     "transcription": "處於窮下",
+     "proposed": "處于窮下",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "12-5",
+   "label": "九五",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    117
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=117"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 117,
+     "transcription": "系",
+     "proposed": "繫",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 117,
+     "transcription": "已居尊位",
+     "proposed": "己居尊位",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    {
+     "page": 117,
+     "text": "疏「必云苞桑者取會韻之義」之「者」：影像殘損，略似「吉」，傾向判讀為「者」，未列差異"
+    }
+   ]
+  },
+  {
+   "id": "12-6",
+   "label": "上九",
+   "sourceReport": "collation-team-08-12.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    117
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=117"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 117,
+     "transcription": "否道巳傾",
+     "proposed": "否道已傾",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 117,
+     "transcription": "否道巳終",
+     "proposed": "否道已終",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "13-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    118,
+    119
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=118",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=119"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "p118：p118第7行左小字：錄文「同人於野亨今此同人於野亨之上別云同人曰者」處，影像只見「亨」下兩字（似「爲」「主」，旁各有小圈）後接「別云同人曰者」，錄文「今此同人於野亨之上」九字在影像中未見；放大後仍無法確認是印刷闕損、補刻或異文，未猜字，需他本覆核。"
+   ]
+  },
+  {
+   "id": "13-1",
+   "label": "初九",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    119
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=119"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "13-2",
+   "label": "六二",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    119
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=119"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "13-3",
+   "label": "九三",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    119
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=119"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 119,
+     "transcription": "貧於所比",
+     "proposed": "貪於所比",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p119：p119第13行象傳疏「以其當□九五之剛」：影像該位印方框狀字形（似「口」，上有小圈），與錄文「□」位置相合；原字不明，未補字。"
+   ]
+  },
+  {
+   "id": "13-4",
+   "label": "九四",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    120
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=120"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 120,
+     "transcription": "違義傷理，無所不與，故雖乘墉",
+     "proposed": "違義傷理，衆所不與，故雖乘墉",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 120,
+     "transcription": "違義傷理，無所不與，雖復乘墉",
+     "proposed": "違義傷理，衆所不與，雖復乘墉",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p120：王注「尢而效之」：p120第2行左小字放大後字形為尢／尤之間，右上點畫不清，不能確認是否為「尤」；未改，待高解析或他本覆核。"
+   ]
+  },
+  {
+   "id": "13-5",
+   "label": "九五",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    120
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=120"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 120,
+     "transcription": "執剛用直，無所未從",
+     "proposed": "執剛用直，衆所未從",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 120,
+     "transcription": "用其剛直，無所未從",
+     "proposed": "用其剛直，衆所未從",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 120,
+     "transcription": "乃能相遇也",
+     "proposed": "力能相遇也",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p120：王注引「彖曰柔得位得中而應乎乾」：p120第7行右小字首字影像形近「象」，錄文「彖」；小字解析度不足以斷定，未改。另「力能相遇」旁小圈含義未明。"
+   ]
+  },
+  {
+   "id": "13-6",
+   "label": "上九",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    120,
+    121
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=120",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=121"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 121,
+     "transcription": "不曰人亡弓，人得之",
+     "proposed": "不曰人亡之，人得之",
+     "pageReading": "不曰人亡之人得之",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 121,
+     "transcription": "若已為郊境之人",
+     "proposed": "若己為郊境之人",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p121：p121兩處「它災」影像字形同作上點下乇之形（注及正義各一），與錄文「它」位置相合；按同版字形未改。另「人亡之人得之」旁小圈含義未明，待他本覆核。"
+   ]
+  },
+  {
+   "id": "14-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    121,
+    122
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=121",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=122"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 121,
+     "transcription": "柔處尊位，陽並應",
+     "proposed": "柔處尊位，羣陽並應",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "14-1",
+   "label": "初九",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    122
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=122"
+   ],
+   "result": "所提差異已對圖相符；全段起訖及漏文未複讀",
+   "checkedOnImage": [
+    {
+     "page": 122,
+     "transcription": "是溢也，故云「不能履中",
+     "proposed": "是溢也，注云「不能履中",
+     "pageReading": "故注云不能履中",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "14-2",
+   "label": "九二",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    122
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=122"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "14-3",
+   "label": "九三",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    123
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=123"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "14-4",
+   "label": "九四",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    123
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=123"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 123,
+     "transcription": "非取其旁，言不用三也",
+     "proposed": "非取其旁九四，言不用三也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 123,
+     "transcription": "能棄三歸五，得「無咎」也",
+     "proposed": "能棄三歸五，故得「無咎」也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p123：「旁九四」處影像兩字旁加小圈，可能是原刻校記標示；字本身清楚，但是否應納入正文由整合者決定。"
+   ]
+  },
+  {
+   "id": "14-5",
+   "label": "六五",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    123,
+    124
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=123",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=124"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 123,
+     "transcription": "由巳誠信",
+     "proposed": "由己誠信",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 124,
+     "transcription": "以已不私於物",
+     "proposed": "以己不私於物",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "14-6",
+   "label": "上九",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    124
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=124"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 124,
+     "transcription": "乘剛，而巳獨乘柔",
+     "proposed": "乘剛，而己獨乘柔",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 124,
+     "transcription": "五為信德，而巳履焉，履信之謂也",
+     "proposed": "五為信德，而己履焉，履信之謂也",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 124,
+     "transcription": "從天巳下",
+     "proposed": "從天已下",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 124,
+     "transcription": "五為信德，而巳履焉，履信之謂」，是一也",
+     "proposed": "五為信德，而己履焉，履信之謂」，是一也",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "15-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    124,
+    125,
+    126
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=124",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=125",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=126"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 125,
+     "transcription": "從此巳下，廣說",
+     "proposed": "從此已下，廣說",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 125,
+     "transcription": "丘陵川穀之屬",
+     "proposed": "丘陵川谷之屬",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "15-1",
+   "label": "初六",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    126
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=126"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 126,
+     "transcription": "假像言也",
+     "proposed": "假象言也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "15-2",
+   "label": "六二",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    126
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=126"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "15-3",
+   "label": "九三",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    126
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=126"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "15-4",
+   "label": "六四",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    126,
+    127
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=126",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=127"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "15-5",
+   "label": "六五",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    127
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=127"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "15-6",
+   "label": "上六",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    127
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=127"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 127,
+     "transcription": "故有名而巳，志功未得也",
+     "proposed": "故有名而已，志功未得也",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 127,
+     "transcription": "可以邑一國而巳",
+     "proposed": "可以邑一國而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 127,
+     "transcription": "外旁國邑而巳，不能立功",
+     "proposed": "外旁國邑而已，不能立功",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "16-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    127,
+    128,
+    129,
+    130
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=127",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=128",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=129",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=130"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 128,
+     "transcription": "自此巳上，釋豫卦之理也",
+     "proposed": "自此已上，釋豫卦之理也",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 129,
+     "transcription": "其卦名之事，事巳行了",
+     "proposed": "其卦名之事，事已行了",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 129,
+     "transcription": "故《解》、《革》及《頤》事巳行了",
+     "proposed": "故《解》、《革》及《頤》事已行了",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "16-1",
+   "label": "初六",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    130
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=130"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "16-2",
+   "label": "六二",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    130
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=130"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "16-3",
+   "label": "六三",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    130
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=130"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "16-4",
+   "label": "九四",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    130,
+    131
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=130",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=131"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "16-5",
+   "label": "六五",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    131
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=131"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 131,
+     "transcription": "專權執制，非巳所乘",
+     "proposed": "專權執制，非己所乘",
+     "pageReading": "注、疏兩處皆作非己所乘",
+     "verdict": "相符"
+    },
+    {
+     "page": 131,
+     "transcription": "故不敢與四爭權",
+     "proposed": "故不敢與四專權",
+     "pageReading": "故不敢與四專權",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 131,
+     "transcription": "未可得亡，是以必常",
+     "proposed": "未可得亡滅之，是以必常",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 131,
+     "transcription": "貞疾，恒不死」而巳",
+     "proposed": "貞疾，恒不死」而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 131,
+     "transcription": "專權執制，非已所乘",
+     "proposed": "專權執制，非己所乘",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 131,
+     "transcription": "恒得不死而巳",
+     "proposed": "恒得不死而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p131：p131第2行王注「制」「非」二字旁有小圈，含義未明；不影響字形判讀。"
+   ]
+  },
+  {
+   "id": "16-6",
+   "label": "上六",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    131
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=131"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 131,
+     "transcription": "過豫不巳",
+     "proposed": "過豫不已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 131,
+     "transcription": "不能休巳",
+     "proposed": "不能休已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "17-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    147,
+    148
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=147",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=148"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 147,
+     "transcription": "其《革卦》「巳日乃孚有四德",
+     "proposed": "其《革卦》「已日乃孚有四德",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 147,
+     "transcription": "若不「巳日乃孚",
+     "proposed": "若不「已日乃孚",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 147,
+     "transcription": "方得在后始致四德",
+     "proposed": "方得在後始致四德",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 147,
+     "transcription": "行之不巳，久必致",
+     "proposed": "行之不已，久必致",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 147,
+     "transcription": "三德巳下",
+     "proposed": "三德已下",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 148,
+     "transcription": "君子以鄉晦入宴息。",
+     "proposed": "君子以嚮晦入宴息。",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 148,
+     "transcription": "故君子「向晦入宴息」也",
+     "proposed": "故君子「嚮晦入宴息」也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 148,
+     "transcription": "君子以鄉晦入宴息」者",
+     "proposed": "君子以嚮晦入宴息」者",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 148,
+     "transcription": "既夕之后，入于宴寢",
+     "proposed": "既夕之後，入于宴寢",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p147：p147左下有藏書印朱文印跡壓字：第6行左「與」（與前五卦）、第7行右「臨」（乾坤屯臨）、第8行右「必」「此」（久必致此）及第9行大字「義大矣」筆畫被印覆蓋；殘筆與錄文不衝突，但無法逐筆確認，暫列待查，需另本（如阮刻本）覆核。",
+    "p147：錄文「以茍相從」之「茍」（U+8314）與影像「苟」在此解析度下艸頭／䒑頭無法分辨，未列為差異，待覆核。"
+   ]
+  },
+  {
+   "id": "17-1",
+   "label": "初九",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    148
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=148"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "17-2",
+   "label": "六二",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    148,
+    149
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=148",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=149"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 149,
+     "transcription": "五處已上",
+     "proposed": "五處己上",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 149,
+     "transcription": "初處已下",
+     "proposed": "初處己下",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "17-3",
+   "label": "六三",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    149
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=149"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 149,
+     "transcription": "正義曰：「四俱無應」者",
+     "proposed": "正義曰：「四居無應」者",
+     "pageReading": "正義曰四居无應者",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 149,
+     "transcription": "二巳據初",
+     "proposed": "二已據初",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 149,
+     "transcription": "亦欲于巳隨之",
+     "proposed": "亦欲于己隨之",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 149,
+     "transcription": "四處已上",
+     "proposed": "四處己上",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p149：p149第8行正義「四居无應者」之「居」旁有小圈，疑為刻本誤字之校記標示；錄文作「俱」合文義，是否改從影像待整合者覆核。",
+    "p149：p149第7行左小字正義「四亦更无他應己往隨於四」之「己」，影像左豎上連近「已」形；錄文作「己」合文義，未列差異，待覆核。"
+   ]
+  },
+  {
+   "id": "17-4",
+   "label": "九四",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    149,
+    150
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=149",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=150"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 149,
+     "transcription": "能乾其事",
+     "proposed": "能幹其事",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "p149：p149第10行王注「三求係己不距」之「己」，影像左豎上連近「已」形（同頁正義作「己」）；錄文作「己」合文義，未列差異，待覆核。"
+   ]
+  },
+  {
+   "id": "17-5",
+   "label": "九五",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    150
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=150"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "17-6",
+   "label": "上六",
+   "sourceReport": "collation-team-13-17.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    150
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=150"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 150,
+     "transcription": "故王用通于西山",
+     "proposed": "故王用通于西山也",
+     "pageReading": "故王用通于西山也",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 150,
+     "transcription": "隨道巳成，而特不從，故「拘",
+     "proposed": "隨道已成，而特不從，故「拘",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 150,
+     "transcription": "隨道巳成而特不從，故須",
+     "proposed": "隨道已成而特不從，故須",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "18-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    150,
+    151
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=150",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=151"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 151,
+     "transcription": "物巳說隨",
+     "proposed": "物已說隨",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 151,
+     "transcription": "告之巳終",
+     "proposed": "告之已終",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 151,
+     "transcription": "殷勤不巳",
+     "proposed": "殷勤不已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 151,
+     "transcription": "散佈潤澤",
+     "proposed": "散布潤澤",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "151頁印本作「而後乃專誅謂兼通責讓之罪，非尊謂誅殺也」（「專」「非」旁有圈記），錄文作「而後乃誅，誅謂…非專謂誅殺也」。印本疑有排印錯置；未提改字，待他本覆核。見 detail-a。"
+   ]
+  },
+  {
+   "id": "18-1",
+   "label": "初六",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    152
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=152"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 152,
+     "transcription": "意承考而巳",
+     "proposed": "意承考而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "18-2",
+   "label": "九二",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    152,
+    153
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=152",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=153"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 152,
+     "transcription": "宜屈已剛",
+     "proposed": "宜屈己剛",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "18-3",
+   "label": "九三",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    153
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=153"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "18-4",
+   "label": "六四",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    153
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=153"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "18-5",
+   "label": "六五",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    153
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=153"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "18-6",
+   "label": "上九",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    153
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=153"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 153,
+     "transcription": "不系累",
+     "proposed": "不係累",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "19-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    153,
+    154
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=153",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=154"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 153,
+     "transcription": "「至於八月」至「久也」",
+     "proposed": "「至於八月不久也」",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 154,
+     "transcription": "無窮巳也",
+     "proposed": "無窮已也",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "19-1",
+   "label": "初九",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    154
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=154"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "王注「而已應焉」與正義「己往與之相應」：此二字印本筆畫（已／己／巳）無法確辨，保留錄文。見 detail-c1、c2。"
+   ]
+  },
+  {
+   "id": "19-2",
+   "label": "九二",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    154
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=154"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 154,
+     "transcription": "又損已剛性",
+     "proposed": "又損己剛性",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "19-3",
+   "label": "六三",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    154,
+    155
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=154",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=155"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "19-4",
+   "label": "六四",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    155
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=155"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 155,
+     "transcription": "而巳應之",
+     "proposed": "而己應之",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "19-5",
+   "label": "六五",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    155
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=155"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "19-6",
+   "label": "上六",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    155
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=155"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "20-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    155,
+    156
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=155",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=156"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "20-1",
+   "label": "初六",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    156,
+    157
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=156",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=157"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 156,
+     "transcription": "處於觀時，而最遠朝美",
+     "proposed": "處於觀盥，而最遠德美",
+     "pageReading": "王注作處於觀盥而最遠德美；下方正義仍作觀時、朝，勿一併改",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 156,
+     "transcription": "巽順而巳",
+     "proposed": "巽順而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 157,
+     "transcription": "順從而巳",
+     "proposed": "順從而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 157,
+     "transcription": "才得無咎",
+     "proposed": "纔得無咎",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "20-2",
+   "label": "六二",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    157
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=157"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 157,
+     "transcription": "從順而巳",
+     "proposed": "從順而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 157,
+     "transcription": "闚觀而巳",
+     "proposed": "闚觀而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "20-3",
+   "label": "六三",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    157
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=157"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 157,
+     "transcription": "《系辭》",
+     "proposed": "《繫辭》",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 157,
+     "transcription": "未失道也。處進退之時",
+     "proposed": "未失道也。\n[疏]正義曰：處進退之時",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "20-4",
+   "label": "六四",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    157
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=157"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 157,
+     "transcription": "最近至尊，「觀國之光」者也",
+     "proposed": "最近至五，「觀國之光」者也",
+     "pageReading": "最近至五",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 157,
+     "transcription": "最近至尊，是「觀國之光」",
+     "proposed": "最近至五，是「觀國之光」",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "20-5",
+   "label": "九五",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    157,
+    158
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=157",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=158"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 157,
+     "transcription": "以察己道",
+     "proposed": "以察己之",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "20-6",
+   "label": "上九",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    158
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=158"
+   ],
+   "result": "所提差異已對圖相符；全段起訖及漏文未複讀",
+   "checkedOnImage": [
+    {
+     "page": 158,
+     "transcription": "觀其巳之道",
+     "proposed": "觀其己之道",
+     "pageReading": "觀其己之道",
+     "verdict": "相符"
+    },
+    {
+     "page": 158,
+     "transcription": "為眾所觀，不為平易",
+     "proposed": "為眾觀，不為平易",
+     "pageReading": "王注無所字",
+     "verdict": "相符"
+    },
+    {
+     "page": 158,
+     "transcription": "為無所觀",
+     "proposed": "為眾所觀",
+     "pageReading": "正義作眾所觀",
+     "verdict": "相符"
+    },
+    {
+     "page": 158,
+     "transcription": "故居子謹慎",
+     "proposed": "故君子謹慎",
+     "pageReading": "故君子謹慎",
+     "verdict": "相符"
+    },
+    {
+     "page": 158,
+     "transcription": "生猶勸出",
+     "proposed": "生猶動出",
+     "pageReading": "生猶動出",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "158頁印本作「故於卦主主總明之也」（兩「主」旁有圈記），錄文作「故於卦末，《注》總明之也」。可能掃描缺筆或印本訛字，未提改字。見 detail-g2。"
+   ]
+  },
+  {
+   "id": "21-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    158,
+    159
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=158",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=159"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 158,
+     "transcription": "若具義顯露",
+     "proposed": "若其義顯露",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 159,
+     "transcription": "併合",
+     "proposed": "並合",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 159,
+     "transcription": "是減下卦益上卦",
+     "proposed": "是滅下云益上卦",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "21-1",
+   "label": "初九",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    159,
+    160
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=159",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=160"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 159,
+     "transcription": "足懲而巳",
+     "proposed": "足懲而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 160,
+     "transcription": "薄刑之不巳",
+     "proposed": "薄刑之不已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 160,
+     "transcription": "巳沒其趾",
+     "proposed": "已沒其趾",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "21-2",
+   "label": "六二",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    160
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=160"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "21-3",
+   "label": "六三",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    160
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=160"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 160,
+     "transcription": "臘",
+     "proposed": "腊",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "21-4",
+   "label": "九四",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    160
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=160"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "21-5",
+   "label": "六五",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    160,
+    161
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=160",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=161"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 161,
+     "transcription": "巳雖不正",
+     "proposed": "己雖不正",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "21-6",
+   "label": "上九",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    161
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=161"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 161,
+     "transcription": "以至誥沒",
+     "proposed": "以至誅殺",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 161,
+     "transcription": "罪巳「及首」",
+     "proposed": "罪已「及首」",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "22-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    161,
+    162
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=161",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=162"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 162,
+     "transcription": "不為物首",
+     "proposed": "不為順首",
+     "pageReading": "不為順首",
+     "verdict": "相符"
+    },
+    {
+     "page": 162,
+     "transcription": "故「小利有攸往」者，釋「小利有攸往」義",
+     "proposed": "故「小利有攸往」，釋「小利有攸往」義",
+     "pageReading": "往字下無者字",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 162,
+     "transcription": "往居無立之地",
+     "proposed": "往居無位之地",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 162,
+     "transcription": "故以巳九二",
+     "proposed": "故以已九二",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 162,
+     "transcription": "故以巳上六",
+     "proposed": "故以已上六",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 162,
+     "transcription": "剛柔交錯，天文也。〈",
+     "proposed": "天文也。〈",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "22-1",
+   "label": "初九",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    162,
+    163
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=162",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=163"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "22-2",
+   "label": "六二",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    163
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=163"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "22-3",
+   "label": "九三",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    163
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=163"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "22-4",
+   "label": "六四",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    163
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=163"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 163,
+     "transcription": "三為已難，故已猶豫",
+     "proposed": "三為己難，故己猶豫",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 163,
+     "transcription": "九三為已寇害",
+     "proposed": "九三為己寇害",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 163,
+     "transcription": "尢",
+     "proposed": "尤",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "22-5",
+   "label": "六五",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    163,
+    164
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=163",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=164"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "164頁印本作「質素之所用不士費財物」，錄文作「質素之所，則不靡費財物」；印本圈記字，未提改字。見 detail-l。",
+    "164頁印本作「束帛不困聘上，則丘園之上乃落也」，錄文作「不用聘士」；印本圈記字，未提改字。見 detail-l。"
+   ]
+  },
+  {
+   "id": "22-6",
+   "label": "上九",
+   "sourceReport": "collation-team-18-22.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    164
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=164"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "23-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    164,
+    165
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=164",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=165"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 165,
+     "transcription": "無不見剝也",
+     "proposed": "牀不見剝也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "23-1",
+   "label": "初六",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    165
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=165"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "23-2",
+   "label": "六二",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    165,
+    166
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=165",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=166"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 166,
+     "transcription": "無足之上",
+     "proposed": "牀足之上",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "23-3",
+   "label": "六三",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    166
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=166"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "166頁王注印本字形似「主上下各有二陰，而二獨應於陽」，錄文作「三上下…而三獨應於陽」。依爻位應為「三」，疑印版或掃描筆畫缺損／訛誤；未提改字，待他本覆核。見 detail-c。"
+   ]
+  },
+  {
+   "id": "23-4",
+   "label": "六四",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    166
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=166"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "23-5",
+   "label": "六五",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    166
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=166"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "23-6",
+   "label": "上九",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    166,
+    167
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=166",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=167"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 167,
+     "transcription": "若君，剝徹民之廬舍",
+     "proposed": "若君子居處此位，養育其民，民所仰載也。「小人剝廬，終不可用」者，言小人處此位為君，剝徹民之廬舍",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "24-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    167,
+    168,
+    169
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=167",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=168",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=169"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 169,
+     "transcription": "寂然至於其內也",
+     "proposed": "寂然至无於其內也",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 168,
+     "transcription": "而地別體",
+     "proposed": "而无別體",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 169,
+     "transcription": "閉塞其關，使商旅",
+     "proposed": "閉塞其關也，商旅",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 169,
+     "transcription": "君後掩閉於事",
+     "proposed": "君后掩閉於事",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 169,
+     "transcription": "恐「方」是四方境域",
+     "proposed": "恐「方」是因方境域",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "「恐方是因方境域」：印本字形確為「因」，是否訛字待他本覆核（已列 differences）。"
+   ]
+  },
+  {
+   "id": "24-1",
+   "label": "初九",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    169
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=169"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 169,
+     "transcription": "其始庶幾乎",
+     "proposed": "其殆庶幾乎",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "24-2",
+   "label": "六二",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    169,
+    170
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=169",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=170"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "24-3",
+   "label": "六三",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    170
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=170"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 170,
+     "transcription": "巳失復遠矣",
+     "proposed": "已失復遠矣",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "24-4",
+   "label": "六四",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    170
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=170"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 170,
+     "transcription": "巳獨應初",
+     "proposed": "己獨應初",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "24-5",
+   "label": "六五",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    170
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=170"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "24-6",
+   "label": "上六",
+   "sourceReport": "collation-team-23-24.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    170,
+    171
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=170",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=171"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "25-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    171,
+    172
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=171",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=172"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "25-1",
+   "label": "初九",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    172
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=172"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "25-2",
+   "label": "六二",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    172
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=172"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 172,
+     "transcription": "獲",
+     "proposed": "穫",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "25-3",
+   "label": "六三",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    172,
+    173
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=172",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=173"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 173,
+     "transcription": "系",
+     "proposed": "繫",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 173,
+     "transcription": "不耕而獲",
+     "proposed": "不耕而穫",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "「六三／六二」：兩本皆作二，錄文作三，待整合者裁定。"
+   ]
+  },
+  {
+   "id": "25-4",
+   "label": "九四",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    173
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=173"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "25-5",
+   "label": "九五",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    173,
+    174
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=173",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=174"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "25-6",
+   "label": "上九",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    174
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=174"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "26-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    174,
+    175
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=174",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=175"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "26-1",
+   "label": "初九",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    175
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=175"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 175,
+     "transcription": "巳",
+     "proposed": "己",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 175,
+     "transcription": "已則利也",
+     "proposed": "己則利也",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "26-2",
+   "label": "九二",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    175,
+    176
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=175",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=176"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 176,
+     "transcription": "假像",
+     "proposed": "假象",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "26-3",
+   "label": "九三",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    176
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=176"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 176,
+     "transcription": "途徑",
+     "proposed": "塗徑",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "26-4",
+   "label": "六四",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    176
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=176"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "26-5",
+   "label": "六五",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    176,
+    177
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=176",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=177"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "26-6",
+   "label": "上九",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    177
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=177"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "27-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    177,
+    178
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=177",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=178"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "27-1",
+   "label": "初九",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    178
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=178"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 178,
+     "transcription": "賴已",
+     "proposed": "賴己",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "27-2",
+   "label": "六二",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    178,
+    179
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=178",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=179"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "27-3",
+   "label": "六三",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    179
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=179"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "27-4",
+   "label": "六四",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    179
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=179"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 179,
+     "transcription": "耽",
+     "proposed": "眈",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "27-5",
+   "label": "六五",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    179,
+    180
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=179",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=180"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "27-6",
+   "label": "上九",
+   "sourceReport": "collation-team-25-27.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    180
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=180"
+   ],
+   "result": "本人原校，非獨立複審；須另派複審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "40-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    235,
+    236
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=235",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=236"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 235,
+     "transcription": "百果草木皆甲圻",
+     "proposed": "百果草木皆甲坼",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 235,
+     "transcription": "無圻而不釋也",
+     "proposed": "無坼而不釋也",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "40-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    236
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=236"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "40-2",
+   "label": "九二",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    236
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=236"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 236,
+     "transcription": "得乎無理中之道",
+     "proposed": "得乎理中之道",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 236,
+     "transcription": "搜獲歡盡",
+     "proposed": "搜獲權盡",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "40-3",
+   "label": "六三",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    236,
+    237
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=236",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=237"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 236,
+     "transcription": "自已所致",
+     "proposed": "自己所致",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 236,
+     "transcription": "六三，矢正無應",
+     "proposed": "六三，失正無應",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 236,
+     "transcription": "非巳所有",
+     "proposed": "非己所有",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 237,
+     "transcription": "雖由已之招",
+     "proposed": "雖由己之招",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "40-4",
+   "label": "九四",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    237
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=237"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "40-5",
+   "label": "六五",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    237
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=237"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "40-6",
+   "label": "上六",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    237,
+    238
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=237",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=238"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 237,
+     "transcription": "故以譬於集",
+     "proposed": "故以譬於隼",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 237,
+     "transcription": "公宅臣之極",
+     "proposed": "公者臣之極",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "41-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    238,
+    239
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=238",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=239"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "41-1",
+   "label": "初九",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    239
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=239"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 239,
+     "transcription": "雖免乎無咎",
+     "proposed": "雖免乎咎",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 239,
+     "transcription": "巳事",
+     "proposed": "已事",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 239,
+     "transcription": "巳，竟也",
+     "proposed": "已，竟也",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "41-2",
+   "label": "九二",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    239,
+    240
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=239",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=240"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 239,
+     "transcription": "而復損已以益柔",
+     "proposed": "而復損己以益柔",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 240,
+     "transcription": "九二復損已以益六五",
+     "proposed": "九二復損己以益六五",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 240,
+     "transcription": "九二不損已而務益",
+     "proposed": "九二不損己而務益",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 239,
+     "transcription": "初九巳損",
+     "proposed": "初九已損",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "41-3",
+   "label": "六三",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    240
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=240"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 240,
+     "transcription": "六三巳上",
+     "proposed": "六三已上",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "41-4",
+   "label": "六四",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    240
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=240"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 240,
+     "transcription": "初九自損巳遄往，已以正道速納",
+     "proposed": "初九自損己遄往，己以正道速納",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "41-5",
+   "label": "六五",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    240,
+    241
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=240",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=241"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 241,
+     "transcription": "百穀歸之",
+     "proposed": "百谷歸之",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 241,
+     "transcription": "則眾才之用事矣",
+     "proposed": "則眾才之用盡矣",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 241,
+     "transcription": "自尊委人",
+     "proposed": "至尊委人",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "41-6",
+   "label": "上九",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    241
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=241"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "42-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    241,
+    242,
+    243
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=241",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=242",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=243"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 242,
+     "transcription": "〈損下益下。〉",
+     "proposed": "〈損下益上。〉",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "42-1",
+   "label": "初九",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    243
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=243"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "42-2",
+   "label": "六二",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    243
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=243"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "42-3",
+   "label": "六三",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    243,
+    244
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=243",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=244"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 244,
+     "transcription": "已自為之，物所不與",
+     "proposed": "己自為之，物所不與",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "42-4",
+   "label": "六四",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    244
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=244"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "42-5",
+   "label": "九五",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    244,
+    245
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=244",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=245"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "42-6",
+   "label": "上九",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    245
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=245"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "43-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    262,
+    263
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=262",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=263"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 262,
+     "transcription": "一柔為逆，無所同誅",
+     "proposed": "一柔為逆，眾所同誅",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 263,
+     "transcription": "法明斷嚴，不以慢",
+     "proposed": "法明斷嚴，不可以慢",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "43-1",
+   "label": "初九",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    263
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=263"
+   ],
+   "result": "退補",
+   "checkedOnImage": [
+    {
+     "page": 263,
+     "transcription": "孰知",
+     "proposed": "熟知",
+     "pageReading": "放大圖右旁丸之筆畫直落到底、下無四點，原頁作「孰知」，與原錄文同",
+     "verdict": "退補"
+    }
+   ],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "43-2",
+   "label": "九二",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    263,
+    264
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=263",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=264"
+   ],
+   "result": "部分差異已對圖相符；其餘待核",
+   "checkedOnImage": [
+    {
+     "page": 263,
+     "transcription": "能審已度",
+     "proposed": "能審己度",
+     "pageReading": "能審己度",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 263,
+     "transcription": "來害已",
+     "proposed": "來害己",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 263,
+     "transcription": "能番已度",
+     "proposed": "能審己度",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "43-3",
+   "label": "九三",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    264
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=264"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "43-4",
+   "label": "九四",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    264,
+    265
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=264",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=265"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 264,
+     "transcription": "不剛而進，非已所據",
+     "proposed": "下剛而進，非己所據",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 264,
+     "transcription": "[疏]「無不明也」",
+     "proposed": "[疏]「聰不明也」",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "43-5",
+   "label": "九五",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    265
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=265"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "43-6",
+   "label": "上六",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    265
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=265"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 265,
+     "transcription": "無所共棄",
+     "proposed": "眾所共棄",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "44-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    265,
+    266
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=265",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=266"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "44-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    266,
+    267
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=266",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=267"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 266,
+     "transcription": "尼者，制動之主",
+     "proposed": "柅者，制動之主",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "44-2",
+   "label": "九二",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    267
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=267"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 267,
+     "transcription": "應已之廚",
+     "proposed": "應己之廚",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 267,
+     "transcription": "以為已惠",
+     "proposed": "以為己惠",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 267,
+     "transcription": "為已之廚",
+     "proposed": "為己之廚",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "44-3",
+   "label": "九三",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    267
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=267"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 267,
+     "transcription": "不為已乘",
+     "proposed": "不為己乘",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 267,
+     "transcription": "災非已招",
+     "proposed": "災非己招",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "44-4",
+   "label": "九四",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    267
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=267"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "44-5",
+   "label": "九五",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    267,
+    268
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=267",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=268"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "44-6",
+   "label": "上九",
+   "sourceReport": "collation-worker-40-44.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    268
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=268"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "45-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    268,
+    269
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=268",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=269"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "268「使物歸而聚已」影像末字呈己，需較大影像覆核已/己後才放行。"
+   ]
+  },
+  {
+   "id": "45-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    269,
+    270
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=269",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=270"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 270,
+     "transcription": "賓士而行",
+     "proposed": "奔馳而行",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 270,
+     "transcription": "一握之問",
+     "proposed": "一握之間",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "兩處已為正配，影像為己；請放大確認字形後建立校記。"
+   ]
+  },
+  {
+   "id": "45-2",
+   "label": "六二",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    270
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=270"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 270,
+     "transcription": "禴，殷者祭名也",
+     "proposed": "禴，殷春祭名也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "45-3",
+   "label": "六三",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    270,
+    271
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=270",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=271"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "已又是陰影像為己，待放大字形確認。"
+   ]
+  },
+  {
+   "id": "45-4",
+   "label": "九四",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    271
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=271"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 271,
+     "transcription": "又不據三陰",
+     "proposed": "又下據三陰",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "45-5",
+   "label": "九五",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    271
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=271"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 271,
+     "transcription": "自守而己",
+     "proposed": "自守而已",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    },
+    {
+     "page": 271,
+     "transcription": "已德化不行",
+     "proposed": "己德化不行",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "45-6",
+   "label": "上六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    271
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=271"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 271,
+     "transcription": "亦無所不害",
+     "proposed": "亦眾所不害",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 271,
+     "transcription": "方得無所不害",
+     "proposed": "方得眾所不害",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "46-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    271,
+    272
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=271",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=272"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 272,
+     "transcription": "以陰柔乏質",
+     "proposed": "以陰柔之質",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "46-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    272
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=272"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "46-2",
+   "label": "九二",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    272,
+    273
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=272",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=273"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "46-3",
+   "label": "九三",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    273
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=273"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "46-4",
+   "label": "六四",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    273
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=273"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "46-5",
+   "label": "六五",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    273
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=273"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "46-6",
+   "label": "上六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    273
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=273"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "若宴升在上影像疑實升，需裁圖放大覆核；潔已脩身影像疑己。"
+   ]
+  },
+  {
+   "id": "47-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    273,
+    274
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=273",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=274"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 274,
+     "transcription": "必窮宅也",
+     "proposed": "必窮者也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "47-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    274,
+    275
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=274",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=275"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 275,
+     "transcription": "釋株者",
+     "proposed": "釋株言者",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "47-2",
+   "label": "九二",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    275
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=275"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "影像若干豐衍字內筆淡，未以語義直接宣告一致。"
+   ]
+  },
+  {
+   "id": "47-3",
+   "label": "六三",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    275,
+    276
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=275",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=276"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 275,
+     "transcription": "不受已者",
+     "proposed": "不受己者",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "47-4",
+   "label": "九四",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    276
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=276"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "47-5",
+   "label": "九五",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    276,
+    277
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=276",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=277"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 276,
+     "transcription": "物不歸已",
+     "proposed": "物不歸己",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "47-6",
+   "label": "上六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    277
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=277"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 277,
+     "transcription": "故院「困於葛藟於臲卼」也",
+     "proposed": "故曰「困於葛藟於臲卼」也",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "48-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    277,
+    278
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=277",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=278"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 278,
+     "transcription": "其猶人德事被物",
+     "proposed": "其猶人德事被物",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "多處巳/已須放大覆核；相猶助也/相猶明也需版本對照；不得先放行。"
+   ]
+  },
+  {
+   "id": "48-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    278,
+    279
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=278",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=279"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 279,
+     "transcription": "初六並泥",
+     "proposed": "初六井泥",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "48-2",
+   "label": "九二",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    279
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=279"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "井巳下矣的巳/已，待放大覆核。"
+   ]
+  },
+  {
+   "id": "48-3",
+   "label": "九三",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    279,
+    280
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=279",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=280"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 279,
+     "transcription": "脩巳全潔",
+     "proposed": "脩己全潔",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 280,
+     "transcription": "脩巳全潔",
+     "proposed": "脩己全潔",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "48-4",
+   "label": "六四",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    280
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=280"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 280,
+     "transcription": "白守而不能給上",
+     "proposed": "自守而不能給上",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "補過而巳、自守而巳的巳/已待放大覆核。"
+   ]
+  },
+  {
+   "id": "48-5",
+   "label": "九五",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    280
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=280"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "48-6",
+   "label": "上六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    280
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=280"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 280,
+     "transcription": "並功大成者也",
+     "proposed": "井功大成者也",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "上九/上六需另一版本判定；三處巳/已需放大；完整段落暫不放行。"
+   ]
+  },
+  {
+   "id": "49-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    281,
+    282
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=281",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=282"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "多處己/巳/已日字形需較大裁圖或另一版本；巳曰乃孚錄文曰與影像日須覆核。"
+   ]
+  },
+  {
+   "id": "49-1",
+   "label": "初九",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    282
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=282"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "49-2",
+   "label": "六二",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    282
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=282"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "巳日、革巳等字形需與全卦己日版式一致性核對。"
+   ]
+  },
+  {
+   "id": "49-3",
+   "label": "九三",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    282,
+    283
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=282",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=283"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "巳處火極、從革巳矣的巳/已待覆核。"
+   ]
+  },
+  {
+   "id": "49-4",
+   "label": "九四",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    283
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=283"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "49-5",
+   "label": "九五",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    283
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=283"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "49-6",
+   "label": "上六",
+   "sourceReport": "collation-worker-45-49.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    283,
+    284
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=283",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=284"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "多處變道巳成、革道巳成、而巳字形需覆核；非自動整卦取代。"
+   ]
+  },
+  {
+   "id": "50-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    284,
+    285
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=284",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=285"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 284,
+     "transcription": "則巳不為而成矣",
+     "proposed": "則己不為而成矣",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 284,
+     "transcription": "而助於巳",
+     "proposed": "而助於己",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "體巳獲通的巳/已需主代理覆核；不憑語意定字。"
+   ]
+  },
+  {
+   "id": "50-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    285
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=285"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "50-2",
+   "label": "九二",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    285,
+    286
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=285",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=286"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 286,
+     "transcription": "才任巳極",
+     "proposed": "才任已極",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 286,
+     "transcription": "自此巳往",
+     "proposed": "自此已往",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "50-3",
+   "label": "九三",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    286
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=286"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "王注雖體陽爻處影像疑為雖陰陽爻，與疏雖體陽爻不同；需另一影像或版本核對，不能直接統一。"
+   ]
+  },
+  {
+   "id": "50-4",
+   "label": "九四",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    286,
+    287
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=286",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=287"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 286,
+     "transcription": "非巳所堪",
+     "proposed": "非己所堪",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "至四所盛則巳絜之已/己形需覆核；不按語意自換。"
+   ]
+  },
+  {
+   "id": "50-5",
+   "label": "六五",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    287
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=287"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "50-6",
+   "label": "上九",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    287
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=287"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "51-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    287,
+    288
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=287",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=288"
+   ],
+   "result": "待核",
+   "checkedOnImage": [
+    {
+     "page": 288,
+     "transcription": "則巳「出可以守宗廟」",
+     "proposed": "則己「出可以守宗廟」",
+     "pageReading": "己／已筆形無法單憑本頁定字",
+     "verdict": "待核"
+    }
+   ],
+   "notChecked": [
+    {
+     "page": 287,
+     "transcription": "驚懼以威，則物皆整齊",
+     "proposed": "驚懼以成，則物皆整齊",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    },
+    {
+     "page": 288,
+     "transcription": "尚牲薦鬯而巳",
+     "proposed": "尚牲薦鬯而已",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    },
+    {
+     "page": 288,
+     "transcription": "注「巳出」",
+     "proposed": "注「己出」",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    },
+    {
+     "page": 288,
+     "transcription": "「巳出」謂君也",
+     "proposed": "「己出」謂君也",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "51-1",
+   "label": "初九",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    288,
+    289
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=288",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=289"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 289,
+     "transcription": "本未俱等",
+     "proposed": "本末俱等",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "51-2",
+   "label": "六二",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    289
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=289"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "51-3",
+   "label": "六三",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    289
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=289"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "51-4",
+   "label": "九四",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    290
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=290"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 290,
+     "transcription": "使物安已",
+     "proposed": "使物安己",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "51-5",
+   "label": "六五",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    290
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=290"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "51-6",
+   "label": "上六",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    290,
+    291
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=290",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=291"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 290,
+     "transcription": "若恐非已造",
+     "proposed": "若恐非己造",
+     "electronicWitnessHint": "KsupportsTranscription",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "52-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    291,
+    292
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=291",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=292"
+   ],
+   "result": "退補",
+   "checkedOnImage": [
+    {
+     "page": 292,
+     "transcription": "此釋施止之所也",
+     "proposed": "此釋施物止之所也",
+     "pageReading": "正義首行作「此釋施止之所也」，施、止之間無物字",
+     "verdict": "退補"
+    },
+    {
+     "page": 292,
+     "transcription": "不出其已位也",
+     "proposed": "不出其己位也",
+     "pageReading": "不出其己位也",
+     "verdict": "相符"
+    }
+   ],
+   "notChecked": [],
+   "submitterUnresolved": [
+    "直置一山巳能鎮止之巳/已需再覆核，未當作已核通過。"
+   ]
+  },
+  {
+   "id": "52-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    292
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=292"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "52-2",
+   "label": "六二",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    292,
+    293
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=292",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=293"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 292,
+     "transcription": "而強心之",
+     "proposed": "而強止之",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "52-3",
+   "label": "九三",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    293
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=293"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "52-4",
+   "label": "六四",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    293
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=293"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 293,
+     "transcription": "六四巳入上體",
+     "proposed": "六四已入上體",
+     "electronicWitnessHint": "variantOnly",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "52-5",
+   "label": "六五",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    293,
+    294
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=293",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=294"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "52-6",
+   "label": "上九",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    294
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=294"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "53-0",
+   "label": "卦辭與經注",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    294
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=294"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "53-1",
+   "label": "初六",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    294,
+    295
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=294",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=295"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 295,
+     "transcription": "始進末得顯位",
+     "proposed": "始進未得顯位",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": [
+    "幹/干各處字形是否列正式校記，待主代理統一政策。"
+   ]
+  },
+  {
+   "id": "53-2",
+   "label": "六二",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    295
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=295"
+   ],
+   "result": "主責已核定，本次未重審",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 295,
+     "transcription": "得河安之地",
+     "proposed": "得可安之地",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "沿用主責核定"
+    },
+    {
+     "page": 295,
+     "transcription": "馬季良云",
+     "proposed": "馬季長云",
+     "electronicWitnessHint": "Kunclear",
+     "verdict": "沿用主責核定"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "53-3",
+   "label": "九三",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    295,
+    296
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=295",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=296"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "53-4",
+   "label": "六四",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    296
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=296"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 296,
+     "transcription": "六四與五相得",
+     "proposed": "六四與三相得",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "53-5",
+   "label": "九五",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    296
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=296"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [],
+   "submitterUnresolved": []
+  },
+  {
+   "id": "53-6",
+   "label": "上九",
+   "sourceReport": "collation-worker-50-53.json",
+   "edition": "四部備要《周易正義》",
+   "pdfPages": [
+    296,
+    297
+   ],
+   "images": [
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=296",
+    "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf#page=297"
+   ],
+   "result": "待核（僅通過機械檢查，原頁未複讀）",
+   "checkedOnImage": [],
+   "notChecked": [
+    {
+     "page": 297,
+     "transcription": "為物之儀錶",
+     "proposed": "為物之儀表",
+     "electronicWitnessHint": "KsupportsImage",
+     "verdict": "待核"
+    }
+   ],
+   "submitterUnresolved": []
+  }
+ ]
+}

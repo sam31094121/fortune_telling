@@ -1,0 +1,115 @@
+﻿收件人：第四位工程師
+
+# 易經八卦四人協作總計畫
+
+每人主責 84 段，按清單連續處理至全批交清。遇到疑字先留頁碼、原圖位置及疑點，繼續其餘段落，再回頭查第二版本。確需外援時向主責回報具體段號並追蹤；待釐清項維持開放。既有校記從原證據接續。
+
+逐段自審完整經、注、疏及適用卦爻，附版本、頁葉、原圖定位與異文。自審後由指定同伴回查原頁並記錄結論；退件由原負責人補證、再審。最後由主責逐段覆核、合併技能檔及執行測試。全批核定並通過測試後才開右側驗收。
+
+清單基準共 450 段，已核定 114 段。以下 336 段每段有唯一主辦及一位複審。
+
+|主辦與完整清單|主責段數|已有回件|待初校|交叉複審人|
+|---|---:|---:|---:|---|
+|[第一位工程師](第一位工程師.md)|84|65|19|第二位工程師|
+|[第二位工程師](第二位工程師.md)|84|66|18|第三位工程師|
+|[第三位工程師](第三位工程師.md)|84|56|28|第四位工程師|
+|[第四位工程師](第四位工程師.md)|84|55|29|第一位工程師|
+
+回件狀態逐段標記為待核、自審完成、複審通過、退補或主責核定。每人交獨立紀錄，保留現有校記、原始異文及其定位。
+
+# 第四位工程師｜易經八卦待核交接
+
+本份 84 段。每個段號只分給一人。先查[最新核定簿](../manual-scan-collations.json)，已核定的段號直接略過。已有回件請從報告列出的頁碼與證據接續；剝、復兩卦另見[異文補件](../collation-team-23-24-supplement.json)。
+
+每段核對四部備要本完整經、注、疏與段落起訖，卦辭段含彖象。回件列段號、底本頁碼、影像定位、原錄文、影像所見、差異或疑字。版別不同保留兩讀。段首相合僅供定位。每人交一份獨立校記，由主責統一覆核並整合至技能檔。
+
+每人主責 84 段，按清單連續處理至全批交清。遇到疑字先留頁碼、原圖位置及疑點，繼續其餘段落，再回頭查第二版本。確需外援時向主責回報具體段號並追蹤；待釐清項維持開放。既有校記從原證據接續。
+
+逐段自審完整經、注、疏及適用卦爻，附版本、頁葉、原圖定位與異文。自審後由指定同伴回查原頁並記錄結論；退件由原負責人補證、再審。最後由主責逐段覆核、合併技能檔及執行測試。全批核定並通過測試後才開右側驗收。 本份複審人：第一位工程師。[四人總計畫](四人協作總計畫.md)
+
+|段號|卦、爻位|現有證據|核對提示|第二版本|
+|---|---|---|---|---|
+|18-0|蠱 卦辭與經注|[已交報告](../collation-team-18-22.json)，頁 150、151|已有待釐清項|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L290-L326)|
+|19-0|臨 卦辭與經注|[已交報告](../collation-team-18-22.json)，頁 153、154|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L362-L389)|
+|19-1|臨 初九|[已交報告](../collation-team-18-22.json)，頁 154|已有待釐清項|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L390-L395)|
+|19-2|臨 九二|[已交報告](../collation-team-18-22.json)，頁 154|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L396-L404)|
+|19-3|臨 六三|[已交報告](../collation-team-18-22.json)，頁 154、155|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L405-L411)|
+|19-4|臨 六四|[已交報告](../collation-team-18-22.json)，頁 155|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L413-L417)|
+|19-5|臨 六五|[已交報告](../collation-team-18-22.json)，頁 155|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L418-L426)|
+|19-6|臨 上六|[已交報告](../collation-team-18-22.json)，頁 155|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L427-L432)|
+|20-0|觀 卦辭與經注|[已交報告](../collation-team-18-22.json)，頁 155、156|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L433-L462)|
+|20-1|觀 初六|[已交報告](../collation-team-18-22.json)，頁 156、157|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L463-L470)|
+|20-2|觀 六二|[已交報告](../collation-team-18-22.json)，頁 157|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L471-L479)|
+|20-3|觀 六三|[已交報告](../collation-team-18-22.json)，頁 157|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L480-L487)|
+|20-4|觀 六四|[已交報告](../collation-team-18-22.json)，頁 157|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L488-L492)|
+|20-5|觀 九五|[已交報告](../collation-team-18-22.json)，頁 157、158|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L494-L500)|
+|20-6|觀 上九|[已交報告](../collation-team-18-22.json)，頁 158|已有待釐清項|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L501-L514)|
+|21-0|噬嗑 卦辭與經注|[已交報告](../collation-team-18-22.json)，頁 158、159|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L515-L549)|
+|21-1|噬嗑 初九|[已交報告](../collation-team-18-22.json)，頁 159、160|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L550-L562)|
+|21-2|噬嗑 六二|[已交報告](../collation-team-18-22.json)，頁 160|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L563-L570)|
+|21-3|噬嗑 六三|[已交報告](../collation-team-18-22.json)，頁 160|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L571-L579)|
+|21-4|噬嗑 九四|[已交報告](../collation-team-18-22.json)，頁 160|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L580-L588)|
+|21-5|噬嗑 六五|[已交報告](../collation-team-18-22.json)，頁 160、161|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L589-L598)|
+|21-6|噬嗑 上九|[已交報告](../collation-team-18-22.json)，頁 161|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L599-L608)|
+|22-0|賁 卦辭與經注|[已交報告](../collation-team-18-22.json)，頁 161、162|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L609-L644)|
+|22-1|賁 初九|[已交報告](../collation-team-18-22.json)，頁 162、163|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L645-L651)|
+|22-2|賁 六二|[已交報告](../collation-team-18-22.json)，頁 163|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L652-L657)|
+|22-3|賁 九三|[已交報告](../collation-team-18-22.json)，頁 163|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L658-L663)|
+|22-4|賁 六四|[已交報告](../collation-team-18-22.json)，頁 163|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L665-L677)|
+|22-5|賁 六五|[已交報告](../collation-team-18-22.json)，頁 163、164|已有待釐清項|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L678-L696)|
+|22-6|賁 上九|[已交報告](../collation-team-18-22.json)，頁 164|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L697-L701)|
+|28-0|大過 卦辭與經注|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L450-L477)|
+|28-1|大過 初六|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L478-L481)|
+|28-2|大過 九二|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L482-L505)|
+|28-3|大過 九三|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L506-L510)|
+|28-4|大過 九四|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L512-L519)|
+|28-5|大過 九五|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L521-L536)|
+|28-6|大過 上六|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L537-L544)|
+|30-0|離 卦辭與經注|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L653-L694)|
+|34-0|大壯 卦辭與經注|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L262-L279)|
+|34-1|大壯 初九|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L280-L285)|
+|34-2|大壯 九二|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L287-L288)|
+|34-3|大壯 九三|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L289-L299)|
+|34-4|大壯 九四|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L300-L309)|
+|34-5|大壯 六五|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L310-L324)|
+|34-6|大壯 上六|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L325-L335)|
+|39-0|蹇 卦辭與經注|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L112-L141)|
+|39-1|蹇 初六|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L143-L147)|
+|39-2|蹇 六二|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L148-L155)|
+|39-3|蹇 九三|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L156-L159)|
+|39-4|蹇 六四|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L161-L165)|
+|39-5|蹇 九五|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L166-L173)|
+|39-6|蹇 上六|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L174-L182)|
+|48-0|井 卦辭與經注|[已交報告](../collation-worker-45-49.json)，頁 277、278|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L373-L408)|
+|48-1|井 初六|[已交報告](../collation-worker-45-49.json)，頁 278、279|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L409-L420)|
+|48-2|井 九二|[已交報告](../collation-worker-45-49.json)，頁 279|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L422-L433)|
+|48-3|井 九三|[已交報告](../collation-worker-45-49.json)，頁 279、280|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L434-L446)|
+|48-4|井 六四|[已交報告](../collation-worker-45-49.json)，頁 280|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L447-L452)|
+|48-5|井 九五|[已交報告](../collation-worker-45-49.json)，頁 280|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L453-L460)|
+|48-6|井 上六|[已交報告](../collation-worker-45-49.json)，頁 280|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L461-L469)|
+|53-0|漸 卦辭與經注|[已交報告](../collation-worker-50-53.json)，頁 294|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L198-L217)|
+|53-1|漸 初六|[已交報告](../collation-worker-50-53.json)，頁 294、295|已有待釐清項|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L218-L229)|
+|53-3|漸 九三|[已交報告](../collation-worker-50-53.json)，頁 295、296|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L239-L255)|
+|53-4|漸 六四|[已交報告](../collation-worker-50-53.json)，頁 296|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L256-L263)|
+|53-5|漸 九五|[已交報告](../collation-worker-50-53.json)，頁 296|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L264-L274)|
+|53-6|漸 上九|[已交報告](../collation-worker-50-53.json)，頁 296、297|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L275-L282)|
+|55-0|豐 卦辭與經注|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L381-L417)|
+|59-4|渙 六四|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_030.txt#L120-L129)|
+|63-6|既濟 上六|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_030.txt#L476-L480)|
+|38-3|睽 六三|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L56-L71)|
+|38-4|睽 九四|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L72-L78)|
+|38-5|睽 六五|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L80-L86)|
+|38-6|睽 上九|查底本初校|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L87-L111)|
+|47-0|困 卦辭與經注|[已交報告](../collation-worker-45-49.json)，頁 273、274|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L256-L284)|
+|47-1|困 初六|[已交報告](../collation-worker-45-49.json)，頁 274、275|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L285-L297)|
+|47-2|困 九二|[已交報告](../collation-worker-45-49.json)，頁 275|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L298-L312)|
+|47-3|困 六三|[已交報告](../collation-worker-45-49.json)，頁 275、276|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L314-L324)|
+|47-4|困 九四|[已交報告](../collation-worker-45-49.json)，頁 276|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L325-L336)|
+|47-5|困 九五|[已交報告](../collation-worker-45-49.json)，頁 276、277|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L337-L355)|
+|47-6|困 上六|[已交報告](../collation-worker-45-49.json)，頁 277|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L356-L372)|
+|52-0|艮 卦辭與經注|[已交報告](../collation-worker-50-53.json)，頁 291、292|已有待釐清項|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L109-L149)|
+|52-1|艮 初六|[已交報告](../collation-worker-50-53.json)，頁 292|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L150-L155)|
+|52-3|艮 九三|[已交報告](../collation-worker-50-53.json)，頁 293|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L165-L177)|
+|52-4|艮 六四|[已交報告](../collation-worker-50-53.json)，頁 293|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L179-L186)|
+|52-5|艮 六五|[已交報告](../collation-worker-50-53.json)，頁 293、294|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L188-L192)|
+|52-6|艮 上九|[已交報告](../collation-worker-50-53.json)，頁 294|見原頁|[文淵閣本](https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L193-L197)|

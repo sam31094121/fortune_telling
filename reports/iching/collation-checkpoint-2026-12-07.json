@@ -1,0 +1,19 @@
+{
+  "scope": "易經64卦影像經注核對；未完成不開放完整驗收",
+  "verifiedPassages": 114,
+  "totalPassages": 450,
+  "correctedPassages": 51,
+  "teamReportsReceived": [
+    "collation-team-03-07.json",
+    "collation-team-18-22.json",
+    "collation-team-23-24.json"
+  ],
+  "workerReports": [
+    "collation-worker-40-44.json",
+    "collation-worker-45-49.json",
+    "collation-worker-50-53.json"
+  ],
+  "workerState": "三位協作代理均回報使用額度限制並停止；後續25至39卦分工尚未交付完整報告",
+  "publishState": "NOT_COMMITTED_NOT_PUSHED_NOT_READY_FOR_FULL_REVIEW",
+  "preserveOtherWork": true
+}

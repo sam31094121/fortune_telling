@@ -1,8 +1,8 @@
 {
-  "measuredAt": "2026-12-06T06:58:01.033Z",
-  "gitHead": "e574bfe",
-  "passed": 19,
-  "failed": 0,
+  "measuredAt": "2026-12-07T03:04:41.517Z",
+  "gitHead": "845c7c2",
+  "passed": 18,
+  "failed": 1,
   "hooksOk": false,
   "checks": [
     {
@@ -23,7 +23,7 @@
       "label": "欄位涵蓋",
       "script": "test:bazi-coverage",
       "ok": true,
-      "seconds": 1,
+      "seconds": 2,
       "summary": "BAZI FIELD COVERAGE — PASS 51 / FAIL 0"
     },
     {
@@ -51,7 +51,7 @@
       "label": "獨立審查（400 組）",
       "script": "test:bazi-independent-audit",
       "ok": true,
-      "seconds": 24,
+      "seconds": 22,
       "summary": "{\"charts\":400,\"failureKinds\":{}}"
     },
     {
@@ -72,14 +72,14 @@
       "label": "特星神煞公式表（與後端一致）",
       "script": "test:shensha-formula-table",
       "ok": true,
-      "seconds": 12,
+      "seconds": 10,
       "summary": "PASS shensha formula table: 77 項與後端一致"
     },
     {
       "label": "紙本流年神煞與旺衰格局",
       "script": "test:annual-shensha-paper",
       "ok": true,
-      "seconds": 5,
+      "seconds": 6,
       "summary": "stem/branch interactions vs paper: ok"
     },
     {
@@ -93,7 +93,7 @@
       "label": "其餘八字守門（7 支）",
       "script": "test:bazi-extra",
       "ok": true,
-      "seconds": 5,
+      "seconds": 6,
       "summary": "PASS: unknown time has no hour pillar; all 12 hours match existing core and are reproducible"
     },
     {
@@ -127,9 +127,9 @@
     {
       "label": "來源登記閘門",
       "script": "test:iching-sources",
-      "ok": true,
+      "ok": false,
       "seconds": 0,
-      "summary": "iching source gate — PASS 18"
+      "summary": "    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:660:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: [ 'lib/iching-time-consultation.ts' ],\r\n  expected: [],\r\n  operator: 'deepStrictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.13.0\r\n"
     },
     {
       "label": "五神守門",

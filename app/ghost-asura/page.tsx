@@ -21,7 +21,8 @@ export default async function GhostAsuraPage() {
   return (
     <>
       {/* 阿修羅戰鼓 v2（3 分鐘無縫循環）：進頁播放，被擋時第一次點擊開始；不顯示任何音訊介面 */}
-      <PageBgm track="asura" owner="asura-page" />
+      {/* 業主 2026-12-07：配音先停用；改回 true 即恢復 */}
+      {false && <PageBgm track="asura" owner="asura-page" />}
       <GhostAsuraPageClient
         unlocked={true}
         configured={true}

@@ -1,0 +1,73 @@
+.coin {
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 7rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  border: 1px solid #b9ac91;
+  background: repeating-conic-gradient(#a99c80 0deg 2deg, #8a806b 2deg 3deg, #b2a58a 3deg 5deg);
+  transform: perspective(600px) rotateX(12deg) rotateY(-8deg);
+  box-shadow: inset 0 1px 1px #fff4da, 0 2px 0 #87775b, 0 4px 0 #403b30,
+    0 5px 0 #a79879, 0 6px 0 #3c382e, 0 13px 15px -5px #000b;
+}
+.coin:focus-visible { outline: 2px solid #f4dfac; outline-offset: 5px; }
+.coin:active { transform: perspective(600px) rotateX(8deg) rotateY(-5deg) translateY(2px); }
+.bezel, .dial, .chapterRing, .reflection {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.bezel {
+  inset: 3%;
+  border: 1px solid #b9ad94;
+  background: conic-gradient(from 28deg, #867c66, #d5cbb6 12%, #a99c80 25%, #81755e 44%, #c7bba2 62%, #a09377 78%, #867c66);
+  box-shadow: inset 0 1px 1px #fff5df, inset 0 -2px 2px #403a2e,
+    inset 0 0 0 2px #25251f, inset 0 0 0 3px #c5b493;
+}
+.dial {
+  inset: 9%;
+  border: 1px solid #776d56;
+  background: radial-gradient(ellipse at 35% 22%, #53534d, #242722 60%, #141713);
+  box-shadow: inset 0 3px 5px #0009, inset 0 -1px 1px #e4d7b875;
+}
+.coin[data-face='字'] .dial {
+  background: radial-gradient(ellipse at 30% 18%, #ffffff9c, transparent 48%),
+    conic-gradient(from 135deg, #aeb5af, #e6e9e1 22%, #c4cbc5 46%, #f3f4ec 65%, #bbc3bc 86%, #aeb5af);
+}
+.coin[data-face='背'] .dial {
+  background: radial-gradient(ellipse at 30% 16%, #67757570, transparent 42%),
+    linear-gradient(145deg, #303b3e, #10191c 44%, #080f12 68%, #263134);
+}
+.chapterRing {
+  inset: 16%;
+  border: 1px solid #c6b79345;
+  background: repeating-conic-gradient(from -1deg, #d8c8a05c 0deg 1deg, transparent 1deg 15deg);
+  mask: radial-gradient(circle, transparent 64%, #000 66%);
+}
+.reflection {
+  inset: 6%;
+  background: linear-gradient(125deg, transparent 19%, #fff8e41c 33%, transparent 43%, transparent 73%, #fff8e410 84%);
+}
+.engraving {
+  position: relative;
+  font-family: 'DFKai-SB', 'KaiTi', 'STKaiti', 'BiauKai', serif;
+  font-size: clamp(1.6rem, 5.4vw, 2.2rem);
+  font-weight: 600;
+  color: #d6c6a3;
+  text-shadow: 0 -1px 0 #f9efd9a0, 0 1px 0 #786b53,
+    0 2px 0 #403a2e, 1px 3px 2px #0009;
+}
+.coin[data-face='字'] .engraving {
+  color: #515c59;
+  text-shadow: 0 -1px 0 #fffffff0, 0 1px 0 #353e3b,
+    0 2px 0 #929d94, 1px 3px 2px #434e4640;
+}
+@media print {
+  .coin { transform: none; print-color-adjust: exact; }
+}

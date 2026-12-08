@@ -101,7 +101,15 @@ function validateAdultGate(gate, birthDate, requestDay) {
     for (const key of Object.keys(fixture)) {
       if (key === 'sections') continue;
       if (key === 'audit' && !sameYear) continue;
-      assert.deepEqual(now[key], fixture[key], `${name}.${key} unchanged`);
+      // 業主 2026-12-07 核准四欄補齊：只允許「多出」補齊印記，原有印記一字不改；統計隨清單另由補齊測試守。
+      if (key === 'stats') continue;
+      const actual = key !== 'columns' ? now[key] : now.columns.map((column, i) => {
+        const ids = new Set(fixture.columns[i].seals.map((seal) => seal.id));
+        const seals = column.seals.filter((seal) => ids.has(seal.id));
+        const { lead, countText } = fixture.columns[i];
+        return { ...column, seals, lead, countText };
+      });
+      assert.deepEqual(actual, fixture[key], `${name}.${key} unchanged`);
     }
     // 三卡：結構不變；文字只准翻譯桶差異
     assert.deepEqual(now.sections.map((s) => s.key), fixture.sections.map((s) => s.key));

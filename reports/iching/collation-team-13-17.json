@@ -1,0 +1,1295 @@
+{
+  "scope": "13-17（同人、大有、謙、豫、隨）第三組工程師易經古籍核對；本組完成不等於全套驗收，待統一整合者覆核。",
+  "team": "team-13-17",
+  "edition": "四部備要・周易正義，中華書局聚珍倣宋版",
+  "pdf": "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:四部備要_周易正義.pdf",
+  "readDate": "2026-12-07",
+  "normalizationIgnored": [
+    "標點",
+    "[疏]標籤",
+    "于/於",
+    "无/無",
+    "衆/眾",
+    "爲/為",
+    "係/系",
+    "繫/系",
+    "羣/群",
+    "踰/逾",
+    "倣/仿",
+    "况/況",
+    "并/並",
+    "恒/恆",
+    "游/遊",
+    "凶/兇",
+    "疏/踈"
+  ],
+  "entries": [
+    {
+      "id": "13-0",
+      "label": "卦辭與經注",
+      "pages": [
+        118,
+        119
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "4e5f0117094ea95452f393aae5772d1c9ed7305966af2444a68cd7664217c491",
+      "displaySha256": "4e5f0117094ea95452f393aae5772d1c9ed7305966af2444a68cd7664217c491",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-118.png",
+          "sha256": "ccc659f69daec2199a38ffea1cafde0528240506995db230c52fb84eaec68e37"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-119.png",
+          "sha256": "56bd7a11fbd466ca3283cc5b0c0a19dce1fd0b3f0e0cb7e0d9e86c23f8eae5a5"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-118-col7-detail.png",
+          "sha256": "ca7f9e8462535bc9ad7958b54ff24a5f1bff5b6779fa303d4725cc2370d98ddb"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p118：p118讀畢自「離下乾上」至「象曰天與火同人」及注；p119首行至「不間雜也」讀畢。彖辭之「彖」放大確認。"
+      ],
+      "uncertainties": [
+        "p118：p118第7行左小字：錄文「同人於野亨今此同人於野亨之上別云同人曰者」處，影像只見「亨」下兩字（似「爲」「主」，旁各有小圈）後接「別云同人曰者」，錄文「今此同人於野亨之上」九字在影像中未見；放大後仍無法確認是印刷闕損、補刻或異文，未猜字，需他本覆核。"
+      ]
+    },
+    {
+      "id": "13-1",
+      "label": "初九",
+      "pages": [
+        119
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "764b9f16c6872517010d91ca231ccf4d4f4f0fedd6185f79b6cead704be7bc86",
+      "displaySha256": "764b9f16c6872517010d91ca231ccf4d4f4f0fedd6185f79b6cead704be7bc86",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-119.png",
+          "sha256": "56bd7a11fbd466ca3283cc5b0c0a19dce1fd0b3f0e0cb7e0d9e86c23f8eae5a5"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p119：經、注、疏全段讀畢，與錄文相合；系/係、無/无屬字形正規化。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "13-2",
+      "label": "六二",
+      "pages": [
+        119
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "c11c423b6c23665c5ccf0780749c304c46f1a1372d0185f226820ea0bece961b",
+      "displaySha256": "c11c423b6c23665c5ccf0780749c304c46f1a1372d0185f226820ea0bece961b",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-119.png",
+          "sha256": "56bd7a11fbd466ca3283cc5b0c0a19dce1fd0b3f0e0cb7e0d9e86c23f8eae5a5"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p119：經、注、疏、象全段讀畢，與錄文相合；扁字旁有圈。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "13-3",
+      "label": "九三",
+      "pages": [
+        119
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "58f55c806b49a7fcbcb30b9f9a34239d206a63e8cc21daa31819084a0b4849bc",
+      "displaySha256": "58f55c806b49a7fcbcb30b9f9a34239d206a63e8cc21daa31819084a0b4849bc",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-119.png",
+          "sha256": "56bd7a11fbd466ca3283cc5b0c0a19dce1fd0b3f0e0cb7e0d9e86c23f8eae5a5"
+        }
+      ],
+      "differences": [
+        {
+          "before": "貧於所比",
+          "after": "貪於所比",
+          "page": 119,
+          "evidence": "王注「欲乖其道貧於所比」，影像p119第7行右小字明為「貪」（今上貝下），同頁正義引作「貪於所比」亦同。"
+        }
+      ],
+      "notes": [],
+      "uncertainties": [
+        "p119：p119第13行象傳疏「以其當□九五之剛」：影像該位印方框狀字形（似「口」，上有小圈），與錄文「□」位置相合；原字不明，未補字。"
+      ]
+    },
+    {
+      "id": "13-4",
+      "label": "九四",
+      "pages": [
+        120
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "7894e3dcdf512e07678087eca6ddd88cbb10fcce3127a80a0ecd606953566d9e",
+      "displaySha256": "7894e3dcdf512e07678087eca6ddd88cbb10fcce3127a80a0ecd606953566d9e",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-120.png",
+          "sha256": "ae069c1d742acbddd84f1a792a045ee7fc611b4033a29accbb55b96d8a474ccb"
+        }
+      ],
+      "differences": [
+        {
+          "before": "違義傷理，無所不與，故雖乘墉",
+          "after": "違義傷理，衆所不與，故雖乘墉",
+          "page": 120,
+          "evidence": "王注影像p120第2行左小字明為「衆所不與」。"
+        },
+        {
+          "before": "違義傷理，無所不與，雖復乘墉",
+          "after": "違義傷理，衆所不與，雖復乘墉",
+          "page": 120,
+          "evidence": "正義影像p120第4行左小字明為「衆所不與」；同頁後疏亦作「違義衆所不從」。"
+        }
+      ],
+      "notes": [
+        "p120：經、注、疏、象及疏全段讀畢；衆/眾正規化。"
+      ],
+      "uncertainties": [
+        "p120：王注「尢而效之」：p120第2行左小字放大後字形為尢／尤之間，右上點畫不清，不能確認是否為「尤」；未改，待高解析或他本覆核。"
+      ]
+    },
+    {
+      "id": "13-5",
+      "label": "九五",
+      "pages": [
+        120
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "399bf004bc0bf2f984d2300ee3a560a0b699fd6480705c36d83775f57a696eab",
+      "displaySha256": "399bf004bc0bf2f984d2300ee3a560a0b699fd6480705c36d83775f57a696eab",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-120.png",
+          "sha256": "ae069c1d742acbddd84f1a792a045ee7fc611b4033a29accbb55b96d8a474ccb"
+        }
+      ],
+      "differences": [
+        {
+          "before": "執剛用直，無所未從",
+          "after": "執剛用直，衆所未從",
+          "page": 120,
+          "evidence": "王注影像p120第8行右小字明為「衆所未從」。"
+        },
+        {
+          "before": "用其剛直，無所未從",
+          "after": "用其剛直，衆所未從",
+          "page": 120,
+          "evidence": "正義影像p120第9行右小字明為「衆所未從」。"
+        },
+        {
+          "before": "乃能相遇也",
+          "after": "力能相遇也",
+          "page": 120,
+          "evidence": "象傳疏影像p120第12行左小字首字為「力」，旁加小圈；影像與錄文不同，圈記含義未明，請整合者決定是否採作校記。"
+        }
+      ],
+      "notes": [],
+      "uncertainties": [
+        "p120：王注引「彖曰柔得位得中而應乎乾」：p120第7行右小字首字影像形近「象」，錄文「彖」；小字解析度不足以斷定，未改。另「力能相遇」旁小圈含義未明。"
+      ]
+    },
+    {
+      "id": "13-6",
+      "label": "上九",
+      "pages": [
+        120,
+        121
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "510b6c736aa6fe14c2e4e187b29f03ca976be4ebaa47dc40794e62cdfefbce6e",
+      "displaySha256": "510b6c736aa6fe14c2e4e187b29f03ca976be4ebaa47dc40794e62cdfefbce6e",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-120.png",
+          "sha256": "ae069c1d742acbddd84f1a792a045ee7fc611b4033a29accbb55b96d8a474ccb"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-121.png",
+          "sha256": "31de09bb12917288b59ed73a506e33027d676d52db3ee23608414e69d3767f64"
+        }
+      ],
+      "differences": [
+        {
+          "before": "若已為郊境之人",
+          "after": "若己為郊境之人",
+          "page": 121,
+          "evidence": "正義影像p121第2行左小字明為「己」。"
+        },
+        {
+          "before": "不曰人亡弓，人得之",
+          "after": "不曰人亡之，人得之",
+          "page": 121,
+          "evidence": "正義引家語，影像p121第8行右小字作「人亡（旁小圈）之人得之」，錄文作「人亡弓人得之」；影像旁圈含義未明，請整合者決定是否採作校記。"
+        }
+      ],
+      "notes": [
+        "p121：正義影像p121第1行左小字作「人必踈己」、第5行右小字作「與人踈遠」，錄文作「疏」，疏/踈屬字形，不列差異。",
+        "p121：經、注、疏、象、注、疏全段讀畢（p120末行至p121第9行）；游/遊、无/無屬字形。"
+      ],
+      "uncertainties": [
+        "p121：p121兩處「它災」影像字形同作上點下乇之形（注及正義各一），與錄文「它」位置相合；按同版字形未改。另「人亡之人得之」旁小圈含義未明，待他本覆核。"
+      ]
+    },
+    {
+      "id": "14-0",
+      "label": "卦辭與經注",
+      "pages": [
+        121,
+        122
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "c459117fcc9ccb76e122c79f685b40fd205be9226f83633812ed6cdaf6bf2927",
+      "displaySha256": "c459117fcc9ccb76e122c79f685b40fd205be9226f83633812ed6cdaf6bf2927",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-121.png",
+          "sha256": "31de09bb12917288b59ed73a506e33027d676d52db3ee23608414e69d3767f64"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-122.png",
+          "sha256": "df549aa7402969158529c50e3b2d5fe0f3838e1d8cad4fafacb77fb3d067f9e5"
+        }
+      ],
+      "differences": [
+        {
+          "before": "柔處尊位，陽並應",
+          "after": "柔處尊位，羣陽並應",
+          "page": 121,
+          "evidence": "正義影像p121第10行右小字明為「柔處尊位羣陽並應大能」，錄文脫「羣」。"
+        }
+      ],
+      "notes": [
+        "p122：p121第10行至p122第6行全段（經、注、彖、注、疏、象、注、疏）讀畢；除「羣陽」外與錄文相合；无/無、粲等按原刻字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "14-1",
+      "label": "初九",
+      "pages": [
+        122
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "40b8904b651261e640787d5f33eed71424d8f2348c15fcdd21ee540ff0a06180",
+      "displaySha256": "40b8904b651261e640787d5f33eed71424d8f2348c15fcdd21ee540ff0a06180",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-122.png",
+          "sha256": "df549aa7402969158529c50e3b2d5fe0f3838e1d8cad4fafacb77fb3d067f9e5"
+        }
+      ],
+      "differences": [
+        {
+          "before": "是溢也，故云「不能履中",
+          "after": "是溢也，注云「不能履中",
+          "page": 122,
+          "evidence": "正義影像p122第9行左小字作「是溢也（小圈）注云不能履中滿而不溢也」，錄文作「故云」。"
+        }
+      ],
+      "notes": [
+        "p122：經、注、疏、象全段讀畢（p122第6至9行）。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "14-2",
+      "label": "九二",
+      "pages": [
+        122
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "1ac9388c18b0e407e14da58ae3a2b1ba58a34618ac8f1b114b6015aa7c45e7de",
+      "displaySha256": "1ac9388c18b0e407e14da58ae3a2b1ba58a34618ac8f1b114b6015aa7c45e7de",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-122.png",
+          "sha256": "df549aa7402969158529c50e3b2d5fe0f3838e1d8cad4fafacb77fb3d067f9e5"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p122：經、注、疏、有攸往經注疏、象及疏全段讀畢（p122第9至13行），與錄文相合；彊、无/無按原刻字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "14-3",
+      "label": "九三",
+      "pages": [
+        123
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "ca55b9268401ca2ab4b94c9c9b9dfe201d942aaadc92a912823015a65322dc4f",
+      "displaySha256": "ca55b9268401ca2ab4b94c9c9b9dfe201d942aaadc92a912823015a65322dc4f",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-123.png",
+          "sha256": "17299c6ea9dc57dc538cd08816eb8c7058475be28e1989568cc662d5daec0fe2"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p123：經、注、疏、注疏、象全段讀畢（p123第1至5行），與錄文相合；系/繫屬字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "14-4",
+      "label": "九四",
+      "pages": [
+        123
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "f7619b3af56793839ad3f0d3963156c4bfff4a1b9f65bee66981d2623be3d663",
+      "displaySha256": "f7619b3af56793839ad3f0d3963156c4bfff4a1b9f65bee66981d2623be3d663",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-123.png",
+          "sha256": "17299c6ea9dc57dc538cd08816eb8c7058475be28e1989568cc662d5daec0fe2"
+        }
+      ],
+      "differences": [
+        {
+          "before": "非取其旁，言不用三也",
+          "after": "非取其旁九四，言不用三也",
+          "page": 123,
+          "evidence": "正義影像p123第7行左小字作「非取其旁（小圈）九（小圈）四言不用三也」，錄文無「九四」二字；圈記含義未明。"
+        },
+        {
+          "before": "能棄三歸五，得「無咎」也",
+          "after": "能棄三歸五，故得「無咎」也",
+          "page": 123,
+          "evidence": "正義影像p123第8行左小字作「能棄三歸五故得无咎也」，錄文脫「故」。"
+        }
+      ],
+      "notes": [
+        "p123：經、注、疏、象、注、疏全段讀畢（p123第5至9行）；辯/辨、晢按原刻。"
+      ],
+      "uncertainties": [
+        "p123：「旁九四」處影像兩字旁加小圈，可能是原刻校記標示；字本身清楚，但是否應納入正文由整合者決定。"
+      ]
+    },
+    {
+      "id": "14-5",
+      "label": "六五",
+      "pages": [
+        123,
+        124
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "6319e0db5be9a4592626320048d713ce03a371c6c2db793c5e92d15e66bd8ca6",
+      "displaySha256": "6319e0db5be9a4592626320048d713ce03a371c6c2db793c5e92d15e66bd8ca6",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-123.png",
+          "sha256": "17299c6ea9dc57dc538cd08816eb8c7058475be28e1989568cc662d5daec0fe2"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-124.png",
+          "sha256": "8b88eb3603348c0d3ce3415cd1f41cc37b32067a048662b276c515ff9a2e5cd6"
+        }
+      ],
+      "differences": [
+        {
+          "before": "由巳誠信",
+          "after": "由己誠信",
+          "page": 123,
+          "evidence": "象傳疏影像p123第13行左小字明為「由己誠信」，錄文誤作「巳」。"
+        },
+        {
+          "before": "以已不私於物",
+          "after": "以己不私於物",
+          "page": 124,
+          "evidence": "象傳疏影像p124第1行左小字明為「以己不私於物」。"
+        }
+      ],
+      "notes": [
+        "p124：經、注、疏、象、疏全段讀畢（p123第9行至p124第1行）。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "14-6",
+      "label": "上九",
+      "pages": [
+        124
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "8a3e145d8884218ad03b4d21f60dbaf58194df9011b1940115a67801fa2e6f3d",
+      "displaySha256": "8a3e145d8884218ad03b4d21f60dbaf58194df9011b1940115a67801fa2e6f3d",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-124.png",
+          "sha256": "8b88eb3603348c0d3ce3415cd1f41cc37b32067a048662b276c515ff9a2e5cd6"
+        }
+      ],
+      "differences": [
+        {
+          "before": "乘剛，而巳獨乘柔",
+          "after": "乘剛，而己獨乘柔",
+          "page": 124,
+          "evidence": "王注影像p124第2行左小字為「己」。"
+        },
+        {
+          "before": "五為信德，而巳履焉，履信之謂也",
+          "after": "五為信德，而己履焉，履信之謂也",
+          "page": 124,
+          "evidence": "王注影像p124第2行左小字為「己」。"
+        },
+        {
+          "before": "從天巳下",
+          "after": "從天已下",
+          "page": 124,
+          "evidence": "正義影像p124第4行右小字該字左上未封口，非「巳」；已/己於此解析度形近，取影像較近之「已」，整合者可再覆核。"
+        },
+        {
+          "before": "五為信德，而巳履焉，履信之謂」，是一也",
+          "after": "五為信德，而己履焉，履信之謂」，是一也",
+          "page": 124,
+          "evidence": "正義影像p124第5行左小字為「己」。"
+        }
+      ],
+      "notes": [
+        "p124：經、注、疏、注疏、象全段讀畢（p124第1至7行）；祐、絜、繫按原刻。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "15-0",
+      "label": "卦辭與經注",
+      "pages": [
+        124,
+        125,
+        126
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "c8dcc034f4cd230b3ab38e9bd55dcf17f0a657761f7dd3e8ab33c89e0b50ec45",
+      "displaySha256": "c8dcc034f4cd230b3ab38e9bd55dcf17f0a657761f7dd3e8ab33c89e0b50ec45",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-124.png",
+          "sha256": "8b88eb3603348c0d3ce3415cd1f41cc37b32067a048662b276c515ff9a2e5cd6"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-125.png",
+          "sha256": "d2bbf5fd236ef91432644b2a5c02cc30e5c95526d7be2d12688f5e4b2eadaa0e"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-126.png",
+          "sha256": "31056dbb0f157ae361ae58d7f5f7bf433f99ed0883f1d6ee1ab6649e99551583"
+        }
+      ],
+      "differences": [
+        {
+          "before": "從此巳下，廣說",
+          "after": "從此已下，廣說",
+          "page": 125,
+          "evidence": "正義影像p125第7行右小字為「已」（左上半開），非「巳」。"
+        },
+        {
+          "before": "丘陵川穀之屬",
+          "after": "丘陵川谷之屬",
+          "page": 125,
+          "evidence": "正義影像p125第8行右小字明為「川谷」，錄文「川穀」當係繁簡轉換誤字。"
+        }
+      ],
+      "notes": [
+        "p124：p124第8至13行（卦辭、正義前半）讀畢相合；况/況、倣/仿屬字形。",
+        "p125：p125全頁讀畢；踰/逾、倣/仿屬字形，未列差異。",
+        "p126：p126第1至4行讀畢至「皆因其多少而施與之也」，相合。全段跨p124第8行至p126第4行。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "15-1",
+      "label": "初六",
+      "pages": [
+        126
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "d3534ea1b6113284d969b99372b9b6993bd5cc9bebdfcdba6fd96c89b50ac1ae",
+      "displaySha256": "d3534ea1b6113284d969b99372b9b6993bd5cc9bebdfcdba6fd96c89b50ac1ae",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-126.png",
+          "sha256": "31056dbb0f157ae361ae58d7f5f7bf433f99ed0883f1d6ee1ab6649e99551583"
+        }
+      ],
+      "differences": [
+        {
+          "before": "假像言也",
+          "after": "假象言也",
+          "page": 126,
+          "evidence": "正義影像p126第5行左小字為「假象」，無人旁。"
+        }
+      ],
+      "notes": [
+        "p126：經、注、疏、象、注、疏全段讀畢（p126第4至6行）；恒/恆字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "15-2",
+      "label": "六二",
+      "pages": [
+        126
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "4664cd3776801abaf245e7cfb1e8eb4384754e880bbd9a07a8d5b2ff3ae5cca5",
+      "displaySha256": "4664cd3776801abaf245e7cfb1e8eb4384754e880bbd9a07a8d5b2ff3ae5cca5",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-126.png",
+          "sha256": "31056dbb0f157ae361ae58d7f5f7bf433f99ed0883f1d6ee1ab6649e99551583"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p126：經、注、疏、象、疏全段讀畢（p126第6至8行），與錄文相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "15-3",
+      "label": "九三",
+      "pages": [
+        126
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "1c31d189ecca0660df84c6ebc17be9450384c669d7f3ae765cb38febef6ff712",
+      "displaySha256": "1c31d189ecca0660df84c6ebc17be9450384c669d7f3ae765cb38febef6ff712",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-126.png",
+          "sha256": "31056dbb0f157ae361ae58d7f5f7bf433f99ed0883f1d6ee1ab6649e99551583"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p126：經、注、疏、象、疏全段讀畢（p126第8至11行），與錄文相合；羣/群、衆/眾字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "15-4",
+      "label": "六四",
+      "pages": [
+        126,
+        127
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "0a5c703e1345fd82a6b4282491b2c1809b42d3470eeed51ecd51d09bd23cd940",
+      "displaySha256": "0a5c703e1345fd82a6b4282491b2c1809b42d3470eeed51ecd51d09bd23cd940",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-126.png",
+          "sha256": "31056dbb0f157ae361ae58d7f5f7bf433f99ed0883f1d6ee1ab6649e99551583"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-127.png",
+          "sha256": "9793c9892f673a616c5780ae3ed2fa7a9974941d387814adc5c0a237a33895bc"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p126：經、注、疏、象、疏前半讀畢（p126第11至13行），待p127續讀。",
+        "p127：象傳疏後半p127第1行讀畢；全段與錄文相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "15-5",
+      "label": "六五",
+      "pages": [
+        127
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "462e987e0a0a95fc4ae68607c8c0ba6b30ec882dbd1c76e65694942cb94d068e",
+      "displaySha256": "462e987e0a0a95fc4ae68607c8c0ba6b30ec882dbd1c76e65694942cb94d068e",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-127.png",
+          "sha256": "9793c9892f673a616c5780ae3ed2fa7a9974941d387814adc5c0a237a33895bc"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p127：經、注、疏、象全段讀畢（p127第1至4行），與錄文相合；衆/眾字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "15-6",
+      "label": "上六",
+      "pages": [
+        127
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "cefc7926ce108f4fda0efc1eb5107ecc6e0e8a59c63bdf0e1863dad95335deb8",
+      "displaySha256": "cefc7926ce108f4fda0efc1eb5107ecc6e0e8a59c63bdf0e1863dad95335deb8",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-127.png",
+          "sha256": "9793c9892f673a616c5780ae3ed2fa7a9974941d387814adc5c0a237a33895bc"
+        }
+      ],
+      "differences": [
+        {
+          "before": "故有名而巳，志功未得也",
+          "after": "故有名而已，志功未得也",
+          "page": 127,
+          "evidence": "王注影像p127第4行左小字為「已」。"
+        },
+        {
+          "before": "可以邑一國而巳",
+          "after": "可以邑一國而已",
+          "page": 127,
+          "evidence": "王注影像p127第5行左小字為「已」。"
+        },
+        {
+          "before": "外旁國邑而巳，不能立功",
+          "after": "外旁國邑而已，不能立功",
+          "page": 127,
+          "evidence": "正義影像p127第6行左小字為「已」。"
+        }
+      ],
+      "notes": [
+        "p127：經、注、疏、象、注、疏、注疏全段讀畢（p127第4至12行）；踰/逾、衆/眾字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "16-0",
+      "label": "卦辭與經注",
+      "pages": [
+        127,
+        128,
+        129,
+        130
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "522da47fce27a27a9e6db4871f22699a404dff0a47d1f5dc61c6978f776974bf",
+      "displaySha256": "522da47fce27a27a9e6db4871f22699a404dff0a47d1f5dc61c6978f776974bf",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-127.png",
+          "sha256": "9793c9892f673a616c5780ae3ed2fa7a9974941d387814adc5c0a237a33895bc"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-128.png",
+          "sha256": "ed304deee579f457610b7719d77132ef08a5e7a463ce248f2da9b1d39a15d0d7"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-129.png",
+          "sha256": "d7a349317e6e173cae3515c2cfd82064030681e99e374a4c45fa790b32b43ad6"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-130.png",
+          "sha256": "28cf6c0db7392913fd862f3a87385e4e34651f7710e83f69e3599dcc14a492bf"
+        }
+      ],
+      "differences": [
+        {
+          "before": "自此巳上，釋豫卦之理也",
+          "after": "自此已上，釋豫卦之理也",
+          "page": 128,
+          "evidence": "正義影像p128第6行右小字為「已」。"
+        },
+        {
+          "before": "其卦名之事，事巳行了",
+          "after": "其卦名之事，事已行了",
+          "page": 129,
+          "evidence": "正義影像p129第8行左小字為「已」。"
+        },
+        {
+          "before": "故《解》、《革》及《頤》事巳行了",
+          "after": "故《解》、《革》及《頤》事已行了",
+          "page": 129,
+          "evidence": "正義影像p129第9行右小字為「已」。"
+        }
+      ],
+      "notes": [
+        "p127：p127第13行卦辭及正義起首讀畢相合。",
+        "p128：p128全頁讀畢；并/並、况/況等字形不列差異。",
+        "p129：p129全頁讀畢；于/於字形。",
+        "p130：p130第1行「以考文王也故云以配祖考也」讀畢。全段跨p127第13行至p130第1行。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "16-1",
+      "label": "初六",
+      "pages": [
+        130
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "a75c6b18599cab98c8fe1124c0565395ae1838d9a39e4faac9cc06d7ad6c02f1",
+      "displaySha256": "a75c6b18599cab98c8fe1124c0565395ae1838d9a39e4faac9cc06d7ad6c02f1",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-130.png",
+          "sha256": "28cf6c0db7392913fd862f3a87385e4e34651f7710e83f69e3599dcc14a492bf"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p130：經、注、疏、象、疏全段讀畢（p130第1至3行），與錄文相合；于/於字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "16-2",
+      "label": "六二",
+      "pages": [
+        130
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "82e10d93114da5d004d56b4af68c9743bb0e39a7822b5ccb068daed8ad1b55e6",
+      "displaySha256": "82e10d93114da5d004d56b4af68c9743bb0e39a7822b5ccb068daed8ad1b55e6",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-130.png",
+          "sha256": "28cf6c0db7392913fd862f3a87385e4e34651f7710e83f69e3599dcc14a492bf"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p130：經、注、疏、象、疏全段讀畢（p130第3至7行），與錄文相合；于/於字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "16-3",
+      "label": "六三",
+      "pages": [
+        130
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "0987b855592e33a0e3a7fcb5e000256ea45cfeebc5a4663bcc82674ebe73c838",
+      "displaySha256": "0987b855592e33a0e3a7fcb5e000256ea45cfeebc5a4663bcc82674ebe73c838",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-130.png",
+          "sha256": "28cf6c0db7392913fd862f3a87385e4e34651f7710e83f69e3599dcc14a492bf"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p130：經、注、疏、象、疏全段讀畢（p130第7至11行），與錄文相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "16-4",
+      "label": "九四",
+      "pages": [
+        130,
+        131
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "787a1c7265b04c5477e42f8e706a60d553f331ff8ffaa8cfbf64b5e6660a497c",
+      "displaySha256": "787a1c7265b04c5477e42f8e706a60d553f331ff8ffaa8cfbf64b5e6660a497c",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-130.png",
+          "sha256": "28cf6c0db7392913fd862f3a87385e4e34651f7710e83f69e3599dcc14a492bf"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-131.png",
+          "sha256": "4a21972171dde26c39d1e48c848cfaaf9a29f5029195c057be1173477632d9c2"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p130：經、注、疏讀畢（p130第11至13行），象傳及疏續見p131。",
+        "p131：象傳及疏p131第1行讀畢；全段與錄文相合；羣/群、衆/眾字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "16-5",
+      "label": "六五",
+      "pages": [
+        131
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "b7a14566bd0451204158c4ecf6369642e1f78e8fe00bc5acf922615ab81a1ec1",
+      "displaySha256": "b7a14566bd0451204158c4ecf6369642e1f78e8fe00bc5acf922615ab81a1ec1",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-131.png",
+          "sha256": "4a21972171dde26c39d1e48c848cfaaf9a29f5029195c057be1173477632d9c2"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-131-zhu-detail.png",
+          "sha256": "f22a1725b2fdb2890928467bc7e739e4a342e8736f1ea413305642df299f3ab6"
+        }
+      ],
+      "differences": [
+        {
+          "before": "專權執制，非巳所乘",
+          "after": "專權執制，非己所乘",
+          "page": 131,
+          "evidence": "王注影像p131第2行右小字為「己」（旁有小圈）。"
+        },
+        {
+          "before": "故不敢與四爭權",
+          "after": "故不敢與四專權",
+          "page": 131,
+          "evidence": "王注影像p131第2行右小字為「專權」，同頁正義亦作「專權」。"
+        },
+        {
+          "before": "未可得亡，是以必常",
+          "after": "未可得亡滅之，是以必常",
+          "page": 131,
+          "evidence": "王注影像p131第2行左小字作「未可得亡滅之是以必常」，錄文王注脫「滅之」二字（正義錄文已有）。"
+        },
+        {
+          "before": "貞疾，恒不死」而巳",
+          "after": "貞疾，恒不死」而已",
+          "page": 131,
+          "evidence": "王注影像p131第2行左小字為「已」。"
+        },
+        {
+          "before": "專權執制，非已所乘",
+          "after": "專權執制，非己所乘",
+          "page": 131,
+          "evidence": "正義影像p131第3行右小字為「己」。"
+        },
+        {
+          "before": "恒得不死而巳",
+          "after": "恒得不死而已",
+          "page": 131,
+          "evidence": "正義影像p131第3行左小字為「已」。"
+        }
+      ],
+      "notes": [
+        "p131：經、注、疏、象、疏全段讀畢（p131第1至5行）；于/於字形。"
+      ],
+      "uncertainties": [
+        "p131：p131第2行王注「制」「非」二字旁有小圈，含義未明；不影響字形判讀。"
+      ]
+    },
+    {
+      "id": "16-6",
+      "label": "上六",
+      "pages": [
+        131
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "c5c3c0ca568f6856d286f9e1511589c602a2b2223a64295ad978f8ff298e627e",
+      "displaySha256": "c5c3c0ca568f6856d286f9e1511589c602a2b2223a64295ad978f8ff298e627e",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-131.png",
+          "sha256": "4a21972171dde26c39d1e48c848cfaaf9a29f5029195c057be1173477632d9c2"
+        }
+      ],
+      "differences": [
+        {
+          "before": "過豫不巳",
+          "after": "過豫不已",
+          "page": 131,
+          "evidence": "王注影像p131第5行左小字為「已」。"
+        },
+        {
+          "before": "不能休巳",
+          "after": "不能休已",
+          "page": 131,
+          "evidence": "正義影像p131第6行左小字為「已」。"
+        }
+      ],
+      "notes": [
+        "p131：經、注、疏、象全段讀畢（p131第5至7行），其後為卷第二尾題；于/於字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "17-0",
+      "label": "卦辭與經注",
+      "pages": [
+        147,
+        148
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "3fe0c94a23162d586474f1baf578c99d09b64838a3ea3198272ed6323bd57f97",
+      "displaySha256": "3fe0c94a23162d586474f1baf578c99d09b64838a3ea3198272ed6323bd57f97",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-147.png",
+          "sha256": "e78ab3db45acbbdd3133b3bb786985e99bf91d2bf53c08a99be4597ff383640e"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-148.png",
+          "sha256": "c7540ef80df857aa94a18e62ca778a0224f4b4602ee78d4f3e4e560b7abf783e"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-147-seal-detail.png",
+          "sha256": "76c67ff708c5fdc07ee98788dceda1923fc5e17db956a51363184be01eb88682"
+        }
+      ],
+      "differences": [
+        {
+          "before": "其《革卦》「巳日乃孚有四德",
+          "after": "其《革卦》「已日乃孚有四德",
+          "page": 147,
+          "evidence": "正義影像p147第7行右小字作「已日」（字形上缺口半開，作已）。按革卦「巳日／已日／己日」古有異說，此僅記本版字形。"
+        },
+        {
+          "before": "若不「巳日乃孚",
+          "after": "若不「已日乃孚",
+          "page": 147,
+          "evidence": "正義影像p147第7行右小字作「已日」。"
+        },
+        {
+          "before": "方得在后始致四德",
+          "after": "方得在後始致四德",
+          "page": 147,
+          "evidence": "正義影像p147第7行左小字作「後」。"
+        },
+        {
+          "before": "行之不巳，久必致",
+          "after": "行之不已，久必致",
+          "page": 147,
+          "evidence": "正義影像p147第8行右小字作「已」。"
+        },
+        {
+          "before": "三德巳下",
+          "after": "三德已下",
+          "page": 147,
+          "evidence": "正義影像p147第8行左小字作「已」。"
+        },
+        {
+          "before": "君子以鄉晦入宴息。",
+          "after": "君子以嚮晦入宴息。",
+          "page": 148,
+          "evidence": "象傳大字影像p148第7行作「嚮」（旁有小圈）。"
+        },
+        {
+          "before": "故君子「向晦入宴息」也",
+          "after": "故君子「嚮晦入宴息」也",
+          "page": 148,
+          "evidence": "王注影像p148第7行左小字作「嚮」。"
+        },
+        {
+          "before": "君子以鄉晦入宴息」者",
+          "after": "君子以嚮晦入宴息」者",
+          "page": 148,
+          "evidence": "正義影像p148第8行左小字作「嚮」。"
+        },
+        {
+          "before": "既夕之后，入于宴寢",
+          "after": "既夕之後，入于宴寢",
+          "page": 148,
+          "evidence": "正義影像p148第9行右小字作「後」。"
+        }
+      ],
+      "notes": [
+        "p147：卦辭、正義、彖傳、王注、正義、象傳、王注、正義全段讀畢（p147第4行至p148第9行）；于/於、无/無、系/係字形；p147第1至3行為卷第三首題、撰者題名。"
+      ],
+      "uncertainties": [
+        "p147：p147左下有藏書印朱文印跡壓字：第6行左「與」（與前五卦）、第7行右「臨」（乾坤屯臨）、第8行右「必」「此」（久必致此）及第9行大字「義大矣」筆畫被印覆蓋；殘筆與錄文不衝突，但無法逐筆確認，暫列待查，需另本（如阮刻本）覆核。",
+        "p147：錄文「以茍相從」之「茍」（U+8314）與影像「苟」在此解析度下艸頭／䒑頭無法分辨，未列為差異，待覆核。"
+      ]
+    },
+    {
+      "id": "17-1",
+      "label": "初九",
+      "pages": [
+        148
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "3491ef51e7a3919538ea70d741abe7ef8bb6c970fdcd5d1a36922d8eb9ffb939",
+      "displaySha256": "3491ef51e7a3919538ea70d741abe7ef8bb6c970fdcd5d1a36922d8eb9ffb939",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-148.png",
+          "sha256": "c7540ef80df857aa94a18e62ca778a0224f4b4602ee78d4f3e4e560b7abf783e"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p148：經、王注、正義、象傳、正義全段讀畢（p148第9至14行），與錄文相合；系/係、无/無字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "17-2",
+      "label": "六二",
+      "pages": [
+        148,
+        149
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "4c85b4d3213e00096cf1a5fccd1c4e6694c97434ccb27b1751b19c2776328ef7",
+      "displaySha256": "4c85b4d3213e00096cf1a5fccd1c4e6694c97434ccb27b1751b19c2776328ef7",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-148.png",
+          "sha256": "c7540ef80df857aa94a18e62ca778a0224f4b4602ee78d4f3e4e560b7abf783e"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-149.png",
+          "sha256": "7e740b69eac8873325e449055cdfb71a1150e42bb68d23f65b27e43f21a1060b"
+        }
+      ],
+      "differences": [
+        {
+          "before": "五處已上",
+          "after": "五處己上",
+          "page": 149,
+          "evidence": "王注影像p149第1行左小字作「己」（左上開口）。"
+        },
+        {
+          "before": "初處已下",
+          "after": "初處己下",
+          "page": 149,
+          "evidence": "王注影像p149第2行右小字作「己」。"
+        }
+      ],
+      "notes": [
+        "p149：經、王注、正義、象傳、正義全段讀畢（p148第14行至p149第4行）；系/係、于/於字形。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "17-3",
+      "label": "六三",
+      "pages": [
+        149
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "971a4e2271c59d39499d128f4a9043048fc0db844c07ad2d8770923d84fcf927",
+      "displaySha256": "971a4e2271c59d39499d128f4a9043048fc0db844c07ad2d8770923d84fcf927",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-149.png",
+          "sha256": "7e740b69eac8873325e449055cdfb71a1150e42bb68d23f65b27e43f21a1060b"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-149-ju-detail.png",
+          "sha256": "410b7216320c1a3fde04a61d28cb452a481b2a62c911e88e0cb307bc1d51d2dd"
+        }
+      ],
+      "differences": [
+        {
+          "before": "二巳據初",
+          "after": "二已據初",
+          "page": 149,
+          "evidence": "王注影像p149第5行右小字作「已」。"
+        },
+        {
+          "before": "亦欲于巳隨之",
+          "after": "亦欲于己隨之",
+          "page": 149,
+          "evidence": "王注影像p149第5行左小字作「己」。"
+        },
+        {
+          "before": "四處已上",
+          "after": "四處己上",
+          "page": 149,
+          "evidence": "王注影像p149第6行左小字作「初處己下四處己上」，後一字亦作「己」。"
+        },
+        {
+          "before": "正義曰：「四俱無應」者",
+          "after": "正義曰：「四居無應」者",
+          "page": 149,
+          "evidence": "正義影像p149第8行左小字作「四居无應者」，「居」字旁有小圈（疑為本版校記標示，前句標目作「四俱无應」）。"
+        }
+      ],
+      "notes": [
+        "p149：經、王注、正義、象傳、王注、正義全段讀畢（p149第4至10行）。"
+      ],
+      "uncertainties": [
+        "p149：p149第8行正義「四居无應者」之「居」旁有小圈，疑為刻本誤字之校記標示；錄文作「俱」合文義，是否改從影像待整合者覆核。",
+        "p149：p149第7行左小字正義「四亦更无他應己往隨於四」之「己」，影像左豎上連近「已」形；錄文作「己」合文義，未列差異，待覆核。"
+      ]
+    },
+    {
+      "id": "17-4",
+      "label": "九四",
+      "pages": [
+        149,
+        150
+      ],
+      "status": "IMAGE_READ_PENDING_VARIANT_REVIEW",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "5c85bde0da5716d0d19063ef8526864d1190721c63a1bbbef3a1c13e339fdb59",
+      "displaySha256": "5c85bde0da5716d0d19063ef8526864d1190721c63a1bbbef3a1c13e339fdb59",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-149.png",
+          "sha256": "7e740b69eac8873325e449055cdfb71a1150e42bb68d23f65b27e43f21a1060b"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-150.png",
+          "sha256": "ef7d3e23bc7c5900359196ade6955938084168fd7fd2906228b93def294f2031"
+        }
+      ],
+      "differences": [
+        {
+          "before": "能乾其事",
+          "after": "能幹其事",
+          "page": 149,
+          "evidence": "王注影像p149第11行左小字作「幹」（錄文「乾」為簡繁轉換誤字）。"
+        }
+      ],
+      "notes": [
+        "p150：經、王注、正義、象傳、正義全段讀畢（p149第10行至p150第3行）；于/於、凶/兇字形。"
+      ],
+      "uncertainties": [
+        "p149：p149第10行王注「三求係己不距」之「己」，影像左豎上連近「已」形（同頁正義作「己」）；錄文作「己」合文義，未列差異，待覆核。"
+      ]
+    },
+    {
+      "id": "17-5",
+      "label": "九五",
+      "pages": [
+        150
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "356717d125259cb7b657c6476bda12764cb157d88496017408560980dfe80286",
+      "displaySha256": "356717d125259cb7b657c6476bda12764cb157d88496017408560980dfe80286",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-150.png",
+          "sha256": "ef7d3e23bc7c5900359196ade6955938084168fd7fd2906228b93def294f2031"
+        }
+      ],
+      "differences": [],
+      "notes": [
+        "p150：經、王注、正義、象傳全段讀畢（p150第3至4行），與錄文相合。"
+      ],
+      "uncertainties": []
+    },
+    {
+      "id": "17-6",
+      "label": "上六",
+      "pages": [
+        150
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_REQUIRED",
+      "fullPassageRead": true,
+      "method": "逐段目視對讀四部備要原生頁影像（JBIG2 反相、分欄放大），經文、王注、正義、彖象傳及疏逐字讀；標點、疏標籤及于/於、无/無、系/係、衆/眾等字形正規化不計，OCR 未用於判定通過。",
+      "transcriptionSha256": "2a2b4327901313f49ea8fa5d5a79c7edf0c21bb260338cde0f5a40f717f3bc7f",
+      "displaySha256": "2a2b4327901313f49ea8fa5d5a79c7edf0c21bb260338cde0f5a40f717f3bc7f",
+      "proofImages": [
+        {
+          "path": "reports/iching/source-scans/team-13-17-150.png",
+          "sha256": "ef7d3e23bc7c5900359196ade6955938084168fd7fd2906228b93def294f2031"
+        },
+        {
+          "path": "reports/iching/source-scans/team-13-17-150-xishan-detail.png",
+          "sha256": "f6d5069bb752b7312d1872cb22758176ab9551d11fcdd263e9a1bfefae508077"
+        }
+      ],
+      "differences": [
+        {
+          "before": "隨道巳成，而特不從，故「拘",
+          "after": "隨道已成，而特不從，故「拘",
+          "page": 150,
+          "evidence": "王注影像p150第5行右小字作「已」。"
+        },
+        {
+          "before": "故王用通于西山",
+          "after": "故王用通于西山也",
+          "page": 150,
+          "evidence": "王注影像p150第6行左小字末作「通于西山也」，錄文脫「也」。"
+        },
+        {
+          "before": "隨道巳成而特不從，故須",
+          "after": "隨道已成而特不從，故須",
+          "page": 150,
+          "evidence": "正義影像p150第6行左小字作「已」。"
+        }
+      ],
+      "notes": [
+        "p150：經、王注、正義、象傳、王注、正義全段讀畢（p150第4至9行），其後為蠱卦；系/係字形。"
+      ],
+      "uncertainties": []
+    }
+  ]
+}

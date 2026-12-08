@@ -1,0 +1,131 @@
+{
+  "scope": "collation-team-23-24.json 兩處疑字的第二版本補查；兩本分別存檔，不視為同一底本。原報告未改動。",
+  "editions": {
+    "sibu": {
+      "edition": "四部備要・周易正義（中華書局）",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:四部備要_周易正義.pdf",
+      "path": "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf",
+      "sha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3"
+    },
+    "najda": {
+      "edition": "汲古閣本《周易兼義》（十三經注疏）",
+      "holding": "日本國立公文書館（內閣文庫），NAJDA-276-0028 第3冊",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/NAJDA-276-0028_%E5%8D%81%E4%B8%89%E7%B5%8C%E6%B3%A8%E7%96%8F3.pdf",
+      "path": "reports/iching/source-scans/najda-zhouyi-3.pdf",
+      "sha256": "6550ec57b83a13e790bb9a76f6494c8ab3bcdafa706a39b2b1fb276094de006a"
+    }
+  },
+  "items": [
+    {
+      "id": "23-3",
+      "topic": "剝六三王注",
+      "readings": {
+        "sibu": {
+          "pdfPage": 166,
+          "printed": "主上下各有二陰，而二獨應於陽",
+          "chars": [
+            "主",
+            "二"
+          ],
+          "images": [
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-sibu-bo-column-p166.png",
+              "sha256": "934c0df29a40768686453e0431d243fb26ab972ef303ffee8b8728b47c698943"
+            },
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-sibu-bo-zoom-p166.png",
+              "sha256": "d42e517a9c33b07f7c9b08f690689321be36b6d57b7a7bb45f9340f8d9189158"
+            }
+          ]
+        },
+        "najda": {
+          "volume": "卷三",
+          "leaf": "第28葉後半至第29葉前半",
+          "pdfPage": 30,
+          "printed": "三上下各有二陰，而三獨應於陽",
+          "chars": [
+            "三",
+            "三"
+          ],
+          "images": [
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-najda3-page-30.png",
+              "sha256": "3b2386b9e813e38ae21df425c2eec573c6bb38ef8775ee35cbb01574ba25456c"
+            },
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-najda-bo-column-p30.png",
+              "sha256": "89d2cc1cd8e26ff504ca003e6fc51c298cd8c389428afb6998eb7b1550d8eeda"
+            },
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-najda-bo-cont-p30.png",
+              "sha256": "d68df9bbaa4b166a07a1136a8be960647f0c3ad88d42914ef3cb2dbc52ebc1cd"
+            },
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-najda-bo-zoom-p30.png",
+              "sha256": "6f413e83e4fbced8fecd108532bed63b0aebfa77c854f67337a42bb2b3ecc578"
+            }
+          ]
+        }
+      },
+      "transcription": "三上下各有二陰，而三獨應於陽",
+      "status": "VARIANT_BETWEEN_EDITIONS",
+      "recommendation": "建議保留錄文「三／三」：汲古閣本清晰作三，且合爻位。四部備要所印「主／二」並列為異文（是否印版缺損屬推測）。"
+    },
+    {
+      "id": "24-0",
+      "topic": "復《象》疏釋「后不省方」之下，注疏「方事也」",
+      "readings": {
+        "sibu": {
+          "pdfPage": 169,
+          "printed": "恐方是因方境域",
+          "chars": [
+            "因"
+          ],
+          "images": [
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-sibu-fu-columns-p169.png",
+              "sha256": "1fdc17b689ecac906938191cfa198b8b6375d4db1c553d0ee52913af59ad142d"
+            },
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-sibu-fu-zoom-p169.png",
+              "sha256": "c19df6500237b6c446eb946d6dff2b24e01d8f7213f6e6e8264d29c084118a52"
+            }
+          ]
+        },
+        "najda": {
+          "volume": "卷三",
+          "leaf": "第32葉後半（句末「爲事也」在第33葉前半）",
+          "pdfPage": 34,
+          "printed": "恐方是四方境域",
+          "chars": [
+            "四"
+          ],
+          "images": [
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-najda3-page-34.png",
+              "sha256": "bd33bdb07698145c7af9bda12a1d2997a42b3ee930e83d520bd21d3cc05b93d6"
+            },
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-najda-fu-sentence-right-p34.png",
+              "sha256": "53fb76a765539d97ab3b6a33110e37173af938b248754956ada1992378205d29"
+            },
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-najda-fu-sentence-left-p34.png",
+              "sha256": "28c1dc5ccbd22035d8b6f5b2bcc0a2d19af5a0b5b732d9f72dfccc1fdd865025"
+            },
+            {
+              "path": "reports/iching/source-scans/team-23-24-supp-najda-fu-zoom-p34.png",
+              "sha256": "267c36b80264f661bf002d402dfc4ec513802b0430b38e93c8436923daaed8f6"
+            }
+          ]
+        }
+      },
+      "transcription": "恐「方」是四方境域",
+      "status": "VARIANT_BETWEEN_EDITIONS",
+      "recommendation": "建議保留錄文「四」，不要套用原報告 24-0 differences 中「四方→因方」那一筆；「因」列為四部備要異文。"
+    }
+  ],
+  "incidentalObservations": [
+    "汲古閣本同頁亦作「閉塞其關也，商旅」及「君后掩閉於事」，與原報告 24-0 對應兩筆異文一致（整頁圖 najda3-page-34）。原報告其餘異文未以第二版本覆查。"
+  ]
+}

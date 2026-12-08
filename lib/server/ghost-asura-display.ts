@@ -25,6 +25,7 @@ import ownerGold from "@/docs/技能戰鬥檔案/鬼魅阿修羅/業主含金量
 import { AGE_BRIDGE_KIND, PALACE_VERSE_ONION, PALACE_VERSE_SUIQIAN } from '@/lib/server/ghost-asura-translation-layer';
 import { asuraLinkStory, asuraTranslateDisplay, buildAgeTimeline, buildDecreeAnchors, buildPinnedSummary, buildTimelineDecree, sanitizeViewerName, toPublic, translateAsNature, type AgeTimelineViewer, type PalaceVerseCell } from '@/lib/server/ghost-asura-translation-layer';
 import type { AsuraNatureCardServer } from '@/lib/ghost-asura-nature-contract';
+import { completeAsuraColumns, completeAsuraStats } from '@/lib/server/ghost-asura-supplement-seals';
 import { goldWordingViewFor, ownerGoldClosingViewFor } from '@/lib/ghost-asura-gold-wording';
 import {
   buildGhostAsuraReading,
@@ -677,9 +678,12 @@ export function computeGhostAsuraDisplay(raw: unknown, now: Date = new Date()): 
           items: [],
         }))
       : linked.sections;
+  const columns = completeAsuraColumns(linked.columns, result.specialStars.byPillar);
   return {
     ...linked,
     sections: finalSections,
+    columns,
+    stats: completeAsuraStats(linked.stats, linked.columns, columns),
     nature: nature ? toPublic(nature) : null,
     goldWording,
     goldClosing,

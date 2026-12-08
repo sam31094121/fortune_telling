@@ -1,0 +1,1378 @@
+{
+  "scope": "周易正義3屯4蒙5需6訟7師，共35段協作影像對讀（第一位工程師｜team-03-07）；不是整套放行文件，本組完成不等於全套450段驗收完成。",
+  "edition": "四部備要・周易正義（中華書局聚珍倣宋版印）",
+  "pdf": "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "generatedData": {
+    "path": "data/iching-skill-file.generated.json",
+    "sha256AtRead": "93c298fcfa2cdeabd7460313c9b1061a06e266fbfd73ca42675e54a070f117c8",
+    "sha256AtWrite": "93c298fcfa2cdeabd7460313c9b1061a06e266fbfd73ca42675e54a070f117c8",
+    "note": "該檔正被他人修改；本報告以讀取當下磁碟內容為準，未修改此檔。"
+  },
+  "priorRecordCheck": {
+    "path": "reports/iching/manual-scan-collations.json",
+    "sha256": "8d350fbee51db8bbb33695271fb28003731d5a0bb382b13c70b3238d6b811fdc",
+    "hexagrams3to7AlreadyRecorded": []
+  },
+  "pageMap": {
+    "屯": [
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+    ],
+    "蒙": [
+      69,
+      70,
+      71,
+      72
+    ],
+    "需": [
+      89,
+      90,
+      91,
+      92
+    ],
+    "訟": [
+      92,
+      93,
+      94,
+      95,
+      96,
+      97
+    ],
+    "師": [
+      97,
+      98,
+      99,
+      100
+    ],
+    "note": "PDF頁序；73至88頁為阮元校勘記。"
+  },
+  "scoring": "舊評分維持停用；未新增公式或AI判詞。",
+  "publishState": "NOT_COMMITTED_NOT_PUSHED",
+  "entries": [
+    {
+      "id": "3-0",
+      "label": "卦辭與經注",
+      "pages": [
+        64,
+        65,
+        66
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "057fdb8d21478b1813c06dc0071f7a61cc551f8abc343b1086f34e28f5119341",
+      "displaySha256": "057fdb8d21478b1813c06dc0071f7a61cc551f8abc343b1086f34e28f5119341",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-064.png",
+        "reports/iching/source-scans/team-03-07-page-065.png",
+        "reports/iching/source-scans/team-03-07-page-066.png"
+      ],
+      "corrections": [
+        {
+          "before": "而不得安居於事",
+          "after": "而不得安居于事",
+          "page": 66,
+          "note": "影像「居于事」，于字清楚。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-066-juyushi.png"
+        }
+      ],
+      "observations": [
+        "卦辭與彖、象、注疏全段已讀；「此已上說屯之自然之四德」與影像相合。",
+        "「此己下說屯之自然之象也」的己/已在65頁下半，未另做高倍裁切。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-064.png": "8e4c35c0695848e120a05369c97a06298fc3f68f4075ac401047914e6db8825d",
+        "reports/iching/source-scans/team-03-07-page-065.png": "bf1612060036dd1b0194fcc1c189da8076377da509563ac0544bde170a160206",
+        "reports/iching/source-scans/team-03-07-page-066.png": "c0ff0a2b3f84b6c7a7104241949b03af79574f3a971e517b14eb04048f43ef2c"
+      }
+    },
+    {
+      "id": "3-1",
+      "label": "初九",
+      "pages": [
+        66
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "6890c0db654ad551d7d8a03ffc46664d69387994ee4f916a79ea9909b9e38582",
+      "displaySha256": "6890c0db654ad551d7d8a03ffc46664d69387994ee4f916a79ea9909b9e38582",
+      "boundary": "初九全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-066.png"
+      ],
+      "corrections": [
+        {
+          "before": "言巳止為前進有難",
+          "after": "言已止為前進有難",
+          "page": 66,
+          "note": "影像作已（非全封口之巳）。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-066-yanyi.png"
+        }
+      ],
+      "observations": [
+        "磐桓、息亂以靜、守靜以侯、弘正在謙、以貴下賤各段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-066.png": "c0ff0a2b3f84b6c7a7104241949b03af79574f3a971e517b14eb04048f43ef2c"
+      }
+    },
+    {
+      "id": "3-2",
+      "label": "六二",
+      "pages": [
+        66,
+        67
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "47d5748d1347cf8351e18326c057ed17e2aa23a633bde4e65083bb377a3edd7a",
+      "displaySha256": "47d5748d1347cf8351e18326c057ed17e2aa23a633bde4e65083bb377a3edd7a",
+      "boundary": "六二全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-066.png",
+        "reports/iching/source-scans/team-03-07-page-067.png"
+      ],
+      "corrections": [
+        {
+          "before": "言二非有初九與巳作寇害",
+          "after": "言二非有初九與己作寇害",
+          "page": 67,
+          "note": "影像非全封口之巳，形近己。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-yiqian-yuji.png"
+        },
+        {
+          "before": "即初不害巳也",
+          "after": "即初不害己也",
+          "page": 67,
+          "note": "高倍裁切己字開口清楚。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-haiji.png"
+        },
+        {
+          "before": "巳前有難",
+          "after": "已前有難",
+          "page": 67,
+          "note": "影像作已。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-yiqian-yuji.png"
+        },
+        {
+          "before": "經夕之後",
+          "after": "經久之後",
+          "page": 67,
+          "note": "影像右行「所陵經久之後乃得與應相合」，作久不作夕。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-jingjiu-naji-fangji.png"
+        },
+        {
+          "before": "非唯男女而巳",
+          "after": "非唯男女而已",
+          "page": 67,
+          "note": "影像作已。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-zhuji-eryi.png"
+        },
+        {
+          "before": "義皆仿於此",
+          "after": "義皆倣於此",
+          "page": 67,
+          "note": "影像亻＋方＋攵作倣；倣/仿屬異體，是否統一請依整合政策。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-fang.png"
+        }
+      ],
+      "observations": [
+        "注「故屯邅屯時方屯難」高倍核對，影像確有「屯」字（故屯邅、屯時方屯難），錄文正確。",
+        "子夏傳、馬季長、鄭玄引文與影像相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-066.png": "c0ff0a2b3f84b6c7a7104241949b03af79574f3a971e517b14eb04048f43ef2c",
+        "reports/iching/source-scans/team-03-07-page-067.png": "cfd7b9964c11210f910136ce2d21cda0efc9509d467bfab09a226d62b27e3324"
+      }
+    },
+    {
+      "id": "3-3",
+      "label": "六三",
+      "pages": [
+        67,
+        68
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "549ca1c060d0bb1d6417408672f5e91464053db4380be97b080a1d406eb4cca8",
+      "displaySha256": "549ca1c060d0bb1d6417408672f5e91464053db4380be97b080a1d406eb4cca8",
+      "boundary": "六三全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-067.png",
+        "reports/iching/source-scans/team-03-07-page-068.png"
+      ],
+      "corrections": [
+        {
+          "before": "不妨已路",
+          "after": "不妨己路",
+          "page": 67,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-jingjiu-naji-fangji.png"
+        },
+        {
+          "before": "當有虞官助已",
+          "after": "當有虞官助己",
+          "page": 67,
+          "note": "影像己字開口清楚。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-zhuji-eryi.png"
+        },
+        {
+          "before": "不自揆度彼五之情納已以否",
+          "after": "不自揆度彼五之情納己以否",
+          "page": 67,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-067-jingjiu-naji-fangji.png"
+        },
+        {
+          "before": "三雖比四，四不害已",
+          "after": "三雖比四，四不害己",
+          "page": 68,
+          "note": "影像作己。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png"
+        },
+        {
+          "before": "揆度五之情意納已以否",
+          "after": "揆度五之情意納己以否",
+          "page": 68,
+          "note": "影像作己。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png"
+        },
+        {
+          "before": "是巳成之事，事巳顯者",
+          "after": "是已成之事，事已顯者",
+          "page": 68,
+          "note": "影像兩字均非全封口之巳；高倍裁切見開口，已/己需覆核。巳/已/己三形在此印本為筆畫開口程度之差，影像判讀已盡量放大；仍請整合者覆核，不以語意定字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-068-yicheng.png"
+        }
+      ],
+      "observations": [
+        "「必不得虞故云唯入于林中」影像亦作虞，錄文不改。",
+        "「身夫屯邅」影像亦作夫，不按語意改為失。"
+      ],
+      "unresolved": [
+        "「是已成之事，事已顯者」高倍下開口較大，形亦近己；本組按已提出，需整合者以同頁其他已/己對照定字。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-067.png": "cfd7b9964c11210f910136ce2d21cda0efc9509d467bfab09a226d62b27e3324",
+        "reports/iching/source-scans/team-03-07-page-068.png": "f7489079f54bb084053a8596dff9c8075cf9041a39f6f251b8588758b1463ff8"
+      }
+    },
+    {
+      "id": "3-4",
+      "label": "六四",
+      "pages": [
+        68
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "d7fa97c77b75498d2b147a25ee3a3e8405bd2ab00903f79cd4e5b625e0e2fd8b",
+      "displaySha256": "d7fa97c77b75498d2b147a25ee3a3e8405bd2ab00903f79cd4e5b625e0e2fd8b",
+      "boundary": "六四全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-068.png"
+      ],
+      "corrections": [
+        {
+          "before": "不害巳志者也",
+          "after": "不害己志者也",
+          "page": 68,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png"
+        },
+        {
+          "before": "慮二妨巳路",
+          "after": "慮二妨己路",
+          "page": 68,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png"
+        },
+        {
+          "before": "知初納巳",
+          "after": "知初納己",
+          "page": 68,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png"
+        },
+        {
+          "before": "知二不害巳志",
+          "after": "知二不害己志",
+          "page": 68,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png"
+        }
+      ],
+      "observations": [
+        "經注疏全段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-068.png": "f7489079f54bb084053a8596dff9c8075cf9041a39f6f251b8588758b1463ff8"
+      }
+    },
+    {
+      "id": "3-5",
+      "label": "九五",
+      "pages": [
+        68
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "b8421e9431497faec1bac48f80e9aaf3d927eba9eb797bfc0006af6ef4e05bce",
+      "displaySha256": "b8421e9431497faec1bac48f80e9aaf3d927eba9eb797bfc0006af6ef4e05bce",
+      "boundary": "九五全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-068.png"
+      ],
+      "corrections": [
+        {
+          "before": "在於同好",
+          "after": "在于同好",
+          "page": 68,
+          "note": "影像正義「在于同好」作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-068.png"
+        }
+      ],
+      "observations": [
+        "錄文「系應」，影像作「繫應」；錄文「群小」，影像作「羣小」；屬既定字形轉寫，不另列校記。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-068.png": "f7489079f54bb084053a8596dff9c8075cf9041a39f6f251b8588758b1463ff8"
+      }
+    },
+    {
+      "id": "3-6",
+      "label": "上六",
+      "pages": [
+        68,
+        69
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "a85fa61b0d320101221936352ec3a4f06b60f024aa7d69058fd5093ba9630292",
+      "displaySha256": "a85fa61b0d320101221936352ec3a4f06b60f024aa7d69058fd5093ba9630292",
+      "boundary": "上六全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-068.png",
+        "reports/iching/source-scans/team-03-07-page-069.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "窮困闉厄、泣血漣如、何可久長全段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-068.png": "f7489079f54bb084053a8596dff9c8075cf9041a39f6f251b8588758b1463ff8",
+        "reports/iching/source-scans/team-03-07-page-069.png": "2b6809196ca49b260b3edfb7f481069f618163ddea659609d09a77d5f0f2de91"
+      }
+    },
+    {
+      "id": "4-0",
+      "label": "卦辭與經注",
+      "pages": [
+        69,
+        70
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "e17f3eca372dd0c427f196a782818b8beae20c3c9b3a7161fdb8c12a803d8750",
+      "displaySha256": "e17f3eca372dd0c427f196a782818b8beae20c3c9b3a7161fdb8c12a803d8750",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-069.png",
+        "reports/iching/source-scans/team-03-07-page-070.png"
+      ],
+      "corrections": [
+        {
+          "before": "唯原亨通",
+          "after": "唯願亨通",
+          "page": 69,
+          "note": "影像「物皆蒙昧唯願亨通」作願。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-069.png"
+        },
+        {
+          "before": "意原亨通",
+          "after": "意願亨通",
+          "page": 69,
+          "note": "影像「物既闇弱而意願亨通」作願。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-069.png"
+        }
+      ],
+      "observations": [
+        "初筮告、再三瀆、利貞、彖、象各段與影像相合。",
+        "錄文《系辭》影像作繫辭，屬字形轉寫。",
+        "「自此以上，《彖》辭總釋」高倍見彖字，相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-069.png": "2b6809196ca49b260b3edfb7f481069f618163ddea659609d09a77d5f0f2de91",
+        "reports/iching/source-scans/team-03-07-page-070.png": "55749b9dabf3646cb8566eb5b668f5e77c65d47f2f4cd78c45cc4d1471c04bcb"
+      }
+    },
+    {
+      "id": "4-1",
+      "label": "初六",
+      "pages": [
+        70
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "f8e3274576be1e62b1f7acc8b0ed29787024cdd0151f477c4c9d4fb5c0e33b0d",
+      "displaySha256": "f8e3274576be1e62b1f7acc8b0ed29787024cdd0151f477c4c9d4fb5c0e33b0d",
+      "boundary": "初六全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-070.png"
+      ],
+      "corrections": [
+        {
+          "before": "故利用刑戮於人",
+          "after": "故利用刑戮于人",
+          "page": 70,
+          "note": "高倍裁切作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-070-xingluyu.png"
+        },
+        {
+          "before": "鞭撲不可不施於家",
+          "after": "鞭扑不可不施於家",
+          "page": 70,
+          "note": "影像作扑（手旁卜）。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-070-bianpu.png"
+        }
+      ],
+      "observations": [
+        "在足曰桎、在手曰梏、小雅杻械之訓與影像相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-070.png": "55749b9dabf3646cb8566eb5b668f5e77c65d47f2f4cd78c45cc4d1471c04bcb"
+      }
+    },
+    {
+      "id": "4-2",
+      "label": "九二",
+      "pages": [
+        70,
+        71
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "24386c3055c518f5d12f58920e447dc6aa17730fc6d6e112aab624df733f7dcf",
+      "displaySha256": "24386c3055c518f5d12f58920e447dc6aa17730fc6d6e112aab624df733f7dcf",
+      "boundary": "九二全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-070.png",
+        "reports/iching/source-scans/team-03-07-page-071.png"
+      ],
+      "corrections": [
+        {
+          "before": "婦者，配巳而成德者也",
+          "after": "婦者，配己而成德者也",
+          "page": 71,
+          "note": "影像「配己」。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-071.png"
+        }
+      ],
+      "observations": [
+        "童蒙悉來歸己、以己之兩陽、幹了其任與影像相合。"
+      ],
+      "unresolved": [
+        "錄文注疏「○注「親而得中」。○正義曰：「親而得中」者」，影像此處讀作「○注親而得中○王氏曰親而得中者」，王字清楚、氏字可辨；與本書通例「正義曰」不同，不按通例改，也不直接改錄文，請以他本核對。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-070.png": "55749b9dabf3646cb8566eb5b668f5e77c65d47f2f4cd78c45cc4d1471c04bcb",
+        "reports/iching/source-scans/team-03-07-page-071.png": "b70c2e09a2dbf87ac5cd7ba0f6ece049c4a3d3d9fee0e82afb473cb34eb7410e"
+      }
+    },
+    {
+      "id": "4-3",
+      "label": "六三",
+      "pages": [
+        71
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "3ea86e150f56b7c83cb2af51d26a07adaff7c38f3fbb78719f4cf80139e2a9b9",
+      "displaySha256": "3ea86e150f56b7c83cb2af51d26a07adaff7c38f3fbb78719f4cf80139e2a9b9",
+      "boundary": "六三全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-071.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "勿用取女、見金夫、女之為禮、不有躬無攸利全段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-071.png": "b70c2e09a2dbf87ac5cd7ba0f6ece049c4a3d3d9fee0e82afb473cb34eb7410e"
+      }
+    },
+    {
+      "id": "4-4",
+      "label": "六四",
+      "pages": [
+        71,
+        72
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "f1f1f55b14118f5e5281c0c16aa088709f954af3321111efc4221eee636cfbf3",
+      "displaySha256": "f1f1f55b14118f5e5281c0c16aa088709f954af3321111efc4221eee636cfbf3",
+      "boundary": "六四全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-071.png",
+        "reports/iching/source-scans/team-03-07-page-072.png"
+      ],
+      "corrections": [
+        {
+          "before": "故曰困於蒙昧而有鄙吝",
+          "after": "故曰困于蒙昧而有鄙吝",
+          "page": 71,
+          "note": "高倍裁切作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-071-kunyu.png"
+        }
+      ],
+      "observations": [
+        "注陽實也及陽主生息、陰主消損一段在72頁，相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-071.png": "b70c2e09a2dbf87ac5cd7ba0f6ece049c4a3d3d9fee0e82afb473cb34eb7410e",
+        "reports/iching/source-scans/team-03-07-page-072.png": "1f6ce2d24e2cf2ab9605119b27cd6b18c40fc4f778ae38b2b1b1d681b817edd6"
+      }
+    },
+    {
+      "id": "4-5",
+      "label": "六五",
+      "pages": [
+        72
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "70084cc51f6ad5b17286a853c394d210196980e9481f6c1eb0a3e9091c1ba36c",
+      "displaySha256": "70084cc51f6ad5b17286a853c394d210196980e9481f6c1eb0a3e9091c1ba36c",
+      "boundary": "六五全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-072.png"
+      ],
+      "corrections": [
+        {
+          "before": "不勞巳之聰明",
+          "after": "不勞己之聰明",
+          "page": 72,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-072.png"
+        }
+      ],
+      "observations": [
+        "錄文「外跡」影像作「外迹」，屬異體轉寫。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-072.png": "1f6ce2d24e2cf2ab9605119b27cd6b18c40fc4f778ae38b2b1b1d681b817edd6"
+      }
+    },
+    {
+      "id": "4-6",
+      "label": "上九",
+      "pages": [
+        72
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "b7056ed7987cc7f981ef156c986719a3add583e2855e575a4fedbee087d83ead",
+      "displaySha256": "b7056ed7987cc7f981ef156c986719a3add583e2855e575a4fedbee087d83ead",
+      "boundary": "上九全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-072.png"
+      ],
+      "corrections": [
+        {
+          "before": "童蒙原發而已能擊去之",
+          "after": "童蒙願發而己能擊去之",
+          "page": 72,
+          "note": "影像「童蒙願發而己能擊去之」：原作願，已作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-072.png"
+        },
+        {
+          "before": "為之捍禦，則物咸附之。若欲",
+          "after": "為之扞禦，則物咸附之。若欲",
+          "page": 72,
+          "note": "王注影像作扞（手旁干）。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-072.png"
+        },
+        {
+          "before": "為之捍禦，則物咸附之，故",
+          "after": "為之扞禦，則物咸附之，故",
+          "page": 72,
+          "note": "正義影像亦作扞。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-072.png"
+        }
+      ],
+      "observations": [
+        "象及疏「所宜利為物禦寇者」至「上下彌更順從也」相合；72頁止於「周易兼義卷第一」。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-072.png": "1f6ce2d24e2cf2ab9605119b27cd6b18c40fc4f778ae38b2b1b1d681b817edd6"
+      }
+    },
+    {
+      "id": "5-0",
+      "label": "卦辭與經注",
+      "pages": [
+        89,
+        90
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "6716f5a2bcc9f9dfee28c9d06295e43fb4db42bbfb79c463e67ceef26e192136",
+      "displaySha256": "6716f5a2bcc9f9dfee28c9d06295e43fb4db42bbfb79c463e67ceef26e192136",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-089.png",
+        "reports/iching/source-scans/team-03-07-page-090.png"
+      ],
+      "corrections": [
+        {
+          "before": "雨是巳下之物",
+          "after": "雨是已下之物",
+          "page": 90,
+          "note": "影像作已。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-090.png"
+        }
+      ],
+      "observations": [
+        "卷二自89頁起；73至88頁為阮元校勘記，非本組經注疏正文，未作對讀。",
+        "錄文「系辭」三處影像均作「繫辭」，「剛彊」相合。",
+        "注「童蒙已發」與影像相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-089.png": "de110ebf6b9ac28211214aff49d7fac890e4c3938081dfaf98719b8497a1862c",
+        "reports/iching/source-scans/team-03-07-page-090.png": "8205260138fae0e8276293ec881146d9d02a5ec02cd2ee22e9129af8cfe78262"
+      }
+    },
+    {
+      "id": "5-1",
+      "label": "初九",
+      "pages": [
+        90
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "6d88304b64a24981bbfe0d3b9b4c1ae776e578a643b25f3ec0255ba2b71f5e91",
+      "displaySha256": "6d88304b64a24981bbfe0d3b9b4c1ae776e578a643b25f3ec0255ba2b71f5e91",
+      "boundary": "初九全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-090.png"
+      ],
+      "corrections": [
+        {
+          "before": "《象》曰：「需於郊」",
+          "after": "《象》曰：「需于郊」",
+          "page": 90,
+          "note": "影像象辭作需于郊。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-090.png"
+        }
+      ],
+      "observations": [
+        "居需之時、遠難待時、得無咎而已相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-090.png": "8205260138fae0e8276293ec881146d9d02a5ec02cd2ee22e9129af8cfe78262"
+      }
+    },
+    {
+      "id": "5-2",
+      "label": "九二",
+      "pages": [
+        90
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "2ae9979b23dcaf688a7c0fa117cd900b6a08cb092ea1900f90c600324a9671b7",
+      "displaySha256": "2ae9979b23dcaf688a7c0fa117cd900b6a08cb092ea1900f90c600324a9671b7",
+      "boundary": "九二全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-090.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "注「故曰需於沙也」影像亦作於，與經「需于沙」不同，均原樣保留。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-090.png": "8205260138fae0e8276293ec881146d9d02a5ec02cd2ee22e9129af8cfe78262"
+      }
+    },
+    {
+      "id": "5-3",
+      "label": "九三",
+      "pages": [
+        90,
+        91
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "61a0ef8a97309e79cc38e3652f789aa8957524863fc6aea3f413d0a4de7b5d8f",
+      "displaySha256": "61a0ef8a97309e79cc38e3652f789aa8957524863fc6aea3f413d0a4de7b5d8f",
+      "boundary": "九三全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-090.png",
+        "reports/iching/source-scans/team-03-07-page-091.png"
+      ],
+      "corrections": [
+        {
+          "before": "九三：需於泥",
+          "after": "九三：需于泥",
+          "page": 90,
+          "note": "影像經文作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-090.png"
+        },
+        {
+          "before": "難必害已",
+          "after": "難必害己",
+          "page": 90,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-090.png"
+        },
+        {
+          "before": "《象》曰：「需於泥」",
+          "after": "《象》曰：「需于泥」",
+          "page": 91,
+          "note": "影像象辭作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "釋「需於泥」之義",
+          "after": "釋「需于泥」之義",
+          "page": 91,
+          "note": "影像正義作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "已若敬慎",
+          "after": "己若敬慎",
+          "page": 91,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        }
+      ],
+      "observations": [
+        "泥猶居水之外、未陷其剛、自由也各句相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-090.png": "8205260138fae0e8276293ec881146d9d02a5ec02cd2ee22e9129af8cfe78262",
+        "reports/iching/source-scans/team-03-07-page-091.png": "f870ff0b281bd33559326477d4c700b85c38c32d667dceee3fe6c05edbd1207d"
+      }
+    },
+    {
+      "id": "5-4",
+      "label": "六四",
+      "pages": [
+        91
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "f51db0926deaab024df389cb97c4a22d0eced8067367027895f81729ca53472a",
+      "displaySha256": "f51db0926deaab024df389cb97c4a22d0eced8067367027895f81729ca53472a",
+      "boundary": "六四全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-091.png"
+      ],
+      "corrections": [
+        {
+          "before": "六四：需於血",
+          "after": "六四：需于血",
+          "page": 91,
+          "note": "影像經文作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "故曰「需於血，出自穴」也",
+          "after": "故曰「需于血，出自穴」也",
+          "page": 91,
+          "note": "王注影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "「六四需於血出自穴」",
+          "after": "「六四需于血出自穴」",
+          "page": 91,
+          "note": "正義標目影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "「需於血」者，謂陰陽",
+          "after": "「需于血」者，謂陰陽",
+          "page": 91,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "言待時於血",
+          "after": "言待時于血",
+          "page": 91,
+          "note": "影像「言待時于血，猶待時於難中也」，前于後於。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "故《象》云「需於血，順以聽命」也",
+          "after": "故《象》云「需于血，順以聽命」也",
+          "page": 91,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "《象》曰：「需於血」",
+          "after": "《象》曰：「需于血」",
+          "page": 91,
+          "note": "影像象辭作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        }
+      ],
+      "observations": [
+        "三來逼己、坤上六其血玄黃、戰鬭/戰鬥字形相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-091.png": "f870ff0b281bd33559326477d4c700b85c38c32d667dceee3fe6c05edbd1207d"
+      }
+    },
+    {
+      "id": "5-5",
+      "label": "九五",
+      "pages": [
+        91
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "2a7d4e48d5e53919c1dbaae3d93e45508c431a943c97fdd6924725d94523be3d",
+      "displaySha256": "2a7d4e48d5e53919c1dbaae3d93e45508c431a943c97fdd6924725d94523be3d",
+      "boundary": "九五全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-091.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "已得天位、酒食而已獲貞吉、遞相宴樂相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-091.png": "f870ff0b281bd33559326477d4c700b85c38c32d667dceee3fe6c05edbd1207d"
+      }
+    },
+    {
+      "id": "5-6",
+      "label": "上六",
+      "pages": [
+        91,
+        92
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "2229c24bbc3c828cb2963ace33d719f33e2af7acc6086390411e23e07e31619c",
+      "displaySha256": "2229c24bbc3c828cb2963ace33d719f33e2af7acc6086390411e23e07e31619c",
+      "boundary": "上六全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-091.png",
+        "reports/iching/source-scans/team-03-07-page-092.png"
+      ],
+      "corrections": [
+        {
+          "before": "上六：入於穴",
+          "after": "上六：入于穴",
+          "page": 91,
+          "note": "影像經文作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "與三為應，三來之已，乃為己援",
+          "after": "與三為應，三來之己，乃為己援",
+          "page": 91,
+          "note": "王注影像「三來之己乃為己援」，兩字同形。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-091.png"
+        },
+        {
+          "before": "「上六入於穴」者",
+          "after": "「上六入于穴」者",
+          "page": 92,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-092.png"
+        },
+        {
+          "before": "乃「入於穴」而居也",
+          "after": "乃「入于穴」而居也",
+          "page": 92,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-092.png"
+        },
+        {
+          "before": "但畏於險難",
+          "after": "但畏于險難",
+          "page": 92,
+          "note": "高倍裁切作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-092-weiyu.png"
+        },
+        {
+          "before": "言已雖不當位",
+          "after": "言己雖不當位",
+          "page": 92,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-092-yanji.png"
+        }
+      ],
+      "observations": [
+        "今由己能敬之、需之一卦、並皆放此相合。"
+      ],
+      "unresolved": [
+        "正義「上六與三相應，三來之已，不為禍害」：影像在92頁首欄末字，高倍見上橫與中橫間左側近乎封口，形介於巳/已/己之間，無法定字，錄文維持已，列未解。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-091.png": "f870ff0b281bd33559326477d4c700b85c38c32d667dceee3fe6c05edbd1207d",
+        "reports/iching/source-scans/team-03-07-page-092.png": "0fb00038009d8cea7f9c288d534cdcd3f87cf1e7930d95b9d476ab154469f8f5"
+      }
+    },
+    {
+      "id": "6-0",
+      "label": "卦辭與經注",
+      "pages": [
+        92,
+        93,
+        94
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "eaf33c36b349717a792fd711db7f3a56b733b887eaae1eb49c758dd5f17076a5",
+      "displaySha256": "eaf33c36b349717a792fd711db7f3a56b733b887eaae1eb49c758dd5f17076a5",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-092.png",
+        "reports/iching/source-scans/team-03-07-page-093.png",
+        "reports/iching/source-scans/team-03-07-page-094.png"
+      ],
+      "corrections": [
+        {
+          "before": "不利涉大川」，入於淵也",
+          "after": "不利涉大川」，入于淵也",
+          "page": 92,
+          "note": "影像彖辭作入于淵。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-092.png"
+        },
+        {
+          "before": "至「入於淵也」",
+          "after": "至「入于淵也」",
+          "page": 93,
+          "note": "影像正義標目作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-093.png"
+        },
+        {
+          "before": "「不利涉大川，入於淵」者",
+          "after": "「不利涉大川，入于淵」者",
+          "page": 93,
+          "note": "影像作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-093.png"
+        },
+        {
+          "before": "若以訟事往涉於川，即必墜於深淵而陷於難也",
+          "after": "若以訟事往涉于川，即必墜于深淵而陷于難也",
+          "page": 93,
+          "note": "影像三處均作于。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-093.png"
+        },
+        {
+          "before": "他皆仿此",
+          "after": "他皆倣此",
+          "page": 93,
+          "note": "影像作倣；異體，是否統一請依整合政策。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-093.png"
+        }
+      ],
+      "observations": [
+        "王注「唯有信而見塞懼者」至「應斯任也」與影像相合；注疏「己且不可」相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-092.png": "0fb00038009d8cea7f9c288d534cdcd3f87cf1e7930d95b9d476ab154469f8f5",
+        "reports/iching/source-scans/team-03-07-page-093.png": "dad9d6dc1a9f4567478a57cb385b370f4c3c11b223d45fc307507d4781bbf182",
+        "reports/iching/source-scans/team-03-07-page-094.png": "5794c383fbc556d5072f3a3ff68a1f9b0a4a479162d78f3cdc95c70217247b66"
+      }
+    },
+    {
+      "id": "6-1",
+      "label": "初六",
+      "pages": [
+        94
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "f5dcf2155db54a7fbe410f26b83d1951ae6ce87fd210a600dcf31e7155d01b40",
+      "displaySha256": "f5dcf2155db54a7fbe410f26b83d1951ae6ce87fd210a600dcf31e7155d01b40",
+      "boundary": "初六全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-094.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "犯己、不獲己、言己是陰柔、己能辯訟均與影像相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-094.png": "5794c383fbc556d5072f3a3ff68a1f9b0a4a479162d78f3cdc95c70217247b66"
+      }
+    },
+    {
+      "id": "6-2",
+      "label": "九二",
+      "pages": [
+        94,
+        95
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "94db2ecb0a1e8d070b15e0e81c716822485c1561dcd9f9d477be04ccc55bb0a5",
+      "displaySha256": "94db2ecb0a1e8d070b15e0e81c716822485c1561dcd9f9d477be04ccc55bb0a5",
+      "boundary": "九二全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-094.png",
+        "reports/iching/source-scans/team-03-07-page-095.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "鄭注禮記、周禮小司徒、不易一易再易之田、王肅云等全段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-094.png": "5794c383fbc556d5072f3a3ff68a1f9b0a4a479162d78f3cdc95c70217247b66",
+        "reports/iching/source-scans/team-03-07-page-095.png": "961ee0dc4f8f7bcaa37737e97e20565bc274fd480983874b528a47a5c41ac5a9"
+      }
+    },
+    {
+      "id": "6-3",
+      "label": "六三",
+      "pages": [
+        95
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "55099659e891527348daff5c1f14ac3edc15133444310f129d8f34710aff4b46",
+      "displaySha256": "55099659e891527348daff5c1f14ac3edc15133444310f129d8f34710aff4b46",
+      "boundary": "六三全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-095.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "錄文「系應」影像作「繫應」，屬字形轉寫；閒/間未逐字區分。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-095.png": "961ee0dc4f8f7bcaa37737e97e20565bc274fd480983874b528a47a5c41ac5a9"
+      }
+    },
+    {
+      "id": "6-4",
+      "label": "九四",
+      "pages": [
+        95,
+        96
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "e7233494aa972bfaff75e1cfcc491e9e3d768e6c6aa1143789ae30c9ff6776ac",
+      "displaySha256": "e7233494aa972bfaff75e1cfcc491e9e3d768e6c6aa1143789ae30c9ff6776ac",
+      "boundary": "九四全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-095.png",
+        "reports/iching/source-scans/team-03-07-page-096.png"
+      ],
+      "corrections": [
+        {
+          "before": "「為仁猶已」",
+          "after": "「為仁猶己」",
+          "page": 95,
+          "note": "王注影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-095.png"
+        }
+      ],
+      "observations": [
+        "正義「為仁由己」、初不犯己、己莫陵於初相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-095.png": "961ee0dc4f8f7bcaa37737e97e20565bc274fd480983874b528a47a5c41ac5a9",
+        "reports/iching/source-scans/team-03-07-page-096.png": "4e4dbc962a96362f50069163f36ffe44b0263f21626444b62322ed7502e5ef93"
+      }
+    },
+    {
+      "id": "6-5",
+      "label": "九五",
+      "pages": [
+        96
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "51b5ec13debe464fd0dfe9272d520c023f8b099e6fc82e7e7c2663d5ec14f9ee",
+      "displaySha256": "51b5ec13debe464fd0dfe9272d520c023f8b099e6fc82e7e7c2663d5ec14f9ee",
+      "boundary": "九五全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-096.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "一卦兩主、復卦、六卿春官秋官、賁卦柔來而文剛、需上六三人來各段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-096.png": "4e4dbc962a96362f50069163f36ffe44b0263f21626444b62322ed7502e5ef93"
+      }
+    },
+    {
+      "id": "6-6",
+      "label": "上九",
+      "pages": [
+        96,
+        97
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "4a2ed8bfe956fd010063986756927f9c4bd3d14e213f7bfb6f415e4be770b4fd",
+      "displaySha256": "4a2ed8bfe956fd010063986756927f9c4bd3d14e213f7bfb6f415e4be770b4fd",
+      "boundary": "上九全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-096.png",
+        "reports/iching/source-scans/team-03-07-page-097.png"
+      ],
+      "corrections": [
+        {
+          "before": "注云：「盤，大帶也。」",
+          "after": "注云：「鞶，大帶也。」",
+          "page": 97,
+          "note": "影像作鞶，與上文鞶厲同字。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-097.png"
+        }
+      ],
+      "observations": [
+        "鞶厲旒纓、杜元凱桓二年傳相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-096.png": "4e4dbc962a96362f50069163f36ffe44b0263f21626444b62322ed7502e5ef93",
+        "reports/iching/source-scans/team-03-07-page-097.png": "a41fd1bd3639a4e169abc4e9b13c6f6db9b0a9fba93ec7fb667012810c524e0f"
+      }
+    },
+    {
+      "id": "7-0",
+      "label": "卦辭與經注",
+      "pages": [
+        97,
+        98
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "d0c62c5b7dfdd1cdafb3a8163411d00f3da77dc41a19ea9a03b2b9095af1a70f",
+      "displaySha256": "d0c62c5b7dfdd1cdafb3a8163411d00f3da77dc41a19ea9a03b2b9095af1a70f",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-097.png",
+        "reports/iching/source-scans/team-03-07-page-098.png"
+      ],
+      "corrections": [
+        {
+          "before": "若不得丈人監臨之，無不畏懼",
+          "after": "若不得丈人監臨之，眾不畏懼",
+          "page": 97,
+          "note": "高倍裁切「監臨之眾不畏懼」，作眾。",
+          "imagePath": "reports/iching/source-scans/team-03-07-detail-097-zhongbuwei.png"
+        }
+      ],
+      "observations": [
+        "疏標目「丈人嚴戒之稱也」影像亦作戒，與王注「嚴莊」不同，均原樣保留。",
+        "其義已見於此相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-097.png": "a41fd1bd3639a4e169abc4e9b13c6f6db9b0a9fba93ec7fb667012810c524e0f",
+        "reports/iching/source-scans/team-03-07-page-098.png": "75c5935d7bad68ffa185ea1c35a3c70a3f83c26284ce850c410ca5f6d20b2546"
+      }
+    },
+    {
+      "id": "7-1",
+      "label": "初六",
+      "pages": [
+        98
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "ad4d3c5c09d595782924f3c36801f71cf311c334b81deceb6d76a45d47b6d63f",
+      "displaySha256": "ad4d3c5c09d595782924f3c36801f71cf311c334b81deceb6d76a45d47b6d63f",
+      "boundary": "初六全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-098.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "否臧、閫外之事、將軍所載、事不可赦耳全段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-098.png": "75c5935d7bad68ffa185ea1c35a3c70a3f83c26284ce850c410ca5f6d20b2546"
+      }
+    },
+    {
+      "id": "7-2",
+      "label": "九二",
+      "pages": [
+        98,
+        99
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "cd9207ebb035dbba114bf5af6e891960b86125bd283306c14b2962579b7cc3bf",
+      "displaySha256": "cd9207ebb035dbba114bf5af6e891960b86125bd283306c14b2962579b7cc3bf",
+      "boundary": "九二全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-098.png",
+        "reports/iching/source-scans/team-03-07-page-099.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "曲禮三賜不及車馬、一命受爵等相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-098.png": "75c5935d7bad68ffa185ea1c35a3c70a3f83c26284ce850c410ca5f6d20b2546",
+        "reports/iching/source-scans/team-03-07-page-099.png": "d6c9103d908255a9a34e7bf54c245bc61b58dc440a1f32d3045e1710165d9b37"
+      }
+    },
+    {
+      "id": "7-3",
+      "label": "六三",
+      "pages": [
+        99
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "0325c7deb8c257f87d2a3b412470a106596175f0000099d12531bd957c7d88b8",
+      "displaySha256": "0325c7deb8c257f87d2a3b412470a106596175f0000099d12531bd957c7d88b8",
+      "boundary": "六三全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-099.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "錄文「輿屍」影像作「輿尸」，屬字形轉寫，各卦相同。"
+      ],
+      "unresolved": [
+        "正義「乘二之剛，已又以陰居陽」：1.45倍影像形近己，未以高倍裁切確認，列未解。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-099.png": "d6c9103d908255a9a34e7bf54c245bc61b58dc440a1f32d3045e1710165d9b37"
+      }
+    },
+    {
+      "id": "7-4",
+      "label": "六四",
+      "pages": [
+        99
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "ed57982a670d21838efa4d39b6e697a8814c02eb3be53b890c88a7ad7ee0a492",
+      "displaySha256": "ed57982a670d21838efa4d39b6e697a8814c02eb3be53b890c88a7ad7ee0a492",
+      "boundary": "六四全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-099.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "漢書韓信「兵法欲右背山陵，前左水澤」相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-099.png": "d6c9103d908255a9a34e7bf54c245bc61b58dc440a1f32d3045e1710165d9b37"
+      }
+    },
+    {
+      "id": "7-5",
+      "label": "六五",
+      "pages": [
+        99,
+        100
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "0887f40077ba3edb358accae22e3701f403ce5dd33d7f7fee3c2ba1843933f82",
+      "displaySha256": "0887f40077ba3edb358accae22e3701f403ce5dd33d7f7fee3c2ba1843933f82",
+      "boundary": "六五全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-099.png",
+        "reports/iching/source-scans/team-03-07-page-100.png"
+      ],
+      "corrections": [
+        {
+          "before": "已不直則有咎",
+          "after": "己不直則有咎",
+          "page": 100,
+          "note": "影像作己，與下句己今得直同形。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-100.png"
+        },
+        {
+          "before": "以已是柔",
+          "after": "以己是柔",
+          "page": 100,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-100.png"
+        },
+        {
+          "before": "已又是陰",
+          "after": "己又是陰",
+          "page": 100,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/team-03-07-page-100.png"
+        }
+      ],
+      "observations": [
+        "物先犯己、莊氏云、注至往必得直相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-099.png": "d6c9103d908255a9a34e7bf54c245bc61b58dc440a1f32d3045e1710165d9b37",
+        "reports/iching/source-scans/team-03-07-page-100.png": "280f95cc010efa82af07f476a057ecccb8a615f6279a2ebe18c5c33e6bdc38b0"
+      }
+    },
+    {
+      "id": "7-6",
+      "label": "上六",
+      "pages": [
+        100
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列四部備要《周易正義》影像（PDF頁序），以約1.45倍半頁影像逐欄對讀經文、王注、正義（雙行小字先右後左），疑字另以2.2至3倍裁切放大；標點、引號、○與編輯標籤，以及無/无、為/爲、群/羣、系/繫、尸/屍、閒/間、跡/迹、鬥/鬭、彊/強等常見字形不作語義改寫，另列觀察。OCR只用於定位頁碼。此為協作初核，須統一整合者覆核，未修改權威檔與生成資料。",
+      "transcriptionSha256": "864f6ead595eeda5423ae586327df569d23aa37a150909e9d59076c06590721a",
+      "displaySha256": "864f6ead595eeda5423ae586327df569d23aa37a150909e9d59076c06590721a",
+      "boundary": "上六全段，止於下一段開始之前（經、注、疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/team-03-07-page-100.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "大君有命、開國承家、小人勿用全段相合；師卦止於100頁。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-03-07-page-100.png": "280f95cc010efa82af07f476a057ecccb8a615f6279a2ebe18c5c33e6bdc38b0"
+      }
+    }
+  ]
+}

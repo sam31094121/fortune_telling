@@ -1,0 +1,30 @@
+{
+  "kingWen": 54,
+  "edition": "四部備要周易正義",
+  "status": "PARTIAL_COLLATION_VARIANTS_RETAINED",
+  "scope": "已實讀297至300頁；下列三段尚未升格，與已核九二、九四、六五、上六分開。",
+  "entries": [
+    {
+      "id": "54-0",
+      "pages": [297,298],
+      "proofImages": ["reports/iching/source-scans/guimei-full-297.png","reports/iching/source-scans/guimei-full-298.png"],
+      "observations": [
+        "影像注為履於不正說動以進；固定錄文為履於皆不當位釋征凶之義。屬長句版本差異，須分版本記錄，不冒作單字OCR錯誤。",
+        "影像略例引用明為二四各在一卦之下，錄文為三四。",
+        "姊與娣多處不同，需併讀本卷校勘記；尚未逐一建立異文表。"
+      ]
+    },
+    {
+      "id": "54-1",
+      "pages": [298,299],
+      "proofImages": ["reports/iching/source-scans/guimei-full-298.png","reports/iching/source-scans/guimei-full-299.png"],
+      "observations": ["疏標題貞吉影像亦作貞吉，不能因爻辭征吉就自行改掉。","從娣與從姊在注疏有異，需與校勘記逐處對齊。"]
+    },
+    {
+      "id": "54-3",
+      "pages": [299],
+      "proofImages": ["reports/iching/source-scans/guimei-full-299.png"],
+      "observations": ["錄文室主猶存，影像注作室主獨存，需分版本保留。","錄文為末值其時也，影像為未值其時也；待與其餘異文一起編入校記。"]
+    }
+  ]
+}

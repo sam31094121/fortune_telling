@@ -1,0 +1,992 @@
+{
+  "scope": "40解、41損、42益、43夬、44姤，35完整段落的獨立初校；須主代理復核並納入共享校記後才能升正式VERIFIED。",
+  "edition": "四部備要・周易正義",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "entries": [
+    {
+      "id": "40-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        235,
+        236
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-235.png",
+        "reports/iching/source-scans/worker40-44-page-236.png"
+      ],
+      "transcriptionSha256": "1aa89d6574314d4cc0ca71251f6ac372d71d55a12cff7ebac33a1c64eefa611a",
+      "displaySha256": "1aa89d6574314d4cc0ca71251f6ac372d71d55a12cff7ebac33a1c64eefa611a",
+      "differences": [
+        {
+          "before": "百果草木皆甲圻",
+          "after": "百果草木皆甲坼",
+          "page": 235,
+          "occurrences": 1
+        },
+        {
+          "before": "無圻而不釋也",
+          "after": "無坼而不釋也",
+          "page": 235,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "235頁放大細圖可見注文「無坼而不釋也」。音義、經注疏至236頁大象末均已讀。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "40-1",
+      "label": "初六",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        236
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-236.png"
+      ],
+      "transcriptionSha256": "3949877594522bdff3d1bf8ba11490bf842ac9f0000385223fa8dac6e756acd2",
+      "displaySha256": "3949877594522bdff3d1bf8ba11490bf842ac9f0000385223fa8dac6e756acd2",
+      "differences": [],
+      "observations": [
+        "「或有過咎非其理也」八字有無之版本說明原疏即有，保留。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "40-2",
+      "label": "九二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        236
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-236.png"
+      ],
+      "transcriptionSha256": "8d2691a81a303198ab66ee839d32c05be76bb5125034fb7a77c0b4ee71bb95b5",
+      "displaySha256": "8d2691a81a303198ab66ee839d32c05be76bb5125034fb7a77c0b4ee71bb95b5",
+      "differences": [
+        {
+          "before": "得乎無理中之道",
+          "after": "得乎理中之道",
+          "page": 236,
+          "occurrences": 1
+        },
+        {
+          "before": "搜獲歡盡",
+          "after": "搜獲權盡",
+          "page": 236,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "放大236頁確認權字，不依語意改成殆。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "40-3",
+      "label": "六三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        236,
+        237
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-236.png",
+        "reports/iching/source-scans/worker40-44-page-237.png"
+      ],
+      "transcriptionSha256": "ca850940ee01a36012332973cf614b24e016845b707872c001d788853fdf8dcc",
+      "displaySha256": "ca850940ee01a36012332973cf614b24e016845b707872c001d788853fdf8dcc",
+      "differences": [
+        {
+          "before": "自已所致",
+          "after": "自己所致",
+          "page": 236,
+          "occurrences": 1
+        },
+        {
+          "before": "六三，矢正無應",
+          "after": "六三，失正無應",
+          "page": 236,
+          "occurrences": 1
+        },
+        {
+          "before": "非巳所有",
+          "after": "非己所有",
+          "page": 236,
+          "occurrences": 1
+        },
+        {
+          "before": "雖由已之招",
+          "after": "雖由己之招",
+          "page": 237,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "40-4",
+      "label": "九四",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        237
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-237.png"
+      ],
+      "transcriptionSha256": "6fde4d475a78f2df0dccc8d5c1a8cd657cf0e04529d2a4087c7c9fd8bc504658",
+      "displaySha256": "6fde4d475a78f2df0dccc8d5c1a8cd657cf0e04529d2a4087c7c9fd8bc504658",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "40-5",
+      "label": "六五",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        237
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-237.png"
+      ],
+      "transcriptionSha256": "cd9aa8bf129cce8bf465850c6acd3ae69330bdefd1b6385d5fe117c6ee60000d",
+      "displaySha256": "cd9aa8bf129cce8bf465850c6acd3ae69330bdefd1b6385d5fe117c6ee60000d",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "40-6",
+      "label": "上六",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        237,
+        238
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-237.png",
+        "reports/iching/source-scans/worker40-44-page-238.png"
+      ],
+      "transcriptionSha256": "2a2e7ad6837234eab266ca1cedf4bf083822184e591770c1b6ffcbef18a66b86",
+      "displaySha256": "2a2e7ad6837234eab266ca1cedf4bf083822184e591770c1b6ffcbef18a66b86",
+      "differences": [
+        {
+          "before": "故以譬於集",
+          "after": "故以譬於隼",
+          "page": 237,
+          "occurrences": 1
+        },
+        {
+          "before": "公宅臣之極",
+          "after": "公者臣之極",
+          "page": 237,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "上六末象疏跨238頁首欄，已讀至「故云以解悖也」。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "41-0",
+      "label": "卦辭與經注",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        238,
+        239
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-238.png",
+        "reports/iching/source-scans/worker40-44-page-239.png"
+      ],
+      "transcriptionSha256": "8fc2d2144a4f97ce94b2b617a2f6ef2976d40d98f783b9ce33e3abf01762c5cd",
+      "displaySha256": "8fc2d2144a4f97ce94b2b617a2f6ef2976d40d98f783b9ce33e3abf01762c5cd",
+      "differences": [],
+      "observations": [
+        "238頁王注「損柔益上」「損剛而不為邪」均照印本保留，不依義理改字。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "41-1",
+      "label": "初九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        239
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-239.png"
+      ],
+      "transcriptionSha256": "c09dffa3b66c91926cae0442d835dd6654deca08f783ab9630d1ced0d4a164d8",
+      "displaySha256": "c09dffa3b66c91926cae0442d835dd6654deca08f783ab9630d1ced0d4a164d8",
+      "differences": [
+        {
+          "before": "雖免乎無咎",
+          "after": "雖免乎咎",
+          "page": 239,
+          "occurrences": 1
+        },
+        {
+          "before": "巳事",
+          "after": "已事",
+          "page": 239,
+          "occurrences": 4
+        },
+        {
+          "before": "巳，竟也",
+          "after": "已，竟也",
+          "page": 239,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "41-2",
+      "label": "九二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        239,
+        240
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-239.png",
+        "reports/iching/source-scans/worker40-44-page-240.png"
+      ],
+      "transcriptionSha256": "1ef0a08775413c563e9c20ca0429a8927b01f52e911c152290be62ebd2d2835a",
+      "displaySha256": "1ef0a08775413c563e9c20ca0429a8927b01f52e911c152290be62ebd2d2835a",
+      "differences": [
+        {
+          "before": "而復損已以益柔",
+          "after": "而復損己以益柔",
+          "page": 239,
+          "occurrences": 1
+        },
+        {
+          "before": "九二復損已以益六五",
+          "after": "九二復損己以益六五",
+          "page": 240,
+          "occurrences": 1
+        },
+        {
+          "before": "九二不損已而務益",
+          "after": "九二不損己而務益",
+          "page": 240,
+          "occurrences": 1
+        },
+        {
+          "before": "初九巳損",
+          "after": "初九已損",
+          "page": 239,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "柔下可全益印本確為下，保留原文。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "41-3",
+      "label": "六三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        240
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-240.png"
+      ],
+      "transcriptionSha256": "3384da2c60e7bf2e9bb0f690b12b47f63820dbfd01d0d19520915879c7fb142e",
+      "displaySha256": "3384da2c60e7bf2e9bb0f690b12b47f63820dbfd01d0d19520915879c7fb142e",
+      "differences": [
+        {
+          "before": "六三巳上",
+          "after": "六三已上",
+          "page": 240,
+          "occurrences": 2
+        }
+      ],
+      "observations": [
+        "放大確認三人疑加疑惑也與錄文一致；撤銷初校疑改則字。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "41-4",
+      "label": "六四",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        240
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-240.png"
+      ],
+      "transcriptionSha256": "9436ff0746813241264e914e6005d42181f58291a7daacced448e83847669cae",
+      "displaySha256": "9436ff0746813241264e914e6005d42181f58291a7daacced448e83847669cae",
+      "differences": [
+        {
+          "before": "初九自損巳遄往，已以正道速納",
+          "after": "初九自損己遄往，己以正道速納",
+          "page": 240,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "企子之疾印本也是「子」，不擅改。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "41-5",
+      "label": "六五",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        240,
+        241
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-240.png",
+        "reports/iching/source-scans/worker40-44-page-241.png"
+      ],
+      "transcriptionSha256": "6bd053b8e2249ebef849a0448ecb5762161709b9092dc02d0f11d157ec12c7fe",
+      "displaySha256": "6bd053b8e2249ebef849a0448ecb5762161709b9092dc02d0f11d157ec12c7fe",
+      "differences": [
+        {
+          "before": "百穀歸之",
+          "after": "百谷歸之",
+          "page": 241,
+          "occurrences": 1
+        },
+        {
+          "before": "則眾才之用事矣",
+          "after": "則眾才之用盡矣",
+          "page": 241,
+          "occurrences": 1
+        },
+        {
+          "before": "自尊委人",
+          "after": "至尊委人",
+          "page": 241,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "王注事順其功、疏事竭其功各依原印保留；十龜名已完整讀。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "41-6",
+      "label": "上九",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        241
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-241.png"
+      ],
+      "transcriptionSha256": "417b38e190eb2dc231c2ad6d5cb4d265d4c376678cb749a39f6c614fa22be5f1",
+      "displaySha256": "417b38e190eb2dc231c2ad6d5cb4d265d4c376678cb749a39f6c614fa22be5f1",
+      "differences": [],
+      "observations": [
+        "不利於柔在印本亦同，未自行改成不制於柔。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "42-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        241,
+        242,
+        243
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-241.png",
+        "reports/iching/source-scans/worker40-44-page-242.png",
+        "reports/iching/source-scans/worker40-44-page-243.png"
+      ],
+      "transcriptionSha256": "99ed03051d0e1a48f65af3d0bbae6932e7ff626e8372e508686db3bed6af7196",
+      "displaySha256": "99ed03051d0e1a48f65af3d0bbae6932e7ff626e8372e508686db3bed6af7196",
+      "differences": [
+        {
+          "before": "〈損下益下。〉",
+          "after": "〈損下益上。〉",
+          "page": 242,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "下已有矣、無已、已下已放大確認，不改。孟僖印本亦僖。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "42-1",
+      "label": "初九",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        243
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-243.png"
+      ],
+      "transcriptionSha256": "996ea81cc0e03b5012f5d656eec678afc6b8a175cd12a07f90ac6f9b30b77ef2",
+      "displaySha256": "996ea81cc0e03b5012f5d656eec678afc6b8a175cd12a07f90ac6f9b30b77ef2",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "42-2",
+      "label": "六二",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        243
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-243.png"
+      ],
+      "transcriptionSha256": "c2d3fb65bdbeb9f38ab7ff2982a7218b323b9ddda08f95fd502437d4190e788b",
+      "displaySha256": "c2d3fb65bdbeb9f38ab7ff2982a7218b323b9ddda08f95fd502437d4190e788b",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "42-3",
+      "label": "六三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        243,
+        244
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-243.png",
+        "reports/iching/source-scans/worker40-44-page-244.png"
+      ],
+      "transcriptionSha256": "e3158aa1903409dad9130394d63f60f045a07519aacf037cda74e2fad8045a5c",
+      "displaySha256": "e3158aa1903409dad9130394d63f60f045a07519aacf037cda74e2fad8045a5c",
+      "differences": [
+        {
+          "before": "已自為之，物所不與",
+          "after": "己自為之，物所不與",
+          "page": 244,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "固有之疏印本明寫「為救凶則不可求益」，保留否定詞，不改成自創解說。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "42-4",
+      "label": "六四",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        244
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-244.png"
+      ],
+      "transcriptionSha256": "cc02b81ab1437608436b1662fc8852ade5665f48a133a9cc57c185231bfa9699",
+      "displaySha256": "cc02b81ab1437608436b1662fc8852ade5665f48a133a9cc57c185231bfa9699",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "42-5",
+      "label": "九五",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        244,
+        245
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-244.png",
+        "reports/iching/source-scans/worker40-44-page-245.png"
+      ],
+      "transcriptionSha256": "eb7ec427e09a510f456edbeadfe9c6a885f4c8e2f79e62cf6dc3807ca7fb3056",
+      "displaySha256": "eb7ec427e09a510f456edbeadfe9c6a885f4c8e2f79e62cf6dc3807ca7fb3056",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "42-6",
+      "label": "上九",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        245
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-245.png"
+      ],
+      "transcriptionSha256": "f0708cd8d98fccc198f9d877b83a4e8d685994e64dabd91088f00d68042c95ec",
+      "displaySha256": "f0708cd8d98fccc198f9d877b83a4e8d685994e64dabd91088f00d68042c95ec",
+      "differences": [],
+      "observations": [
+        "放大245頁確認兩處求益無已，錄文一致。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "43-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        262,
+        263
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-262.png",
+        "reports/iching/source-scans/worker40-44-page-263.png"
+      ],
+      "transcriptionSha256": "edd4949c491cc75b40f46b71b6abb53334f17a216c127546f4ba0061ef5d06df",
+      "displaySha256": "edd4949c491cc75b40f46b71b6abb53334f17a216c127546f4ba0061ef5d06df",
+      "differences": [
+        {
+          "before": "一柔為逆，無所同誅",
+          "after": "一柔為逆，眾所同誅",
+          "page": 262,
+          "occurrences": 1
+        },
+        {
+          "before": "法明斷嚴，不以慢",
+          "after": "法明斷嚴，不可以慢",
+          "page": 263,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "印本衆對應現代眾。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "43-1",
+      "label": "初九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        263
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-263.png"
+      ],
+      "transcriptionSha256": "90cd2921e248aafcc413c66e325c6ebffe67c7c94c8dc2207b91aaeda28a5d1d",
+      "displaySha256": "90cd2921e248aafcc413c66e325c6ebffe67c7c94c8dc2207b91aaeda28a5d1d",
+      "differences": [
+        {
+          "before": "孰知",
+          "after": "熟知",
+          "page": 263,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "263頁放大，熟字下有四點。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "43-2",
+      "label": "九二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        263,
+        264
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-263.png",
+        "reports/iching/source-scans/worker40-44-page-264.png"
+      ],
+      "transcriptionSha256": "fee20d6ffa85cbda43830a611cd7e574528ee42d653bd01e2a253a9307bedf9f",
+      "displaySha256": "fee20d6ffa85cbda43830a611cd7e574528ee42d653bd01e2a253a9307bedf9f",
+      "differences": [
+        {
+          "before": "能審已度",
+          "after": "能審己度",
+          "page": 263,
+          "occurrences": 1
+        },
+        {
+          "before": "來害已",
+          "after": "來害己",
+          "page": 263,
+          "occurrences": 1
+        },
+        {
+          "before": "能番已度",
+          "after": "能審己度",
+          "page": 263,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "43-3",
+      "label": "九三",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        264
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-264.png"
+      ],
+      "transcriptionSha256": "9a7870cad4f9d9b115556a2edf473c1fbf3f3b04f3874032545c8f386947544d",
+      "displaySha256": "9a7870cad4f9d9b115556a2edf473c1fbf3f3b04f3874032545c8f386947544d",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "43-4",
+      "label": "九四",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        264,
+        265
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-264.png",
+        "reports/iching/source-scans/worker40-44-page-265.png"
+      ],
+      "transcriptionSha256": "712331b17b72c3425547672b3bfd8eeb266f42612afc8f6ab1ae2acabe053e79",
+      "displaySha256": "712331b17b72c3425547672b3bfd8eeb266f42612afc8f6ab1ae2acabe053e79",
+      "differences": [
+        {
+          "before": "不剛而進，非已所據",
+          "after": "下剛而進，非己所據",
+          "page": 264,
+          "occurrences": 1
+        },
+        {
+          "before": "[疏]「無不明也」",
+          "after": "[疏]「聰不明也」",
+          "page": 264,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "疏末跨265頁首欄，已讀。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "43-5",
+      "label": "九五",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        265
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-265.png"
+      ],
+      "transcriptionSha256": "d1ad207e983539e73ac48afb90ec0deb678d566d9ba032a7fd191f58edd035ce",
+      "displaySha256": "d1ad207e983539e73ac48afb90ec0deb678d566d9ba032a7fd191f58edd035ce",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "43-6",
+      "label": "上六",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        265
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-265.png"
+      ],
+      "transcriptionSha256": "7ea84ad579469e3332c8003ed25876877eb3c736f54e74fb9ce5cb6eeac198fd",
+      "displaySha256": "7ea84ad579469e3332c8003ed25876877eb3c736f54e74fb9ce5cb6eeac198fd",
+      "differences": [
+        {
+          "before": "無所共棄",
+          "after": "眾所共棄",
+          "page": 265,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "44-0",
+      "label": "卦辭與經注",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        265,
+        266
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-265.png",
+        "reports/iching/source-scans/worker40-44-page-266.png"
+      ],
+      "transcriptionSha256": "7cca0acac76e06005ad8e2b2edb724b0d2ed803b8fc4fbce225a1086104155bf",
+      "displaySha256": "7cca0acac76e06005ad8e2b2edb724b0d2ed803b8fc4fbce225a1086104155bf",
+      "differences": [],
+      "observations": [
+        "265頁放大王注實為正乃功成也，撤回初校疑改貞字；不按義理修改印本。已下廣明遇義保留。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "44-1",
+      "label": "初六",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        266,
+        267
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-266.png",
+        "reports/iching/source-scans/worker40-44-page-267.png"
+      ],
+      "transcriptionSha256": "bf1eface833f17a3a7996e542d4c55e263f7d05a11ea9c7fa5831f124fe3e512",
+      "displaySha256": "bf1eface833f17a3a7996e542d4c55e263f7d05a11ea9c7fa5831f124fe3e512",
+      "differences": [
+        {
+          "before": "尼者，制動之主",
+          "after": "柅者，制動之主",
+          "page": 266,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "柅字印本木旁清楚。王注、疏、馬說車下止輪、象疏已跨266–267頁讀完。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "44-2",
+      "label": "九二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        267
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-267.png"
+      ],
+      "transcriptionSha256": "1f4c15ab1240a4e544acf8549de5952998cbe648c10c49fbde00dfc3351c7781",
+      "displaySha256": "1f4c15ab1240a4e544acf8549de5952998cbe648c10c49fbde00dfc3351c7781",
+      "differences": [
+        {
+          "before": "應已之廚",
+          "after": "應己之廚",
+          "page": 267,
+          "occurrences": 1
+        },
+        {
+          "before": "以為已惠",
+          "after": "以為己惠",
+          "page": 267,
+          "occurrences": 1
+        },
+        {
+          "before": "為已之廚",
+          "after": "為己之廚",
+          "page": 267,
+          "occurrences": 1
+        }
+      ],
+      "observations": [
+        "經包/疏庖及注廚各自保留，不全篇統一。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "44-3",
+      "label": "九三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        267
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-267.png"
+      ],
+      "transcriptionSha256": "f684dd14a27742bb3d9334f2ee96b3a6a5ba275e37e55899b90db779cd1d49f4",
+      "displaySha256": "f684dd14a27742bb3d9334f2ee96b3a6a5ba275e37e55899b90db779cd1d49f4",
+      "differences": [
+        {
+          "before": "不為已乘",
+          "after": "不為己乘",
+          "page": 267,
+          "occurrences": 1
+        },
+        {
+          "before": "災非已招",
+          "after": "災非己招",
+          "page": 267,
+          "occurrences": 2
+        }
+      ],
+      "observations": [
+        "災非已招出現兩次，兩次影像皆己。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "44-4",
+      "label": "九四",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        267
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-267.png"
+      ],
+      "transcriptionSha256": "6718c7eacfea38ee650d4ad5c8e00aabc94203b7c69967c94aee885c2b018131",
+      "displaySha256": "6718c7eacfea38ee650d4ad5c8e00aabc94203b7c69967c94aee885c2b018131",
+      "differences": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "44-5",
+      "label": "九五",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        267,
+        268
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-267.png",
+        "reports/iching/source-scans/worker40-44-page-268.png"
+      ],
+      "transcriptionSha256": "fd468fef8a5f89d76d9b4ce0509beccb08158b928787593c0542b9635a6ee966",
+      "displaySha256": "fd468fef8a5f89d76d9b4ce0509beccb08158b928787593c0542b9635a6ee966",
+      "differences": [],
+      "observations": [
+        "268頁放大薛虞記、杞性柔刃均按原印保留，不據現代引文改成其他字。包瓜、匏瓜各處保留原字。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "44-6",
+      "label": "上九",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        268
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-268.png"
+      ],
+      "transcriptionSha256": "5ce74fdddf14a64801888e4931585dfab659e3198771458c277abf83478e8f49",
+      "displaySha256": "5ce74fdddf14a64801888e4931585dfab659e3198771458c277abf83478e8f49",
+      "differences": [],
+      "observations": [
+        "268頁遇角而已、獨恨而已、遇角而已多處已字已放大確認。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。"
+    }
+  ]
+}

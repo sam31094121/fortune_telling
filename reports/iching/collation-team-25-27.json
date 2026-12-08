@@ -1,0 +1,698 @@
+{
+  "scope": "25無妄、26大畜、27頤，21完整段落的獨立初校；須整合者覆核後才能升正式VERIFIED。",
+  "edition": "四部備要・周易正義",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "secondEdition": {
+    "edition": "汲古閣本《周易兼義》，日本國立公文書館 NAJDA-276-0028 第3冊",
+    "path": "reports/iching/source-scans/najda-zhouyi-3.pdf",
+    "sha256": "6550ec57b83a13e790bb9a76f6494c8ab3bcdafa706a39b2b1fb276094de006a",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/NAJDA-276-0028_%E5%8D%81%E4%B8%89%E7%B5%8C%E6%B3%A8%E7%96%8F3.pdf",
+    "usage": "只覆查 editionVariants 三處（另抽看「穫」），未全文對校。"
+  },
+  "method": "以四部備要PDF頁面2.5倍影像逐段目視對讀經文、王注、正義，部分疑處另以局部放大圖覆看；未用OCR作判定。differences 僅指四部備要印本與錄文之差；before/after 為字串，occurrences 為該段錄文內次數。忽略現代標點；无／無、于／於、衆／眾、恆／恒等字形差異保留錄文慣例。形近字整合者宜抽查。",
+  "entries": [
+    {
+      "id": "25-0",
+      "label": "卦辭與經注",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        171,
+        172
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-171.png",
+        "reports/iching/source-scans/team-25-27-page-172.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-171.png": "9c7abf253f0c37b26fb0d19d9f755efd68f294f6ef898435732d2e05236b40ed",
+        "reports/iching/source-scans/team-25-27-page-172.png": "9b43cb40d5fedf01df0fd83ad61c24566afd67c91edbb6d9e03d8d7e8463ef8f"
+      },
+      "transcriptionSha256": "ebfdbcefa06c5933da1998bc24451eaa7c9789ebfeca006d2878236cec41ec07",
+      "displaySha256": "ebfdbcefa06c5933da1998bc24451eaa7c9789ebfeca006d2878236cec41ec07",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "25-1",
+      "label": "初九",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        172
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-172.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-172.png": "9b43cb40d5fedf01df0fd83ad61c24566afd67c91edbb6d9e03d8d7e8463ef8f"
+      },
+      "transcriptionSha256": "e7aba9fb4ba159d992c4b4e541d438a3c4f44bbd20b5f1bd5762f7fca8990185",
+      "displaySha256": "e7aba9fb4ba159d992c4b4e541d438a3c4f44bbd20b5f1bd5762f7fca8990185",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "25-2",
+      "label": "六二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        172
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-172.png",
+        "reports/iching/source-scans/team-25-27-detail-geng-p172.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-172.png": "9b43cb40d5fedf01df0fd83ad61c24566afd67c91edbb6d9e03d8d7e8463ef8f",
+        "reports/iching/source-scans/team-25-27-detail-geng-p172.png": "1d9ee12d78905103b89b9d923e97d8bbe119668a6aca0b5c9992a630429dba47"
+      },
+      "transcriptionSha256": "6b8b233e44f05f94a2052af63137fb45cc098a5a18e8ae504cad300b0a5d09f1",
+      "displaySha256": "6b8b233e44f05f94a2052af63137fb45cc098a5a18e8ae504cad300b0a5d09f1",
+      "differences": [
+        {
+          "before": "獲",
+          "after": "穫",
+          "page": 172,
+          "occurrences": 9,
+          "note": "經、注、疏收穫義各處印本皆從禾；汲古閣本同頁亦作「穫」（整頁圖 najda3-page-39，僅抽看）。"
+        }
+      ],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "25-3",
+      "label": "六三",
+      "status": "READ_WITH_EDITION_VARIANTS",
+      "fullPassageRead": true,
+      "pages": [
+        172,
+        173
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-172.png",
+        "reports/iching/source-scans/team-25-27-page-173.png",
+        "reports/iching/source-scans/team-25-27-detail-liuer-p173.png",
+        "reports/iching/source-scans/team-25-27-najda3-page-39.png",
+        "reports/iching/source-scans/team-25-27-najda-liuer-p39.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-172.png": "9b43cb40d5fedf01df0fd83ad61c24566afd67c91edbb6d9e03d8d7e8463ef8f",
+        "reports/iching/source-scans/team-25-27-page-173.png": "a2a2e74a72ff710fec3d5c0f31d394fe1e5ce40a89e98e4ceae31842d17f1c66",
+        "reports/iching/source-scans/team-25-27-detail-liuer-p173.png": "5b702f779c55b68df6e12b818b132eb478d61785cdd301962ea3e5f449e1170e",
+        "reports/iching/source-scans/team-25-27-najda3-page-39.png": "faa42fddf56952f2ff44e9e5a60d656820e271ea3d3c874c8c43be88e1bcacb9",
+        "reports/iching/source-scans/team-25-27-najda-liuer-p39.png": "456fd75abc72cc25fe3b16960462d7be8ace7023b149624e2bdebd955668c3c1"
+      },
+      "transcriptionSha256": "bab0ed331b94bac696b0e97b08f1259f63a8b4105d5b3e96f6ad15f99b0ae9a5",
+      "displaySha256": "bab0ed331b94bac696b0e97b08f1259f63a8b4105d5b3e96f6ad15f99b0ae9a5",
+      "differences": [
+        {
+          "before": "系",
+          "after": "繫",
+          "page": 173,
+          "occurrences": 5,
+          "note": "印本作「繫」。"
+        },
+        {
+          "before": "不耕而獲",
+          "after": "不耕而穫",
+          "page": 173,
+          "occurrences": 1,
+          "note": "同段「所以為獲」四部備要仍從犬，不改。"
+        }
+      ],
+      "editionVariants": [
+        {
+          "topic": "疏「六三陰居陽位」",
+          "transcription": "六三陰居陽位",
+          "sibu": {
+            "pdfPage": 173,
+            "printed": "六二陰居陽位",
+            "note": "「六」旁有圈記",
+            "images": [
+              {
+                "path": "reports/iching/source-scans/team-25-27-detail-liuer-p173.png",
+                "sha256": "5b702f779c55b68df6e12b818b132eb478d61785cdd301962ea3e5f449e1170e"
+              }
+            ]
+          },
+          "najda": {
+            "pdfPage": 39,
+            "leaf": "第38葉",
+            "printed": "六二陰居陽位",
+            "images": [
+              {
+                "path": "reports/iching/source-scans/team-25-27-najda3-page-39.png",
+                "sha256": "faa42fddf56952f2ff44e9e5a60d656820e271ea3d3c874c8c43be88e1bcacb9"
+              },
+              {
+                "path": "reports/iching/source-scans/team-25-27-najda-liuer-p39.png",
+                "sha256": "456fd75abc72cc25fe3b16960462d7be8ace7023b149624e2bdebd955668c3c1"
+              }
+            ]
+          },
+          "recommendation": "兩本皆作「二」，與錄文不同。依文義指六三爻，疑刻本相承之訛；是否改字請整合者決定，本組不列入 differences。"
+        }
+      ],
+      "observations": [
+        "「僣」印本作「僭」，字形差異。"
+      ],
+      "unresolved": [
+        "「六三／六二」：兩本皆作二，錄文作三，待整合者裁定。"
+      ],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "25-4",
+      "label": "九四",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        173
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-173.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-173.png": "a2a2e74a72ff710fec3d5c0f31d394fe1e5ce40a89e98e4ceae31842d17f1c66"
+      },
+      "transcriptionSha256": "ee307c89d500591f008a314ff4838761ed060210fbfda50fd1f07f32ffcce725",
+      "displaySha256": "ee307c89d500591f008a314ff4838761ed060210fbfda50fd1f07f32ffcce725",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "25-5",
+      "label": "九五",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        173,
+        174
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-173.png",
+        "reports/iching/source-scans/team-25-27-page-174.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-173.png": "a2a2e74a72ff710fec3d5c0f31d394fe1e5ce40a89e98e4ceae31842d17f1c66",
+        "reports/iching/source-scans/team-25-27-page-174.png": "253be93597d854b174c546224b7cb3bd62ce7b8ed4b0ce7dc17f7e2d26b4bf06"
+      },
+      "transcriptionSha256": "e156ac5832d668c86020d7936dc0dabbcf08756bb040424d12d5317bdd34f205",
+      "displaySha256": "e156ac5832d668c86020d7936dc0dabbcf08756bb040424d12d5317bdd34f205",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "25-6",
+      "label": "上九",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        174
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-174.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-174.png": "253be93597d854b174c546224b7cb3bd62ce7b8ed4b0ce7dc17f7e2d26b4bf06"
+      },
+      "transcriptionSha256": "a2cc255dfb7040a749fa34fa2fcd69f66c641ad6b03227da04ff59006ab27814",
+      "displaySha256": "a2cc255dfb7040a749fa34fa2fcd69f66c641ad6b03227da04ff59006ab27814",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "26-0",
+      "label": "卦辭與經注",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        174,
+        175
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-174.png",
+        "reports/iching/source-scans/team-25-27-page-175.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-174.png": "253be93597d854b174c546224b7cb3bd62ce7b8ed4b0ce7dc17f7e2d26b4bf06",
+        "reports/iching/source-scans/team-25-27-page-175.png": "a237330680da4bf99c279d4ef4215ebd98369e78bce13b3000816578682f026b"
+      },
+      "transcriptionSha256": "bd1808244f164abaf4d24357acd501995114e444a62fa5a13caa3caa79e21fab",
+      "displaySha256": "bd1808244f164abaf4d24357acd501995114e444a62fa5a13caa3caa79e21fab",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [
+        "「逾越」印本作「踰」，字形差異。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "26-1",
+      "label": "初九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        175
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-175.png",
+        "reports/iching/source-scans/team-25-27-detail-ji1-p175.png",
+        "reports/iching/source-scans/team-25-27-detail-ji2-p175.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-175.png": "a237330680da4bf99c279d4ef4215ebd98369e78bce13b3000816578682f026b",
+        "reports/iching/source-scans/team-25-27-detail-ji1-p175.png": "f77000da2391a674b4b2e5038d40b20a9440ef50976c7c5fb928c7ccdc68d4df",
+        "reports/iching/source-scans/team-25-27-detail-ji2-p175.png": "71828c30562d471aa8c466dc67841600a0322f392ec9391bbf4fb33004399c0d"
+      },
+      "transcriptionSha256": "68913f9bc49ed0f01e2b30a9007fe8ef9292fb90723e188e6991064dc00415b1",
+      "displaySha256": "68913f9bc49ed0f01e2b30a9007fe8ef9292fb90723e188e6991064dc00415b1",
+      "differences": [
+        {
+          "before": "巳",
+          "after": "己",
+          "page": 175,
+          "occurrences": 5
+        },
+        {
+          "before": "已則利也",
+          "after": "己則利也",
+          "page": 175,
+          "occurrences": 1
+        }
+      ],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "26-2",
+      "label": "九二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        175,
+        176
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-175.png",
+        "reports/iching/source-scans/team-25-27-page-176.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-175.png": "a237330680da4bf99c279d4ef4215ebd98369e78bce13b3000816578682f026b",
+        "reports/iching/source-scans/team-25-27-page-176.png": "7b464f251ae9b4d437afd462a00fbdd91fb46ed56f0caed38c91b0c83182b4f6"
+      },
+      "transcriptionSha256": "958e3f2355ee937ac88aebd37120ce57f75ff6c167d41dab375e7854163749e2",
+      "displaySha256": "958e3f2355ee937ac88aebd37120ce57f75ff6c167d41dab375e7854163749e2",
+      "differences": [
+        {
+          "before": "假像",
+          "after": "假象",
+          "page": 176,
+          "occurrences": 1
+        }
+      ],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "26-3",
+      "label": "九三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        176
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-176.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-176.png": "7b464f251ae9b4d437afd462a00fbdd91fb46ed56f0caed38c91b0c83182b4f6"
+      },
+      "transcriptionSha256": "4cdcc2b6b70cf22b6da2c3dbb946e7271d1891c5700b6194e4ba3fff6bd5a589",
+      "displaySha256": "4cdcc2b6b70cf22b6da2c3dbb946e7271d1891c5700b6194e4ba3fff6bd5a589",
+      "differences": [
+        {
+          "before": "途徑",
+          "after": "塗徑",
+          "page": 176,
+          "occurrences": 2
+        }
+      ],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "26-4",
+      "label": "六四",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        176
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-176.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-176.png": "7b464f251ae9b4d437afd462a00fbdd91fb46ed56f0caed38c91b0c83182b4f6"
+      },
+      "transcriptionSha256": "58d7b5e3742d715af73bc432dfb91008dbc0ec8bae8f66fb08bb4230dd759757",
+      "displaySha256": "58d7b5e3742d715af73bc432dfb91008dbc0ec8bae8f66fb08bb4230dd759757",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "26-5",
+      "label": "六五",
+      "status": "READ_WITH_EDITION_VARIANTS",
+      "fullPassageRead": true,
+      "pages": [
+        176,
+        177
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-176.png",
+        "reports/iching/source-scans/team-25-27-page-177.png",
+        "reports/iching/source-scans/team-25-27-detail-fen-p177.png",
+        "reports/iching/source-scans/team-25-27-najda3-page-45.png",
+        "reports/iching/source-scans/team-25-27-najda-fen-p45.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-176.png": "7b464f251ae9b4d437afd462a00fbdd91fb46ed56f0caed38c91b0c83182b4f6",
+        "reports/iching/source-scans/team-25-27-page-177.png": "ac0b86ab9b00c6cd108ccba5aa8d0e7332f5228ec49be635dd4a9ede3a92fd51",
+        "reports/iching/source-scans/team-25-27-detail-fen-p177.png": "7a48c0201567f7d3bf03d7e1990be596489490531890236920b189ef66391b39",
+        "reports/iching/source-scans/team-25-27-najda3-page-45.png": "33457beb8d81ce13534c08e231f06c4ca5f250ccc5ec80686696fc4c0114fbf6",
+        "reports/iching/source-scans/team-25-27-najda-fen-p45.png": "4a6cffc49bc6688536d1041a5ea376448634e958febbd7bee8c6b85ed8f3a4ef"
+      },
+      "transcriptionSha256": "06e19cbb369087495ef02b0bc39b6cd07321b6213f3e4a431bebaf01a2a77d8e",
+      "displaySha256": "06e19cbb369087495ef02b0bc39b6cd07321b6213f3e4a431bebaf01a2a77d8e",
+      "differences": [],
+      "editionVariants": [
+        {
+          "topic": "疏引《爾雅》「墳，大防。則墳是隄防」兩字",
+          "transcription": "墳",
+          "sibu": {
+            "pdfPage": 177,
+            "printed": "豶（兩處）",
+            "note": "旁有圈記",
+            "images": [
+              {
+                "path": "reports/iching/source-scans/team-25-27-detail-fen-p177.png",
+                "sha256": "7a48c0201567f7d3bf03d7e1990be596489490531890236920b189ef66391b39"
+              }
+            ]
+          },
+          "najda": {
+            "pdfPage": 45,
+            "leaf": "第44葉",
+            "printed": "墳（兩處）",
+            "images": [
+              {
+                "path": "reports/iching/source-scans/team-25-27-najda3-page-45.png",
+                "sha256": "33457beb8d81ce13534c08e231f06c4ca5f250ccc5ec80686696fc4c0114fbf6"
+              },
+              {
+                "path": "reports/iching/source-scans/team-25-27-najda-fen-p45.png",
+                "sha256": "4a6cffc49bc6688536d1041a5ea376448634e958febbd7bee8c6b85ed8f3a4ef"
+              }
+            ]
+          },
+          "recommendation": "保留錄文「墳」；四部備要「豶」列為異文。"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "26-6",
+      "label": "上九",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        177
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-177.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-177.png": "ac0b86ab9b00c6cd108ccba5aa8d0e7332f5228ec49be635dd4a9ede3a92fd51"
+      },
+      "transcriptionSha256": "f6d4d7e3e6055df733b2488bfe172063232937087b925f38ef1dcfab0df883bd",
+      "displaySha256": "f6d4d7e3e6055df733b2488bfe172063232937087b925f38ef1dcfab0df883bd",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "27-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_EDITION_VARIANTS",
+      "fullPassageRead": true,
+      "pages": [
+        177,
+        178
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-177.png",
+        "reports/iching/source-scans/team-25-27-page-178.png",
+        "reports/iching/source-scans/team-25-27-detail-yanshi-p178.png",
+        "reports/iching/source-scans/team-25-27-najda3-page-46.png",
+        "reports/iching/source-scans/team-25-27-najda-yanshi-p46.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-177.png": "ac0b86ab9b00c6cd108ccba5aa8d0e7332f5228ec49be635dd4a9ede3a92fd51",
+        "reports/iching/source-scans/team-25-27-page-178.png": "a4a65c48028cbb229ea9530293965d6909b287e12ee5d3fec82cd33785c7663d",
+        "reports/iching/source-scans/team-25-27-detail-yanshi-p178.png": "aa79743d57c5d871746a9c7060053801d588ea40e3df7fa0c46192f65ad379df",
+        "reports/iching/source-scans/team-25-27-najda3-page-46.png": "e06ba7fc013c7408ecc05adfd4a4b63cd53e2cce968db4ba79cdfed31113ba75",
+        "reports/iching/source-scans/team-25-27-najda-yanshi-p46.png": "ac5239d235efdc7baca81a512536afd44ef903415fc04093d642f482df866afe"
+      },
+      "transcriptionSha256": "eebfba41baae8e3e8fadcaec29364db7cf182bc5ae081a4b0899027b5d3b70fe",
+      "displaySha256": "eebfba41baae8e3e8fadcaec29364db7cf182bc5ae081a4b0899027b5d3b70fe",
+      "differences": [],
+      "editionVariants": [
+        {
+          "topic": "《象》王注首句",
+          "transcription": "言語、飲食猶慎而節之",
+          "sibu": {
+            "pdfPage": 178,
+            "printed": "言飲食猶慎而節之（無「語」）",
+            "images": [
+              {
+                "path": "reports/iching/source-scans/team-25-27-detail-yanshi-p178.png",
+                "sha256": "aa79743d57c5d871746a9c7060053801d588ea40e3df7fa0c46192f65ad379df"
+              }
+            ]
+          },
+          "najda": {
+            "pdfPage": 46,
+            "leaf": "第45葉",
+            "printed": "言語飲食猶慎而節之",
+            "images": [
+              {
+                "path": "reports/iching/source-scans/team-25-27-najda3-page-46.png",
+                "sha256": "e06ba7fc013c7408ecc05adfd4a4b63cd53e2cce968db4ba79cdfed31113ba75"
+              },
+              {
+                "path": "reports/iching/source-scans/team-25-27-najda-yanshi-p46.png",
+                "sha256": "ac5239d235efdc7baca81a512536afd44ef903415fc04093d642f482df866afe"
+              }
+            ]
+          },
+          "recommendation": "保留錄文；四部備要缺「語」列為異文。"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "27-1",
+      "label": "初九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        178
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-178.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-178.png": "a4a65c48028cbb229ea9530293965d6909b287e12ee5d3fec82cd33785c7663d"
+      },
+      "transcriptionSha256": "447a0b87433dca2e03353021ddb1d08e423c867effb6151ba8afb308baaef9de",
+      "displaySha256": "447a0b87433dca2e03353021ddb1d08e423c867effb6151ba8afb308baaef9de",
+      "differences": [
+        {
+          "before": "賴已",
+          "after": "賴己",
+          "page": 178,
+          "occurrences": 1
+        }
+      ],
+      "editionVariants": [],
+      "observations": [
+        "「貪婪」印本作「貪惏」，異體，保留錄文。"
+      ],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "27-2",
+      "label": "六二",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        178,
+        179
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-178.png",
+        "reports/iching/source-scans/team-25-27-page-179.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-178.png": "a4a65c48028cbb229ea9530293965d6909b287e12ee5d3fec82cd33785c7663d",
+        "reports/iching/source-scans/team-25-27-page-179.png": "786a7c7d8e5ac3ee6b804ad04c41f7abef833b3a8f8180045af6b44d14214383"
+      },
+      "transcriptionSha256": "5ab59b0d6e4a90714ff18713297d046c9be572eacf3b0415b5291d79ecfe2546",
+      "displaySha256": "5ab59b0d6e4a90714ff18713297d046c9be572eacf3b0415b5291d79ecfe2546",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "27-3",
+      "label": "六三",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        179
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-179.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-179.png": "786a7c7d8e5ac3ee6b804ad04c41f7abef833b3a8f8180045af6b44d14214383"
+      },
+      "transcriptionSha256": "b186adf215d6cda1c52aa0f9a9abedffe4738e819b517bf1a42e59d53d13a34f",
+      "displaySha256": "b186adf215d6cda1c52aa0f9a9abedffe4738e819b517bf1a42e59d53d13a34f",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "27-4",
+      "label": "六四",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        179
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-179.png",
+        "reports/iching/source-scans/team-25-27-detail-dan-p179.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-179.png": "786a7c7d8e5ac3ee6b804ad04c41f7abef833b3a8f8180045af6b44d14214383",
+        "reports/iching/source-scans/team-25-27-detail-dan-p179.png": "6271320017317fca015c88ff8c3e9cb77e246578be079d96cba34fbef4312cf2"
+      },
+      "transcriptionSha256": "2f9ce0344f1739a7cc195699e6d7b330db48acf61712ea5b585140ee94ce49d8",
+      "displaySha256": "2f9ce0344f1739a7cc195699e6d7b330db48acf61712ea5b585140ee94ce49d8",
+      "differences": [
+        {
+          "before": "耽",
+          "after": "眈",
+          "page": 179,
+          "occurrences": 12,
+          "note": "印本從目。"
+        }
+      ],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "27-5",
+      "label": "六五",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        179,
+        180
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-179.png",
+        "reports/iching/source-scans/team-25-27-page-180.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-179.png": "786a7c7d8e5ac3ee6b804ad04c41f7abef833b3a8f8180045af6b44d14214383",
+        "reports/iching/source-scans/team-25-27-page-180.png": "ff9e9091310a01de181226f86e7d85fa67b6a6cea6ae691792ecb4e0d2725ee2"
+      },
+      "transcriptionSha256": "5c5ae8d12ef11fc181d7df3687da2c10f37328c6ade9bdfce8fce6431ed2255d",
+      "displaySha256": "5c5ae8d12ef11fc181d7df3687da2c10f37328c6ade9bdfce8fce6431ed2255d",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    },
+    {
+      "id": "27-6",
+      "label": "上九",
+      "status": "READ_NO_DIFFERENCE_IDENTIFIED",
+      "fullPassageRead": true,
+      "pages": [
+        180
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-25-27-page-180.png"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/team-25-27-page-180.png": "ff9e9091310a01de181226f86e7d85fa67b6a6cea6ae691792ecb4e0d2725ee2"
+      },
+      "transcriptionSha256": "0482566fccb836a59398675fd93eb16ebe86214d1fb89554e24d7706f613d7fc",
+      "displaySha256": "0482566fccb836a59398675fd93eb16ebe86214d1fb89554e24d7706f613d7fc",
+      "differences": [],
+      "editionVariants": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。"
+    }
+  ]
+}

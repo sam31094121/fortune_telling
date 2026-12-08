@@ -1,0 +1,332 @@
+{
+  "record": "第三位工程師回查：第一位被第二位退補的23段",
+  "reviewer": "第三位工程師",
+  "date": "2026-12-07 20:29（台北時間）",
+  "returnSource": {
+    "path": "reports/iching/cross-review-engineer-02-of-engineer-01.json",
+    "sha256": "70dc47f4bd7900f144eaeacdfd08eb7b962ca10c2f385e56c363df1c3096317f",
+    "reviewedTarget": "collation-engineer-1.json（v1）"
+  },
+  "currentTarget": {
+    "path": "reports/iching/collation-engineer-1.v2.json",
+    "sha256": "14d76e90452c613deb9d81239c1797c902f8178ca5ccf20be994412dd05dd5c4"
+  },
+  "method": "逐段比對第二位退補理由與第一位v2現行差異清單；每一退補點以原頁影像核對：主要使用第二位存於 source-scans 的原PDF裁切圖（engineer-02-xr-z*），本人逐張目視；3-2「邅迴」與43-1「孰」另由本人自原PDF（sibu-beiyao-zhouyi-zhengyi.pdf）重新裁切核實。OCR未用於判讀。未修改任何他人檔案。",
+  "counts": {
+    "未改正": 12,
+    "部分改正": 3,
+    "已改正": 8,
+    "total": 23
+  },
+  "stillReturned": [
+    "3-1",
+    "3-2",
+    "4-5",
+    "4-6",
+    "5-0",
+    "7-0",
+    "43-0",
+    "43-1",
+    "43-4",
+    "45-2",
+    "29-6",
+    "35-6",
+    "1-2",
+    "1-3",
+    "1-5"
+  ],
+  "openForLead": [
+    "○校勘圈：5-4、23-0、43-0、45-0、45-1、45-2、1-2（三處）、1-3",
+    "體例：于/於（3-2）、陗/峭（29-6）、兇/凶（35-6）、甯/寧（1-3）、覩/睹（1-5）"
+  ],
+  "entries": [
+    {
+      "id": "3-1",
+      "engineer1StatusNow": "待核",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "疏「棄此所成之務則不為也」：v2差異仍只有「言巳止→言已止」，未補「而→則」。原頁裁切圖 z01（p66「務則不」）影像清楚作「則」，第二位退補成立"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z01.png"
+      ]
+    },
+    {
+      "id": "3-2",
+      "engineer1StatusNow": "待核",
+      "recheck": "部分改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "已改正：「數極則變→則復」已列（z01「則○復」核實）",
+        "未改正：疏「邅是邅回」影像作「邅迴」（本人自行裁切 p67 第1欄帶上半第2欄右小行「邅是邅迴如是語辭也」，辶旁清楚），v2未列",
+        "體例：「即二適于五」于/於，第一位清單前後不一，交主責統一"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z01.png",
+        "reports/iching/source-scans/engineer-3-r1-3-2-p67-band1t-zhanhui.png"
+      ]
+    },
+    {
+      "id": "4-5",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "王注影像作「以夫陰質於居尊位」（z04，「於」在「居」上），v2差異只有「不勞己之聰明」，未列此倒文"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z04.png"
+      ]
+    },
+    {
+      "id": "4-6",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "王注影像作「擊去之是合上下之願」，多「是」字（z05），v2未列"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z05.png"
+      ]
+    },
+    {
+      "id": "5-0",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "王注影像作「乾得獲進」（z06左幅），疏作「乾德獲進」（z06右幅）；v2只列「已下之物」，未列注「德→得」"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z06.png"
+      ]
+    },
+    {
+      "id": "5-4",
+      "engineer1StatusNow": "待核",
+      "recheck": "已改正",
+      "conclusion": "回查通過",
+      "findings": [
+        "v2已列「穴之與血→穴之與位」，狀態待核（位旁有○校勘圈，交主責），與退補一致"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z07.png"
+      ]
+    },
+    {
+      "id": "6-0",
+      "engineer1StatusNow": "待核",
+      "recheck": "已改正",
+      "conclusion": "回查通過",
+      "findings": [
+        "v2已列「物有其分，職不相濫→物有其分，起契之過，職不相監」，狀態待核，與退補一致"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z08.png",
+        "reports/iching/source-scans/engineer-02-xr-z08b.png"
+      ]
+    },
+    {
+      "id": "7-0",
+      "engineer1StatusNow": "待核",
+      "recheck": "部分改正",
+      "conclusion": "仍退補（輕）",
+      "findings": [
+        "v2已列「無不畏懼→眾不畏懼」，但出現兩筆重疊差異（「若不得丈人監臨之，無不畏懼→…眾不畏懼」與「丈人監臨之，無不畏懼→丈人監臨之眾，不畏懼」），標點不一，請合併為一筆",
+        "「并明用師」已補列"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z09.png"
+      ]
+    },
+    {
+      "id": "43-0",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "彖疏影像作「剛夬柔者」（z11，夬旁有小○），v2差異只有「衆所同誅」「不可以慢」，未列；○校勘圈性質交主責"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z11.png"
+      ]
+    },
+    {
+      "id": "43-1",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "v2仍列「孰知→熟知」。本人自行裁切 p263 第4欄帶上半第2欄左小行「理孰知不勝」5倍：「孰」下與「知」之間只有一個小墨點，無四點，作「孰」，與錄文同；第二位退補成立，此差異應撤回"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z12.png",
+        "reports/iching/source-scans/engineer-3-r1-43-1-p263-shu-5x.png"
+      ]
+    },
+    {
+      "id": "43-4",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "v2仍列「不剛而進→下剛而進」。z14 影像清楚作「不剛而進」，此差異應撤回；另「非已所據→非己所據」v2重複列兩筆，請合併"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z14.png"
+      ]
+    },
+    {
+      "id": "43-5",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "已改正",
+      "conclusion": "回查通過",
+      "findings": [
+        "v2已列「才得無咎→纔得無咎」"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z15.png"
+      ]
+    },
+    {
+      "id": "45-0",
+      "engineer1StatusNow": "待核",
+      "recheck": "已改正",
+      "conclusion": "回查通過",
+      "findings": [
+        "v2已列「假，至也，王以聚至有廟也→假至聚王以聚至有廟也」，狀態待核（至、聚間有小○，交主責）"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z18.png"
+      ]
+    },
+    {
+      "id": "45-1",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "已改正",
+      "conclusion": "回查通過（附註）",
+      "findings": [
+        "v2已列「末以他意→不以他意」；但影像「信」「不」旁有○校勘圈，依本輪規則○只有主責能定，第一位標自審完成，建議改待核或交主責"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z21.png"
+      ]
+    },
+    {
+      "id": "45-2",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "部分改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "已改正：「獨正者危。未能變體→危矣能變體」、疏「殷春祭之名→殷者祭之名」已列",
+        "未改正：注「禴，殷者祭名也→殷春祭名也」仍列；z19 影像清楚作「殷○者祭名」，與錄文同，此差異應撤回",
+        "○校勘圈（殷、者、危旁）交主責"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z19.png",
+        "reports/iching/source-scans/engineer-02-xr-z21.png",
+        "reports/iching/source-scans/engineer-02-xr-z23.png"
+      ]
+    },
+    {
+      "id": "45-3",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "已改正",
+      "conclusion": "回查通過",
+      "findings": [
+        "v2已列注、疏「幹人之應→干人之應」兩處"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z25.png"
+      ]
+    },
+    {
+      "id": "49-5",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "已改正",
+      "conclusion": "回查通過",
+      "findings": [
+        "v2已列經、疏「未佔有孚→未占有孚」兩處"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z26.png"
+      ]
+    },
+    {
+      "id": "23-0",
+      "engineer1StatusNow": "待核",
+      "recheck": "已改正",
+      "conclusion": "回查通過",
+      "findings": [
+        "v2已列「道息之時，行息道也；在盈之時，行盈道也→道息之時，行盈道也」，狀態待核（「也」「時」旁○，交主責）"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z29.png"
+      ]
+    },
+    {
+      "id": "29-6",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補（或主責定體例）",
+      "findings": [
+        "注、疏「險峭」三處影像皆作「陗」（z30、z31，注處旁有○），v2未重讀、沿用v1，未列；第一位notes自認「陗/峭字形」，若主責定為異體不計，須在體例中明列"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z30.png",
+        "reports/iching/source-scans/engineer-02-xr-z31.png"
+      ]
+    },
+    {
+      "id": "35-6",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補（或主責定體例）",
+      "findings": [
+        "疏「兵者兇器」影像作「凶器」（z33，字下無儿），v2未重讀、未列；兇/凶是否異體交主責"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z33.png"
+      ]
+    },
+    {
+      "id": "1-2",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "四處漏列皆經影像核實：「相應矣上下」（○，z34左）、「之注焉」（○，z34中）、「普獨居中」（○，z34右）、「陰氣二氣」（z35）；v2未重讀、沿用v1，差異仍只有3筆；前三處帶○，交主責"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z34.png",
+        "reports/iching/source-scans/engineer-02-xr-z35.png"
+      ]
+    },
+    {
+      "id": "1-3",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補",
+      "findings": [
+        "疏「其禮終竟」影像作「其○相終竟」（z36右），v2未列；「甯→寧」兩處影像作「寧」（z36左、中），第一位視為異體不列，交主責定體例"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z36.png"
+      ]
+    },
+    {
+      "id": "1-5",
+      "engineer1StatusNow": "自審完成",
+      "recheck": "未改正",
+      "conclusion": "仍退補（或主責定體例）",
+      "findings": [
+        "注「萬物之睹」與疏「瞻睹」兩處影像作「覩」（z37，左旁「者」右旁「見」），非「睹」；第一位notes以「覩/睹字形」視為異體未列，交主責定體例"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-xr-z37.png"
+      ]
+    }
+  ]
+}

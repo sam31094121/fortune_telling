@@ -20,6 +20,9 @@ const ICHING_SKILL_FILE = 'docs/技能戰鬥檔案/易經/易經技能檔.md';
 const ICHING_SKILL_GENERATED = 'data/iching-skill-file.generated.json';
 /** 區塊名稱 → 生成檔欄位名稱 */
 const BLOCKS = {
+  'classical-collation': 'classicalCollation',
+  'classical-selection': 'classicalSelection',
+  'daishi-casting': 'daishiCasting',
   'source-registry': 'sourceRegistry',
   'opponent-archive': 'opponentArchive',
   'meihua-original-cases': 'meihuaOriginalCases',
@@ -55,12 +58,13 @@ function readIchingSkillFile(root = process.cwd()) {
 }
 
 function buildGeneratedData(root = process.cwd()) {
-  const { blocks } = readIchingSkillFile(root);
+  const { blocks, text } = readIchingSkillFile(root);
   const out = {
     $comment: `由 ${ICHING_SKILL_FILE}〈十四、機器可讀資料〉生成，勿手改；改技能檔後執行 npm run gen:iching-skill-file。`,
     skillFile: ICHING_SKILL_FILE,
   };
   for (const [name, key] of Object.entries(BLOCKS)) out[key] = blocks[name];
+  out.classicalCorpus = require('./iching-classical-corpus.cjs').buildClassicalCorpus(text, out.classicalCollation.corrections);
   return out;
 }
 

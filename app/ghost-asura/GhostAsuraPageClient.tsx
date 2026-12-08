@@ -28,6 +28,7 @@ import { dualChartHourStatus } from '@/lib/dual-chart-form';
 import { downloadAsPDF, downloadAsImage, generateFilename } from '@/lib/ghost-asura-download';
 import { getCardRevealAnimation, getImpressionGlowAnimation, getScrollFormationAnimation, getTotalAnimationDuration } from '@/lib/ghost-asura-animation';
 import { initializeAudio, cleanupAudio, playCardRevealSound, playImpressionGlowSound, playShareSuccessSound, playDownloadSuccessSound } from '@/lib/ghost-asura-audio';
+import { ASURA_SOUND_ENABLED } from '@/features/ghost-asura/components/asura-now-sfx';
 import { initializeParticleSystem, getParticleSystem, cleanupParticleSystem } from '@/lib/ghost-asura-particles';
 import { withShareVersion } from '@/lib/share-preview';
 import { ElementTreasureOrb } from '@/components/bazi/customer/ElementTreasureOrb';
@@ -141,7 +142,7 @@ export default function GhostAsuraPageClient({
 
     if (success) {
       setActionMessage('');
-      playShareSuccessSound();
+      if (ASURA_SOUND_ENABLED) playShareSuccessSound();
       setCopySuccess(true);
       setTimeout(() => setCopySuccess(false), 2000);
     } else {
@@ -170,7 +171,7 @@ export default function GhostAsuraPageClient({
         text: '我剛展開了自己的阿修羅秘卷！你也來排一張四柱隱影解盤',
         url,
       });
-      playShareSuccessSound();
+      if (ASURA_SOUND_ENABLED) playShareSuccessSound();
     } catch (err) {
       console.log('Share cancelled or failed:', err);
     }
@@ -182,7 +183,7 @@ export default function GhostAsuraPageClient({
     setDownloading('pdf');
     const success = await withDownloadTimeout(downloadAsPDF(cardRef.current, generateFilename('pdf')));
     if (success) {
-      playDownloadSuccessSound();
+      if (ASURA_SOUND_ENABLED) playDownloadSuccessSound();
     } else {
       setActionMessage(DOWNLOAD_FAILED_MESSAGE);
     }
@@ -195,7 +196,7 @@ export default function GhostAsuraPageClient({
     setDownloading('image');
     const success = await withDownloadTimeout(downloadAsImage(cardRef.current, generateFilename('image')));
     if (success) {
-      playDownloadSuccessSound();
+      if (ASURA_SOUND_ENABLED) playDownloadSuccessSound();
     } else {
       setActionMessage(DOWNLOAD_FAILED_MESSAGE);
     }
@@ -253,7 +254,7 @@ export default function GhostAsuraPageClient({
     let cancelled = false;
 
     // 播放卡片展開音效 + 粒子效果
-    playCardRevealSound();
+    if (ASURA_SOUND_ENABLED) playCardRevealSound();
     const particleSystem = getParticleSystem();
     // 效能：開卡當下一次批次讀取幾何（卡片、容器、各印記），計時器內不再呼叫 getBoundingClientRect，
     // 避免每個印記各觸發一次整頁強制同步樣式／排版。粒子數量、時序、效果不變。
@@ -278,7 +279,7 @@ export default function GhostAsuraPageClient({
     // 逐個播放印記點亮音效 + 粒子（延遲 200ms 起，每個間隔 100ms）
     const glowIds = reading?.glowIds ?? [];
     glowIds.forEach((id, index) => {
-      playImpressionGlowSound(index);
+      if (ASURA_SOUND_ENABLED) playImpressionGlowSound(index);
 
       // 找到對應的 DOM 元素並創建光粒子
       animationTimers.push(window.setTimeout(() => {

@@ -1871,13 +1871,41 @@ details[open] > summary .moreHint::after {
 .printPreview .fusedChart .seasonStar { background: transparent; }
 
 .seasonBrush,
-.printPreview .baziReport .pillarElement[data-element] {
+.printPreview .baziReport .pillarElement[data-element],
+.printPreview .ziweiPrintSheet .cellTitle,
+.printPreview .ziweiPrintSheet .cellStars > span {
   font-family: "STXingkai", "華文行楷", "华文行楷", "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", serif;
   font-weight: 400;
   font-synthesis: none;
 }
 
 .printNotes { display: none; }
+.printPreview:not(.monochrome) .results > .ziweiPrintSheet > h2 {
+  color: #4a2d63 !important;
+}
+.printPreview .results > .ziweiPrintSheet > h2,
+.printPreview .ziweiPrintSheet .center > strong {
+  font-family: "STKaiti", "華文楷體", "DFKai-SB", "BiauKai", "Kaiti TC", serif;
+  font-size: 21pt;
+  line-height: 1.2;
+  letter-spacing: .12em;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-text-stroke: .22px currentColor;
+}
+.printPreview .ziweiPrintSheet .center > strong {
+  align-self: center;
+  text-align: center;
+}
+.ownerHeadingInk { display: none; }
+.printPreview .ziweiPrintSheet .ownerHeadingText { display: none; }
+.printPreview .ziweiPrintSheet .ownerHeadingInk { display: block; width: 4.48em; height: 1.12em; }
+.printPreview.monochrome .ownerHeadingInk { filter: grayscale(1); }
+.printPreview .ziweiPrintSheet .cellTitle {
+  font-family: "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", serif;
+  -webkit-text-stroke: .18px currentColor;
+}
+.printPreview .ziweiPrintSheet .cellTitle > * { -webkit-text-stroke: 0; }
 .printPhone { display: none; }
 .printPreview .fusedChart .printPhone { display: block; white-space: nowrap; color: #443c40; font-size: 9pt; }
 .printPreview .fusedChart .printNotes {

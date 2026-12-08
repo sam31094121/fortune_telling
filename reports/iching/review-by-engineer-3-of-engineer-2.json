@@ -1,0 +1,2511 @@
+{
+  "record": "第三位工程師對第二位工程師自審完成段的交叉複審",
+  "reviewer": "第三位工程師",
+  "target": "reports/iching/collation-engineer-02.json",
+  "targetSha256AtRead": "1524f847b122a03b443a4bb71873599b50b32cf7ecfd94e0d2db6fc96f0ac884",
+  "targetSha256AtWrite": "ee433cd62afc93a283efdb3ade4623f56c1bdd1429153a9465e4a81cd04f9a04",
+  "note": [
+    "未修改第二位工程師檔案。結論只用「複審通過」「退補」；尚未逐字回查原頁者標「複審未完成」，不冒充複審通過。",
+    "2026-12-07 18:2x：第二位於18:07自行改寫其報告為v2（目標sha由 1524f847… 變為 ee433cd6…），非本人修改；8、9、10卦複審所對照之差異條目均取自v2現行版本。",
+    "2026-12-07 本輪（第11、12、31卦）開始前第二位 collation-engineer-02.json sha256=EE433CD62AFC93A283EFDB3ADE4623F56C1BDD1429153A9465E4A81CD04F9A04（mtime 18:07，台北時間）；本輪差異條目一律以此現行版本為準，收尾時再核未變。",
+    "2026-12-07 第54卦複審：第二位 collation-engineer-02.json sha256 仍為 EE433CD6…9A04（mtime 18:07，台北時間），以此版本為準。54-0、54-1 退補原因皆為影像有○校勘圈處（p297「正○四」、p298「也○娣」）錄文作「匹」「妹」而貳號未登錄；請主任工程師裁定○校勘處應依底本或依校改並加注。"
+  ],
+  "counts": {
+    "退補": 13,
+    "複審通過": 40
+  },
+  "updatedAt": "2026-12-07 18:39 Asia/Taipei",
+  "entries": [
+    {
+      "id": "8-0",
+      "label": "卦辭與經注",
+      "engineer2Status": "自審完成",
+      "pages": [
+        100,
+        101
+      ],
+      "differencesCount": 5,
+      "conclusion": "退補",
+      "reasons": [
+        "第二位所記5處（得其吉、人皆親己、涉於朋黨、无凶咎也、己獨在後）逐字回查均與四部備要影像一致。",
+        "漏記1處：段8-0，p101，第2欄帶上半（band2t）右起第2行右小行末字（約頁面座標 x≈674, y≈964），疏「其唯元永貞乎，元，大也；永，長也。為已有大長貞正」之「為已」，7倍放大影像左豎只起於中橫、上方不封口，作「己」（為己有大長貞正）；錄文作「已」，第二位未列差異。證據 engineer-3-review-detail-8-0-wei-ji.png。",
+        "同段注「故已苟安焉」p101第3欄帶上半，7倍放大左豎接近頂橫，作「已」，與錄文一致，非差異。請補記上述1處後再送複審。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-100.png",
+        "reports/iching/source-scans/team-08-12-page-101.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p100-band3b.png",
+          "sha256": "a2a6d43c17353537bc06a1b15eacca89bb83ef4c677d7a644a298cf6aa58a42f"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p100-band4t.png",
+          "sha256": "46275f4f689a806978145e062812603abab405ff9e804ce387c531d97a4bc1e3"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p100-band4b.png",
+          "sha256": "b37665b3caf2b2c29efeae6ca3938bb634f4dec3b610981781535e335063e254"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p101-band1t.png",
+          "sha256": "e9eb2517b1630b6c6a9d9781c58611946c22e5d657c16989f0d370c922a5091a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p101-band1b.png",
+          "sha256": "8baadfb35074a89ae0fcf99686fa177aeeebcf8f12e982f5351dc610cf0f29c6"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p101-band2t.png",
+          "sha256": "30ed271de03e9b14419fc71c71f434846f1d164b5c85ce23d367c3692cb7fadb"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p101-band2b.png",
+          "sha256": "00f3b8b9893d24e2b0216422785cc087554644c7c0ccfa6e528b8c5bf5080dbc"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p101-band3t.png",
+          "sha256": "010dd84ecbb1161ac2e2e87f8fde0cd29fae055e5014a502809e2862d330b848"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p101-band3b.png",
+          "sha256": "4123557346f3a345cff515a6727d8e91da0ff61b6e10bca59b5cafd90bee3b6c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p101-band4t.png",
+          "sha256": "3072218cca35dc672f1c493ca620981ab28c613f3c59e76f5aaf129deea959bf"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p101-band4b.png",
+          "sha256": "91b5f2d4a1f6ebdd6ea33ce5cbe76d9e509e2b41dd352491f962488e4988851b"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band1t.png",
+          "sha256": "2eac9bc0f18ee30a9b51798e4c6ebde8003d9a8427d8c121109501a70d6d95d7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-8-0-wei-ji.png",
+          "sha256": "bf080e992fb9ade64ef3fec521938a67e0959dd7dbf80e47c4146f9a15f5fac3"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:10 Asia/Taipei",
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "自審完成",
+        "result": "已改正",
+        "detail": "第二位v3已補記「為已有大→為己有大」（第6筆差異），與我退補所指影像一致；狀態自審完成合理"
+      }
+    },
+    {
+      "id": "8-1",
+      "label": "初六",
+      "engineer2Status": "自審完成",
+      "pages": [
+        101,
+        102
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p102第1–2欄帶：經「終來有它吉」、注、疏、象與錄文一致，無差異，與第二位所記一致。經文「它」6倍放大為宀下匕形，作「它」非「宅」。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-101.png",
+        "reports/iching/source-scans/team-08-12-page-102.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band1t.png",
+          "sha256": "2eac9bc0f18ee30a9b51798e4c6ebde8003d9a8427d8c121109501a70d6d95d7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band1b.png",
+          "sha256": "0956bfc0d1032c0b1e30517886f091105fa64700afb0d8611d3ade4032597f28"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band2t.png",
+          "sha256": "62defda6c48f6d9801ef0f25adcd76b50b44e9305ffe88c8ced6d3e7571a924d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band2b.png",
+          "sha256": "f8d5226b3758f6651e96412e73f551fd990cbe054555064c6919c65e97d4f010"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:10 Asia/Taipei"
+    },
+    {
+      "id": "8-2",
+      "label": "六二",
+      "engineer2Status": "自審完成",
+      "pages": [
+        102
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p102第3欄帶：注影像作「而繫應在五」、疏作「得位，係應在五」，與第二位所記一致；但系／繫／係屬本計畫字形異體觀察，主責合併時可決定是否計為差異。其餘經、注、疏、象、象疏一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-102.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band3t.png",
+          "sha256": "4f861f7c9a6e7ed367a2d6b619c746ca3399e541b4c2c74429b000bc0cee3e6c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band3b.png",
+          "sha256": "cec2631047ae5bca3aff76d4a68c1d9447332ce775466cb04e3086374ed7816a"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:10 Asia/Taipei"
+    },
+    {
+      "id": "8-3",
+      "label": "六三",
+      "engineer2Status": "自審完成",
+      "pages": [
+        102
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p102第3–4欄帶：注與疏「二為五應，近不相得」共2處作「應」，注「皆非己親」作「己」，與第二位所記（含出現次數2）一致；其餘一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-102.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band3b.png",
+          "sha256": "cec2631047ae5bca3aff76d4a68c1d9447332ce775466cb04e3086374ed7816a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band4t.png",
+          "sha256": "baa7c15e3a5412fc64faa77be9bb58a23ea37a4e324805c41ab2955363b14325"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band4b.png",
+          "sha256": "3d278877c17e697f6bb6b9dee29c4da5e9edcc1c66844dfb582e978233f3cfe5"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:10 Asia/Taipei"
+    },
+    {
+      "id": "8-4",
+      "label": "六四",
+      "engineer2Status": "自審完成",
+      "pages": [
+        102,
+        103
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p102第4欄帶至p103第1欄帶上半：經、注、疏、象、象疏與錄文一致，無差異，與第二位所記一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-102.png",
+        "reports/iching/source-scans/team-08-12-page-103.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band4t.png",
+          "sha256": "baa7c15e3a5412fc64faa77be9bb58a23ea37a4e324805c41ab2955363b14325"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p102-band4b.png",
+          "sha256": "3d278877c17e697f6bb6b9dee29c4da5e9edcc1c66844dfb582e978233f3cfe5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band1t.png",
+          "sha256": "a1075097303ba2767a8b481bd63593e103e0fe459015ef1949107451280b345f"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:10 Asia/Taipei"
+    },
+    {
+      "id": "8-5",
+      "label": "九五",
+      "engineer2Status": "自審完成",
+      "pages": [
+        103,
+        104
+      ],
+      "differencesCount": 7,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p103第1–4欄帶、p104第1欄帶：注「趣己」「背己而走」、疏「普偏」「向己者」「背己者」「至于邑人不誡」、象疏「位在中者」7處與第二位所記一致；其餘「與己相應」「背己去者」「三度則已」等與錄文一致，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-103.png",
+        "reports/iching/source-scans/team-08-12-page-104.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band1t.png",
+          "sha256": "a1075097303ba2767a8b481bd63593e103e0fe459015ef1949107451280b345f"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band1b.png",
+          "sha256": "8220d6f1d9bcbb14ca8bd3e08d8306fd64a31385155b9b7cc3ce5c9dd2ab1f09"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band2t.png",
+          "sha256": "e6cce3d840008c9ca89f1c94d5e844f1d1d8b33abeb8ef399e7cbd27970888ce"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band2b.png",
+          "sha256": "1d659c6df0c4c66d53eb68caf17cb6679a50823247ca00e5889df173a41e74ad"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band3t.png",
+          "sha256": "7f3dcd8651a076440047ad85213bf3d65850477bcf5fcdcc987fe6d9bae76d35"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band3b.png",
+          "sha256": "773999a93dcebf19ed9511531f98f6e03c133f8bcf96146e1a1066b2c1fc15b9"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band4t.png",
+          "sha256": "05fce6ba469aa75d44e71069b0f097d6c77bb2258b43fd2b545f2f78a25f74af"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p103-band4b.png",
+          "sha256": "43cab2149bbb611d36c7c6c43767bff57a35b711527a521b6955a2fbd2ad382d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p104-band1t.png",
+          "sha256": "8562419d4255c1fce8108a1205093f8dde48e6c48a52a76045a4c2e8d3624e3a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p104-band1b.png",
+          "sha256": "5bed300ddf038ed9eca9a84391d24fe56647a5c2eef3d1dc946ce73c8f6bdd5a"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:10 Asia/Taipei"
+    },
+    {
+      "id": "8-6",
+      "label": "上六",
+      "engineer2Status": "自審完成",
+      "pages": [
+        104
+      ],
+      "differencesCount": 0,
+      "conclusion": "退補",
+      "reasons": [
+        "標自審完成但仍有unresolved"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-104.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "待核",
+        "result": "已改正",
+        "detail": "依程序改正：第二位已把狀態改為「待核」並保留unresolved（含v3重看），標記與規則一致；疑點本身交主責（注「親道已成」己/已，屬巳已類）"
+      }
+    },
+    {
+      "id": "9-0",
+      "label": "卦辭與經注",
+      "engineer2Status": "自審完成",
+      "pages": [
+        104,
+        105,
+        106
+      ],
+      "differencesCount": 3,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p104第3欄帶至p106第2欄帶上半：疏「周偏」「必云在西郊」（p105）、象疏「施未得行」（p106）3處與第二位所記一致。「施未得行」之「未」3倍圖像近似「末」，9倍放大上橫短於下橫，作「未」，證據 engineer-3-review-detail-9-0-wei.png。其餘經、注、疏、彖、象與錄文一致，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-104.png",
+        "reports/iching/source-scans/team-08-12-page-105.png",
+        "reports/iching/source-scans/team-08-12-page-106.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p104-band3t.png",
+          "sha256": "e97eeaf1f12d2b763cb019b87785d9f2a5de79b12756b935bf3377679c5f7277"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p104-band3b.png",
+          "sha256": "fb8ac832e44cb5aea363ec487f3f0fc17fa6ae897663aa1abafe9f4f9e788a45"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p104-band4t.png",
+          "sha256": "dcf201527742f4c3abd4bf4172679c73fbccd58db735b1a2f4f0bf84f0471380"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p104-band4b.png",
+          "sha256": "6242183daaad7acd1e083a13093fa20ff58676545d7e623201a1a42b412f4320"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p105-band1t.png",
+          "sha256": "64ba4c502cb2be9784c9243089daf6b142f7e1fb25d6b7945c200dc9acddc98a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p105-band1b.png",
+          "sha256": "b704ea00b46778a8493545ea809c5afc5038f5c2c4a29153de23377870325366"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p105-band2t.png",
+          "sha256": "61c58411f18fb7699bd12406ab490933a727cccb0453e654be9c47ccd3079003"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p105-band2b.png",
+          "sha256": "7c601647f6d1612a12fe557859d1bac7367577914a5f70206058523002dcabd8"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p105-band3t.png",
+          "sha256": "435a04def980f4809f4780c9865a89fbe75d0721a066f824e8f6ef78cdbc38b0"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p105-band3b.png",
+          "sha256": "7c13d2e2c2d830fca530df6d15eb57d9b694803215add5554a2ce775270fbc68"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p105-band4t.png",
+          "sha256": "cf80d557e47fe249f73281b86b346b6dea9bb06776f8e4154833b35da4aa6ca3"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p105-band4b.png",
+          "sha256": "eac4e73d2fb56ac78a145649ef88a63b8c5ed99f1c08551a107b2191629c51c5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band1t.png",
+          "sha256": "80f40fe91eefaaac3ec259d07f40a9351d39dbc49f78ac7ad32315ec43fed3ff"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band1b.png",
+          "sha256": "7449f5fdb38432e4a0999dcfa452b3cf4faad61a2029f66e8734e0a34af2d1f3"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band2t.png",
+          "sha256": "89b1f686fe02b4f94433648ca7add101aec4d0332712332b75e7eb8e9d496f63"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-9-0-wei.png",
+          "sha256": "d42e59e493c73c0f5263d0b252a95d72557f6f6bd4f02c47fd1a4ebe35ef3081"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:15 Asia/Taipei"
+    },
+    {
+      "id": "9-1",
+      "label": "初九",
+      "engineer2Status": "自審完成",
+      "pages": [
+        106
+      ],
+      "differencesCount": 4,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p106第2–3欄帶：注與疏「為己應」2處、注「不距己者」、疏「自用己道」「於己无咎」與第二位所記（含出現次數）一致；象、象疏一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-106.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band2t.png",
+          "sha256": "89b1f686fe02b4f94433648ca7add101aec4d0332712332b75e7eb8e9d496f63"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band2b.png",
+          "sha256": "2b8eeb4ee45fe9d428e1e03ab676f96318f2702ddd339b227d3d9bde4e0b9e93"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band3t.png",
+          "sha256": "02183c57bdf5d36a832090358291aac033e4f7862054b0cab500c594bb50b85d"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:15 Asia/Taipei"
+    },
+    {
+      "id": "9-2",
+      "label": "九二",
+      "engineer2Status": "自審完成",
+      "pages": [
+        106
+      ],
+      "differencesCount": 3,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p106第3欄帶：注「非固己者」、疏「不閉固於己」、象疏「亦於己不自有失」3處與第二位所記一致；其餘一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-106.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band3t.png",
+          "sha256": "02183c57bdf5d36a832090358291aac033e4f7862054b0cab500c594bb50b85d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band3b.png",
+          "sha256": "1a7af9a8f405256ca851b3ed77b9d237e80da4cbfe70186aab4a5c8b16837704"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:15 Asia/Taipei"
+    },
+    {
+      "id": "9-3",
+      "label": "九三",
+      "engineer2Status": "自審完成",
+      "pages": [
+        106
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p106第3–4欄帶：注「己為陽極」、象疏「此假象以喻人事」與第二位所記一致；其餘一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-106.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band3b.png",
+          "sha256": "1a7af9a8f405256ca851b3ed77b9d237e80da4cbfe70186aab4a5c8b16837704"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band4t.png",
+          "sha256": "82b25f5fa19be64972aeea6a94f1ad12a74d1f28824293e143844f931a869d79"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band4b.png",
+          "sha256": "1aae5bde5a8d57f566373292bbaf7ca9ecc267a32531ac33cf6edcbf55835197"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:15 Asia/Taipei"
+    },
+    {
+      "id": "9-4",
+      "label": "六四",
+      "engineer2Status": "自審完成",
+      "pages": [
+        107
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p106第4欄帶至p107第2欄帶上半：注「而己隔之」、疏「而己固之」與第二位所記一致；注「三雖逼己」、疏「懼三害己」「三不害己，己故得其血去除」、象疏「由己與上九」與錄文一致，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-107.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p106-band4b.png",
+          "sha256": "1aae5bde5a8d57f566373292bbaf7ca9ecc267a32531ac33cf6edcbf55835197"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band1t.png",
+          "sha256": "105409c71ebff29dc9bd0e0c55982c2381e89e696e66e41c8fcec02fac56383f"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band1b.png",
+          "sha256": "04057a6f6cc19d333ef53bd098d0ee41fac2768c81474f29b1a63fb23a607b61"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band2t.png",
+          "sha256": "2deba18d1fac9527c53fd08f9a8e144becbc90ebef2df30847f24835a82588c4"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:15 Asia/Taipei"
+    },
+    {
+      "id": "9-5",
+      "label": "九五",
+      "engineer2Status": "自審完成",
+      "pages": [
+        107
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p107第2–3欄帶：注「二牽己攣」、疏「己又攀攣而迎接」與第二位所記一致；象、象疏一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-107.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band2t.png",
+          "sha256": "2deba18d1fac9527c53fd08f9a8e144becbc90ebef2df30847f24835a82588c4"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band2b.png",
+          "sha256": "8153b43300d8ada56905a2c3d98132822a2ab8cd8fda17a0c80ed39826120ddb"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band3t.png",
+          "sha256": "e1cf66009becae83bf64c8e92de55fd05638c8d5af9940e75aa2f5f0e4304fb9"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band3b.png",
+          "sha256": "3a3d80f764dcee82ff13e18c6ff105394464a3bbe001dc8c4ec7e58581761fd7"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:15 Asia/Taipei"
+    },
+    {
+      "id": "9-6",
+      "label": "上九",
+      "engineer2Status": "自審完成",
+      "pages": [
+        107,
+        108,
+        109
+      ],
+      "differencesCount": 3,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p107第3欄帶至p109第1欄帶上半：疏「能畜者也。又已處小畜盛極」（p108第1欄帶）、注與疏「至于上九，道乃大行」2處、疏「盛在于四五」（p108第3欄帶下半），與第二位所記一致；注「盛在於四五」作「於」不改，亦一致。",
+        "疏「九三欲進，已能固之…故已得其雨…故已得其處」5倍放大左豎接頂，作「已」，與錄文一致。",
+        "附註（不影響通過）：①第二位「至於上九」條備註寫「注」，實為注、疏各一處，出現次數2正確；②疏「所以卦系辭云」影像作「係」，屬系／係字形異體觀察，第二位未列（與其8-2列入系→係的做法不一致），主責合併時統一處理即可。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-107.png",
+        "reports/iching/source-scans/team-08-12-page-108.png",
+        "reports/iching/source-scans/team-08-12-page-109.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band3t.png",
+          "sha256": "e1cf66009becae83bf64c8e92de55fd05638c8d5af9940e75aa2f5f0e4304fb9"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band3b.png",
+          "sha256": "3a3d80f764dcee82ff13e18c6ff105394464a3bbe001dc8c4ec7e58581761fd7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band4t.png",
+          "sha256": "307c83b5c6b5309281155dc5c3632a90fb0446d236e8c77f7a9048313abde975"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p107-band4b.png",
+          "sha256": "17476782d401890284b4ad43c4d1d1fa5f7a42b64d03a04a166d2200a21af009"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p108-band1t.png",
+          "sha256": "997fa3aacd37ef1546258088abeee1cf0efb4278a490fa187b81cd0c59e78e98"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p108-band1b.png",
+          "sha256": "557e3def078f114be5254c5388f4a4c3df4f70c90814c347b479130daba5d88b"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p108-band2t.png",
+          "sha256": "c532fea285eb3c9d5076b9b06a9cddc434b24f9ce8ef19cc02dcd997f5b9178e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p108-band2b.png",
+          "sha256": "aedf18df90c6d7bb0c8b10cc5f4307af8b8edc7232fac217a8c1a3740b06eabe"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p108-band3t.png",
+          "sha256": "88d50a12033793a6909782033f7df1b3e82ad0a2f520585a7689c42ffd453cb3"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p108-band3b.png",
+          "sha256": "14bc5db137593f03639b01845f7e8bf31e903a600faf7153d2177bff18b8d9cc"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p108-band4t.png",
+          "sha256": "1db4ea323f6b1badbcbf477737bebff453020b54c7200c6c17e396c950cdae9e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p108-band4b.png",
+          "sha256": "050268475a52754d19ce87e782cdf327c126978eadf54ab3ab5fe8d1ca65f4be"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band1t.png",
+          "sha256": "d9f728f88e9e15f5167601413de1bfd89d88fd9791ebec56276e3d6e2417d3bb"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:15 Asia/Taipei"
+    },
+    {
+      "id": "10-0",
+      "label": "卦辭與經注",
+      "engineer2Status": "自審完成",
+      "pages": [
+        109
+      ],
+      "differencesCount": 4,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p109第1–4欄帶：疏「不見咥齧于人」（第1欄帶上半）、彖疏「不咥害于人」「由以說應於剛，无得吉也」（第3欄帶）、疏「贊明履卦德義之美」（第3欄帶上半）共4處與第二位所記一致；彖注、象、象疏與錄文一致，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-109.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band1t.png",
+          "sha256": "d9f728f88e9e15f5167601413de1bfd89d88fd9791ebec56276e3d6e2417d3bb"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band1b.png",
+          "sha256": "2ff1d7cb409ccf06dd4fdd6e7dec78c45b87f013837262248d8ed148e92ea106"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band2t.png",
+          "sha256": "73d4322e444e5d1e1cda36f5e43697c7a0dba3b40739e827223505213a39a355"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band2b.png",
+          "sha256": "3cf05a097aed785ff23faa4a9e32fb8be7651c44a24c8fe8b7cbc94a3101fe6a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band3t.png",
+          "sha256": "962ba9382970fd563b6327155b4a7ab90d743771b224cb7b236c3db1443d54b6"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band3b.png",
+          "sha256": "259c77c350fe17b1dc47a7c6fc58bb14615cdbfe88ab4e7e6876d7af09ee6bd7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band4t.png",
+          "sha256": "84e813488c615bb7cbeeedbf121a33b66d5c64c1505d4f8a8a1910ede7316e48"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band4b.png",
+          "sha256": "db94febc77d6eff0824bb971b243e82003000c5b3337eedcedc5acbbc242e8b9"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:18 Asia/Taipei"
+    },
+    {
+      "id": "10-1",
+      "label": "初九",
+      "engineer2Status": "自審完成",
+      "pages": [
+        109,
+        110
+      ],
+      "differencesCount": 1,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p109第4欄帶至p110第1欄帶：象「獨行願也」與第二位所記一致。疏「它人尚華，己獨質素」之「它」3倍近似「宅」，8倍放大與8-1已判定之「它」同形（宀下為上挑筆加豎彎鈎），作「它」，與錄文一致；證據 engineer-3-review-detail-10-1-ta.png。其餘一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-109.png",
+        "reports/iching/source-scans/team-08-12-page-110.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band4t.png",
+          "sha256": "84e813488c615bb7cbeeedbf121a33b66d5c64c1505d4f8a8a1910ede7316e48"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p109-band4b.png",
+          "sha256": "db94febc77d6eff0824bb971b243e82003000c5b3337eedcedc5acbbc242e8b9"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p110-band1t.png",
+          "sha256": "17b9a6a16fb457f8be1d185fb316f63bd6f8207427e7be0840cf48d6f34bc1ed"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p110-band1b.png",
+          "sha256": "eaccbc6542132f95accb726029a0a3bfc004f1216afc7f3beeadc96eff3e72ff"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-10-1-ta.png",
+          "sha256": "14e06e7f44a26310d3f65f97443a8712c26ff76d18e513c9d0e169cc351ff554"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:18 Asia/Taipei"
+    },
+    {
+      "id": "10-2",
+      "label": "九二",
+      "engineer2Status": "自審完成",
+      "pages": [
+        110
+      ],
+      "differencesCount": 0,
+      "conclusion": "退補",
+      "reasons": [
+        "標自審完成但仍有unresolved"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-110.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "待核",
+        "result": "已改正",
+        "detail": "依程序改正：第二位已把狀態改為「待核」並保留unresolved（含v3重看），標記與規則一致；疑點本身交主責（疏「謙退已能」己/已，屬巳已類）"
+      }
+    },
+    {
+      "id": "10-3",
+      "label": "六三",
+      "engineer2Status": "自審完成",
+      "pages": [
+        110,
+        111
+      ],
+      "differencesCount": 3,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p110第3欄帶至p111第1欄帶：注「陵武於人，為于大君」、注「志存于五」、疏「履虎尾，至齧於人」3處與第二位所記一致；疏「欲自為於大君」影像作「於」不改，亦一致。象、象疏（p111第1欄帶）與錄文一致，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-110.png",
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p110-band3t.png",
+          "sha256": "cee12577296d3326bc401331517905d9b277fbf3aec4186b49c2047b7e815f54"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p110-band3b.png",
+          "sha256": "94324e019f38c037ec483717cc0c653ae4640fb47f4e143c15f7778d303ba515"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p110-band4t.png",
+          "sha256": "ba3fff8c4b3a89f0ef8a65bdd3da0adf3d725ee57fb24988a88d5783cbfd4f18"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p110-band4b.png",
+          "sha256": "f7f4126e36fda51a499319081b99e486d24db13a9dff1ce455a2e88965fb3311"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band1t.png",
+          "sha256": "6ca495b37fcbbfeed5cabd62f22db77be6ee63de13961c91310e83cb0b801474"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band1b.png",
+          "sha256": "727781d4525ff61e91ad25cb44efa05cc59d88e5c215c45a81c5da7bc9906948"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:18 Asia/Taipei"
+    },
+    {
+      "id": "10-4",
+      "label": "九四",
+      "engineer2Status": "自審完成",
+      "pages": [
+        111
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p111第1–2欄帶：經、注、疏、象、象疏與錄文逐字一致，第二位記無差異正確。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band1b.png",
+          "sha256": "727781d4525ff61e91ad25cb44efa05cc59d88e5c215c45a81c5da7bc9906948"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band2t.png",
+          "sha256": "4aea4b8482d7bf524cea1354f6e7834874e589bcd76ccc35ca1c2e0f40d30afa"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band2b.png",
+          "sha256": "dfa6d044fc8681f4e20718abc9c48d62bd66060d03a443d691ed370331fca266"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:18 Asia/Taipei"
+    },
+    {
+      "id": "10-5",
+      "label": "九五",
+      "engineer2Status": "自審完成",
+      "pages": [
+        111
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p111第2–3欄帶：經、注、疏、象、象疏與錄文逐字一致，第二位記無差異正確。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band2t.png",
+          "sha256": "4aea4b8482d7bf524cea1354f6e7834874e589bcd76ccc35ca1c2e0f40d30afa"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band2b.png",
+          "sha256": "dfa6d044fc8681f4e20718abc9c48d62bd66060d03a443d691ed370331fca266"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band3t.png",
+          "sha256": "49cdf4d9c1f8aa8cb6adc15b8dff5d0a01349fa7d8ce42172737daf3d30e3da5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band3b.png",
+          "sha256": "290c4a1b151a7308673aff95e5958aead66ffbb50351622660ee1ce61175a121"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:18 Asia/Taipei"
+    },
+    {
+      "id": "10-6",
+      "label": "上九",
+      "engineer2Status": "自審完成",
+      "pages": [
+        111
+      ],
+      "differencesCount": 1,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p111第3–4欄帶：注「禍福之祥，生乎所履」影像確無「無」字，與第二位所記一致。疏「履道已成」8倍放大左豎接頂，作「已」，與錄文一致。象、象疏一致，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band3t.png",
+          "sha256": "49cdf4d9c1f8aa8cb6adc15b8dff5d0a01349fa7d8ce42172737daf3d30e3da5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band3b.png",
+          "sha256": "290c4a1b151a7308673aff95e5958aead66ffbb50351622660ee1ce61175a121"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band4t.png",
+          "sha256": "38da77057c489c843c0e397fd0c29d254b02e55ccd7c9609fffcd3830a1a240d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band4b.png",
+          "sha256": "d5c2272907b6631348ee2165d8c52feeb500b3792ce2a0bb985a5ac0569f4e92"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-10-6-yi-cheng.png",
+          "sha256": "5224aca3a7799c497cf1e4e58f01db39bb2c06777e8eca03d92272b5eea35f86"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:18 Asia/Taipei"
+    },
+    {
+      "id": "11-0",
+      "label": "卦辭與經注",
+      "engineer2Status": "自審完成",
+      "pages": [
+        111,
+        112
+      ],
+      "differencesCount": 1,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p111第4欄帶至p112第4欄帶上半：象疏「職方云揚州其貢宜稻麥」影像作「揚」，與第二位所記一致；卦辭疏、彖、彖疏、象、象注、象疏其餘與錄文逐字一致，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-page-112.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band4t.png",
+          "sha256": "38da77057c489c843c0e397fd0c29d254b02e55ccd7c9609fffcd3830a1a240d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p111-band4b.png",
+          "sha256": "d5c2272907b6631348ee2165d8c52feeb500b3792ce2a0bb985a5ac0569f4e92"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band1t.png",
+          "sha256": "3041db4f0194a09685ee2e5ab056a59b8fbab4b90d5b9beee9a7b47d8e54ede8"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band1b.png",
+          "sha256": "d093c156c3cccb9d80437b46afc1eb4d2ed02a5ebcba7a435301d1e68acdc6e2"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band2t.png",
+          "sha256": "4e08f29b5dab06f1e1844956efb864b9227eb4bfa91693da07967d5fab0dbeaf"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band2b.png",
+          "sha256": "55cba2659332febcd6d6fedd0f9ed984d4ecffa1b1c2dbecd0c9e9c2bb049c28"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band3t.png",
+          "sha256": "c63dffa3a7ac7265892b16f1e0a314a6424f592547b035e70b3efaf202419974"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band3b.png",
+          "sha256": "c5b4365f538961fa3a1c4a79b0d2f4e5f690240124173f87dc414cc677079e03"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band4t.png",
+          "sha256": "f4da9a866e7c3adda04594c5a582553897c834ef690417f51053cbc231fe9fbe"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:24 Asia/Taipei"
+    },
+    {
+      "id": "11-1",
+      "label": "初九",
+      "engineer2Status": "自審完成",
+      "pages": [
+        112,
+        113
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p112第4欄帶至p113第1欄帶：疏「應於乾，已去則納」、象疏「在於外，已行則從」2處放大8倍左豎接頂，作「已」，與第二位所記一致（證據 engineer-3-review-detail-11-1-yi-qu.png、-yi-xing.png）。注「初為類首，已舉則從」、疏「皆欲上行，已去則從」放大亦作「已」，與錄文一致。其餘一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-112.png",
+        "reports/iching/source-scans/team-08-12-page-113.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band4t.png",
+          "sha256": "f4da9a866e7c3adda04594c5a582553897c834ef690417f51053cbc231fe9fbe"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p112-band4b.png",
+          "sha256": "46520bd6f1953e77d4faa279035ab6ad29b60851c0e3ba09625f7439f98e14a4"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band1t.png",
+          "sha256": "e8c4a244e6d6e8998a0b525c543d7d4b0b72b688e19fd2e16cbd77a63be34d24"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band1b.png",
+          "sha256": "32e3445c69a5e3c07c8394936d3f7dfc1507f9fa6953130f9eeb71a6ac0e45e7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-11-1-yi-qu.png",
+          "sha256": "7f3bf8e9a5a9e29cc0764a962f3646f673eb97de9a5d67b5d5a851646cf5399a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-11-1-yi-xing.png",
+          "sha256": "eea5b45903cb52b7476b9afc595ea362196669474de593b4886c28ad0407ede4"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:24 Asia/Taipei"
+    },
+    {
+      "id": "11-2",
+      "label": "九二",
+      "engineer2Status": "自審完成",
+      "pages": [
+        113
+      ],
+      "differencesCount": 4,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p113第1–3欄帶：經「得尚于中行」、注「可以得尚于中行」、象「得尚于中行」、疏「馮陵于河」4處與第二位所記一致；疏「得尚於中行者」影像作「於」不改，亦一致。其餘一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-113.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band1b.png",
+          "sha256": "32e3445c69a5e3c07c8394936d3f7dfc1507f9fa6953130f9eeb71a6ac0e45e7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band2t.png",
+          "sha256": "db51a636f31f551bad55f42a6d8f12d94e4a76d0a3362fe5078abfbd7196d7fa"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band2b.png",
+          "sha256": "6e38122e79dccce3bed7f5810b540bbb088ebc7ab0d65522749663a5b6459ab2"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band3t.png",
+          "sha256": "6acdb2944ed588bb001cf2f808915701b654c2e8f48e86e4fee8e25b9092ebc3"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:24 Asia/Taipei"
+    },
+    {
+      "id": "11-3",
+      "label": "九三",
+      "engineer2Status": "自審完成",
+      "pages": [
+        113,
+        114
+      ],
+      "differencesCount": 4,
+      "conclusion": "退補",
+      "reasons": [
+        "退補：段11-3，p114，第1欄帶下半（band1b），右起第4行（最左行）右小行第12–13字，頁面約 x≈775、y≈1460–1505。疏「自今巳後，時既否閉」影像作「自今已后」：第二位只改「巳→已」，改後文字仍作「後」，與影像「后」不符（6倍放大無彳旁，證據 engineer-3-review-detail-11-3-yi-hou.png）。後／后是否作異體不計請主責定規則；在定規則前，第二位的改後文字與影像不一致，故退補。",
+        "其餘已核：經、注、疏之「于食有福」3處、疏首與疏引注「至于食有福」2處、疏「艱貞无咎者，己居」（8倍放大左豎起於中橫，作「己」，證據 engineer-3-review-detail-11-3-ji-ju.png），均與第二位所記一致；疏「只為己居」放大作「己」，與錄文一致；疏「解於食有福」影像作「於」不改，一致。象、象注、象疏一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-113.png",
+        "reports/iching/source-scans/team-08-12-page-114.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band3t.png",
+          "sha256": "6acdb2944ed588bb001cf2f808915701b654c2e8f48e86e4fee8e25b9092ebc3"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band3b.png",
+          "sha256": "c9d66e005cdc34099a365c8244cb9ce553362bc9a2e06934e019fb52c47a58ca"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band4t.png",
+          "sha256": "9a39099e4e65d1f53530996ded2baffa7d46e1dcb1abdab70f7a994d8efef6d1"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p113-band4b.png",
+          "sha256": "08c0a483ff33373125b8c40cd06dd5f2a35028e4815a095ab653bc91857cef4c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p114-band1t.png",
+          "sha256": "35d4a9e20af2264093b748a0d6e384b863bea6f907193dadc7b1d5bb7f7cdc1e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p114-band1b.png",
+          "sha256": "e0fc356818054193a6b3d999db13ead69c4d7f52bffb6ef911bb417c3bedab74"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p114-band2t.png",
+          "sha256": "a391874324f2b148a3eea40bd6ada146bc333d865de1bcddb80650f5477d78d0"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p114-band2b.png",
+          "sha256": "cd1ad7786d9c02dc521d529a8d00b2b00dfcf46197475a6147f3c4f90cbf5af6"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-11-3-yi-hou.png",
+          "sha256": "9247e17cb6e6ae4457893db4945d3698fbc49ec0c0fcbd89bf82bd997a82d5bb"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-11-3-ji-ju.png",
+          "sha256": "7400153d65376fff070bfe990f47689571e7d4b533c2d990f572e3e8418897cd"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:24 Asia/Taipei",
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "自審完成",
+        "result": "已改正",
+        "detail": "第二位v3已把改後文字更正為「自今已后」，與影像（無彳旁）一致；後/后是否計入差異仍交主責定規則"
+      }
+    },
+    {
+      "id": "11-4",
+      "label": "六四",
+      "engineer2Status": "自審完成",
+      "pages": [
+        114
+      ],
+      "differencesCount": 1,
+      "conclusion": "退補",
+      "reasons": [
+        "標自審完成但仍有unresolved"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-114.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "自審完成",
+        "result": "已改正（判讀未抽驗）",
+        "detail": "第二位v3把疑點「以從已也」依5倍放大判讀為「己」並列差異、清空unresolved、標自審完成；程序上已處理。其5倍判讀圖我本輪未重看，列為抽驗項"
+      }
+    },
+    {
+      "id": "11-5",
+      "label": "六五",
+      "engineer2Status": "自審完成",
+      "pages": [
+        114,
+        115
+      ],
+      "differencesCount": 1,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p114第4欄帶至p115第1欄帶：注「行願以祉」與第二位所記一致；疏「唯帝乙歸嫁于妹」與錄文同作「于」；疏引注、象、象疏與錄文逐字一致，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-114.png",
+        "reports/iching/source-scans/team-08-12-page-115.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p114-band4t.png",
+          "sha256": "76c1d749ba9eb3823c81e37f145f0d588a2157ee10a9ced248b23c9504c92845"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p114-band4b.png",
+          "sha256": "a58d3707ea9555b65f999898d1d0dc0c0eb5385a68f227321a8e5c666108dc83"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p115-band1t.png",
+          "sha256": "fdea5eff34fa6d3f61ace3d0be4767dc3530ee1a4fce90bcbb815fb81a2f388c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p115-band1b.png",
+          "sha256": "0c0ff72a21b6e3efc5c2bf70dc2c4a454a44e0167b2b5e609b647b3543ca4b11"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:24 Asia/Taipei"
+    },
+    {
+      "id": "11-6",
+      "label": "上六",
+      "engineer2Status": "自審完成",
+      "pages": [
+        115
+      ],
+      "differencesCount": 3,
+      "conclusion": "退補",
+      "reasons": [
+        "退補：段11-6，p115，第3欄帶上半（band3t），右起第3行（象疏末行）右小行首字，頁面約 x≈372、y≈352。象疏「猶上不陪城，使復於隍，故云其命亂也」影像作「使復于隍」（8倍放大，證據 engineer-3-review-detail-11-6-shi-fu-yu.png），錄文作「於」，第二位未列（其「城復於隍」8處不含此句）。",
+        "其餘已核：「城復于隍」8處（經、注、疏首、疏3處、象、象疏）、疏「否道已成」（放大作「已」）、疏「自己之邑」（放大左豎起於中橫，作「己」，證據 engineer-3-review-detail-11-6-zi-ji.png）與第二位所記一致；疏「反復於隍」影像作「於」不改，一致；注「否道已成」放大作「已」，與錄文一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-115.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p115-band1t.png",
+          "sha256": "fdea5eff34fa6d3f61ace3d0be4767dc3530ee1a4fce90bcbb815fb81a2f388c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p115-band1b.png",
+          "sha256": "0c0ff72a21b6e3efc5c2bf70dc2c4a454a44e0167b2b5e609b647b3543ca4b11"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p115-band2t.png",
+          "sha256": "2937d47f9e6957f8740b351794308950565b2a80543cfeac80ac3fe8317334b7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p115-band2b.png",
+          "sha256": "db7e6e1c75b09f159284160f7aafb72fc2dece9568e9d47ed3739b353b05e808"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p115-band3t.png",
+          "sha256": "3afc3d980185ff2365893b5b8bf3ebeb152aba0eebcbab23dd00f9a35b69e306"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p115-band3b.png",
+          "sha256": "5467c83b29a010e7b963e96f372c0b168cdf99221b727144991e539fbf7c2783"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-11-6-shi-fu-yu.png",
+          "sha256": "ff6262f4eb2c4816997519d12a9843bec0a4e5b4ed1a368fa50886cada10a9c4"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-11-6-zi-ji.png",
+          "sha256": "e62c2f1dfe7a3c823808c974ca8421fe674cabaf7593cae8b1dadfa5acabd764"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:24 Asia/Taipei",
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "自審完成",
+        "result": "已改正",
+        "detail": "第二位v3已補記「使復於隍→使復于隍」，與我退補所指影像一致"
+      }
+    },
+    {
+      "id": "12-0",
+      "label": "卦辭與經注",
+      "engineer2Status": "自審完成",
+      "pages": [
+        115,
+        116
+      ],
+      "differencesCount": 0,
+      "conclusion": "退補",
+      "reasons": [
+        "標自審完成但仍有unresolved"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-115.png",
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "待核",
+        "result": "已改正",
+        "detail": "依程序改正：第二位已把狀態改為「待核」並保留unresolved（含v3重看），標記與規則一致；疑點本身交主責（「彖曰」之彖/象影像未決）"
+      }
+    },
+    {
+      "id": "12-1",
+      "label": "初六",
+      "engineer2Status": "自審完成",
+      "pages": [
+        116
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p116第2–3欄帶：經、注、疏、象、象注、象疏與錄文逐字一致；第二位本段無差異條目，複審亦未發現新差異。疏「己若不進」p116第3欄帶上半最右行右小行第4字，8倍放大左豎起於中橫，作「己」，與錄文一致（證據 engineer-3-review-detail-12-1-ji-ruo.png）。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band2t.png",
+          "sha256": "5c80cba97b49c0143adfa72b25b3eb5645772d35e47024cbbaa2bfedd157287c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band2b.png",
+          "sha256": "df0a6db9639d1a1bfd3e3191aaab172a53dcc27cc1da9fa6194185d1fd914470"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band3t.png",
+          "sha256": "10fa1b859cc783f7ea24121c0bb3c9e9deba4630d2ebb4b362b76fd03144fa8e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band3b.png",
+          "sha256": "1b476294b55703956b145f43dcea2b49cf6f85fa59b303d49079e7856eb3d810"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-12-1-ji-ruo.png",
+          "sha256": "f9ec4a1f4d2bd1707e79129302ba9a81da6e504c8a7122145739af1e4b444d13"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:27 Asia/Taipei"
+    },
+    {
+      "id": "12-2",
+      "label": "六二",
+      "engineer2Status": "自審完成",
+      "pages": [
+        116
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p116第3–4欄帶：經、注（「用其至順，包承於上」）、疏（「用其志順」「故於小人為吉」）、象、象疏與錄文逐字一致；第二位本段無差異條目，複審亦未發現新差異。觀察（不計差異）：象及象疏「亂群」影像作「羣」，屬群／羣異體。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band3t.png",
+          "sha256": "10fa1b859cc783f7ea24121c0bb3c9e9deba4630d2ebb4b362b76fd03144fa8e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band3b.png",
+          "sha256": "1b476294b55703956b145f43dcea2b49cf6f85fa59b303d49079e7856eb3d810"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band4t.png",
+          "sha256": "1d33e7daaeed23134c6bc172754074595067bfb9d48cfe9e711c356aaa0c3bb2"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band4b.png",
+          "sha256": "510ea2d50c42e928f33d9360a6f35ddcfa83b40c4b3f1e86983a08bbb83a8c10"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:27 Asia/Taipei"
+    },
+    {
+      "id": "12-3",
+      "label": "六三",
+      "engineer2Status": "自審完成",
+      "pages": [
+        116
+      ],
+      "differencesCount": 1,
+      "conclusion": "退補",
+      "reasons": [
+        "標自審完成但仍有unresolved"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "自審完成",
+        "result": "已改正（判讀未抽驗）",
+        "detail": "第二位v3把疑點判讀為「而但不當」（右旁旦）並列差異、標自審完成；程序上已處理，判讀圖我本輪未重看，列為抽驗項"
+      }
+    },
+    {
+      "id": "12-4",
+      "label": "九四",
+      "engineer2Status": "自審完成",
+      "pages": [
+        116,
+        117
+      ],
+      "differencesCount": 1,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p116第4欄帶下半至p117第2欄帶上半：疏「處于窮下」（p117第1欄帶下半右起第2行右小行，5倍放大作「于」，證據 engineer-3-review-detail-12-4-chu-yu.png）與第二位所記一致；疏「有命於小人」「志在於君」「應於上」影像作「於」不改，一致；注、象、象疏與錄文逐字一致。",
+        "觀察：疏「疇離祉者」之「祉」（p117第1欄帶上半右起第2行左小行第13字）3倍下形近「位」，12倍放大右旁中豎貫通帶右短橫、底橫，為「止」，判讀「祉」，與錄文一致（證據 engineer-3-review-detail-12-4-zhi.png）。觀察（不計差異）：「无咎」作「无」，無／无異體。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-page-117.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p116-band4b.png",
+          "sha256": "510ea2d50c42e928f33d9360a6f35ddcfa83b40c4b3f1e86983a08bbb83a8c10"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p117-band1t.png",
+          "sha256": "150dad492e46d2638c0703d3c57ab108beb625716b743feede2a560a355ce6a2"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p117-band1b.png",
+          "sha256": "6234e329ae8c4ada3d67aaa9d766c88d7c6fc342b31eb99d37909bbd49e55f6f"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p117-band2t.png",
+          "sha256": "f67b5f412a94867536a776f1067217c41ad53aff4a5c2fbabd34524f710ba47a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-12-4-chu-yu.png",
+          "sha256": "bf1d5944e2e9d90f752dffe138de21951c9c1d22cc709a3aeb2b4e3c9e5c40cd"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-12-4-zhi.png",
+          "sha256": "b48543319971bba5dba5eae498011ddc97d309155a733ff2bc9b8a9006092470"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:27 Asia/Taipei"
+    },
+    {
+      "id": "12-5",
+      "label": "九五",
+      "engineer2Status": "自審完成",
+      "pages": [
+        117
+      ],
+      "differencesCount": 2,
+      "conclusion": "退補",
+      "reasons": [
+        "標自審完成但仍有unresolved"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-117.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "待核",
+        "result": "已改正",
+        "detail": "依程序改正：第二位已把狀態改為「待核」並保留unresolved（含v3重看），標記與規則一致；疑點本身交主責（疏「苞桑□」者/吉影像未決）"
+      }
+    },
+    {
+      "id": "12-6",
+      "label": "上九",
+      "engineer2Status": "自審完成",
+      "pages": [
+        117
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p117第3欄帶下半至第4欄帶：疏「否道已傾之後」（第4欄帶上半右起第2行右小行首字）、象疏「否道已終」（第4欄帶下半象疏行右小行末字）5倍放大均作「已」，與第二位所記一致（證據 engineer-3-review-detail-12-6-yi-qing.png、-yi-zhong.png）；疏首「否道已終」放大作「已」，與錄文一致。經、注、象與錄文逐字一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/team-08-12-page-117.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p117-band3b.png",
+          "sha256": "4518578e7290026ed064f2424d15d80ab046c86e06e3fbc51b30cecc9db96095"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p117-band4t.png",
+          "sha256": "b8a8a05966d3d7a87f143343b1e8d44c734aec820f496f720be9f9e7a21ce194"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p117-band4b.png",
+          "sha256": "a3fb2d2b9a6db5cae96d8d8b4db9eda3a705ddaeec9dfe6b3c19873332eda388"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-12-6-yi-qing.png",
+          "sha256": "d0e8949018cbeba59c61039cd31634d6c629c70b1c53d97222ede23fe516693d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-12-6-yi-zhong.png",
+          "sha256": "5bf4563b2b712eac021e47596d1eb238caaff7579e5e7daeaf47df29f748f61c"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:27 Asia/Taipei"
+    },
+    {
+      "id": "31-0",
+      "label": "卦辭與經注",
+      "engineer2Status": "自審完成",
+      "pages": [
+        209,
+        210
+      ],
+      "differencesCount": 4,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p209全頁至p210第3欄帶：第二位4條（疏「不以咸繫離，繫辭」繫2處、「天地初闢」、「御輪三周」、「皆是男先下於女」）均與影像一致。卦辭、卦辭疏、彖、彖注、彖疏3段、「是以亨利貞」段經注疏、「聖人感人心」段經注疏、象、象注、象疏與錄文逐字一致，未發現新差異。",
+        "已放大核：p209第3欄帶下半「彖曰咸」之「彖」6倍放大上部為「彑」形，作「彖」，與錄文一致（證據 engineer-3-review-detail-31-0-tuan.png）；疏「已下三十四卦」之「已」7倍放大左豎接頂，與錄文一致（證據 engineer-3-review-detail-31-0-yi-xia.png）。觀察（不計差異）：「无由」作「无」、「衆起」作「衆」、「恒」作「恆」，屬異體。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-209.png",
+        "reports/iching/source-scans/engineer-02-page-210.png",
+        "reports/iching/source-scans/engineer-02-zoom-e01.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p209-band1t.png",
+          "sha256": "769fd946444e89d2315d5f87e64869e8323077302f1288bf92d92c7f9cc168c4"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p209-band1b.png",
+          "sha256": "426af653e01ad6fbccfde9155366e21e4a6935864321839d07a5eb44da6ccfc0"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p209-band2t.png",
+          "sha256": "ac75c09aeb580bf86a7b47c3d61b8d89a60ce01e7947091155e1dbe78cc2c862"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p209-band2b.png",
+          "sha256": "5ff4fc170e487cc0039932dcd0c6a795c5ecc1002f0625c96e8f8e219f01703b"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p209-band3t.png",
+          "sha256": "76fc8a88cffe6364e9d4620cdb4e12c85422b48b7dc7d3fdf73945c0c13445fe"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p209-band3b.png",
+          "sha256": "19839c8f8860c61d8c6cd95abbd8e2abecc1998269e82f051a50ea9be2f306dc"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p209-band4t.png",
+          "sha256": "61b64d71fc0033ed138b1859cda3d39a8f5e2c9e7f92702c5aa9f943a4fc51c8"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p209-band4b.png",
+          "sha256": "aa70403f6f11c8629f48d2ca5d81c9251609031f5e4a30745fd2dd80f9e60ce5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band1t.png",
+          "sha256": "2ccd3babcf1c22b8fc92e08e6b302600873490781b2b0cf5837447eafcb0ecdf"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band1b.png",
+          "sha256": "f115b3e0ad74d29e660b8f66207542ddf900ccd19307f5cdbb8da737f4b4a4f2"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band2t.png",
+          "sha256": "a6e3a0f28f09a38b9f4b3e3097ffd8c1c7e9779912865ccada347dbd2d8192c8"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band2b.png",
+          "sha256": "c32b637411daf96e6d8291d8f5054bb40f19d7354f010bb23b823214166bb43f"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band3t.png",
+          "sha256": "3de5d1dca063d4f1341d68303c7b356b12d25a9e40e3a38e7ce7906c1e1568c1"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band3b.png",
+          "sha256": "f834e348673c352c2e73b135b2935610f52ff6f9c5bcbb6feb729101b69c7392"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-31-0-tuan.png",
+          "sha256": "16a168263b178ca1f2e0d9c47c49fb57306f8e0e55b198ca0173e03d690bf1dc"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-31-0-yi-xia.png",
+          "sha256": "1f2990bea1afe8ee7a6b16f0fe05cdd0caeeb0595697af61ae1ec3e4b16ece15"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:33 Asia/Taipei"
+    },
+    {
+      "id": "31-1",
+      "label": "初六",
+      "engineer2Status": "自審完成",
+      "pages": [
+        210
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p210第3–4欄帶：經、注、疏（含「○注處咸至傷靜」段）、象、象注、象疏與錄文逐字一致；第二位本段無差異條目，複審亦未發現新差異。已放大核：注「未至傷靜」之「未」上橫短於下橫（證據 engineer-3-review-detail-31-1-wei-zhi.png）、「有志而已如其本實」之「已」左豎接頂（證據 engineer-3-review-detail-31-1-yi-ru.png），均與錄文一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-210.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band3t.png",
+          "sha256": "3de5d1dca063d4f1341d68303c7b356b12d25a9e40e3a38e7ce7906c1e1568c1"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band3b.png",
+          "sha256": "f834e348673c352c2e73b135b2935610f52ff6f9c5bcbb6feb729101b69c7392"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band4t.png",
+          "sha256": "ebe8059b883d4366c3eb2dad591678690fc72cbf1f108b6458e1ce05bcbcb316"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band4b.png",
+          "sha256": "11020d146769d877de7bb2b5f4ea377526e30b7f35ed23f064759ea8c61a724d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-31-1-wei-zhi.png",
+          "sha256": "7fa37a65ec584122281b6514c83dbb81adb28e863ea717cc7351311cc4e3fe14"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-31-1-yi-ru.png",
+          "sha256": "334afa08aa085da947adbf03d416b4a552823782b7231c4a22710f48602db557"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:33 Asia/Taipei"
+    },
+    {
+      "id": "31-2",
+      "label": "六二",
+      "engineer2Status": "自審完成",
+      "pages": [
+        210,
+        211
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p210第4欄帶下半至p211第2欄帶：經、注、疏（含「○注腓體動躁」段王廙說）、象、象注、象疏與錄文逐字一致；第二位本段無差異條目，複審亦未發現新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-210.png",
+        "reports/iching/source-scans/engineer-02-page-211.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p210-band4b.png",
+          "sha256": "11020d146769d877de7bb2b5f4ea377526e30b7f35ed23f064759ea8c61a724d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band1t.png",
+          "sha256": "413562132ca390985e8cd0d96a731206983d6c701344861c832cfdb301d3afc3"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band1b.png",
+          "sha256": "105ac6e28eebc92342ed69e5183a34e852732b44f6ae4507123212cd2fb2f95c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band2t.png",
+          "sha256": "096fe4c92ead068f134d2d567f88d0d336224bfc11c438ebcb310915464eca85"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band2b.png",
+          "sha256": "7c1bbc27178f0e23b64a5befb136bd7a56120b5e9ef2360738f6244d9501767d"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:33 Asia/Taipei"
+    },
+    {
+      "id": "31-3",
+      "label": "九三",
+      "engineer2Status": "自審完成",
+      "pages": [
+        211
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p211第2欄帶：經、注、象、象疏與錄文逐字一致；第二位本段無差異條目，複審亦未發現新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-211.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band2t.png",
+          "sha256": "096fe4c92ead068f134d2d567f88d0d336224bfc11c438ebcb310915464eca85"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band2b.png",
+          "sha256": "7c1bbc27178f0e23b64a5befb136bd7a56120b5e9ef2360738f6244d9501767d"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:33 Asia/Taipei"
+    },
+    {
+      "id": "31-4",
+      "label": "九四",
+      "engineer2Status": "自審完成",
+      "pages": [
+        211
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p211第2欄帶下半至第4欄帶：經、注、疏、象「貞吉悔亡」及注疏、象「憧憧往來」及疏與錄文逐字一致；第二位本段無差異條目，複審亦未發現新差異。觀察（不計差異）：「無思」「無欲」作「无」。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-211.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band2b.png",
+          "sha256": "7c1bbc27178f0e23b64a5befb136bd7a56120b5e9ef2360738f6244d9501767d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band3t.png",
+          "sha256": "593ee0b5bf6488a49efe1d9afb1162fb920d3175544667bf3f0a79d081527205"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band3b.png",
+          "sha256": "51d6c77ee9bdc8681415282cd3f9d1dbfc5003f552bb27fcc36d84f0f8541659"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band4t.png",
+          "sha256": "21ce73b3a80bf8d5c57c8505208408f98fa471c3802c78e99dc09cc3178a2b7d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band4b.png",
+          "sha256": "80b0c4cf6fb4e1c796f0dc221fefa65e62123e78181313393cd23dfa82ad8430"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:33 Asia/Taipei"
+    },
+    {
+      "id": "31-5",
+      "label": "九五",
+      "engineer2Status": "自審完成",
+      "pages": [
+        211,
+        212
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p211第4欄帶至p212第2欄帶：經、注、疏（含「○注脢者心之上口之下」段諸家說）、象、象疏與錄文逐字一致；第二位本段無差異條目，複審亦未發現新差異。觀察（不計差異）：「無悔」作「无悔」。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-211.png",
+        "reports/iching/source-scans/engineer-02-page-212.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band4t.png",
+          "sha256": "21ce73b3a80bf8d5c57c8505208408f98fa471c3802c78e99dc09cc3178a2b7d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p211-band4b.png",
+          "sha256": "80b0c4cf6fb4e1c796f0dc221fefa65e62123e78181313393cd23dfa82ad8430"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p212-band1t.png",
+          "sha256": "6931a7218f301c547c7f49248d1b8e654e21427c959edcad124e70592e89bea5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p212-band1b.png",
+          "sha256": "e2316e2f777a0f655da281f9e352e355c5f75d816c7b0fc39ca307e42399126c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p212-band2t.png",
+          "sha256": "6148041ea67c5b53e0a33f29c63d915ec5bc8b5b4b05b321faf24e42ace3c12d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p212-band2b.png",
+          "sha256": "345f6479de584e7113dbf11965e91fe075003bd1778701589dec9fb5d5e822c5"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:33 Asia/Taipei"
+    },
+    {
+      "id": "31-6",
+      "label": "上六",
+      "engineer2Status": "自審完成",
+      "pages": [
+        212
+      ],
+      "differencesCount": 0,
+      "conclusion": "退補",
+      "reasons": [
+        "退補：段31-6，p212，第3欄帶下半（band3b），右起第1行（象疏行）左小行第2–3字，頁面約 x≈457–480、y≈1000–1075。錄文作「鄭玄又作媵。媵，送也」，影像該處左小行依序為「作」「（字）」「○」「口」「送也」：第3字位放大9倍為方框「口」形，並非「媵」；第2字下部放大見中豎帶鉤，近「水」（近「滕」），非明確「女」旁（證據 engineer-3-review-detail-31-6-ying.png、-ying-wide.png）。第二位本段記為自審完成、無差異亦無待核標記，退回請第二位逐字回查並列差異或待核；本人不據文意判定該二字。",
+        "其餘已核：經、注、疏（「滕口說也者舊說字作滕徒登反滕競與也」）、象、象注（「口薄可知也」）、象疏「相感而已不復有志於其閒王注義得兩通未知誰同其旨也」與錄文逐字一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-212.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p212-band2t.png",
+          "sha256": "6148041ea67c5b53e0a33f29c63d915ec5bc8b5b4b05b321faf24e42ace3c12d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p212-band2b.png",
+          "sha256": "345f6479de584e7113dbf11965e91fe075003bd1778701589dec9fb5d5e822c5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p212-band3t.png",
+          "sha256": "e40bfacb4474cf65ef74870df2c1c724f41146e515240e38e43fa4cae1e1e04b"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p212-band3b.png",
+          "sha256": "43199c31073c91a434b74f1068b0bee6fc4feea0c1d402c3029015a466167f87"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-31-6-ying.png",
+          "sha256": "98dc0b879330888e2f0dba04dd614d3392d2fb323113c84b3cfc54a7fb2ab25d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-31-6-ying-wide.png",
+          "sha256": "7bb65e6e25105c6e19c155a3ac5915c45c8e4a241160beef388b22d02c2332dc"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:33 Asia/Taipei",
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "待核",
+        "result": "已改正",
+        "detail": "第二位v3已補記「媵，送也→口送也」，並將滕/媵疑點列unresolved、狀態改待核；與我退補一致"
+      }
+    },
+    {
+      "id": "36-0",
+      "label": "卦辭與經注",
+      "engineer2Status": "自審完成",
+      "pages": [
+        223,
+        224
+      ],
+      "differencesCount": 2,
+      "conclusion": "退補",
+      "reasons": [
+        "標自審完成但仍有unresolved"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-223.png",
+        "reports/iching/source-scans/engineer-02-page-224.png",
+        "reports/iching/source-scans/engineer-02-zoom-e02.png"
+      ],
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "待核",
+        "result": "已改正",
+        "detail": "依程序改正：第二位已把狀態改為「待核」並保留unresolved（含v3重看），標記與規則一致；疑點本身交主責（疏「不為邪□」干/千影像未決）"
+      }
+    },
+    {
+      "id": "36-1",
+      "label": "初九",
+      "engineer2Status": "自審完成",
+      "pages": [
+        224
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p224第2–4欄帶：經、注、疏「明夷于飛」5處皆作「于」，與第二位所記一致；注「飢不遑食」、疏「饑不遑食」一致；疏「遠難過甚」8倍放大為「難」，無新差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-224.png",
+        "reports/iching/source-scans/engineer-02-zoom-e02.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p224-band2b.png",
+          "sha256": "f965eb1e6b2ce9fba1129ab77fd76d5de925b75f0614b00c611e10ae3594874d"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p224-band3t.png",
+          "sha256": "a3ffdaaa03884d67333fdf26a7c2531bbfc02dcac7bc06b87261430862690649"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p224-band3b.png",
+          "sha256": "d1c584d5aa9f396578d4192e1d242697384a463a1802c945865fc066e8fe2957"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p224-band4t.png",
+          "sha256": "a2e57aeb6d708c02151c9d0a157c221e4a7048109f883c60db3159972dbbbcd0"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p224-band4b.png",
+          "sha256": "6d478989d3fdd717eb5038e4baf6a66530d5fbeb797514e7b82a00536a0877e6"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-detail-36-1-nan.png",
+          "sha256": "346f92fe9717f26b112aa9a964d2d8e3cc221dc625f866b52cbcd9e6ece8ad3d"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:05 Asia/Taipei"
+    },
+    {
+      "id": "36-2",
+      "label": "六二",
+      "engineer2Status": "自審完成",
+      "pages": [
+        224,
+        225
+      ],
+      "differencesCount": 0,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p224第4欄帶至p225第1欄帶：經、注、疏、象、象注、象疏與錄文一致，無差異，與第二位所記一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-224.png",
+        "reports/iching/source-scans/engineer-02-page-225.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p224-band4t.png",
+          "sha256": "a2e57aeb6d708c02151c9d0a157c221e4a7048109f883c60db3159972dbbbcd0"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p224-band4b.png",
+          "sha256": "6d478989d3fdd717eb5038e4baf6a66530d5fbeb797514e7b82a00536a0877e6"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band1t.png",
+          "sha256": "3343a5a8d9820ea596b8e17d8211d5a1ce9b3791bc50a7458d5c840b681e9490"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band1b.png",
+          "sha256": "4761a627ff40a6abfbd43f5ac73e52fdbdee5488518b809493fb8a1a600ba18b"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:05 Asia/Taipei"
+    },
+    {
+      "id": "36-3",
+      "label": "九三",
+      "engineer2Status": "自審完成",
+      "pages": [
+        225
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p225第2–3欄帶：象大字作「乃得大也」；注「固已久矣」3倍影像作「已」；其餘一致，與第二位所記一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-225.png",
+        "reports/iching/source-scans/engineer-02-zoom-e03.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band2t.png",
+          "sha256": "bdf4617eea2916aab330582143321d791fc8f125f2b57bcc88bbe88e3c48aa4b"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band2b.png",
+          "sha256": "fe6cce31ce12a652e5a5c440fd55d6b43ad1140f9aaf588967ab33ab33d72986"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band3t.png",
+          "sha256": "072e85bcb3237daf18cf3aa28b3b87e61bb39b87437ea7318ddfcf950bfc5adf"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band3b.png",
+          "sha256": "70c9119fc6d55cd2744def1add2b0bcc9dc3e40273b46f3d086704cfad7225b5"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:05 Asia/Taipei"
+    },
+    {
+      "id": "36-4",
+      "label": "六四",
+      "engineer2Status": "自審完成",
+      "pages": [
+        225
+      ],
+      "differencesCount": 2,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p225第3–4欄帶：經、疏「于出門庭」3處、注疏「門庭而已」2處，與第二位所記一致；其餘一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-225.png",
+        "reports/iching/source-scans/engineer-02-zoom-e03.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band3t.png",
+          "sha256": "072e85bcb3237daf18cf3aa28b3b87e61bb39b87437ea7318ddfcf950bfc5adf"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band3b.png",
+          "sha256": "70c9119fc6d55cd2744def1add2b0bcc9dc3e40273b46f3d086704cfad7225b5"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band4t.png",
+          "sha256": "88a4553b6e43941c7fad6a827d252e0f964bb05accc8813ba8f71fd4e0f1a3f7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band4b.png",
+          "sha256": "63395f1a1d0c819ce04e67ce0b534f311ed767352597a16c45d29cccae1a2b58"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:05 Asia/Taipei"
+    },
+    {
+      "id": "36-5",
+      "label": "六五",
+      "engineer2Status": "自審完成",
+      "pages": [
+        225,
+        226
+      ],
+      "differencesCount": 1,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p225第4欄帶、p226第1欄帶：注左行止於「故利貞」，無「也」；疏、象、象疏一致，與第二位所記一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-225.png",
+        "reports/iching/source-scans/engineer-02-page-226.png",
+        "reports/iching/source-scans/engineer-02-zoom-e04.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band4t.png",
+          "sha256": "88a4553b6e43941c7fad6a827d252e0f964bb05accc8813ba8f71fd4e0f1a3f7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p225-band4b.png",
+          "sha256": "63395f1a1d0c819ce04e67ce0b534f311ed767352597a16c45d29cccae1a2b58"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p226-band1t.png",
+          "sha256": "9200efd8ffd20cc315d92d87e8580c55d52d8c16cee1b3eb881c59fbb9269401"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p226-band1b.png",
+          "sha256": "f1f5778e779c6033febe6fe04cc3effd924f59e677f7aec14806f0ae2af1c316"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:05 Asia/Taipei"
+    },
+    {
+      "id": "36-6",
+      "label": "上六",
+      "engineer2Status": "自審完成",
+      "pages": [
+        226
+      ],
+      "differencesCount": 4,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p226第1–2欄帶：經、象「初登于天」「後入于地」，注「遂入于地」，疏「由乎不明」「遂入於地」，與第二位所記一致；象疏一致。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-226.png",
+        "reports/iching/source-scans/engineer-02-zoom-e04.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p226-band1t.png",
+          "sha256": "9200efd8ffd20cc315d92d87e8580c55d52d8c16cee1b3eb881c59fbb9269401"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p226-band1b.png",
+          "sha256": "f1f5778e779c6033febe6fe04cc3effd924f59e677f7aec14806f0ae2af1c316"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p226-band2t.png",
+          "sha256": "d5d6ce968a494c6ad34e4304abd433f9baa2ac24387ea3badc95c50684829367"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:05 Asia/Taipei"
+    },
+    {
+      "id": "54-0",
+      "label": "卦辭與經注",
+      "engineer2Status": "自審完成",
+      "pages": [
+        297,
+        298
+      ],
+      "differencesCount": 4,
+      "conclusion": "退補",
+      "reasons": [
+        "段號54-0；頁碼p297；圖位：右半葉第3段（band3）下半（b）「征謂進有所往也」一行左小行行末（頁座標約x385–425, y1560–1620；k297e、k297b）；原因：影像作「本非正○四」（「正」「四」之間有○校勘圈，「四」右側封口，與同葉band3t「非是匹敵」之「匹」右側開口字形不同，見k297d），貳號錄文（未改動）作「本非正匹」，貳號差異清單未登錄此處，錄文與影像不符。是否依底本作「四」並加校注，請主任工程師裁定；我不代改。",
+        "其餘已逐字對影像核實：卦辭疏「姪」×2、彖疏「姪」×1、「並后」、注1處疏4處「係」、征凶位不當也之注後半「履於不正說動以進妖邪之道也」與疏「正義曰此因二三四五皆不當位釋征凶之義位既不當明非正嫡因說動而更求進妖邪之道也所戒其征凶也」均與貳號改後文字相符；无攸利柔乘剛也疏至「緣於失正而進也」、象「澤上有雷歸妹君子以永終知敝」、注「歸妹相終始之道也故以永終知敝」、象疏全文相符（无/無、係/系屬觀察）。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-297.png",
+        "reports/iching/source-scans/engineer-02-page-298.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p297-band1t.png",
+          "sha256": "eb13c964c18a6cbd08dc3d04e7cb7cf83543412ab1499e6df651aaea41d29499"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p297-band1b.png",
+          "sha256": "d4d4ee92f5a532351f0fc931f16b6509411c631a8c808affe1a195349feffda0"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p297-band2t.png",
+          "sha256": "f389e8b1a0cb7a3d5b73bf0d40fa6cb1d44e96ed1e62f7676a3258c69cc6e129"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p297-band2b.png",
+          "sha256": "36f0278b2e11102537cef6ae29bfcc3f192541ded9ebae6e927375d31de5ad43"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p297-band3t.png",
+          "sha256": "8774a6f1e96f8c8967cca87cf15ebde6898b4a10b136396f86fb3f9bf0ce541e"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p297-band3b.png",
+          "sha256": "069408261d7bcc443e890dafe17cf38e99c300e673a6a19e4f273cdcc4233b50"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p297-band4t.png",
+          "sha256": "8d168cda6e0146189b00182821f5bb868814d9625ec41e606e2f2cf67865d4dd"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p297-band4b.png",
+          "sha256": "5703f3e49976d6f6b1aa41f1c7cec851d639c2c831298433dda053d31f85fcac"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band1t.png",
+          "sha256": "37224dc859a4cefbbbf95d06b6eac0787351878bbc6a180fa9cc11a3a32a0b61"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band1b.png",
+          "sha256": "7ed6fa4d5a1ab748e22d8a3f9c8fa93288028a5e0496afbfdef9185f0d38890c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band2t.png",
+          "sha256": "bcdd14e7888a5f8b954aea3c8350398dc91045d5b2431e67d924798c4d701254"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band2b.png",
+          "sha256": "26326946c521c0b5af8df43e8a4feea648bdbdf2a6e153dfaedb42036abe1d77"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band3t.png",
+          "sha256": "cc2754d68007b15b5ac6a7b45def242c81c53102745d2341724b5326c2b269bb"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band3b.png",
+          "sha256": "26059809061f933d6b8fe2eac64a4dbe241e8f48ecbc9541cfdcd1875b9e1475"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-54-0-p297-b3-zhengsi-x8.png",
+          "sha256": "5524292513ab5b25e233c37d3d73df9896c132c202f1b9e3020a8a82c57d7c96"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-54-0-p297-b3-col-context.png",
+          "sha256": "8a20143ccbf711c6fc7316765ff71891d1494b03c0c8324ddc5dd25b1a44e5a0"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-54-0-p297-b3t-pidi-compare.png",
+          "sha256": "74d5977eece362c96834d67996f0cf174a6f89d6648e1c77ba459d8ffb9aea26"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:39 Asia/Taipei",
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "自審完成",
+        "result": "部分改正",
+        "detail": "第二位v3已補記「本非正匹→本非正四」；但影像「正○四」帶○校勘圈，依本輪用戶規則○校勘圈只有主責能定，應維持待核，第二位卻標自審完成。請第二位改回待核或由主責直接裁定"
+      }
+    },
+    {
+      "id": "54-1",
+      "label": "初九",
+      "engineer2Status": "自審完成",
+      "pages": [
+        298,
+        299
+      ],
+      "differencesCount": 0,
+      "conclusion": "退補",
+      "reasons": [
+        "段號54-1；頁碼p298；圖位：右半葉第3段（band3）下半（b）注第2行（「是娣從之義也」行）右小行第6字（頁座標約x318–352, y1205–1245；k298m）；原因：影像作「義也○娣少女之稱也」（「也」「娣」間有○校勘圈，字右旁為「弟」），貳號錄文作「妹少女之稱也」，貳號差異清單為0筆，錄文與影像不符。是否依底本作「娣」並加校注，請主任工程師裁定；我不代改。",
+        "其餘逐字核實相符：經「初九歸妹以娣跛能履征吉」（p298 band3b、3t）；注其餘文字至「斯乃恒久之義吉而相承之道也以斯而進吉其宜也」（p298 band3、band4t）；疏「初九至貞吉○正義曰…為妻而行則凶焉為娣而行則吉故曰征吉也○注夫承嗣以君之子至吉其宜也○正義曰…宜為嗣承以類妃之妹應為娣也…而為娣則可行也」（p298 band4、p299 band1，「妹而繼姊」之「姊」見k298n、「是從○娣」見k298o）；象「歸妹以娣以恒也跛能履吉相承也」及象疏（p299 band1）相符（恒/恆屬觀察）。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-298.png",
+        "reports/iching/source-scans/engineer-02-page-299.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band3t.png",
+          "sha256": "cc2754d68007b15b5ac6a7b45def242c81c53102745d2341724b5326c2b269bb"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band3b.png",
+          "sha256": "26059809061f933d6b8fe2eac64a4dbe241e8f48ecbc9541cfdcd1875b9e1475"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band4t.png",
+          "sha256": "49b0c3a244cfe2a4dc3f76ae7fa96c52c09eb1272bd3309d636ac5c680548504"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p298-band4b.png",
+          "sha256": "38d758532d996ba22a38fb20f868a941c76e8a3136cdb3efa02d4597871e3b37"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p299-band1t.png",
+          "sha256": "26fe4d81c8f6806fe35530c2fb3570722af42a26f14eb6b47aa8fa0f1afc89b7"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p299-band1b.png",
+          "sha256": "2151519867ec613805f1aab8c527ba87bfa4bb272cba3117557ddf148913bf17"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-54-1-p298-b3b-di-x4.png",
+          "sha256": "3f61284dbd2b4c5314664bc673e6a14ccc2c74a5cf39268868f5e871b406ef28"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-54-1-p298-b4b-zi.png",
+          "sha256": "11536d3749843e5c4dd13f6d6f4a46a887250c4180b7a38c95b57edb0d998e73"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-54-1-p298-b4b-congdi.png",
+          "sha256": "81675c4cccb8b3545abbd6a54641a0f67f4f4047ff8e2649d81ef78708c09c3c"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:39 Asia/Taipei",
+      "returnRecheck": {
+        "date": "2026-12-07 20:27（台北時間）",
+        "targetFile": "reports/iching/collation-engineer-02.json",
+        "targetSha256": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+        "engineer2StatusNow": "自審完成",
+        "result": "部分改正",
+        "detail": "第二位v3已補記「妹，少女之稱→娣少女之稱」；但影像「也○娣」帶○校勘圈，同上應維持待核，第二位標自審完成。請第二位改回待核或由主責直接裁定"
+      }
+    },
+    {
+      "id": "54-3",
+      "label": "六三",
+      "engineer2Status": "自審完成",
+      "pages": [
+        299
+      ],
+      "differencesCount": 1,
+      "conclusion": "複審通過",
+      "reasons": [
+        "貳號差異「為末值→為未值」核實：p299右半葉第3段（band3）下半疏第2行右小行（k299o）字形上橫短於下橫，為「未」，貳號改後文字與影像相符。",
+        "經「六三歸妹以須反歸以娣」（p299 band2b、band3t）、注「室主猶存而求進焉進未值時故有須也不可以進故反歸待時以娣乃行也」（注「未值」之「未」見k299r，上橫短）、疏全文、象「歸妹以須未當也」及象疏「正義曰未當也者未當其時故宜有待也」逐字相符；無其他差異。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-299.png",
+        "reports/iching/source-scans/engineer-02-zoom-e05.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p299-band2t.png",
+          "sha256": "cadab01e9e8c64b614f57aeaeb8e71e5b8f0ccc0d14bac587adc7aff8503265a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p299-band2b.png",
+          "sha256": "e133459584bf29f1120220de924ce4088266e913af11d98e7f28b62884d1c746"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p299-band3t.png",
+          "sha256": "7766d7f3b405f12dd1ffc41530c806037c6c6af0626460e3b07f41d0f9efc30a"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p299-band3b.png",
+          "sha256": "cfa97d2ff6081274ed1b92cec10b49cdacd7fac1d12916dd560d146e5cb34588"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-54-3-p299-b3b-wei-x6.png",
+          "sha256": "855ee44bd5b5e1a3896824a16ea57525f904647e9dff8b08e38ea1f746df5b4c"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-54-3-p299-b3t-zhu-wei-x6.png",
+          "sha256": "34fc79284f34bc4348724717d2d9bf214fb4feefd204057765a215f4ffafea06"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:39 Asia/Taipei"
+    },
+    {
+      "id": "60-2",
+      "label": "九二",
+      "engineer2Status": "自審完成",
+      "pages": [
+        335
+      ],
+      "differencesCount": 1,
+      "conclusion": "複審通過",
+      "reasons": [
+        "逐字回查p335第2欄帶：經、注、疏、象、象疏與錄文一致，只有疏「初已制法」一處差異。3倍影像作「已」，與第二位判讀一致。附註：核定簿原本把這個字列為待第二影像辨認；巳/已小字只差左上筆畫，主責合併時可再看一次。"
+      ],
+      "evidence": [
+        "reports/iching/source-scans/engineer-02-page-335.png",
+        "reports/iching/source-scans/engineer-02-zoom-e06.png"
+      ],
+      "reviewEvidence": [
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p335-band2t.png",
+          "sha256": "5e871fa6c17c0c44d8b663e67c0035dc54a3929111ac382a70929a8b53473c60"
+        },
+        {
+          "path": "reports/iching/source-scans/engineer-3-review-p335-band2b.png",
+          "sha256": "7648c2080ecf78c2daef52b9ff9f526b146d2c61d87cbca4371eec716a150703"
+        }
+      ],
+      "reviewedAt": "2026-12-07 18:05 Asia/Taipei"
+    }
+  ],
+  "progress": {
+    "updatedAt": "2026-12-07 18:39 Asia/Taipei",
+    "reviewedHexagrams": [
+      "36（36-1～36-6）",
+      "60-2",
+      "8（8-0～8-5）",
+      "9（9-0～9-6）",
+      "10（10-0、10-1、10-3～10-6；10-2維持退補）",
+      "11（11-0～11-3、11-5、11-6；11-4維持退補）",
+      "12（12-1、12-2、12-4、12-6；12-0、12-3、12-5維持退補）",
+      "31（31-0～31-6）",
+      "54（54-0、54-1、54-3）"
+    ],
+    "remaining": [],
+    "resumeNote": "第二位承接件已全部複審完畢（含第54卦54-0、54-1、54-3）；無未複審段。"
+  },
+  "returnRecheck": {
+    "date": "2026-12-07 20:27（台北時間）",
+    "targetFile": "reports/iching/collation-engineer-02.json",
+    "targetSha256AtRead": "a4fd24ae36b4eb4f741a396b73ea4f768f5f99670ae8f77c2223fdece8f4549d",
+    "scope": "第一輪退補13段",
+    "counts": {
+      "已改正": 9,
+      "已改正（判讀未抽驗）": 2,
+      "部分改正": 2
+    },
+    "note": "只讀第二位現行檔（v3，sha見上），未修改。11-4、12-3的新判讀圖未重看，列抽驗；54-0、54-1的○校勘圈請主責裁定。原「退補」結論保留作紀錄，回查結果寫在各段returnRecheck"
+  }
+}

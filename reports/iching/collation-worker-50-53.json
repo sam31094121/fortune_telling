@@ -1,0 +1,866 @@
+{
+  "scope": "周易正義50鼎51震52艮53漸，共28段協作影像對讀；不是整套放行文件。",
+  "edition": "四部備要・周易正義",
+  "pdf": "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "entries": [
+    {
+      "id": "50-0",
+      "label": "卦辭與經注",
+      "pages": [
+        284,
+        285
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "51926cc9d35d204b32026e7c911d504e0ecfe8aaa504398214d931ae773c2da6",
+      "displaySha256": "51926cc9d35d204b32026e7c911d504e0ecfe8aaa504398214d931ae773c2da6",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-284.png",
+        "reports/iching/source-scans/worker50-53-page-285.png"
+      ],
+      "corrections": [
+        {
+          "before": "則巳不為而成矣",
+          "after": "則己不為而成矣",
+          "page": 284,
+          "note": "影像己字未封口；與同頁不勞己對照。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-284.png"
+        },
+        {
+          "before": "而助於巳",
+          "after": "而助於己",
+          "page": 284,
+          "note": "影像作己。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-284.png"
+        }
+      ],
+      "observations": [
+        "特性而已、輕而難犯均為此影印本原有字樣，不擅改牲、堅。"
+      ],
+      "unresolved": [
+        "體巳獲通的巳/已需主代理覆核；不憑語意定字。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-284.png": "fd44891d747b1049d6664a9c28498eb5db63a4cfd2645ca77be65390405f988e",
+        "reports/iching/source-scans/worker50-53-page-285.png": "688685c0a2a947e54acc9439d7ceef0d9adae3dc306294a68ff2e2baf4f593e6"
+      }
+    },
+    {
+      "id": "50-1",
+      "label": "初六",
+      "pages": [
+        285
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "6a1a5653b2046e9cf1fe4a2698a4470d87972cb7ea54b27424c4154c5a158e25",
+      "displaySha256": "6a1a5653b2046e9cf1fe4a2698a4470d87972cb7ea54b27424c4154c5a158e25",
+      "boundary": "初六全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-285.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "顛趾、施顛以出穢、得妾以為子、倒以寫否與影像相合；整段讀至亦從子貴也。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-285.png": "688685c0a2a947e54acc9439d7ceef0d9adae3dc306294a68ff2e2baf4f593e6"
+      }
+    },
+    {
+      "id": "50-2",
+      "label": "九二",
+      "pages": [
+        285,
+        286
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "c99b6a6405e0f967961ad2ed25aeeb88d75ba03dbfbc304b94753cbe4aa2d790",
+      "displaySha256": "c99b6a6405e0f967961ad2ed25aeeb88d75ba03dbfbc304b94753cbe4aa2d790",
+      "boundary": "九二全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-285.png",
+        "reports/iching/source-scans/worker50-53-page-286.png"
+      ],
+      "corrections": [
+        {
+          "before": "才任巳極",
+          "after": "才任已極",
+          "page": 286,
+          "note": "影像作已。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-286.png"
+        },
+        {
+          "before": "自此巳往",
+          "after": "自此已往",
+          "page": 286,
+          "note": "影像作已，仍請覆核字形。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-286.png"
+        }
+      ],
+      "observations": [
+        "仇謂五、六五我之仇匹、乘剛之疾及終無尤均有原頁。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-285.png": "688685c0a2a947e54acc9439d7ceef0d9adae3dc306294a68ff2e2baf4f593e6",
+        "reports/iching/source-scans/worker50-53-page-286.png": "95ab0f6eefbb5ed9abbeec44f98dc465b98894f4cd095ae7f312cbe2859464fd"
+      }
+    },
+    {
+      "id": "50-3",
+      "label": "九三",
+      "pages": [
+        286
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "9c3a5312b2e43916bcdf34b2aff22482fdb603bc757a84ae7696597019cf067c",
+      "displaySha256": "9c3a5312b2e43916bcdf34b2aff22482fdb603bc757a84ae7696597019cf067c",
+      "boundary": "九三全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-286.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "非有體實不受為原印本所見，不自行改非為徒或非有為非惟。"
+      ],
+      "unresolved": [
+        "王注雖體陽爻處影像疑為雖陰陽爻，與疏雖體陽爻不同；需另一影像或版本核對，不能直接統一。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-286.png": "95ab0f6eefbb5ed9abbeec44f98dc465b98894f4cd095ae7f312cbe2859464fd"
+      }
+    },
+    {
+      "id": "50-4",
+      "label": "九四",
+      "pages": [
+        286,
+        287
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "af3231279a56ae68f64060a4c91945aaa1f9c93a0c8386e0c5c50c02b7497349",
+      "displaySha256": "af3231279a56ae68f64060a4c91945aaa1f9c93a0c8386e0c5c50c02b7497349",
+      "boundary": "九四全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-286.png",
+        "reports/iching/source-scans/worker50-53-page-287.png"
+      ],
+      "corrections": [
+        {
+          "before": "非巳所堪",
+          "after": "非己所堪",
+          "page": 286,
+          "note": "王注己清楚。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-286.png"
+        }
+      ],
+      "observations": [
+        "渥、沾濡、體則渥霑、信如何及末段俱在影像。"
+      ],
+      "unresolved": [
+        "至四所盛則巳絜之已/己形需覆核；不按語意自換。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-286.png": "95ab0f6eefbb5ed9abbeec44f98dc465b98894f4cd095ae7f312cbe2859464fd",
+        "reports/iching/source-scans/worker50-53-page-287.png": "9f57e2dc64654371f709d4019a3d8d9d1e1639c4487edf56168ad19c9b97b97b"
+      }
+    },
+    {
+      "id": "50-5",
+      "label": "六五",
+      "pages": [
+        287
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "51879607326c7d73fe936e5f088c3578d0f009bbc80ead824633db410ee9f551",
+      "displaySha256": "51879607326c7d73fe936e5f088c3578d0f009bbc80ead824633db410ee9f551",
+      "boundary": "六五全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-287.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "黃耳中位、金鉉納剛、以中為實所受不妄；全段與影像相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-287.png": "9f57e2dc64654371f709d4019a3d8d9d1e1639c4487edf56168ad19c9b97b97b"
+      }
+    },
+    {
+      "id": "50-6",
+      "label": "上九",
+      "pages": [
+        287
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "34d6bea4a1248279d34e5b0d7d7f34a3eade2358fca024feba54ead980fc7932",
+      "displaySha256": "34d6bea4a1248279d34e5b0d7d7f34a3eade2358fca024feba54ead980fc7932",
+      "boundary": "上九全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-287.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "高不誡亢、則應所不舉是原印本所見，雖語義不尋常仍保留；疏另作即靡所不舉，不混同。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-287.png": "9f57e2dc64654371f709d4019a3d8d9d1e1639c4487edf56168ad19c9b97b97b"
+      }
+    },
+    {
+      "id": "51-0",
+      "label": "卦辭與經注",
+      "pages": [
+        287,
+        288
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "d3c747610320fdc4a4a8dad8733737bcc0e317af8a3d24af9c3e5bde2e18cbf6",
+      "displaySha256": "d3c747610320fdc4a4a8dad8733737bcc0e317af8a3d24af9c3e5bde2e18cbf6",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-287.png",
+        "reports/iching/source-scans/worker50-53-page-288.png"
+      ],
+      "corrections": [
+        {
+          "before": "驚懼以威，則物皆整齊",
+          "after": "驚懼以成，則物皆整齊",
+          "page": 287,
+          "note": "正義影像成字清楚。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-287.png"
+        },
+        {
+          "before": "尚牲薦鬯而巳",
+          "after": "尚牲薦鬯而已",
+          "page": 288,
+          "note": "影像已。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-288.png"
+        },
+        {
+          "before": "則巳「出可以守宗廟」",
+          "after": "則己「出可以守宗廟」",
+          "page": 288,
+          "note": "原注己出，與疏君也對照。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-288.png"
+        },
+        {
+          "before": "注「巳出」",
+          "after": "注「己出」",
+          "page": 288,
+          "note": "影像己出。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-288.png"
+        },
+        {
+          "before": "「巳出」謂君也",
+          "after": "「己出」謂君也",
+          "page": 288,
+          "note": "影像己出謂君也。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-288.png"
+        }
+      ],
+      "observations": [
+        "《詩傳》則為鬯是香草、王度記、棘匕、三尺與刊柄與末均有原頁。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-287.png": "9f57e2dc64654371f709d4019a3d8d9d1e1639c4487edf56168ad19c9b97b97b",
+        "reports/iching/source-scans/worker50-53-page-288.png": "dd54eb4110537bc628a25ff8a1e8ecc7a2c18e352c9cffb4a306c674086d9841"
+      }
+    },
+    {
+      "id": "51-1",
+      "label": "初九",
+      "pages": [
+        288,
+        289
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "202828f33f5db164da64dd7c39ea513275c1046be6d2b5c4d673ff1ff7af6065",
+      "displaySha256": "202828f33f5db164da64dd7c39ea513275c1046be6d2b5c4d673ff1ff7af6065",
+      "boundary": "初九全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-288.png",
+        "reports/iching/source-scans/worker50-53-page-289.png"
+      ],
+      "corrections": [
+        {
+          "before": "本未俱等",
+          "after": "本末俱等",
+          "page": 289,
+          "note": "影像末上橫較長。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-289.png"
+        }
+      ],
+      "observations": [
+        "爻則據人威震與本印相合，未按他本更動。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-288.png": "dd54eb4110537bc628a25ff8a1e8ecc7a2c18e352c9cffb4a306c674086d9841",
+        "reports/iching/source-scans/worker50-53-page-289.png": "ab3e693520a75f1156706e2ca5a4d7e8c3ed1a7a6feefeae7daaa487b7e56392"
+      }
+    },
+    {
+      "id": "51-2",
+      "label": "六二",
+      "pages": [
+        289
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "00407d9ef6a61661822a294acb871cc826e01df4933c6dfefc898b0694e9fcc0",
+      "displaySha256": "00407d9ef6a61661822a294acb871cc826e01df4933c6dfefc898b0694e9fcc0",
+      "boundary": "六二全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-289.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "尊其有得為印本原有得字，不擅改德；億辭也、無糧而走、七日為有司所獲全段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-289.png": "ab3e693520a75f1156706e2ca5a4d7e8c3ed1a7a6feefeae7daaa487b7e56392"
+      }
+    },
+    {
+      "id": "51-3",
+      "label": "六三",
+      "pages": [
+        289
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "9790f7e520d61b0751cd168e97a451a343608f935c19134135a715241f1f8999",
+      "displaySha256": "9790f7e520d61b0751cd168e97a451a343608f935c19134135a715241f1f8999",
+      "boundary": "六三全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-289.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "蘇蘇、故懼之訓、下爻辭皆以震言懼、竊位者段落俱相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-289.png": "ab3e693520a75f1156706e2ca5a4d7e8c3ed1a7a6feefeae7daaa487b7e56392"
+      }
+    },
+    {
+      "id": "51-4",
+      "label": "九四",
+      "pages": [
+        290
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "370e284dd5dbefebb1df8646667d131e497f23830230d8982306e1b25d657be8",
+      "displaySha256": "370e284dd5dbefebb1df8646667d131e497f23830230d8982306e1b25d657be8",
+      "boundary": "九四全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-290.png"
+      ],
+      "corrections": [
+        {
+          "before": "使物安已",
+          "after": "使物安己",
+          "page": 290,
+          "note": "王注己與疏己相合。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-290.png"
+        }
+      ],
+      "observations": [
+        "遂泥、沈泥、失位違中與印本相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-290.png": "cb19e8ef58fe322ea8a76ab93ba523c6c3540fc0790d7fafecc02c960996bbe0"
+      }
+    },
+    {
+      "id": "51-5",
+      "label": "六五",
+      "pages": [
+        290
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "ee52ee9ccb880460076e40f2de99eda8f1a7559eb8ba6a2518ba371de0b7008c",
+      "displaySha256": "ee52ee9ccb880460076e40f2de99eda8f1a7559eb8ba6a2518ba371de0b7008c",
+      "boundary": "六五全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-290.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "王注不免於危、疏不免於咎分別原樣存在，不統一；末段中位建大功相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-290.png": "cb19e8ef58fe322ea8a76ab93ba523c6c3540fc0790d7fafecc02c960996bbe0"
+      }
+    },
+    {
+      "id": "51-6",
+      "label": "上六",
+      "pages": [
+        290,
+        291
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "75229d652e06960c15369c43066231bc34e7f33b9e30910c3c6d4a75d6fe230a",
+      "displaySha256": "75229d652e06960c15369c43066231bc34e7f33b9e30910c3c6d4a75d6fe230a",
+      "boundary": "上六全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-290.png",
+        "reports/iching/source-scans/worker50-53-page-291.png"
+      ],
+      "corrections": [
+        {
+          "before": "若恐非已造",
+          "after": "若恐非己造",
+          "page": 290,
+          "note": "己清楚。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-290.png"
+        }
+      ],
+      "observations": [
+        "已處動極之已保留；其餘經注疏與跨頁末段畏鄰之動懼而自戒對讀。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-290.png": "cb19e8ef58fe322ea8a76ab93ba523c6c3540fc0790d7fafecc02c960996bbe0",
+        "reports/iching/source-scans/worker50-53-page-291.png": "ec17d42eded5bf9a442b070edcd4a71e7798cbcb5f19ec946d17b1f38ba77481"
+      }
+    },
+    {
+      "id": "52-0",
+      "label": "卦辭與經注",
+      "pages": [
+        291,
+        292
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "64ff16824f64f919f13ee9eae42767c4adf50c71e6ce3765319e551f83228a08",
+      "displaySha256": "64ff16824f64f919f13ee9eae42767c4adf50c71e6ce3765319e551f83228a08",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-291.png",
+        "reports/iching/source-scans/worker50-53-page-292.png"
+      ],
+      "corrections": [
+        {
+          "before": "此釋施止之所也",
+          "after": "此釋施物止之所也",
+          "page": 292,
+          "note": "正義首行影像有物字。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-292.png"
+        },
+        {
+          "before": "不出其已位也",
+          "after": "不出其己位也",
+          "page": 292,
+          "note": "影像己位。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-292.png"
+        }
+      ],
+      "observations": [
+        "正道不可常用、明相與而止之、峙敵、又峙而不應等疑文在原印本亦如此，不按義理修字。"
+      ],
+      "unresolved": [
+        "直置一山巳能鎮止之巳/已需再覆核，未當作已核通過。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-291.png": "ec17d42eded5bf9a442b070edcd4a71e7798cbcb5f19ec946d17b1f38ba77481",
+        "reports/iching/source-scans/worker50-53-page-292.png": "60ae8687e41df9358750a9035b825325882d68cf7d86cc05dff21508b771426c"
+      }
+    },
+    {
+      "id": "52-1",
+      "label": "初六",
+      "pages": [
+        292
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "89d1766ed552def935c576cb8ae48fbbdf05a4cfb7ad1dac20f16f4b75381e05",
+      "displaySha256": "89d1766ed552def935c576cb8ae48fbbdf05a4cfb7ad1dac20f16f4b75381e05",
+      "boundary": "初六全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-292.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "全段艮其趾至釋所以利永貞對讀相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-292.png": "60ae8687e41df9358750a9035b825325882d68cf7d86cc05dff21508b771426c"
+      }
+    },
+    {
+      "id": "52-2",
+      "label": "六二",
+      "pages": [
+        292,
+        293
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "16e690760d6d8a3931351fe1f6b775e83bc635dfbed898b9851fab46ca1c90c5",
+      "displaySha256": "16e690760d6d8a3931351fe1f6b775e83bc635dfbed898b9851fab46ca1c90c5",
+      "boundary": "六二全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-292.png",
+        "reports/iching/source-scans/worker50-53-page-293.png"
+      ],
+      "corrections": [
+        {
+          "before": "而強心之",
+          "after": "而強止之",
+          "page": 292,
+          "note": "影像止字清楚。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-292.png"
+        }
+      ],
+      "observations": [
+        "腓腸也為原印字樣，不自行改腸為腨；未退聽疏在293頁接續完整。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-292.png": "60ae8687e41df9358750a9035b825325882d68cf7d86cc05dff21508b771426c",
+        "reports/iching/source-scans/worker50-53-page-293.png": "915fa00554ade69a10ef2eae0e406ea81c1e26787da737ab140ee2de68225fb9"
+      }
+    },
+    {
+      "id": "52-3",
+      "label": "九三",
+      "pages": [
+        293
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "bcfbd6df39e07f7d3e38172d4bf943039981004cecb5d64eec747b9fbdd9e5ca",
+      "displaySha256": "bcfbd6df39e07f7d3e38172d4bf943039981004cecb5d64eec747b9fbdd9e5ca",
+      "boundary": "九三全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-293.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "列夤、上下不通、體分兩主大器喪、國與身等經注疏整段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-293.png": "915fa00554ade69a10ef2eae0e406ea81c1e26787da737ab140ee2de68225fb9"
+      }
+    },
+    {
+      "id": "52-4",
+      "label": "六四",
+      "pages": [
+        293
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "342ec1c80ea524fb8b4ebf6552a671c5276f811d761dc1c5b6ae45e9f52ca296",
+      "displaySha256": "342ec1c80ea524fb8b4ebf6552a671c5276f811d761dc1c5b6ae45e9f52ca296",
+      "boundary": "六四全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-293.png"
+      ],
+      "corrections": [
+        {
+          "before": "六四巳入上體",
+          "after": "六四已入上體",
+          "page": 293,
+          "note": "影像已；同段首次已入上體也同形。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-293.png"
+        }
+      ],
+      "observations": [
+        "中上稱身、兩體二身及身全體分論述均對讀。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-293.png": "915fa00554ade69a10ef2eae0e406ea81c1e26787da737ab140ee2de68225fb9"
+      }
+    },
+    {
+      "id": "52-5",
+      "label": "六五",
+      "pages": [
+        293,
+        294
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "5108f717cc471d1d358bffa24a82debe9d88f2f8019b2735575a5eda463f0913",
+      "displaySha256": "5108f717cc471d1d358bffa24a82debe9d88f2f8019b2735575a5eda463f0913",
+      "boundary": "六五全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-293.png",
+        "reports/iching/source-scans/worker50-53-page-294.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "跨頁言有序悔亡、以中正雖位不正而居中原段完整相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-293.png": "915fa00554ade69a10ef2eae0e406ea81c1e26787da737ab140ee2de68225fb9",
+        "reports/iching/source-scans/worker50-53-page-294.png": "76db82208c8fa1ee59a8cb278c7e883d7a61301d45fcef859b3a5d3dc17f7787"
+      }
+    },
+    {
+      "id": "52-6",
+      "label": "上九",
+      "pages": [
+        294
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "c457790f9a477376fa6c5b0872700e555d38db3c491ddf76ad8ce060657f3bad",
+      "displaySha256": "c457790f9a477376fa6c5b0872700e555d38db3c491ddf76ad8ce060657f3bad",
+      "boundary": "上九全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-294.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "敦艮全段經注疏相合，未加入延伸判詞。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-294.png": "76db82208c8fa1ee59a8cb278c7e883d7a61301d45fcef859b3a5d3dc17f7787"
+      }
+    },
+    {
+      "id": "53-0",
+      "label": "卦辭與經注",
+      "pages": [
+        294
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "2b4999f3e82c00f2b4fec24179305dfb2f4f54954602b31756eaca45926635eb",
+      "displaySha256": "2b4999f3e82c00f2b4fec24179305dfb2f4f54954602b31756eaca45926635eb",
+      "boundary": "卦辭與經注全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-294.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "得位言言唯是九五、君子求賢得使居位均與原頁一致，不用現代語義自行刪重字。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-294.png": "76db82208c8fa1ee59a8cb278c7e883d7a61301d45fcef859b3a5d3dc17f7787"
+      }
+    },
+    {
+      "id": "53-1",
+      "label": "初六",
+      "pages": [
+        294,
+        295
+      ],
+      "status": "IMAGE_READ_REQUIRES_RESOLUTION",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "2c0b0e0daf5b449e6c383c126a9466dfb7c3cebfea48c80ac0ef56240015b0af",
+      "displaySha256": "2c0b0e0daf5b449e6c383c126a9466dfb7c3cebfea48c80ac0ef56240015b0af",
+      "boundary": "初六全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-294.png",
+        "reports/iching/source-scans/worker50-53-page-295.png"
+      ],
+      "corrections": [
+        {
+          "before": "始進末得顯位",
+          "after": "始進未得顯位",
+          "page": 295,
+          "note": "影像未。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-295.png"
+        }
+      ],
+      "observations": [
+        "錄文幹、原影像干（水涯義）；屬轉寫用字差異，請維持一致的校勘政策後再整合，不按木幹解。"
+      ],
+      "unresolved": [
+        "幹/干各處字形是否列正式校記，待主代理統一政策。"
+      ],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-294.png": "76db82208c8fa1ee59a8cb278c7e883d7a61301d45fcef859b3a5d3dc17f7787",
+        "reports/iching/source-scans/worker50-53-page-295.png": "d40f357d3edb32ca8725666a347a1c00a6cb9d4f42b37ed23bc9e5600faf1f4c"
+      }
+    },
+    {
+      "id": "53-2",
+      "label": "六二",
+      "pages": [
+        295
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "4f0e17f88f8a7429cf04318e7e60042023cb8d89ae8e4d99acd596ea0fb370fe",
+      "displaySha256": "4f0e17f88f8a7429cf04318e7e60042023cb8d89ae8e4d99acd596ea0fb370fe",
+      "boundary": "六二全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-295.png"
+      ],
+      "corrections": [
+        {
+          "before": "得河安之地",
+          "after": "得可安之地",
+          "page": 295,
+          "note": "原頁可字清楚。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-295.png"
+        },
+        {
+          "before": "馬季良云",
+          "after": "馬季長云",
+          "page": 295,
+          "note": "原頁長字清楚。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-295.png"
+        }
+      ],
+      "observations": [
+        "山石磐紆及不復系水鳥、素故也全部相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-295.png": "d40f357d3edb32ca8725666a347a1c00a6cb9d4f42b37ed23bc9e5600faf1f4c"
+      }
+    },
+    {
+      "id": "53-3",
+      "label": "九三",
+      "pages": [
+        295,
+        296
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "5e798eceb780f25b4b7aebb30a5fd9a4db9a398b32e5f9a5e229e844f91f0a05",
+      "displaySha256": "5e798eceb780f25b4b7aebb30a5fd9a4db9a398b32e5f9a5e229e844f91f0a05",
+      "boundary": "九三全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-295.png",
+        "reports/iching/source-scans/worker50-53-page-296.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "陸高之頂、夫征不復、陰陽殊同體艮卦、利禦寇及利用禦寇兩種經注引文均原樣保留。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-295.png": "d40f357d3edb32ca8725666a347a1c00a6cb9d4f42b37ed23bc9e5600faf1f4c",
+        "reports/iching/source-scans/worker50-53-page-296.png": "1cdd1371a8c0f7f2929618eea342fbf7bab664d8991f3d06e396d078248cb4e1"
+      }
+    },
+    {
+      "id": "53-4",
+      "label": "六四",
+      "pages": [
+        296
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "c295fd5c36c10891e7f21131a6895eb7233d166a5ea039636e7ee49793c42117",
+      "displaySha256": "c295fd5c36c10891e7f21131a6895eb7233d166a5ea039636e7ee49793c42117",
+      "boundary": "六四全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-296.png"
+      ],
+      "corrections": [
+        {
+          "before": "六四與五相得",
+          "after": "六四與三相得",
+          "page": 296,
+          "note": "影像三；不依爻義猜測，字形實見。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-296.png"
+        }
+      ],
+      "observations": [
+        "末句猶順以巽也影像亦猶，不改由。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-296.png": "1cdd1371a8c0f7f2929618eea342fbf7bab664d8991f3d06e396d078248cb4e1"
+      }
+    },
+    {
+      "id": "53-5",
+      "label": "九五",
+      "pages": [
+        296
+      ],
+      "status": "IMAGE_READ_MATCH",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "83d6de62b0b85fd25b0b7a7a8e882cc1ad8fec62073d4cf26303ee498900f1c0",
+      "displaySha256": "83d6de62b0b85fd25b0b7a7a8e882cc1ad8fec62073d4cf26303ee498900f1c0",
+      "boundary": "九五全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-296.png"
+      ],
+      "corrections": [],
+      "observations": [
+        "錄文膈乎三四與印本隔乎三四屬偏旁轉寫差異，另記不改取法；其餘三歲、三年、二五合好等整段相合。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-296.png": "1cdd1371a8c0f7f2929618eea342fbf7bab664d8991f3d06e396d078248cb4e1"
+      }
+    },
+    {
+      "id": "53-6",
+      "label": "上九",
+      "pages": [
+        296,
+        297
+      ],
+      "status": "IMAGE_READ_CORRECTIONS_PROPOSED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。",
+      "transcriptionSha256": "3fce113b8d1ab8904cba62fcf9dc6dd47925e83deeb3a45b5131bbf9825c8bce",
+      "displaySha256": "3fce113b8d1ab8904cba62fcf9dc6dd47925e83deeb3a45b5131bbf9825c8bce",
+      "boundary": "上九全段，止於下一段開始之前（經注疏均含）",
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-296.png",
+        "reports/iching/source-scans/worker50-53-page-297.png"
+      ],
+      "corrections": [
+        {
+          "before": "為物之儀錶",
+          "after": "為物之儀表",
+          "page": 297,
+          "note": "影像表，非金旁錶。",
+          "imagePath": "reports/iching/source-scans/worker50-53-page-297.png"
+        }
+      ],
+      "observations": [
+        "陸字、進處高絜與高潔的兩種錄文轉寫均保留經注來源，不另改卦名或爻義。"
+      ],
+      "unresolved": [],
+      "proofImageSha256": {
+        "reports/iching/source-scans/worker50-53-page-296.png": "1cdd1371a8c0f7f2929618eea342fbf7bab664d8991f3d06e396d078248cb4e1",
+        "reports/iching/source-scans/worker50-53-page-297.png": "5f4edd0d8e20b62165b8440653e169f27b3f0929dd6190fb6bac7bcedc52f7eb"
+      }
+    }
+  ]
+}

@@ -75,6 +75,7 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/ghost-asura/GhostAsur
     if (id === '@/lib/ghost-asura-download') return { downloadAsPDF: () => {}, downloadAsImage: () => {}, generateFilename: () => 'asura' };
     if (id === '@/lib/ghost-asura-animation') return { getCardRevealAnimation: () => ({}), getImpressionGlowAnimation: () => ({}), getScrollFormationAnimation: () => ({}), getTotalAnimationDuration: () => 0 };
     if (id === '@/lib/ghost-asura-audio') return { initializeAudio: async () => {}, cleanupAudio: () => { audioCleanups++; }, playCardRevealSound: () => {}, playImpressionGlowSound: () => {}, playShareSuccessSound: () => {}, playDownloadSuccessSound: () => {} };
+    if (id === '@/features/ghost-asura/components/asura-now-sfx') return { ASURA_SOUND_ENABLED: false };
     if (id === '@/lib/ghost-asura-particles') return { initializeParticleSystem: () => {}, getParticleSystem: () => particles, cleanupParticleSystem: () => {} };
     if (id === '@/features/ghost-asura/components/GhostAsuraCard') return { GhostAsuraCard: Card };
     // 2026-11-09 開卡前離屏排版預熱（看不見、不含命盤內容的效能元件）；本測試只驗頁面流程，用空元件代替。

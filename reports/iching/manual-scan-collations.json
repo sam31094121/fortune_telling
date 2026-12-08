@@ -1,0 +1,2367 @@
+{
+  "scope": "影像逐段對讀紀錄；只覆蓋列出的段落，不推及整卦或全書。",
+  "edition": "四部備要・周易正義",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "entries": [
+    {
+      "id": "2-7",
+      "pages": [
+        62
+      ],
+      "status": "VERIFIED",
+      "method": "對讀完整用六經文、王注與兩段正義；印本無現代標點，忽略標點及編輯分段標籤，衆對應眾。",
+      "boundary": "自用六利永貞起，至安貞吉是也止；不包含下一段文言。",
+      "correctionIds": [
+        "kun-use-six-zong-ci"
+      ],
+      "observations": [
+        "用六之利利永貞也與經文一致。",
+        "影像明為總辭；錄文裛辭已以獨立校記修正。",
+        "柔順不可純柔、永長也貞正也、言長能貞正也均在原頁。",
+        "以大終、若不用永貞、柔而又圓、求安難、安貞吉是也均在原頁；未以現代推論改寫。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page062.png",
+        "reports/iching/source-scans/kun-use-six-collation.png",
+        "reports/iching/source-scans/kun-use-six-tail.png"
+      ],
+      "transcriptionSha256": "5f7a68b2dc721b8dfb41fbbe6d94cff493e383ce8fc5bf740b192b7d22e349e0",
+      "displaySha256": "457a2f3a4e2d41cd39c59e6225847fb69effb7aaa16b98854d3e4371bee0bf53"
+    },
+    {
+      "id": "30-1",
+      "pages": [
+        189
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經文、王注與正義；忽略現代標點及編輯標籤，保留原刻古字與通行字差異。",
+      "boundary": "離卦初九起，至下一爻之前；上九止於卷末。",
+      "correctionIds": [],
+      "observations": [
+        "經、注、疏的段落邊界及內容已與所列影像對讀；不是對全卦卦辭或其他篇章的背書。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page189.png"
+      ],
+      "transcriptionSha256": "52af8ca62a253e89f83e6f6a17b48a7ccc78532b4cf95527ea888d5c6526db3f",
+      "displaySha256": "52af8ca62a253e89f83e6f6a17b48a7ccc78532b4cf95527ea888d5c6526db3f"
+    },
+    {
+      "id": "30-2",
+      "pages": [
+        189
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經文、王注與正義；忽略現代標點及編輯標籤，保留原刻古字與通行字差異。",
+      "boundary": "離卦六二起，至下一爻之前；上九止於卷末。",
+      "correctionIds": [],
+      "observations": [
+        "經、注、疏的段落邊界及內容已與所列影像對讀；不是對全卦卦辭或其他篇章的背書。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page189.png"
+      ],
+      "transcriptionSha256": "39941c99756fc386f25b4c4dd42c0f1d7439601672505388cc8265b87b5c00d2",
+      "displaySha256": "39941c99756fc386f25b4c4dd42c0f1d7439601672505388cc8265b87b5c00d2"
+    },
+    {
+      "id": "30-3",
+      "pages": [
+        189
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經文、王注與正義；忽略現代標點及編輯標籤，保留原刻古字與通行字差異。",
+      "boundary": "離卦九三起，至下一爻之前；上九止於卷末。",
+      "correctionIds": [],
+      "observations": [
+        "經、注、疏的段落邊界及內容已與所列影像對讀；不是對全卦卦辭或其他篇章的背書。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page189.png"
+      ],
+      "transcriptionSha256": "c2d8400f77008621b2853d12fda41c54bef36bfe12819a65cf3f3716edb590df",
+      "displaySha256": "c2d8400f77008621b2853d12fda41c54bef36bfe12819a65cf3f3716edb590df"
+    },
+    {
+      "id": "30-4",
+      "pages": [
+        189,
+        190
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經文、王注與正義；忽略現代標點及編輯標籤，保留原刻古字與通行字差異。",
+      "boundary": "離卦九四起，至下一爻之前；上九止於卷末。",
+      "correctionIds": [],
+      "observations": [
+        "經、注、疏的段落邊界及內容已與所列影像對讀；不是對全卦卦辭或其他篇章的背書。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page189.png",
+        "reports/iching/source-scans/zhouyi-page190.png"
+      ],
+      "transcriptionSha256": "d6be829449c490e99cbc2291f549b340b4ca599b6984c2d6d683553be0ac73d4",
+      "displaySha256": "d6be829449c490e99cbc2291f549b340b4ca599b6984c2d6d683553be0ac73d4"
+    },
+    {
+      "id": "30-5",
+      "pages": [
+        190
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經文、王注與正義；忽略現代標點及編輯標籤，保留原刻古字與通行字差異。",
+      "boundary": "離卦六五起，至下一爻之前；上九止於卷末。",
+      "correctionIds": [
+        "li-six-five-note-ji",
+        "li-six-five-shu-ji",
+        "li-six-five-self-ji"
+      ],
+      "observations": [
+        "王注與疏兩處害己及疏己能憂傷悲嗟均按影像校訂，原錄文已字保留於來源層。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page190.png"
+      ],
+      "transcriptionSha256": "f4544ed52c119ab7b74495ae5d30f1acebe7ee80349e8164ebc32344e77d5d81",
+      "displaySha256": "75608e28d27eb9dffcb651dc6faad2f24a52ab1d08c68a2964a95a2839cbf7aa"
+    },
+    {
+      "id": "30-6",
+      "pages": [
+        190
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經文、王注與正義；忽略現代標點及編輯標籤，保留原刻古字與通行字差異。",
+      "boundary": "離卦上九起，至下一爻之前；上九止於卷末。",
+      "correctionIds": [],
+      "observations": [
+        "經、注、疏的段落邊界及內容已與所列影像對讀；不是對全卦卦辭或其他篇章的背書。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page190.png"
+      ],
+      "transcriptionSha256": "3abb2bcfdee58c4a96d36d1bacc1c6a4cf4d40a9f9a7b44368990d62145610a8",
+      "displaySha256": "3abb2bcfdee58c4a96d36d1bacc1c6a4cf4d40a9f9a7b44368990d62145610a8"
+    },
+    {
+      "id": "64-0",
+      "pages": [
+        345,
+        346
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經、王注、正義；現代標點與編輯引號不屬原刻，無无等字形差異不視作缺字。",
+      "boundary": "自未濟卦辭起，經彖傳、象傳與注疏，至初六之前。",
+      "correctionIds": [],
+      "observations": [
+        "已核對所列頁的對應段落；己、已、巳的已見誤字另列校訂，沒有用語意猜測補字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page345.png",
+        "reports/iching/source-scans/zhouyi-page346.png"
+      ],
+      "transcriptionSha256": "055fd52712e0a78e28315ca43528796d37d520cbc5148703fc436d2d915d19b5",
+      "displaySha256": "055fd52712e0a78e28315ca43528796d37d520cbc5148703fc436d2d915d19b5"
+    },
+    {
+      "id": "64-1",
+      "pages": [
+        346,
+        347
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經、王注、正義；現代標點與編輯引號不屬原刻，無无等字形差異不視作缺字。",
+      "boundary": "自初六濡其尾起，至九二之前。",
+      "correctionIds": [
+        "weiji-initial-self",
+        "weiji-initial-already"
+      ],
+      "observations": [
+        "已核對所列頁的對應段落；己、已、巳的已見誤字另列校訂，沒有用語意猜測補字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page346.png",
+        "reports/iching/source-scans/zhouyi-page347.png"
+      ],
+      "transcriptionSha256": "91df5069c5d74dd62c7f35e236c3af8c5498e0fdea9326b9501a07d833c81276",
+      "displaySha256": "bea3101a94bda0378b623f4974e0a0cfc03c47e6dd494a8433ceacbbef7ad009"
+    },
+    {
+      "id": "64-2",
+      "pages": [
+        347
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經、王注、正義；現代標點與編輯引號不屬原刻，無无等字形差異不視作缺字。",
+      "boundary": "自九二曳其輪起，至六三之前。",
+      "correctionIds": [],
+      "observations": [
+        "已核對所列頁的對應段落；己、已、巳的已見誤字另列校訂，沒有用語意猜測補字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page347.png"
+      ],
+      "transcriptionSha256": "6a1acf3e4af77e1b00edf8b048c84d7c55410dfdfad75144d5886e4f47369ed0",
+      "displaySha256": "6a1acf3e4af77e1b00edf8b048c84d7c55410dfdfad75144d5886e4f47369ed0"
+    },
+    {
+      "id": "64-3",
+      "pages": [
+        347
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經、王注、正義；現代標點與編輯引號不屬原刻，無无等字形差異不視作缺字。",
+      "boundary": "自六三未濟征凶起，至九四之前。",
+      "correctionIds": [
+        "weiji-third-note",
+        "weiji-third-shu"
+      ],
+      "observations": [
+        "已核對所列頁的對應段落；己、已、巳的已見誤字另列校訂，沒有用語意猜測補字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page347.png"
+      ],
+      "transcriptionSha256": "d142bfb3d6074d17627b47caca042611869d31828ae821b3e19e169cb05d57bf",
+      "displaySha256": "8dfe669ac90a40f0e8047ccca4290172807c30d5f55da79a62c7fde644a22ceb"
+    },
+    {
+      "id": "64-4",
+      "pages": [
+        347,
+        348
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀經、王注、正義；現代標點與編輯引號不屬原刻，無无等字形差異不視作缺字。",
+      "boundary": "自九四貞吉悔亡起，至六五之前。",
+      "correctionIds": [],
+      "observations": [
+        "已核對所列頁的對應段落；己、已、巳的已見誤字另列校訂，沒有用語意猜測補字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page347.png",
+        "reports/iching/source-scans/zhouyi-page348.png"
+      ],
+      "transcriptionSha256": "5f1dea4c0acfef97512aeb3b77fe2286463332cb53ea6db1df99cc04dec87d27",
+      "displaySha256": "5f1dea4c0acfef97512aeb3b77fe2286463332cb53ea6db1df99cc04dec87d27"
+    },
+    {
+      "id": "64-5",
+      "pages": [
+        348
+      ],
+      "status": "VERIFIED",
+      "method": "四部備要第348頁淡損處，以NAJDA十三經注疏5的第43、44頁補對；兩份影像分別存檔，不冒稱同一底本。",
+      "boundary": "自六五貞吉無悔起，至上九之前。",
+      "correctionIds": [],
+      "observations": [
+        "核對經、注、正義完整段落，所據補充影像字形可辨。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page348.png",
+        "reports/iching/source-scans/najda5-page043.png"
+      ],
+      "supplementaryScan": {
+        "path": "reports/iching/source-scans/najda-zhouyi-5.pdf",
+        "sha256": "66c8526ac07f6d9131ed4a5df1d92924f84e05fedf51a9ec01ed770a010f8304",
+        "pages": [
+          43
+        ],
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/NAJDA-276-0028_%E5%8D%81%E4%B8%89%E7%B5%8C%E6%B3%A8%E7%96%8F5.pdf"
+      },
+      "transcriptionSha256": "7066aecb584a078c1e9339cbc54e99b9cdace73080cede4fd5b0c5280282f912",
+      "displaySha256": "7066aecb584a078c1e9339cbc54e99b9cdace73080cede4fd5b0c5280282f912"
+    },
+    {
+      "id": "64-6",
+      "pages": [
+        348
+      ],
+      "status": "VERIFIED",
+      "method": "四部備要第348頁淡損處，以NAJDA十三經注疏5的第43、44頁補對；兩份影像分別存檔，不冒稱同一底本。",
+      "boundary": "自上九有孚於飲酒起，至卷六末。",
+      "correctionIds": [
+        "weiji-top-self"
+      ],
+      "observations": [
+        "核對經、注、正義完整段落，所據補充影像字形可辨。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page348.png",
+        "reports/iching/source-scans/najda5-page043.png",
+        "reports/iching/source-scans/najda5-page044.png"
+      ],
+      "supplementaryScan": {
+        "path": "reports/iching/source-scans/najda-zhouyi-5.pdf",
+        "sha256": "66c8526ac07f6d9131ed4a5df1d92924f84e05fedf51a9ec01ed770a010f8304",
+        "pages": [
+          43,
+          44
+        ],
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/NAJDA-276-0028_%E5%8D%81%E4%B8%89%E7%B5%8C%E6%B3%A8%E7%96%8F5.pdf"
+      },
+      "transcriptionSha256": "9c8e52505773ae083805b90f728dd122c1f8f1fcc66edbe15f286dcbb89adfc0",
+      "displaySha256": "cb297410818faaa1b818aa1440d7da5fea045845f5e1b1ec97cbcbeba2eea721"
+    },
+    {
+      "id": "2-0",
+      "pages": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "status": "VERIFIED",
+      "method": "完整段落經注疏影像對讀；標點、于於、无無及古今字形差異保留錄文慣例，不增添解說。",
+      "boundary": "坤下坤上至非如至聖載物之極也",
+      "correctionIds": [],
+      "observations": [
+        "坤元亨、牝馬、先迷後得主利、西南東北、彖及大象的經注疏均逐段對讀；版面分行與現代標點不列為字形異文。影像確有「所而亦能」「以陰在是之先」「人得主利」，不以語感改字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page056.png",
+        "reports/iching/source-scans/kun-full-57.png",
+        "reports/iching/source-scans/kun-full-58.png",
+        "reports/iching/source-scans/kun-full-59.png"
+      ],
+      "transcriptionSha256": "b4f725c4aa7e95561f17b904c8cdb296ac338dc29c53669e032862bf2f34f4e2",
+      "displaySha256": "b4f725c4aa7e95561f17b904c8cdb296ac338dc29c53669e032862bf2f34f4e2"
+    },
+    {
+      "id": "2-1",
+      "pages": [
+        59,
+        60
+      ],
+      "status": "VERIFIED",
+      "method": "完整段落經注疏影像對讀；標點、于於、无無及古今字形差異保留錄文慣例，不增添解說。",
+      "boundary": "初六履霜堅冰至至慎終於始也",
+      "correctionIds": [
+        "kun-initial-condense"
+      ],
+      "observations": [
+        "經、王注、兩段疏與小象對讀；疏文陰始疑也依影像凝字校訂。影像原作「至於九二」，不擅自依上下義改成九三。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/kun-full-59.png",
+        "reports/iching/source-scans/kun-full-60.png"
+      ],
+      "transcriptionSha256": "cce7234c9336cc6435d641a93d13d0968d0524603b024965d09d958515d121ea",
+      "displaySha256": "61d29021d0b27bb2544bf93d9a8589c79ad14038bb1637259c0ed423f9a6d85e"
+    },
+    {
+      "id": "2-2",
+      "pages": [
+        60
+      ],
+      "status": "VERIFIED",
+      "method": "完整段落經注疏影像對讀；標點、于於、无無及古今字形差異保留錄文慣例，不增添解說。",
+      "boundary": "六二直方大至猶地道光大故也",
+      "correctionIds": [],
+      "observations": [
+        "直方大三德、居中得正、形質與動行、內外相副及不習無不利之疏均對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/kun-full-60.png"
+      ],
+      "transcriptionSha256": "2015879e8e5dbee0663c3a273cde3f90cd131ed3ae8caa60951f342620cf5cb3",
+      "displaySha256": "2015879e8e5dbee0663c3a273cde3f90cd131ed3ae8caa60951f342620cf5cb3"
+    },
+    {
+      "id": "2-3",
+      "pages": [
+        60,
+        61
+      ],
+      "status": "VERIFIED",
+      "method": "完整段落經注疏影像對讀；標點、于於、无無及古今字形差異保留錄文慣例，不增添解說。",
+      "boundary": "六三含章可貞至唯奉於上",
+      "correctionIds": [],
+      "observations": [
+        "王注三處下卦之極、疏含美待命無成有終及象知光大均對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/kun-full-60.png",
+        "reports/iching/source-scans/kun-full-61.png"
+      ],
+      "transcriptionSha256": "1cfb86baadd0ed4ea98670425c58c678af8bbf93f7e26cabfb3d2ed2a5cd721a",
+      "displaySha256": "1cfb86baadd0ed4ea98670425c58c678af8bbf93f7e26cabfb3d2ed2a5cd721a"
+    },
+    {
+      "id": "2-4",
+      "pages": [
+        61
+      ],
+      "status": "VERIFIED",
+      "method": "完整段落經注疏影像對讀；標點、于於、无無及古今字形差異保留錄文慣例，不增添解說。",
+      "boundary": "六四括囊至故不被害也",
+      "correctionIds": [],
+      "observations": [
+        "經注與括囊慎不害之疏均對讀；原頁確作曰其謹慎，未因語感改成由其。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/kun-full-61.png"
+      ],
+      "transcriptionSha256": "4c3490ed17f755c45dbe2e0ba8e8cbd2b7e030cb3516aea2e076d6675bca38fc",
+      "displaySha256": "4c3490ed17f755c45dbe2e0ba8e8cbd2b7e030cb3516aea2e076d6675bca38fc"
+    },
+    {
+      "id": "2-5",
+      "pages": [
+        61
+      ],
+      "status": "VERIFIED",
+      "method": "完整段落經注疏影像對讀；標點、于於、无無及古今字形差異保留錄文慣例，不增添解說。",
+      "boundary": "六五黃裳元吉至言不用威武也",
+      "correctionIds": [],
+      "observations": [
+        "黃裳中下之義、王注、左氏昭十二年引文與文在中之疏均對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/kun-full-61.png"
+      ],
+      "transcriptionSha256": "d215c44e80ffa250abbf0cdcad07051bd84042ea8812526f7a92c90cbf1c6a82",
+      "displaySha256": "d215c44e80ffa250abbf0cdcad07051bd84042ea8812526f7a92c90cbf1c6a82"
+    },
+    {
+      "id": "2-6",
+      "pages": [
+        62
+      ],
+      "status": "VERIFIED",
+      "method": "完整段落經注疏影像對讀；標點、于於、无無及古今字形差異保留錄文慣例，不增添解說。",
+      "boundary": "上六龍戰于野至其道窮也",
+      "correctionIds": [],
+      "observations": [
+        "龍戰經注疏及小象均對讀；末段疏中盛而不己保留底本文字，不混同其他已字校記。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/kun-full-62.png"
+      ],
+      "transcriptionSha256": "08c20e8611715799193e69aa7428b06f4699801d621adc59ab5b70f898ca0d9e",
+      "displaySha256": "08c20e8611715799193e69aa7428b06f4699801d621adc59ab5b70f898ca0d9e"
+    },
+    {
+      "id": "1-0",
+      "pages": [
+        33,
+        34
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀原刻經注疏；標點、羣群、无無等通行字形不作內容改寫。",
+      "boundary": "乾下乾上至備在文言",
+      "correctionIds": [],
+      "observations": [
+        "三畫六畫之義、乾健名義、卦名體例、四德與子夏傳引文對讀；標點與編輯疏標記不作原刻字形。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page033.png",
+        "reports/iching/source-scans/zhouyi-page034.png"
+      ],
+      "transcriptionSha256": "37a1898b5259bcfa4bdfac3cd94f9e9e3686a0a62645b3f02b7d99cc0321444c",
+      "displaySha256": "37a1898b5259bcfa4bdfac3cd94f9e9e3686a0a62645b3f02b7d99cc0321444c"
+    },
+    {
+      "id": "1-1",
+      "pages": [
+        34,
+        35
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀原刻經注疏；標點、羣群、无無等通行字形不作內容改寫。",
+      "boundary": "初九潛龍勿用至義或然也",
+      "correctionIds": [],
+      "observations": [
+        "建子之象、勿用、人事例、初上互文、蓍爻順序、老少陰陽及重錢交錢的經注疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page034.png",
+        "reports/iching/source-scans/zhouyi-page035.png"
+      ],
+      "transcriptionSha256": "7de3a22ba03f0cb590bdcc533020a6b203c273428b4fa67d813cfb831b655467",
+      "displaySha256": "7de3a22ba03f0cb590bdcc533020a6b203c273428b4fa67d813cfb831b655467"
+    },
+    {
+      "id": "1-7",
+      "pages": [
+        39
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀原刻經注疏；標點、羣群、无無等通行字形不作內容改寫。",
+      "boundary": "用九見羣龍无首吉至則為天德也",
+      "correctionIds": [],
+      "observations": [
+        "用九經、王注與兩段疏對讀，止於大哉乾元前，不混入後置彖文。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhouyi-page039.png"
+      ],
+      "transcriptionSha256": "6f1e8e84de467174a89729ee5532f7e9f36576ecbac198d4af158f8b66f3c8d9",
+      "displaySha256": "6f1e8e84de467174a89729ee5532f7e9f36576ecbac198d4af158f8b66f3c8d9"
+    },
+    {
+      "id": "63-0",
+      "pages": [
+        342,
+        343
+      ],
+      "status": "VERIFIED",
+      "method": "按完整經注疏段落對讀掃描；不把OCR候選位置當通過。",
+      "boundary": "離下坎上至而豫防之",
+      "correctionIds": [],
+      "observations": [
+        "既濟卦辭、彖與水在火上大象及經注疏逐段對讀。小者亨、二三四五得正、初吉柔得中、終止則亂均有原頁依據。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-342.png",
+        "reports/iching/source-scans/jiji-full-343.png"
+      ],
+      "transcriptionSha256": "bf865aab1ce0943c19ea6b0a01fcff799c8e14ca8d7a878ad2ae1d0b05d4f7c2",
+      "displaySha256": "bf865aab1ce0943c19ea6b0a01fcff799c8e14ca8d7a878ad2ae1d0b05d4f7c2"
+    },
+    {
+      "id": "63-1",
+      "pages": [
+        343
+      ],
+      "status": "VERIFIED",
+      "method": "按完整經注疏段落對讀掃描；不把OCR候選位置當通過。",
+      "boundary": "初九曳其輪至義無咎也",
+      "correctionIds": [],
+      "observations": [
+        "曳輪濡尾的王注、疏與小象全部對讀；疏原刻作體剛居中，依底本保留，不另依爻位改文。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-343.png"
+      ],
+      "transcriptionSha256": "8391a5162f0ee76e561742f26846759c57549f4a996cc074879ae60f670d915b",
+      "displaySha256": "8391a5162f0ee76e561742f26846759c57549f4a996cc074879ae60f670d915b"
+    },
+    {
+      "id": "63-2",
+      "pages": [
+        343,
+        344
+      ],
+      "status": "VERIFIED",
+      "method": "按完整經注疏段落對讀掃描；不把OCR候選位置當通過。",
+      "boundary": "六二婦喪其茀至以執守中道故也",
+      "correctionIds": [
+        "jiji-second-self-note",
+        "jiji-second-self-shu"
+      ],
+      "observations": [
+        "經、王注及疏全文對讀；兩處不須已逐按影像校為己，眾之所助與物之所助的原文區別保留。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-343.png",
+        "reports/iching/source-scans/jiji-full-344.png"
+      ],
+      "transcriptionSha256": "a3bee32cf3c2bae971077d20af735730e8a7f7dce0f8685744259d9d6237ef42",
+      "displaySha256": "37436cd53fd41f7cfedda027c019487a96e35ca757ecf9c24c6c2f1c4cbf7ded"
+    },
+    {
+      "id": "63-3",
+      "pages": [
+        344
+      ],
+      "status": "VERIFIED",
+      "method": "按完整經注疏段落對讀掃描；不把OCR候選位置當通過。",
+      "boundary": "九三高宗伐鬼方至故三年乃克之",
+      "correctionIds": [],
+      "observations": [
+        "武丁高宗、鬼方、中興、君子小人及憊字之經注疏對讀，不轉成現代斷事。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-344.png"
+      ],
+      "transcriptionSha256": "288540bfed518faf913cdb6dd909bac515405ef1742db7b0236eae33bde15241",
+      "displaySha256": "288540bfed518faf913cdb6dd909bac515405ef1742db7b0236eae33bde15241"
+    },
+    {
+      "id": "63-4",
+      "pages": [
+        344
+      ],
+      "status": "VERIFIED",
+      "method": "按完整經注疏段落對讀掃描；不把OCR候選位置當通過。",
+      "boundary": "六四繻有衣袽至有所疑故也",
+      "correctionIds": [],
+      "observations": [
+        "繻宜曰濡是王注本有校語；衣袽塞漏、三五不相得、終日戒之經注疏對讀，未改經文字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-344.png"
+      ],
+      "transcriptionSha256": "0f1e24e06fba7ac20c0b6e961b4ed56910be7b0c2faafd2974a3edd98a65b14c",
+      "displaySha256": "0f1e24e06fba7ac20c0b6e961b4ed56910be7b0c2faafd2974a3edd98a65b14c"
+    },
+    {
+      "id": "63-5",
+      "pages": [
+        344,
+        345
+      ],
+      "status": "VERIFIED",
+      "method": "按完整經注疏段落對讀掃描；不把OCR候選位置當通過。",
+      "boundary": "九五東鄰殺牛至福流後世",
+      "correctionIds": [],
+      "observations": [
+        "殺牛禴祭、修德、左傳引文、威儀孔時及吉大來之經注疏對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-344.png",
+        "reports/iching/source-scans/jiji-full-345.png"
+      ],
+      "transcriptionSha256": "a4373d97a6980fe12ea2e757a9f4837a83728116e7fb2cf68f9459f809576aa5",
+      "displaySha256": "a4373d97a6980fe12ea2e757a9f4837a83728116e7fb2cf68f9459f809576aa5"
+    },
+    {
+      "id": "62-0",
+      "pages": [
+        339,
+        340
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀；不從OCR採字，不改寫現代結論。",
+      "boundary": "艮下震上至用過乎儉也",
+      "correctionIds": [],
+      "observations": [
+        "卦辭、飛鳥王注、罪過與過厚辨義、彖柔剛位置及大象全文對讀。原疏「明雖義兼罪過得名，上在君子為過行也」依影像保留，不以現代語感改成別字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/xiaoguo-full-339.png",
+        "reports/iching/source-scans/xiaoguo-full-340.png"
+      ],
+      "transcriptionSha256": "e25793777491dc7cc1e3008c7531993cf7a43086d742d70997cb73e06ec9caa9",
+      "displaySha256": "e25793777491dc7cc1e3008c7531993cf7a43086d742d70997cb73e06ec9caa9"
+    },
+    {
+      "id": "62-1",
+      "pages": [
+        340
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀；不從OCR採字，不改寫現代結論。",
+      "boundary": "初六飛鳥以凶至欲如何乎",
+      "correctionIds": [],
+      "observations": [
+        "經注疏上逆下順、初應上卦、無所錯足與小象均對讀；孰知不可自取凶咎原刻如此，未編成新的解釋。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/xiaoguo-full-340.png"
+      ],
+      "transcriptionSha256": "75670ad74aa5eb68127aaf6ebdf1012d5c743e2aceac8bd6f64ee885426c5e06",
+      "displaySha256": "75670ad74aa5eb68127aaf6ebdf1012d5c743e2aceac8bd6f64ee885426c5e06"
+    },
+    {
+      "id": "62-3",
+      "pages": [
+        340,
+        341
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀；不從OCR採字，不改寫現代結論。",
+      "boundary": "九三弗過防之至言不可如何也",
+      "correctionIds": [],
+      "observations": [
+        "九三爻辭、王注、小過之世及春秋在內弒在外戕引文、象疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/xiaoguo-full-340.png",
+        "reports/iching/source-scans/jiji-full-341.png"
+      ],
+      "transcriptionSha256": "7037fb22f2e40863d3792471c8e2d479628a52723c345812c291f36e7733df2f",
+      "displaySha256": "7037fb22f2e40863d3792471c8e2d479628a52723c345812c291f36e7733df2f"
+    },
+    {
+      "id": "62-4",
+      "pages": [
+        341
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀；不從OCR採字，不改寫現代結論。",
+      "boundary": "九四無咎至以為正也",
+      "correctionIds": [],
+      "observations": [
+        "經注疏弗過遇之、宴安酖毒、勿用永貞與位不當終不可長對讀；原有管仲救邢引文保留。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-341.png"
+      ],
+      "transcriptionSha256": "a24133c99245f8869f496735cfe790d642d622bcf18c71eb1a84940c8e84ebe5",
+      "displaySha256": "a24133c99245f8869f496735cfe790d642d622bcf18c71eb1a84940c8e84ebe5"
+    },
+    {
+      "id": "62-5",
+      "pages": [
+        341,
+        342
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀；不從OCR採字，不改寫現代結論。",
+      "boundary": "六五密雲不雨至故不上交而為雨也",
+      "correctionIds": [],
+      "observations": [
+        "經注疏陰陽不交、射取隱伏、除過文德與威武之別、已上之象全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-341.png",
+        "reports/iching/source-scans/jiji-full-342.png"
+      ],
+      "transcriptionSha256": "3a093139ea0369b03eb7d8d16db1a46b2958e2b4d9797107841d9554b7375d98",
+      "displaySha256": "3a093139ea0369b03eb7d8d16db1a46b2958e2b4d9797107841d9554b7375d98"
+    },
+    {
+      "id": "62-6",
+      "pages": [
+        342
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀；不從OCR採字，不改寫現代結論。",
+      "boundary": "上六弗遇過之至以其已在亢極之地故也",
+      "correctionIds": [],
+      "observations": [
+        "經注疏飛鳥離之與災眚、已亢之象全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jiji-full-342.png"
+      ],
+      "transcriptionSha256": "7800776668bbcc070ecb9e696d3aaff9d85580d277a60dfeba69dd21d66a5573",
+      "displaySha256": "7800776668bbcc070ecb9e696d3aaff9d85580d277a60dfeba69dd21d66a5573"
+    },
+    {
+      "id": "61-0",
+      "pages": [
+        336,
+        337
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像，明確異字另建校記；不生成判詞。",
+      "boundary": "兌下巽上至緩舍當死之刑也",
+      "correctionIds": [
+        "zhongfu-judgment-self"
+      ],
+      "observations": [
+        "卦辭、彖四德、豚魚、舟虛與大象議獄緩死經注疏對讀；終已按影像校為終己。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhongfu-full-336.png",
+        "reports/iching/source-scans/zhongfu-full-337.png"
+      ],
+      "transcriptionSha256": "0f604b7b65ee0c75a38a0ba39b456d836f1832ac108ebc0080feb27dfea8347f",
+      "displaySha256": "c119b5839b0db92bf20f0227b623e319f0da4faf61f9127ab2903842e3237ade"
+    },
+    {
+      "id": "61-1",
+      "pages": [
+        337
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像，明確異字另建校記；不生成判詞。",
+      "boundary": "初九虞吉至不更親於他也",
+      "correctionIds": [],
+      "observations": [
+        "虞專燕安、系心於一、初九志未變的經注疏對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhongfu-full-337.png"
+      ],
+      "transcriptionSha256": "13403736448db8d811ecd41d9375d0e5b29578627c9d6f79b23526af5fd9705a",
+      "displaySha256": "13403736448db8d811ecd41d9375d0e5b29578627c9d6f79b23526af5fd9705a"
+    },
+    {
+      "id": "61-2",
+      "pages": [
+        337
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像，明確異字另建校記；不生成判詞。",
+      "boundary": "九二鳴鶴在陰至是中心願也",
+      "correctionIds": [
+        "zhongfu-second-wish"
+      ],
+      "observations": [
+        "重陰之下、不徇於外、好爵分散與中心願經注疏對讀；吾原依影像校為吾願。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhongfu-full-337.png"
+      ],
+      "transcriptionSha256": "c64e831114f316bf0366952cbf10432433922a352a76bcd191d61157dfefef0b",
+      "displaySha256": "759f8f12ebea4c0f8da7bece88ab66212dc6378cbe09ba896b93c32d9495c1d2"
+    },
+    {
+      "id": "61-3",
+      "pages": [
+        337,
+        338
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像，明確異字另建校記；不生成判詞。",
+      "boundary": "六三得敵至妄進故也",
+      "correctionIds": [
+        "zhongfu-third-upper"
+      ],
+      "observations": [
+        "少陰之上長陰之下、鼓罷泣歌與位不當經注疏對讀；少陰之桑四校為少陰之上四，加入分句逗號，不改原義。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhongfu-full-337.png",
+        "reports/iching/source-scans/zhongfu-full-338.png"
+      ],
+      "transcriptionSha256": "88bd3742464b7fbca316f5dfd4dbf9e4a367651d74503ff7e9afb58809f52b25",
+      "displaySha256": "584e1eefb5dc73924b9875edeb145d2882c81434d034cb58806535ce644cb3b7"
+    },
+    {
+      "id": "61-4",
+      "pages": [
+        338
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像，明確異字另建校記；不生成判詞。",
+      "boundary": "六四月幾望至而上承於五也",
+      "correctionIds": [
+        "zhongfu-fourth-head-note",
+        "zhongfu-fourth-head-shu"
+      ],
+      "observations": [
+        "月幾望、馬匹亡、絕類上之經注疏全文對讀；兩處內毗無首校為元首，不套用乾用九無首文字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhongfu-full-338.png"
+      ],
+      "transcriptionSha256": "ef736d5f75ba75f93720acbfffede1059f7a40562392dce061693c41fc01d9dc",
+      "displaySha256": "e17c852ad2e4c8dc9a2a26c1d232064f45d1b899bfe17dc7155c95607f8932bd"
+    },
+    {
+      "id": "61-5",
+      "pages": [
+        338
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像，明確異字另建校記；不生成判詞。",
+      "boundary": "九五有孚攣如至則招有咎之嫌也",
+      "correctionIds": [],
+      "observations": [
+        "相牽系不絕、中誠交物、位正當經注疏對讀。放大覆核若真以陽得正位原刻確為真，保留不改。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhongfu-full-338.png"
+      ],
+      "transcriptionSha256": "4003f44a8d3a77046a9c0f1daa8f79bf269bfe8ce97fec2a004a6ab798bce84b",
+      "displaySha256": "4003f44a8d3a77046a9c0f1daa8f79bf269bfe8ce97fec2a004a6ab798bce84b"
+    },
+    {
+      "id": "61-6",
+      "pages": [
+        338
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像，明確異字另建校記；不生成判詞。",
+      "boundary": "上九翰音登於天至何可久長",
+      "correctionIds": [],
+      "observations": [
+        "音飛而實不從、信終則衰、虛聲無實與小象經注疏對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhongfu-full-338.png"
+      ],
+      "transcriptionSha256": "83973923275546024ee3d882084d56e0cef90e637d30af6f20a65f19c3494dfa",
+      "displaySha256": "83973923275546024ee3d882084d56e0cef90e637d30af6f20a65f19c3494dfa"
+    },
+    {
+      "id": "60-0",
+      "pages": [
+        334,
+        335
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀，底本原句保留、異字獨立校記。",
+      "boundary": "兌下坎上至皆使得宜",
+      "correctionIds": [],
+      "observations": [
+        "制度、苦節、剛柔分、說以行險、天地四時、制數度議德行經注疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jie-full-334.png",
+        "reports/iching/source-scans/jie-full-335.png"
+      ],
+      "transcriptionSha256": "d26a1c086a851ddd187c285d619e195a86f25956e074c77ed67ecc9cedf1a9f6",
+      "displaySha256": "d26a1c086a851ddd187c285d619e195a86f25956e074c77ed67ecc9cedf1a9f6"
+    },
+    {
+      "id": "60-1",
+      "pages": [
+        335
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀，底本原句保留、異字獨立校記。",
+      "boundary": "初九不出戶庭至所以不出也",
+      "correctionIds": [],
+      "observations": [
+        "將整離散、制度慎密、序卦與知通塞經注疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jie-full-335.png"
+      ],
+      "transcriptionSha256": "56e9fa3569ba21197cd10906d0c925793a6174fa0a666aca79f187398447819c",
+      "displaySha256": "56e9fa3569ba21197cd10906d0c925793a6174fa0a666aca79f187398447819c"
+    },
+    {
+      "id": "60-3",
+      "pages": [
+        335
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀，底本原句保留、異字獨立校記。",
+      "boundary": "六三不節若至又欲怨咎誰乎",
+      "correctionIds": [
+        "jie-third-self-note",
+        "jie-third-ruo",
+        "jie-third-self-shu"
+      ],
+      "observations": [
+        "陰處陽柔乘剛、不節若嗟若與又誰咎經注疏對讀；三處錯字建校記，不轉譯個人吉凶。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jie-full-335.png"
+      ],
+      "transcriptionSha256": "8d30b4d9eab98ab72543f65f41ed0e2d0697b171a6552385e5ff49d36bfcb641",
+      "displaySha256": "4f3e73e566ff2e7d7fbe3a93849cf1e4fd46aa4b9849bfd4099ef8d2d80efd7c"
+    },
+    {
+      "id": "60-4",
+      "pages": [
+        335
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀，底本原句保留、異字獨立校記。",
+      "boundary": "六四安節亨至故不失其道也",
+      "correctionIds": [],
+      "observations": [
+        "得位順五、安行不改節、承上道經注疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jie-full-335.png"
+      ],
+      "transcriptionSha256": "ca60e59edf8bf143c0b48168031336282c9c9ef505fc3070ad0d0d8f4e41e753",
+      "displaySha256": "ca60e59edf8bf143c0b48168031336282c9c9ef505fc3070ad0d0d8f4e41e753"
+    },
+    {
+      "id": "60-5",
+      "pages": [
+        335,
+        336
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀，底本原句保留、異字獨立校記。",
+      "boundary": "九五甘節吉至故致甘節之吉也",
+      "correctionIds": [],
+      "observations": [
+        "甘節不苦、中正不傷財不害民及往有尚經注疏對讀；原注術斯以往照錄不依語感改。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/jie-full-335.png",
+        "reports/iching/source-scans/zhongfu-full-336.png"
+      ],
+      "transcriptionSha256": "3f5a4a373f564fbee41a183ae8301ed2ba6457254614adb02f18fc72adee6cd2",
+      "displaySha256": "3f5a4a373f564fbee41a183ae8301ed2ba6457254614adb02f18fc72adee6cd2"
+    },
+    {
+      "id": "60-6",
+      "pages": [
+        336
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀，底本原句保留、異字獨立校記。",
+      "boundary": "上六苦節貞凶至其道窮也",
+      "correctionIds": [],
+      "observations": [
+        "苦節施人與修身的差別、正凶悔亡及象傳全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/zhongfu-full-336.png"
+      ],
+      "transcriptionSha256": "b46a13be333f5c948b659924447069fa610725862432dbbfa2dee0c5fcbf651f",
+      "displaySha256": "b46a13be333f5c948b659924447069fa610725862432dbbfa2dee0c5fcbf651f"
+    },
+    {
+      "id": "59-0",
+      "pages": [
+        331,
+        332
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像；不將古代人事比喻擴寫成現代預言。",
+      "boundary": "坎下巽上至先王以享於帝立廟也",
+      "correctionIds": [],
+      "observations": [
+        "卦辭散釋、剛來柔得位、王假廟、乘木有功與風行水上經注疏全文對讀；亨享通用字依固定錄文，不改成現代語意。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/huan-full-331.png",
+        "reports/iching/source-scans/huan-full-332.png"
+      ],
+      "transcriptionSha256": "c32204f90bdde82ce9acfb45cac62ba3aec823bdf7d23ba550cbf683623fa19d",
+      "displaySha256": "c32204f90bdde82ce9acfb45cac62ba3aec823bdf7d23ba550cbf683623fa19d"
+    },
+    {
+      "id": "59-1",
+      "pages": [
+        332
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像；不將古代人事比喻擴寫成現代預言。",
+      "boundary": "初六用拯馬壯至故曰順也",
+      "correctionIds": [],
+      "observations": [
+        "處散之初、觀難而行、不與險爭經注疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/huan-full-332.png"
+      ],
+      "transcriptionSha256": "c31fa3bb8453bc5cb1220a73a642d01f18638e532774a1b630ae9d62be6f66f0",
+      "displaySha256": "c31fa3bb8453bc5cb1220a73a642d01f18638e532774a1b630ae9d62be6f66f0"
+    },
+    {
+      "id": "59-2",
+      "pages": [
+        332,
+        333
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像；不將古代人事比喻擴寫成現代預言。",
+      "boundary": "九二渙奔其機至是得其願也",
+      "correctionIds": [],
+      "observations": [
+        "機承物謂初、二初相得、得所安與得願經注疏全文對讀；不以今字几改機。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/huan-full-332.png",
+        "reports/iching/source-scans/huan-full-333.png"
+      ],
+      "transcriptionSha256": "c290fa60c6e4792509574e28f95ac211625bff70d590f6b36bfe61dfd8321b9a",
+      "displaySha256": "c290fa60c6e4792509574e28f95ac211625bff70d590f6b36bfe61dfd8321b9a"
+    },
+    {
+      "id": "59-3",
+      "pages": [
+        333
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像；不將古代人事比喻擴寫成現代預言。",
+      "boundary": "六三渙其躬至是志意在外也",
+      "correctionIds": [],
+      "observations": [
+        "內險外安、外應上九、散躬無悔經注疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/huan-full-333.png"
+      ],
+      "transcriptionSha256": "b781340bd1ba9638e16bed5e54f8e5d2f9dfd035dec82e076614a47f74973d9e",
+      "displaySha256": "b781340bd1ba9638e16bed5e54f8e5d2f9dfd035dec82e076614a47f74973d9e"
+    },
+    {
+      "id": "59-5",
+      "pages": [
+        333
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像；不將古代人事比喻擴寫成現代預言。",
+      "boundary": "九五渙汗其大號至則有咎矣",
+      "correctionIds": [],
+      "observations": [
+        "汗喻險阨、號令散難、王居正位不可假人經注疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/huan-full-333.png"
+      ],
+      "transcriptionSha256": "dea9aebba35379a9aebfeabef855cd3b500483dcc7c2388b70744df3c8ddbd22",
+      "displaySha256": "dea9aebba35379a9aebfeabef855cd3b500483dcc7c2388b70744df3c8ddbd22"
+    },
+    {
+      "id": "59-6",
+      "pages": [
+        333,
+        334
+      ],
+      "status": "VERIFIED",
+      "method": "完整經注疏逐段對讀影像；不將古代人事比喻擴寫成現代預言。",
+      "boundary": "上九渙其血至是居遠害之地故也",
+      "correctionIds": [],
+      "observations": [
+        "血傷逖遠、散憂遠害與小象經注疏全文對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/huan-full-333.png",
+        "reports/iching/source-scans/jie-full-334.png"
+      ],
+      "transcriptionSha256": "ff8dbab7c4e7cabf84e579785444ed0d300d980b4bfe022be1f670f17d80aa75",
+      "displaySha256": "ff8dbab7c4e7cabf84e579785444ed0d300d980b4bfe022be1f670f17d80aa75"
+    },
+    {
+      "id": "58-1",
+      "pages": [
+        330
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要影像之經文、王注、正義；不以OCR相似度代替校勘，忽略現代標點及編輯標籤。",
+      "boundary": "兌初九完整段落，含小象與正義。",
+      "correctionIds": [],
+      "observations": [
+        "和兌、無所黨系、說不在諂及行未疑的經注疏逐段對讀；系與繫按字形異體保留。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/dui-full-330.png"
+      ],
+      "transcriptionSha256": "df6586405c2622dfff73124f53e91b168865f07e93292c456e363f1c9c7fc51c",
+      "displaySha256": "df6586405c2622dfff73124f53e91b168865f07e93292c456e363f1c9c7fc51c"
+    },
+    {
+      "id": "58-2",
+      "pages": [
+        330
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要影像之經文、王注、正義；不以OCR相似度代替校勘，忽略現代標點及編輯標籤。",
+      "boundary": "兌九二完整段落，含小象與正義。",
+      "correctionIds": [],
+      "observations": [
+        "孚兌吉悔亡、失位而說與信志的經注疏逐段對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/dui-full-330.png"
+      ],
+      "transcriptionSha256": "769c19e00e907316c84c05617ee3aacc572cab868c656bce060ef680c43e55a1",
+      "displaySha256": "769c19e00e907316c84c05617ee3aacc572cab868c656bce060ef680c43e55a1"
+    },
+    {
+      "id": "58-3",
+      "pages": [
+        330
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要影像之經文、王注、正義；不以OCR相似度代替校勘，忽略現代標點及編輯標籤。",
+      "boundary": "兌六三完整段落，含小象與正義。",
+      "correctionIds": [],
+      "observations": [
+        "來兌凶、陽位陰來與位不當的經注疏逐段對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/dui-full-330.png"
+      ],
+      "transcriptionSha256": "4066025fd9db4b7637f3a0686171b77862be98b181c4c87049539906fe05fcd9",
+      "displaySha256": "4066025fd9db4b7637f3a0686171b77862be98b181c4c87049539906fe05fcd9"
+    },
+    {
+      "id": "58-4",
+      "pages": [
+        330,
+        331
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要影像之經文、王注、正義；不以OCR相似度代替校勘，忽略現代標點及編輯標籤。",
+      "boundary": "兌九四完整段落，含小象與正義。",
+      "correctionIds": [],
+      "observations": [
+        "商量裁制、介隔、防邪隔疾至天下蒙賴故言有慶，跨頁連讀完整經注疏。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/dui-full-330.png",
+        "reports/iching/source-scans/huan-full-331.png"
+      ],
+      "transcriptionSha256": "fd9968d87c5f65c9faad8bb2c65f937c06869237962ecec935cfb93d325a659b",
+      "displaySha256": "fd9968d87c5f65c9faad8bb2c65f937c06869237962ecec935cfb93d325a659b"
+    },
+    {
+      "id": "58-5",
+      "pages": [
+        331
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要影像之經文、王注、正義；不以OCR相似度代替校勘，忽略現代標點及編輯標籤。",
+      "boundary": "兌九五完整段落，含小象與正義。",
+      "correctionIds": [],
+      "observations": [
+        "孚于剝、小人道長、下無其應、位正當之責完整經注疏對讀；于與於保留錄文。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/huan-full-331.png"
+      ],
+      "transcriptionSha256": "3df112f74494ad5cfbf45204f6efedc06823a6204d0f4a382e2dd102b287ebfa",
+      "displaySha256": "3df112f74494ad5cfbf45204f6efedc06823a6204d0f4a382e2dd102b287ebfa"
+    },
+    {
+      "id": "58-6",
+      "pages": [
+        331
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要影像之經文、王注、正義；不以OCR相似度代替校勘，忽略現代標點及編輯標籤。",
+      "boundary": "兌上六完整段落，含小象與正義。",
+      "correctionIds": [],
+      "observations": [
+        "引兌、陰質靜退、六三自進求說對比、後時之失至未光故也完整對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/huan-full-331.png"
+      ],
+      "transcriptionSha256": "803cbb1cbc431fe24da55ad63305de453f3046ef7d3c45f0be6d96aff73050b7",
+      "displaySha256": "803cbb1cbc431fe24da55ad63305de453f3046ef7d3c45f0be6d96aff73050b7"
+    },
+    {
+      "id": "58-0",
+      "pages": [
+        329,
+        330
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀卦辭、彖、象、王注與正義；另放大首段確認恐陷諂邪字形，忽略現代標點。",
+      "boundary": "兌下兌上起，至故君子象之以朋友講習也止。",
+      "correctionIds": [],
+      "observations": [
+        "恐陷諂邪、只為剛中而柔外均保留原錄文，沒有依語意改字。",
+        "先民忘勞、犯難忘死及朋友講習的注疏跨329至330頁完整對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/dui-full-329.png",
+        "reports/iching/source-scans/dui-full-330.png",
+        "reports/iching/source-scans/dui-judgment-detail.png"
+      ],
+      "transcriptionSha256": "2b7d67e470a23c798eea808c04126ae9ea1c4a657d1dc9a657bca471f3e88d8d",
+      "displaySha256": "2b7d67e470a23c798eea808c04126ae9ea1c4a657d1dc9a657bca471f3e88d8d"
+    },
+    {
+      "id": "57-4",
+      "pages": [
+        328
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要經文、王注、正義與小象；忽略現代標點，未以OCR自動放行。",
+      "boundary": "巽六四完整段落。",
+      "correctionIds": [],
+      "observations": [
+        "田獲三品及乾豆、賓客、君庖三項，完整經注疏相符。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/xun-full-328.png"
+      ],
+      "transcriptionSha256": "9b07d5cd7bc1d32a93ca9d9376306cfe75859a2c4615d50366ef27bca4b48dd3",
+      "displaySha256": "9b07d5cd7bc1d32a93ca9d9376306cfe75859a2c4615d50366ef27bca4b48dd3"
+    },
+    {
+      "id": "57-5",
+      "pages": [
+        328,
+        329
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要經文、王注、正義與小象；忽略現代標點，未以OCR自動放行。",
+      "boundary": "巽九五完整段落。",
+      "correctionIds": [],
+      "observations": [
+        "先庚後庚、申命三日、無初有終與位正中，跨頁完整經注疏相符。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/xun-full-328.png",
+        "reports/iching/source-scans/dui-full-329.png"
+      ],
+      "transcriptionSha256": "ecdbfa9efd89eb54ef90dd00bb052cb43fb826e37653f47c169ef76df1cef6e8",
+      "displaySha256": "ecdbfa9efd89eb54ef90dd00bb052cb43fb826e37653f47c169ef76df1cef6e8"
+    },
+    {
+      "id": "57-6",
+      "pages": [
+        329
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要經文、王注、正義與小象；忽略現代標點，未以OCR自動放行。",
+      "boundary": "巽上九完整段落。",
+      "correctionIds": [],
+      "observations": [
+        "床下、資斧、威斷與正乎凶完整經注疏相符。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/dui-full-329.png"
+      ],
+      "transcriptionSha256": "ab4667355a820cb0fa1ca429f42036d19f6caa0f0917f82b8250af71bc7c02f8",
+      "displaySha256": "ab4667355a820cb0fa1ca429f42036d19f6caa0f0917f82b8250af71bc7c02f8"
+    },
+    {
+      "id": "57-1",
+      "pages": [
+        327
+      ],
+      "status": "VERIFIED",
+      "method": "放大影印逐段對讀初六經注疏與小象；以清晰己字校訂固定錄文巳，標點不計。",
+      "boundary": "初六進退利武人之貞起，至利用刑人以正法也止。",
+      "correctionIds": [
+        "xun-first-ji"
+      ],
+      "observations": [
+        "法未宣著、柔巽不能自決、成命齊邪、志疑及志治完整段落相符。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/xun-detail-327.png"
+      ],
+      "transcriptionSha256": "903ad3e4342c4b55c21b391c32e89ed3e8d5286ab9370e5cadbdaacaa4dbf413",
+      "displaySha256": "ca466e98d77df89c95ba2c68264fc46afeeca225ab59fae581a9ed62270247eb"
+    },
+    {
+      "id": "57-3",
+      "pages": [
+        328
+      ],
+      "status": "VERIFIED",
+      "method": "放大影印逐段對讀經注疏；不得已字形按影像校訂，標點不計。",
+      "boundary": "九三頻巽吝起，至志意窮屈所以為吝也止。",
+      "correctionIds": [
+        "xun-third-budeyi"
+      ],
+      "observations": [
+        "頻蹙、為四所乘、不得申遂、受其屈辱及志窮段落逐一相符。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/xun-detail-328.png"
+      ],
+      "transcriptionSha256": "55b8512c4da588e2aa0bd6fa1da81f956a550d69d03cff01fd8bdc3648a04b10",
+      "displaySha256": "697f6d976e65b71ec7e0a053f0f919741924dcaf35c6c7fa2540231343ad7e2d"
+    },
+    {
+      "id": "56-1",
+      "pages": [
+        324
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要經文、王注、正義及小象，標點與編輯分段不計。",
+      "boundary": "旅初六完整段落。",
+      "correctionIds": [],
+      "observations": [
+        "旅瑣瑣、卑賤勞役與志窮災完整對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/lu-full-324.png"
+      ],
+      "transcriptionSha256": "829606915e1580300c30ab9929542e5f15c08231b2955092fea969b04c6bbee5",
+      "displaySha256": "829606915e1580300c30ab9929542e5f15c08231b2955092fea969b04c6bbee5"
+    },
+    {
+      "id": "56-3",
+      "pages": [
+        325
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要經文、王注、正義及小象，標點與編輯分段不計。",
+      "boundary": "旅九三完整段落。",
+      "correctionIds": [],
+      "observations": [
+        "與萌侵權、田氏之例、亦以傷及其義喪完整對讀；未依現代語感改與萌。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/lu-full-325.png"
+      ],
+      "transcriptionSha256": "225d3a1d9433d9d45db2d533cf53d920fe71f6edc021e01bdcd2e6f918af8514",
+      "displaySha256": "225d3a1d9433d9d45db2d533cf53d920fe71f6edc021e01bdcd2e6f918af8514"
+    },
+    {
+      "id": "56-4",
+      "pages": [
+        325
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要經文、王注、正義及小象，標點與編輯分段不計。",
+      "boundary": "旅九四完整段落。",
+      "correctionIds": [],
+      "observations": [
+        "資斧除荊棘、不得其次、心未快完整對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/lu-full-325.png"
+      ],
+      "transcriptionSha256": "fed1b510aaa923686bad4784964981886cf119eec5617dd7baedd96f50610b36",
+      "displaySha256": "fed1b510aaa923686bad4784964981886cf119eec5617dd7baedd96f50610b36"
+    },
+    {
+      "id": "56-5",
+      "pages": [
+        325,
+        326
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀四部備要經文、王注、正義及小象，標點與編輯分段不計。",
+      "boundary": "旅六五完整段落。",
+      "correctionIds": [],
+      "observations": [
+        "射雉一矢、譽命、上逮跨325至326頁完整對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/lu-full-325.png",
+        "reports/iching/source-scans/xun-full-326.png"
+      ],
+      "transcriptionSha256": "0e9f718c7b79c1e6fec8a45bafbafdc1289d6acf2bf31bd1f74e2bd9d36797c2",
+      "displaySha256": "0e9f718c7b79c1e6fec8a45bafbafdc1289d6acf2bf31bd1f74e2bd9d36797c2"
+    },
+    {
+      "id": "56-2",
+      "pages": [
+        324,
+        325
+      ],
+      "status": "VERIFIED",
+      "method": "人工對讀完整經注疏，放大影印確定字形後另列校記；不以現代文意代替印本。",
+      "boundary": "旅六二完整經注疏與小象。",
+      "correctionIds": [
+        "lu-second-yi"
+      ],
+      "observations": [
+        "義足而已按影像校正，童僕貞與終無尤段落完整對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/lu-full-324.png",
+        "reports/iching/source-scans/lu-detail-325.png"
+      ],
+      "transcriptionSha256": "4e526d90218d8ad7c34ef82ac690b9c68d8521df2d1a3c33d92e642f921429e2",
+      "displaySha256": "f81575b3dc8a919c04dc058791bbd00188ccc35ac417233eaeba5b14ffc5a226"
+    },
+    {
+      "id": "56-6",
+      "pages": [
+        326
+      ],
+      "status": "VERIFIED",
+      "method": "人工對讀完整經注疏，放大影印確定字形後另列校記；不以現代文意代替印本。",
+      "boundary": "旅上九完整經注疏與小象。",
+      "correctionIds": [
+        "lu-top-zhong-annotation",
+        "lu-top-zhong-commentary"
+      ],
+      "observations": [
+        "王注印眾所同疾，疏文印眾所同嫉，保留注疏各自用字，不強制統一。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/lu-detail-326.png"
+      ],
+      "transcriptionSha256": "a27c6d7457f158dcd01629d8c519fe24494c91e450e4ea380a11d34539ecae4e",
+      "displaySha256": "95f1c96e6f4682d7ef9ddd4d358b674092970ed5c729878337d20bb88559056a"
+    },
+    {
+      "id": "55-1",
+      "pages": [
+        321
+      ],
+      "status": "VERIFIED",
+      "method": "逐段人工對讀經、王注、正義與小象；錄文標點錯置不作古文異字，原標點暫保留。",
+      "boundary": "豐初九完整經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "配主、旬均、過均則爭、初四相交乖叛完整對讀相符；錄文引號與逗號不齊未另造文字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/feng-full-321.png"
+      ],
+      "transcriptionSha256": "0b38a6efeacaa35d7f30d8c4e25917f3784a85aa60bdc8ab361cbf1ed476744a",
+      "displaySha256": "0b38a6efeacaa35d7f30d8c4e25917f3784a85aa60bdc8ab361cbf1ed476744a"
+    },
+    {
+      "id": "55-5",
+      "pages": [
+        323
+      ],
+      "status": "VERIFIED",
+      "method": "逐段人工對讀經、王注、正義與小象；錄文標點錯置不作古文異字，原標點暫保留。",
+      "boundary": "豐六五完整經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "來章有慶譽、陰柔適尊陽、自光大與履得其中完整對讀相符。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/lu-detail-323.png"
+      ],
+      "transcriptionSha256": "152bd6df46494825c53293d1949649e743a4524087daf01708b8adc04219902f",
+      "displaySha256": "152bd6df46494825c53293d1949649e743a4524087daf01708b8adc04219902f"
+    },
+    {
+      "id": "55-2",
+      "pages": [
+        321,
+        322
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀經、王注、正義及小象；已字與天際字形以放大影像校訂，原錄文另存。",
+      "boundary": "豐六二完整經注疏。",
+      "correctionIds": [
+        "feng-second-yi"
+      ],
+      "observations": [
+        "蔀覆曖、日中見斗、往得疑疾、有孚發志完整跨頁對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/feng-full-321.png",
+        "reports/iching/source-scans/feng-detail-322.png"
+      ],
+      "transcriptionSha256": "749fb05a315a42c3aabf6161637129224f9cce7e80423704d7df21b865d3f65f",
+      "displaySha256": "a4fd7b672128c232cf59825d9805f14bde9550023c63cd438b38b92dee4f4dd8"
+    },
+    {
+      "id": "55-3",
+      "pages": [
+        322
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀經、王注、正義及小象；已字與天際字形以放大影像校訂，原錄文另存。",
+      "boundary": "豐九三完整經注疏。",
+      "correctionIds": [
+        "feng-third-shiming",
+        "feng-third-zishou-note",
+        "feng-third-zishou-shu"
+      ],
+      "observations": [
+        "沛幡幔與沬微昧、右肱、自守及不可大事完整對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/feng-detail-322.png"
+      ],
+      "transcriptionSha256": "904310247c1e8928acb8e36abc26c3e108550ce0dc3c2bee7b3d4c3de3e5eac4",
+      "displaySha256": "d1c9fe55bbd848cb710b561df71685c3e0d9024c8e2bf82fe320068b40be25a9"
+    },
+    {
+      "id": "55-4",
+      "pages": [
+        322,
+        323
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀經、王注、正義及小象；已字與天際字形以放大影像校訂，原錄文另存。",
+      "boundary": "豐九四完整經注疏。",
+      "correctionIds": [
+        "feng-fourth-yi"
+      ],
+      "observations": [
+        "夷主、配主、二陽體敵、幽不明及吉行完整跨頁對讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/feng-detail-322.png",
+        "reports/iching/source-scans/lu-detail-323.png"
+      ],
+      "transcriptionSha256": "bb1c800eed45912211e170caad68da3753fd77c248fb12241d8166a2c9797bdd",
+      "displaySha256": "cf01bb05802b60d515dd2f0db1289bf845821a9bdd8627364de74440048b74d8"
+    },
+    {
+      "id": "55-6",
+      "pages": [
+        323
+      ],
+      "status": "VERIFIED",
+      "method": "人工逐段對讀經、王注、正義及小象；已字與天際字形以放大影像校訂，原錄文另存。",
+      "boundary": "豐上六完整經注疏。",
+      "correctionIds": [
+        "feng-top-tianji",
+        "feng-top-yicheng"
+      ],
+      "observations": [
+        "豐屋蔀家、三年豐道已成、天際翔及自藏完整對讀；不用推論替換原注。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/lu-detail-323.png"
+      ],
+      "transcriptionSha256": "354276be25e8490db9a09d465f5a387872f45855cf54e0848b04964d89099490",
+      "displaySha256": "425ffdc2c674a29b07a2835dcb458b640259b38b1e7a460988e242c0ff5bdef3"
+    },
+    {
+      "id": "54-2",
+      "pages": [
+        299
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀所列影像全部經、注、疏；忽略現代標點、編輯標籤及無/无等字形通用，印本可疑用字保留並說明，不以義理改字。",
+      "boundary": "歸妹九二起，至下一爻前；上六至卷五正文結束。",
+      "correctionIds": [
+        "guimei-second-lue"
+      ],
+      "observations": [
+        "故略不言也已按影像校訂。",
+        "疏文九三失位在影像本身亦如此；保留印本文字，不依爻位推理改作九二。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/guimei-full-299.png"
+      ],
+      "transcriptionSha256": "74b0dd14e0d975da34a4d2bf8ebc687b1ee678463dfa17e92dfdbc75f21c2ab5",
+      "displaySha256": "5f1027125470d266c365cb88cb4aa5a9627b92cba186747c603ff67061965ce4"
+    },
+    {
+      "id": "54-4",
+      "pages": [
+        299
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀所列影像全部經、注、疏；忽略現代標點、編輯標籤及無/无等字形通用，印本可疑用字保留並說明，不以義理改字。",
+      "boundary": "歸妹九四起，至下一爻前；上六至卷五正文結束。",
+      "correctionIds": [],
+      "observations": [
+        "經注及疏文完整對讀；居下得位亦見印本，不憑義理改成失位。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/guimei-full-299.png"
+      ],
+      "transcriptionSha256": "5009552576544f8af7ba03e642a890eaba3d8be46f6e2b87a1dcb265e870ad6f",
+      "displaySha256": "5009552576544f8af7ba03e642a890eaba3d8be46f6e2b87a1dcb265e870ad6f"
+    },
+    {
+      "id": "54-5",
+      "pages": [
+        299,
+        300
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀所列影像全部經、注、疏；忽略現代標點、編輯標籤及無/无等字形通用，印本可疑用字保留並說明，不以義理改字。",
+      "boundary": "歸妹六五起，至下一爻前；上六至卷五正文結束。",
+      "correctionIds": [],
+      "observations": [
+        "王注自第299頁接300頁，含全部正義與象疏。",
+        "可以從少、不必少女等用字保留影像原文，未自行潤飾。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/guimei-full-299.png",
+        "reports/iching/source-scans/guimei-full-300.png"
+      ],
+      "transcriptionSha256": "711850abe27582802c43615ed4acf9807f978baa4dc716dfc7d8dfea006711ea",
+      "displaySha256": "711850abe27582802c43615ed4acf9807f978baa4dc716dfc7d8dfea006711ea"
+    },
+    {
+      "id": "54-6",
+      "pages": [
+        300
+      ],
+      "status": "VERIFIED",
+      "method": "逐段對讀所列影像全部經、注、疏；忽略現代標點、編輯標籤及無/无等字形通用，印本可疑用字保留並說明，不以義理改字。",
+      "boundary": "歸妹上六起，至下一爻前；上六至卷五正文結束。",
+      "correctionIds": [
+        "guimei-top-yang"
+      ],
+      "observations": [
+        "注中重複刲羊而無血，錄文誤作刲血已獨立校訂。",
+        "疏文乾而無和在影印本亦為無和；不因上文無血擅自統一。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/guimei-full-300.png"
+      ],
+      "transcriptionSha256": "383a74ad4caee67ccb8bd19fc6750cb2d0dfa7f0e95275dc7ab66cabe3856c3a",
+      "displaySha256": "f5e9372be11fe973147b22098235e70793f8897a63fd6ce15dd9ed44e2428f3b"
+    },
+    {
+      "id": "45-4",
+      "pages": [
+        271
+      ],
+      "status": "VERIFIED",
+      "method": "逐段目視對讀所列影像，經、王注、正義與象傳及疏均讀；標點、疏標籤和衆/眾等字形正規化另計，不用OCR判定通過。 主代理再核第271頁及校記。",
+      "boundary": "九四完整經注疏至下一爻或卦之前。",
+      "correctionIds": [
+        "reviewed-45-4-1"
+      ],
+      "observations": [
+        "錄文差異均逐項留存，未改起卦規則。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker45-49-271.png"
+      ],
+      "transcriptionSha256": "cba74c000e04d4734713e4c546bc1261fde31f0821ff1b0bd2a833d440477a52",
+      "displaySha256": "b17d72687825f47ade7db627d27b6eb2fd7ed02e92d17230ccc745fd911091b2"
+    },
+    {
+      "id": "45-6",
+      "pages": [
+        271
+      ],
+      "status": "VERIFIED",
+      "method": "逐段目視對讀所列影像，經、王注、正義與象傳及疏均讀；標點、疏標籤和衆/眾等字形正規化另計，不用OCR判定通過。 主代理再核第271頁及校記。",
+      "boundary": "上六完整經注疏至下一爻或卦之前。",
+      "correctionIds": [
+        "reviewed-45-6-1",
+        "reviewed-45-6-2"
+      ],
+      "observations": [
+        "影像衆正規化眾；齎咨/齎咨之齎古字字形不改成現代詞。",
+        "錄文差異均逐項留存，未改起卦規則。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker45-49-271.png"
+      ],
+      "transcriptionSha256": "88da27d4699d009726a8dd1b1cb1cd94b9b1cd4e0fa73f83c62e2416f2009685",
+      "displaySha256": "db4883f86ea87ec558929dc9e954fdebbe44e22828a46e6347093d2c552b31c5"
+    },
+    {
+      "id": "52-2",
+      "pages": [
+        292,
+        293
+      ],
+      "status": "VERIFIED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。 主代理已再核所列頁面及差異。",
+      "boundary": "六二全段，止於下一段開始之前（經注疏均含）",
+      "correctionIds": [
+        "reviewed-52-2-1"
+      ],
+      "observations": [
+        "腓腸也為原印字樣，不自行改腸為腨；未退聽疏在293頁接續完整。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-292.png",
+        "reports/iching/source-scans/worker50-53-page-293.png"
+      ],
+      "transcriptionSha256": "16e690760d6d8a3931351fe1f6b775e83bc635dfbed898b9851fab46ca1c90c5",
+      "displaySha256": "e5e40d36c87fba3005a5efaaf3abecf9057adeb1cdc8fb1e5e6b6487faf80917"
+    },
+    {
+      "id": "53-2",
+      "pages": [
+        295
+      ],
+      "status": "VERIFIED",
+      "method": "實際開啟所列影像，逐段對照完整經、王注、正義；標點、編輯標籤及無/无、為/爲等常見字形不作語義改寫。此為協作初核，須主代理整合覆核，未修改權威檔。 主代理已再核所列頁面及差異。",
+      "boundary": "六二全段，止於下一段開始之前（經注疏均含）",
+      "correctionIds": [
+        "reviewed-53-2-1",
+        "reviewed-53-2-2"
+      ],
+      "observations": [
+        "山石磐紆及不復系水鳥、素故也全部相合。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker50-53-page-295.png"
+      ],
+      "transcriptionSha256": "4f0e17f88f8a7429cf04318e7e60042023cb8d89ae8e4d99acd596ea0fb370fe",
+      "displaySha256": "16711c4fbe023b7658a6ff9b5075db1f661b97c7d82710e182627f20c70b48e9"
+    },
+    {
+      "id": "40-0",
+      "pages": [
+        235,
+        236
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀235至238頁並核校記；不以義理改寫印本。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-40-0-1",
+        "reviewed-40-0-2"
+      ],
+      "observations": [
+        "235頁放大細圖可見注文「無坼而不釋也」。音義、經注疏至236頁大象末均已讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-235.png",
+        "reports/iching/source-scans/worker40-44-page-236.png"
+      ],
+      "transcriptionSha256": "1aa89d6574314d4cc0ca71251f6ac372d71d55a12cff7ebac33a1c64eefa611a",
+      "displaySha256": "7b80bb6cf82167a40ed83d07a7fb877a76b013a3d576e402eb82106fb5396407"
+    },
+    {
+      "id": "40-1",
+      "pages": [
+        236
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀235至238頁並核校記；不以義理改寫印本。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "「或有過咎非其理也」八字有無之版本說明原疏即有，保留。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-236.png"
+      ],
+      "transcriptionSha256": "3949877594522bdff3d1bf8ba11490bf842ac9f0000385223fa8dac6e756acd2",
+      "displaySha256": "3949877594522bdff3d1bf8ba11490bf842ac9f0000385223fa8dac6e756acd2"
+    },
+    {
+      "id": "40-2",
+      "pages": [
+        236
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀235至238頁並核校記；不以義理改寫印本。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-40-2-1",
+        "reviewed-40-2-2"
+      ],
+      "observations": [
+        "放大236頁確認權字，不依語意改成殆。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-236.png"
+      ],
+      "transcriptionSha256": "8d2691a81a303198ab66ee839d32c05be76bb5125034fb7a77c0b4ee71bb95b5",
+      "displaySha256": "c79933e6cce8aecd6d9daeb1617889a312862a86d760f30a42e8de0960bf1902"
+    },
+    {
+      "id": "40-3",
+      "pages": [
+        236,
+        237
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀235至238頁並核校記；不以義理改寫印本。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-40-3-1",
+        "reviewed-40-3-2",
+        "reviewed-40-3-3",
+        "reviewed-40-3-4"
+      ],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-236.png",
+        "reports/iching/source-scans/worker40-44-page-237.png"
+      ],
+      "transcriptionSha256": "ca850940ee01a36012332973cf614b24e016845b707872c001d788853fdf8dcc",
+      "displaySha256": "c82fbd6d01311cf11e65cb7188f683e2c74e728843bc71e24f532b2593cb31f9"
+    },
+    {
+      "id": "40-4",
+      "pages": [
+        237
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀235至238頁並核校記；不以義理改寫印本。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-237.png"
+      ],
+      "transcriptionSha256": "6fde4d475a78f2df0dccc8d5c1a8cd657cf0e04529d2a4087c7c9fd8bc504658",
+      "displaySha256": "6fde4d475a78f2df0dccc8d5c1a8cd657cf0e04529d2a4087c7c9fd8bc504658"
+    },
+    {
+      "id": "40-5",
+      "pages": [
+        237
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀235至238頁並核校記；不以義理改寫印本。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-237.png"
+      ],
+      "transcriptionSha256": "cd9aa8bf129cce8bf465850c6acd3ae69330bdefd1b6385d5fe117c6ee60000d",
+      "displaySha256": "cd9aa8bf129cce8bf465850c6acd3ae69330bdefd1b6385d5fe117c6ee60000d"
+    },
+    {
+      "id": "40-6",
+      "pages": [
+        237,
+        238
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀235至238頁並核校記；不以義理改寫印本。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-40-6-1",
+        "reviewed-40-6-2"
+      ],
+      "observations": [
+        "上六末象疏跨238頁首欄，已讀至「故云以解悖也」。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-237.png",
+        "reports/iching/source-scans/worker40-44-page-238.png"
+      ],
+      "transcriptionSha256": "2a2e7ad6837234eab266ca1cedf4bf083822184e591770c1b6ffcbef18a66b86",
+      "displaySha256": "6488c60f60c0f09f6d8365a2bbcadcb6a05f3cbd17ae3c4091ad51aaff19eed6"
+    },
+    {
+      "id": "41-0",
+      "pages": [
+        238,
+        239
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀238至241頁及校記；原書疑文不按義理改。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "238頁王注「損柔益上」「損剛而不為邪」均照印本保留，不依義理改字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-238.png",
+        "reports/iching/source-scans/worker40-44-page-239.png"
+      ],
+      "transcriptionSha256": "8fc2d2144a4f97ce94b2b617a2f6ef2976d40d98f783b9ce33e3abf01762c5cd",
+      "displaySha256": "8fc2d2144a4f97ce94b2b617a2f6ef2976d40d98f783b9ce33e3abf01762c5cd"
+    },
+    {
+      "id": "41-2",
+      "pages": [
+        239,
+        240
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀238至241頁及校記；原書疑文不按義理改。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-41-2-1",
+        "reviewed-41-2-2",
+        "reviewed-41-2-3",
+        "reviewed-41-2-4"
+      ],
+      "observations": [
+        "柔下可全益印本確為下，保留原文。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-239.png",
+        "reports/iching/source-scans/worker40-44-page-240.png"
+      ],
+      "transcriptionSha256": "1ef0a08775413c563e9c20ca0429a8927b01f52e911c152290be62ebd2d2835a",
+      "displaySha256": "eedb4b298a73f302443c66dbc57b563a635b9fcd476579794062886cd13fcd84"
+    },
+    {
+      "id": "41-4",
+      "pages": [
+        240
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀238至241頁及校記；原書疑文不按義理改。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-41-4-1"
+      ],
+      "observations": [
+        "企子之疾印本也是「子」，不擅改。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-240.png"
+      ],
+      "transcriptionSha256": "9436ff0746813241264e914e6005d42181f58291a7daacced448e83847669cae",
+      "displaySha256": "df177eb33e4be1a712b21ce3595fb29fee83ca6c50eaf2783f53bafae3a9b959"
+    },
+    {
+      "id": "41-5",
+      "pages": [
+        240,
+        241
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀238至241頁及校記；原書疑文不按義理改。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-41-5-1",
+        "reviewed-41-5-2",
+        "reviewed-41-5-3"
+      ],
+      "observations": [
+        "王注事順其功、疏事竭其功各依原印保留；十龜名已完整讀。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-240.png",
+        "reports/iching/source-scans/worker40-44-page-241.png"
+      ],
+      "transcriptionSha256": "6bd053b8e2249ebef849a0448ecb5762161709b9092dc02d0f11d157ec12c7fe",
+      "displaySha256": "f47a9e887b9697ec08873f61283211c9157137ec064a34397e30f2cabe0560bc"
+    },
+    {
+      "id": "41-6",
+      "pages": [
+        241
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀238至241頁及校記；原書疑文不按義理改。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "不利於柔在印本亦同，未自行改成不制於柔。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-241.png"
+      ],
+      "transcriptionSha256": "417b38e190eb2dc231c2ad6d5cb4d265d4c376678cb749a39f6c614fa22be5f1",
+      "displaySha256": "417b38e190eb2dc231c2ad6d5cb4d265d4c376678cb749a39f6c614fa22be5f1"
+    },
+    {
+      "id": "41-1",
+      "pages": [
+        239
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀239至240頁，重複字串逐處校記不全域置換。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "sun-first-jing",
+        "sun-first-shu",
+        "sun-first-definition",
+        "sun-first-citation",
+        "sun-first-xiang",
+        "sun-first-jiu"
+      ],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-239.png"
+      ],
+      "transcriptionSha256": "c09dffa3b66c91926cae0442d835dd6654deca08f783ab9630d1ced0d4a164d8",
+      "displaySha256": "b2381a448f42632794c4280b5dfbc8d92ad0599dda8a6be59c2a179f1305d775"
+    },
+    {
+      "id": "41-3",
+      "pages": [
+        240
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，主代理覆讀239至240頁，重複字串逐處校記不全域置換。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "sun-third-note",
+        "sun-third-shu"
+      ],
+      "observations": [
+        "放大確認三人疑加疑惑也與錄文一致；撤銷初校疑改則字。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-240.png"
+      ],
+      "transcriptionSha256": "3384da2c60e7bf2e9bb0f690b12b47f63820dbfd01d0d19520915879c7fb142e",
+      "displaySha256": "7baad4a7dd3e03ac1a874753277cfb195af01d8c142b99fe78dd84c45a3f0d0a"
+    },
+    {
+      "id": "42-0",
+      "pages": [
+        241,
+        242,
+        243
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，覆核241至245頁經注疏及兩處校記。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-42-0-1"
+      ],
+      "observations": [
+        "下已有矣、無已、已下已放大確認，不改。孟僖印本亦僖。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-241.png",
+        "reports/iching/source-scans/worker40-44-page-242.png",
+        "reports/iching/source-scans/worker40-44-page-243.png"
+      ],
+      "transcriptionSha256": "99ed03051d0e1a48f65af3d0bbae6932e7ff626e8372e508686db3bed6af7196",
+      "displaySha256": "d21f9cb628fb8c5e6f3b53116ba62d2fd3ce55ea3b7a5195f0bb236dbfc3b197"
+    },
+    {
+      "id": "42-1",
+      "pages": [
+        243
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，覆核241至245頁經注疏及兩處校記。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-243.png"
+      ],
+      "transcriptionSha256": "996ea81cc0e03b5012f5d656eec678afc6b8a175cd12a07f90ac6f9b30b77ef2",
+      "displaySha256": "996ea81cc0e03b5012f5d656eec678afc6b8a175cd12a07f90ac6f9b30b77ef2"
+    },
+    {
+      "id": "42-2",
+      "pages": [
+        243
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，覆核241至245頁經注疏及兩處校記。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-243.png"
+      ],
+      "transcriptionSha256": "c2d3fb65bdbeb9f38ab7ff2982a7218b323b9ddda08f95fd502437d4190e788b",
+      "displaySha256": "c2d3fb65bdbeb9f38ab7ff2982a7218b323b9ddda08f95fd502437d4190e788b"
+    },
+    {
+      "id": "42-3",
+      "pages": [
+        243,
+        244
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，覆核241至245頁經注疏及兩處校記。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-42-3-1"
+      ],
+      "observations": [
+        "固有之疏印本明寫「為救凶則不可求益」，保留否定詞，不改成自創解說。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-243.png",
+        "reports/iching/source-scans/worker40-44-page-244.png"
+      ],
+      "transcriptionSha256": "e3158aa1903409dad9130394d63f60f045a07519aacf037cda74e2fad8045a5c",
+      "displaySha256": "0123ef49f2f110f72493c23a90225fd5d2d5115e19faaaba832008b50372a757"
+    },
+    {
+      "id": "42-4",
+      "pages": [
+        244
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，覆核241至245頁經注疏及兩處校記。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-244.png"
+      ],
+      "transcriptionSha256": "cc02b81ab1437608436b1662fc8852ade5665f48a133a9cc57c185231bfa9699",
+      "displaySha256": "cc02b81ab1437608436b1662fc8852ade5665f48a133a9cc57c185231bfa9699"
+    },
+    {
+      "id": "42-5",
+      "pages": [
+        244,
+        245
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，覆核241至245頁經注疏及兩處校記。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-244.png",
+        "reports/iching/source-scans/worker40-44-page-245.png"
+      ],
+      "transcriptionSha256": "eb7ec427e09a510f456edbeadfe9c6a885f4c8e2f79e62cf6dc3807ca7fb3056",
+      "displaySha256": "eb7ec427e09a510f456edbeadfe9c6a885f4c8e2f79e62cf6dc3807ca7fb3056"
+    },
+    {
+      "id": "42-6",
+      "pages": [
+        245
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段全讀，覆核241至245頁經注疏及兩處校記。",
+      "boundary": "本段標題起至下一爻/下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "放大245頁確認兩處求益無已，錄文一致。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/worker40-44-page-245.png"
+      ],
+      "transcriptionSha256": "f0708cd8d98fccc198f9d877b83a4e8d685994e64dabd91088f00d68042c95ec",
+      "displaySha256": "f0708cd8d98fccc198f9d877b83a4e8d685994e64dabd91088f00d68042c95ec"
+    },
+    {
+      "id": "18-1",
+      "pages": [
+        152
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段通讀後，覆核152至153頁完整經文、王注及疏文。",
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-18-1-1"
+      ],
+      "observations": [],
+      "proofImages": [
+        "reports/iching/source-scans/team-18-22-page-152.png"
+      ],
+      "transcriptionSha256": "c10945ea5b93d7328fafaa89b5aa169c51f5bf411a27c59db8e19c06e6cc86ff",
+      "displaySha256": "e0651ddd125c61c53f1b70f2e7e952c52dee62093944edf3ac3f016ec29fa920"
+    },
+    {
+      "id": "18-2",
+      "pages": [
+        152,
+        153
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段通讀後，覆核152至153頁完整經文、王注及疏文。",
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-18-2-1"
+      ],
+      "observations": [],
+      "proofImages": [
+        "reports/iching/source-scans/team-18-22-page-152.png",
+        "reports/iching/source-scans/team-18-22-page-153.png"
+      ],
+      "transcriptionSha256": "f32147cdf1a7bf92e79112d83cbf34d04e531382af6284da831c3e7bf620a30e",
+      "displaySha256": "48df12cd9e6779c06c14261869848a8fc1fc7c51c679627a961a93d659e40fd0"
+    },
+    {
+      "id": "18-3",
+      "pages": [
+        153
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段通讀後，覆核152至153頁完整經文、王注及疏文。",
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [],
+      "proofImages": [
+        "reports/iching/source-scans/team-18-22-page-153.png"
+      ],
+      "transcriptionSha256": "c3d101feea512715d660e3ca9b48f0f91f14190a190be4cf80eb13f825f11b9c",
+      "displaySha256": "c3d101feea512715d660e3ca9b48f0f91f14190a190be4cf80eb13f825f11b9c"
+    },
+    {
+      "id": "18-4",
+      "pages": [
+        153
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段通讀後，覆核152至153頁完整經文、王注及疏文。",
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [],
+      "proofImages": [
+        "reports/iching/source-scans/team-18-22-page-153.png"
+      ],
+      "transcriptionSha256": "1ee153118565874f7111f759b57357e4ca17f459fa6d4fb824089505210a17fa",
+      "displaySha256": "1ee153118565874f7111f759b57357e4ca17f459fa6d4fb824089505210a17fa"
+    },
+    {
+      "id": "18-5",
+      "pages": [
+        153
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段通讀後，覆核152至153頁完整經文、王注及疏文。",
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [],
+      "observations": [
+        "象傳「幹父。用譽」有圈記，文字與錄文一致。"
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-18-22-page-153.png"
+      ],
+      "transcriptionSha256": "21e0bdd8aa834efdf09275f14077396a8289b296be34140ef3147073a3a08271",
+      "displaySha256": "21e0bdd8aa834efdf09275f14077396a8289b296be34140ef3147073a3a08271"
+    },
+    {
+      "id": "18-6",
+      "pages": [
+        153
+      ],
+      "status": "VERIFIED",
+      "method": "協作逐段通讀後，覆核152至153頁完整經文、王注及疏文。",
+      "boundary": "本段標題起至下一爻／下一卦標題前；卦辭段包括彖象經注疏。",
+      "correctionIds": [
+        "reviewed-18-6-1"
+      ],
+      "observations": [],
+      "proofImages": [
+        "reports/iching/source-scans/team-18-22-page-153.png"
+      ],
+      "transcriptionSha256": "e988c0c3e9370698d8884d79fd213fd2d99c8a9f632dd14f4f03627907caebd0",
+      "displaySha256": "9e0adc82495d8326effdfc045b6d826c7ddfaae9b622d6b525896c0c1369055f"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "1-2",
+      "pages": [
+        35,
+        36
+      ],
+      "status": "PARTIAL_COLLATION",
+      "notes": [
+        "已依第35頁補回錄文問號缺字託；其餘經注尚未標為全段核畢。"
+      ]
+    },
+    {
+      "id": "1-4",
+      "pages": [
+        37,
+        38
+      ],
+      "status": "PARTIAL_COLLATION",
+      "notes": [
+        "已依第37頁修正兩處鷃疑為遲疑；仍需完成全段異文清點。"
+      ]
+    },
+    {
+      "id": "63-6",
+      "pages": [
+        345
+      ],
+      "status": "PARTIAL_COLLATION",
+      "notes": [
+        "經注疏已對讀，王注不巳的巳字須再以補充影印本辨字，不依語感直接校訂。"
+      ]
+    },
+    {
+      "id": "62-2",
+      "pages": [
+        340
+      ],
+      "status": "PARTIAL_COLLATION",
+      "notes": [
+        "經注疏已對讀；巳過於初的首字待以較清晰的第二影像辨字，未標完整通過。"
+      ]
+    },
+    {
+      "id": "60-2",
+      "pages": [
+        335
+      ],
+      "status": "PARTIAL_COLLATION",
+      "notes": [
+        "九二全段已讀，初巳制法的字形待第二影像對讀；未以通行語意改字或標完成。"
+      ]
+    },
+    {
+      "id": "59-4",
+      "pages": [
+        333
+      ],
+      "status": "PARTIAL_COLLATION",
+      "notes": [
+        "全文已讀；巳逾於險待補充影像辨字，不憑語感改字。"
+      ]
+    },
+    {
+      "id": "57-0",
+      "pages": [
+        326,
+        327
+      ],
+      "reason": "不事釋已按影像校作不專釋；另錄文初四與影像初九存在版本差異，須第二版本對照，不以文意自行更正。"
+    },
+    {
+      "id": "57-2",
+      "pages": [
+        327,
+        328
+      ],
+      "reason": "神祗與神祇字形待放大比對，未以OCR代替。"
+    },
+    {
+      "id": "56-0",
+      "pages": [
+        323,
+        324
+      ],
+      "reason": "尚需323頁起首及而巳字形對照。"
+    }
+  ]
+}

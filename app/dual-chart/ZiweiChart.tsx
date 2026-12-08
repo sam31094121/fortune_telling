@@ -17,7 +17,7 @@ export default function ZiweiChart({ result }: { result: DualChartResult }) {
     <p className={`${styles.note} ${styles.interactionHint}`}>點選任一宮位，下方會顯示完整星曜、亮度、四化與大限。</p>
     <div className={styles.ziweiScroll}><div className={styles.chart} aria-label="紫微十二宮傳統方盤">
       <div className={styles.center}>
-        <strong>命主資料</strong>
+        <strong><span className={styles.ownerHeadingText}>命主資料</span><img className={styles.ownerHeadingInk} src="/ziwei-owner-brush.svg" alt="命主資料" /></strong>
         <p className={styles.owner}>{result.bazi.input.name || '命主'} · {ziwei.birthInput.gender}</p>
         <p className={styles.chartClass}>{result.ziweiProfile.polarity}{ziwei.birthInput.gender} · {ziwei.raw.fiveElementsClass} · 生肖{result.ziweiProfile.zodiac}</p>
         <p><span className={styles.metaLabel}>國曆</span>{ziwei.raw.solarDate}</p>

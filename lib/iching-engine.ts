@@ -288,3 +288,21 @@ export function castHexagramFromNumber(digits: string): IChingReading {
 export function formatHexagramLine(reading: IChingReading): string {
   return `易經起卦：第${reading.kingWen}卦 ${reading.hexagramName} ${reading.glyph}（${reading.upper.symbol}${reading.lower.symbol}）・動爻第${reading.changingLine}爻`;
 }
+
+/** 純卦名查表；供已按各自原典取得六爻的入口共用，不起卦、不附判詞。 */
+export function describeHexagramLines(lines: readonly number[]) {
+  if (lines.length !== 6 || lines.some(line => line !== 0 && line !== 1)) {
+    throw new Error('INVALID_HEXAGRAM_LINES');
+  }
+  // 位元依初爻向上排列，對應既有乾兌離震巽坎艮坤表。
+  const indices = [7, 3, 5, 1, 6, 2, 4, 0];
+  const lowerIndex = indices[lines[0] + 2 * lines[1] + 4 * lines[2]];
+  const upperIndex = indices[lines[3] + 2 * lines[4] + 4 * lines[5]];
+  const kingWen = KING_WEN[upperIndex][lowerIndex];
+  return {
+    name: HEXAGRAM_NAMES[upperIndex][lowerIndex], kingWen,
+    glyph: String.fromCodePoint(0x4dc0 + kingWen - 1),
+    upper: TRIGRAMS[upperIndex].name, lower: TRIGRAMS[lowerIndex].name,
+    lines: [...lines],
+  };
+}

@@ -1,0 +1,271 @@
+{
+  "base": "http://localhost:8888",
+  "checkedAt": "2026-12-07T08:08:32.764Z",
+  "collationVersion": "zhouyi-image-collation-2026-12-07.1",
+  "cases": [
+    {
+      "id": "2-1",
+      "coins": [
+        "222",
+        "233",
+        "233",
+        "233",
+        "233",
+        "233"
+      ],
+      "correctionIds": [
+        "kun-initial-condense"
+      ],
+      "passageSha256": "61d29021d0b27bb2544bf93d9a8589c79ad14038bb1637259c0ed423f9a6d85e"
+    },
+    {
+      "id": "30-5",
+      "coins": [
+        "222",
+        "233",
+        "222",
+        "222",
+        "233",
+        "222"
+      ],
+      "correctionIds": [
+        "li-six-five-note-ji",
+        "li-six-five-shu-ji",
+        "li-six-five-self-ji"
+      ],
+      "passageSha256": "75608e28d27eb9dffcb651dc6faad2f24a52ab1d08c68a2964a95a2839cbf7aa"
+    },
+    {
+      "id": "61-3",
+      "coins": [
+        "222",
+        "222",
+        "233",
+        "233",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "zhongfu-third-upper"
+      ],
+      "passageSha256": "584e1eefb5dc73924b9875edeb145d2882c81434d034cb58806535ce644cb3b7"
+    },
+    {
+      "id": "61-4",
+      "coins": [
+        "222",
+        "222",
+        "233",
+        "233",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "zhongfu-fourth-head-note",
+        "zhongfu-fourth-head-shu"
+      ],
+      "passageSha256": "e17c852ad2e4c8dc9a2a26c1d232064f45d1b899bfe17dc7155c95607f8932bd"
+    },
+    {
+      "id": "57-1",
+      "coins": [
+        "233",
+        "222",
+        "222",
+        "233",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "xun-first-ji"
+      ],
+      "passageSha256": "ca466e98d77df89c95ba2c68264fc46afeeca225ab59fae581a9ed62270247eb"
+    },
+    {
+      "id": "2-7",
+      "coins": [
+        "222",
+        "222",
+        "222",
+        "222",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "kun-use-six-zong-ci"
+      ],
+      "passageSha256": "457a2f3a4e2d41cd39c59e6225847fb69effb7aaa16b98854d3e4371bee0bf53"
+    },
+    {
+      "id": "64-3",
+      "coins": [
+        "333",
+        "222",
+        "233",
+        "222",
+        "233",
+        "222"
+      ],
+      "correctionIds": [
+        "weiji-third-note",
+        "weiji-third-shu"
+      ],
+      "passageSha256": "8dfe669ac90a40f0e8047ccca4290172807c30d5f55da79a62c7fde644a22ceb"
+    },
+    {
+      "id": "61-0",
+      "coins": [
+        "223",
+        "222",
+        "233",
+        "233",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "zhongfu-judgment-self"
+      ],
+      "passageSha256": "c119b5839b0db92bf20f0227b623e319f0da4faf61f9127ab2903842e3237ade"
+    },
+    {
+      "id": "57-0",
+      "coins": [
+        "233",
+        "223",
+        "222",
+        "233",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "xun-judgment-zhuan"
+      ],
+      "passageSha256": "5effa99283004fe5417d58c7a7b61be21d8b007d340ec18b61572deb8adefbf8"
+    },
+    {
+      "id": "1-2",
+      "coins": [
+        "222",
+        "223",
+        "222",
+        "222",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "qian-second-missing-character"
+      ],
+      "passageSha256": "7b66dabdbd7e5f8ede1e515163addd30f10b0d4874956e5d02bda00963a0c052"
+    },
+    {
+      "id": "64-1",
+      "coins": [
+        "233",
+        "222",
+        "333",
+        "222",
+        "233",
+        "222"
+      ],
+      "correctionIds": [
+        "weiji-initial-self",
+        "weiji-initial-already"
+      ],
+      "passageSha256": "bea3101a94bda0378b623f4974e0a0cfc03c47e6dd494a8433ceacbbef7ad009"
+    },
+    {
+      "id": "57-3",
+      "coins": [
+        "333",
+        "222",
+        "223",
+        "233",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "xun-third-budeyi"
+      ],
+      "passageSha256": "697f6d976e65b71ec7e0a053f0f919741924dcaf35c6c7fa2540231343ad7e2d"
+    },
+    {
+      "id": "61-2",
+      "coins": [
+        "222",
+        "223",
+        "333",
+        "233",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "zhongfu-second-wish"
+      ],
+      "passageSha256": "759f8f12ebea4c0f8da7bece88ab66212dc6378cbe09ba896b93c32d9495c1d2"
+    },
+    {
+      "id": "60-3",
+      "coins": [
+        "222",
+        "222",
+        "233",
+        "333",
+        "222",
+        "233"
+      ],
+      "correctionIds": [
+        "jie-third-self-note",
+        "jie-third-ruo",
+        "jie-third-self-shu"
+      ],
+      "passageSha256": "4f3e73e566ff2e7d7fbe3a93849cf1e4fd46aa4b9849bfd4099ef8d2d80efd7c"
+    },
+    {
+      "id": "63-2",
+      "coins": [
+        "222",
+        "233",
+        "222",
+        "333",
+        "222",
+        "233"
+      ],
+      "correctionIds": [
+        "jiji-second-self-note",
+        "jiji-second-self-shu"
+      ],
+      "passageSha256": "37436cd53fd41f7cfedda027c019487a96e35ca757ecf9c24c6c2f1c4cbf7ded"
+    },
+    {
+      "id": "1-4",
+      "coins": [
+        "222",
+        "222",
+        "222",
+        "223",
+        "222",
+        "222"
+      ],
+      "correctionIds": [
+        "qian-fourth-hesitation-a",
+        "qian-fourth-hesitation-b"
+      ],
+      "passageSha256": "5801e41685e30ba9faa6eb3490772bdea08d617faeabbc277d7a3ebef927536b"
+    },
+    {
+      "id": "64-6",
+      "coins": [
+        "333",
+        "222",
+        "333",
+        "222",
+        "233",
+        "223"
+      ],
+      "correctionIds": [
+        "weiji-top-self"
+      ],
+      "passageSha256": "cb297410818faaa1b818aa1440d7da5fea045845f5e1b1ec97cbcbeba2eea721"
+    }
+  ]
+}
