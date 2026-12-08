@@ -1836,6 +1836,10 @@ details[open] > summary .moreHint::after {
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
+@media print {
+  .printPreview .seasonStar > svg { display: block !important; }
+  .printPreview.monochrome .seasonStar > svg { filter: grayscale(1) !important; }
+}
 .printPreview .seasonStar g text:nth-last-child(-n+2) {
   fill: #302737;
   stroke: #fff;
@@ -1913,6 +1917,7 @@ details[open] > summary .moreHint::after {
   align-items: center;
   gap: 1.2mm;
   margin-top: 2mm;
+  padding-bottom: 18mm;
   font-size: 10pt;
   font-weight: 600;
   color: #443c40;

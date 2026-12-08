@@ -1,0 +1,60 @@
+// Run with authorized local .env.local and Playwright available via NODE_PATH.
+// Uses a separate headless browser; never sends jobs to a physical printer.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const fs = require('fs');
+(async()=>{
+ const base=process.env.DUAL_CHART_TEST_URL || 'http://localhost:8888';
+ const output=process.env.PRINT_OUTPUT || '.tmp/season-star-print';
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ try {
+ const context=await browser.newContext({viewport:{width:1200,height:900}});
+ {
+  const login=await context.request.post(base+'/api/dual-chart/session',{headers:{Origin:base},data:{password:process.env.DUAL_CHART_PASSWORD}});
+  if(!login.ok()) throw Error('Test login failed: '+login.status());
+  fs.mkdirSync('.tmp',{recursive:true});
+ }
+ const page=await context.newPage();
+ await page.goto(base+'/dual-chart');
+ await page.waitForTimeout(1500);
+ await page.locator('input').first().fill('單張列印長姓名驗證案例');
+ await page.getByRole('button',{name:'國曆生日',exact:true}).click();
+ await page.getByRole('textbox',{name:'民國年',exact:true}).fill('63');
+ await page.getByRole('textbox',{name:'月份',exact:true}).fill('6');
+ await page.getByRole('textbox',{name:'日期',exact:true}).fill('28');
+ await page.getByRole('button',{name:/^男性/}).click();
+ await page.getByRole('button',{name:/我知道出生時辰/}).click();
+ await page.getByRole('button',{name:/^酉/}).click();
+ await page.getByRole('button',{name:'排出神煞易經',exact:true}).click();
+ await page.getByRole('button',{name:'列印八字',exact:true}).waitFor({timeout:90000});
+ fs.mkdirSync(output,{recursive:true});
+ await page.getByRole('button',{name:'列印八字',exact:true}).click();
+ for (const mono of [false,true]) {
+   const color=mono?'黑白':'彩色';
+   await page.getByRole('button',{name:mono?'黑白日常版':'彩色客戶版',exact:true}).click();
+   const star=page.locator('svg[aria-label="五行相生相剋、季節旺衰與加權比例"]');
+   await page.emulateMedia({media:'print'});
+   assert(await star.isVisible(),'Seasonal chart missing under print media');
+   assert.equal(await star.locator(':scope > g').count(),5);
+   assert.equal(await star.locator('line').count(),10);
+   for(const node of await star.locator(':scope > g').all()) {
+     const texts=await node.locator('text').allTextContents();
+     assert.match(texts[1],/^[旺相休囚死]$/);
+     assert.match(texts[2],/%$/);
+   }
+   const writingRoom=await page.locator('[class*=printNotes] span').evaluate(label=>{
+     const footer=label.closest('[class*=baziReport]').querySelector('footer');
+     return footer.getBoundingClientRect().top-label.getBoundingClientRect().bottom;
+   });
+   assert(writingRoom >= 12*96/25.4,'Allow at least 12mm below the notes label before the footer');
+   await page.pdf({path:output+'/'+color+'-browser.pdf',preferCSSPageSize:true,printBackground:true});
+   await page.emulateMedia({media:'screen'});
+   await page.getByRole('button',{name:'製作'+color+' A4 PDF',exact:true}).click();
+   const link=page.getByRole('link',{name:new RegExp('下載'+color+' PDF')});
+   await link.waitFor({timeout:60000});
+   const download=page.waitForEvent('download');
+   await link.click();
+   await (await download).saveAs(output+'/'+color+'-export.pdf');
+ }
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});
