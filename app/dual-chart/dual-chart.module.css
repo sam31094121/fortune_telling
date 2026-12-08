@@ -158,6 +158,12 @@
 .birthBand>b{font-size:17px}.birthBand>span:nth-last-child(-n+2){grid-column:1/-1}
 .baziColumns{display:grid;grid-template-columns:34% minmax(0,1fr);gap:14px}.baziSidebar,.baziMain{min-width:0}
 .pillarElement{font-size:12px;font-weight:400;margin-left:4px}
+.printPreview:not(.monochrome) .baziReport .pillarElement[data-element]{color:var(--pillar-ink,inherit)!important}
+.pillarElement[data-element="金"]{--pillar-ink:#66528d}
+.pillarElement[data-element="木"]{--pillar-ink:#176e50}
+.pillarElement[data-element="水"]{--pillar-ink:#176c88}
+.pillarElement[data-element="火"]{--pillar-ink:#a12e4d}
+.pillarElement[data-element="土"]{--pillar-ink:#896414}
 .pillarGrid,.luckGrid,.annualGrid{border-collapse:collapse;width:100%;table-layout:fixed;text-align:center}
 .pillarGrid th,.pillarGrid td,.luckGrid th,.luckGrid td,.annualGrid th,.annualGrid td{border:1px solid #a697ad;padding:6px 3px;overflow-wrap:anywhere}
 .pillarGrid th,.luckGrid th,.annualGrid th{background:#493b55;font-weight:700}
@@ -1794,3 +1800,103 @@ details[open] > summary .moreHint::after {
 .printPreview:not(.monochrome) .elementComparisonTable thead th{background:#f5efdf!important;color:#594525!important}
 .printPreview.monochrome .elementComparisonTable thead th{background:#f1f1f1!important;color:#222!important}
 .printPreview .elementSummary>.micro:first-child{padding-bottom:2px;border-bottom-color:#b89b59}
+
+@media screen {
+  .page:not(.printPreview) .baziSidebar > .relations { margin: 0; }
+  .page:not(.printPreview) .baziMain > .elementSummary {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border: 1px solid rgba(201,169,97,.32);
+    border-radius: 10px;
+  }
+  .page:not(.printPreview) .baziMain > .elementSummary > .micro:first-child {
+    text-align: left;
+    color: #eee2c5;
+    margin-bottom: 6px;
+  }
+}
+.seasonStar {
+  margin: 10px auto 14px;
+  max-width: 430px;
+  padding: 6px 0 12px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, #302938, #151421 74%);
+}
+.seasonStar svg { display: block; width: 100%; height: auto; }
+.seasonStar figcaption { display: flex; justify-content: center; gap: 24px; font-size: calc(13px * var(--ts, 1)); }
+.seasonStar figcaption span:first-child { color: #a1e0c9; }
+.seasonStar figcaption span:last-child { color: #e9b4c3; }
+
+.printPreview .seasonStar {
+  max-width: 76mm;
+  margin: 1mm auto;
+  padding: 0;
+  background: white;
+  break-inside: avoid;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview .seasonStar g text:nth-last-child(-n+2) {
+  fill: #302737;
+  stroke: #fff;
+}
+.printPreview .seasonStar figcaption { font-size: 8pt; gap: 4mm; }
+.printPreview .seasonStar figcaption span { color: #322d31; }
+.printPreview.monochrome .seasonStar svg { filter: grayscale(1); }
+
+.seasonStar figcaption span { display: inline-flex; align-items: center; gap: .45em; }
+.seasonStar figcaption span::before { content: ""; width: 1.5em; border-top: 2px solid currentColor; }
+.seasonStar figcaption span:last-child::before { border-top-style: dashed; }
+
+.printPreview .fusedChart .baziMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+}
+.printPreview .fusedChart .baziMain > :is(.pillarGrid, .startLuck, .luckGrid) { grid-column: 1 / -1; }
+.printPreview .fusedChart .baziMain > .elementSummary { grid-column: 1; min-width: 0; padding-bottom: 0; }
+.printPreview .fusedChart .baziMain > .shenshaNote,
+.printPreview .fusedChart .baziMain > .startLuck { display: none; }
+
+.printPreview .fusedChart .baziColumns { column-gap: 2.5mm; }
+.printPreview .fusedChart .baziMain > .elementSummary {
+  margin-top: 1mm;
+  border-top: 1px solid #ae986b;
+}
+.printPreview .fusedChart .baziMain .elementSummary > .micro:first-child {
+  margin: 1mm 0 0;
+  border: 0;
+}
+.printPreview .fusedChart .seasonStar { background: transparent; }
+
+.seasonBrush,
+.printPreview .baziReport .pillarElement[data-element] {
+  font-family: "STXingkai", "華文行楷", "华文行楷", "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.printNotes { display: none; }
+.printPhone { display: none; }
+.printPreview .fusedChart .printPhone { display: block; white-space: nowrap; color: #443c40; font-size: 9pt; }
+.printPreview .fusedChart .printNotes {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+  margin-top: 2mm;
+  font-size: 10pt;
+  font-weight: 600;
+  color: #443c40;
+}
+.printNotes img { width: 1.5em; height: 1.5em; object-fit: contain; }
+.printPreview .fusedChart .baziReport .reportFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2mm;
+  margin-top: 1mm;
+  border-top-color: #a5a4a6;
+  padding-top: .7mm;
+  line-height: 1.25;
+}

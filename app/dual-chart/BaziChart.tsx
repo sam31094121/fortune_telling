@@ -33,8 +33,8 @@ export function PillarGrid({ result, compact = false, language = 'zh', shenshaCa
     <thead><tr>{order.map(key => <th key={key} scope="col">{labels[key]}柱</th>)}<th>項目</th></tr></thead>
     <tbody>
       {row('主星', key => pc.pillarDetails[key].stemTenGod)}
-      {row('天干', key => <>{pc.pillarDetails[key].ganzhi[0]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement}>{core.pillars[key].element}</small>}</>, styles.largeGlyph)}
-      {row('地支', key => <>{pc.pillarDetails[key].ganzhi[1]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement}>{core.pillars[key].branchElement}</small>}</>, styles.largeGlyph)}
+      {row('天干', key => <>{pc.pillarDetails[key].ganzhi[0]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement} data-element={core.pillars[key].element}>{core.pillars[key].element}</small>}</>, styles.largeGlyph)}
+      {row('地支', key => <>{pc.pillarDetails[key].ganzhi[1]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement} data-element={core.pillars[key].branchElement}>{core.pillars[key].branchElement}</small>}</>, styles.largeGlyph)}
       {row('藏干', key => pc.hiddenStemStructure[key].map(h => h.stem).join('　'))}
       {row('副星', key => pc.hiddenStemStructure[key].map(h => <span className={styles.stack} key={h.stem}>{h.tenGod}</span>))}
       {row('十二運', key => <>{core.twelveStages[key]}{!compact && shenshaCards && result.pillarLifeStages && <span className={styles.stack} data-pillar-life-stage={key} title={result.pillarLifeStages.basis}>{result.pillarLifeStages.byPillar[key]}</span>}</>)}
@@ -443,17 +443,18 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
   const { core, bazi, annual } = result;
   const pc = bazi.professionalChart;
   const traditionalGate = pc.traditionalInterpretationGate;
-  const meta = core.daYunMeta;
   const copy = shenShaDisplayCopy[language === 'en' ? 'en' : 'zh'];
   // 來源對照只讀後端保留的原核心規則；本卡採用的參考取法不冒充原典已核對。
   const comparisonRules = result.specialStars?.sourceComparisonRules ?? traditionalGate?.shenShaRules;
   const sourceNotes = <><p className={`${styles.micro} ${styles.shenshaNote}`}><ShenShaStatusText result={result} language={language} />{copy.compactScope} {!result.specialStars?.card && <ShenShaRestrictions result={result} language={language} />}<ShenShaComparisonSummary rules={comparisonRules} language={language} includeMatched={false} /></p>
     <ShenShaSourceEvidence rules={comparisonRules} language={language} className={styles.shenshaEvidence} /></>;
+  const seasonalElements = <ElementRing seasonal={result.seasonalElements} percentages={pc.elementStatistics.percentages} monochrome={monochrome} showStar hideCircle />;
+  const relations = <section className={styles.relations} data-density={core.interactions.length > 6 ? 'dense' : core.interactions.length > 4 ? 'compact' : 'regular'}><h3>命局合沖刑害破</h3>{core.interactions.length ? <div className={styles.relationFlow}>{core.interactions.map((r, index) => <span key={index} className={styles.relationChip} title={r.participants.join('、')}><b>{r.interactionType}</b><small>{r.affectedPillars.map(key => ({ YEAR: '年', MONTH: '月', DAY: '日', HOUR: '時' })[key] ?? key).join('・')}</small></span>)}</div> : <p>本系統規則未命中</p>}</section>;
   return <><div className={styles.reportScroll}><div className={styles.baziReport}>
     <div className={styles.birthBand}><b>{bazi.input.name || '命主'}</b><span>{bazi.input.gender === 'male' ? '男' : '女'} · {core.pillars.year.yinYang}年</span><span>國曆 {bazi.input.birthDate}　{bazi.input.birthTime}</span><span>農曆 {core.calendar.lunarDate}</span></div>
     <div className={styles.baziColumns}>
       <aside className={styles.baziSidebar}>
-        <ElementRing seasonal={result.seasonalElements} percentages={pc.elementStatistics.percentages} monochrome={monochrome} hideCircle />
+        {relations}
         <BaziElementReading chart={pc} core={core} tianYun={result.tianYun} zodiac={result.zodiac} supplementaryPattern={result.supplementaryPattern} />
         {[0, 5, 10].map(start => <table key={start} className={styles.annualGrid} aria-label={`流年 ${annual[start === 0 ? 1 : start].year} 年起`}><tbody>
           <tr>{annual.slice(start, start + 5).reverse().map(a => a === annual[0]
@@ -463,16 +464,19 @@ export default function BaziChart({ result, monochrome = false, language = 'zh',
           <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => <td key={a.year} className={styles.annualShensha} title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>)}</tr>
         </tbody></table>)}
         <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>
+        <div className={styles.printNotes}><img src="/pwa/save-shield-080.png" width="20" height="20" alt="" /><span>備註：</span></div>
       </aside>
       <section className={styles.baziMain}>
         <PillarGrid result={result} language={language} shenshaCards />
-        <div className={styles.startLuck}>{typeof meta === 'object' ? `出生後 ${meta.startAgeYears} 年 ${meta.startAgeMonths} 月 ${meta.startAgeDays} 天起運 · ${meta.direction === 'FORWARD' ? '順行' : '逆行'}` : '起運資料未提供'}</div>
         <LuckGrid result={result} />
-        <section className={styles.relations} data-density={core.interactions.length > 6 ? 'dense' : core.interactions.length > 4 ? 'compact' : 'regular'}><h3>命局合沖刑害破</h3>{core.interactions.length ? <div className={styles.relationFlow}>{core.interactions.map((r, index) => <span key={index} className={styles.relationChip} title={r.participants.join('、')}><b>{r.interactionType}</b><small>{r.affectedPillars.map(key => ({ YEAR: '年', MONTH: '月', DAY: '日', HOUR: '時' })[key] ?? key).join('・')}</small></span>)}</div> : <p>本系統規則未命中</p>}</section>
+        {seasonalElements}
         {sourceNotes}
       </section>
     </div>
-    <footer className={styles.reportFooter}>節氣：{core.calendar.solarTerm} {core.calendar.solarTermTime}<br />台灣標準時間 UTC+8 · 年以立春、月以節氣為界 · 晚子時日柱不換日 · 未做真太陽時校正</footer>
+    <footer className={styles.reportFooter}>
+      <span>節氣：{core.calendar.solarTerm} {core.calendar.solarTermTime}<br />台灣標準時間 UTC+8 · 年以立春、月以節氣為界 · 晚子時日柱不換日 · 未做真太陽時校正</span>
+      <span className={styles.printPhone}>電話：0800-000-000</span>
+    </footer>
   </div>{!monochrome && !hideShenShaCard && <ShenShaCard result={result} hidePillarCards />}
   {/* 🔒 舊卡片已隱藏：2026-09-30 準備用新版本替換 */}
   {/* {!monochrome && !hideShenShaCard && <GhostAsuraCardIndependent result={result} />} */}

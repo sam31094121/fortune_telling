@@ -5,6 +5,7 @@ import styles from './dual-chart.module.css';
 
 const elements = ['木', '火', '土', '金', '水'] as const;
 const colors = ['#43836a', '#b7584d', '#ab8745', '#84718f', '#477c9b'];
+const starPoints = [[200,48],[332,143],[282,295],[118,295],[68,143]] as const;
 const textures = ['斜線', '點紋', '方格', '橫線', '直線'];
 function sectorPath(start: number, share: number) {
   const point = (radius: number, turn: number) => { const angle = turn * Math.PI * 2 - Math.PI / 2; return `${80 + radius * Math.cos(angle)} ${80 + radius * Math.sin(angle)}`; };
@@ -13,7 +14,7 @@ function sectorPath(start: number, share: number) {
   return `M${point(74, start)} A74 74 0 0 1 ${point(74, mid)} A74 74 0 0 1 ${point(74, end)} L${point(50, end)} A50 50 0 0 0 ${point(50, mid)} A50 50 0 0 0 ${point(50, start)} Z`;
 }
 
-export default function ElementRing({ percentages, seasonal, monochrome = false, hideCircle = false }: { percentages: Record<typeof elements[number], number>; seasonal?: { title: string; note: string; elements: { element: string; text: string; tenGodText: string; tenGodShares: { name: string; percentage: number }[] }[] }; monochrome?: boolean; hideCircle?: boolean }) {
+export default function ElementRing({ percentages, seasonal, monochrome = false, hideCircle = false, showStar = false }: { percentages: Record<typeof elements[number], number>; seasonal?: { title: string; note: string; elements: { element: string; text: string; tenGodText: string; tenGodShares: { name: string; percentage: number }[] }[] }; monochrome?: boolean; hideCircle?: boolean; showStar?: boolean }) {
   const id = useId().replace(/:/g, '');
   // 五行直列表依業主確認採金木水火土；各列數值直接顯示後端值。
   if (hideCircle) {
@@ -28,6 +29,47 @@ export default function ElementRing({ percentages, seasonal, monochrome = false,
     return <section className={styles.elementSummary} aria-label={seasonal?.title}>
       <p className={styles.micro}><strong>{seasonal?.title}</strong></p>
 
+      {showStar ? <figure className={styles.seasonStar}>
+        <svg viewBox="0 0 400 392" role="img" aria-label="五行相生相剋、季節旺衰與加權比例" aria-describedby={id+'description'}>
+          <desc id={id+'description'}>{seasonal?.elements.map(item =>
+            [item.element, item.text, percentages[item.element as keyof typeof percentages]+'%', ...item.tenGodShares.map(god => god.name+' '+god.percentage+'%')].join(' ')
+          ).join('；')}</desc>
+          <defs>
+            <linearGradient id={id+'bezel'} x2=".72" y2="1" gradientUnits="objectBoundingBox">
+              <stop stopColor="#807566"/><stop offset=".22" stopColor="#fff1ca"/>
+              <stop offset=".48" stopColor="#bca681"/><stop offset=".69" stopColor="#544c44"/>
+              <stop offset=".89" stopColor="#dfcba2"/><stop offset="1" stopColor="#756858"/>
+            </linearGradient>
+            {colors.map((color, i) => <radialGradient key={color} id={id+'gem'+i} cx="30%" cy="20%" r="85%">
+              <stop stopColor="#d5d5bd" /><stop offset=".27" stopColor={color} /><stop offset=".64" stopColor={color} /><stop offset="1" stopColor="#121522" />
+            </radialGradient>)}
+            {['#88cfb6','#d59aaa'].map((color,i) => <marker key={color} id={id+'arrow'+i} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill={color}/></marker>)}
+          </defs>
+          <circle cx="200" cy="177" r="145" fill="none" stroke="#b69c68" strokeOpacity=".22"/>
+          {starPoints.flatMap(([x,y], i) => [1,2].map(step => {
+            const [tx,ty] = starPoints[(i+step)%5];
+            const length = Math.hypot(tx-x,ty-y);
+            const dx = (tx-x)/length, dy = (ty-y)/length;
+            return <line key={i+'-'+step} x1={x+dx*39} y1={y+dy*39} x2={tx-dx*41} y2={ty-dy*41}
+              stroke={step===1?'#88cfb6':'#d59aaa'} strokeWidth="1.8" strokeDasharray={step===2?'4 5':undefined} markerEnd={'url(#'+id+'arrow'+(step-1)+')'} />;
+          }))}
+          {elements.map((el,i) => <g key={el} transform={'translate('+starPoints[i].join(' ')+')'} textAnchor="middle">
+            <circle cy="1.5" r="39" fill="#27202b"/>
+            <circle r="38.5" fill={'url(#'+id+'bezel)'}/>
+            <circle r="35.5" fill={'url(#'+id+'gem'+i+')'} stroke="#302e35" strokeWidth="1.4"/>
+            <path d="M-28 -12 Q-23 -31 -4 -32 Q6 -32 12 -28 Q-10 -29 -27 -10Z" fill="#fff8e8" opacity=".65"/>
+            <path d="M-17 28 Q4 39 23 23" fill="none" stroke={colors[i]} strokeWidth="2" strokeLinecap="round"/>
+            <text className={styles.seasonBrush} x="-10" y="6" fill="#fffdf4" fontSize="34">{el}</text>
+            <text className={styles.seasonBrush} x="17" y="3" fill="#fff0c7" fontSize="22">{seasonal?.elements.find(item=>item.element===el)?.text}</text>
+            <text y="24" fill="#fff5da" fontSize="15" fontWeight="600">{percentages[el]}%</text>
+            {seasonal?.elements.find(item => item.element === el)?.tenGodShares.map((god, row) =>
+              <text key={god.name} y={56 + row * 20} fill="#f2e8d5" fontSize="16"
+                stroke="#191723" strokeWidth="4" paintOrder="stroke">{god.name} {god.percentage}%</text>
+            )}
+          </g>)}
+        </svg>
+        <figcaption><span>實線相生</span><span>虛線相剋</span></figcaption>
+      </figure> :
       <table aria-label="五行季節旺衰與現有加權統計對照" className={styles.elementComparisonTable}>
         <thead><tr><th>五行</th><th>季節旺衰</th><th>加權比例</th></tr></thead>
         <tbody>{points.map(p => <tr key={p.element} data-element={p.element}>
@@ -35,7 +77,7 @@ export default function ElementRing({ percentages, seasonal, monochrome = false,
           <td>{seasonal?.elements.find(item => item.element === p.element)?.text}</td>
           <td>{percentages[p.element]}%</td>
         </tr>)}</tbody>
-      </table>
+      </table>}
     </section>;
   }
   const total = elements.reduce((sum, el) => sum + percentages[el], 0);
