@@ -1,122 +1,136 @@
-// Run actual page handlers; control only hooks, transport and browser lifetime.
+// 易經八卦（/numerology）請求生命週期：載入真實 DaishiCard 元件與真實 calculateDaishi，
+// 只替換 hooks、fetch 與瀏覽器生命週期。舊數字評分頁已停用（業主 2026-12-08 交接），
+// 原本針對舊評分頁的同名測試改為驗證現行六次代筮卡。
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
 const load = require('./helpers/load-iching-shensha-ui.cjs');
-const source = ts.transpileModule(fs.readFileSync('app/numerology/page.tsx', 'utf8'), {
+const { calculateDaishi, daishiForm } = load('lib/iching-daishi.ts');
+const page = fs.readFileSync('app/numerology/page.tsx', 'utf8');
+assert.match(page, /export \{ default \} from '@\/components\/iching\/DaishiCard'/, '/numerology 必須掛載六次代筮卡，不掛舊評分頁');
+const source = ts.transpileModule(fs.readFileSync('components/iching/DaishiCard.tsx', 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
 }).outputText;
 const tick = () => new Promise(resolve => setImmediate(resolve));
-const fixture = value => ({ ok: true, value, matrix: {},
-  crossVerdict: { version: 'number-cross-verdict-v1', score: 50, matrix: { score: 50, weight: 60, contribution: 30 }, iching: { score: 50, weight: 40, contribution: 20, signalSummary: 'test' } },
-  iching: { kingWen: 1, chainScore: 50, digitReadings: [], crossChain: [] },
-});
+const THROWS = [['字','字','字'],['背','背','背'],['字','背','背'],['字','字','背'],['背','背','背'],['字','背','字']];
 function mount() {
-  let cursor = 0, tree, dirty = true, identity = 'guest', growthCalls = 0;
-  const hooks = [], queue = [], requests = [], timers = new Map(), listeners = new Map();
-  let timerId = 0;
+  let cursor = 0, dirty = true;
+  const hooks = [], queue = [], requests = [];
   const jsx = (type, props) => ({ type, props: props || {} });
   const react = {
-    useState(initial) { const i = cursor++; if (!hooks[i]) hooks[i] = { value: initial }; return [hooks[i].value, next => {
+    useState(initial) { const i = cursor++; if (!hooks[i]) hooks[i] = { value: typeof initial === 'function' ? initial() : initial }; return [hooks[i].value, next => {
       const value = typeof next === 'function' ? next(hooks[i].value) : next;
       if (!Object.is(value, hooks[i].value)) { hooks[i].value = value; dirty = true; }
     }]; },
     useRef(initial) { const i = cursor++; return hooks[i] ??= { current: initial }; },
-    useMemo(fn) { return fn(); },
-    useCallback(fn, deps) { const i = cursor++, old = hooks[i]; if (!old || deps.some((d,j) => !Object.is(d,old.deps[j]))) hooks[i] = { deps, fn }; return hooks[i].fn; },
     useEffect(fn, deps) { const i = cursor++, old = hooks[i]; if (!old || !deps || deps.some((d,j) => !Object.is(d, old.deps[j]))) {
       hooks[i] = { deps, cleanup: old?.cleanup }; queue.push(() => { hooks[i].cleanup?.(); hooks[i].cleanup = fn(); });
     } },
   };
   const cjsModule = { exports: {} };
-  vm.runInNewContext(source, { module: cjsModule, exports: cjsModule.exports, AbortController, TypeError, console,
-    window: {
-      localStorage: { getItem: () => null },
-      addEventListener(name, fn) { if (!listeners.has(name)) listeners.set(name, new Set()); listeners.get(name).add(fn); },
-      removeEventListener(name, fn) { listeners.get(name)?.delete(fn); },
-      setTimeout(fn) { timers.set(++timerId, fn); return timerId; }, clearTimeout(id) { timers.delete(id); },
-    },
-    fetch(url, options) { return new Promise((resolve, reject) => requests.push({ url, options, resolve, reject })); },
+  vm.runInNewContext(source, { module: cjsModule, exports: cjsModule.exports, AbortController, Error, TypeError, JSON, Array, console,
+    fetch(url, options = {}) { return new Promise((resolve, reject) => {
+      const entry = { url, options, resolve, reject, body: options.body ? JSON.parse(options.body) : undefined };
+      options.signal?.addEventListener('abort', () => { const e = new Error('aborted'); e.name = 'AbortError'; reject(e); });
+      requests.push(entry);
+    }); },
     require(id) {
       if (id === 'react') return react;
-      if (id === 'react/jsx-runtime') return { jsx, jsxs: jsx };
-      if (id === '@/lib/identity-split-client') return { getAnalysisIdentityTarget: () => identity, getIdentityRequiredMessage: () => '選擇對象', IDENTITY_TARGET_UPDATED_EVENT: 'identity' };
-      if (id === '@/lib/growth-center-client') return { markGrowthModuleCompleted: () => growthCalls++ };
-      if (id.startsWith('@/lib/')) return load(id.slice(2) + '.ts');
-      if (id.startsWith('@/components/') || id === 'next/link') return () => null;
-      return require(id);
+      if (id === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
+      if (id === 'next/link') return () => null;
+      if (id.endsWith('.module.css')) return {};
+      throw new Error('unexpected import ' + id);
     },
   });
   function render() {
-    for (let n = 0; n < 20; n++) {
-      dirty = false; cursor = 0; tree = cjsModule.exports.default();
+    for (let n = 0; n < 30; n++) {
+      dirty = false; cursor = 0; const tree = cjsModule.exports.default();
       while (queue.length) queue.shift()();
       if (!dirty) return tree;
     }
     throw new Error('Render did not settle');
   }
-  function find(node, predicate) {
-    if (!node || typeof node !== 'object') return;
-    if (Array.isArray(node)) { for (const child of node) { const found = find(child, predicate); if (found) return found; } return; }
-    if (predicate(node)) return node;
-    return find(node.props?.children, predicate);
+  function all(node, predicate, out = []) {
+    if (!node || typeof node !== 'object') return out;
+    if (Array.isArray(node)) { for (const child of node) all(child, predicate, out); return out; }
+    if (predicate(node)) out.push(node);
+    all(node.props?.children, predicate, out);
+    return out;
   }
-  const button = name => find(render(), n => n.type === 'button' && n.props.children === name);
-  return {
-    requests, timers,
-    edit(value) { find(render(), n => n.props?.['aria-label'] === '輸入數字').props.onChange({ target: { value } }); render(); },
-    submit() { return button('30 秒看數字訊號').props.onClick(); },
-    submitHandler() { return button('30 秒看數字訊號').props.onClick; },
-    result(value) { return Boolean(find(render(), n => n.type === 'span' && n.props.children === value)); },
-    busy() { return Boolean(button('易經正在完成判定')); },
-    error() { return find(render(), n => n.props?.role === 'alert')?.props.children; },
-    input() { return find(render(), n => n.props?.['aria-label'] === '輸入數字').props.value; },
-    changeIdentity(next) { identity = next; for (const fn of listeners.get('identity') ?? []) fn(); render(); },
+  const find = (predicate) => all(render(), predicate)[0];
+  const text = node => node == null || typeof node === 'boolean' ? '' : typeof node !== 'object' ? String(node) : Array.isArray(node) ? node.map(text).join('') : text(node.props?.children);
+  const byLabel = label => find(n => n.props?.['aria-label'] === label);
+  const byText = value => find(n => n.type === 'button' && text(n) === value);
+  const api = {
+    requests,
+    loadForm() { render(); const r = requests.find(x => !x.options.method); r.resolve({ ok: true, json: async () => daishiForm() }); return tick().then(render); },
+    async record(throws = THROWS) {
+      for (let s = 0; s < 6; s++) {
+        for (let c = 0; c < 3; c++) { byLabel(`第 ${c + 1} 枚${throws[s][c]}面`).props.onClick(); render(); }
+        const ordinal = ['一','二','三','四','五','六'][s];
+        const confirm = byText(`確認第${ordinal}次${s === 5 ? '・完成紀錄' : ''}`);
+        assert.ok(confirm, `第${ordinal}次確認鈕存在`); assert.equal(confirm.props.disabled, false);
+        confirm.props.onClick(); render();
+      }
+    },
+    question(value) { find(n => n.type === 'textarea').props.onChange({ target: { value } }); render(); },
+    submitButton() { return find(n => n.type === 'button' && n.props.type === undefined); },
+    submit() { const form = find(n => n.type === 'form'); return form.props.onSubmit({ preventDefault() {} }); },
+    posts() { return requests.filter(x => x.options.method === 'POST'); },
+    succeed(post, override) { const data = override ?? calculateDaishi(post.body.throws, post.body.question); post.resolve({ ok: true, json: async () => data }); },
+    fail(post) { post.reject(new Error('synthetic connection failure')); },
+    resultSection() { return byLabel('六爻卦象結果'); },
+    alert() { const a = find(n => n.props?.role === 'alert'); return a ? text(a) : undefined; },
+    allText() { return text(render()); },
     unmount() { hooks.forEach(h => h?.cleanup?.()); },
-    growthCalls: () => growthCalls,
-    success(index, value) { requests[index].resolve({ ok: true, json: async () => fixture(value) }); },
-    fail(index) { requests[index].reject(new Error('synthetic connection failure')); },
+    clickCoinOption(label) { byLabel(label).props.onClick(); render(); },
   };
+  return api;
 }
-test('editing completed number removes the old answer', async () => {
-  const p = mount(); p.edit('2559'); const run = p.submit(); p.success(0,'2559'); await run;
-  assert.ok(p.result('2559')); p.edit('1688'); assert.equal(p.result('2559'),false);
+async function settle(promise) { await promise; await tick(); }
+test('六次全部確認前不能送出；確認後送出六次紀錄並顯示本卦、變卦與經注來源', async () => {
+  const p = mount(); await p.loadForm();
+  p.question('測試：本週工作安排');
+  assert.equal(p.submitButton().props.disabled, true, '未確認六次前送出鈕停用');
+  await p.record();
+  assert.equal(p.submitButton().props.disabled, false);
+  const run = p.submit(); const [post] = p.posts();
+  assert.deepEqual(post.body.throws, THROWS);
+  p.succeed(post); await settle(run);
+  const section = p.resultSection(); assert.ok(section, '顯示卦象結果');
+  const all = p.allText();
+  assert.match(all, /本卦/); assert.match(all, /變卦/); assert.match(all, /固定版本/);
+  assert.doesNotMatch(all.replace(/不產生現代事件斷語或評分|不提供吉凶評分|不使用時辰或舊評分/g, ''), /評分|分數|\d+\s*分|score/i, '除停用聲明外不得出現舊評分或分數');
 });
-test('late success, error and finally cannot replace the newer request', async () => {
-  for (const failOld of [false,true]) {
-    const p = mount(); p.edit('2559'); const a = p.submit(); p.edit('1688');
-    assert.ok(p.requests[0].options.signal.aborted); const b = p.submit();
-    failOld ? p.fail(0) : p.success(0,'2559'); await a;
-    assert.equal(p.result('2559'),false); assert.ok(p.busy()); assert.equal(p.error(),undefined);
-    p.success(1,'1688'); await b; assert.ok(p.result('1688')); assert.equal(p.busy(),false);
-  }
+test('改動已確認的銅錢會取消進行中的請求，舊回應不得覆蓋', async () => {
+  const p = mount(); await p.loadForm(); p.question('測試'); await p.record();
+  const run = p.submit(); const [post] = p.posts();
+  p.clickCoinOption('第 1 枚背面');
+  assert.ok(post.options.signal.aborted, '舊請求已取消');
+  p.succeed(post); await settle(run).catch(() => {});
+  assert.equal(p.resultSection(), undefined); assert.equal(p.alert(), undefined);
 });
-test('same-render double submission sends only once', async () => {
-  const p = mount(); p.edit('2559'); const submit = p.submitHandler(); const a = submit(), b = submit();
-  assert.equal(p.requests.length,1); p.success(0,'2559'); await Promise.all([a,b]);
+test('連線失敗保留六次紀錄並可重試', async () => {
+  const p = mount(); await p.loadForm(); p.question('測試'); await p.record();
+  const a = p.submit(); p.fail(p.posts()[0]); await settle(a);
+  assert.match(p.alert(), /稍後重試/); assert.equal(p.submitButton().props.disabled, false);
+  const b = p.submit(); const retry = p.posts()[1];
+  assert.deepEqual(retry.body.throws, THROWS);
+  p.succeed(retry); await settle(b); assert.ok(p.resultSection());
 });
-test('identity change and unmount cancel pending work without growth writes', async () => {
-  for (const action of ['identity','unmount']) {
-    const p = mount(); p.edit('2559'); const a = p.submit();
-    action === 'identity' ? p.changeIdentity('self') : p.unmount();
-    assert.ok(p.requests[0].options.signal.aborted); p.success(0,'2559'); await a;
-    assert.equal(p.growthCalls(),0); assert.equal(p.timers.size,0);
-  }
+test('規則版本或經注來源不一致的回應不顯示', async () => {
+  const p = mount(); await p.loadForm(); p.question('測試'); await p.record();
+  const run = p.submit(); const [post] = p.posts();
+  const good = calculateDaishi(post.body.throws, post.body.question);
+  p.succeed(post, { ...good, ruleVersion: 'tampered' }); await settle(run);
+  assert.equal(p.resultSection(), undefined); assert.match(p.alert(), /一致/);
 });
-test('failure keeps input and permits retry; editing during JSON parsing cancels stale data', async () => {
-  const p = mount(); p.edit('2559'); const a = p.submit(); p.fail(0); await a;
-  assert.equal(p.input(),'2559'); assert.equal(p.busy(),false); assert.ok(p.error());
-  const b = p.submit(); let finish;
-  p.requests[1].resolve({ ok: true, json: () => new Promise(resolve => { finish = resolve; }) }); await tick();
-  p.edit('1688'); finish(fixture('2559')); await b;
-  assert.equal(p.result('2559'),false); assert.equal(p.input(),'1688'); assert.equal(p.busy(),false);
-});
-test('timeout cannot accept an abort-ignoring response, and retry remains available', async () => {
-  const p = mount(); p.edit('2559'); const run = p.submit();
-  [...p.timers.values()][0](); p.success(0,'2559'); await run;
-  assert.equal(p.result('2559'),false); assert.match(p.error(),/等太久/); assert.equal(p.busy(),false);
-  const retry = p.submit(); p.success(1,'2559'); await retry; assert.ok(p.result('2559'));
-  p.unmount(); assert.equal(p.timers.size,0);
+test('卸載時取消載入規則與排卦請求', async () => {
+  const p = mount(); p.allText();
+  const formReq = p.requests[0]; p.unmount(); assert.ok(formReq.options.signal.aborted);
+  const q = mount(); await q.loadForm(); q.question('測試'); await q.record();
+  const run = q.submit(); const [post] = q.posts(); q.unmount();
+  assert.ok(post.options.signal.aborted); await settle(run).catch(() => {});
 });
