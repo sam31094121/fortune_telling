@@ -1,0 +1,3607 @@
+{
+ "record": "第二位工程師獨立校記（易經八卦四人協作總計畫）",
+ "plan": "reports/iching/六十四卦待核分工/第二位工程師.md",
+ "owner": "第二位工程師",
+ "crossReviewer": "第三位工程師",
+ "baseEdition": {
+  "edition": "四部備要・周易正義（中華書局聚珍倣宋版印）",
+  "pdf": "reports/iching/source-scans/sibu-beiyao-zhouyi-zhengyi.pdf",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "pageNumbering": "PDF頁碼（1起算）；半葉原葉次未逐一登錄"
+ },
+ "secondEdition": {
+  "edition": "文淵閣四庫全書本《周易注疏》",
+  "repo": "https://github.com/kanripo/KR1a0007",
+  "commit": "0fa05af11e9229b6cc6febe312d541fc6d4ec3bf",
+  "use": "僅供對照記錄兩讀；不覆蓋底本影像所見；比對時已將爲/為、无/無、繋/繫等字形異體正規化"
+ },
+ "ledgerCheck": {
+  "file": "reports/iching/manual-scan-collations.json",
+  "alreadyVerifiedSkipped": [],
+  "note": "84段皆未在核定簿entries中；60-2原列核定簿unresolved（PARTIAL_COLLATION，初巳制法待第二影像）"
+ },
+ "statusConvention": "本檔只標「待核」或「自審完成」；複審通過、退補、主責核定由他人標記",
+ "rules": [
+  "OCR僅用於定位，不作通過依據",
+  "段首相合僅供定位",
+  "不依文意推字；疑字留頁碼、位置與疑點",
+  "版別不同保留兩讀，不擇一",
+  "不新增公式或AI判詞；舊評分維持停用"
+ ],
+ "summary": {
+  "total": 84,
+  "自審完成": 72,
+  "待核": 12,
+  "withDifferences": 52,
+  "withOpenDoubts": 12
+ },
+ "pendingForLead": [
+  {
+   "id": "8-6",
+   "pages": [
+    104
+   ],
+   "doubts": [
+    "注「親道已成」之「已」：影像字形近「己」，無法確定，錄文不改"
+   ]
+  },
+  {
+   "id": "10-2",
+   "pages": [
+    110
+   ],
+   "doubts": [
+    "疏「謙退已能」之「已」：影像模糊，己/已難辨，錄文不改"
+   ]
+  },
+  {
+   "id": "11-4",
+   "pages": [
+    114
+   ],
+   "doubts": [
+    "疏「以從已也」之「已」：影像字形己/已難辨，錄文不改"
+   ]
+  },
+  {
+   "id": "12-0",
+   "pages": [
+    115,
+    116
+   ],
+   "doubts": [
+    "「彖曰」之「彖」：影像2倍放大字形近「象」，與本版第100頁比卦「彖」字形不同；可能為本版刻印/字形問題，未據文意判定，錄文不改"
+   ]
+  },
+  {
+   "id": "12-3",
+   "pages": [
+    116
+   ],
+   "doubts": [
+    "注「而位不當」之「位」：影像字形近「但」，解析度不足，錄文不改"
+   ]
+  },
+  {
+   "id": "12-5",
+   "pages": [
+    117
+   ],
+   "doubts": [
+    "疏「必云苞桑者取會韻之義」之「者」：影像殘損，略似「吉」，傾向判讀為「者」，未列差異"
+   ]
+  },
+  {
+   "id": "36-0",
+   "pages": [
+    223,
+    224
+   ],
+   "doubts": [
+    "疏「不為邪□惟箕子」：末字影像作「干」或「千」，非「幹」；不能確定干/千"
+   ]
+  },
+  {
+   "id": "44-1",
+   "pages": [
+    266,
+    267
+   ],
+   "doubts": [
+    "注標「○注柅者制動之主」下行末另有一「者」字，歸屬（注標或疏）待主責看影像確定"
+   ]
+  },
+  {
+   "id": "50-0",
+   "pages": [
+    284,
+    285
+   ],
+   "doubts": [
+    "原回件疑「體巳獲通」：本人讀影像作上方不封口之「已」形；仍依原回件留待主責覆核",
+    "錄文「故舉其重大則輕小可知」，影像該處清楚作「故。質其。牲大」（「質」「牲」兩字，旁有句讀圈）；原回件未提及；不依文意改字，待主責看影像裁定"
+   ]
+  },
+  {
+   "id": "50-3",
+   "pages": [
+    286
+   ],
+   "doubts": [
+    "原回件疑王注「雖體陽爻」：本人放大影像清楚作「雖。陰陽爻」（阝旁）；疏中「雖體陽爻」影像作「體」；兩處不同，不統一，待主責"
+   ]
+  },
+  {
+   "id": "50-4",
+   "pages": [
+    286,
+    287
+   ],
+   "doubts": [
+    "原回件疑「則巳絜矣」：本人放大影像作上方不封口之形（左豎約自中橫起），非「巳」；已／己形難斷，待主責"
+   ]
+  },
+  {
+   "id": "25-3",
+   "pages": [
+    172,
+    173
+   ],
+   "doubts": [
+    "原回件待裁定「六三／六二」：本人讀底本影像清楚作「六二陰居陽位」（已列差異）；錄文作「六三」；文淵閣本作「六三」；兩讀保留，待主責裁定"
+   ]
+  }
+ ],
+ "revision": "v2 2026-12-07：84段全部逐字自審；有未解疑點者改標待核（回應第三位工程師複審意見「標自審完成但仍有unresolved」）",
+ "entries": [
+  {
+   "id": "8-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "9e18b1af69eb90b37fc22f8e501541171ddf171a7ceb7eeb29c96f235c701b84",
+   "displaySha256": "9e18b1af69eb90b37fc22f8e501541171ddf171a7ceb7eeb29c96f235c701b84",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    100,
+    101
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-100.png",
+    "reports/iching/source-scans/team-08-12-page-101.png",
+    "reports/iching/source-scans/team-08-12-zoom-z01.png",
+    "reports/iching/source-scans/team-08-12-zoom-z02.png",
+    "reports/iching/source-scans/team-08-12-zoom-z03.png",
+    "reports/iching/source-scans/team-08-12-zoom-z04.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "得具吉",
+     "after": "得其吉",
+     "page": 100,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（得其吉）"
+    },
+    {
+     "before": "人皆親已",
+     "after": "人皆親己",
+     "page": 100,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（人皆親已）"
+    },
+    {
+     "before": "涉於明黨",
+     "after": "涉於朋黨",
+     "page": 101,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    },
+    {
+     "before": "無內咎也",
+     "after": "無凶咎也",
+     "page": 101,
+     "occurrences": 1,
+     "note": "疏；影像作「无凶咎也」，無/无為字形異體不計，僅改內→凶",
+     "secondEdition": "文淵閣本同影像（無凶咎也）"
+    },
+    {
+     "before": "成，已獨在後",
+     "after": "成，己獨在後",
+     "page": 101,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（成，已獨在後）"
+    }
+   ],
+   "observations": [
+    "字形異體不計：甯/寧、無/无、群/羣、眾/衆",
+    "傳統句讀圈與現代標點、〈〉/[疏]編輯標記不計"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L95-L131",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "8-1",
+   "label": "初六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "698e7f4fecb7576a872128975d2ef1e95869eb14f0c4a788c64b2b79e4521839",
+   "displaySha256": "698e7f4fecb7576a872128975d2ef1e95869eb14f0c4a788c64b2b79e4521839",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    101,
+    102
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-101.png",
+    "reports/iching/source-scans/team-08-12-page-102.png",
+    "reports/iching/source-scans/team-08-12-zoom-z01.png",
+    "reports/iching/source-scans/team-08-12-zoom-z02.png",
+    "reports/iching/source-scans/team-08-12-zoom-z03.png",
+    "reports/iching/source-scans/team-08-12-zoom-z04.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L132-L145",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "8-2",
+   "label": "六二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "758e166b3e380512d9619d721b7d25729125ef1cdb6301f5f9124ff103a34e56",
+   "displaySha256": "758e166b3e380512d9619d721b7d25729125ef1cdb6301f5f9124ff103a34e56",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    102
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-102.png",
+    "reports/iching/source-scans/team-08-12-zoom-z01.png",
+    "reports/iching/source-scans/team-08-12-zoom-z02.png",
+    "reports/iching/source-scans/team-08-12-zoom-z03.png",
+    "reports/iching/source-scans/team-08-12-zoom-z04.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "而系應",
+     "after": "而繫應",
+     "page": 102,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同影像（而繫應）"
+    },
+    {
+     "before": "得位，系應",
+     "after": "得位，係應",
+     "page": 102,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（得位，係應）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L146-L150",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "8-3",
+   "label": "六三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "68da925535624ee39f7febcad3b10bc4aabd340711caa9be30eef67ad42f602e",
+   "displaySha256": "68da925535624ee39f7febcad3b10bc4aabd340711caa9be30eef67ad42f602e",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    102
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-102.png",
+    "reports/iching/source-scans/team-08-12-zoom-z01.png",
+    "reports/iching/source-scans/team-08-12-zoom-z02.png",
+    "reports/iching/source-scans/team-08-12-zoom-z03.png",
+    "reports/iching/source-scans/team-08-12-zoom-z04.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "為五貞，近",
+     "after": "為五應，近",
+     "page": 102,
+     "occurrences": 2,
+     "note": "注與疏各一",
+     "secondEdition": "文淵閣本同影像（為五應，近）"
+    },
+    {
+     "before": "皆非巳親",
+     "after": "皆非己親",
+     "page": 102,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    }
+   ],
+   "observations": [
+    "版式：影像中「象曰比之匪人不亦傷乎」為經文大字，錄文置於〈注〉括號內（標記問題，非文字差異）"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L152-L156",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "8-4",
+   "label": "六四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "7d1ce6afd0465983ee0a5989a0c3ddc64d7cb9c830bc08315be4063590f3a985",
+   "displaySha256": "7d1ce6afd0465983ee0a5989a0c3ddc64d7cb9c830bc08315be4063590f3a985",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    102,
+    103
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-102.png",
+    "reports/iching/source-scans/team-08-12-page-103.png",
+    "reports/iching/source-scans/team-08-12-zoom-z01.png",
+    "reports/iching/source-scans/team-08-12-zoom-z02.png",
+    "reports/iching/source-scans/team-08-12-zoom-z03.png",
+    "reports/iching/source-scans/team-08-12-zoom-z04.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L157-L161",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "8-5",
+   "label": "九五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "1a09c35456748570e8a66f428710aa9993ef722d39d2a02210e666d7ac43c0a5",
+   "displaySha256": "1a09c35456748570e8a66f428710aa9993ef722d39d2a02210e666d7ac43c0a5",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    103,
+    104
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-103.png",
+    "reports/iching/source-scans/team-08-12-page-104.png",
+    "reports/iching/source-scans/team-08-12-zoom-z01.png",
+    "reports/iching/source-scans/team-08-12-zoom-z02.png",
+    "reports/iching/source-scans/team-08-12-zoom-z03.png",
+    "reports/iching/source-scans/team-08-12-zoom-z04.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "趣已則舍之",
+     "after": "趣己則舍之",
+     "page": 103,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（趣已則舍之）"
+    },
+    {
+     "before": "背已而走",
+     "after": "背己而走",
+     "page": 103,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（背已而走）"
+    },
+    {
+     "before": "不能普遍",
+     "after": "不能普偏",
+     "page": 103,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    },
+    {
+     "before": "向已者",
+     "after": "向己者",
+     "page": 103,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（向已者）"
+    },
+    {
+     "before": "背已者",
+     "after": "背己者",
+     "page": 103,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（背已者）"
+    },
+    {
+     "before": "至於「邑人不誡",
+     "after": "至于「邑人不誡",
+     "page": 103,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（至於「邑人不誡）"
+    },
+    {
+     "before": "位正中」者",
+     "after": "位在中」者",
+     "page": 104,
+     "occurrences": 1,
+     "note": "象疏「顯比之吉位在中者」",
+     "secondEdition": "文淵閣本同錄文（位正中」者）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L162-L192",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "8-6",
+   "label": "上六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "cf069fb0a2f9698dc9d955af5a244993f756d5551f137297896bff344f676b7a",
+   "displaySha256": "cf069fb0a2f9698dc9d955af5a244993f756d5551f137297896bff344f676b7a",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    104
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-104.png",
+    "reports/iching/source-scans/team-08-12-zoom-z01.png",
+    "reports/iching/source-scans/team-08-12-zoom-z02.png",
+    "reports/iching/source-scans/team-08-12-zoom-z03.png",
+    "reports/iching/source-scans/team-08-12-zoom-z04.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [
+    {
+     "page": 104,
+     "text": "注「親道已成」之「已」：影像字形近「己」，無法確定，錄文不改",
+     "secondEdition": "文淵閣本此處作：之終是後夫也親道已成無所與終",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_016.txt#L193-L198",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "9-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "a22b3f39b6c5ea1b3b8171b781e42272cf18dfca83ea5b9e9725f0f47b8af96e",
+   "displaySha256": "a22b3f39b6c5ea1b3b8171b781e42272cf18dfca83ea5b9e9725f0f47b8af96e",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    104,
+    105,
+    106
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-104.png",
+    "reports/iching/source-scans/team-08-12-page-105.png",
+    "reports/iching/source-scans/team-08-12-page-106.png",
+    "reports/iching/source-scans/team-08-12-zoom-z05.png",
+    "reports/iching/source-scans/team-08-12-zoom-z06.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z09.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "周遍",
+     "after": "周偏",
+     "page": 105,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    },
+    {
+     "before": "必雲在西郊",
+     "after": "必云在西郊",
+     "page": 105,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（必云在西郊）"
+    },
+    {
+     "before": "施末得行",
+     "after": "施未得行",
+     "page": 106,
+     "occurrences": 1,
+     "note": "象疏",
+     "secondEdition": "文淵閣本同影像（施未得行）"
+    }
+   ],
+   "observations": [
+    "字形異體不計：仿→倣（2處）"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L199-L249",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "9-1",
+   "label": "初九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "072aa8addeb83092f1e8e13d5a39df8637f10e8fb4152eed096356ff5755946f",
+   "displaySha256": "072aa8addeb83092f1e8e13d5a39df8637f10e8fb4152eed096356ff5755946f",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    106
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-106.png",
+    "reports/iching/source-scans/team-08-12-zoom-z05.png",
+    "reports/iching/source-scans/team-08-12-zoom-z06.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z09.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "為已應",
+     "after": "為己應",
+     "page": 106,
+     "occurrences": 2,
+     "note": "注與疏",
+     "secondEdition": "文淵閣本同錄文（為已應）"
+    },
+    {
+     "before": "不距已者",
+     "after": "不距己者",
+     "page": 106,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（不距已者）"
+    },
+    {
+     "before": "自用已道",
+     "after": "自用己道",
+     "page": 106,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（自用已道）"
+    },
+    {
+     "before": "於已無咎",
+     "after": "於己無咎",
+     "page": 106,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（於已無咎）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L251-L255",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "9-2",
+   "label": "九二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "0d695c07f05eebb2bf3b92db09bc84f78c70c54201b45d39d0034301cbb036a9",
+   "displaySha256": "0d695c07f05eebb2bf3b92db09bc84f78c70c54201b45d39d0034301cbb036a9",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    106
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-106.png",
+    "reports/iching/source-scans/team-08-12-zoom-z05.png",
+    "reports/iching/source-scans/team-08-12-zoom-z06.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z09.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "非固已者",
+     "after": "非固己者",
+     "page": 106,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（非固已者）"
+    },
+    {
+     "before": "於已，可自",
+     "after": "於己，可自",
+     "page": 106,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（於已，可自）"
+    },
+    {
+     "before": "亦於已不自",
+     "after": "亦於己不自",
+     "page": 106,
+     "occurrences": 1,
+     "note": "象疏",
+     "secondEdition": "文淵閣本同錄文（亦於已不自）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L256-L261",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "9-3",
+   "label": "九三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "04fe5ecba0679f3048293b1deeb8af3295468645109e63f05723d2aa7145ca66",
+   "displaySha256": "04fe5ecba0679f3048293b1deeb8af3295468645109e63f05723d2aa7145ca66",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    106
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-106.png",
+    "reports/iching/source-scans/team-08-12-zoom-z05.png",
+    "reports/iching/source-scans/team-08-12-zoom-z06.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z09.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "也。已為陽極",
+     "after": "也。己為陽極",
+     "page": 106,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（也。已為陽極）"
+    },
+    {
+     "before": "此假像以喻",
+     "after": "此假象以喻",
+     "page": 106,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（此假象以喻）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L262-L269",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "9-4",
+   "label": "六四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "bc5c14446f226399efd38a0826a72b6387230711e415204f440d5129c4b4ba65",
+   "displaySha256": "bc5c14446f226399efd38a0826a72b6387230711e415204f440d5129c4b4ba65",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    107
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-107.png",
+    "reports/iching/source-scans/team-08-12-zoom-z05.png",
+    "reports/iching/source-scans/team-08-12-zoom-z06.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z09.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "進，而已隔之",
+     "after": "進，而己隔之",
+     "page": 107,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（進，而已隔之）"
+    },
+    {
+     "before": "進，而已固之",
+     "after": "進，而己固之",
+     "page": 107,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（進，而已固之）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L270-L279",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "9-5",
+   "label": "九五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "82c6da68a2eedaea84f8c5ee0559419028ef3d6c613f8ac9a876a1adbef32068",
+   "displaySha256": "82c6da68a2eedaea84f8c5ee0559419028ef3d6c613f8ac9a876a1adbef32068",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    107
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-107.png",
+    "reports/iching/source-scans/team-08-12-zoom-z05.png",
+    "reports/iching/source-scans/team-08-12-zoom-z06.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z09.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "牽已攣",
+     "after": "牽己攣",
+     "page": 107,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（牽已攣）"
+    },
+    {
+     "before": "而來，已又",
+     "after": "而來，己又",
+     "page": 107,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（而來，已又）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L280-L287",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "9-6",
+   "label": "上九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "7a3d044b3173668e8b6148da6f87cb34f872d72c24b95b8c11fa96cc77850496",
+   "displaySha256": "7a3d044b3173668e8b6148da6f87cb34f872d72c24b95b8c11fa96cc77850496",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    107,
+    108,
+    109
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-107.png",
+    "reports/iching/source-scans/team-08-12-page-108.png",
+    "reports/iching/source-scans/team-08-12-page-109.png",
+    "reports/iching/source-scans/team-08-12-zoom-z05.png",
+    "reports/iching/source-scans/team-08-12-zoom-z06.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z09.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "能畜者也」者。已處",
+     "after": "能畜者也」又。已處",
+     "page": 108,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（能畜者也」者。已處）"
+    },
+    {
+     "before": "至於上九，道乃大行",
+     "after": "至于上九，道乃大行",
+     "page": 108,
+     "occurrences": 2,
+     "note": "注",
+     "secondEdition": "文淵閣本同影像（至于上九，道乃大行）"
+    },
+    {
+     "before": "盛在於四五，",
+     "after": "盛在于四五，",
+     "page": 108,
+     "occurrences": 1,
+     "note": "疏（p108左）；另一處「盛在於四、五」影像作「於」不改，其「至於上九」見上條",
+     "secondEdition": "文淵閣本兩種字串皆可見"
+    }
+   ],
+   "observations": [
+    "影像「進已能」「故已得其雨」「故已得其處」「幾辭也已從上」「卦系辭」與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L288-L324",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "10-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "49dbee2f305f8d2237582aab48bb3e0c88e3fcf31f534cedff80120b6b82542d",
+   "displaySha256": "49dbee2f305f8d2237582aab48bb3e0c88e3fcf31f534cedff80120b6b82542d",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    109
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-109.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z10.png",
+    "reports/iching/source-scans/team-08-12-zoom-z11.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "咥齧於人",
+     "after": "咥齧于人",
+     "page": 109,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（咥齧于人）"
+    },
+    {
+     "before": "不咥害於人",
+     "after": "不咥害于人",
+     "page": 109,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（不咥害於人）"
+    },
+    {
+     "before": "應於剛，故得吉也",
+     "after": "應於剛，无得吉也",
+     "page": 109,
+     "occurrences": 1,
+     "note": "疏；影像「无」旁有句讀圈",
+     "secondEdition": "文淵閣本同錄文（應於剛，故得吉也）"
+    },
+    {
+     "before": "德養之美",
+     "after": "德義之美",
+     "page": 109,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（德義之美）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L325-L348",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "10-1",
+   "label": "初九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "2c8fd74a88bd13bb2056f5e738993c6c94592dd43f45072028e376c810a18764",
+   "displaySha256": "2c8fd74a88bd13bb2056f5e738993c6c94592dd43f45072028e376c810a18764",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    109,
+    110
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-109.png",
+    "reports/iching/source-scans/team-08-12-page-110.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z10.png",
+    "reports/iching/source-scans/team-08-12-zoom-z11.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "獨行原也",
+     "after": "獨行願也",
+     "page": 110,
+     "occurrences": 1,
+     "note": "象（大字）",
+     "secondEdition": "文淵閣本同影像（獨行願也）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L350-L353",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "10-2",
+   "label": "九二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "671249df893d0a7d88db7670027174e42f644599a18465c20b6f17f5b57867e8",
+   "displaySha256": "671249df893d0a7d88db7670027174e42f644599a18465c20b6f17f5b57867e8",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    110
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-110.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z10.png",
+    "reports/iching/source-scans/team-08-12-zoom-z11.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [
+    {
+     "page": 110,
+     "text": "疏「謙退已能」之「已」：影像模糊，己/已難辨，錄文不改",
+     "secondEdition": "文淵閣本此處作：以陽處陰履於謙退已能謙退故履",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_016.txt#L354-L365",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "10-3",
+   "label": "六三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "c369f224da138be59ea083665318a0f526c548b35cedb744d6b93a8571d01d26",
+   "displaySha256": "c369f224da138be59ea083665318a0f526c548b35cedb744d6b93a8571d01d26",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    110,
+    111
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-110.png",
+    "reports/iching/source-scans/team-08-12-page-111.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z10.png",
+    "reports/iching/source-scans/team-08-12-zoom-z11.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "陵武於人，「為於大君」",
+     "after": "陵武於人，「為于大君」",
+     "page": 110,
+     "occurrences": 1,
+     "note": "注；疏「欲自為於大君」影像作「於」不改",
+     "secondEdition": "文淵閣本同影像（陵武於人，「為于大君」）"
+    },
+    {
+     "before": "志存於五",
+     "after": "志存于五",
+     "page": 110,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（志存於五）"
+    },
+    {
+     "before": "履虎尾，咥齧於人",
+     "after": "履虎尾，至齧於人",
+     "page": 110,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（履虎尾，咥齧於人）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L366-L381",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "10-4",
+   "label": "九四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "c583dbba3cbaf959fd8c694e7c63ae55bed5d4396c39146ce40396cf78902fd3",
+   "displaySha256": "c583dbba3cbaf959fd8c694e7c63ae55bed5d4396c39146ce40396cf78902fd3",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    111
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-111.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z10.png",
+    "reports/iching/source-scans/team-08-12-zoom-z11.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L382-L389",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "10-5",
+   "label": "九五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "5029fc57722b521576082cf479ade0a1f212d37a17c80b6b4d01205c5cf70baf",
+   "displaySha256": "5029fc57722b521576082cf479ade0a1f212d37a17c80b6b4d01205c5cf70baf",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    111
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-111.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z10.png",
+    "reports/iching/source-scans/team-08-12-zoom-z11.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L390-L395",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "10-6",
+   "label": "上九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "711dce29685d225cacb24e2d65f2325838b8b0a13ccb9ed89b7bf47f2fe22262",
+   "displaySha256": "711dce29685d225cacb24e2d65f2325838b8b0a13ccb9ed89b7bf47f2fe22262",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    111
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-111.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z10.png",
+    "reports/iching/source-scans/team-08-12-zoom-z11.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "生乎無所履",
+     "after": "生乎所履",
+     "page": 111,
+     "occurrences": 1,
+     "note": "注；影像無「無」字",
+     "secondEdition": "文淵閣本同影像（生乎所履）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L396-L402",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "11-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "700220eb1ebe300141ae841e827e6d322b478e9863bf9407d79edec520aef74b",
+   "displaySha256": "700220eb1ebe300141ae841e827e6d322b478e9863bf9407d79edec520aef74b",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    111,
+    112
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-111.png",
+    "reports/iching/source-scans/team-08-12-page-112.png",
+    "reports/iching/source-scans/team-08-12-zoom-z12.png",
+    "reports/iching/source-scans/team-08-12-zoom-z13.png",
+    "reports/iching/source-scans/team-08-12-zoom-z14.png",
+    "reports/iching/source-scans/team-08-12-zoom-z15.png",
+    "reports/iching/source-scans/team-08-12-zoom-z16.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "楊州",
+     "after": "揚州",
+     "page": 112,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（揚州）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L404-L427",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "11-1",
+   "label": "初九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "f9bb7d9f77d8767d71b475a56470157fe2ee2f049892c61505f408c6bd54b58f",
+   "displaySha256": "f9bb7d9f77d8767d71b475a56470157fe2ee2f049892c61505f408c6bd54b58f",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    112,
+    113
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-112.png",
+    "reports/iching/source-scans/team-08-12-page-113.png",
+    "reports/iching/source-scans/team-08-12-zoom-z12.png",
+    "reports/iching/source-scans/team-08-12-zoom-z13.png",
+    "reports/iching/source-scans/team-08-12-zoom-z14.png",
+    "reports/iching/source-scans/team-08-12-zoom-z15.png",
+    "reports/iching/source-scans/team-08-12-zoom-z16.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "下，應於乾，己去",
+     "after": "下，應於乾，已去",
+     "page": 113,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（下，應於乾，已去）"
+    },
+    {
+     "before": "在於外，己行",
+     "after": "在於外，已行",
+     "page": 113,
+     "occurrences": 1,
+     "note": "象疏",
+     "secondEdition": "文淵閣本同影像（在於外，已行）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L428-L436",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "11-2",
+   "label": "九二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "a8235ddb7f842302f3dfe4a6340d98b05a768c097cb37fe60a2807af60191b3f",
+   "displaySha256": "a8235ddb7f842302f3dfe4a6340d98b05a768c097cb37fe60a2807af60191b3f",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    113
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-113.png",
+    "reports/iching/source-scans/team-08-12-zoom-z12.png",
+    "reports/iching/source-scans/team-08-12-zoom-z13.png",
+    "reports/iching/source-scans/team-08-12-zoom-z14.png",
+    "reports/iching/source-scans/team-08-12-zoom-z15.png",
+    "reports/iching/source-scans/team-08-12-zoom-z16.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "得尚於中行。〈",
+     "after": "得尚于中行。〈",
+     "page": 113,
+     "occurrences": 1,
+     "note": "經（大字）",
+     "secondEdition": "文淵閣本同影像（得尚于中行。〈）"
+    },
+    {
+     "before": "可以「得尚於中行」",
+     "after": "可以「得尚于中行」",
+     "page": 113,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同影像（可以「得尚于中行」）"
+    },
+    {
+     "before": "「包荒」，「得尚於中行」",
+     "after": "「包荒」，「得尚于中行」",
+     "page": 113,
+     "occurrences": 1,
+     "note": "象（大字）；疏「得尚於中行」者影像作「於」不改",
+     "secondEdition": "文淵閣本同影像（「包荒」，「得尚于中行」）"
+    },
+    {
+     "before": "馮陵於河",
+     "after": "馮陵于河",
+     "page": 113,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（馮陵于河）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L437-L449",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "11-3",
+   "label": "九三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "8d21732ce034a14ee36f5cc831212dcc35a705f6ab466912472a8f8dacc703c5",
+   "displaySha256": "8d21732ce034a14ee36f5cc831212dcc35a705f6ab466912472a8f8dacc703c5",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    113,
+    114
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-113.png",
+    "reports/iching/source-scans/team-08-12-page-114.png",
+    "reports/iching/source-scans/team-08-12-zoom-z12.png",
+    "reports/iching/source-scans/team-08-12-zoom-z13.png",
+    "reports/iching/source-scans/team-08-12-zoom-z14.png",
+    "reports/iching/source-scans/team-08-12-zoom-z15.png",
+    "reports/iching/source-scans/team-08-12-zoom-z16.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "孚，於食",
+     "after": "孚，于食",
+     "page": 113,
+     "occurrences": 3,
+     "note": "經、注、疏",
+     "secondEdition": "文淵閣本同影像（孚，于食）"
+    },
+    {
+     "before": "至「於食有福",
+     "after": "至「于食有福",
+     "page": 113,
+     "occurrences": 2,
+     "note": "疏首及疏引注（p113–114）",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    },
+    {
+     "before": "艱貞無咎」者，已居",
+     "after": "艱貞無咎」者，己居",
+     "page": 113,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（艱貞無咎」者，已居）"
+    },
+    {
+     "before": "自今巳後",
+     "after": "自今已後",
+     "page": 114,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L450-L470",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "11-4",
+   "label": "六四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "c3499c67856a3aacdff0ff4ab27727f6cfb72abe49f5857b713064450aac940f",
+   "displaySha256": "c3499c67856a3aacdff0ff4ab27727f6cfb72abe49f5857b713064450aac940f",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    114
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-114.png",
+    "reports/iching/source-scans/team-08-12-zoom-z12.png",
+    "reports/iching/source-scans/team-08-12-zoom-z13.png",
+    "reports/iching/source-scans/team-08-12-zoom-z14.png",
+    "reports/iching/source-scans/team-08-12-zoom-z15.png",
+    "reports/iching/source-scans/team-08-12-zoom-z16.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "莫不與已同",
+     "after": "莫不與己同",
+     "page": 114,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（莫不與已同）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [
+    {
+     "page": 114,
+     "text": "疏「以從已也」之「已」：影像字形己/已難辨，錄文不改",
+     "secondEdition": "文淵閣本此處作：戒告而自孚信以從已也象曰皆失",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_016.txt#L471-L480",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "11-5",
+   "label": "六五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "f841a1cbff043360aef3ef914c213f66873afae0b74c160e1b42bcc35731af69",
+   "displaySha256": "f841a1cbff043360aef3ef914c213f66873afae0b74c160e1b42bcc35731af69",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    114,
+    115
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-114.png",
+    "reports/iching/source-scans/team-08-12-page-115.png",
+    "reports/iching/source-scans/team-08-12-zoom-z12.png",
+    "reports/iching/source-scans/team-08-12-zoom-z13.png",
+    "reports/iching/source-scans/team-08-12-zoom-z14.png",
+    "reports/iching/source-scans/team-08-12-zoom-z15.png",
+    "reports/iching/source-scans/team-08-12-zoom-z16.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "行原以祉",
+     "after": "行願以祉",
+     "page": 114,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同影像（行願以祉）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L481-L490",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "11-6",
+   "label": "上六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "29d94dd1eac8bf8ad548923078ac4f4da9b746fb078e878bef6b54a7b09125fa",
+   "displaySha256": "29d94dd1eac8bf8ad548923078ac4f4da9b746fb078e878bef6b54a7b09125fa",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    115
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-115.png",
+    "reports/iching/source-scans/team-08-12-zoom-z12.png",
+    "reports/iching/source-scans/team-08-12-zoom-z13.png",
+    "reports/iching/source-scans/team-08-12-zoom-z14.png",
+    "reports/iching/source-scans/team-08-12-zoom-z15.png",
+    "reports/iching/source-scans/team-08-12-zoom-z16.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "城復於隍",
+     "after": "城復于隍",
+     "page": 115,
+     "occurrences": 8,
+     "note": "經、注、疏、象、象疏皆作「于」；「反復於隍」影像作「於」不改",
+     "secondEdition": "文淵閣本同影像（城復于隍）"
+    },
+    {
+     "before": "否道己成",
+     "after": "否道已成",
+     "page": 115,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（否道已成）"
+    },
+    {
+     "before": "自已之邑",
+     "after": "自己之邑",
+     "page": 115,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同錄文（自已之邑）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L491-L503",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "12-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "f9e2b9cac42e7dd6a89ee78fc91cef9d769510931fa42a281ddd139f845961ea",
+   "displaySha256": "f9e2b9cac42e7dd6a89ee78fc91cef9d769510931fa42a281ddd139f845961ea",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    115,
+    116
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-115.png",
+    "reports/iching/source-scans/team-08-12-page-116.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [
+    {
+     "page": 115,
+     "text": "「彖曰」之「彖」：影像2倍放大字形近「象」，與本版第100頁比卦「彖」字形不同；可能為本版刻印/字形問題，未據文意判定，錄文不改",
+     "secondEdition": "文淵閣本此處作：耗故稱小彖曰否之匪人不利君子貞大往小來則是天地不交而萬",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_016.txt#L504-L518",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "12-1",
+   "label": "初六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "41c2ec459ad9bc5b58fcce92326d0b9af869f3b99e327feb1d8c29d26c983328",
+   "displaySha256": "41c2ec459ad9bc5b58fcce92326d0b9af869f3b99e327feb1d8c29d26c983328",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    116
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-116.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L519-L527",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "12-2",
+   "label": "六二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "f23c42e70d12f724b5146c9b947f09d92069043441244960b4126cd5f9c4ad50",
+   "displaySha256": "f23c42e70d12f724b5146c9b947f09d92069043441244960b4126cd5f9c4ad50",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    116
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-116.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L528-L534",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "12-3",
+   "label": "六三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "ddb10326651cac15a17b00f1a23ea1c3e5cbe2c245ee14e5a31610acc93ee033",
+   "displaySha256": "ddb10326651cac15a17b00f1a23ea1c3e5cbe2c245ee14e5a31610acc93ee033",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    116
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-116.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "羞辱己",
+     "after": "羞辱已",
+     "page": 116,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    }
+   ],
+   "observations": [],
+   "unresolved": [
+    {
+     "page": 116,
+     "text": "注「而位不當」之「位」：影像字形近「但」，解析度不足，錄文不改",
+     "secondEdition": "文淵閣本此處作：以承其上而位不當所以包羞也象",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_016.txt#L535-L537",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "12-4",
+   "label": "九四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "aeed49954ea3f371ad567727ffe54fb630195fca8794a773d39d95cefe063397",
+   "displaySha256": "aeed49954ea3f371ad567727ffe54fb630195fca8794a773d39d95cefe063397",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    116,
+    117
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-116.png",
+    "reports/iching/source-scans/team-08-12-page-117.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "處於窮下",
+     "after": "處于窮下",
+     "page": 117,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（處于窮下）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L539-L546",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "12-5",
+   "label": "九五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "a25d6d47c9f54128b7baf83d30ac701d1658238d1ea918726ade44ed64159303",
+   "displaySha256": "a25d6d47c9f54128b7baf83d30ac701d1658238d1ea918726ade44ed64159303",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    117
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-117.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "系",
+     "after": "繫",
+     "page": 117,
+     "occurrences": 7,
+     "note": "經「繫于苞桑」及疏中各處皆作「繫」",
+     "secondEdition": "文淵閣本同影像（繫）"
+    },
+    {
+     "before": "已居尊位",
+     "after": "己居尊位",
+     "page": 117,
+     "occurrences": 1,
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（已居尊位）"
+    }
+   ],
+   "observations": [
+    "字形異體不計：即→卽"
+   ],
+   "unresolved": [
+    {
+     "page": 117,
+     "text": "疏「必云苞桑者取會韻之義」之「者」：影像殘損，略似「吉」，傾向判讀為「者」，未列差異",
+     "secondEdition": "文淵閣本此處作：也必云苞桑者取會韻之義又桑之為",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_016.txt#L548-L559",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "12-6",
+   "label": "上九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "5d0b84de57d65b616eec860d36e2c534250d61e3025ccfb496161c812704f887",
+   "displaySha256": "5d0b84de57d65b616eec860d36e2c534250d61e3025ccfb496161c812704f887",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    117
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/team-08-12-page-117.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-08-12.json（本人初校，35段全段逐字對讀）",
+   "differences": [
+    {
+     "before": "否道巳傾",
+     "after": "否道已傾",
+     "page": 117,
+     "occurrences": 1,
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（否道已傾）"
+    },
+    {
+     "before": "否道巳終",
+     "after": "否道已終",
+     "page": 117,
+     "occurrences": 1,
+     "note": "象疏",
+     "secondEdition": "文淵閣本同影像（否道已終）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_016.txt#L560-L564",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "31-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "83d3419b3aac4211c9f82e872e87b5cd7b460b413e8f64de1118f0ad810c9ed1",
+   "displaySha256": "83d3419b3aac4211c9f82e872e87b5cd7b460b413e8f64de1118f0ad810c9ed1",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    209,
+    210
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-209.png",
+    "reports/iching/source-scans/engineer-02-page-210.png",
+    "reports/iching/source-scans/engineer-02-zoom-e01.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "系",
+     "after": "繫",
+     "page": 209,
+     "occurrences": 2,
+     "imageRegion": "p209右半葉第4行（R2）小字疏「不以咸繫離繫辭」",
+     "note": "疏，2處",
+     "secondEdition": "文淵閣本同影像（繫）"
+    },
+    {
+     "before": "初辟",
+     "after": "初闢",
+     "page": 209,
+     "occurrences": 1,
+     "imageRegion": "p209左半葉第2行（L1）小字疏",
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（初闢）"
+    },
+    {
+     "before": "禦輪",
+     "after": "御輪",
+     "page": 210,
+     "occurrences": 1,
+     "imageRegion": "p210右半葉第1行（R2）左小行；e01",
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（御輪）"
+    },
+    {
+     "before": "皆男先下",
+     "after": "皆是男先下",
+     "page": 210,
+     "occurrences": 1,
+     "imageRegion": "p210右半葉第1行（R2）左小行；e01",
+     "note": "疏；影像「皆」下有「是」",
+     "secondEdition": "文淵閣本同影像（皆是男先下）"
+    }
+   ],
+   "observations": [
+    "疏「不隨動欲以上行說」影像作「上」，與錄文同（文淵閣本作「止」，兩讀保留）",
+    "疏「既不專天道」「已下三十四卦」等與錄文同；卽/即異體不計"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L12-L47",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "31-1",
+   "label": "初六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "eb8d3bcacdb37a26950ffe100baa4aa354ff6c55715db824606c44e568d11aca",
+   "displaySha256": "eb8d3bcacdb37a26950ffe100baa4aa354ff6c55715db824606c44e568d11aca",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    210
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-210.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L48-L55",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "31-2",
+   "label": "六二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "29966d7cdabf1bdbbd66fa4eae97261d6640c6ed88127b8edb3a0d612d5e6a56",
+   "displaySha256": "29966d7cdabf1bdbbd66fa4eae97261d6640c6ed88127b8edb3a0d612d5e6a56",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    210,
+    211
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-210.png",
+    "reports/iching/source-scans/engineer-02-page-211.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L56-L65",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "31-3",
+   "label": "九三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "6229eee9e82f712b0ee9f15e633a4928a4664f36de98d4f532dc98bc025778ce",
+   "displaySha256": "6229eee9e82f712b0ee9f15e633a4928a4664f36de98d4f532dc98bc025778ce",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    211
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-211.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L66-L74",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "31-4",
+   "label": "九四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "221b5d3051dd7600522feb7f780873252829670b1815e9f0381087658164d85f",
+   "displaySha256": "221b5d3051dd7600522feb7f780873252829670b1815e9f0381087658164d85f",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    211
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-211.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L75-L89",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "31-5",
+   "label": "九五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "073befe1fd9e8715af2ce00d5659d58bd1c6137f38c5c4c6da218c6645b067d1",
+   "displaySha256": "073befe1fd9e8715af2ce00d5659d58bd1c6137f38c5c4c6da218c6645b067d1",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    211,
+    212
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-211.png",
+    "reports/iching/source-scans/engineer-02-page-212.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L90-L98",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "31-6",
+   "label": "上六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "9648e9703c26116e82655d9961e20174fef990585c2b6809b6618ace0b3483b3",
+   "displaySha256": "9648e9703c26116e82655d9961e20174fef990585c2b6809b6618ace0b3483b3",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    212
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-212.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L99-L107",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "36-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "3812acda226826000cf0bf337bb5167f48eadb918c2d81324598465869538606",
+   "displaySha256": "3812acda226826000cf0bf337bb5167f48eadb918c2d81324598465869538606",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    223,
+    224
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-223.png",
+    "reports/iching/source-scans/engineer-02-page-224.png",
+    "reports/iching/source-scans/engineer-02-zoom-e02.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "不為而邪幹",
+     "after": "不為邪干",
+     "page": 224,
+     "occurrences": 1,
+     "imageRegion": "p224右半葉第3行左小行行末至R2行首；e02左",
+     "note": "疏；影像無「而」，末字作「干」（字形近千，見unresolved）",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    },
+    {
+     "before": "奸詐",
+     "after": "姦詐",
+     "page": 224,
+     "occurrences": 1,
+     "imageRegion": "p224右半葉第5行（R2）左小行",
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（姦詐）"
+    }
+   ],
+   "observations": [
+    "「彖曰明入地中明夷」影像為「彖」字形"
+   ],
+   "unresolved": [
+    {
+     "page": 224,
+     "region": "p224 R1第3行左小行行末／R2行首；e02左",
+     "text": "疏「不為邪□惟箕子」：末字影像作「干」或「千」，非「幹」；不能確定干/千",
+     "secondEdition": "文淵閣本此處作：而能自正其志不為邪諂惟箕子能用之故云箕子以之象",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_022.txt#L417-L437",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "36-1",
+   "label": "初九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "2068c26aba15cd18840fc6a44d4a12e1d44c697c1c767b26124bfe7e1bf707e9",
+   "displaySha256": "2068c26aba15cd18840fc6a44d4a12e1d44c697c1c767b26124bfe7e1bf707e9",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    224
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-224.png",
+    "reports/iching/source-scans/engineer-02-zoom-e02.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "明夷於飛",
+     "after": "明夷于飛",
+     "page": 224,
+     "occurrences": 5,
+     "imageRegion": "p224經文大字（R2第6行）、注（L2第2行）、疏首（L1第3行）、疏（L2第3、4行）",
+     "note": "經、注、疏共5處皆作「于」",
+     "secondEdition": "文淵閣本同影像（明夷于飛）"
+    },
+    {
+     "before": "饑不遑食，故曰「三日不食」也",
+     "after": "飢不遑食，故曰「三日不食」也",
+     "page": 224,
+     "occurrences": 1,
+     "imageRegion": "p224左半葉第2行（L2）左小行；e02中",
+     "note": "注；疏「饑不遑食」影像仍作「饑」不改",
+     "secondEdition": "文淵閣本同錄文（饑不遑食，故曰「三日不食」也）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L438-L451",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "36-2",
+   "label": "六二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "aad2b15cb642baa564404decd79700d5eccda1f2ab562b6b44d6a71ffee36f24",
+   "displaySha256": "aad2b15cb642baa564404decd79700d5eccda1f2ab562b6b44d6a71ffee36f24",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    224,
+    225
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-224.png",
+    "reports/iching/source-scans/engineer-02-page-225.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L452-L462",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "36-3",
+   "label": "九三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "0bbaec9d1b9865eebc51a659596023e6b0ecf7f3c4954b66510f72396dac8df9",
+   "displaySha256": "0bbaec9d1b9865eebc51a659596023e6b0ecf7f3c4954b66510f72396dac8df9",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    225
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-225.png",
+    "reports/iching/source-scans/engineer-02-zoom-e03.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "固巳久",
+     "after": "固已久",
+     "page": 225,
+     "occurrences": 1,
+     "imageRegion": "p225右半葉第5行（R1）左小行；e03a",
+     "note": "注",
+     "secondEdition": "文淵閣本同錄文（固巳久）"
+    },
+    {
+     "before": "乃大得也",
+     "after": "乃得大也",
+     "page": 225,
+     "occurrences": 1,
+     "imageRegion": "p225左半葉第2行大字（L1）；e03b",
+     "note": "象（大字）",
+     "secondEdition": "文淵閣本同錄文（乃大得也）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L463-L472",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "36-4",
+   "label": "六四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "701eff541007b612836ea0a178f29d12ab3520865b49796dbdf255e6efb8f9f9",
+   "displaySha256": "701eff541007b612836ea0a178f29d12ab3520865b49796dbdf255e6efb8f9f9",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    225
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-225.png",
+    "reports/iching/source-scans/engineer-02-zoom-e03.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "於出門庭",
+     "after": "于出門庭",
+     "page": 225,
+     "occurrences": 3,
+     "imageRegion": "p225經文大字（L1第3行）、疏（L2第4行、L1第5行）；e03d",
+     "note": "經、疏共3處皆作「于」",
+     "secondEdition": "文淵閣本同影像（于出門庭）"
+    },
+    {
+     "before": "門庭而巳",
+     "after": "門庭而已",
+     "page": 225,
+     "occurrences": 2,
+     "imageRegion": "p225注（L2第3行左小行，e03c）、疏（L1第5行左小行，e03d）",
+     "note": "注、疏各1處",
+     "secondEdition": "文淵閣本同錄文（門庭而巳）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L473-L479",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "36-5",
+   "label": "六五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "c9a4ae6289e460de3c4c5b0943c07396bd9b1306eb826ed3370e3511d1c2ccee",
+   "displaySha256": "c9a4ae6289e460de3c4c5b0943c07396bd9b1306eb826ed3370e3511d1c2ccee",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    225,
+    226
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-225.png",
+    "reports/iching/source-scans/engineer-02-page-226.png",
+    "reports/iching/source-scans/engineer-02-zoom-e04.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "憂危，故「利貞」也",
+     "after": "憂危故利貞",
+     "page": 225,
+     "occurrences": 1,
+     "imageRegion": "p225左半葉第7行（L2）左小行行末；e04b",
+     "note": "注；影像左行止於「利貞」，226頁首行即象曰，無「也」",
+     "secondEdition": "文淵閣本同錄文（憂危，故「利貞」也）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L480-L486",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "36-6",
+   "label": "上六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "d8d4f5e2ce6c65b10ec8e41e72cba648cbc8f5a57b591e8337539eeaf5d70b1c",
+   "displaySha256": "d8d4f5e2ce6c65b10ec8e41e72cba648cbc8f5a57b591e8337539eeaf5d70b1c",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    226
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-226.png",
+    "reports/iching/source-scans/engineer-02-zoom-e04.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "初登於天",
+     "after": "初登于天",
+     "page": 226,
+     "occurrences": 2,
+     "imageRegion": "p226經文大字（R1第3行）、象大字（R2第4行）",
+     "note": "經、象各1處",
+     "secondEdition": "文淵閣本同影像（初登于天）"
+    },
+    {
+     "before": "後入於地",
+     "after": "後入于地",
+     "page": 226,
+     "occurrences": 2,
+     "imageRegion": "p226經文大字（R1第3行）、象大字（R1第5行）",
+     "note": "經、象各1處",
+     "secondEdition": "文淵閣本同影像（後入于地）"
+    },
+    {
+     "before": "至於晦，遂入於地",
+     "after": "至於晦，遂入于地",
+     "page": 226,
+     "occurrences": 1,
+     "imageRegion": "p226右半葉第3行（R2）左小行",
+     "note": "注；疏「遂入於地」影像作「於」不改",
+     "secondEdition": "文淵閣本同影像（至於晦，遂入于地）"
+    },
+    {
+     "before": "由乎無不明",
+     "after": "由乎不明",
+     "page": 226,
+     "occurrences": 1,
+     "imageRegion": "p226右半葉第4行（R1）左小行；e04a",
+     "note": "疏；影像無「無」",
+     "secondEdition": "文淵閣本同影像（由乎不明）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_022.txt#L487-L491",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "44-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "7cca0acac76e06005ad8e2b2edb724b0d2ed803b8fc4fbce225a1086104155bf",
+   "displaySha256": "7cca0acac76e06005ad8e2b2edb724b0d2ed803b8fc4fbce225a1086104155bf",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    265,
+    266
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-265.png",
+    "reports/iching/source-scans/engineer-02-page-266.png",
+    "reports/iching/source-scans/worker40-44-page-265.png",
+    "reports/iching/source-scans/worker40-44-page-266.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-40-44.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "265頁經注疏完整對讀；「正乃功成也」與錄文同",
+    "經、注、疏全段逐字對讀，影像與錄文一致",
+    "原回件觀察：265頁放大王注實為正乃功成也，撤回初校疑改貞字；不按義理修改印本。已下廣明遇義保留。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L12-L35",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "44-1",
+   "label": "初六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "bf1eface833f17a3a7996e542d4c55e263f7d05a11ea9c7fa5831f124fe3e512",
+   "displaySha256": "bf1eface833f17a3a7996e542d4c55e263f7d05a11ea9c7fa5831f124fe3e512",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    266,
+    267
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-266.png",
+    "reports/iching/source-scans/engineer-02-page-267.png",
+    "reports/iching/source-scans/engineer-02-zoom-e12.png",
+    "reports/iching/source-scans/worker40-44-page-266.png",
+    "reports/iching/source-scans/worker40-44-page-267.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-40-44.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "系",
+     "after": "繫",
+     "page": 266,
+     "occurrences": 10,
+     "imageRegion": "p266–267 經文大字、注、疏、象大字、象疏",
+     "note": "全段皆作「繫」",
+     "secondEdition": "文淵閣本同影像（繫）"
+    },
+    {
+     "before": "尼者",
+     "after": "柅者",
+     "page": 266,
+     "occurrences": 1,
+     "imageRegion": "p266 左半葉第2行（L2）右小行",
+     "note": "注；同原回件",
+     "secondEdition": "文淵閣本同影像（柅者）"
+    },
+    {
+     "before": "貞吉」也。若不牽於一",
+     "after": "貞吉」也。若不牽于一",
+     "page": 266,
+     "occurrences": 1,
+     "imageRegion": "p266 左半葉第3行（L2）左小行行末",
+     "note": "注；本次新增（疏「若不牽於一」仍作「於」）",
+     "secondEdition": "文淵閣本同影像（貞吉」也。若不牽于一）"
+    },
+    {
+     "before": "制動之主」。柅之為物",
+     "after": "制動之主者柅之為物",
+     "page": 267,
+     "occurrences": 1,
+     "imageRegion": "p267 右半葉第1行左小行；e12",
+     "note": "疏；影像「主」下有「者」；本次新增",
+     "secondEdition": "文淵閣本同影像（制動之主者柅之為物）"
+    }
+   ],
+   "observations": [
+    "原回件觀察：柅字印本木旁清楚。王注、疏、馬說車下止輪、象疏已跨266–267頁讀完。"
+   ],
+   "unresolved": [
+    {
+     "page": 267,
+     "region": "p267 右半葉第1行（R2）右小行行末；e12右欄",
+     "text": "注標「○注柅者制動之主」下行末另有一「者」字，歸屬（注標或疏）待主責看影像確定",
+     "secondEdition": "文淵閣本此處作：躅注金者堅剛之物柅者制動之主謂九四也初六處遇之始",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_026.txt#L36-L55",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "44-2",
+   "label": "九二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "1f4c15ab1240a4e544acf8549de5952998cbe648c10c49fbde00dfc3351c7781",
+   "displaySha256": "1f4c15ab1240a4e544acf8549de5952998cbe648c10c49fbde00dfc3351c7781",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    267
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-267.png",
+    "reports/iching/source-scans/engineer-02-zoom-e13.png",
+    "reports/iching/source-scans/worker40-44-page-267.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-40-44.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "應已之廚",
+     "after": "應己之廚",
+     "page": 267,
+     "occurrences": 1,
+     "imageRegion": "p267 右半葉第4行（R1）右小行；e13",
+     "note": "注；同原回件",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    },
+    {
+     "before": "以為已惠",
+     "after": "以為己惠",
+     "page": 267,
+     "occurrences": 1,
+     "imageRegion": "p267 右半葉第4行（R1）左小行",
+     "note": "注；同原回件",
+     "secondEdition": "文淵閣本同錄文（以為已惠）"
+    },
+    {
+     "before": "為已之廚",
+     "after": "為己之廚",
+     "page": 267,
+     "occurrences": 1,
+     "imageRegion": "p267 右半葉第5行（R1）左小行",
+     "note": "疏；同原回件",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    },
+    {
+     "before": "故舍九四",
+     "after": "故捨九四",
+     "page": 267,
+     "occurrences": 1,
+     "imageRegion": "p267 右半葉第5行（R1）右小行",
+     "note": "疏；本次新增",
+     "secondEdition": "文淵閣本同影像（故捨九四）"
+    }
+   ],
+   "observations": [
+    "原回件觀察：經包/疏庖及注廚各自保留，不全篇統一。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L56-L64",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "44-3",
+   "label": "九三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "f684dd14a27742bb3d9334f2ee96b3a6a5ba275e37e55899b90db779cd1d49f4",
+   "displaySha256": "f684dd14a27742bb3d9334f2ee96b3a6a5ba275e37e55899b90db779cd1d49f4",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    267
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-267.png",
+    "reports/iching/source-scans/worker40-44-page-267.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-40-44.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "不為已乘",
+     "after": "不為己乘",
+     "page": 267,
+     "occurrences": 1,
+     "imageRegion": "p267 右半葉第8行（R2）右小行",
+     "note": "注；同原回件",
+     "secondEdition": "文淵閣本同錄文（不為已乘）"
+    },
+    {
+     "before": "災非已招",
+     "after": "災非己招",
+     "page": 267,
+     "occurrences": 2,
+     "imageRegion": "p267 左半葉第1行（L1，注）、第2行（L2，疏）",
+     "note": "注、疏各1處；同原回件",
+     "secondEdition": "文淵閣本同錄文（災非已招）"
+    }
+   ],
+   "observations": [
+    "原回件觀察：災非已招出現兩次，兩次影像皆己。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L65-L73",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "44-4",
+   "label": "九四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "6718c7eacfea38ee650d4ad5c8e00aabc94203b7c69967c94aee885c2b018131",
+   "displaySha256": "6718c7eacfea38ee650d4ad5c8e00aabc94203b7c69967c94aee885c2b018131",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    267
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-267.png",
+    "reports/iching/source-scans/worker40-44-page-267.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-40-44.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致",
+    "原回件觀察：經文、王注、疏、大象/小象疏按所列頁面完整對讀；不含同頁下一卦。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L74-L77",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "44-5",
+   "label": "九五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "fd468fef8a5f89d76d9b4ce0509beccb08158b928787593c0542b9635a6ee966",
+   "displaySha256": "fd468fef8a5f89d76d9b4ce0509beccb08158b928787593c0542b9635a6ee966",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    267,
+    268
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-267.png",
+    "reports/iching/source-scans/engineer-02-page-268.png",
+    "reports/iching/source-scans/worker40-44-page-267.png",
+    "reports/iching/source-scans/worker40-44-page-268.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-40-44.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "系而不食",
+     "after": "繫而不食",
+     "page": 267,
+     "occurrences": 2,
+     "imageRegion": "p267 左半葉第6行（L2，注）；p268 右半葉第2行（R1，疏）",
+     "note": "注、疏各1處；本次新增",
+     "secondEdition": "文淵閣本同影像（繫而不食）"
+    },
+    {
+     "before": "志不捨命",
+     "after": "志不舍命",
+     "page": 268,
+     "occurrences": 4,
+     "imageRegion": "p268 右半葉第1行（R1，注）、象大字（R2第5行）、疏（R1/R2第6行左小行）",
+     "note": "注、象、疏共4處皆作「舍」；本次新增",
+     "secondEdition": "文淵閣本同影像（志不舍命）"
+    }
+   ],
+   "observations": [
+    "原回件觀察：268頁放大薛虞記、杞性柔刃均按原印保留，不據現代引文改成其他字。包瓜、匏瓜各處保留原字。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L78-L92",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "44-6",
+   "label": "上九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "5ce74fdddf14a64801888e4931585dfab659e3198771458c277abf83478e8f49",
+   "displaySha256": "5ce74fdddf14a64801888e4931585dfab659e3198771458c277abf83478e8f49",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    268
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-268.png",
+    "reports/iching/source-scans/worker40-44-page-268.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-40-44.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致",
+    "原回件觀察：268頁遇角而已、獨恨而已、遇角而已多處已字已放大確認。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L93-L99",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "50-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "51926cc9d35d204b32026e7c911d504e0ecfe8aaa504398214d931ae773c2da6",
+   "displaySha256": "51926cc9d35d204b32026e7c911d504e0ecfe8aaa504398214d931ae773c2da6",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    284,
+    285
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-284.png",
+    "reports/iching/source-scans/engineer-02-page-285.png",
+    "reports/iching/source-scans/engineer-02-zoom-e14.png",
+    "reports/iching/source-scans/engineer-02-zoom-e15.png",
+    "reports/iching/source-scans/engineer-02-zoom-e16.png",
+    "reports/iching/source-scans/engineer-02-zoom-e19.png",
+    "reports/iching/source-scans/worker50-53-page-284.png",
+    "reports/iching/source-scans/worker50-53-page-285.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-50-53.json（原狀態 IMAGE_READ_REQUIRES_RESOLUTION）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "則巳不為",
+     "after": "則已不為",
+     "page": 284,
+     "occurrences": 1,
+     "imageRegion": "p284 左半葉第6行（L2）右小行",
+     "note": "注；影像上方不封口，非「巳」；本次新增",
+     "secondEdition": "文淵閣本同影像（則已不為）"
+    },
+    {
+     "before": "助於巳",
+     "after": "助於己",
+     "page": 284,
+     "occurrences": 1,
+     "imageRegion": "p284 左半葉第7行（L1）左小行",
+     "note": "疏；本次新增",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    }
+   ],
+   "observations": [
+    "「特性而已」影像作忄旁「性」（e19），與錄文及原回件同",
+    "彖曰／故彖曰之彖字形近「象」，同12-0現象，記錄不改",
+    "原回件觀察：特性而已、輕而難犯均為此影印本原有字樣，不擅改牲、堅。"
+   ],
+   "unresolved": [
+    {
+     "page": 285,
+     "region": "p285 右半葉第1行（R2）左小行",
+     "text": "原回件疑「體巳獲通」：本人讀影像作上方不封口之「已」形；仍依原回件留待主責覆核",
+     "secondEdition": "文淵閣本此處作：元吉亨以柔進上行體已獲通得中應剛所通者大故能",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    },
+    {
+     "page": 284,
+     "region": "p284 左半葉第5行（L1）左小行第11–14字；e14、e15、e19",
+     "text": "錄文「故舉其重大則輕小可知」，影像該處清楚作「故。質其。牲大」（「質」「牲」兩字，旁有句讀圈）；原回件未提及；不依文意改字，待主責看影像裁定",
+     "secondEdition": "文淵閣本此處作：則天神為大賔客則聖賢為重故舉其重大則輕小可知享",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_026.txt#L558-L591",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "50-1",
+   "label": "初六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "6a1a5653b2046e9cf1fe4a2698a4470d87972cb7ea54b27424c4154c5a158e25",
+   "displaySha256": "6a1a5653b2046e9cf1fe4a2698a4470d87972cb7ea54b27424c4154c5a158e25",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    285
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-285.png",
+    "reports/iching/source-scans/worker50-53-page-285.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-50-53.json（原狀態 IMAGE_READ_MATCH）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致",
+    "原回件觀察：顛趾、施顛以出穢、得妾以為子、倒以寫否與影像相合；整段讀至亦從子貴也。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L593-L606",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "50-2",
+   "label": "九二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "c99b6a6405e0f967961ad2ed25aeeb88d75ba03dbfbc304b94753cbe4aa2d790",
+   "displaySha256": "c99b6a6405e0f967961ad2ed25aeeb88d75ba03dbfbc304b94753cbe4aa2d790",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    285,
+    286
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-285.png",
+    "reports/iching/source-scans/engineer-02-page-286.png",
+    "reports/iching/source-scans/engineer-02-zoom-e18.png",
+    "reports/iching/source-scans/worker50-53-page-285.png",
+    "reports/iching/source-scans/worker50-53-page-286.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-50-53.json（原狀態 IMAGE_READ_CORRECTIONS_PROPOSED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "才任巳極",
+     "after": "才任已極",
+     "page": 286,
+     "occurrences": 1,
+     "imageRegion": "p286 右半葉第1行（R1）左小行行末；e18",
+     "note": "注；影像上方不封口，非「巳」；本次新增",
+     "secondEdition": "文淵閣本同影像（才任已極）"
+    },
+    {
+     "before": "自此巳往",
+     "after": "自此已往",
+     "page": 286,
+     "occurrences": 1,
+     "imageRegion": "p286 右半葉第1行（R2）左小行；e18",
+     "note": "疏；本次新增",
+     "secondEdition": "文淵閣本同影像（自此已往）"
+    }
+   ],
+   "observations": [
+    "原回件觀察：仇謂五、六五我之仇匹、乘剛之疾及終無尤均有原頁。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L607-L617",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "50-3",
+   "label": "九三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "9c3a5312b2e43916bcdf34b2aff22482fdb603bc757a84ae7696597019cf067c",
+   "displaySha256": "9c3a5312b2e43916bcdf34b2aff22482fdb603bc757a84ae7696597019cf067c",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    286
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-286.png",
+    "reports/iching/source-scans/engineer-02-zoom-e18.png",
+    "reports/iching/source-scans/worker50-53-page-286.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-50-53.json（原狀態 IMAGE_READ_REQUIRES_RESOLUTION）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "疏「雖體陽爻」影像作「體」，與錄文同",
+    "經、注、疏全段逐字對讀，影像與錄文一致",
+    "原回件觀察：非有體實不受為原印本所見，不自行改非為徒或非有為非惟。"
+   ],
+   "unresolved": [
+    {
+     "page": 286,
+     "region": "p286 右半葉第5行（R1）左小行；e18",
+     "text": "原回件疑王注「雖體陽爻」：本人放大影像清楚作「雖。陰陽爻」（阝旁）；疏中「雖體陽爻」影像作「體」；兩處不同，不統一，待主責",
+     "secondEdition": "文淵閣本此處作：陽交和不偏亢者也雖體陽爻而統屬陰卦若不全任剛",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_026.txt#L618-L631",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "50-4",
+   "label": "九四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "af3231279a56ae68f64060a4c91945aaa1f9c93a0c8386e0c5c50c02b7497349",
+   "displaySha256": "af3231279a56ae68f64060a4c91945aaa1f9c93a0c8386e0c5c50c02b7497349",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    286,
+    287
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-286.png",
+    "reports/iching/source-scans/engineer-02-page-287.png",
+    "reports/iching/source-scans/engineer-02-zoom-e17.png",
+    "reports/iching/source-scans/engineer-02-zoom-e18.png",
+    "reports/iching/source-scans/worker50-53-page-286.png",
+    "reports/iching/source-scans/worker50-53-page-287.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-50-53.json（原狀態 IMAGE_READ_REQUIRES_RESOLUTION）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "非巳所堪",
+     "after": "非己所堪",
+     "page": 286,
+     "occurrences": 1,
+     "imageRegion": "p286 左半葉第3行（L2）左小行；e17",
+     "note": "注；本次新增（疏「非己所堪」錄文已作己）",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    }
+   ],
+   "observations": [
+    "原回件觀察：渥、沾濡、體則渥霑、信如何及末段俱在影像。"
+   ],
+   "unresolved": [
+    {
+     "page": 286,
+     "region": "p286 左半葉第4行（L2）右小行行首；e18",
+     "text": "原回件疑「則巳絜矣」：本人放大影像作上方不封口之形（左豎約自中橫起），非「巳」；已／己形難斷，待主責",
+     "secondEdition": "文淵閣本此處作：折足也初已出否至四所盛則已潔矣故曰覆公餗也渥",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_026.txt#L632-L644",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "50-5",
+   "label": "六五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "51879607326c7d73fe936e5f088c3578d0f009bbc80ead824633db410ee9f551",
+   "displaySha256": "51879607326c7d73fe936e5f088c3578d0f009bbc80ead824633db410ee9f551",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    287
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-287.png",
+    "reports/iching/source-scans/worker50-53-page-287.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-50-53.json（原狀態 IMAGE_READ_MATCH）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致",
+    "原回件觀察：黃耳中位、金鉉納剛、以中為實所受不妄；全段與影像相合。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L645-L651",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "50-6",
+   "label": "上九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "34d6bea4a1248279d34e5b0d7d7f34a3eade2358fca024feba54ead980fc7932",
+   "displaySha256": "34d6bea4a1248279d34e5b0d7d7f34a3eade2358fca024feba54ead980fc7932",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    287
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-287.png",
+    "reports/iching/source-scans/worker50-53-page-287.png"
+   ],
+   "priorRecord": "reports/iching/collation-worker-50-53.json（原狀態 IMAGE_READ_MATCH）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致",
+    "原回件觀察：高不誡亢、則應所不舉是原印本所見，雖語義不尋常仍保留；疏另作即靡所不舉，不混同。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_026.txt#L652-L659",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "54-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "5f988ba343d4c435a593ab11ea7676d1c7207cf916597890fb9322b531d0c799",
+   "displaySha256": "5f988ba343d4c435a593ab11ea7676d1c7207cf916597890fb9322b531d0c799",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    297,
+    298
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-297.png",
+    "reports/iching/source-scans/engineer-02-page-298.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "侄",
+     "after": "姪",
+     "page": 297,
+     "occurrences": 3,
+     "imageRegion": "p297左半葉第2行（L1、L2）及第5行（L2）小字疏",
+     "note": "疏3處皆作「姪」",
+     "secondEdition": "文淵閣本同影像（姪）"
+    },
+    {
+     "before": "並後凶咎",
+     "after": "並后凶咎",
+     "page": 297,
+     "occurrences": 1,
+     "imageRegion": "p297左半葉第3行（L1）左小行",
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（並后凶咎）"
+    },
+    {
+     "before": "系",
+     "after": "係",
+     "page": 298,
+     "occurrences": 5,
+     "imageRegion": "p298右半葉第1–3行小字注、疏",
+     "note": "注1處、疏4處皆作「係」",
+     "secondEdition": "文淵閣本同影像（係）"
+    },
+    {
+     "before": "履於，皆不當位",
+     "after": "履於不正說動以進妖邪之道也〉[疏]正義曰此因二三四五皆不當位",
+     "page": 298,
+     "occurrences": 1,
+     "imageRegion": "p298右半葉第3行（R1行末、R2）",
+     "note": "結構差異：影像注為「履於不正說動以進妖邪之道也」，其下另起疏「正義曰此因二三四五皆不當位釋征凶之義位既不當明非正嫡因說動而更求進妖邪之道也所戒其征凶也」；錄文缺注後半及疏首，注疏界線因而錯置",
+     "secondEdition": "文淵閣本此處作：動望之憂故係娣而行合禮說以動也征凶位不當也者此因二三四五皆不當位釋征凶之義位既不當明非正嫡因說動而更"
+    }
+   ],
+   "observations": [
+    "注「少陰而乘長陽」影像作「乘」（文淵閣本作「承」，兩讀保留）",
+    "疏「從其姑娣」影像作「娣」（文淵閣本作「姊」，兩讀保留）"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_028.txt#L283-L319",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "54-1",
+   "label": "初九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "583cbb65ec4b25200861eaecb1594d58b045ea06b85f6f08f641e73523aef51d",
+   "displaySha256": "583cbb65ec4b25200861eaecb1594d58b045ea06b85f6f08f641e73523aef51d",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    298,
+    299
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-298.png",
+    "reports/iching/source-scans/engineer-02-page-299.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_028.txt#L320-L332",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "54-3",
+   "label": "六三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "cf687a228cc580e832f4e1ecc748896be9fd4e19599b92237d3d3f44e15d8a54",
+   "displaySha256": "cf687a228cc580e832f4e1ecc748896be9fd4e19599b92237d3d3f44e15d8a54",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    299
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-299.png",
+    "reports/iching/source-scans/engineer-02-zoom-e05.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "為末值",
+     "after": "為未值",
+     "page": 299,
+     "occurrences": 1,
+     "imageRegion": "p299左半葉第2行（L2）右小行；e05",
+     "note": "疏",
+     "secondEdition": "文淵閣本同影像（為未值）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_028.txt#L341-L346",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "60-2",
+   "label": "九二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "c7e05da055b0fbb4a0942f49debd2beaa932f84939822710c0ca283dd50070d8",
+   "displaySha256": "c7e05da055b0fbb4a0942f49debd2beaa932f84939822710c0ca283dd50070d8",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    335
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-335.png",
+    "reports/iching/source-scans/engineer-02-zoom-e06.png"
+   ],
+   "priorRecord": "無；本次據底本初校",
+   "differences": [
+    {
+     "before": "初巳制法",
+     "after": "初已制法",
+     "page": 335,
+     "occurrences": 1,
+     "imageRegion": "p335右半葉第4行（R2）右小行行末；e06右",
+     "note": "疏；核定簿unresolved原列此字待第二影像，本影像左豎僅及半高、上方留口，判讀為「已」",
+     "secondEdition": "文淵閣本同錄文（初巳制法）"
+    }
+   ],
+   "observations": [
+    "注「初已造之至二宜宣其制」與錄文同（e06左）"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_030.txt#L177-L182",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "24-4",
+   "label": "六四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "49f34018a45d523932e116377bd940365aea5ec5653fa9b2c26bca100410f473",
+   "displaySha256": "a2769b2be17c3f3792997af0e4695cd64354478abfb29834af8ca6151527bfd1",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    170
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-170.png",
+    "reports/iching/source-scans/team-23-24-page-170.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-23-24.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "巳獨應初",
+     "after": "己獨應初",
+     "page": 170,
+     "occurrences": 1,
+     "imageRegion": "p170 小字注（原回件位置）；本人重讀",
+     "note": "注；同原回件",
+     "secondEdition": "文淵閣本此處兩讀皆未逐字命中（可能另有異文或音義插入），需人工對看"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L163-L166",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "24-5",
+   "label": "六五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "ab797e6a33857f26e91ade890830dd51cf6f39191526ea4bab063fd108222e4a",
+   "displaySha256": "ab797e6a33857f26e91ade890830dd51cf6f39191526ea4bab063fd108222e4a",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    170
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-170.png",
+    "reports/iching/source-scans/team-23-24-page-170.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-23-24.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L167-L172",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "24-6",
+   "label": "上六",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "2d19cd8974b8b02b9245f0ea2738be44f2462f4fc6b0bad04bf65a29e5ab580e",
+   "displaySha256": "2d19cd8974b8b02b9245f0ea2738be44f2462f4fc6b0bad04bf65a29e5ab580e",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    170,
+    171
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-170.png",
+    "reports/iching/source-scans/engineer-02-page-171.png",
+    "reports/iching/source-scans/engineer-02-zoom-e07.png",
+    "reports/iching/source-scans/team-23-24-page-170.png",
+    "reports/iching/source-scans/team-23-24-page-171.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-23-24.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "至於十年",
+     "after": "至于十年",
+     "page": 170,
+     "occurrences": 2,
+     "imageRegion": "p170 左半葉第5行經文大字（L2）、第8行小字疏（L2）；e07",
+     "note": "經、疏各1處；原回件記無差異，本次新增",
+     "secondEdition": "文淵閣本同影像（至于十年）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L173-L183",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "25-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "ebfdbcefa06c5933da1998bc24451eaa7c9789ebfeca006d2878236cec41ec07",
+   "displaySha256": "ebfdbcefa06c5933da1998bc24451eaa7c9789ebfeca006d2878236cec41ec07",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    171,
+    172
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-171.png",
+    "reports/iching/source-scans/engineer-02-page-172.png",
+    "reports/iching/source-scans/team-25-27-page-171.png",
+    "reports/iching/source-scans/team-25-27-page-172.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L184-L222",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "25-1",
+   "label": "初九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "e7aba9fb4ba159d992c4b4e541d438a3c4f44bbd20b5f1bd5762f7fca8990185",
+   "displaySha256": "e7aba9fb4ba159d992c4b4e541d438a3c4f44bbd20b5f1bd5762f7fca8990185",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    172
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-172.png",
+    "reports/iching/source-scans/team-25-27-page-172.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L224-L226",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "25-2",
+   "label": "六二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "6b8b233e44f05f94a2052af63137fb45cc098a5a18e8ae504cad300b0a5d09f1",
+   "displaySha256": "6b8b233e44f05f94a2052af63137fb45cc098a5a18e8ae504cad300b0a5d09f1",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    172
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-172.png",
+    "reports/iching/source-scans/team-25-27-page-172.png",
+    "reports/iching/source-scans/team-25-27-detail-geng-p172.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "獲",
+     "after": "穫",
+     "page": 172,
+     "occurrences": 9,
+     "imageRegion": "p172 經文大字、注、疏",
+     "note": "共9處皆作「穫」；同原回件",
+     "secondEdition": "文淵閣本同影像（穫）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L227-L235",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "25-3",
+   "label": "六三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "bab0ed331b94bac696b0e97b08f1259f63a8b4105d5b3e96f6ad15f99b0ae9a5",
+   "displaySha256": "bab0ed331b94bac696b0e97b08f1259f63a8b4105d5b3e96f6ad15f99b0ae9a5",
+   "status": "待核",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    172,
+    173
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-172.png",
+    "reports/iching/source-scans/engineer-02-page-173.png",
+    "reports/iching/source-scans/team-25-27-page-172.png",
+    "reports/iching/source-scans/team-25-27-page-173.png",
+    "reports/iching/source-scans/team-25-27-detail-liuer-p173.png",
+    "reports/iching/source-scans/team-25-27-najda3-page-39.png",
+    "reports/iching/source-scans/team-25-27-najda-liuer-p39.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_WITH_EDITION_VARIANTS）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "系",
+     "after": "繫",
+     "page": 173,
+     "occurrences": 5,
+     "imageRegion": "p173 右半葉小字疏",
+     "note": "疏5處；同原回件",
+     "secondEdition": "文淵閣本同影像（繫）"
+    },
+    {
+     "before": "不耕而獲",
+     "after": "不耕而穫",
+     "page": 173,
+     "occurrences": 1,
+     "imageRegion": "p173 右半葉",
+     "note": "同原回件",
+     "secondEdition": "文淵閣本同影像（不耕而穫）"
+    },
+    {
+     "before": "六三陰居陽位",
+     "after": "六二陰居陽位",
+     "page": 173,
+     "occurrences": 1,
+     "imageRegion": "p173 右半葉第3行（R1）右小行「六二陰居陽位」",
+     "note": "疏；影像清楚作「二」；原回件列為待裁定，本檔記影像所見並保留待主責",
+     "secondEdition": "文淵閣本同錄文（六三陰居陽位）"
+    }
+   ],
+   "observations": [
+    "原回件觀察：「僣」印本作「僭」，字形差異。"
+   ],
+   "unresolved": [
+    {
+     "page": 173,
+     "region": "p173 右半葉第3行（R1）右小行",
+     "text": "原回件待裁定「六三／六二」：本人讀底本影像清楚作「六二陰居陽位」（已列差異）；錄文作「六三」；文淵閣本作「六三」；兩讀保留，待主責裁定",
+     "secondEdition": "文淵閣本此處作：無妄之世邪道不行六三陰居陽位失其正道行違謙順而乖",
+     "status": "待釐清（文淵閣本僅供參考，不覆蓋底本影像）"
+    }
+   ],
+   "secondEditionRange": "KR1a0007_020.txt#L236-L247",
+   "statusReason": "全段經注疏已逐字自審；尚有未解疑點（見unresolved），依規則標「待核」交主責，不標自審完成"
+  },
+  {
+   "id": "25-4",
+   "label": "九四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "ee307c89d500591f008a314ff4838761ed060210fbfda50fd1f07f32ffcce725",
+   "displaySha256": "ee307c89d500591f008a314ff4838761ed060210fbfda50fd1f07f32ffcce725",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    173
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-173.png",
+    "reports/iching/source-scans/team-25-27-page-173.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L248-L253",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "25-5",
+   "label": "九五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "e156ac5832d668c86020d7936dc0dabbcf08756bb040424d12d5317bdd34f205",
+   "displaySha256": "e156ac5832d668c86020d7936dc0dabbcf08756bb040424d12d5317bdd34f205",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    173,
+    174
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-173.png",
+    "reports/iching/source-scans/engineer-02-page-174.png",
+    "reports/iching/source-scans/team-25-27-page-173.png",
+    "reports/iching/source-scans/team-25-27-page-174.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L254-L267",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "25-6",
+   "label": "上九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "a2cc255dfb7040a749fa34fa2fcd69f66c641ad6b03227da04ff59006ab27814",
+   "displaySha256": "a2cc255dfb7040a749fa34fa2fcd69f66c641ad6b03227da04ff59006ab27814",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    174
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-174.png",
+    "reports/iching/source-scans/team-25-27-page-174.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L269-L272",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "26-0",
+   "label": "卦辭與經注",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "bd1808244f164abaf4d24357acd501995114e444a62fa5a13caa3caa79e21fab",
+   "displaySha256": "bd1808244f164abaf4d24357acd501995114e444a62fa5a13caa3caa79e21fab",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    174,
+    175
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-174.png",
+    "reports/iching/source-scans/engineer-02-page-175.png",
+    "reports/iching/source-scans/engineer-02-zoom-e08.png",
+    "reports/iching/source-scans/engineer-02-zoom-e09.png",
+    "reports/iching/source-scans/team-25-27-page-174.png",
+    "reports/iching/source-scans/team-25-27-page-175.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "逾越",
+     "after": "踰越",
+     "page": 175,
+     "occurrences": 1,
+     "imageRegion": "p175 右半葉第5行（R1）左小行",
+     "note": "疏；原回件列為字形差異",
+     "secondEdition": "文淵閣本同影像（踰越）"
+    }
+   ],
+   "observations": [
+    "「彖曰」「彖云」之彖字在此本字形近「象」（e08），與12-0同一字形現象，記錄不改",
+    "疏「非夫大正未之能也」之「未」字形上橫較長（e09），與同頁「未果」「未可」同形，記錄不改",
+    "原回件觀察：「逾越」印本作「踰」，字形差異。"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L273-L310",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "26-1",
+   "label": "初九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "68913f9bc49ed0f01e2b30a9007fe8ef9292fb90723e188e6991064dc00415b1",
+   "displaySha256": "68913f9bc49ed0f01e2b30a9007fe8ef9292fb90723e188e6991064dc00415b1",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    175
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-175.png",
+    "reports/iching/source-scans/team-25-27-page-175.png",
+    "reports/iching/source-scans/team-25-27-detail-ji1-p175.png",
+    "reports/iching/source-scans/team-25-27-detail-ji2-p175.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "巳",
+     "after": "己",
+     "page": 175,
+     "occurrences": 5,
+     "imageRegion": "p175 經文大字（L1第6行）、注（L1第6行）、疏（L2第6行左小行）、象大字（L1第7行）、象注（L2第7行）",
+     "note": "共5處皆作「己」；同原回件",
+     "secondEdition": "文淵閣本同錄文（巳）"
+    },
+    {
+     "before": "已則利也",
+     "after": "己則利也",
+     "page": 175,
+     "occurrences": 1,
+     "imageRegion": "p175 左半葉第6行（L1）左小行",
+     "note": "注；同原回件",
+     "secondEdition": "文淵閣本同錄文（已則利也）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L311-L315",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "26-2",
+   "label": "九二",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "958e3f2355ee937ac88aebd37120ce57f75ff6c167d41dab375e7854163749e2",
+   "displaySha256": "958e3f2355ee937ac88aebd37120ce57f75ff6c167d41dab375e7854163749e2",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    175,
+    176
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-175.png",
+    "reports/iching/source-scans/engineer-02-page-176.png",
+    "reports/iching/source-scans/team-25-27-page-175.png",
+    "reports/iching/source-scans/team-25-27-page-176.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "假像",
+     "after": "假象",
+     "page": 176,
+     "occurrences": 1,
+     "imageRegion": "p176 右半葉第2行（R2）左小行",
+     "note": "疏；同原回件",
+     "secondEdition": "文淵閣本同影像（假象）"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L316-L323",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "26-3",
+   "label": "九三",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "4cdcc2b6b70cf22b6da2c3dbb946e7271d1891c5700b6194e4ba3fff6bd5a589",
+   "displaySha256": "4cdcc2b6b70cf22b6da2c3dbb946e7271d1891c5700b6194e4ba3fff6bd5a589",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    176
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-176.png",
+    "reports/iching/source-scans/engineer-02-zoom-e10.png",
+    "reports/iching/source-scans/team-25-27-page-176.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_WITH_IMAGE_DIFFERENCES）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "升於上九",
+     "after": "升于上九",
+     "page": 176,
+     "occurrences": 2,
+     "imageRegion": "p176 右半葉第3行（R1）左小行（注）、第5行（R1）右小行（疏）",
+     "note": "注、疏各1處作「于」；本次新增（「至於九三」仍作「於」）",
+     "secondEdition": "文淵閣本兩種字串皆可見"
+    },
+    {
+     "before": "途徑",
+     "after": "塗徑",
+     "page": 176,
+     "occurrences": 2,
+     "imageRegion": "p176 右半葉第3行（R2，注）、第5行（R2，疏）",
+     "note": "注、疏各1處；同原回件",
+     "secondEdition": "文淵閣本同影像（塗徑）"
+    }
+   ],
+   "observations": [
+    "經「良馬」字形（e10）上有點，與「艮」不同，與錄文同"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L324-L337",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "26-4",
+   "label": "六四",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "58d7b5e3742d715af73bc432dfb91008dbc0ec8bae8f66fb08bb4230dd759757",
+   "displaySha256": "58d7b5e3742d715af73bc432dfb91008dbc0ec8bae8f66fb08bb4230dd759757",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    176
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-176.png",
+    "reports/iching/source-scans/team-25-27-page-176.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L338-L345",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "26-5",
+   "label": "六五",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "06e19cbb369087495ef02b0bc39b6cd07321b6213f3e4a431bebaf01a2a77d8e",
+   "displaySha256": "06e19cbb369087495ef02b0bc39b6cd07321b6213f3e4a431bebaf01a2a77d8e",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    176,
+    177
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-176.png",
+    "reports/iching/source-scans/engineer-02-page-177.png",
+    "reports/iching/source-scans/engineer-02-zoom-e11.png",
+    "reports/iching/source-scans/team-25-27-page-176.png",
+    "reports/iching/source-scans/team-25-27-page-177.png",
+    "reports/iching/source-scans/team-25-27-detail-fen-p177.png",
+    "reports/iching/source-scans/team-25-27-najda3-page-45.png",
+    "reports/iching/source-scans/team-25-27-najda-fen-p45.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_WITH_EDITION_VARIANTS）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [
+    {
+     "before": "墳",
+     "after": "豶",
+     "page": 177,
+     "occurrences": 2,
+     "imageRegion": "p177 右半葉第1行（R1）左小行；e11",
+     "note": "疏「爾雅云□大防則□是隄防之義」2處影像皆作豕旁「豶」，非土旁；本次新增",
+     "secondEdition": "文淵閣本兩種字串皆可見"
+    }
+   ],
+   "observations": [],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L346-L354",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  },
+  {
+   "id": "26-6",
+   "label": "上九",
+   "owner": "第二位工程師",
+   "crossReviewer": "第三位工程師",
+   "transcriptionSha256": "f6d4d7e3e6055df733b2488bfe172063232937087b925f38ef1dcfab0df883bd",
+   "displaySha256": "f6d4d7e3e6055df733b2488bfe172063232937087b925f38ef1dcfab0df883bd",
+   "status": "自審完成",
+   "baseEdition": "四部備要・周易正義",
+   "pages": [
+    177
+   ],
+   "proofImages": [
+    "reports/iching/source-scans/engineer-02-page-177.png",
+    "reports/iching/source-scans/team-25-27-page-177.png"
+   ],
+   "priorRecord": "reports/iching/collation-team-25-27.json（原狀態 READ_NO_DIFFERENCE_IDENTIFIED）；本人已依底本影像逐字重讀全段經注疏",
+   "differences": [],
+   "observations": [
+    "經、注、疏全段逐字對讀，影像與錄文一致"
+   ],
+   "unresolved": [],
+   "secondEditionRange": "KR1a0007_020.txt#L355-L360",
+   "statusReason": "全段經注疏已依底本影像逐字自審，無未解疑點"
+  }
+ ]
+}

@@ -1,0 +1,1407 @@
+{
+  "scope": "易經第8–12卦（比、小畜、履、泰、否）共35段，第二位工程師獨立初次校對；整合者尚須複核，本報告不等於全書驗收",
+  "edition": "四部備要・周易正義",
+  "pdfSha256": "d65ede4a334a3e10e59ef0857c5207897078675644ee9572e4df02d5231cbbe3",
+  "collatedAt": "2026-12-07",
+  "conventions": [
+    "不計現代標點、句讀圈、〈〉/[疏]編輯標記",
+    "不計字形異體：無/无、甯/寧、群/羣、眾/衆、仿/倣、即/卽",
+    "已/己/巳依本版字形區分（已左筆至半高、己開口）；難辨者列unresolved",
+    "不依文意推字；不新增注疏或判詞；舊評分維持停用"
+  ],
+  "summary": {
+    "total": 35,
+    "withDifferences": 26,
+    "noDifference": 9,
+    "withUnresolved": 6
+  },
+  "entries": [
+    {
+      "id": "8-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        100,
+        101
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-100.png",
+        "reports/iching/source-scans/team-08-12-page-101.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "transcriptionSha256": "9e18b1af69eb90b37fc22f8e501541171ddf171a7ceb7eeb29c96f235c701b84",
+      "displaySha256": "9e18b1af69eb90b37fc22f8e501541171ddf171a7ceb7eeb29c96f235c701b84",
+      "differences": [
+        {
+          "before": "得具吉",
+          "after": "得其吉",
+          "page": 100,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "人皆親已",
+          "after": "人皆親己",
+          "page": 100,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "涉於明黨",
+          "after": "涉於朋黨",
+          "page": 101,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "無內咎也",
+          "after": "無凶咎也",
+          "page": 101,
+          "occurrences": 1,
+          "note": "疏；影像作「无凶咎也」，無/无為字形異體不計，僅改內→凶"
+        },
+        {
+          "before": "成，已獨在後",
+          "after": "成，己獨在後",
+          "page": 101,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [
+        "字形異體不計：甯/寧、無/无、群/羣、眾/衆",
+        "傳統句讀圈與現代標點、〈〉/[疏]編輯標記不計"
+      ],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "8-1",
+      "label": "初六",
+      "status": "READ_NO_DIFFERENCE",
+      "fullPassageRead": true,
+      "pages": [
+        101,
+        102
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-101.png",
+        "reports/iching/source-scans/team-08-12-page-102.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "transcriptionSha256": "698e7f4fecb7576a872128975d2ef1e95869eb14f0c4a788c64b2b79e4521839",
+      "displaySha256": "698e7f4fecb7576a872128975d2ef1e95869eb14f0c4a788c64b2b79e4521839",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "8-2",
+      "label": "六二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        102
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-102.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "transcriptionSha256": "758e166b3e380512d9619d721b7d25729125ef1cdb6301f5f9124ff103a34e56",
+      "displaySha256": "758e166b3e380512d9619d721b7d25729125ef1cdb6301f5f9124ff103a34e56",
+      "differences": [
+        {
+          "before": "而系應",
+          "after": "而繫應",
+          "page": 102,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "得位，系應",
+          "after": "得位，係應",
+          "page": 102,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "8-3",
+      "label": "六三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        102
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-102.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "transcriptionSha256": "68da925535624ee39f7febcad3b10bc4aabd340711caa9be30eef67ad42f602e",
+      "displaySha256": "68da925535624ee39f7febcad3b10bc4aabd340711caa9be30eef67ad42f602e",
+      "differences": [
+        {
+          "before": "為五貞，近",
+          "after": "為五應，近",
+          "page": 102,
+          "occurrences": 2,
+          "note": "注與疏各一"
+        },
+        {
+          "before": "皆非巳親",
+          "after": "皆非己親",
+          "page": 102,
+          "occurrences": 1,
+          "note": "注"
+        }
+      ],
+      "observations": [
+        "版式：影像中「象曰比之匪人不亦傷乎」為經文大字，錄文置於〈注〉括號內（標記問題，非文字差異）"
+      ],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "8-4",
+      "label": "六四",
+      "status": "READ_NO_DIFFERENCE",
+      "fullPassageRead": true,
+      "pages": [
+        102,
+        103
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-102.png",
+        "reports/iching/source-scans/team-08-12-page-103.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "transcriptionSha256": "7d1ce6afd0465983ee0a5989a0c3ddc64d7cb9c830bc08315be4063590f3a985",
+      "displaySha256": "7d1ce6afd0465983ee0a5989a0c3ddc64d7cb9c830bc08315be4063590f3a985",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "8-5",
+      "label": "九五",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        103,
+        104
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-103.png",
+        "reports/iching/source-scans/team-08-12-page-104.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "transcriptionSha256": "1a09c35456748570e8a66f428710aa9993ef722d39d2a02210e666d7ac43c0a5",
+      "displaySha256": "1a09c35456748570e8a66f428710aa9993ef722d39d2a02210e666d7ac43c0a5",
+      "differences": [
+        {
+          "before": "趣已則舍之",
+          "after": "趣己則舍之",
+          "page": 103,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "背已而走",
+          "after": "背己而走",
+          "page": 103,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "不能普遍",
+          "after": "不能普偏",
+          "page": 103,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "向已者",
+          "after": "向己者",
+          "page": 103,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "背已者",
+          "after": "背己者",
+          "page": 103,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "至於「邑人不誡",
+          "after": "至于「邑人不誡",
+          "page": 103,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "位正中」者",
+          "after": "位在中」者",
+          "page": 104,
+          "occurrences": 1,
+          "note": "象疏「顯比之吉位在中者」"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "8-6",
+      "label": "上六",
+      "status": "READ_WITH_UNRESOLVED_DOUBTS",
+      "fullPassageRead": true,
+      "pages": [
+        104
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-104.png",
+        "reports/iching/source-scans/team-08-12-zoom-z01.png",
+        "reports/iching/source-scans/team-08-12-zoom-z02.png",
+        "reports/iching/source-scans/team-08-12-zoom-z03.png",
+        "reports/iching/source-scans/team-08-12-zoom-z04.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png"
+      ],
+      "transcriptionSha256": "cf069fb0a2f9698dc9d955af5a244993f756d5551f137297896bff344f676b7a",
+      "displaySha256": "cf069fb0a2f9698dc9d955af5a244993f756d5551f137297896bff344f676b7a",
+      "differences": [],
+      "observations": [],
+      "unresolved": [
+        {
+          "page": 104,
+          "text": "注「親道已成」之「已」：影像字形近「己」，無法確定，錄文不改"
+        }
+      ],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "9-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        104,
+        105,
+        106
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-104.png",
+        "reports/iching/source-scans/team-08-12-page-105.png",
+        "reports/iching/source-scans/team-08-12-page-106.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "a22b3f39b6c5ea1b3b8171b781e42272cf18dfca83ea5b9e9725f0f47b8af96e",
+      "displaySha256": "a22b3f39b6c5ea1b3b8171b781e42272cf18dfca83ea5b9e9725f0f47b8af96e",
+      "differences": [
+        {
+          "before": "周遍",
+          "after": "周偏",
+          "page": 105,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "必雲在西郊",
+          "after": "必云在西郊",
+          "page": 105,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "施末得行",
+          "after": "施未得行",
+          "page": 106,
+          "occurrences": 1,
+          "note": "象疏"
+        }
+      ],
+      "observations": [
+        "字形異體不計：仿→倣（2處）"
+      ],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "9-1",
+      "label": "初九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        106
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-106.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "072aa8addeb83092f1e8e13d5a39df8637f10e8fb4152eed096356ff5755946f",
+      "displaySha256": "072aa8addeb83092f1e8e13d5a39df8637f10e8fb4152eed096356ff5755946f",
+      "differences": [
+        {
+          "before": "為已應",
+          "after": "為己應",
+          "page": 106,
+          "occurrences": 2,
+          "note": "注與疏"
+        },
+        {
+          "before": "不距已者",
+          "after": "不距己者",
+          "page": 106,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "自用已道",
+          "after": "自用己道",
+          "page": 106,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "於已無咎",
+          "after": "於己無咎",
+          "page": 106,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "9-2",
+      "label": "九二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        106
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-106.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "0d695c07f05eebb2bf3b92db09bc84f78c70c54201b45d39d0034301cbb036a9",
+      "displaySha256": "0d695c07f05eebb2bf3b92db09bc84f78c70c54201b45d39d0034301cbb036a9",
+      "differences": [
+        {
+          "before": "非固已者",
+          "after": "非固己者",
+          "page": 106,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "於已，可自",
+          "after": "於己，可自",
+          "page": 106,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "亦於已不自",
+          "after": "亦於己不自",
+          "page": 106,
+          "occurrences": 1,
+          "note": "象疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "9-3",
+      "label": "九三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        106
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-106.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "04fe5ecba0679f3048293b1deeb8af3295468645109e63f05723d2aa7145ca66",
+      "displaySha256": "04fe5ecba0679f3048293b1deeb8af3295468645109e63f05723d2aa7145ca66",
+      "differences": [
+        {
+          "before": "也。已為陽極",
+          "after": "也。己為陽極",
+          "page": 106,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "此假像以喻",
+          "after": "此假象以喻",
+          "page": 106,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "9-4",
+      "label": "六四",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        107
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-107.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "bc5c14446f226399efd38a0826a72b6387230711e415204f440d5129c4b4ba65",
+      "displaySha256": "bc5c14446f226399efd38a0826a72b6387230711e415204f440d5129c4b4ba65",
+      "differences": [
+        {
+          "before": "進，而已隔之",
+          "after": "進，而己隔之",
+          "page": 107,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "進，而已固之",
+          "after": "進，而己固之",
+          "page": 107,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "9-5",
+      "label": "九五",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        107
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-107.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "82c6da68a2eedaea84f8c5ee0559419028ef3d6c613f8ac9a876a1adbef32068",
+      "displaySha256": "82c6da68a2eedaea84f8c5ee0559419028ef3d6c613f8ac9a876a1adbef32068",
+      "differences": [
+        {
+          "before": "牽已攣",
+          "after": "牽己攣",
+          "page": 107,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "而來，已又",
+          "after": "而來，己又",
+          "page": 107,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "9-6",
+      "label": "上九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        107,
+        108,
+        109
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-107.png",
+        "reports/iching/source-scans/team-08-12-page-108.png",
+        "reports/iching/source-scans/team-08-12-page-109.png",
+        "reports/iching/source-scans/team-08-12-zoom-z05.png",
+        "reports/iching/source-scans/team-08-12-zoom-z06.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z09.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "7a3d044b3173668e8b6148da6f87cb34f872d72c24b95b8c11fa96cc77850496",
+      "displaySha256": "7a3d044b3173668e8b6148da6f87cb34f872d72c24b95b8c11fa96cc77850496",
+      "differences": [
+        {
+          "before": "能畜者也」者。已處",
+          "after": "能畜者也」又。已處",
+          "page": 108,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "至於上九，道乃大行",
+          "after": "至于上九，道乃大行",
+          "page": 108,
+          "occurrences": 2,
+          "note": "注"
+        },
+        {
+          "before": "盛在於四五，",
+          "after": "盛在于四五，",
+          "page": 108,
+          "occurrences": 1,
+          "note": "疏（p108左）；另一處「盛在於四、五」影像作「於」不改，其「至於上九」見上條"
+        }
+      ],
+      "observations": [
+        "影像「進已能」「故已得其雨」「故已得其處」「幾辭也已從上」「卦系辭」與錄文一致"
+      ],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "10-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        109
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-109.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "49dbee2f305f8d2237582aab48bb3e0c88e3fcf31f534cedff80120b6b82542d",
+      "displaySha256": "49dbee2f305f8d2237582aab48bb3e0c88e3fcf31f534cedff80120b6b82542d",
+      "differences": [
+        {
+          "before": "咥齧於人",
+          "after": "咥齧于人",
+          "page": 109,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "不咥害於人",
+          "after": "不咥害于人",
+          "page": 109,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "應於剛，故得吉也",
+          "after": "應於剛，无得吉也",
+          "page": 109,
+          "occurrences": 1,
+          "note": "疏；影像「无」旁有句讀圈"
+        },
+        {
+          "before": "德養之美",
+          "after": "德義之美",
+          "page": 109,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "10-1",
+      "label": "初九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        109,
+        110
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-109.png",
+        "reports/iching/source-scans/team-08-12-page-110.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "2c8fd74a88bd13bb2056f5e738993c6c94592dd43f45072028e376c810a18764",
+      "displaySha256": "2c8fd74a88bd13bb2056f5e738993c6c94592dd43f45072028e376c810a18764",
+      "differences": [
+        {
+          "before": "獨行原也",
+          "after": "獨行願也",
+          "page": 110,
+          "occurrences": 1,
+          "note": "象（大字）"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "10-2",
+      "label": "九二",
+      "status": "READ_WITH_UNRESOLVED_DOUBTS",
+      "fullPassageRead": true,
+      "pages": [
+        110
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-110.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "671249df893d0a7d88db7670027174e42f644599a18465c20b6f17f5b57867e8",
+      "displaySha256": "671249df893d0a7d88db7670027174e42f644599a18465c20b6f17f5b57867e8",
+      "differences": [],
+      "observations": [],
+      "unresolved": [
+        {
+          "page": 110,
+          "text": "疏「謙退已能」之「已」：影像模糊，己/已難辨，錄文不改"
+        }
+      ],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "10-3",
+      "label": "六三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        110,
+        111
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-110.png",
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "c369f224da138be59ea083665318a0f526c548b35cedb744d6b93a8571d01d26",
+      "displaySha256": "c369f224da138be59ea083665318a0f526c548b35cedb744d6b93a8571d01d26",
+      "differences": [
+        {
+          "before": "陵武於人，「為於大君」",
+          "after": "陵武於人，「為于大君」",
+          "page": 110,
+          "occurrences": 1,
+          "note": "注；疏「欲自為於大君」影像作「於」不改"
+        },
+        {
+          "before": "志存於五",
+          "after": "志存于五",
+          "page": 110,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "履虎尾，咥齧於人",
+          "after": "履虎尾，至齧於人",
+          "page": 110,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "10-4",
+      "label": "九四",
+      "status": "READ_NO_DIFFERENCE",
+      "fullPassageRead": true,
+      "pages": [
+        111
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "c583dbba3cbaf959fd8c694e7c63ae55bed5d4396c39146ce40396cf78902fd3",
+      "displaySha256": "c583dbba3cbaf959fd8c694e7c63ae55bed5d4396c39146ce40396cf78902fd3",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "10-5",
+      "label": "九五",
+      "status": "READ_NO_DIFFERENCE",
+      "fullPassageRead": true,
+      "pages": [
+        111
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "5029fc57722b521576082cf479ade0a1f212d37a17c80b6b4d01205c5cf70baf",
+      "displaySha256": "5029fc57722b521576082cf479ade0a1f212d37a17c80b6b4d01205c5cf70baf",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "10-6",
+      "label": "上九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        111
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-zoom-z07.png",
+        "reports/iching/source-scans/team-08-12-zoom-z08.png",
+        "reports/iching/source-scans/team-08-12-zoom-z10.png",
+        "reports/iching/source-scans/team-08-12-zoom-z11.png",
+        "reports/iching/source-scans/team-08-12-zoom-z23.png"
+      ],
+      "transcriptionSha256": "711dce29685d225cacb24e2d65f2325838b8b0a13ccb9ed89b7bf47f2fe22262",
+      "displaySha256": "711dce29685d225cacb24e2d65f2325838b8b0a13ccb9ed89b7bf47f2fe22262",
+      "differences": [
+        {
+          "before": "生乎無所履",
+          "after": "生乎所履",
+          "page": 111,
+          "occurrences": 1,
+          "note": "注；影像無「無」字"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "11-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        111,
+        112
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-111.png",
+        "reports/iching/source-scans/team-08-12-page-112.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "transcriptionSha256": "700220eb1ebe300141ae841e827e6d322b478e9863bf9407d79edec520aef74b",
+      "displaySha256": "700220eb1ebe300141ae841e827e6d322b478e9863bf9407d79edec520aef74b",
+      "differences": [
+        {
+          "before": "楊州",
+          "after": "揚州",
+          "page": 112,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "11-1",
+      "label": "初九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        112,
+        113
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-112.png",
+        "reports/iching/source-scans/team-08-12-page-113.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "transcriptionSha256": "f9bb7d9f77d8767d71b475a56470157fe2ee2f049892c61505f408c6bd54b58f",
+      "displaySha256": "f9bb7d9f77d8767d71b475a56470157fe2ee2f049892c61505f408c6bd54b58f",
+      "differences": [
+        {
+          "before": "下，應於乾，己去",
+          "after": "下，應於乾，已去",
+          "page": 113,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "在於外，己行",
+          "after": "在於外，已行",
+          "page": 113,
+          "occurrences": 1,
+          "note": "象疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "11-2",
+      "label": "九二",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        113
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-113.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "transcriptionSha256": "a8235ddb7f842302f3dfe4a6340d98b05a768c097cb37fe60a2807af60191b3f",
+      "displaySha256": "a8235ddb7f842302f3dfe4a6340d98b05a768c097cb37fe60a2807af60191b3f",
+      "differences": [
+        {
+          "before": "得尚於中行。〈",
+          "after": "得尚于中行。〈",
+          "page": 113,
+          "occurrences": 1,
+          "note": "經（大字）"
+        },
+        {
+          "before": "可以「得尚於中行」",
+          "after": "可以「得尚于中行」",
+          "page": 113,
+          "occurrences": 1,
+          "note": "注"
+        },
+        {
+          "before": "「包荒」，「得尚於中行」",
+          "after": "「包荒」，「得尚于中行」",
+          "page": 113,
+          "occurrences": 1,
+          "note": "象（大字）；疏「得尚於中行」者影像作「於」不改"
+        },
+        {
+          "before": "馮陵於河",
+          "after": "馮陵于河",
+          "page": 113,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "11-3",
+      "label": "九三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        113,
+        114
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-113.png",
+        "reports/iching/source-scans/team-08-12-page-114.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "transcriptionSha256": "8d21732ce034a14ee36f5cc831212dcc35a705f6ab466912472a8f8dacc703c5",
+      "displaySha256": "8d21732ce034a14ee36f5cc831212dcc35a705f6ab466912472a8f8dacc703c5",
+      "differences": [
+        {
+          "before": "孚，於食",
+          "after": "孚，于食",
+          "page": 113,
+          "occurrences": 3,
+          "note": "經、注、疏"
+        },
+        {
+          "before": "至「於食有福",
+          "after": "至「于食有福",
+          "page": 113,
+          "occurrences": 2,
+          "note": "疏首及疏引注（p113–114）"
+        },
+        {
+          "before": "艱貞無咎」者，已居",
+          "after": "艱貞無咎」者，己居",
+          "page": 113,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "自今巳後",
+          "after": "自今已後",
+          "page": 114,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "11-4",
+      "label": "六四",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        114
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-114.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "transcriptionSha256": "c3499c67856a3aacdff0ff4ab27727f6cfb72abe49f5857b713064450aac940f",
+      "displaySha256": "c3499c67856a3aacdff0ff4ab27727f6cfb72abe49f5857b713064450aac940f",
+      "differences": [
+        {
+          "before": "莫不與已同",
+          "after": "莫不與己同",
+          "page": 114,
+          "occurrences": 1,
+          "note": "注"
+        }
+      ],
+      "observations": [],
+      "unresolved": [
+        {
+          "page": 114,
+          "text": "疏「以從已也」之「已」：影像字形己/已難辨，錄文不改"
+        }
+      ],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "11-5",
+      "label": "六五",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        114,
+        115
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-114.png",
+        "reports/iching/source-scans/team-08-12-page-115.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "transcriptionSha256": "f841a1cbff043360aef3ef914c213f66873afae0b74c160e1b42bcc35731af69",
+      "displaySha256": "f841a1cbff043360aef3ef914c213f66873afae0b74c160e1b42bcc35731af69",
+      "differences": [
+        {
+          "before": "行原以祉",
+          "after": "行願以祉",
+          "page": 114,
+          "occurrences": 1,
+          "note": "注"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "11-6",
+      "label": "上六",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        115
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-115.png",
+        "reports/iching/source-scans/team-08-12-zoom-z12.png",
+        "reports/iching/source-scans/team-08-12-zoom-z13.png",
+        "reports/iching/source-scans/team-08-12-zoom-z14.png",
+        "reports/iching/source-scans/team-08-12-zoom-z15.png",
+        "reports/iching/source-scans/team-08-12-zoom-z16.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png"
+      ],
+      "transcriptionSha256": "29d94dd1eac8bf8ad548923078ac4f4da9b746fb078e878bef6b54a7b09125fa",
+      "displaySha256": "29d94dd1eac8bf8ad548923078ac4f4da9b746fb078e878bef6b54a7b09125fa",
+      "differences": [
+        {
+          "before": "城復於隍",
+          "after": "城復于隍",
+          "page": 115,
+          "occurrences": 8,
+          "note": "經、注、疏、象、象疏皆作「于」；「反復於隍」影像作「於」不改"
+        },
+        {
+          "before": "否道己成",
+          "after": "否道已成",
+          "page": 115,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "自已之邑",
+          "after": "自己之邑",
+          "page": 115,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "12-0",
+      "label": "卦辭與經注",
+      "status": "READ_WITH_UNRESOLVED_DOUBTS",
+      "fullPassageRead": true,
+      "pages": [
+        115,
+        116
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-115.png",
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "transcriptionSha256": "f9e2b9cac42e7dd6a89ee78fc91cef9d769510931fa42a281ddd139f845961ea",
+      "displaySha256": "f9e2b9cac42e7dd6a89ee78fc91cef9d769510931fa42a281ddd139f845961ea",
+      "differences": [],
+      "observations": [],
+      "unresolved": [
+        {
+          "page": 115,
+          "text": "「彖曰」之「彖」：影像2倍放大字形近「象」，與本版第100頁比卦「彖」字形不同；可能為本版刻印/字形問題，未據文意判定，錄文不改"
+        }
+      ],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "12-1",
+      "label": "初六",
+      "status": "READ_NO_DIFFERENCE",
+      "fullPassageRead": true,
+      "pages": [
+        116
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "transcriptionSha256": "41c2ec459ad9bc5b58fcce92326d0b9af869f3b99e327feb1d8c29d26c983328",
+      "displaySha256": "41c2ec459ad9bc5b58fcce92326d0b9af869f3b99e327feb1d8c29d26c983328",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "12-2",
+      "label": "六二",
+      "status": "READ_NO_DIFFERENCE",
+      "fullPassageRead": true,
+      "pages": [
+        116
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "transcriptionSha256": "f23c42e70d12f724b5146c9b947f09d92069043441244960b4126cd5f9c4ad50",
+      "displaySha256": "f23c42e70d12f724b5146c9b947f09d92069043441244960b4126cd5f9c4ad50",
+      "differences": [],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "12-3",
+      "label": "六三",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        116
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "transcriptionSha256": "ddb10326651cac15a17b00f1a23ea1c3e5cbe2c245ee14e5a31610acc93ee033",
+      "displaySha256": "ddb10326651cac15a17b00f1a23ea1c3e5cbe2c245ee14e5a31610acc93ee033",
+      "differences": [
+        {
+          "before": "羞辱己",
+          "after": "羞辱已",
+          "page": 116,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [
+        {
+          "page": 116,
+          "text": "注「而位不當」之「位」：影像字形近「但」，解析度不足，錄文不改"
+        }
+      ],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "12-4",
+      "label": "九四",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        116,
+        117
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-116.png",
+        "reports/iching/source-scans/team-08-12-page-117.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "transcriptionSha256": "aeed49954ea3f371ad567727ffe54fb630195fca8794a773d39d95cefe063397",
+      "displaySha256": "aeed49954ea3f371ad567727ffe54fb630195fca8794a773d39d95cefe063397",
+      "differences": [
+        {
+          "before": "處於窮下",
+          "after": "處于窮下",
+          "page": 117,
+          "occurrences": 1,
+          "note": "疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "12-5",
+      "label": "九五",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        117
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-117.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "transcriptionSha256": "a25d6d47c9f54128b7baf83d30ac701d1658238d1ea918726ade44ed64159303",
+      "displaySha256": "a25d6d47c9f54128b7baf83d30ac701d1658238d1ea918726ade44ed64159303",
+      "differences": [
+        {
+          "before": "系",
+          "after": "繫",
+          "page": 117,
+          "occurrences": 7,
+          "note": "經「繫于苞桑」及疏中各處皆作「繫」"
+        },
+        {
+          "before": "已居尊位",
+          "after": "己居尊位",
+          "page": 117,
+          "occurrences": 1,
+          "note": "注"
+        }
+      ],
+      "observations": [
+        "字形異體不計：即→卽"
+      ],
+      "unresolved": [
+        {
+          "page": 117,
+          "text": "疏「必云苞桑者取會韻之義」之「者」：影像殘損，略似「吉」，傾向判讀為「者」，未列差異"
+        }
+      ],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    },
+    {
+      "id": "12-6",
+      "label": "上九",
+      "status": "READ_WITH_IMAGE_DIFFERENCES",
+      "fullPassageRead": true,
+      "pages": [
+        117
+      ],
+      "proofImages": [
+        "reports/iching/source-scans/team-08-12-page-117.png",
+        "reports/iching/source-scans/team-08-12-zoom-z17.png",
+        "reports/iching/source-scans/team-08-12-zoom-z18.png",
+        "reports/iching/source-scans/team-08-12-zoom-z19.png",
+        "reports/iching/source-scans/team-08-12-zoom-z20.png",
+        "reports/iching/source-scans/team-08-12-zoom-z21.png",
+        "reports/iching/source-scans/team-08-12-zoom-z22.png"
+      ],
+      "transcriptionSha256": "5d0b84de57d65b616eec860d36e2c534250d61e3025ccfb496161c812704f887",
+      "displaySha256": "5d0b84de57d65b616eec860d36e2c534250d61e3025ccfb496161c812704f887",
+      "differences": [
+        {
+          "before": "否道巳傾",
+          "after": "否道已傾",
+          "page": 117,
+          "occurrences": 1,
+          "note": "疏"
+        },
+        {
+          "before": "否道巳終",
+          "after": "否道已終",
+          "page": 117,
+          "occurrences": 1,
+          "note": "象疏"
+        }
+      ],
+      "observations": [],
+      "unresolved": [],
+      "boundary": "經文、王注、正義全段逐字對讀；OCR僅用於定位頁碼，不作通過依據；音義不在範圍"
+    }
+  ]
+}

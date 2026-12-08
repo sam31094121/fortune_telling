@@ -1,0 +1,1326 @@
+{
+ "reviewer": "第二位工程師 (engineer-02)",
+ "target": "reports/iching/collation-engineer-1.json",
+ "targetSha256": "74c24c80c687b8a1fc88f8e2d3c10b96dc463b08d8a7087dbc4997eb31004f0c",
+ "reviewedAt": "2026-12-07 18:46 (Asia/Taipei)",
+ "scope": "第一位工程師 70 段「自審完成」之逐字原頁回查（經、注、疏全段，對照現行錄文與其所列差異）",
+ "method": "MSI 上取其證據頁（1336×2400 底本頁圖），切四塊逐行（直行右起、雙行小注先右後左）逐字比對；疑處放大裁切存證（engineer-02-xr-*）。OCR 僅供定位，不以語意定字。",
+ "conventions": [
+  "已/己/巳 本版字形多相近，除字形明確外不另作差異",
+  "彖/象 本版字形相近，不作差異",
+  "依 E1 自列 normalizationIgnored 範圍之字不作退補"
+ ],
+ "counts": {
+  "複審通過": 47,
+  "退補": 23,
+  "待主責(open doubt)": 0,
+  "複審未完成": 0,
+  "total": 70
+ },
+ "observations": [
+  "E1 normalizationIgnored 列「于/於」為忽略項，但多段（3-0、3-5、5-1、5-3、5-4、6-0 等）又將于/於記為差異；另有段落影像作于而錄文作於未記（3-2 適于五、5-2 逼于難、6-1 應于九四、6-5 在于初九），標準不一，請主責統一後批次處理",
+  "7-5（及7-3）經疏「輿尸」影像作尸，錄文作屍，未記亦未列規範表",
+  "祇/祗（24-1、29-5）1-bit 影像解析度不足以確定，僅記觀察（engineer-02-xr-z27）",
+  "異體/通用字標準待主責統一：本輪將影像與錄文字形不同而 E1 規範表未列者（29-6 陗/峭、45-3 干/幹、35-6 凶/兇、1-3 寧/甯、1-5 睹）一律記為退補；如主責認定通用不計，請明列入規範表後撤銷該條",
+  "1-2、1-3 所漏多處有阮刻圈識，疑 E1 錄文底稿來自他本，建議主責對其餘自審完成段抽查圈識處"
+ ],
+ "notReviewed_targetPending": {
+  "note": "第一位標為待核，依指示不複審，僅列出",
+  "ids": [
+   "3-3",
+   "4-2",
+   "5-6",
+   "7-3",
+   "49-0",
+   "49-2",
+   "49-3",
+   "49-6",
+   "23-3",
+   "24-0",
+   "29-0",
+   "29-3",
+   "35-5",
+   "1-6"
+  ]
+ },
+ "entries": [
+  {
+   "id": "3-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    64,
+    65,
+    66
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    64,
+    65,
+    66
+   ],
+   "reasons": [
+    "逐字回查p64左半葉末行至p66右半葉第4行：經、注、疏、彖、象與錄文相合，唯「而不得安居于事」一處差異，與第一位所記相同（p66右半葉第1行右小行）。p65左半葉第2行「此己下說」影像字形同本頁「己」形，未列差異"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z02.png"
+   ]
+  },
+  {
+   "id": "3-1",
+   "label": "初九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    66
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    66
+   ],
+   "reasons": [
+    "漏列差異：疏「棄此所成之務而不為也」影像作「則不為也」（p66左半葉第4行左小行第7字；engineer-02-xr-z01）",
+    "第一位所列「言巳止→言已止」核對相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z01.png"
+   ]
+  },
+  {
+   "id": "3-2",
+   "label": "六二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    66,
+    67
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    66,
+    67
+   ],
+   "reasons": [
+    "漏列差異：疏「十者數之極數極則變」影像作「則復」（p67右半葉第5行左小行第5–6字；engineer-02-xr-z01）",
+    "漏列差異：疏「邅是邅回」影像作「邅迴」（p67右半葉第2行右小行；回/迴不在第一位正規化清單）",
+    "附記：疏「即二適於五」影像作「適于五」（p67右半葉第7行右小行；z01）；第一位清單列于/於為正規化忽略，但同檔3-0、3-5等又將于記為差異，體例不一，請統一",
+    "其餘6處所列差異（己×2、已前、經久、而已、倣）核對相合；注「故屯邅屯時」影像同錄文"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z01.png"
+   ]
+  },
+  {
+   "id": "3-4",
+   "label": "六四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    68
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    68
+   ],
+   "reasons": [
+    "逐字回查p68右半葉第4行至左半葉第1–2行：經、注、疏、象與錄文相合；所列4處巳→己影像均為開口己形，相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "3-5",
+   "label": "九五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    68
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    68
+   ],
+   "reasons": [
+    "逐字回查p68左半葉第2–5行：所列「在于同好」相合；另見注「亨於群小」影像作「亨于羣小」、注疏「系應」作「繫應」，均屬第一位正規化清單（于/於、羣/群、係/系），不作退補；但于/於體例與所列「在于同好」不一，提請統一"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "3-6",
+   "label": "上六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    68,
+    69
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    68,
+    69
+   ],
+   "reasons": [
+    "逐字回查p68左半葉第6–7行及p69右半葉第1行：經、注、疏、象、象疏與錄文相合，無差異，與第一位結論同"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "4-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    69,
+    70
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    69,
+    70
+   ],
+   "reasons": [
+    "逐字回查p69右半葉第2行至p70左半葉第2行：經、注、疏、彖、象與錄文相合；所列「唯願亨通」「意願亨通」2處相合。另見p69左半葉第3行「以彖云」之彖字形近象（本版字形現象，未作差異）；注「進則閡山」閡字影像局部模糊（engineer-02-xr-z03），可見門框，未見異"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z03.png"
+   ]
+  },
+  {
+   "id": "4-1",
+   "label": "初六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    70
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    70
+   ],
+   "reasons": [
+    "逐字回查p70左半葉第2–7行（至「但舉刑」，下接p71「重故也」未另行，因p71已在4-3範圍內一併查見）：所列「刑戮于人」「鞭扑」2處相合，餘與錄文相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "4-3",
+   "label": "六三",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    71
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    71
+   ],
+   "reasons": [
+    "逐字回查p71右半葉第8行至左半葉第4行：經、注、疏、象與錄文全段相合，未見漏記異文"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "4-4",
+   "label": "六四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    71,
+    72
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    71,
+    72
+   ],
+   "reasons": [
+    "逐字回查p71左半葉第4–6行至p72右半葉第1行：所列「困于蒙昧」相合；注陽實也及疏「陽主生息…不得言實」相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "4-5",
+   "label": "六五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    72
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    72
+   ],
+   "reasons": [
+    "漏記異文：王注錄文「以夫陰質居於尊位」，影像作「以夫陰質於居尊位」（p72右半葉第2行右小行第2–4字，「於」在「居」上；見engineer-02-xr-z04）。其所列「不勞己之聰明」與附注「外迹」相合，餘亦相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z04.png"
+   ]
+  },
+  {
+   "id": "4-6",
+   "label": "上九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    72
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    72
+   ],
+   "reasons": [
+    "漏記異文（衍字）：王注錄文「童蒙願發而己能擊去之合上下之願」，影像作「擊去之是合上下之願」，多一「是」字（p72左半葉第1行右小行，「之」下「合」上；見engineer-02-xr-z05）。其所列願、己、扞（注、疏各一）相合，餘亦相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z05.png"
+   ]
+  },
+  {
+   "id": "5-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    89,
+    90
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    89,
+    90
+   ],
+   "reasons": [
+    "漏記異文：王注錄文「乾德獲進往輒亨也」，影像注作「乾得獲進」（p89左半葉第7行右小行第2字作得；同段p90右半葉第1行正義引作「乾德獲進」，注疏不同。見engineer-02-xr-z06左右對照）。其所列「已下之物」及「繫辭」三處、「剛彊」「童蒙已發」相合，餘逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z06.png"
+   ]
+  },
+  {
+   "id": "5-1",
+   "label": "初九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    90
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    90
+   ],
+   "reasons": [
+    "逐字回查p90右半葉第5行至左半葉第2行：所列象辭「需于郊」相合，餘相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "5-2",
+   "label": "九二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    90
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    90
+   ],
+   "reasons": [
+    "逐字回查p90左半葉第3–6行：經、注、疏、象相合。觀察（非退補）：象疏錄文「猶未逼於難」，影像作「逼于難」（左半葉第6行右小行）；E1規範表列于/於為忽略項，惟其他段落又記于異文，標準不一，請主責統一"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "5-3",
+   "label": "九三",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    90,
+    91
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    90,
+    91
+   ],
+   "reasons": [
+    "逐字回查p90左半葉第6–7行至p91右半葉第2行：所列需于泥（經、象、疏）、難必害己、己若敬慎5處相合，餘相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "5-4",
+   "label": "六四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    91
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    91
+   ],
+   "reasons": [
+    "漏記異文：疏末錄文「穴之與血各隨事義也」，影像作「穴之與位各隨事義也」（p91左半葉第2行左小行末字「位」，旁有圈識；見engineer-02-xr-z07）。其所列需于血7處、言待時于血、三來逼己、戰鬭等相合，餘相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z07.png"
+   ]
+  },
+  {
+   "id": "5-5",
+   "label": "九五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    91
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    91
+   ],
+   "reasons": [
+    "逐字回查p91左半葉第3–5行：經、注、疏、象相合；注「已得天位」影像已/己形近，依約定不作差異"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "6-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    92,
+    93,
+    94
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    92,
+    93,
+    94
+   ],
+   "reasons": [
+    "漏記異文（衍文）：象注錄文「物有其分職不相濫爭何由興」，影像作「物有其分起契之過職不相監爭何由興」，多「起契之過」四字（p93左半葉第5行：右小行末「物有其分起契之」接左小行首「過職不相監爭」；見engineer-02-xr-z08）",
+    "漏記異文：同句錄文「職不相濫」，影像作「職不相監」（無水旁，旁有圈識；p93左半葉第5行左小行第4字；見engineer-02-xr-z08b）",
+    "其所列入于淵（彖、疏標目、疏）、往涉于川三于、倣此相合；餘逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z08.png",
+    "reports/iching/source-scans/engineer-02-xr-z08b.png"
+   ]
+  },
+  {
+   "id": "6-1",
+   "label": "初六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    94
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    94
+   ],
+   "reasons": [
+    "逐字回查p94右半葉第3行至左半葉第2行：經、注、疏、象相合；犯己、不獲己、言己、己能辯訟相合。觀察（非退補）：疏「言初六應於九四」影像作「應于九四」（右半葉第4行左小行），屬E1于/於規範不一問題"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "6-2",
+   "label": "九二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    94,
+    95
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    94,
+    95
+   ],
+   "reasons": [
+    "逐字回查p94左半葉第2–7行至p95右半葉第2行：經、注、疏（含鄭注禮記、周禮小司徒、不易一易再易）、象、王肅云相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "6-3",
+   "label": "六三",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    95
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    95
+   ],
+   "reasons": [
+    "逐字回查p95右半葉第3–7行：經、注、疏、象相合；注「繫應」、疏「係應」均屬其規範表（係/系）範圍"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "6-4",
+   "label": "九四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    95,
+    96
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    95,
+    96
+   ],
+   "reasons": [
+    "逐字回查p95左半葉第1–7行至p96右半葉第1行：所列「為仁猶己」相合；疏「為仁由己」、初不犯己、己莫陵於初相合，餘相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "6-5",
+   "label": "九五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    96
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    96
+   ],
+   "reasons": [
+    "逐字回查p96右半葉第1行至左半葉第6行：經、注、疏、象相合。觀察（非退補）：疏「復義在於初九」影像作「在于初九」（右半葉第5行右小行），屬E1于/於規範不一問題；「案上彖辭」之彖字形近象，屬本版字形，未作差異"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "6-6",
+   "label": "上九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    96,
+    97
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    96,
+    97
+   ],
+   "reasons": [
+    "逐字回查p96左半葉第6–7行至p97右半葉第4行：所列注「鞶大帶也」相合；鞶厲旒纓、杜元凱桓二年傳相合，餘相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "7-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    97,
+    98
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    97,
+    98
+   ],
+   "reasons": [
+    "漏記異文：疏錄文「若不得丈人監臨之無不畏懼」，影像作「監臨之衆不畏懼」（p97右半葉第6行左小行第4字作衆；見engineer-02-xr-z09）",
+    "另見疏「并明用師」影像作并（錄文並），屬異體，供主責參考；其餘經、注、疏、彖、象逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z09.png"
+   ]
+  },
+  {
+   "id": "7-1",
+   "label": "初六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    98
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    98
+   ],
+   "reasons": [
+    "逐字回查p98右半葉第4行至左半葉第5行：經、注、疏、象相合（否臧、閫外之事、將軍所載、事不可赦耳）"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "7-2",
+   "label": "九二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    98,
+    99
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    98,
+    99
+   ],
+   "reasons": [
+    "逐字回查p98左半葉第5–7行至p99右半葉第4行：經、注、疏、象相合（曲禮三賜不及車馬、一命受爵等）"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "7-4",
+   "label": "六四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    99
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    99
+   ],
+   "reasons": [
+    "逐字回查p99右半葉第7行至左半葉第3行：經、注、疏、象相合（漢書韓信兵法欲右背山陵前左水澤）"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "7-5",
+   "label": "六五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    99,
+    100
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    99,
+    100
+   ],
+   "reasons": [
+    "逐字回查p99左半葉第4–7行至p100右半葉第4行：所列己不直、以己是柔、己又是陰3處相合，餘相合",
+    "觀察（非退補）：經及疏「輿屍」影像皆作「輿尸」，錄文作屍；E1未記亦未列入規範表，屬異體/通用字政策，請主責統一。疏「謂六三失位」之失字影像殘缺（p100右半葉第3行左小行；engineer-02-xr-z10），僅存殘筆，未見異"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z10.png"
+   ]
+  },
+  {
+   "id": "7-6",
+   "label": "上六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    100
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    100
+   ],
+   "reasons": [
+    "逐字回查p100右半葉第5行至左半葉第3行：經、注、疏、象相合；師卦止於p100"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "43-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    262,
+    263
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    262,
+    263
+   ],
+   "reasons": [
+    "漏記異文：彖疏錄文「夬決也剛決柔者此就爻釋卦名也」，影像作「剛夬柔者」（p262左半葉第4行左小行第6字作夬，旁有圈識；見engineer-02-xr-z11）",
+    "其所列「衆所同誅」「不可以慢」2處相合；餘經、注、疏、彖、象逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z11.png"
+   ]
+  },
+  {
+   "id": "43-1",
+   "label": "初九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    263
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    263
+   ],
+   "reasons": [
+    "誤讀：其所列「孰知→熟知」（注明熟字下有四點），本人於其證據頁 worker40-44-page-263 放大（p263左半葉第5行左小行第3字；engineer-02-xr-z12）見作「孰」，字下至「知」之間空白，未見四點；請主責以原頁高倍覆核後改回或補證",
+    "觀察（非退補）：經及疏「壯於前趾」影像作「壯于」，屬E1于/於規範不一問題；餘逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z12.png"
+   ]
+  },
+  {
+   "id": "43-2",
+   "label": "九二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    263,
+    264
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    263,
+    264
+   ],
+   "reasons": [
+    "逐字回查p263左半葉第6–7行至p264右半葉第1行：所列審己度（注）、害己、審己度（疏）相合；餘相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "43-3",
+   "label": "九三",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    264
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    264
+   ],
+   "reasons": [
+    "逐字回查p264右半葉第2–8行至左半葉第2行：經、注、疏、象相合。觀察（非退補）：經及疏「壯於頄」影像作「壯于頄」，屬E1于/於規範不一問題"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "43-4",
+   "label": "九四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    264,
+    265
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    264,
+    265
+   ],
+   "reasons": [
+    "誤讀：其校記「不剛而進→下剛而進」（p264），本人於p264左半葉第2行右小行行首放大（engineer-02-xr-z14）影像清楚作「不剛而進」，錄文「不剛」與影像相合，此條校記應撤回（「非已所據」之已/己屬字形慣例，不另論）",
+    "其餘：疏標「聰不明也」、「聰不明者聰聽也」、p265右半葉第1行「象稱聰不明者」均放大核對相合；經、注、疏全段逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z14.png"
+   ]
+  },
+  {
+   "id": "43-5",
+   "label": "九五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    265
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    265
+   ],
+   "reasons": [
+    "漏列異文：疏「特以中行之故，才得無咎」，影像p265右半葉第5行右小行作「纔得无咎」（engineer-02-xr-z15左幅），錄文作「才」，校記未列；E1 normalizationIgnored 未含纔/才，且本段註明「本輪未再逐字重讀全段」",
+    "餘經、注、疏、象疏逐字相合（群/羣屬字形慣例）"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z15.png"
+   ]
+  },
+  {
+   "id": "43-6",
+   "label": "上六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    265
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    265
+   ],
+   "reasons": [
+    "逐字回查p265右半葉第7行至左半葉第3行：其校記「無所共棄→眾所共棄」影像作「衆所共棄」相合；疏「羣陽」屬字形慣例；餘相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "45-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    268,
+    269
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    268,
+    269
+   ],
+   "reasons": [
+    "漏列異文：王注「假，至也。王以聚至有廟也」，影像p268左半葉第4行下段雙行注右小行作「假至聚王以」（「至」「聚」之間有小圈），即錄文「假至也」之「也」處影像作「聚」，校記未列（engineer-02-xr-z18）；請主責判定是否為刻本異文並列校",
+    "其校記「聚已→聚己」屬已/己字形慣例，不另論；餘卦辭、注、疏、彖、象及其疏逐字相合（p268左半葉至p269左半葉第4行）"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z18.png"
+   ]
+  },
+  {
+   "id": "45-1",
+   "label": "初六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    269,
+    270
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    269,
+    270
+   ],
+   "reasons": [
+    "漏列異文：疏「始以中應相信，末以他意相阻」，影像p270右半葉第2行右小行作「相信不以他意」（信、不旁有圈識），錄文作「末」，校記未列（engineer-02-xr-z21左幅）",
+    "其校記奔馳、一握之間影像相合；已為正配之已/己屬字形慣例；餘相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z21.png"
+   ]
+  },
+  {
+   "id": "45-2",
+   "label": "六二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    270
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    270
+   ],
+   "reasons": [
+    "誤讀：其校記「禴，殷者祭名也→殷春祭名也」，影像p270右半葉第6行注右小行清楚作「殷者祭名」（殷、者旁有圈識；engineer-02-xr-z19右幅），校記應撤回；另疏「禴殷春祭之名也」，影像p270左半葉第1行右小行亦作「禴殷者祭之名」（engineer-02-xr-z23），錄文「春」與影像不合，未列",
+    "漏列異文：注「獨正者危未能變體以遠於害」，影像p270右半葉第5行左小行作「危矣能變」（危下有小圈；engineer-02-xr-z21右幅），錄文作「未」，校記未列",
+    "餘經、注、疏、象疏逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z19.png",
+    "reports/iching/source-scans/engineer-02-xr-z21.png",
+    "reports/iching/source-scans/engineer-02-xr-z23.png"
+   ]
+  },
+  {
+   "id": "45-3",
+   "label": "六三",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    270,
+    271
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    270,
+    271
+   ],
+   "reasons": [
+    "漏列異文：注「患所生也，幹人之應」及疏同句，影像p270左半葉第3行左小行與第5行左小行均清楚作「干人之應」（engineer-02-xr-z25），錄文兩處作「幹」，校記未列（干/幹非E1既定字形慣例）",
+    "其校記「已又是陰→己又是陰」影像相合；餘相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z25.png"
+   ]
+  },
+  {
+   "id": "45-5",
+   "label": "九五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    271
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    271
+   ],
+   "reasons": [
+    "逐字回查p271右半葉第4–7行至左半葉第1行：經、注、疏、象疏相合；其校記自守而已／己德化不行屬已/己字形，注無「化」、疏有「化」均與影像一致"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "49-1",
+   "label": "初九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    282
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    282
+   ],
+   "reasons": [
+    "逐字回查p282右半葉第7行至左半葉第3行：經、注、疏、象疏逐字相合（堅仞、堅忍均與影像一致）"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "49-4",
+   "label": "九四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    283
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    283
+   ],
+   "reasons": [
+    "逐字回查p283右半葉第6行至左半葉第3行：經、注、疏、象及其疏逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "49-5",
+   "label": "九五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    283
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    283
+   ],
+   "reasons": [
+    "漏列異文：經「大人虎變，未佔有孚」及疏「故曰大人虎變未佔有孚也」，影像p283左半葉第3行經文大字與第5行疏左小行均作「未占有孚」（engineer-02-xr-z26），錄文兩處作「佔」，校記為空；王注「未占而孚」錄文作「占」與影像合",
+    "餘逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z26.png"
+   ]
+  },
+  {
+   "id": "23-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    164,
+    165
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    164,
+    165
+   ],
+   "reasons": [
+    "漏列異文（錄文衍文）：彖疏「道消之時行消道也，道息之時行息道也，在盈之時行盈道也，在虛之時行虛道也」，影像p165右半葉第5行右小行作「道消之時行消道也。道息之時。行盈道也在虛之時行」（「也」「時」旁各有圈識），即無錄文「息道也在盈之時行」八字（engineer-02-xr-z29，右列上段接左幅下段）；校記僅列「牀不見剝」一條，此處未列",
+    "其校記「無不見剝→牀不見剝」影像相合；餘卦辭、彖、注、疏、象及其疏逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z29.png"
+   ]
+  },
+  {
+   "id": "23-1",
+   "label": "初六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    165
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    165
+   ],
+   "reasons": [
+    "逐字回查p165左半葉第3–5行：經、注、疏、象疏逐字相合（床/牀屬字形）"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "23-2",
+   "label": "六二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    165,
+    166
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    165,
+    166
+   ],
+   "reasons": [
+    "逐字回查p165左半葉第5–6行至p166右半葉第5行：其校記「無足之上→牀足之上」影像相合；餘經、注、疏、象逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "23-4",
+   "label": "六四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    166
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    166
+   ],
+   "reasons": [
+    "逐字回查p166右半葉第7行至左半葉第3行：經、注、疏、象疏逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "23-5",
+   "label": "六五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    166
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    166
+   ],
+   "reasons": [
+    "逐字回查p166左半葉第3–7行：經、注、疏、象逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "23-6",
+   "label": "上九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    166,
+    167
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    166,
+    167
+   ],
+   "reasons": [
+    "逐字回查p166左半葉末行至p167右半葉第4行：其校記（疏「若君」下跳行漏抄一段）影像相合；餘經、注、疏、象逐字相合",
+    "觀察（非退補）：注「故果至於碩」影像作「至于碩」，屬E1于/於規範不一問題"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "24-1",
+   "label": "初九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    169
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    169
+   ],
+   "reasons": [
+    "逐字回查p169左半葉第3–6行：其校記「其始→其殆」影像相合；餘經、注、疏、象疏逐字相合",
+    "觀察（非退補）：經「無祗悔」及疏「韓氏云祗大也」，影像字形近「祇」（旁有圈識），本頁解析度不足以定祇/祗，列供主責參考（engineer-02-xr-z27）"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z27.png"
+   ]
+  },
+  {
+   "id": "24-2",
+   "label": "六二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    169,
+    170
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    169,
+    170
+   ],
+   "reasons": [
+    "逐字回查p169左半葉第6–7行至p170右半葉第1行：經、注、疏、象逐字相合（疏「仁行已在其上」影像相合）"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "24-3",
+   "label": "六三",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    170
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    170
+   ],
+   "reasons": [
+    "逐字回查p170右半葉第1–5行：其校記「巳失→已失」影像相合；疏標影像確作「象曰休復之吉至无咎」，與錄文一致；「它來難保」放大核對作「它」；餘逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "29-1",
+   "label": "初六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    185
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    185
+   ],
+   "reasons": [
+    "逐字回查p185左半葉第3–6行：經、注、疏、象逐字相合",
+    "觀察（非退補）：經「入於坎窞」影像作「入于坎窞」，屬E1于/於規範不一問題"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "29-2",
+   "label": "九二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    186
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    186
+   ],
+   "reasons": [
+    "逐字回查p186右半葉第1–4行：經、注、疏、象逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "29-4",
+   "label": "六四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    186
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    186
+   ],
+   "reasons": [
+    "逐字回查p186右半葉末行至左半葉第7行：其四條「簋貳→簋二」校記影像相合（疏標影像確作「象曰至自牖終无咎」）；餘逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "29-5",
+   "label": "九五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    186,
+    187
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    186,
+    187
+   ],
+   "reasons": [
+    "逐字回查p186左半葉第7行至p187右半葉第3行：經、注、疏、象疏逐字相合",
+    "觀察（非退補）：經「祗既平」影像字形近「祇」（旁有圈識），本頁1-bit影像不足以定祇/祗，與24-1同列供主責參考"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "29-6",
+   "label": "上六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    187
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    187
+   ],
+   "reasons": [
+    "漏列異文：注「險峭之極」、疏「險峭之極」及「上六居此險峭之處」三處，影像p187右半葉第4行注左右小行之間與第5行疏右小行、左小行行首均作「陗」（注處旁有圈識；engineer-02-xr-z30左幅、engineer-02-xr-z31），錄文作「峭」，校記未列；陗/峭不在E1既定字形慣例內，如主責認定屬異體不計，請於規範中明列",
+    "其校記「置於叢棘→寘于叢棘」（經）及疏標「寘」影像相合；係/系、繫/系屬字形慣例；注「寘於思過之地」影像作「寘于」，屬于/於規範問題"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z30.png",
+    "reports/iching/source-scans/engineer-02-xr-z31.png"
+   ]
+  },
+  {
+   "id": "35-0",
+   "label": "卦辭與經注",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    220,
+    221
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    220,
+    221
+   ],
+   "reasons": [
+    "逐字回查p220左半葉第2行至p221左半葉第2行：其校記注「以順著明→以顯著明」影像相合（疏引王注仍作「以順著明」，亦相合）；餘卦辭、彖、注、疏、象及其疏逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "35-1",
+   "label": "初六",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    221,
+    222
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    221,
+    222
+   ],
+   "reasons": [
+    "逐字回查p221左半葉第3–7行至p222右半葉第2行：經、注、疏、象及其注疏逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "35-2",
+   "label": "六二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    222
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    222
+   ],
+   "reasons": [
+    "逐字回查p222右半葉第2–7行：經、注、疏、象逐字相合（于/於各依影像，錄文相合）"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "35-3",
+   "label": "六三",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    222
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    222
+   ],
+   "reasons": [
+    "逐字回查p222右半葉末行至左半葉第3行：其校記「巳應→己應」影像相合；餘逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "35-4",
+   "label": "九四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    222,
+    223
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    222,
+    223
+   ],
+   "reasons": [
+    "逐字回查p222左半葉第4–7行至p223右半葉第1行：其三條校記（伎。王注曰、能緣、度谷）影像相合；餘逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "35-6",
+   "label": "上九",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    223
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    223
+   ],
+   "reasons": [
+    "漏列異文：疏「厲吉無咎貞吝者，兵者兇器」，影像p223左半葉第2行右小行作「者凶器」（engineer-02-xr-z33左幅，字下無儿），錄文作「兇」，校記未列；兇/凶不在E1既定字形慣例內，如主責認定通用不計，請於規範中明列",
+    "其兩條校記（角而猶、已在於角）影像相合；餘經、注、疏、象及其疏逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z33.png"
+   ]
+  },
+  {
+   "id": "1-2",
+   "label": "九二",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    35,
+    36
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    35,
+    36
+   ],
+   "reasons": [
+    "漏列異文（皆有阮刻圈識）：疏「三與上相應是上下兩體」，影像p35左半葉第4行右小行作「相應矣上下」，錄文作「是」（engineer-02-xr-z34左幅）",
+    "漏列異文：疏「觀輔嗣之注意唯取地上」，影像p35左半葉第5行右小行作「之注焉」，錄文作「意」（z34中幅）",
+    "漏列異文：疏「謂周而普遍居中不偏者」，影像p35左半葉第6行右小行作「普獨居中」，錄文作「遍」（z34右幅）",
+    "漏列異文：疏「但陰陽二氣共成歲功」，影像p36右半葉第6行右小行作「陰氣二氣」，錄文作「陰陽」（engineer-02-xr-z35）",
+    "其三條校記（託之、已居二位、而已）影像相合；經、注逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z34.png",
+    "reports/iching/source-scans/engineer-02-xr-z35.png"
+   ]
+  },
+  {
+   "id": "1-3",
+   "label": "九三",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    36,
+    37
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    36,
+    37
+   ],
+   "reasons": [
+    "漏列異文（阮刻圈識）：疏「則處上卦之下其禮終竟空曠」，影像p37右半葉第5行右小行作「其相終竟」，錄文作「禮」（engineer-02-xr-z36右幅）",
+    "漏列異文：注「下不在田未可以甯其居也」影像p36左半葉第9行右小行作「寧」，疏「未可以甯其居者」影像p37右半葉第3行左小行亦作「寧」，錄文兩處皆作「甯」，校記未列（z36左、中幅）；甯/寧不在既定字形慣例內，如主責認定通用不計請明列",
+    "注「至于夕惕」影像作「于」、錄文作「於」，依慣例僅記觀察",
+    "其餘經、注、疏逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z36.png"
+   ]
+  },
+  {
+   "id": "1-4",
+   "label": "九四",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    37,
+    38
+   ],
+   "conclusion": "複審通過",
+   "pagesChecked": [
+    37,
+    38
+   ],
+   "reasons": [
+    "逐字回查p37左半葉第9行至p38右半葉第6行：其三條校記（遲疑×2、進己聖道）影像相合；經、注、疏逐字相合"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "1-5",
+   "label": "九五",
+   "targetStatus": "自審完成",
+   "targetPages": [
+    38
+   ],
+   "conclusion": "退補",
+   "pagesChecked": [
+    38
+   ],
+   "reasons": [
+    "漏列異文：注「萬物之睹不亦宜乎」與疏「為萬物所瞻睹」，影像p38左半葉第1行左小行、第2行左小行該字左旁非「目」，不作「睹」（engineer-02-xr-z37）；1-bit影像字形近「覩」或「觀」，確字請主責以高解析原頁定，但與錄文「睹」不合可確定",
+    "其餘經、注、疏逐字相合"
+   ],
+   "evidence": [
+    "reports/iching/source-scans/engineer-02-xr-z37.png"
+   ]
+  }
+ ]
+}
