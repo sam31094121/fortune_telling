@@ -1893,11 +1893,6 @@ details[open] > summary .moreHint::after {
 .printPreview .fusedChart .seasonStar { background: transparent; }
 
 .baziPrintTitle { display: block; width: 64mm; max-width: 100%; height: auto; margin: 0 auto; }
-.page:not(.printPreview) .baziPrintTitle { filter: brightness(0) invert(.94); }
-.page:not(.printPreview) .reportScroll { container-type: inline-size; }
-.page:not(.printPreview) .birthBand { max-width: 100cqw; box-sizing: border-box; }
-.page:not(.printPreview) .ownerNameField { border: 1px solid #9a845a; border-radius: 3px; min-width: 5em; padding: .12em .45em; }
-.page:not(.printPreview) .printOwnerLabel { font-size: .8em; }
 .printPreview .baziPrintTitle { height: 8mm; }
 .printPreview.monochrome .baziPrintTitle { filter: grayscale(1); }
 .seasonBrush,
@@ -1964,3 +1959,6 @@ details[open] > summary .moreHint::after {
 
 .printPreview .compactGrid [data-element] { --bazi-display-ink: var(--paper-ink); }
 .printPreview.monochrome .compactGrid [data-element] { --bazi-display-ink: currentColor; }
+
+.screenPaper { width:100%; max-width:210mm; margin-inline:auto; }
+.screenPaper .results > .fusedChart { margin-bottom:0; }

@@ -28,18 +28,17 @@ const fs = require('fs');
  await page.getByRole('button',{name:/^酉/}).click();
  await page.getByRole('button',{name:'排出神煞易經',exact:true}).click();
  const sheet=page.locator('[data-card="bazi-iching-shensha"]');
- await page.getByRole('button',{name:'製作彩色 A4 PDF',exact:true}).waitFor({timeout:90000});
+ await page.getByRole('button',{name:'列印八字',exact:true}).waitFor({timeout:90000});
  for (const width of [390,820,1200]) {
    await page.setViewportSize({width,height:900});
    await page.waitForFunction(() => {
-     const page=document.querySelector('[data-card="bazi-iching-shensha"]');
+     const page=document.querySelector('[class*=screenPaper] [data-card="bazi-iching-shensha"]');
      const box=page?.getBoundingClientRect();
      return box && box.width>0 && box.left>=-1 && box.right<=window.innerWidth+1;
    });
    assert(await sheet.getByText('農曆 民國六十三年五月初九 時辰：酉時',{exact:true}).isVisible());
  }
- await page.getByRole('button',{name:/返回命盤/}).click({timeout:90000});
- await page.getByRole('button',{name:'列印八字',exact:true}).waitFor({timeout:90000});
+
  const expectedBirth='農曆 民國六十三年五月初九 時辰：酉時';
  const chart=page.locator('[data-card="bazi-iching-shensha"]');
  const rows=chart.locator('[class*=pillarGrid] tr, [class*=luckGrid] tr');

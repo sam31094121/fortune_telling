@@ -24,7 +24,6 @@ const {chromium}=require('playwright');
    await page.getByRole('button',{name:new RegExp('^(?:✓\\s*)?'+h)}).click();
    assert.equal(await page.locator('dl[aria-label="五行與命盤摘要"]').count(),0,'Editing removes old customer results');
    await page.getByRole('button',{name:'排出神煞易經',exact:true}).click();
-   await page.getByRole('button',{name:'← 返回命盤',exact:true}).click({timeout:90000});
    const summary=page.locator('dl[aria-label="五行與命盤摘要"]');
    await summary.waitFor();
    for(const [label,value] of [['強弱',strength],['喜用神',help],['忌神',avoid],['格局',pattern],['天運五行',tianYun],['星座',zodiac]]){

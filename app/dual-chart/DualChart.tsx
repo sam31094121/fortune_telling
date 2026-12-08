@@ -187,11 +187,6 @@ export default function DualChart({ unlocked, configured }: { unlocked: boolean;
       if (response.status === 401) router.refresh();
       if (!response.ok) throw serverError(data, response.status, '命盤暫時沒有排出來，請稍後再按一次；你填的資料都還在');
       if (!data || data.data === undefined) throw new Error(`命盤暫時沒有排出來（代碼 ${response.status}），請稍後再按一次；你填的資料都還在。`);
-      if (isMobile) {
-        setPrintSelection('bazi');
-        setMonochrome(false);
-        setPrintMode(true);
-      }
       setResult(data.data as DualChartResult);
     } catch (e) {
       if (calculateRequestRef.current !== requestController) return;
@@ -264,7 +259,7 @@ export default function DualChart({ unlocked, configured }: { unlocked: boolean;
             <div className={styles.printEntry}><p>選擇要印的命盤，每次一張 A4。</p>{(['bazi', 'ziwei'] as const).map(value => <button key={value} type="button" className={styles.printButton} onClick={() => { setPrintSelection(value); setPrintMode(true); resultRef.current?.scrollIntoView({ block: 'start' }); }}>{value === 'bazi' ? '列印八字' : '列印紫微'}</button>)}</div>
           </>
         )}
-        {(printMode || !isMobile || chartTab === 'bazi') && (printMode ? printSelection === 'bazi' : true) && <BaziIChingShenShaCard result={result} language={language} monochrome={printMode && monochrome} />}
+        {(printMode || !isMobile || chartTab === 'bazi') && (printMode ? printSelection === 'bazi' : true) && <BaziIChingShenShaCard screenPaper={!printMode} result={result} language={language} monochrome={printMode && monochrome} />}
         {!printMode && !isMobile && <div className={styles.chartDivider} />}
         {(printMode || !isMobile || chartTab === 'ziwei') && (printMode ? printSelection === 'ziwei' : true) && <article className={`${styles.panel} ${styles.ziweiPrintSheet}`} data-print-fit><h2>紫微斗數命盤</h2>
           <ZiweiChart key={JSON.stringify(result.ziwei.birthInput)} result={result} />
