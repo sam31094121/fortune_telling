@@ -4,6 +4,10 @@
   "classicalCollation": {
     "version": "zhouyi-image-collation-2026-12-07.1",
     "fullScanCollationComplete": false,
+    "parallelEdition": {
+      "manifest": "reports/iching/文淵閣本待核段原文.json",
+      "status": "已保存錄文，未逐頁校勘"
+    },
     "corrections": [
       {
         "id": "kun-use-six-zong-ci",
@@ -10704,6 +10708,2024 @@
           "sha256": "cb297410818faaa1b818aa1440d7da5fea045845f5e1b1ec97cbcbeba2eea721"
         }
       ]
+    }
+  ],
+  "parallelEditionReferences": [
+    {
+      "id": "1-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b–5a 葉，第 57–86 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_012.txt#L57-L86",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "1-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5a–6b 葉，第 87–114 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_012.txt#L87-L114",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "1-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 7a–8a 葉，第 116–136 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_012.txt#L116-L136",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "1-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8a–8b 葉，第 137–145 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_012.txt#L137-L145",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "1-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8b–9a 葉，第 146–153 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_012.txt#L146-L153",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "3-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 12a–14a 葉，第 209–243 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L209-L243",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "3-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14a–15a 葉，第 244–260 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L244-L260",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "3-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15a–16a 葉，第 261–282 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L261-L282",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "3-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16a–17a 葉，第 283–302 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L283-L302",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "3-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 17a–17b 葉，第 303–309 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L303-L309",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "3-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 17b–18a 葉，第 310–318 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L310-L318",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "3-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18a–18b 葉，第 319–325 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L319-L325",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "4-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18b–21a 葉，第 326–369 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L326-L369",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "4-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 21a–21b 葉，第 370–380 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L370-L380",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "4-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 21b–22a 葉，第 381–391 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L381-L391",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "4-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22a–22b 葉，第 392–402 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L392-L402",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "4-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23a 葉，第 404–409 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L404-L409",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "4-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23a–23b 葉，第 410–418 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L410-L418",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "4-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23b–24a 葉，第 419–428 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L419-L428",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "5-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24a–26a 葉，第 429–459 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L429-L459",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "5-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26a 葉，第 460–465 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L460-L465",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "5-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26b 葉，第 467–473 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L467-L473",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "5-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26b–27a 葉，第 474–481 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L474-L481",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "5-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27a–27b 葉，第 482–492 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L482-L492",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "5-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 28a 葉，第 494–498 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L494-L498",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "5-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 28a–29a 葉，第 499–517 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L499-L517",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "6-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29a–31b 葉，第 518–561 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L518-L561",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "6-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31b–32a 葉，第 562–572 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L562-L572",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "6-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 32a–33a 葉，第 573–588 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L573-L588",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "6-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 33a–33b 葉，第 589–599 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L589-L599",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "6-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 33b–34b 葉，第 600–612 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L600-L612",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "6-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34b–35b 葉，第 613–631 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L613-L631",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "6-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 35b–36a 葉，第 632–642 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_014.txt#L632-L642",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "7-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 1a–2b 葉，第 12–35 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L12-L35",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "7-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 2b–3a 葉，第 36–49 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L36-L49",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "7-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3a–4a 葉，第 50–62 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L50-L62",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "7-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4a 葉，第 63–66 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L63-L66",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "7-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4a–4b 葉，第 67–73 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L67-L73",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "7-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4b–5a 葉，第 74–87 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L74-L87",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "7-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5b 葉，第 89–94 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L89-L94",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "8-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5b–7b 葉，第 95–131 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L95-L131",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "8-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 7b–8b 葉，第 132–145 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L132-L145",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "8-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8b 葉，第 146–150 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L146-L150",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "8-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9a 葉，第 152–156 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L152-L156",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "8-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9a–9b 葉，第 157–161 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L157-L161",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "8-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b–11a 葉，第 162–192 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L162-L192",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "8-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11a–11b 葉，第 193–198 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L193-L198",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "9-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11b–14a 葉，第 199–249 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L199-L249",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "9-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14b 葉，第 251–255 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L251-L255",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "9-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14b–15a 葉，第 256–261 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L256-L261",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "9-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15a–15b 葉，第 262–269 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L262-L269",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "9-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15b–16a 葉，第 270–279 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L270-L279",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "9-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16a–16b 葉，第 280–287 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L280-L287",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "9-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16b–18b 葉，第 288–324 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L288-L324",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "10-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18b–19b 葉，第 325–348 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L325-L348",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "10-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 20a 葉，第 350–353 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L350-L353",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "10-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 20a–20b 葉，第 354–365 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L354-L365",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "10-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 20b–21b 葉，第 366–381 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L366-L381",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "10-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 21b–22a 葉，第 382–389 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L382-L389",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "10-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22a–22b 葉，第 390–395 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L390-L395",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "10-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22b 葉，第 396–402 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L396-L402",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "11-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23a–24a 葉，第 404–427 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L404-L427",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "11-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24a–24b 葉，第 428–436 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L428-L436",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "11-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24b–25b 葉，第 437–449 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L437-L449",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "11-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 25b–26b 葉，第 450–470 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L450-L470",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "11-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26b–27a 葉，第 471–480 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L471-L480",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "11-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27a–27b 葉，第 481–490 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L481-L490",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "11-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27b–28b 葉，第 491–503 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L491-L503",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "12-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 28b–29a 葉，第 504–518 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L504-L518",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "12-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29a–29b 葉，第 519–527 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L519-L527",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "12-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29b–30a 葉，第 528–534 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L528-L534",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "12-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30a 葉，第 535–537 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L535-L537",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "12-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30b 葉，第 539–546 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L539-L546",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "12-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31a–31b 葉，第 548–559 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L548-L559",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "12-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31b 葉，第 560–564 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L560-L564",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "13-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 32a–33b 葉，第 566–594 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L566-L594",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "13-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 33b 葉，第 595–600 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L595-L600",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "13-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34a 葉，第 602–605 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L602-L605",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "13-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34a–35a 葉，第 606–622 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L606-L622",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "13-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 35a–35b 葉，第 623–633 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L623-L633",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "13-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 35b–36b 葉，第 634–647 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L634-L647",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "13-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 36b–37a 葉，第 648–663 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L648-L663",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "14-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 37b–38b 葉，第 665–686 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L665-L686",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "14-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 38b–39a 葉，第 687–693 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L687-L693",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "14-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 39a–39b 葉，第 694–701 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L694-L701",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "14-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 39b–40a 葉，第 702–711 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L702-L711",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "14-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 40a–40b 葉，第 712–722 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L712-L722",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "14-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 40b–41a 葉，第 723–733 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L723-L733",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "14-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 41a–41b 葉，第 734–744 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_016.txt#L734-L744",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "15-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 1a–3b 葉，第 12–53 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L12-L53",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "15-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b 葉，第 54–58 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L54-L58",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "15-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b–4a 葉，第 59–62 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L59-L62",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "15-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4a 葉，第 63–68 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L63-L68",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "15-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4a–4b 葉，第 69–76 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L69-L76",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "15-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4b–5a 葉，第 77–83 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L77-L83",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "15-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5a–6a 葉，第 84–99 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L84-L99",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "16-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 6a–8b 葉，第 100–147 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L100-L147",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "16-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8b–9a 葉，第 148–152 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L148-L152",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "16-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9a–9b 葉，第 153–162 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L153-L162",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "16-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b–10a 葉，第 163–172 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L163-L172",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "16-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10a–10b 葉，第 173–182 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L173-L182",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "16-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10b–11a 葉，第 183–189 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L183-L189",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "16-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11a 葉，第 190–194 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L190-L194",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "17-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11a–13a 葉，第 195–230 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L195-L230",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "17-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13a–13b 葉，第 231–240 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L231-L240",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "17-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14a 葉，第 242–248 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L242-L248",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "17-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14a–15a 葉，第 249–261 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L249-L261",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "17-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15a–15b 葉，第 262–273 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L262-L273",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "17-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15b–16a 葉，第 274–278 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L274-L278",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "17-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16a–16b 葉，第 279–289 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L279-L289",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "18-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16b–18b 葉，第 290–326 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L290-L326",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "19-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 20b–22a 葉，第 362–389 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L362-L389",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "19-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22a–22b 葉，第 390–395 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L390-L395",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "19-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22b–23a 葉，第 396–404 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L396-L404",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "19-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23a 葉，第 405–411 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L405-L411",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "19-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23b 葉，第 413–417 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L413-L417",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "19-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23b–24a 葉，第 418–426 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L418-L426",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "19-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24a–24b 葉，第 427–432 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L427-L432",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "20-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24b–26a 葉，第 433–462 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L433-L462",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "20-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26a–26b 葉，第 463–470 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L463-L470",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "20-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26b–27a 葉，第 471–479 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L471-L479",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "20-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27a–27b 葉，第 480–487 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L480-L487",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "20-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27b 葉，第 488–492 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L488-L492",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "20-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 28a 葉，第 494–500 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L494-L500",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "20-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 28a–29a 葉，第 501–514 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L501-L514",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "21-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29a–31a 葉，第 515–549 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L515-L549",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "21-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31a–31b 葉，第 550–562 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L550-L562",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "21-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31b–32a 葉，第 563–570 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L563-L570",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "21-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 32a–32b 葉，第 571–579 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L571-L579",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "21-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 32b–33a 葉，第 580–588 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L580-L588",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "21-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 33a–33b 葉，第 589–598 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L589-L598",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "21-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 33b–34a 葉，第 599–608 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L599-L608",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "22-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34a–36a 葉，第 609–644 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L609-L644",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "22-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 36a–36b 葉，第 645–651 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L645-L651",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "22-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 36b–37a 葉，第 652–657 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L652-L657",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "22-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 37a 葉，第 658–663 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L658-L663",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "22-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 37b–38a 葉，第 665–677 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L665-L677",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "22-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 38a–39a 葉，第 678–696 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L678-L696",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "22-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 39a–39b 葉，第 697–701 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_018.txt#L697-L701",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "23-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 1a–2a 葉，第 12–33 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L12-L33",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "23-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 2b 葉，第 35–41 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L35-L41",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "23-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 2b–3b 葉，第 42–53 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L42-L53",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "23-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b 葉，第 54–58 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L54-L58",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "23-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b–4a 葉，第 59–64 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L59-L64",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "23-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4a–4b 葉，第 65–72 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L65-L72",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "23-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4b–5a 葉，第 73–81 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L73-L81",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "24-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5a–8a 葉，第 82–138 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L82-L138",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "24-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8a–8b 葉，第 139–146 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L139-L146",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "24-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8b–9a 葉，第 147–153 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L147-L153",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "24-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9a–9b 葉，第 154–162 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L154-L162",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "24-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b 葉，第 163–166 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L163-L166",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "24-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b–10a 葉，第 167–172 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L167-L172",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "24-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10a–10b 葉，第 173–183 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L173-L183",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "25-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10b–12b 葉，第 184–222 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L184-L222",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "25-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13a 葉，第 224–226 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L224-L226",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "25-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13a–13b 葉，第 227–235 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L227-L235",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "25-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13b–14a 葉，第 236–247 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L236-L247",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "25-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14a–14b 葉，第 248–253 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L248-L253",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "25-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14b–15a 葉，第 254–267 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L254-L267",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "25-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15b 葉，第 269–272 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L269-L272",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "26-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15b–17b 葉，第 273–310 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L273-L310",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "26-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 17b–18a 葉，第 311–315 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L311-L315",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "26-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18a–18b 葉，第 316–323 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L316-L323",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "26-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18b–19a 葉，第 324–337 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L324-L337",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "26-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 19a–19b 葉，第 338–345 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L338-L345",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "26-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 19b–20a 葉，第 346–354 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L346-L354",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "26-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 20a–20b 葉，第 355–360 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L355-L360",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "27-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 20b–21b 葉，第 361–382 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L361-L382",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "27-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 21b–22b 葉，第 383–397 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L383-L397",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "27-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22b–23a 葉，第 398–407 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L398-L407",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "27-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23a–23b 葉，第 408–415 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L408-L415",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "27-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23b–24b 葉，第 416–432 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L416-L432",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "27-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24b–25a 葉，第 433–440 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L433-L440",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "27-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 25a–25b 葉，第 441–449 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L441-L449",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "28-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 25b–27a 葉，第 450–477 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L450-L477",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "28-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27a 葉，第 478–481 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L478-L481",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "28-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27a–28b 葉，第 482–505 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L482-L505",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "28-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 28b 葉，第 506–510 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L506-L510",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "28-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29a 葉，第 512–519 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L512-L519",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "28-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29b–30a 葉，第 521–536 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L521-L536",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "28-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30a–30b 葉，第 537–544 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L537-L544",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "29-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30b–33b 葉，第 545–595 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L545-L595",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "29-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 33b–34a 葉，第 596–603 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L596-L603",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "29-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34a 葉，第 604–609 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L604-L609",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "29-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34b–35a 葉，第 611–620 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L611-L620",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "29-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 35a–35b 葉，第 621–633 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L621-L633",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "29-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 35b–36a 葉，第 634–642 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L634-L642",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "29-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 36a–36b 葉，第 643–652 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L643-L652",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "30-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 36b–39a 葉，第 653–694 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_020.txt#L653-L694",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "31-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 1a–3a 葉，第 12–47 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L12-L47",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "31-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3a–3b 葉，第 48–55 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L48-L55",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "31-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b–4a 葉，第 56–65 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L56-L65",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "31-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4a–4b 葉，第 66–74 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L66-L74",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "31-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4b–5b 葉，第 75–89 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L75-L89",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "31-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5b–6a 葉，第 90–98 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L90-L98",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "31-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 6a–6b 葉，第 99–107 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L99-L107",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "32-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 6b–9a 葉，第 108–152 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L108-L152",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "32-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9a 葉，第 153–159 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L153-L159",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "32-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b 葉，第 161–163 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L161-L163",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "32-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b–10a 葉，第 164–174 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L164-L174",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "32-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10a 葉，第 175–177 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L175-L177",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "32-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10b 葉，第 179–185 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L179-L185",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "32-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10b–11a 葉，第 186–191 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L186-L191",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "33-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11a–12a 葉，第 192–213 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L192-L213",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "33-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 12b 葉，第 215–222 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L215-L222",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "33-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13a 葉，第 224–231 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L224-L231",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "33-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13b–14a 葉，第 233–242 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L233-L242",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "33-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14a 葉，第 243–248 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L243-L248",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "33-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14a–14b 葉，第 249–254 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L249-L254",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "33-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14b–15a 葉，第 255–261 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L255-L261",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "34-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15a–16a 葉，第 262–279 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L262-L279",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "34-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16a 葉，第 280–285 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L280-L285",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "34-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16b 葉，第 287–288 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L287-L288",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "34-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16b–17a 葉，第 289–299 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L289-L299",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "34-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 17a–17b 葉，第 300–309 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L300-L309",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "34-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 17b–18b 葉，第 310–324 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L310-L324",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "34-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18b–19a 葉，第 325–335 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L325-L335",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "35-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 19a–20b 葉，第 336–360 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L336-L360",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "35-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 20b–21a 葉，第 361–372 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L361-L372",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "35-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 21a–21b 葉，第 373–384 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L373-L384",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "35-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22a 葉，第 386–389 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L386-L389",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "35-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22a–22b 葉，第 390–399 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L390-L399",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "35-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 22b–23a 葉，第 400–407 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L400-L407",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "35-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23a–23b 葉，第 408–416 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L408-L416",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "36-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23b–24b 葉，第 417–437 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L417-L437",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "36-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24b–25b 葉，第 438–451 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L438-L451",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "36-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 25b–26a 葉，第 452–462 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L452-L462",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "36-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26a–26b 葉，第 463–472 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L463-L472",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "36-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26b–27a 葉，第 473–479 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L473-L479",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "36-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27a–27b 葉，第 480–486 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L480-L486",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "36-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27b 葉，第 487–491 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L487-L491",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "37-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27b–29a 葉，第 492–518 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L492-L518",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "37-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29a–29b 葉，第 519–525 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L519-L525",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "37-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29b–30a 葉，第 526–532 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L526-L532",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "37-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30a–30b 葉，第 533–543 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L533-L543",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "37-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30b–31a 葉，第 544–550 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L544-L550",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "37-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31a–31b 葉，第 551–559 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L551-L559",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "37-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31b–32a 葉，第 560–568 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_022.txt#L560-L568",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "38-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 1a–2b 葉，第 12–36 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L12-L36",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "38-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 2b–3a 葉，第 37–48 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L37-L48",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "38-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3a–3b 葉，第 49–55 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L49-L55",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "38-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b–4b 葉，第 56–71 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L56-L71",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "38-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4b 葉，第 72–78 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L72-L78",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "38-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5a 葉，第 80–86 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L80-L86",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "38-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5a–6b 葉，第 87–111 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L87-L111",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "39-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 6b–8a 葉，第 112–141 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L112-L141",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "39-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8b 葉，第 143–147 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L143-L147",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "39-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8b–9a 葉，第 148–155 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L148-L155",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "39-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9a 葉，第 156–159 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L156-L159",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "39-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b 葉，第 161–165 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L161-L165",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "39-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b–10a 葉，第 166–173 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L166-L173",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "39-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10a–10b 葉，第 174–182 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L174-L182",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "43-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27b–29b 葉，第 486–524 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L486-L524",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "43-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29b–30a 葉，第 525–532 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L525-L532",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "43-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30a–30b 葉，第 533–539 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L533-L539",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "43-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30b–31a 葉，第 540–555 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L540-L555",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "43-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31b–32a 葉，第 557–571 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L557-L571",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "43-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 32a–33a 葉，第 572–585 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L572-L585",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "43-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 33a 葉，第 586–590 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_024.txt#L586-L590",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "44-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 1a–2b 葉，第 12–35 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L12-L35",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "44-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 2b–3b 葉，第 36–55 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L36-L55",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "44-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b–4a 葉，第 56–64 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L56-L64",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "44-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4a–4b 葉，第 65–73 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L65-L73",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "44-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4b 葉，第 74–77 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L74-L77",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "44-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4b–5b 葉，第 78–92 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L78-L92",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "44-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5b–6a 葉，第 93–99 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L93-L99",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "45-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 6a–8a 葉，第 100–135 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L100-L135",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "45-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8a–8b 葉，第 136–147 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L136-L147",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "45-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8b–9a 葉，第 148–158 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L148-L158",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "45-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9a–10a 葉，第 159–170 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L159-L170",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "45-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10a–10b 葉，第 176–182 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L176-L182",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "46-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11a–12b 葉，第 193–216 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L193-L216",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "46-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 12b 葉，第 217–222 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L217-L222",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "46-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13a 葉，第 224–229 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L224-L229",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "46-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13a–13b 葉，第 230–234 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L230-L234",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "46-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13b–14a 葉，第 235–243 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L235-L243",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "46-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14a 葉，第 244–247 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L244-L247",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "46-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14a–14b 葉，第 248–255 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L248-L255",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "47-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14b–16a 葉，第 256–284 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L256-L284",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "47-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16a–17a 葉，第 285–297 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L285-L297",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "47-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 17a–17b 葉，第 298–312 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L298-L312",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "47-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18a–18b 葉，第 314–324 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L314-L324",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "47-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18b–19a 葉，第 325–336 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L325-L336",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "47-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 19a–20a 葉，第 337–355 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L337-L355",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "47-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 20a–21a 葉，第 356–372 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L356-L372",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "48-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 21a–23a 葉，第 373–408 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L373-L408",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "48-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 23a–23b 葉，第 409–420 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L409-L420",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "48-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24a–24b 葉，第 422–433 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L422-L433",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "48-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 24b–25a 葉，第 434–446 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L434-L446",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "48-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 25a–25b 葉，第 447–452 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L447-L452",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "48-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 25b–26a 葉，第 453–460 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L453-L460",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "48-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26a–26b 葉，第 461–469 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L461-L469",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "49-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 26b–28b 葉，第 470–506 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L470-L506",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "49-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 28b–29a 葉，第 507–515 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L507-L515",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "49-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29a–29b 葉，第 516–523 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L516-L523",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "49-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 29b–30a 葉，第 524–532 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L524-L532",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "49-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30a–30b 葉，第 533–542 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L533-L542",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "49-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 30b 葉，第 543–546 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L543-L546",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "49-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31a–31b 葉，第 548–557 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L548-L557",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "50-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 31b–33a 葉，第 558–591 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L558-L591",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "50-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 33b–34a 葉，第 593–606 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L593-L606",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "50-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34a–34b 葉，第 607–617 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L607-L617",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "50-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34b–35b 葉，第 618–631 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L618-L631",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "50-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 35b–36a 葉，第 632–644 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L632-L644",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "50-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 36a–36b 葉，第 645–651 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L645-L651",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "50-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 36b–37a 葉，第 652–659 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_026.txt#L652-L659",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "51-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 1a–3a 葉，第 12–49 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L12-L49",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "51-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3a–3b 葉，第 50–57 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L50-L57",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "51-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 3b–4b 葉，第 58–72 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L58-L72",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "51-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 4b 葉，第 73–78 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L73-L78",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "51-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5a 葉，第 80–85 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L80-L85",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "51-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5a–5b 葉，第 86–94 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L86-L94",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "51-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 5b–6b 葉，第 95–108 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L95-L108",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "52-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 6b–8b 葉，第 109–149 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L109-L149",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "52-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 8b–9a 葉，第 150–155 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L150-L155",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "52-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 9b–10a 葉，第 165–177 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L165-L177",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "52-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10b 葉，第 179–186 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L179-L186",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "52-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11a 葉，第 188–192 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L188-L192",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "52-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11a–11b 葉，第 193–197 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L193-L197",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "53-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 11b–12b 葉，第 198–217 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L198-L217",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "53-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 12b–13a 葉，第 218–229 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L218-L229",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "53-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 13b–14b 葉，第 239–255 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L239-L255",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "53-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 14b–15a 葉，第 256–263 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L256-L263",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "53-5",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15a–15b 葉，第 264–274 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L264-L274",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "53-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 15b–16a 葉，第 275–282 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L275-L282",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "54-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 16a–18a 葉，第 283–319 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L283-L319",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "54-1",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18a–19a 葉，第 320–332 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L320-L332",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "54-3",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 19b 葉，第 341–346 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L341-L346",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "55-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 21b–23b 葉，第 381–417 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L381-L417",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "56-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 28a–29a 葉，第 495–518 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L495-L518",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "57-0",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 32b–34a 葉，第 578–602 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L578-L602",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "57-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 34b–35a 葉，第 611–621 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_028.txt#L611-L621",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "59-4",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 7a–7b 葉，第 120–129 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_030.txt#L120-L129",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "60-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 10a–10b 葉，第 177–182 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_030.txt#L177-L182",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "62-2",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 18b–19a 葉，第 329–337 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_030.txt#L329-L337",
+      "status": "已保存錄文，未逐頁校勘"
+    },
+    {
+      "id": "63-6",
+      "title": "Kanripo 文淵閣四庫全書本《周易註疏》，第 27a 葉，第 476–480 行",
+      "url": "https://github.com/kanripo/KR1a0007/blob/0fa05af11e9229b6cc6febe312d541fc6d4ec3bf/KR1a0007_030.txt#L476-L480",
+      "status": "已保存錄文，未逐頁校勘"
     }
   ]
 }

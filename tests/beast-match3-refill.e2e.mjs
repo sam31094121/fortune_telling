@@ -431,7 +431,10 @@ try {
     assert(observations.every(f=>f.busy==='true'&&f.disabled&&f.overflow==='hidden'),'no input while unsettled and entering beads stay inside board');
     assert(observations.some(f=>new Set(f.cells.map(c=>c.delay)).size>1),'stagger visible in real CSS');
     assert(observations.some(f=>f.cells.some(c=>c.animation.includes('m3RefillFall')&&c.transform!=='none')));
-    const after=await snap();assert.equal(after.cells.length,56);assert(after.scroll<=width);
+    const after=await snap();
+    const coordinates = snapshot => snapshot.cells.map(({r, c}) => [r, c]);
+    assert.deepEqual(coordinates(after), coordinates(baseline), 'refill preserves every board position');
+    assert(after.scroll<=width);
     assert.equal(await js('document.querySelectorAll("[data-fall-from]").length'),0,'all motion state settles');
     assert.equal(await js('window.__gains[0].gain.value'),1,'no extra master attenuation');
     results.push({width,frames:observations.length,sample:observations.slice(0,2),after});await save('refill-settled-'+width);

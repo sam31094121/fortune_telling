@@ -112,6 +112,10 @@ export default function DaishiCard() {
             </details>
             <a href={passage.source.url} target="_blank" rel="noreferrer" className="mt-4 block text-sm text-cyan-200 underline">{passage.source.title}・固定版本</a>
             <p className="mt-2 text-xs leading-6 text-white/55">{passage.source.authors}</p>
+            {passage.parallelEdition && <p className="mt-2 text-sm leading-6 text-white/70">
+              對讀本：<a href={passage.parallelEdition.url} target="_blank" rel="noreferrer" className="text-cyan-200 underline">{passage.parallelEdition.title}</a>
+              {' · '}{passage.parallelEdition.status} · Kanripo 錄文（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="text-cyan-200 underline">CC BY-SA 4.0</a>）
+            </p>}
             {passage.source.corrections.map(correction => <p key={correction.id} className="mt-2 text-xs leading-6 text-white/65">{correction.displayNote} <a href={correction.scanUrl} target="_blank" rel="noreferrer" className="text-cyan-200 underline">影印依據</a></p>)}
           </article>)}
           <a href={result.reading.selection.sourceUrl} target="_blank" rel="noreferrer" className="mt-4 block text-sm text-cyan-200 underline">取辭依據：{result.reading.selection.sourceTitle}</a>

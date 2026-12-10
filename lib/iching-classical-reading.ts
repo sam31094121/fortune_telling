@@ -17,6 +17,7 @@ export function readClassicalPassages(primary: number, changed: number, moving: 
       title: `${reference.hexagram === 'primary' ? '本卦' : '變卦'}・${chapter.chapter.split('·').at(-1)}・${passage.label}`,
       priority: reference.priority, priorityLabel: reference.priority === 'primary' ? '主要取辭' : '並讀取辭',
       text: passage.text,
+      parallelEdition: skill.parallelEditionReferences.find(entry => entry.id === `${number}-${index}`),
       source: { title: `《周易正義》${chapter.chapter}`, url:chapter.sourceUrl,
         authors:'王弼、韓康伯注；孔穎達等正義', status:chapter.sourceStatus,
         chapterSha256:chapter.sourceSha256, passageSha256:passage.sha256,

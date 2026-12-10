@@ -65,6 +65,15 @@ function buildGeneratedData(root = process.cwd()) {
   };
   for (const [name, key] of Object.entries(BLOCKS)) out[key] = blocks[name];
   out.classicalCorpus = require('./iching-classical-corpus.cjs').buildClassicalCorpus(text, out.classicalCollation.corrections);
+  const { manifest, status } = out.classicalCollation.parallelEdition;
+  const edition = JSON.parse(fs.readFileSync(path.join(root, manifest), 'utf8'));
+  out.parallelEditionReferences = edition.passages.map(({ id, source, folios }) => {
+    const lines = new URL(source).hash.match(/^#L(\d+)-L(\d+)$/);
+    if (!lines || !folios.length) throw new Error(`缺少文淵閣本來源定位：${id}`);
+    const leaves = [...new Set(folios.map(folio => folio.split('-').pop()))].join('–');
+    const title = `${edition.edition}，第 ${leaves} 葉，第 ${lines[1]}–${lines[2]} 行`;
+    return { id, title, url: source, status };
+  });
   return out;
 }
 
