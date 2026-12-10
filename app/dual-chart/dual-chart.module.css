@@ -1519,10 +1519,10 @@ details[open] > summary .moreHint::after {
 .printPreview:not(.monochrome) .baziReport .reportFooter{border-top-color:#a98836}
 .printPreview:not(.monochrome) .shenshaPillars>div{background:#fffcf3!important;border-color:#d8c996}
 .printPreview:not(.monochrome) .shenshaPillars h4{color:#2a1c38!important;border-bottom-color:#e6d5a0}
-.printPreview:not(.monochrome) .ziweiPrintSheet .chart{background:#c3a964!important;border-color:#a98836!important;box-shadow:0 0 0 1px #e6d5a0}
-.printPreview:not(.monochrome) .ziweiPrintSheet .cell{background:#fffcf3!important;border-color:#ece1c3}
-.printPreview:not(.monochrome) .ziweiPrintSheet .cell.life{background:#f6ecd0!important}
-.printPreview:not(.monochrome) .ziweiPrintSheet .cell.body{background:#e1efe9!important}
+.printPreview:not(.monochrome) .ziweiPrintSheet .chart{background:#a48242!important;border-color:#795817!important;box-shadow:0 0 0 1px #e6d5a0}
+.printPreview:not(.monochrome) .ziweiPrintSheet .cell{background:#fffdfa!important;border-color:#d9c8a5}
+.printPreview:not(.monochrome) .ziweiPrintSheet .cell.life{background:#f3e4bc!important}
+.printPreview:not(.monochrome) .ziweiPrintSheet .cell.body{background:#deede3!important}
 .printPreview:not(.monochrome) .ziweiPrintSheet .center{background:#f7f1e2!important;border-color:#c3a964;box-shadow:inset 0 0 0 1px #e6d5a0}
 .printPreview:not(.monochrome) .ziweiPrintSheet .center strong{color:#2a1c38!important;border-bottom-color:#a98836}
 .printPreview:not(.monochrome) .ziweiPrintSheet .printLegend{border-top-color:#c3a964}
@@ -1534,7 +1534,7 @@ details[open] > summary .moreHint::after {
   .printPreview:not(.monochrome) .ziweiPrintSheet .chart{box-shadow:0 0 0 1px #e6d5a0!important}
   .printPreview:not(.monochrome) .ziweiPrintSheet .center{box-shadow:inset 0 0 0 1px #e6d5a0!important}
 }
-.printPreview:not(.monochrome) .ziweiPrintSheet .center :is(.compactGrid,.luckGrid) th{background:#3a2a4d!important;color:#ecd9a0!important;border-color:#54426b}
+.printPreview:not(.monochrome) .ziweiPrintSheet .center :is(.compactGrid,.luckGrid) th{background:#26333c!important;color:#f4e1af!important;border-color:#626365}
 .printPreview:not(.monochrome) .ziweiPrintSheet .center :is(.compactGrid,.luckGrid) td{border-color:#ddd2b8}
 
 /* ── 畫面版（八字、紫微）稀有色質感升級（2026-11-24 修圖技能檔案）──────────────
@@ -1834,8 +1834,8 @@ details[open] > summary .moreHint::after {
 .seasonStar figcaption span:last-child { color: #e9b4c3; }
 
 .printPreview .seasonStar {
-  max-width: 76mm;
-  margin: 1mm auto;
+  max-width: 80mm;
+  margin: 5mm auto 1mm;
   padding: 0;
   background: white;
   break-inside: avoid;
@@ -1846,7 +1846,7 @@ details[open] > summary .moreHint::after {
   .printPreview .seasonStar > svg { display: block !important; }
   .printPreview.monochrome .seasonStar > svg { filter: grayscale(1) !important; }
 }
-.printPreview .seasonStar g text:nth-last-child(-n+2) {
+.printPreview .seasonStar svg > g > text:nth-last-child(-n+2) {
   fill: #302737;
   stroke: #fff;
 }
@@ -1958,3 +1958,26 @@ details[open] > summary .moreHint::after {
 
 .printPreview .compactGrid [data-element] { --bazi-display-ink: var(--paper-ink); }
 .printPreview.monochrome .compactGrid [data-element] { --bazi-display-ink: currentColor; }
+
+/* 客戶彩色 A4：深墨底托淡金字，白紙上的金字另用古金。 */
+.printPreview:not(.monochrome) .fusedChart {
+  --chart-antique-gold: #795817;
+  --chart-rule-gold: #a48242;
+  --chart-light-gold: #f4e1af;
+}
+.printPreview:not(.monochrome) .results > .fusedChart > h2 {
+  box-shadow: 0 2px 0 var(--chart-rule-gold), 0 5px 0 #e9dbb8 !important;
+}
+.printPreview:not(.monochrome) .fusedChart .birthBand {
+  background: #faf6ec !important;
+  border-color: var(--chart-rule-gold);
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport :is(.pillarGrid, .luckGrid, .annualGrid) th:not(.annualRange) {
+  background: #26333c !important;
+  color: var(--chart-light-gold) !important;
+  border-color: #626365;
+}
+.printPreview:not(.monochrome) .fusedChart .pillarElement[data-element="金"] { --pillar-ink: var(--chart-antique-gold); }
+.printPreview:not(.monochrome) .fusedChart .pillarElement[data-element="木"] { --pillar-ink: #205c40; }
+.printPreview:not(.monochrome) .fusedChart .pillarElement[data-element="土"] { --pillar-ink: #80482d; }
+.printPreview:not(.monochrome) .fusedChart .pillarElement[data-element="火"] { --pillar-ink: #983d36; }

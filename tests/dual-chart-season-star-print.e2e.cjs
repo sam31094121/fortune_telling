@@ -86,8 +86,10 @@ const fs = require('fs');
    assert.equal(await star.locator('line').count(),10);
    for(const node of await star.locator(':scope > g').all()) {
      const texts=await node.locator('text').allTextContents();
-     assert.match(texts[1],/^[旺相休囚死]$/);
-     assert.match(texts[2],/%$/);
+     const glyph=await node.locator('path[aria-label]').count();
+     assert.equal(glyph,mono?0:1);
+     assert.match(texts[mono?1:0],/^[旺相休囚死]$/);
+     assert.match(texts[mono?2:1],/%$/);
    }
    const writingRoom=await page.locator('[class*=printNotes] span').evaluate(label=>{
      const footer=label.closest('[class*=baziReport]').querySelector('footer');

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>五行高端配色・字體與框架視覺規範</title>
+<style>
+  :root {
+    --wx-bg-obsidian: #050612;
+    --wx-surface: #0B0D18;
+    --wx-card: #11141F;
+    --wx-card-raised: #171B2A;
+    --wx-text-parchment: #F5F0E1;
+    --wx-text-sub: #B9B1C4;
+    --wx-text-meta: #948CA6;
+    --wx-brand-gold: #BCA165;
+
+    --wx-metal-primary: #C3CCD6; --wx-metal-secondary: #6E7C8A; --wx-metal-text: #E6EBF0; --wx-metal-hi: #F2F5F8;
+    --wx-wood-primary: #3FA47C;  --wx-wood-secondary: #1E5A4C;  --wx-wood-text: #B9E5D1;  --wx-wood-hi: #6FC7A2;
+    --wx-water-primary: #5B8FD6; --wx-water-secondary: #2A4677; --wx-water-text: #C9DCF6; --wx-water-hi: #8FB6EA;
+    --wx-fire-primary: #DC5A42;  --wx-fire-secondary: #8A3226;  --wx-fire-text: #F7CCBB;  --wx-fire-hi: #F08A6E;
+    --wx-earth-primary: #CC9A4E; --wx-earth-secondary: #8A6636; --wx-earth-text: #F2DDB0; --wx-earth-hi: #E3BE7C;
+
+    --wx-font-title: "Noto Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
+    --wx-font-brush: "DFKai-SB", "STKaiti", "KaiTi", "BiauKai", serif;
+    --wx-font-body: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    --wx-font-meta: Consolas, "Cascadia Mono", ui-monospace, "Noto Sans TC", monospace;
+  }
+  [data-element="metal"] { --p: var(--wx-metal-primary); --s: var(--wx-metal-secondary); --t: var(--wx-metal-text); --hi: var(--wx-metal-hi); }
+  [data-element="wood"]  { --p: var(--wx-wood-primary);  --s: var(--wx-wood-secondary);  --t: var(--wx-wood-text);  --hi: var(--wx-wood-hi); }
+  [data-element="water"] { --p: var(--wx-water-primary); --s: var(--wx-water-secondary); --t: var(--wx-water-text); --hi: var(--wx-water-hi); }
+  [data-element="fire"]  { --p: var(--wx-fire-primary);  --s: var(--wx-fire-secondary);  --t: var(--wx-fire-text);  --hi: var(--wx-fire-hi); }
+  [data-element="earth"] { --p: var(--wx-earth-primary); --s: var(--wx-earth-secondary); --t: var(--wx-earth-text); --hi: var(--wx-earth-hi); }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1280px;
+    font-family: var(--wx-font-body);
+    color: var(--wx-text-parchment);
+    background:
+      radial-gradient(900px 420px at 50% -80px, rgba(188, 161, 101, 0.14), transparent 70%),
+      radial-gradient(700px 500px at 0% 40%, rgba(79, 53, 218, 0.10), transparent 70%),
+      var(--wx-bg-obsidian);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { padding: 56px 56px 48px; }
+
+  /* header */
+  .hero { text-align: center; margin-bottom: 48px; }
+  .hero .eyebrow { font-family: var(--wx-font-meta); font-size: 13px; letter-spacing: 0.42em; color: var(--wx-brand-gold); margin-bottom: 18px; }
+  .hero h1 { font-family: var(--wx-font-title); font-weight: 900; font-size: 46px; letter-spacing: 0.16em; margin: 0 0 14px; line-height: 1.25;
+             background: linear-gradient(180deg, #FFF8E6 0%, #F5F0E1 45%, #CDBE97 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { font-size: 16px; color: var(--wx-text-sub); letter-spacing: 0.08em; }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }
+  .ornament i { display: block; width: 220px; height: 1px; background: linear-gradient(90deg, transparent, var(--wx-brand-gold)); }
+  .ornament i:last-child { background: linear-gradient(90deg, var(--wx-brand-gold), transparent); }
+  .ornament b { width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid var(--wx-brand-gold); display: block; }
+
+  /* sections */
+  .section { margin-top: 52px; }
+  .sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 22px; }
+  .sec-no { font-family: var(--wx-font-title); font-size: 15px; letter-spacing: 0.3em; color: var(--wx-brand-gold); }
+  .sec-title { font-family: var(--wx-font-title); font-weight: 700; font-size: 28px; letter-spacing: 0.14em; margin: 0; }
+  .sec-note { margin-left: auto; font-size: 13px; color: var(--wx-text-meta); letter-spacing: 0.06em; }
+
+  /* frame base */
+  .wx-frame {
+    position: relative; border-radius: 18px;
+    background:
+      radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(--p) 7%, transparent), transparent 62%),
+      var(--wx-card);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .wx-frame::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(135deg, var(--hi) 0%, var(--p) 28%, var(--s) 62%, var(--p) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+  }
+  .wx-frame::after {
+    content: ""; position: absolute; inset: 5px; border-radius: 13px;
+    border: 1px solid color-mix(in srgb, var(--p) 35%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); pointer-events: none;
+  }
+
+  /* section 1 palette */
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .pal { padding: 26px 20px 22px; }
+  .pal .glyph {
+    font-family: var(--wx-font-brush); font-size: 64px; line-height: 1; color: var(--t);
+    text-align: center; margin: 4px 0 6px;
+    text-shadow: 0 0 28px color-mix(in srgb, var(--p) 45%, transparent);
+  }
+  .pal .ename { text-align: center; font-family: var(--wx-font-meta); font-size: 12px; letter-spacing: 0.32em; color: var(--wx-text-meta); text-transform: uppercase; margin-bottom: 4px; }
+  .pal .mood { text-align: center; font-size: 13px; color: var(--wx-text-sub); letter-spacing: 0.06em; margin-bottom: 18px; }
+  .sw { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .sw .chip { width: 44px; height: 44px; border-radius: 10px; flex: none; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 10px rgba(0,0,0,0.4); }
+  .sw .lab { font-size: 13px; color: var(--wx-text-sub); letter-spacing: 0.08em; }
+  .sw .hex { font-family: var(--wx-font-meta); font-size: 15px; color: var(--wx-text-parchment); letter-spacing: 0.06em; margin-top: 2px; }
+  .pal .grad { margin-top: 14px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--hi), var(--p) 35%, var(--s) 75%, var(--p)); }
+  .pal .gradlab { margin-top: 8px; text-align: center; font-size: 11px; letter-spacing: 0.12em; color: var(--wx-text-meta); }
+
+  /* section 2 typography */
+  .typo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ty { padding: 26px 26px 24px; background: var(--wx-surface); }
+  .ty .tag { display: inline-block; font-family: var(--wx-font-meta); font-size: 12px; letter-spacing: 0.24em; color: var(--wx-brand-gold); border: 1px solid rgba(188,161,101,0.45); border-radius: 999px; padding: 4px 12px; margin-bottom: 18px; }
+  .ty .spec { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); font-family: var(--wx-font-meta); font-size: 12px; line-height: 1.8; color: var(--wx-text-meta); letter-spacing: 0.04em; }
+  .ty .spec b { color: var(--wx-text-sub); font-weight: 500; }
+  .t-title { font-family: var(--wx-font-title); font-weight: 700; font-size: 30px; letter-spacing: 0.16em; line-height: 1.3; color: var(--wx-text-parchment); }
+  .t-brush { font-family: var(--wx-font-brush); font-size: 44px; letter-spacing: 0.08em; line-height: 1.2; color: var(--wx-earth-text); margin-top: 10px; }
+  .t-body { font-size: 16px; line-height: 1.85; letter-spacing: 0.02em; color: var(--wx-text-parchment); }
+  .t-body + .t-body { margin-top: 10px; color: var(--wx-text-sub); }
+  .t-cap { font-family: var(--wx-font-meta); font-size: 13px; letter-spacing: 0.1em; line-height: 1.6; color: var(--wx-text-meta); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip-tag { font-family: var(--wx-font-body); font-size: 12px; letter-spacing: 0.12em; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--p); color: var(--t); background: color-mix(in srgb, var(--s) 35%, transparent); }
+  .nums { display: flex; gap: 18px; margin-top: 14px; font-family: var(--wx-font-meta); font-size: 14px; color: var(--wx-text-sub); letter-spacing: 0.06em; }
+  .nums b { color: var(--wx-text-parchment); font-weight: 600; }
+
+  /* section 3 UI demos */
+  .demo { display: grid; grid-template-columns: 470px 1fr; gap: 22px; align-items: stretch; }
+  .demo-col-title { font-family: var(--wx-font-title); font-size: 18px; letter-spacing: 0.16em; color: var(--wx-text-sub); margin: 0 0 14px; display: flex; align-items: center; gap: 12px; }
+  .demo-col-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(188,161,101,0.5), transparent); }
+
+  /* iching */
+  .iching { padding: 26px 26px 22px; }
+  .iching .top { display: flex; justify-content: space-between; align-items: center; }
+  .iching .card-name { font-family: var(--wx-font-title); font-weight: 700; font-size: 20px; letter-spacing: 0.2em; color: var(--wx-metal-text); }
+  .iching .pill { font-size: 11px; letter-spacing: 0.14em; color: var(--wx-text-meta); border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 3px 10px; }
+  .hex-row { display: grid; grid-template-columns: 1fr 54px 1fr; gap: 10px; margin-top: 20px; align-items: stretch; }
+  .hexbox { position: relative; border-radius: 14px; padding: 16px 12px 14px; text-align: center; background: var(--wx-card-raised); }
+  .hexbox::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(135deg, var(--hi), var(--p) 35%, var(--s) 70%, var(--p));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; }
+  .hexbox .k { font-size: 12px; letter-spacing: 0.3em; color: var(--wx-text-sub); }
+  .gua { display: flex; flex-direction: column-reverse; gap: 7px; width: 84px; margin: 14px auto 12px; }
+  .yao { display: flex; gap: 10px; height: 8px; }
+  .yao span { flex: 1; border-radius: 2px; background: linear-gradient(180deg, #E6EBF0, #AEB8C2); box-shadow: 0 1px 0 rgba(0,0,0,0.5); }
+  .yao.mv span { background: linear-gradient(180deg, #F08A6E, #DC5A42); box-shadow: 0 0 10px rgba(220,90,66,0.55); }
+  .hexbox .nm { font-family: var(--wx-font-brush); font-size: 34px; letter-spacing: 0.08em; line-height: 1.15; color: var(--t); }
+  .hexbox .tri { margin-top: 4px; font-size: 12px; letter-spacing: 0.12em; color: var(--wx-text-meta); }
+  .arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--wx-brand-gold); font-size: 12px; letter-spacing: 0.1em; }
+  .arrow .a { font-size: 26px; line-height: 1; }
+  .moving { margin-top: 16px; display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.08em; color: var(--wx-text-sub); }
+  .moving b { color: var(--wx-fire-text); font-weight: 600; }
+  .moving .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wx-fire-primary); box-shadow: 0 0 8px rgba(220,90,66,0.7); }
+
+  .zhujing { position: relative; margin-top: 18px; border-radius: 14px; padding: 18px 20px 16px;
+    background: radial-gradient(120% 90% at 50% 0%, rgba(204,154,78,0.07), transparent 65%), var(--wx-card-raised); }
+  .zhujing::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(135deg, var(--wx-earth-hi), var(--wx-earth-primary) 35%, var(--wx-earth-secondary) 70%, var(--wx-earth-primary));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; }
+  .zhujing .h { display: flex; justify-content: space-between; align-items: baseline; }
+  .zhujing .h .l { font-family: var(--wx-font-title); font-weight: 700; font-size: 17px; letter-spacing: 0.2em; color: var(--wx-earth-text); }
+  .zhujing .h .r { font-size: 11px; letter-spacing: 0.14em; color: var(--wx-text-meta); }
+  .zhujing p { margin: 12px 0 0; font-family: var(--wx-font-title); font-size: 16px; line-height: 1.9; letter-spacing: 0.04em; color: var(--wx-text-parchment); }
+  .src { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; flex-wrap: wrap; gap: 8px 16px; font-family: var(--wx-font-meta); font-size: 12px; letter-spacing: 0.06em; color: var(--wx-text-meta); }
+  .src u { text-decoration: none; color: #C9B98F; border-bottom: 1px solid rgba(188,161,101,0.45); }
+
+  /* beast */
+  .beast-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .beast { padding: 18px 10px 16px; text-align: center; overflow: hidden; }
+  .beast[data-element="metal"]::after { /* brushed texture only on metal */
+  }
+  .beast .brush-lines { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px); }
+  .beast .seal { width: 46px; height: 46px; margin: 4px auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: var(--wx-font-brush); font-size: 26px; color: var(--t);
+    border: 1px solid var(--p);
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--p) 28%, transparent), color-mix(in srgb, var(--s) 55%, transparent) 70%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 0 18px color-mix(in srgb, var(--p) 25%, transparent); }
+  .beast .fr { font-family: var(--wx-font-meta); font-size: 11px; letter-spacing: 0.26em; color: var(--wx-text-meta); }
+  .beast .nm { font-family: var(--wx-font-brush); font-size: 38px; line-height: 1.15; letter-spacing: 0.06em; color: var(--t); margin-top: 4px;
+    text-shadow: 0 0 22px color-mix(in srgb, var(--p) 40%, transparent); }
+  .beast .dv { height: 1px; margin: 12px 14px; background: linear-gradient(90deg, transparent, var(--p), transparent); position: relative; }
+  .beast .dv::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; transform: translate(-50%, -50%) rotate(45deg); background: var(--p); }
+  .beast .el { font-size: 13px; letter-spacing: 0.2em; color: var(--wx-text-sub); }
+  .beast .tags { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+  .beast .tg { font-size: 11px; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; color: var(--t); border: 1px solid color-mix(in srgb, var(--p) 70%, transparent); background: color-mix(in srgb, var(--s) 30%, transparent); }
+  .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .state { border-radius: 12px; padding: 14px 16px; background: var(--wx-surface); border: 1px solid rgba(255,255,255,0.06); }
+  .state .sl { font-family: var(--wx-font-meta); font-size: 11px; letter-spacing: 0.2em; color: var(--wx-text-meta); margin-bottom: 10px; }
+  .state .mini { height: 54px; border-radius: 10px; position: relative; background: var(--wx-card); display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.14em; color: var(--wx-water-text); }
+  .state .mini::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(135deg, var(--wx-water-hi), var(--wx-water-primary) 35%, var(--wx-water-secondary) 70%, var(--wx-water-primary));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; }
+  .state.hover .mini { box-shadow: 0 0 0 1px rgba(91,143,214,0.6), 0 10px 26px rgba(91,143,214,0.28); }
+  .state.active .mini { transform: translateY(1px); box-shadow: inset 0 0 0 1px rgba(42,70,119,0.9), inset 0 0 22px rgba(91,143,214,0.18); }
+  .state.active .mini::before { padding: 1.5px; background: var(--wx-water-primary); }
+
+  .foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid rgba(188,161,101,0.25); display: flex; justify-content: space-between; font-family: var(--wx-font-meta); font-size: 12px; letter-spacing: 0.08em; color: var(--wx-text-meta); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">TAIJI · FIVE ELEMENTS DESIGN SYSTEM</div>
+    <h1>五行高端配色・字體與框架視覺規範</h1>
+    <div class="sub">易經八卦卡　·　神獸對戰卡　｜　暗底東方玄學　｜　手機 390px 可讀　｜　WCAG AA</div>
+    <div class="ornament"><i></i><b></b><i></i></div>
+  </header>
+
+  <!-- Section 1 -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">壹</span><h2 class="sec-title">五行配色三階</h2><span class="sec-note">主色 Primary　·　輔色 Secondary　·　文字色 Text</span></div>
+    <div class="palette">
+      <div class="wx-frame pal" data-element="metal">
+        <div class="glyph">金</div><div class="ename">Metal</div><div class="mood">髮絲銀・槍灰</div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#F2F5F8,#C3CCD6 45%,#8E9AA6)"></div><div><div class="lab">主色 Primary</div><div class="hex">#C3CCD6</div></div></div>
+        <div class="sw"><div class="chip" style="background:#6E7C8A"></div><div><div class="lab">輔色 Secondary</div><div class="hex">#6E7C8A</div></div></div>
+        <div class="sw"><div class="chip" style="background:#E6EBF0"></div><div><div class="lab">文字色 Text</div><div class="hex">#E6EBF0</div></div></div>
+        <div class="grad"></div><div class="gradlab">金屬漸層邊</div>
+      </div>
+      <div class="wx-frame pal" data-element="wood">
+        <div class="glyph">木</div><div class="ename">Wood</div><div class="mood">翠玉・深青</div>
+        <div class="sw"><div class="chip" style="background:#3FA47C"></div><div><div class="lab">主色 Primary</div><div class="hex">#3FA47C</div></div></div>
+        <div class="sw"><div class="chip" style="background:#1E5A4C"></div><div><div class="lab">輔色 Secondary</div><div class="hex">#1E5A4C</div></div></div>
+        <div class="sw"><div class="chip" style="background:#B9E5D1"></div><div><div class="lab">文字色 Text</div><div class="hex">#B9E5D1</div></div></div>
+        <div class="grad"></div><div class="gradlab">翠玉漸層邊</div>
+      </div>
+      <div class="wx-frame pal" data-element="water">
+        <div class="glyph">水</div><div class="ename">Water</div><div class="mood">琉璃藍・墨藍</div>
+        <div class="sw"><div class="chip" style="background:#5B8FD6"></div><div><div class="lab">主色 Primary</div><div class="hex">#5B8FD6</div></div></div>
+        <div class="sw"><div class="chip" style="background:#2A4677"></div><div><div class="lab">輔色 Secondary</div><div class="hex">#2A4677</div></div></div>
+        <div class="sw"><div class="chip" style="background:#C9DCF6"></div><div><div class="lab">文字色 Text</div><div class="hex">#C9DCF6</div></div></div>
+        <div class="grad"></div><div class="gradlab">琉璃漸層邊</div>
+      </div>
+      <div class="wx-frame pal" data-element="fire">
+        <div class="glyph">火</div><div class="ename">Fire</div><div class="mood">朱砂・琥珀紅</div>
+        <div class="sw"><div class="chip" style="background:#DC5A42"></div><div><div class="lab">主色 Primary</div><div class="hex">#DC5A42</div></div></div>
+        <div class="sw"><div class="chip" style="background:#8A3226"></div><div><div class="lab">輔色 Secondary</div><div class="hex">#8A3226</div></div></div>
+        <div class="sw"><div class="chip" style="background:#F7CCBB"></div><div><div class="lab">文字色 Text</div><div class="hex">#F7CCBB</div></div></div>
+        <div class="grad"></div><div class="gradlab">朱砂漸層邊</div>
+      </div>
+      <div class="wx-frame pal" data-element="earth">
+        <div class="glyph">土</div><div class="ename">Earth</div><div class="mood">琥珀・陶土</div>
+        <div class="sw"><div class="chip" style="background:#CC9A4E"></div><div><div class="lab">主色 Primary</div><div class="hex">#CC9A4E</div></div></div>
+        <div class="sw"><div class="chip" style="background:#8A6636"></div><div><div class="lab">輔色 Secondary</div><div class="hex">#8A6636</div></div></div>
+        <div class="sw"><div class="chip" style="background:#F2DDB0"></div><div><div class="lab">文字色 Text</div><div class="hex">#F2DDB0</div></div></div>
+        <div class="grad"></div><div class="gradlab">琥珀漸層邊</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">貳</span><h2 class="sec-title">字體層級</h2><span class="sec-note">標題　·　內文　·　註解／數據標籤</span></div>
+    <div class="typo">
+      <div class="wx-frame ty">
+        <span class="tag">標題 TITLE</span>
+        <div class="t-title">易經八卦・本卦</div>
+        <div class="t-brush">天水訟</div>
+        <div class="spec"><b>標題</b>　Noto Serif TC／思源宋體・Songti TC・PMingLiU<br>字重 700～900　字距 0.12～0.18em　行高 1.3<br><b>牌名點綴</b>　DFKai-SB 標楷體／STKaiti<br>字距 0.06～0.10em　只用於卦名・獸名・元素字</div>
+      </div>
+      <div class="wx-frame ty">
+        <span class="tag">內文 BODY</span>
+        <div class="t-body">卦辭與經注是手機上最長的閱讀段落。<br>內文用沉穩無襯線，字級不小於 14px，<br>行高放寬到 1.8，字色用宣紙白，<br>暗底不刺眼，久讀也不疲勞。</div>
+        <div class="t-body">次要說明改用淡紫灰，<br>層級清楚，也不搶正文。</div>
+        <div class="spec"><b>內文</b>　Microsoft JhengHei・PingFang TC・Noto Sans TC<br>字重 400　字距 0.02em　行高 1.75～1.85<br>主文字 #F5F0E1　次要 #B9B1C4</div>
+      </div>
+      <div class="wx-frame ty">
+        <span class="tag">註解／標籤 CAPTION</span>
+        <div class="t-cap">來源：《周易正義》　版本：影像核定<br>擲幣紀錄：六次確認　時間 17:37（台北時間）</div>
+        <div class="chips">
+          <span class="chip-tag" data-element="metal">金・白虎</span>
+          <span class="chip-tag" data-element="wood">木・青龍</span>
+          <span class="chip-tag" data-element="water">水・玄武</span>
+          <span class="chip-tag" data-element="fire">火・朱雀</span>
+          <span class="chip-tag" data-element="earth">土・麒麟</span>
+        </div>
+        <div class="nums"><span>動爻 <b>初・二・五</b></span><span>冷卻 <b>03.0s</b></span><span>回合 <b>12</b></span></div>
+        <div class="spec"><b>註解</b>　Consolas／等寬 + Noto Sans TC<br>字重 500　字距 0.08～0.14em　11～12px<br>註解色 #948CA6（卡片底 5.74:1）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section">
+    <div class="sec-head"><span class="sec-no">參</span><h2 class="sec-title">框架實戰示範</h2><span class="sec-note">外框漸層邊　·　內描邊　·　氣氛底光　·　互動態</span></div>
+    <div class="demo">
+      <div>
+        <h3 class="demo-col-title">易經八卦卡</h3>
+        <div class="wx-frame iching" data-element="metal">
+          <div class="top"><div class="card-name">易經八卦</div><div class="pill">金框・本卦主體</div></div>
+          <div class="hex-row">
+            <div class="hexbox" data-element="metal">
+              <div class="k">本　卦</div>
+              <div class="gua">
+                <!-- 自下而上：初陰(動)・二陽(動)・三陰・四陽・五陽(動)・上陽 -->
+                <div class="yao mv"><span></span><span></span></div>
+                <div class="yao mv"><span></span></div>
+                <div class="yao"><span></span><span></span></div>
+                <div class="yao"><span></span></div>
+                <div class="yao mv"><span></span></div>
+                <div class="yao"><span></span></div>
+              </div>
+              <div class="nm">天水訟</div>
+              <div class="tri">上乾 ☰　下坎 ☵</div>
+            </div>
+            <div class="arrow"><span>動爻</span><span class="a">→</span></div>
+            <div class="hexbox" data-element="water">
+              <div class="k">變　卦</div>
+              <div class="gua">
+                <!-- 自下而上：初陽・二陰・三陰・四陽・五陰・上陽 -->
+                <div class="yao"><span></span></div>
+                <div class="yao"><span></span><span></span></div>
+                <div class="yao"><span></span><span></span></div>
+                <div class="yao"><span></span></div>
+                <div class="yao"><span></span><span></span></div>
+                <div class="yao"><span></span></div>
+              </div>
+              <div class="nm">火雷噬嗑</div>
+              <div class="tri">上離 ☲　下震 ☳</div>
+            </div>
+          </div>
+          <div class="moving"><span class="dot"></span><span>動爻：<b>初爻・二爻・五爻</b>（朱砂標示）</span></div>
+
+          <div class="zhujing">
+            <div class="h"><div class="l">經注</div><div class="r">土框・子面板</div></div>
+            <p>此區放置經注原文與來源版本。<br>襯線刻本字、行高 1.9，<br>陶土琥珀框讓古籍文字安靜呈現。</p>
+            <div class="src"><span>來源：<u>《周易正義》</u></span><span>版本紀錄</span><span>來源連結 ↗</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="demo-col-title">神獸對戰卡・五行框</h3>
+        <div class="beast-grid">
+          <div class="wx-frame beast" data-element="metal"><div class="brush-lines"></div><div class="seal">金</div><div class="fr">金框</div><div class="nm">白虎</div><div class="dv"></div><div class="el">金　·　西方</div></div>
+          <div class="wx-frame beast" data-element="wood"><div class="seal">木</div><div class="fr">木框</div><div class="nm">青龍</div><div class="dv"></div><div class="el">木　·　東方</div></div>
+          <div class="wx-frame beast" data-element="water"><div class="seal">水</div><div class="fr">水框</div><div class="nm">玄武</div><div class="dv"></div><div class="el">水　·　北方</div></div>
+          <div class="wx-frame beast" data-element="fire"><div class="seal">火</div><div class="fr">火框</div><div class="nm">朱雀</div><div class="dv"></div><div class="el">火　·　南方</div></div>
+          <div class="wx-frame beast" data-element="earth"><div class="seal">土</div><div class="fr">土框</div><div class="nm">麒麟</div><div class="dv"></div><div class="el">土　·　中宮</div></div>
+        </div>
+
+        <div class="states">
+          <div class="state"><div class="sl">DEFAULT 預設</div><div class="mini">1px 漸層外框＋內描邊</div></div>
+          <div class="state hover"><div class="sl">HOVER 懸停</div><div class="mini">主色外發光 60%</div></div>
+          <div class="state active"><div class="sl">ACTIVE 選取</div><div class="mini">主色實線 1.5px・微下沉</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>設計規範提案・未套用至任何現有程式或樣式</span>
+    <span>底色 #050612（沿用全站）　品牌金 #BCA165　宣紙白 #F5F0E1</span>
+  </footer>
+</div>
+</body>
+</html>

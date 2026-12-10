@@ -8,13 +8,13 @@ import styles from './dual-chart.module.css';
  * 融合卡片：八字神煞命盤
  * 完全融合展示：八字四柱 + 特星神煞 + 易經解讀
  */
-export default function BaziIChingShenShaCard({ result, language = 'zh', monochrome = false }: { result: DualChartResult; language?: string; monochrome?: boolean }) {
+export default function BaziIChingShenShaCard({ result, colorPrint = false, language = 'zh', monochrome = false }: { result: DualChartResult; colorPrint?: boolean; language?: string; monochrome?: boolean }) {
   return (
     <article className={`${styles.panel} ${styles.fusedChart}`} data-card="bazi-iching-shensha" data-print-fit>
       <h2><img className={styles.baziPrintTitle} src="/bazi-masa-heading.svg" alt="八字神煞命盤" /></h2>
 
       {/* 八字命盤部分 - 保留核心，隱藏ShenShaCard（在融合卡片中單獨顯示） */}
-      <BaziChart result={result} monochrome={monochrome} language={language} hideShenShaCard={true} />
+      <BaziChart colorPrint={colorPrint} result={result} monochrome={monochrome} language={language} hideShenShaCard={true} />
       {result.baziSourceGuide && <details className={styles.baziSourceGuide} data-bazi-source-guide>
         <summary>{result.baziSourceGuide.title}</summary>
         <div>
