@@ -1519,10 +1519,10 @@ details[open] > summary .moreHint::after {
 .printPreview:not(.monochrome) .baziReport .reportFooter{border-top-color:#a98836}
 .printPreview:not(.monochrome) .shenshaPillars>div{background:#fffcf3!important;border-color:#d8c996}
 .printPreview:not(.monochrome) .shenshaPillars h4{color:#2a1c38!important;border-bottom-color:#e6d5a0}
-.printPreview:not(.monochrome) .ziweiPrintSheet .chart{background:#a48242!important;border-color:#795817!important;box-shadow:0 0 0 1px #e6d5a0}
-.printPreview:not(.monochrome) .ziweiPrintSheet .cell{background:#fffdfa!important;border-color:#d9c8a5}
-.printPreview:not(.monochrome) .ziweiPrintSheet .cell.life{background:#f3e4bc!important}
-.printPreview:not(.monochrome) .ziweiPrintSheet .cell.body{background:#deede3!important}
+.printPreview:not(.monochrome) .ziweiPrintSheet .chart{background:#c3a964!important;border-color:#a98836!important;box-shadow:0 0 0 1px #e6d5a0}
+.printPreview:not(.monochrome) .ziweiPrintSheet .cell{background:#fffcf3!important;border-color:#ece1c3}
+.printPreview:not(.monochrome) .ziweiPrintSheet .cell.life{background:#f6ecd0!important}
+.printPreview:not(.monochrome) .ziweiPrintSheet .cell.body{background:#e1efe9!important}
 .printPreview:not(.monochrome) .ziweiPrintSheet .center{background:#f7f1e2!important;border-color:#c3a964;box-shadow:inset 0 0 0 1px #e6d5a0}
 .printPreview:not(.monochrome) .ziweiPrintSheet .center strong{color:#2a1c38!important;border-bottom-color:#a98836}
 .printPreview:not(.monochrome) .ziweiPrintSheet .printLegend{border-top-color:#c3a964}
@@ -1534,7 +1534,7 @@ details[open] > summary .moreHint::after {
   .printPreview:not(.monochrome) .ziweiPrintSheet .chart{box-shadow:0 0 0 1px #e6d5a0!important}
   .printPreview:not(.monochrome) .ziweiPrintSheet .center{box-shadow:inset 0 0 0 1px #e6d5a0!important}
 }
-.printPreview:not(.monochrome) .ziweiPrintSheet .center :is(.compactGrid,.luckGrid) th{background:#26333c!important;color:#f4e1af!important;border-color:#626365}
+.printPreview:not(.monochrome) .ziweiPrintSheet .center :is(.compactGrid,.luckGrid) th{background:#3a2a4d!important;color:#ecd9a0!important;border-color:#54426b}
 .printPreview:not(.monochrome) .ziweiPrintSheet .center :is(.compactGrid,.luckGrid) td{border-color:#ddd2b8}
 
 /* ── 畫面版（八字、紫微）稀有色質感升級（2026-11-24 修圖技能檔案）──────────────

@@ -1,6 +1,81 @@
 {
-  "passed": false,
-  "results": [],
-  "errors": [],
-  "error": "Error: Wait failed: document.querySelector(\"[data-testid=orb-drop-stage]\")"
+  "passed": true,
+  "scope": "replay-only",
+  "results": [
+    {
+      "case": "drop render work",
+      "width": 390,
+      "reduced": false,
+      "drops": 4,
+      "statusWrites": 12,
+      "maxStatusWrites": 12
+    },
+    {
+      "case": "server pinball",
+      "width": 390,
+      "reduced": false,
+      "shields": 11,
+      "drops": [
+        {
+          "owner": "beast_y19",
+          "duration": 1758,
+          "impacts": 12
+        },
+        {
+          "owner": "beast_g_baihu",
+          "duration": 3533,
+          "impacts": 24
+        },
+        {
+          "owner": "beast_y03",
+          "duration": 4508,
+          "impacts": 17
+        },
+        {
+          "owner": "beast_y14",
+          "duration": 4992,
+          "impacts": 63
+        }
+      ],
+      "caught": 4
+    },
+    {
+      "case": "drop render work",
+      "width": 390,
+      "reduced": true,
+      "drops": 4,
+      "statusWrites": 8,
+      "maxStatusWrites": 12
+    },
+    {
+      "case": "server pinball",
+      "width": 390,
+      "reduced": true,
+      "shields": 11,
+      "drops": [
+        {
+          "owner": "beast_y19",
+          "duration": 1758,
+          "impacts": 12
+        },
+        {
+          "owner": "beast_g_baihu",
+          "duration": 3533,
+          "impacts": 24
+        },
+        {
+          "owner": "beast_y03",
+          "duration": 4508,
+          "impacts": 17
+        },
+        {
+          "owner": "beast_y14",
+          "duration": 4992,
+          "impacts": 63
+        }
+      ],
+      "caught": 4
+    }
+  ],
+  "errors": []
 }
