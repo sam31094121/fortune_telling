@@ -3534,7 +3534,7 @@
         "domain": "易經知識",
         "files": [
           "lib/iching-classical-reading.ts",
-          "docs/技能戰鬥檔案/易經/文淵閣本待核段原文.json"
+          "reports/iching/文淵閣本待核段原文.json"
         ],
         "authority_files": [
           "S-ZHOUYI-ZHENGYI",
