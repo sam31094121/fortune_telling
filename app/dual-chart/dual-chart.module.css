@@ -1959,6 +1959,20 @@ details[open] > summary .moreHint::after {
 .printPreview .compactGrid [data-element] { --bazi-display-ink: var(--paper-ink); }
 .printPreview.monochrome .compactGrid [data-element] { --bazi-display-ink: currentColor; }
 
+.ziweiPrintSheet [data-element="金"] { --ziwei-screen-ink: #edcc80; --ziwei-paper-ink: #785515; }
+.ziweiPrintSheet [data-element="木"] { --ziwei-screen-ink: #94c7a3; --ziwei-paper-ink: #285d43; }
+.ziweiPrintSheet [data-element="水"] { --ziwei-screen-ink: #94c8df; --ziwei-paper-ink: #305a73; }
+.ziweiPrintSheet [data-element="火"] { --ziwei-screen-ink: #eda593; --ziwei-paper-ink: #923e32; }
+.ziweiPrintSheet [data-element="土"] { --ziwei-screen-ink: #dcb399; --ziwei-paper-ink: #815136; }
+.page:not(.printPreview) .ziweiPrintSheet [data-element] {
+  --bazi-display-ink: var(--ziwei-screen-ink);
+  color: var(--ziwei-screen-ink);
+}
+.printPreview:not(.monochrome) .ziweiPrintSheet [data-element] {
+  --bazi-display-ink: var(--ziwei-paper-ink);
+  color: var(--ziwei-paper-ink, inherit) !important;
+}
+
 /* 客戶彩色 A4：深墨底托淡金字，白紙上的金字另用古金。 */
 .printPreview:not(.monochrome) .fusedChart {
   --chart-antique-gold: #795817;

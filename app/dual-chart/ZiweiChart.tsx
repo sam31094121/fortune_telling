@@ -19,7 +19,7 @@ export default function ZiweiChart({ result }: { result: DualChartResult }) {
       <div className={styles.center}>
         <strong><span className={styles.ownerHeadingText}>命主資料</span><img className={styles.ownerHeadingInk} src="/ziwei-owner-brush.svg" alt="命主資料" /></strong>
         <p className={styles.owner}>{result.bazi.input.name || '命主'} · {ziwei.birthInput.gender}</p>
-        <p className={styles.chartClass}>{result.ziweiProfile.polarity}{ziwei.birthInput.gender} · {ziwei.raw.fiveElementsClass} · 生肖{result.ziweiProfile.zodiac}</p>
+        <p className={styles.chartClass}>{result.ziweiProfile.polarity}{ziwei.birthInput.gender} · <span data-element={ziwei.raw.fiveElementsClass?.[0]}>{ziwei.raw.fiveElementsClass}</span> · 生肖{result.ziweiProfile.zodiac}</p>
         <p><span className={styles.metaLabel}>國曆</span>{ziwei.raw.solarDate}</p>
         <p><span className={styles.metaLabel}>農曆</span>{ziwei.raw.lunarDate}</p>
         <p><span className={styles.metaLabel}>時辰</span>{ziwei.raw.time} {ziwei.raw.timeRange}</p>
