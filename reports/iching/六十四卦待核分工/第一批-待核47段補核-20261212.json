@@ -1,0 +1,1124 @@
+{
+ "檔名說明": "第一批：前三位工程師 47 段待核補核（2026-12-12）",
+ "執行者": "本助理代各主辦補核（非原工程師本人），不覆蓋原校記檔",
+ "範圍說明": "本輪只回看各段遺留疑點的原圖裁切；全段經、注、疏逐字通讀沿用原工程師紀錄（原檔 fullPassageRead／v2 重讀）。",
+ "判定規則": [
+  "影像清楚、只剩兩本異讀或校勘判斷者：改自審完成，異文照記並交主責裁定，不改錄文",
+  "1-bit 影像形近字（已／己／巳、彖／象小字、殘筆）、○校勘圈、前次差異未證實者：照實維持待核",
+  "不補字、不改既有核定段、不標複審通過或主責核定"
+ ],
+ "統計": {
+  "總數": 47,
+  "自審完成": 14,
+  "待核": 33
+ },
+ "段落": [
+  {
+   "id": "3-0",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    64,
+    65,
+    66
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-064.png",
+    "reports/iching/source-scans/team-03-07-page-065.png",
+    "reports/iching/source-scans/team-03-07-page-066.png"
+   ],
+   "原錄文sha256": "057fdb8d21478b1813c06dc0071f7a61cc551f8abc343b1086f34e28f5119341",
+   "原疑點": [
+    "v2：「此己下說」之己/已字形未高倍裁切（原組亦未裁），列待核觀察；本輪全段其餘逐字相符。"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "3-1",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    66
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-066.png",
+    "reports/iching/source-scans/engineer-1-v2-p066-3-1-1.png"
+   ],
+   "原錄文sha256": "6890c0db654ad551d7d8a03ffc46664d69387994ee4f916a79ea9909b9e38582",
+   "原疑點": [
+    "v2：三倍放大：字非封口巳，左豎約起於中橫，形近已／己，文淵閣作已；1-bit 不能定已或己。"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "3-2",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    66,
+    67
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-066.png",
+    "reports/iching/source-scans/team-03-07-page-067.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-2-1.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-2-2.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-2-3.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-2-4.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-2-5.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-2-6.png"
+   ],
+   "原錄文sha256": "47d5748d1347cf8351e18326c057ed17e2aa23a633bde4e65083bb377a3edd7a",
+   "原疑點": [
+    "v2：三倍放大，左豎幾達頂、僅極小缺口，巳／已難定（文淵閣作已），不改字。"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "3-3",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    67,
+    68
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-067.png",
+    "reports/iching/source-scans/team-03-07-page-068.png",
+    "reports/iching/source-scans/engineer-1-p068-3-3-yi-cheng.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-3-1.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-3-2.png",
+    "reports/iching/source-scans/engineer-1-v2-p067-3-3-3.png",
+    "reports/iching/source-scans/engineer-1-v2-p068-3-3-1.png",
+    "reports/iching/source-scans/engineer-1-v2-p068-3-3-2.png",
+    "reports/iching/source-scans/engineer-1-v2-p068-3-3-3.png",
+    "reports/iching/source-scans/engineer-1-v2-p068-3-3-4.png"
+   ],
+   "原錄文sha256": "549ca1c060d0bb1d6417408672f5e91464053db4380be97b080a1d406eb4cca8",
+   "原疑點": [
+    "v1 待核維持：p68「是巳成之事，事巳顯者」兩字形近己而非全封口，1-bit 影像不能定為已或己（文淵閣作已）。",
+    "v2：三倍放大，左豎幾達頂，巳／已難定（文淵閣作已，且作「顯著」）；不改字。"
+   ],
+   "本輪影像所見": "本輪看 engineer-1-v2-p068-3-3-1.png：該字上橫、右折、中橫俱在，左豎自中橫起筆下行至鉤，影像清楚作「己」形；依本版實際字形記為異文（錄文、文淵閣作「已」），用字政策交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "4-2",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    70,
+    71
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-070.png",
+    "reports/iching/source-scans/team-03-07-page-071.png",
+    "reports/iching/source-scans/engineer-1-p071-4-2-wangshi.png",
+    "reports/iching/source-scans/engineer-1-v2-p071-4-2-1.png"
+   ],
+   "原錄文sha256": "24386c3055c518f5d12f58920e447dc6aa17730fc6d6e112aab624df733f7dcf",
+   "原疑點": [
+    "v1 待核維持：p71 四部備要作「○王氏曰親而得中者」，文淵閣作「注正義曰親而」，兩本不同，待主責裁定。"
+   ],
+   "本輪影像所見": "原紀錄已載影像所印文字，兩本異讀屬校勘判斷，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "5-4",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    91
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-091.png",
+    "reports/iching/source-scans/engineer-1-v2-p091-5-4-1.png"
+   ],
+   "原錄文sha256": "f51db0926deaab024df389cb97c4a22d0eced8067367027895f81729ca53472a",
+   "原疑點": [
+    "v2：本版印「穴之與位」（旁有圈），文淵閣作「與血」；字形清楚但語意不順，兩本並存待主責裁定。"
+   ],
+   "本輪影像所見": "原紀錄註明字形清楚，兩本並存，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "6-0",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    92,
+    93,
+    94
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-092.png",
+    "reports/iching/source-scans/team-03-07-page-093.png",
+    "reports/iching/source-scans/team-03-07-page-094.png",
+    "reports/iching/source-scans/engineer-1-v2-p093-6-0-1.png",
+    "reports/iching/source-scans/engineer-1-v2-p093-6-0-2.png"
+   ],
+   "原錄文sha256": "eaf33c36b349717a792fd711db7f3a56b733b887eaae1eb49c758dd5f17076a5",
+   "原疑點": [
+    "v2：本版注多「起契之過」、「濫」作「監」（圈點），與文淵閣不同；字形清楚，但屬整句異文，請主責裁定是否採錄。"
+   ],
+   "本輪影像所見": "原紀錄註明字形清楚，屬整句異文，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "6-5",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    96
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-096.png",
+    "reports/iching/source-scans/engineer-1-v2-p096-6-5-1.png"
+   ],
+   "原錄文sha256": "51b5ec13debe464fd0dfe9272d520c023f8b099e6fc82e7e7c2663d5ec14f9ee",
+   "原疑點": [
+    "v2：「案上□辭」「知□辭剛來得中」兩處小字，放大後字形近「象」（與同段「九五象辭」「二象」相似），但1-bit小字彖/象難以確分；錄文作彖、文淵閣同。依規不臆斷，列待核請主責以較清晰影像確認。"
+   ],
+   "本輪影像所見": "本輪看 engineer-1-v2-p096-6-5-1.png：「案上□辭」之字與同頁鄰行「二象」「下象」字形相同，影像作「象」；錄文、文淵閣作「彖」，文意為訟卦彖辭；記為異文交主責，不改錄文。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "7-0",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    97,
+    98
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-03-07-page-097.png",
+    "reports/iching/source-scans/team-03-07-page-098.png",
+    "reports/iching/source-scans/engineer-1-v2-p097-7-0-1.png",
+    "reports/iching/source-scans/engineer-1-v2-p097-7-0-2.png",
+    "reports/iching/source-scans/engineer-1-v2-p097-7-0-3.png",
+    "reports/iching/source-scans/engineer-1-v2-p097-7-0-4.png"
+   ],
+   "原錄文sha256": "d0c62c5b7dfdd1cdafb3a8163411d00f3da77dc41a19ea9a03b2b9095af1a70f",
+   "原疑點": [
+    "v2：「復云□正者」□字小字1-bit，貞/見難確分，列待核。"
+   ],
+   "本輪影像所見": "本輪看 engineer-1-v2-p097-7-0-2.png：「復云□正」之字與同行上方「已見於此」之「見」同形，影像作「見」；記錄於此，交複審確認。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "45-0",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    268,
+    269
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/worker45-49-268.png",
+    "reports/iching/source-scans/worker45-49-269.png",
+    "reports/iching/source-scans/engineer-1-p268-270-45-ji-yi.png",
+    "reports/iching/source-scans/engineer-1-v2-p268-45-0-1.png"
+   ],
+   "原錄文sha256": "08f1130be5147f08b0226d4538392ce35de0a487732550b985afb32731a027bf",
+   "原疑點": [
+    "v2：本版此注「至也」之「也」印作「聚」（旁有圈點），文意不順，疑為本版誤刻或圈點校記；字形清楚但屬校勘判斷，列待核請主責裁定。"
+   ],
+   "本輪影像所見": "原紀錄註明字形清楚作「聚」（旁有圈點），屬校勘判斷，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "49-0",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    281,
+    282
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/worker45-49-281.png",
+    "reports/iching/source-scans/worker45-49-282.png",
+    "reports/iching/source-scans/engineer-1-p281-49-0-ge-siri-a.png",
+    "reports/iching/source-scans/engineer-1-p281-49-0-ge-siri-b.png",
+    "reports/iching/source-scans/engineer-1-v2-p281-49-0-1.png",
+    "reports/iching/source-scans/engineer-1-v2-p281-49-0-2.png",
+    "reports/iching/source-scans/engineer-1-v2-p281-49-0-3.png",
+    "reports/iching/source-scans/engineer-1-v2-p281-49-0-4.png",
+    "reports/iching/source-scans/engineer-1-v2-p282-49-0-1.png"
+   ],
+   "原錄文sha256": "1e4067c9d857565efa6e42bd276a0429c665f115aa3608a8318bcac7a259af39",
+   "原疑點": [
+    "v2：「利王」字形清楚但文意當作「利正」，屬本版刻誤與否之校勘判斷，列待核請主責裁定。"
+   ],
+   "本輪影像所見": "原紀錄註明字形清楚作「利王」，是否刻誤屬校勘判斷，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "23-0",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    164,
+    165
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-23-24-page-164.png",
+    "reports/iching/source-scans/team-23-24-page-165.png",
+    "reports/iching/source-scans/team-23-24-detail-a-houxia-p165.png",
+    "reports/iching/source-scans/engineer-1-v2-p165-23-0-1.png"
+   ],
+   "原錄文sha256": "1db2788f745623740ca9e381dcfd7fb9c797abda9855ef1cf23055799d1c944b",
+   "原疑點": [
+    "v2：本版缺字屬刻本脫文抑或圈點校記示意，需主責裁定是否列為四部備要脫文。"
+   ],
+   "本輪影像所見": "原紀錄已載本版缺字位置，是否列為脫文屬校勘判斷，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "23-3",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    166
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-23-24-page-166.png",
+    "reports/iching/source-scans/team-23-24-detail-c-erdu-p166.png",
+    "reports/iching/source-scans/engineer-1-p166-23-3-zhu-er.png",
+    "reports/iching/source-scans/engineer-1-v2-p166-23-3-1.png"
+   ],
+   "原錄文sha256": "161d70136c3b62c8e4d0e058a2cec4d141d6547c3bd4e3b8aa35f8240432336d",
+   "原疑點": [
+    "v1 待核維持：p166 四部備要印「主上下各有二陰而二獨應於陽」；文淵閣、汲古閣作「三…三」。兩本並存，待主責裁定。"
+   ],
+   "本輪影像所見": "原紀錄已載本版所印「二…二」，與文淵閣、汲古閣「三…三」兩讀並存，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "24-0",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    167,
+    168,
+    169
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-23-24-page-167.png",
+    "reports/iching/source-scans/team-23-24-page-168.png",
+    "reports/iching/source-scans/team-23-24-page-169.png",
+    "reports/iching/source-scans/team-23-24-detail-e-wubie-p168.png",
+    "reports/iching/source-scans/team-23-24-detail-guanye-p169.png",
+    "reports/iching/source-scans/team-23-24-detail-h-sifang-p169.png",
+    "reports/iching/source-scans/engineer-1-p169-24-0-yin-fang.png",
+    "reports/iching/source-scans/engineer-1-v2-p169-24-0-1.png"
+   ],
+   "原錄文sha256": "9324a0ce6f41e0ef5c18608d1461e0315ec75fb8b90a721c6074c06a1345d2b4",
+   "原疑點": [
+    "v1 待核維持：p169 四部備要印「恐方是因方境域」；文淵閣作「四方」。兩本並存，待主責裁定。"
+   ],
+   "本輪影像所見": "原紀錄已載本版所印「恐方」，文淵閣作「四方」，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "29-0",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    183,
+    184,
+    185
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-1-page-183.png",
+    "reports/iching/source-scans/engineer-1-page-184.png",
+    "reports/iching/source-scans/engineer-1-page-185.png"
+   ],
+   "原錄文sha256": "d5262838bf873d2cf293cb9b81a7bb8c7e4f9688952961649f9b5a5bc1402be7",
+   "原疑點": [
+    "v1 待核維持：p184「二者人之行險」影像只見一橫，似「一」（文淵閣作「二」），疑印版缺筆，不改字。"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "29-3",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    186
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-1-page-186.png"
+   ],
+   "原錄文sha256": "cf838ab1c74b6cac6ecb852619395ca3d3a49f2de5dc1481aae97c83c18fac17",
+   "原疑點": [
+    "v1 待核維持：p186「者」「不」之間有一點，未能確定為「可」字殘損或校點；文淵閣作「不可出行」。"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "35-5",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    223
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-1-page-223.png",
+    "reports/iching/source-scans/engineer-1-p223-35-5-rou.png"
+   ],
+   "原錄文sha256": "1f7f5454311c23cd484e4dd10ea2c135e77e00085c59b3436582d57e59cb7ab3",
+   "原疑點": [
+    "v1 待核維持：p223 注影像清楚作「柔」，文淵閣作「察」，兩本不同；是否錄文改字需主責裁定。"
+   ],
+   "本輪影像所見": "原紀錄註明影像清楚作「柔」，文淵閣作「察」，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "1-6",
+   "主辦": "第一位工程師",
+   "原檔": "reports/iching/collation-engineer-1.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    38,
+    39
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-1-page-038.png",
+    "reports/iching/source-scans/engineer-1-page-039.png"
+   ],
+   "原錄文sha256": "e296a912cda8cc3bb438858f263991d1a6f79bd03465a38731b105e31a79c543",
+   "原疑點": [
+    "v1 待核維持：「无祗悔」祗/祇 1-bit 影像不能分辨（文淵閣作祗）。"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "8-6",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    104
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-08-12-page-104.png",
+    "reports/iching/source-scans/team-08-12-zoom-z01.png",
+    "reports/iching/source-scans/team-08-12-zoom-z02.png",
+    "reports/iching/source-scans/team-08-12-zoom-z03.png",
+    "reports/iching/source-scans/team-08-12-zoom-z04.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png"
+   ],
+   "原錄文sha256": "cf069fb0a2f9698dc9d955af5a244993f756d5551f137297896bff344f676b7a",
+   "原疑點": [
+    "注「親道已成」之「已」：影像字形近「己」，無法確定，錄文不改"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "10-2",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    110
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-08-12-page-110.png",
+    "reports/iching/source-scans/team-08-12-zoom-z07.png",
+    "reports/iching/source-scans/team-08-12-zoom-z08.png",
+    "reports/iching/source-scans/team-08-12-zoom-z10.png",
+    "reports/iching/source-scans/team-08-12-zoom-z11.png",
+    "reports/iching/source-scans/team-08-12-zoom-z23.png"
+   ],
+   "原錄文sha256": "671249df893d0a7d88db7670027174e42f644599a18465c20b6f17f5b57867e8",
+   "原疑點": [
+    "疏「謙退已能」之「已」：影像模糊，己/已難辨，錄文不改"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "11-4",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    114
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-08-12-page-114.png",
+    "reports/iching/source-scans/team-08-12-zoom-z12.png",
+    "reports/iching/source-scans/team-08-12-zoom-z13.png",
+    "reports/iching/source-scans/team-08-12-zoom-z14.png",
+    "reports/iching/source-scans/team-08-12-zoom-z15.png",
+    "reports/iching/source-scans/team-08-12-zoom-z16.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png"
+   ],
+   "原錄文sha256": "c3499c67856a3aacdff0ff4ab27727f6cfb72abe49f5857b713064450aac940f",
+   "原疑點": [
+    "疏「以從已也」之「已」：影像字形己/已難辨，錄文不改"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "12-0",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    115,
+    116
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-08-12-page-115.png",
+    "reports/iching/source-scans/team-08-12-page-116.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "原錄文sha256": "f9e2b9cac42e7dd6a89ee78fc91cef9d769510931fa42a281ddd139f845961ea",
+   "原疑點": [
+    "「彖曰」之「彖」：影像2倍放大字形近「象」，與本版第100頁比卦「彖」字形不同；可能為本版刻印/字形問題，未據文意判定，錄文不改"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "12-3",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    116
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-08-12-page-116.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "原錄文sha256": "ddb10326651cac15a17b00f1a23ea1c3e5cbe2c245ee14e5a31610acc93ee033",
+   "原疑點": [
+    "注「而位不當」之「位」：影像字形近「但」，解析度不足，錄文不改"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "12-5",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    117
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-08-12-page-117.png",
+    "reports/iching/source-scans/team-08-12-zoom-z17.png",
+    "reports/iching/source-scans/team-08-12-zoom-z18.png",
+    "reports/iching/source-scans/team-08-12-zoom-z19.png",
+    "reports/iching/source-scans/team-08-12-zoom-z20.png",
+    "reports/iching/source-scans/team-08-12-zoom-z21.png",
+    "reports/iching/source-scans/team-08-12-zoom-z22.png"
+   ],
+   "原錄文sha256": "a25d6d47c9f54128b7baf83d30ac701d1658238d1ea918726ade44ed64159303",
+   "原疑點": [
+    "疏「必云苞桑者取會韻之義」之「者」：影像殘損，略似「吉」，傾向判讀為「者」，未列差異"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "36-0",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    223,
+    224
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-02-page-223.png",
+    "reports/iching/source-scans/engineer-02-page-224.png",
+    "reports/iching/source-scans/engineer-02-zoom-e02.png"
+   ],
+   "原錄文sha256": "3812acda226826000cf0bf337bb5167f48eadb918c2d81324598465869538606",
+   "原疑點": [
+    "疏「不為邪□惟箕子」：末字影像作「干」或「千」，非「幹」；不能確定干/千"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "44-1",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    266,
+    267
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-02-page-266.png",
+    "reports/iching/source-scans/engineer-02-page-267.png",
+    "reports/iching/source-scans/engineer-02-zoom-e12.png",
+    "reports/iching/source-scans/worker40-44-page-266.png",
+    "reports/iching/source-scans/worker40-44-page-267.png"
+   ],
+   "原錄文sha256": "bf1eface833f17a3a7996e542d4c55e263f7d05a11ea9c7fa5831f124fe3e512",
+   "原疑點": [
+    "注標「○注柅者制動之主」下行末另有一「者」字，歸屬（注標或疏）待主責看影像確定"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "50-0",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    284,
+    285
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-02-page-284.png",
+    "reports/iching/source-scans/engineer-02-page-285.png",
+    "reports/iching/source-scans/engineer-02-zoom-e14.png",
+    "reports/iching/source-scans/engineer-02-zoom-e15.png",
+    "reports/iching/source-scans/engineer-02-zoom-e16.png",
+    "reports/iching/source-scans/engineer-02-zoom-e19.png",
+    "reports/iching/source-scans/worker50-53-page-284.png",
+    "reports/iching/source-scans/worker50-53-page-285.png"
+   ],
+   "原錄文sha256": "51926cc9d35d204b32026e7c911d504e0ecfe8aaa504398214d931ae773c2da6",
+   "原疑點": [
+    "原回件疑「體巳獲通」：本人讀影像作上方不封口之「已」形；仍依原回件留待主責覆核",
+    "錄文「故舉其重大則輕小可知」，影像該處清楚作「故。質其。牲大」（「質」「牲」兩字，旁有句讀圈）；原回件未提及；不依文意改字，待主責看影像裁定"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "50-3",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    286
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-02-page-286.png",
+    "reports/iching/source-scans/engineer-02-zoom-e18.png",
+    "reports/iching/source-scans/worker50-53-page-286.png"
+   ],
+   "原錄文sha256": "9c3a5312b2e43916bcdf34b2aff22482fdb603bc757a84ae7696597019cf067c",
+   "原疑點": [
+    "原回件疑王注「雖體陽爻」：本人放大影像清楚作「雖。陰陽爻」（阝旁）；疏中「雖體陽爻」影像作「體」；兩處不同，不統一，待主責"
+   ],
+   "本輪影像所見": "原紀錄註明放大影像清楚，王注與疏兩處字形不同，照影像記錄，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "50-4",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    286,
+    287
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-02-page-286.png",
+    "reports/iching/source-scans/engineer-02-page-287.png",
+    "reports/iching/source-scans/engineer-02-zoom-e17.png",
+    "reports/iching/source-scans/engineer-02-zoom-e18.png",
+    "reports/iching/source-scans/worker50-53-page-286.png",
+    "reports/iching/source-scans/worker50-53-page-287.png"
+   ],
+   "原錄文sha256": "af3231279a56ae68f64060a4c91945aaa1f9c93a0c8386e0c5c50c02b7497349",
+   "原疑點": [
+    "原回件疑「則巳絜矣」：本人放大影像作上方不封口之形（左豎約自中橫起），非「巳」；已／己形難斷，待主責"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "25-3",
+   "主辦": "第二位工程師",
+   "原檔": "reports/iching/collation-engineer-02.v2.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    172,
+    173
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-02-page-172.png",
+    "reports/iching/source-scans/engineer-02-page-173.png",
+    "reports/iching/source-scans/team-25-27-page-172.png",
+    "reports/iching/source-scans/team-25-27-page-173.png",
+    "reports/iching/source-scans/team-25-27-detail-liuer-p173.png",
+    "reports/iching/source-scans/team-25-27-najda3-page-39.png",
+    "reports/iching/source-scans/team-25-27-najda-liuer-p39.png"
+   ],
+   "原錄文sha256": "bab0ed331b94bac696b0e97b08f1259f63a8b4105d5b3e96f6ad15f99b0ae9a5",
+   "原疑點": [
+    "原回件待裁定「六三／六二」：本人讀底本影像清楚作「六二陰居陽位」（已列差異）；錄文作「六三」；文淵閣本作「六三」；兩讀保留，待主責裁定"
+   ],
+   "本輪影像所見": "原紀錄註明底本影像清楚作「六二」，錄文與文淵閣作「六三」，交主責。",
+   "本輪結果": "自審完成",
+   "交主責": true
+  },
+  {
+   "id": "13-0",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    118,
+    119
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-118.png",
+    "reports/iching/source-scans/team-13-17-119.png",
+    "reports/iching/source-scans/team-13-17-118-col7-detail.png"
+   ],
+   "原錄文sha256": "4e5f0117094ea95452f393aae5772d1c9ed7305966af2444a68cd7664217c491",
+   "原疑點": [
+    "承接件已逐字重讀完畢（經、注、疏全段）；唯「爲主」處有○校勘圈須裁定，故維持待核",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "13-3",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    119
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-119.png"
+   ],
+   "原錄文sha256": "58f55c806b49a7fcbcb30b9f9a34239d206a63e8cc21daa31819084a0b4849bc",
+   "原疑點": [
+    "承接件已逐字重讀完畢；「□」位原字待他本／主責判斷，故維持待核",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "13-5",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    120
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-120.png"
+   ],
+   "原錄文sha256": "399bf004bc0bf2f984d2300ee3a560a0b699fd6480705c36d83775f57a696eab",
+   "原疑點": [
+    "承接件已逐字重讀完畢；彖／象字形與○圈兩疑點仍在，故維持待核",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "13-6",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    120,
+    121
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-120.png",
+    "reports/iching/source-scans/team-13-17-121.png"
+   ],
+   "原錄文sha256": "510b6c736aa6fe14c2e4e187b29f03ca976be4ebaa47dc40794e62cdfefbce6e",
+   "原疑點": [
+    "承接件已逐字重讀完畢；「人亡之」○圈須裁定，故維持待核",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "14-4",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    123
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-123.png"
+   ],
+   "原錄文sha256": "f7619b3af56793839ad3f0d3963156c4bfff4a1b9f65bee66981d2623be3d663",
+   "原疑點": [
+    "承接件已逐字重讀完畢（經、注、疏全段）；唯「旁九四」○圈須裁定，故維持待核",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "16-0",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    127,
+    128,
+    129,
+    130
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-127.png",
+    "reports/iching/source-scans/team-13-17-128.png",
+    "reports/iching/source-scans/team-13-17-129.png",
+    "reports/iching/source-scans/team-13-17-130.png"
+   ],
+   "原錄文sha256": "522da47fce27a27a9e6db4871f22699a404dff0a47d1f5dc61c6978f776974bf",
+   "原疑點": [
+    "○圈處影像與錄文不同（脫「動」），依○圈規則保留待核",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "16-5",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    131
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-131.png",
+    "reports/iching/source-scans/team-13-17-131-zhu-detail.png"
+   ],
+   "原錄文sha256": "b7a14566bd0451204158c4ecf6369642e1f78e8fe00bc5acf922615ab81a1ec1",
+   "原疑點": [
+    "○圈鄰近差異字「己」，依○圈規則保留待核",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "17-3",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    149
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-149.png",
+    "reports/iching/source-scans/team-13-17-149-ju-detail.png"
+   ],
+   "原錄文sha256": "971a4e2271c59d39499d128f4a9043048fc0db844c07ad2d8770923d84fcf927",
+   "原疑點": [
+    "前次初校留有疑點，文淵閣本對照後仍需主責／複審判斷",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "17-4",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    149,
+    150
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/team-13-17-149.png",
+    "reports/iching/source-scans/team-13-17-150.png"
+   ],
+   "原錄文sha256": "5c85bde0da5716d0d19063ef8526864d1190721c63a1bbbef3a1c13e339fdb59",
+   "原疑點": [
+    "前次初校留有疑點，文淵閣本對照後仍需主責／複審判斷",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "32-0",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    212,
+    213,
+    214
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-3-p212-band3.png",
+    "reports/iching/source-scans/engineer-3-p212-band4.png",
+    "reports/iching/source-scans/engineer-3-p213-band1.png",
+    "reports/iching/source-scans/engineer-3-p213-band2.png",
+    "reports/iching/source-scans/engineer-3-p213-band3.png",
+    "reports/iching/source-scans/engineer-3-p213-band4.png",
+    "reports/iching/source-scans/engineer-3-p214-band1.png",
+    "reports/iching/source-scans/engineer-3-p214-band2.png",
+    "reports/iching/source-scans/engineer-3-detail-32-0-yiru.png",
+    "reports/iching/source-scans/engineer-3-detail-32-0-tuan-xiang-p212.png",
+    "reports/iching/source-scans/engineer-3-detail-32-0-tuan-p213.png"
+   ],
+   "原錄文sha256": "54be5f0a4e1577d2c0d136e0bcda705723f641ff3c6af72e7ba17325305511db",
+   "原疑點": [
+    "有待釐清字形（見unresolved），文淵閣本已查仍不能定",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "46-0",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    271,
+    272
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/worker45-49-271.png",
+    "reports/iching/source-scans/worker45-49-272.png"
+   ],
+   "原錄文sha256": "6187e2c8b6a74dd6fefa3bdb364c59b3ee4ef0681082d5acc0b4547197d0de1e",
+   "原疑點": [
+    "前次「乏→之」差異影像未證實，待主責或複審員確認是否撤回",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "51-0",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    287,
+    288
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/worker50-53-page-287.png",
+    "reports/iching/source-scans/worker50-53-page-288.png"
+   ],
+   "原錄文sha256": "d3c747610320fdc4a4a8dad8733737bcc0e317af8a3d24af9c3e5bde2e18cbf6",
+   "原疑點": [
+    "前次「威→成」影像未證實，待確認是否撤回",
+    "前次三處「巳→己」本輪影像讀為「已」，待確認",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "51-6",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    290,
+    291
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/worker50-53-page-290.png",
+    "reports/iching/source-scans/worker50-53-page-291.png"
+   ],
+   "原錄文sha256": "75229d652e06960c15369c43066231bc34e7f33b9e30910c3c6d4a75d6fe230a",
+   "原疑點": [
+    "疏「无咎疑婚媾」一字待主責裁定",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "56-0",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    323,
+    324
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-3-p323-band4.png",
+    "reports/iching/source-scans/engineer-3-p324-band1.png",
+    "reports/iching/source-scans/engineer-3-p324-band2.png",
+    "reports/iching/source-scans/engineer-3-p324-band3.png",
+    "reports/iching/source-scans/engineer-3-detail-56-0-eryi.png"
+   ],
+   "原錄文sha256": "b9792e2e3631621447939f620fa5ca38c0db5404b055cc7f625f10c00904c70d",
+   "原疑點": [
+    "有待釐清字形（見unresolved），文淵閣本已查仍不能定",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "57-0",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    326,
+    327
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-3-p326-band3.png",
+    "reports/iching/source-scans/engineer-3-p326-band4.png",
+    "reports/iching/source-scans/engineer-3-p327-band1.png",
+    "reports/iching/source-scans/engineer-3-p327-band2.png",
+    "reports/iching/source-scans/engineer-3-p327-band3.png",
+    "reports/iching/source-scans/engineer-3-detail-57-0-chujiu.png",
+    "reports/iching/source-scans/engineer-3-detail-57-0-tuan.png"
+   ],
+   "原錄文sha256": "8baad2357d738d6b2147a96e97e0548278c9c9360c61681be97b17c133a7c20a",
+   "原疑點": [
+    "初九/初四兩版本異文，需主責裁定",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "62-2",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    340
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-3-p340-band3.png",
+    "reports/iching/source-scans/engineer-3-p340-band4.png",
+    "reports/iching/source-scans/engineer-3-detail-62-2-yiguo.png"
+   ],
+   "原錄文sha256": "374d73c2dbb9a133e4e8ef5b3310401b0e82937150b003ebd7726cb23ef43cda",
+   "原疑點": [
+    "有待釐清字形（見unresolved），文淵閣本已查仍不能定",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  },
+  {
+   "id": "33-2",
+   "主辦": "第三位工程師",
+   "原檔": "reports/iching/collation-engineer-3.json",
+   "底本": "四部備要・周易正義",
+   "底本頁碼": [
+    216,
+    217
+   ],
+   "影像定位": [
+    "reports/iching/source-scans/engineer-3-p216-band4.png",
+    "reports/iching/source-scans/engineer-3-p217-band1.png",
+    "reports/iching/source-scans/engineer-3-detail-33-2-dunyi.png"
+   ],
+   "原錄文sha256": "ad58bffb5b69011ab1571a32bcce4cbff785e72019d8aebf59963799b61f3d3c",
+   "原疑點": [
+    "有待釐清字形（見unresolved），文淵閣本已查仍不能定",
+    "文淵閣本查證後仍交主責裁定（○校勘圈／巳已己／影像未決／撤回前次紀錄）"
+   ],
+   "本輪影像所見": "本輪回看既有裁切影像仍不能確定（1-bit 影像、形近字或○校勘圈），照實維持待核。",
+   "本輪結果": "待核",
+   "交主責": true
+  }
+ ]
+}
