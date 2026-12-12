@@ -1,0 +1,55 @@
+{
+  "檔名說明": "第三批：第四位工程師角色複審第三位段落（第十二部分，2026-12-12）",
+  "執行者": "本助理代第四位工程師角色（非真人）",
+  "段落": [
+    {
+      "id": "16-3",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        130
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p130l-a.png",
+        "reports/iching/source-scans/xr3role-p130l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；無差異。"
+    },
+    {
+      "id": "16-4",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        130,
+        131
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p130l-a.png",
+        "reports/iching/source-scans/xr3role-p130l-b.png",
+        "reports/iching/source-scans/xr3role-p131r-a.png",
+        "reports/iching/source-scans/xr3role-p131r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏（跨頁）逐字相合；無差異。觀察：疏「眾陰群朋」影像作「羣」，列為用字觀察交主責統一。"
+    },
+    {
+      "id": "16-6",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        131
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p131r-a.png",
+        "reports/iching/source-scans/xr3role-p131r-b.png",
+        "reports/iching/source-scans/xr3role-p131l-a.png",
+        "reports/iching/source-scans/xr3role-p131l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》逐字相合；第三位所列 3 處（不巳→不已、休巳→休已、至於→至于）與影像相符。"
+    }
+  ],
+  "統計": {
+    "本檔複審段數": 3,
+    "複審通過": 3
+  },
+  "備註": "16-5 第三位校記為待核，維持「待核，不能審」。16 卦可審 5 段至此全部通過。"
+}
