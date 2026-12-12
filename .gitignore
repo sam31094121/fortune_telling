@@ -143,3 +143,4 @@ _backup-*/
 /reports/health-runs/
 .birthday-magic-square-test-build
 .twenty-five-grid-test-build
+.twenty-five-grid-r5-build

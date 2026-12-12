@@ -108,3 +108,13 @@ V1 凍結測試（tests/twenty-five-grid.test.ts）固定 25 組日期的完整�
 - 切換佔位：沿用既有共用佔位 components/numerology/TaijiVeil.tsx（250 ms 未首繪才顯示、最短 400 ms、只用透明度淡出 350 ms），只包在 /twenty-five-grid 外層；整頁路由載入沿用全站 app/loading.tsx。
 - 量測：390@2x 截圖、遮掉頁面背景只算主體；死黑 ≤0.5%、暗部階數 ≥40（暗部像素 ≥1% 才判）、死白 ≤0.1%、白 p99 L* ≤95、修白後平均亮度降幅 ≤15%、彩度 ≥85%。無頭瀏覽器幀時只作相對參考。
 - 核准標記：命理判讀開關 lib/twenty-five-grid/config.ts 的 TWENTY_FIVE_GRID_INTERPRETATION_ENABLED 預設關閉（測試守門），不得自行開啟、不得撰寫解讀。4 條對應規則（數字命理意義、中央格、重複數字、五行宮位個人判讀）與 2 個來源（《春秋繁露》〈五行相生〉版本頁碼、數字對應命理的傳統出處）在介面與本檔均標「待威諺核准」；逐條內容見同資料夾 待核准清單.md。工程端不得把任何一項標成已核准或 VERIFIED。
+
+
+## 十六、第五輪：八字延伸、老師數學面向、阿修羅分層回應、互動探索
+- 八字延伸（由本站八字模組計算）：只在唯一出生資料（tdh_canonical_birth_profile_v1）有出生時辰（時:分）、性別、國曆生日時，於本機動態載入 lib/twenty-five-grid/bazi-extension.ts，唯讀呼叫既有模組：runBaziLayer → analyzeBazi＋attachBaziProfessionalCoreV5（/bazi 分析路徑）→ runZiweiLayer＋verifyFourPillars → buildDualChartShenSha → calculateSupplementaryPattern → flowYearAt／flowYears。缺資料只提示並連到 /bazi，不猜時辰。不上傳、不呼叫任何計數 API。
+- 顯示原則：狀態字與標籤原樣顯示（格局 status／reasonCode／sourceStatus、神煞 coverage status、待確認柱位、＊參考取法）；八字核心神煞全部列出不篩選，古典神煞逐柱另列；工程端不分級、不標 VERIFIED。目前八字模組輸出中沒有「來源不足」「採用三命通會版，古籍有不同抄本」字樣，故頁面不自行加上。
+- 測試：同一合成輸入，轉接層與 /bazi 路徑直接呼叫的四柱、大運表、core.daYun 完全一致；相同輸入兩次結果相同。CLI 測試以獨立 tsc 指令（--resolveJsonModule）編譯，不改 tsconfig。
+- 老師「專業數學面向」（math-facts.ts）：線結構（12 線皆為第一排的排列）、奇偶分布、位數和（不涉五行）、位置對稱（下 1 列左 2 欄的馬步）、列生欄剋、中央格同在 4 條線、八字對照（只並列事實）。命理判讀仍待威諺核准、開關關閉。
+- 阿修羅分層回應（asura-context.ts）：總覽／某格／某數／某線／某五行／八字層，各自 看／聽／心／快 四句，只引用已驗證數字，出處晶片沿用（缺者待補），同一個阿修羅不另立人格。
+- 互動：點格展開詳情（五行、生命循環、排／直、同數位置、相鄰生剋、穿過的線）；右下角把手拖曳或方向鍵傾斜宮格 ±12°、每影格 ≤1.1°、放開回正；只有把手 touch-action: none，頁面捲動不受影響；減少動態時不傾斜。
+- 修圖技能 56：抖動層移入卡片層（第四輪疊在卡片下方未生效）；老師面板加香檳金微暖底把彩度拉回。最深墨 #0b0e1a 下限與暗部 ≥40 階的衝突留待威諺決定，未破下限。
