@@ -1,0 +1,32 @@
+{
+ "檔名說明": "第二批續：第三位工程師角色逐字複審第二位未複審段（第十一部分，2026-12-12）",
+ "執行者": "本助理代第三位工程師角色（非真人）；段落為第二位工程師所寫",
+ "方法": "engineer-02-page-171.png、page-172.png 最近鄰兩倍放大裁切，依雙行小字右行先、左行後逐字對讀。",
+ "段落": [
+  {
+   "id": "25-0",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    171,
+    172
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p171r-a.png",
+    "reports/iching/source-scans/xr3role-p171r-b.png",
+    "reports/iching/source-scans/xr3role-p171l-a.png",
+    "reports/iching/source-scans/xr3role-p171l-b.png",
+    "reports/iching/source-scans/xr3role-p172r-a.png",
+    "reports/iching/source-scans/xr3role-p172r-b.png",
+    "reports/iching/source-scans/xr3role-p172l-a.png",
+    "reports/iching/source-scans/xr3role-p172l-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "卦辭、疏、《彖》與各句王注、各段疏與注疏、《象》及注疏逐字相合（含「上之是語辭，下之是適也」「欲見萬物皆無妄，故加物與二字也」「舉復一卦，餘可知矣」）；第二位無差異，複審亦未見差異。無／无依正規化慣例不計。觀察：經文「祐」、《象》「行」、疏「乃」等字旁有小圈。"
+  }
+ ],
+ "統計": {
+  "本檔複審段數": 1,
+  "複審通過": 1,
+  "退補": 0
+ }
+}
