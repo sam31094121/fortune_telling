@@ -1,0 +1,39 @@
+{
+  "檔名說明": "第三批：第四位工程師角色複審第三位段落（第十一部分，2026-12-12）",
+  "執行者": "本助理代第四位工程師角色（非真人）",
+  "段落": [
+    {
+      "id": "16-1",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        130
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p130r-a.png",
+        "reports/iching/source-scans/xr3role-p130r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；第三位所列「鳴於豫→鳴于豫」與影像相符。"
+    },
+    {
+      "id": "16-2",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        130
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p130r-a.png",
+        "reports/iching/source-scans/xr3role-p130r-b.png",
+        "reports/iching/source-scans/xr3role-p130l-a.png",
+        "reports/iching/source-scans/xr3role-p130l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；第三位所列「介於石→介于石」2 處（經、疏）與影像相符。"
+    }
+  ],
+  "統計": {
+    "本檔複審段數": 2,
+    "複審通過": 2
+  },
+  "備註": "16-0 第三位校記為待核，維持「待核，不能審」；p128、p129 屬 16-0 範圍，本輪只用來定位，不做審查。"
+}
