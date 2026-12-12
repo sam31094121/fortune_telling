@@ -1,0 +1,58 @@
+{
+ "檔名說明": "第二批續：第三位工程師角色逐字複審第二位未複審段（第七部分，2026-12-12）",
+ "執行者": "本助理代第三位工程師角色（非真人）；段落為第二位工程師所寫",
+ "方法": "team-25-27-page-175.png、page-176.png、page-177.png 最近鄰兩倍放大裁切，依雙行小字右行先、左行後逐字對讀。",
+ "段落": [
+  {
+   "id": "26-1",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    175
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p175l-a.png",
+    "reports/iching/source-scans/xr3role-p175l-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》及《象》下注逐字相合。影像各處均作「己」，與第二位所列差異（巳／己 5 處、「已則利也／己則利也」1 處）相符；巳／已／己用字仍交主責統一。觀察：經文「己」、注「能」旁有小圈。"
+  },
+  {
+   "id": "26-2",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    175,
+    176
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p175l-a.png",
+    "reports/iching/source-scans/xr3role-p175l-b.png",
+    "reports/iching/source-scans/xr3role-p176r-a.png",
+    "reports/iching/source-scans/xr3role-p176r-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "p175 經文「九二輿說輹」及注首「五處畜盛未可犯也」相合（「輿」「輹」旁有小圈）；p176 注其餘、疏全文、「假像／假象」1 處差異前已對讀相符。"
+  },
+  {
+   "id": "26-5",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    176,
+    177
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p176l-a.png",
+    "reports/iching/source-scans/xr3role-p176l-b.png",
+    "reports/iching/source-scans/xr3role-p177r-a.png",
+    "reports/iching/source-scans/xr3role-p177r-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏（含注疏「能豶其牙者」至「謂止其牙也」）、《象》逐字相合；影像作「豶大防」「豶是隄防」，旁有圈，與第二位所列「墳／豶」2 處差異相符。"
+  }
+ ],
+ "統計": {
+  "本檔複審段數": 3,
+  "複審通過": 3,
+  "退補": 0
+ },
+ "備註": "26-0 的 p175 部分（疏「乾之上進而不距逆」起至《象》疏末）已對讀相合，含「逾越／踰越」1 處差異相符；p174 部分讀完後另檔判定。"
+}
