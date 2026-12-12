@@ -13,6 +13,7 @@ import {
   generateBirthdayMagicSquare,
   MAGIC_SQUARE_LINES,
   readMagicSquareLine,
+  recomputeMagicSquareVerified,
   type MagicSquareLineKind,
   type MagicSquareResult,
 } from '@/lib/birthdayMagicSquare';
@@ -102,7 +103,17 @@ export default function BirthdayMagicSquare({ onBack, onShown }: { onBack: () =>
   const selectedLine = MAGIC_SQUARE_LINES.find(line => line.id === selectedId) ?? MAGIC_SQUARE_LINES[0];
   const lineReading = result ? readMagicSquareLine(result.matrix, selectedLine) : null;
   const selectedCells = useMemo(() => new Set(selectedLine.cells.map(([r, c]) => `${r}-${c}`)), [selectedLine]);
-  const teacher = useMemo(() => (result ? buildMagicSquareTeacherReading(result) : []), [result]);
+  // 驗證閘門：老師解讀在 buildMagicSquareTeacherReading 內先檢查；未通過時接住錯誤，不讓頁面崩潰，也不顯示解讀。
+  const squareVerified = result ? result.verified && recomputeMagicSquareVerified(result) : false;
+  const teacher = useMemo(() => {
+    if (!result) return [];
+    try {
+      return buildMagicSquareTeacherReading(result);
+    } catch {
+      return [];
+    }
+  }, [result]);
+  const teacherAvailable = squareVerified && teacher.length > 0;
   const tone = KIND_TONE[selectedLine.kind];
 
   return (
@@ -222,7 +233,7 @@ export default function BirthdayMagicSquare({ onBack, onShown }: { onBack: () =>
               </p>
             </div>
 
-            {result.verified ? (
+            {squareVerified ? (
               <p className="mt-3 rounded-xl border border-emerald-300/30 bg-emerald-400/10 px-3 py-2 text-sm leading-6 text-emerald-100" data-testid="magic-square-verified">
                 <span>已實算：4 條橫列、4 條直行、2 條對角線、4 個區塊，全部等於 </span>
                 <b className="font-mono">{result.magicSum}</b>
@@ -233,7 +244,7 @@ export default function BirthdayMagicSquare({ onBack, onShown }: { onBack: () =>
               </p>
             )}
 
-            <button
+            {teacherAvailable && (<button
               type="button"
               onClick={() => setTeacherOpen(open => !open)}
               aria-expanded={teacherOpen}
@@ -241,8 +252,8 @@ export default function BirthdayMagicSquare({ onBack, onShown }: { onBack: () =>
               className="mt-5 min-h-[48px] w-full rounded-2xl border border-cyan-200/50 bg-cyan-400/15 px-4 py-3 text-base font-bold text-cyan-50 transition active:scale-[0.99]"
             >
               老師解讀數字意境
-            </button>
-            {teacherOpen && (
+            </button>)}
+            {teacherAvailable && teacherOpen && (
               <div className="mt-4 space-y-4" data-testid="magic-square-teacher">
                 {teacher.map(layer => (
                   <article key={layer.id} className="rounded-2xl border border-white/10 bg-white/[0.035] p-4" data-testid={`magic-square-teacher-${layer.id}`}>

@@ -11,6 +11,9 @@ import {
   MAGIC_SQUARE_CELL_FORMULA,
   MAGIC_SQUARE_LINES,
   readMagicSquareLine,
+  assertVerifiedMagicSquare,
+  recomputeMagicSquareVerified,
+  BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED,
 } from '../lib/birthdayMagicSquare';
 import { buildMagicSquareTeacherReading } from '../lib/birthdayMagicSquareTeacher';
 
@@ -156,6 +159,82 @@ check('回歸隔離：/numerology 仍掛原本卡片，方陣不碰原有評分'
   for (const file of ['lib/number-cross-verdict.ts', 'lib/iching-daishi.ts', 'components/iching/DaishiCard.tsx']) {
     if (fs.existsSync(file)) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /birthdayMagicSquare|magicSum/, file);
   }
+});
+
+
+/* ---------- 驗證閘門（只有 verified === true 才允許進入老師解讀數字意境） ---------- */
+
+function tampered(mutate: (r: ReturnType<typeof generateBirthdayMagicSquare>) => void) {
+  const r = generateBirthdayMagicSquare('1987-12-22');
+  mutate(r);
+  return r;
+}
+
+check('閘門：正常生日 verified === true，assertVerifiedMagicSquare 通過，老師解讀照常三層', () => {
+  for (const iso of ['1987-12-22', '2000-02-29', '2000-01-01', '2001-01-01', '1990-06-15']) {
+    const r = generateBirthdayMagicSquare(iso);
+    assert.equal(r.verified, true, iso);
+    assert.equal(recomputeMagicSquareVerified(r), true, iso);
+    assert.doesNotThrow(() => assertVerifiedMagicSquare(r), iso);
+    assert.deepEqual(buildMagicSquareTeacherReading(r).map(l => l.id), ['math', 'imagery', 'reflection'], iso);
+  }
+  assert.equal(BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED, 'BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED');
+});
+
+check('閘門：竄改方陣數字（旗標仍為 true）重算後不通過，拋出 BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED', () => {
+  const cases = [
+    tampered(r => { r.matrix[2][1] += 1; }),
+    tampered(r => { r.matrix[0][3] = 0; }),
+    tampered(r => { r.magicSum = 140; }),
+    tampered(r => { (r.matrix as number[][])[1] = [1, 2, 3]; }),
+    tampered(r => { r.matrix[3][3] = Number.NaN; }),
+  ];
+  for (const r of cases) {
+    assert.equal(r.verified, true);
+    assert.equal(recomputeMagicSquareVerified(r), false);
+    assert.throws(() => assertVerifiedMagicSquare(r), (e: unknown) => e instanceof Error && e.message === 'BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED');
+  }
+});
+
+check('閘門：verified 旗標為 false 時，即使方陣數字正確也拋出', () => {
+  const r = tampered(x => { x.verified = false; });
+  assert.equal(recomputeMagicSquareVerified(r), true);
+  assert.throws(() => assertVerifiedMagicSquare(r), /BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED/);
+});
+
+check('閘門：未通過驗證時不會產生老師解讀', () => {
+  const bad = [
+    tampered(r => { r.matrix[2][1] += 1; }),
+    tampered(r => { r.verified = false; }),
+  ];
+  for (const r of bad) {
+    let produced: unknown = 'NOT_CALLED';
+    assert.throws(() => { produced = buildMagicSquareTeacherReading(r); }, /BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED/);
+    assert.equal(produced, 'NOT_CALLED');
+  }
+  const ui = fs.readFileSync('components/numerology/BirthdayMagicSquare.tsx', 'utf8');
+  assert.match(ui, /try \{\s*return buildMagicSquareTeacherReading\(result\);\s*\} catch/);
+  assert.match(ui, /teacherAvailable && \(<button/);
+});
+
+check('閘門：加入閘門後既有方陣輸出不變（Golden 與抽樣逐欄比對）', () => {
+  const g = generateBirthdayMagicSquare('1987-12-22');
+  assert.deepEqual(g, {
+    birthDate: '1987-12-22',
+    matrix: [[22, 12, 18, 87], [88, 17, 9, 25], [10, 24, 89, 16], [19, 86, 23, 11]],
+    magicSum: 139,
+    rowSums: [139, 139, 139, 139],
+    columnSums: [139, 139, 139, 139],
+    diagonalSums: [139, 139],
+    quadrantSums: [139, 139, 139, 139],
+    verified: true,
+  });
+  assert.deepEqual(Object.keys(g), ['birthDate', 'matrix', 'magicSum', 'rowSums', 'columnSums', 'diagonalSums', 'quadrantSums', 'verified']);
+  const b = generateBirthdayMagicSquare('2000-01-01');
+  assert.deepEqual(b.matrix, [[1, 1, 19, 0], [1, 18, -2, 4], [-1, 3, 2, 17], [20, -1, 2, 0]]);
+  assert.equal(b.magicSum, 21);
+  const good = buildMagicSquareTeacherReading(g);
+  assert.equal(good.length, 3);
 });
 
 console.log(`birthday-magic-square: ${passed} passed`);
