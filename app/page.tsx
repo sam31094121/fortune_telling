@@ -10,6 +10,8 @@ import zodiacArtwork from '@/components/ZodiacHomeArtwork.module.css';
 import matchArtwork from '@/components/MatchHomeArtwork.module.css';
 import ziweiArtwork from '@/components/ZiweiHomeArtwork.module.css';
 import numberArtwork from '@/components/NumberHomeArtwork.module.css';
+import { XuanmoDots, XuanmoRing } from '@/components/numerology/XuanmoParts';
+import xuanmoStyles from '@/components/numerology/xuanmo.module.css';
 
 import { useMemo, useState, useDeferredValue, useEffect, useRef, type CSSProperties } from 'react';
 import { FRONTEND_COPY } from '@/lib/credibility-phrases';
@@ -3042,14 +3044,16 @@ export default function HomePage() {
           <Link
             href="/numerology"
             prefetch
-            className="home-feature-launch home-feature-cyan home-feature-tier-primary order-2 w-full relative group overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-slate-950 via-cyan-950/20 to-slate-950 p-6 text-left shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-[border-color,box-shadow,transform] duration-500 hover:border-cyan-400 hover:shadow-[0_0_50px_rgba(34,211,238,0.3)] active:scale-[0.99] flex items-center justify-between gap-6 flex-wrap"
+            className={`${xuanmoStyles.homeCard} home-feature-launch home-feature-cyan home-feature-tier-primary order-2 w-full relative group overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-slate-950 via-cyan-950/20 to-slate-950 p-6 text-left shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-[border-color,box-shadow,transform] duration-500 hover:border-cyan-400 hover:shadow-[0_0_50px_rgba(34,211,238,0.3)] active:scale-[0.99] flex items-center justify-between gap-6 flex-wrap`}
           >
             {/* 炫光掃過特效 */}
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent -translate-x-full group-hover:animate-[shimmer_2s_infinite] pointer-events-none" />
             
               <div className={numberArtwork.scenery} data-lazy-art="1" aria-hidden="true" />
+              <XuanmoRing className={xuanmoStyles.homeRing} />
               <img loading="lazy" decoding="async" className={numberArtwork.artwork} src="/home-entry/number-young-foreground-v1.thumb.webp" alt="" aria-hidden="true" draggable={false} />
-              <span className={numberArtwork.title}><HomeTranslatedText text="易經八卦" /></span>
+              <span className={`${numberArtwork.title} ${xuanmoStyles.homeTitle}`}><HomeTranslatedText text="易經八卦" /></span>
+              <XuanmoDots className={xuanmoStyles.homeDots} />
             <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-4.5">
 
               <div className="min-w-0 flex-1">
@@ -3059,7 +3063,7 @@ export default function HomePage() {
             </div>
             
             <HomeTrustEvidence items={["免費","約 30 秒","只需數字"]} />
-            <div className="home-feature-cta flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-950/30 px-5 py-3 text-xs font-bold text-cyan-200 transition group-hover:bg-cyan-500/25">
+            <div className={`${xuanmoStyles.homeCta} home-feature-cta flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-950/30 px-5 py-3 text-xs font-bold text-cyan-200 transition group-hover:bg-cyan-500/25`}>
               <span><HomeTranslatedText text={"請點我開啟"} /></span>
               <span className="transition-transform group-hover:translate-x-1.5">➜</span>
             </div>

@@ -230,6 +230,12 @@ export const enNumerologyCopy: Record<string, string> = {
   "至": "to",
   "・方陣是數學規律，不列入數字好壞判定": "· The square is a math pattern and is not part of the number reading verdict",
   "輸入生日，看見一張專屬 4×4 數字方陣": "Enter your birthday and see your own 4×4 number square",
+  // 玄墨星光新增的短引導（一句話，不放長篇說明）
+  "輸入你的生日，馬上為你排出專屬方陣。": "Enter your birthday and your own square appears right away.",
+  "輸入生日，看你的專屬方陣": "Enter your birthday to see your own square",
+  "看數字": "See the number",
+  "看顏色": "See the colors",
+  "看解讀": "See the reading",
   "第一層・數學事實": "Layer 1 · Math facts",
   "第二層・數字意境": "Layer 2 · Number imagery",
   "第三層・個人反思": "Layer 3 · Personal reflection",

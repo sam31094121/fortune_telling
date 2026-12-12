@@ -4,7 +4,7 @@
  * 只做數學方陣與象徵解讀；不改、不讀原本數字論好壞的評分，方陣總和也不是吉凶分數。
  * 日期輸入沿用站內 LunarBirthdayInput（國曆／農曆皆換成國曆日期後才計算）。
  */
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import LunarBirthdayInput from '@/components/LunarBirthdayInput';
 import {
   BIRTHDAY_MAGIC_SQUARE_RANGE,
@@ -17,8 +17,11 @@ import {
   type MagicSquareResult,
 } from '@/lib/birthdayMagicSquare';
 import { buildMagicSquareTeacherReading } from '@/lib/birthdayMagicSquareTeacher';
+import { XuanmoDots, XuanmoRing, XuanmoSteps } from './XuanmoParts';
+import x from './xuanmo.module.css';
 
-const card = 'rounded-[26px] border border-amber-200/20 bg-[linear-gradient(145deg,rgba(10,12,18,0.98),rgba(32,26,16,0.94)_52%,rgba(8,10,16,0.98))] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-6';
+// 玄墨星光：毛玻璃面板＋1px 金色漸層細邊（樣式在 xuanmo.module.css）；新文案只寫一句友善短引導。
+const card = `${x.glass} p-5 sm:p-6`;
 
 const KIND_TITLE: Record<MagicSquareLineKind, string> = {
   row: '橫列',
@@ -28,10 +31,10 @@ const KIND_TITLE: Record<MagicSquareLineKind, string> = {
 };
 
 const KIND_TONE: Record<MagicSquareLineKind, { cell: string; chip: string }> = {
-  row: { cell: 'border-cyan-200 bg-cyan-400/30 text-white', chip: 'border-cyan-200/80 bg-cyan-400/25 text-cyan-50' },
-  column: { cell: 'border-amber-200 bg-amber-400/30 text-white', chip: 'border-amber-200/80 bg-amber-400/25 text-amber-50' },
-  diagonal: { cell: 'border-violet-200 bg-violet-400/30 text-white', chip: 'border-violet-200/80 bg-violet-400/25 text-violet-50' },
-  quadrant: { cell: 'border-emerald-200 bg-emerald-400/30 text-white', chip: 'border-emerald-200/80 bg-emerald-400/25 text-emerald-50' },
+  row: { cell: 'border-cyan-200 bg-cyan-400/30 text-[#ece3cc]', chip: 'border-cyan-200/80 bg-cyan-400/25 text-cyan-50' },
+  column: { cell: 'border-amber-200 bg-amber-400/30 text-[#ece3cc]', chip: 'border-amber-200/80 bg-amber-400/25 text-[#f1e8d2]' },
+  diagonal: { cell: 'border-violet-200 bg-violet-400/30 text-[#ece3cc]', chip: 'border-violet-200/80 bg-violet-400/25 text-violet-50' },
+  quadrant: { cell: 'border-emerald-200 bg-emerald-400/30 text-[#ece3cc]', chip: 'border-emerald-200/80 bg-emerald-400/25 text-emerald-50' },
 };
 
 const KINDS: MagicSquareLineKind[] = ['row', 'column', 'diagonal', 'quadrant'];
@@ -41,7 +44,7 @@ function formatOffsets(offsets: number[]) {
   return `${offsets.map(value => (value >= 0 ? `+${value}` : String(value))).join(' ')} = ${total}`;
 }
 
-export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) {
+export default function BirthdayMagicSquare({ onBack, onShown }: { onBack: () => void; onShown?: () => void }) {
   const [birthDate, setBirthDate] = useState('');
   const [result, setResult] = useState<MagicSquareResult | null>(null);
   const [error, setError] = useState('');
@@ -49,6 +52,13 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
   const [teacherOpen, setTeacherOpen] = useState(false);
   const [inputKey, setInputKey] = useState(0);
   const resultRef = useRef<HTMLElement>(null);
+
+  // 告訴外框「方陣頁已經畫出來」，讓太極過渡佔位可以淡出。
+  useEffect(() => {
+    if (!onShown) return;
+    const id = window.requestAnimationFrame(() => window.requestAnimationFrame(onShown));
+    return () => window.cancelAnimationFrame(id);
+  }, [onShown]);
 
   const handleDateChange = useCallback((next: string) => {
     setBirthDate(next);
@@ -96,7 +106,7 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
   const tone = KIND_TONE[selectedLine.kind];
 
   return (
-    <main className="min-h-screen bg-[#080a10] px-4 py-5 text-amber-50 sm:px-6" data-testid="magic-square-panel">
+    <main className={`${x.page} min-h-screen px-4 py-5 text-[#f1e8d2] sm:px-6`} data-testid="magic-square-panel">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
         <button type="button" onClick={onBack} className="feature-home-link feature-home-link--cyan min-h-[44px] w-fit" data-testid="magic-square-back-top">
           返回數字論好壞
@@ -104,8 +114,8 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
 
         <section className={card}>
           <p className="text-sm tracking-[0.18em] text-amber-200/75">數字論好壞・數學方陣</p>
-          <h1 className="mt-2 font-serif text-2xl font-bold text-amber-50 sm:text-3xl">我的生日數字方陣</h1>
-          <p className="mt-3 leading-7 text-amber-50/75">輸入國曆生日，算出一張專屬 4×4 方陣，橫看、直看、斜看都加出同一個數。</p>
+          <h1 className="mt-2 font-serif text-2xl font-bold text-[#f1e8d2] sm:text-3xl">我的生日數字方陣</h1>
+          <p className={`mt-3 leading-7 ${x.intro}`}>輸入你的生日，馬上為你排出專屬方陣。</p>
           <div className="mt-5">
             <LunarBirthdayInput key={inputKey} value={birthDate} onChange={handleDateChange} accent="cyan" />
           </div>
@@ -119,7 +129,7 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
             type="button"
             onClick={confirmDate}
             data-testid="magic-square-confirm"
-            className="mt-4 min-h-[48px] w-full rounded-2xl border border-amber-200/50 bg-amber-300/15 px-4 py-3 text-base font-bold text-amber-50 transition active:scale-[0.99]"
+            className={`${x.goldBtn} mt-4 min-h-[48px] w-full rounded-2xl border border-amber-200/50 bg-amber-300/15 px-4 py-3 text-base font-bold text-[#f1e8d2] transition active:scale-[0.99]`}
           >
             確認國曆日期，產生方陣
           </button>
@@ -132,17 +142,23 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
 
         {result && lineReading && (
           <section ref={resultRef} className={`${card} scroll-mt-4`} data-testid="magic-square-result">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-serif text-2xl font-bold text-amber-50">你的專屬方陣</h2>
-              <p className="text-sm text-amber-100/80">
-                <span>共同總和 </span>
-                <b className="font-mono text-2xl text-amber-50" data-testid="magic-square-sum">{result.magicSum}</b>
-              </p>
+            <div className={x.dash}>
+              <XuanmoRing className={x.dashRing}>
+                <b className={x.coreNum} data-testid="magic-square-sum">{result.magicSum}</b>
+              </XuanmoRing>
+              <div className={x.dashText}>
+                <h2 className="font-serif text-[22px] font-bold leading-tight text-[#f1e8d2]">你的專屬方陣</h2>
+                <p className={x.dashLabel}>
+                  <span>共同總和 </span>
+                </p>
+                <p className={x.dashDate}>
+                  <span>國曆 </span>
+                  <span className="font-mono">{result.birthDate}</span>
+                </p>
+                <XuanmoDots />
+              </div>
             </div>
-            <p className="mt-1 text-xs text-amber-100/60">
-              <span>國曆 </span>
-              <span className="font-mono">{result.birthDate}</span>
-            </p>
+            <XuanmoSteps />
 
             <div className="mt-4 grid grid-cols-4 gap-2" role="table" aria-label="4×4 生日數字方陣" data-testid="magic-square-grid">
               {result.matrix.map((row, r) =>
@@ -194,7 +210,7 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
 
             <div className="mt-5 rounded-2xl border border-white/10 bg-black/25 p-4" data-testid="magic-square-formula-box" aria-live="polite">
               <p className="text-xs font-bold text-amber-100/70">{selectedLine.label}</p>
-              <p className="mt-1 break-words font-mono text-lg font-bold text-amber-50 sm:text-xl" data-testid="magic-square-formula">
+              <p className="mt-1 break-words font-mono text-lg font-bold text-[#f1e8d2] sm:text-xl" data-testid="magic-square-formula">
                 {formatMagicSquareFormula(lineReading.values, lineReading.total)}
               </p>
               <p className="mt-2 text-xs text-white/60">
@@ -238,7 +254,7 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
                           {layer.chips.map(chip => (
                             <p key={chip.label} className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-amber-200/20 bg-black/20 px-3 py-2 text-xs text-amber-100/80">
                               <span className="min-w-0">{chip.label}</span>
-                              <b className="shrink-0 whitespace-nowrap font-mono text-lg text-amber-50">{chip.number}</b>
+                              <b className="shrink-0 whitespace-nowrap font-mono text-lg text-[#f1e8d2]">{chip.number}</b>
                             </p>
                           ))}
                         </div>
@@ -249,7 +265,7 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
                         <p key={index} className="text-[15px] leading-7 text-white/80">
                           {paragraph.map((segment, segIndex) =>
                             'number' in segment
-                              ? <b key={segIndex} className="mx-1 font-mono text-amber-50">{segment.number}</b>
+                              ? <b key={segIndex} className="mx-1 font-mono text-[#f1e8d2]">{segment.number}</b>
                               : <span key={segIndex}>{segment.text}</span>,
                           )}
                         </p>
@@ -264,7 +280,7 @@ export default function BirthdayMagicSquare({ onBack }: { onBack: () => void }) 
               <button type="button" onClick={restart} data-testid="magic-square-restart" className="min-h-[48px] rounded-2xl border border-white/15 bg-white/[0.05] px-3 py-3 text-sm font-bold text-white/85">
                 換一個生日
               </button>
-              <button type="button" onClick={onBack} data-testid="magic-square-back" className="min-h-[48px] rounded-2xl border border-amber-200/45 bg-amber-300/15 px-3 py-3 text-sm font-bold text-amber-50">
+              <button type="button" onClick={onBack} data-testid="magic-square-back" className="min-h-[48px] rounded-2xl border border-amber-200/45 bg-amber-300/15 px-3 py-3 text-sm font-bold text-[#f1e8d2]">
                 返回數字論好壞
               </button>
             </div>

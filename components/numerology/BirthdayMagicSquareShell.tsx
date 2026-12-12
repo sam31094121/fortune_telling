@@ -6,13 +6,19 @@
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
+import { XuanmoDots, XuanmoRing } from './XuanmoParts';
+import TaijiVeil from './TaijiVeil';
+import x from './xuanmo.module.css';
 
-const BirthdayMagicSquare = dynamic(() => import('@/components/numerology/BirthdayMagicSquare'), { ssr: false });
+// loading 回傳 null：載入期間只掛在這個位置，外框（含太極過渡佔位）維持顯示。
+const BirthdayMagicSquare = dynamic(() => import('@/components/numerology/BirthdayMagicSquare'), { ssr: false, loading: () => null });
 
 export const BIRTHDAY_MAGIC_SQUARE_HASH = '#birthday-magic-square';
 
 export default function BirthdayMagicSquareShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [squareShown, setSquareShown] = useState(false);
+  const [pagePainted, setPagePainted] = useState(false);
   const pushedRef = useRef(false);
 
   useEffect(() => {
@@ -24,7 +30,16 @@ export default function BirthdayMagicSquareShell({ children }: { children: React
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
+    if (!open) setSquareShown(false);
   }, [open]);
+
+  // 進入頁面：兩個 frame 後視為已首繪；太極過渡佔位只在 250 ms 內還沒首繪時才會出現。
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => window.requestAnimationFrame(() => setPagePainted(true)));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+
+  const markSquareShown = useCallback(() => setSquareShown(true), []);
 
   const openSquare = useCallback(() => {
     pushedRef.current = true;
@@ -44,30 +59,29 @@ export default function BirthdayMagicSquareShell({ children }: { children: React
 
   return (
     <>
+      <TaijiVeil pending={!pagePainted || (open && !squareShown)} />
       {open ? (
-        <BirthdayMagicSquare onBack={closeSquare} />
+        <BirthdayMagicSquare onBack={closeSquare} onShown={markSquareShown} />
       ) : (
-        <div className="bg-[#080a10] px-4 pt-4 sm:px-6">
+        <div className={`${x.shellBar} px-4 pt-4 sm:px-6`}>
           <div className="mx-auto w-full max-w-3xl">
             <button
               type="button"
               onClick={openSquare}
               data-testid="magic-square-entry"
-              className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-cyan-300/35 bg-[linear-gradient(120deg,rgba(8,47,73,0.55),rgba(15,23,42,0.9))] px-4 py-3 text-left shadow-[0_0_24px_rgba(34,211,238,0.12)] transition active:scale-[0.99]"
+              className={`${x.glass} ${x.sheen} ${x.press} flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left`}
             >
               <span className="flex min-w-0 items-center gap-3">
-                <span aria-hidden="true" className="grid h-10 w-10 shrink-0 grid-cols-2 gap-0.5 rounded-lg border border-cyan-200/40 p-1">
-                  <span className="rounded-sm bg-cyan-300/70" />
-                  <span className="rounded-sm bg-amber-300/70" />
-                  <span className="rounded-sm bg-emerald-300/70" />
-                  <span className="rounded-sm bg-violet-300/70" />
-                </span>
+                <XuanmoRing size={52}>
+                  <span className={`${x.coreNum} ${x.coreSmall}`}>4×4</span>
+                </XuanmoRing>
                 <span className="min-w-0">
-                  <span className="block text-base font-bold text-cyan-50">我的生日數字方陣</span>
-                  <span className="block text-xs text-cyan-100/70">輸入生日，看見一張專屬 4×4 數字方陣</span>
+                  <span className="block text-base font-bold text-[#f1e8d2]">我的生日數字方陣</span>
+                  <span className="block text-xs text-amber-100/75">輸入生日，看你的專屬方陣</span>
+                  <XuanmoDots className="mt-1.5" />
                 </span>
               </span>
-              <span aria-hidden="true" className="text-cyan-200">➜</span>
+              <span aria-hidden="true" className="text-amber-200">➜</span>
             </button>
           </div>
         </div>

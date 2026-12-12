@@ -1,4 +1,5 @@
-.scenery { position:absolute; inset:0; background:#050200; pointer-events:none; }
+/* 玄墨星光：墨黑底配細微星點（最深不低於 #0b0e1a，程式繪製） */
+.scenery { position:absolute; inset:0; pointer-events:none; background-color:#0b0e1a; background-image:radial-gradient(1px 1px at 12% 16%,rgba(217,201,160,.6),transparent 100%),radial-gradient(1px 1px at 86% 22%,rgba(230,220,195,.5),transparent 100%),radial-gradient(1.2px 1.2px at 24% 62%,rgba(217,201,160,.4),transparent 100%),radial-gradient(1px 1px at 74% 70%,rgba(217,201,160,.42),transparent 100%),radial-gradient(1px 1px at 52% 10%,rgba(230,220,195,.45),transparent 100%),linear-gradient(180deg,#101426 0%,#0b0e1a 100%); }
 .scenery::before {
   content:""; position:absolute; left:50%; top:calc(100% - 69px);
   width:min(82%, 340px); height:34px; transform:translateX(-50%);
