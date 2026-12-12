@@ -1,0 +1,54 @@
+{
+  "檔名說明": "第三批：第四位工程師角色複審第三位段落（第八部分，2026-12-12）",
+  "執行者": "本助理代第四位工程師角色（非真人）",
+  "段落": [
+    {
+      "id": "14-0",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        121,
+        122
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p121l-a.png",
+        "reports/iching/source-scans/xr3role-p121l-b.png",
+        "reports/iching/source-scans/xr3role-p122r-a.png",
+        "reports/iching/source-scans/xr3role-p122r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "卦辭、王注、疏、《彖》、注、疏、經、注、疏與注疏、《象》、注、疏，依右a→右b→左a→左b逐字相合；第三位所列「陽並應→羣陽並應」與影像相符。觀察：疏中「注『剛健不滯』」前，影像有段落標記「○」，錄文沒有；只是標點格式，不涉及文字。"
+    },
+    {
+      "id": "14-1",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        122
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p122r-a.png",
+        "reports/iching/source-scans/xr3role-p122r-b.png",
+        "reports/iching/source-scans/xr3role-p122l-a.png",
+        "reports/iching/source-scans/xr3role-p122l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注（含跨欄「以夫｜剛健…不溢｜術｜斯以往…无咎｜也」）、疏、注疏、《象》逐字相合；第三位所列「故云→注云」與影像相符。"
+    },
+    {
+      "id": "14-2",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        122
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p122l-a.png",
+        "reports/iching/source-scans/xr3role-p122l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、注、疏、注疏、經、注、疏、《象》、疏逐字相合；無差異。"
+    }
+  ],
+  "統計": {
+    "本檔複審段數": 3,
+    "複審通過": 3
+  }
+}
