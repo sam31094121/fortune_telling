@@ -8,6 +8,8 @@ import { buildTwentyFiveGridTeacher, RULE_PENDING } from '../lib/twenty-five-gri
 import { buildTwentyFiveGridAsura } from '../lib/twenty-five-grid/asura';
 import { FIVE_ELEMENT_LIFE_CYCLE, LIFE_CYCLE_LABEL } from '../lib/twenty-five-grid/life-cycle';
 import { buildGridView } from '../lib/twenty-five-grid/view';
+import { buildSharedBirthProfile, pickSharedBirthDate, willReplaceSharedProfile } from '../lib/twenty-five-grid/shared-profile';
+import { GRID_NAV_LINKS } from '../lib/twenty-five-grid/nav';
 
 let passed = 0;
 const test = (name: string, fn: () => void) => { fn(); passed += 1; console.log('  ✓ ' + name); };
@@ -244,6 +246,47 @@ test('資料保護：頁面與模組不記錄、不儲存、不送出、不放�
 test('技能檔 TwentyFiveGridSkill.md 存在，狀態與封存條款齊全', () => {
   const md = readFileSync('docs/技能戰鬥檔案/二十五宮格/TwentyFiveGridSkill.md', 'utf8');
   for (const k of ['數學規格確認，工程實作與部署待驗收', 'TWENTY_FIVE_GRID_V1', '19｜74｜09｜02｜05', '109', '獨立驗算器', '計算異常', '未經授權不得修改 V1', '木 火 土 金 水', '規則待核可', '待查核']) assert.ok(md.includes(k), k);
+});
+
+test('共用出生資料：只帶入本人＋國曆＋合法日期；不同生日存入時清空時辰等欄位', () => {
+  assert.equal(pickSharedBirthDate({ subjectType: 'SELF', calendarType: 'SOLAR', birthDate: '1974-9-2' }), '1974-09-02');
+  assert.equal(pickSharedBirthDate({ subjectType: 'OTHER', calendarType: 'SOLAR', birthDate: '1974-09-02' }), null);
+  assert.equal(pickSharedBirthDate({ subjectType: 'SELF', calendarType: 'LUNAR', birthDate: '1974-09-02' }), null);
+  assert.equal(pickSharedBirthDate({ subjectType: 'SELF', calendarType: 'SOLAR', birthDate: '2023-02-29' }), null);
+  assert.equal(pickSharedBirthDate({ subjectType: 'SELF', calendarType: 'SOLAR', birthDate: '1899-12-31' }), null);
+  assert.equal(pickSharedBirthDate(null), null);
+  const old = { subjectType: 'SELF', calendarType: 'SOLAR', birthDate: '1980-01-01', birthTimeKnown: true, birthTime: '08:00', traditionalHour: '辰', name: 'x', birthCity: 'y', timePrecision: 'EXACT' };
+  const next = buildSharedBirthProfile(old, '1974-09-02') as Record<string, unknown>;
+  assert.equal(next.birthDate, '1974-09-02'); assert.equal(next.subjectType, 'SELF'); assert.equal(next.calendarType, 'SOLAR');
+  assert.equal(next.birthTimeKnown, false); assert.equal(next.birthTime, undefined); assert.equal(next.traditionalHour, undefined); assert.equal(next.name, ''); assert.equal(next.birthCity, ''); assert.equal(next.timePrecision, 'UNKNOWN');
+  const merged = { ...old, ...next }; assert.ok(!('birthTime' in JSON.parse(JSON.stringify(merged))));
+  const same = buildSharedBirthProfile({ ...old, birthDate: '1974-09-02' }, '1974-9-2') as Record<string, unknown>;
+  assert.equal(same.birthTime, '08:00'); assert.equal(same.name, 'x');
+  assert.equal(willReplaceSharedProfile(old, '1974-09-02'), true); assert.equal(willReplaceSharedProfile(null, '1974-09-02'), false); assert.equal(willReplaceSharedProfile({ ...old, birthDate: '1974-09-02' }, '1974-09-02'), false);
+  assert.throws(() => buildSharedBirthProfile(null, '2023-02-29'));
+});
+
+test('導覽條：網址不帶生日；帶入只用各頁原有機制；頁面存入必須勾選', () => {
+  assert.ok(GRID_NAV_LINKS.length >= 8);
+  for (const l of GRID_NAV_LINKS) { assert.ok(/^\/[a-z0-9-]*(\?mode=bazi)?$/.test(l.href), l.href); assert.ok(!/birth|date|\d{4}-\d{2}/i.test(l.href)); assert.ok(l.how.length > 0); }
+  const page = readFileSync('app/twenty-five-grid/page.tsx', 'utf8');
+  assert.ok(!/href=\{[^}]*(date|birth|result|iso)/i.test(page), '頁面連結不得組入生日');
+  assert.ok(!/router\.|useRouter|location\.|history\./.test(page));
+  assert.ok(/useState\(false\);[\s\S]*shareLocal/.test(page) && /if \(next\.state === 'ok' && shareLocal\)/.test(page), '存入必須在勾選後');
+  assert.ok(page.includes('readCanonicalBirthProfile') && page.includes('saveCanonicalBirthProfile'));
+  assert.ok(!/localStorage/.test(page), '頁面不直接碰儲存空間，只走既有唯一出生資料函式');
+  const card = readFileSync('app/page.tsx', 'utf8'); const i = card.indexOf('href="/twenty-five-grid"');
+  assert.ok(i > 0 && card.includes('五行生命循環・二十五宮格・探索人生脈絡'));
+});
+
+test('視覺規則：新頁與首頁卡場景不用純白、最暗不低於 #0b0e1a、有減少動態設定、無圖片', () => {
+  for (const f of ['app/twenty-five-grid/grid25.module.css', 'components/twenty-five-grid/GridCardScene.module.css', 'components/twenty-five-grid/GridCardScene.tsx', 'app/twenty-five-grid/page.tsx']) {
+    const src = readFileSync(f, 'utf8');
+    assert.ok(!/#fff\b|#ffffff\b|(?<![-\w])white(?![-\w])|rgba?\(\s*255\s*,\s*255\s*,\s*255/i.test(src), f + ' 含純白');
+    assert.ok(!/<img|url\(['"]?[^)#]*\.(png|jpe?g|webp|gif)/i.test(src), f + ' 含圖片');
+    for (const m of src.matchAll(/#([0-9a-f]{6})\b/gi)) { const n = parseInt(m[1], 16); const lum = ((n >> 16) & 255) + ((n >> 8) & 255) + (n & 255); assert.ok(lum >= 0x0b + 0x0e + 0x1a, f + ' 顏色過暗 ' + m[0]); }
+    if (f.endsWith('.css') && /animation:/.test(src)) assert.ok(/prefers-reduced-motion: reduce/.test(src), f + ' 缺減少動態');
+  }
 });
 
 console.log('\n天地人二十五宮格 V1 守門 ' + passed + ' 項全過');

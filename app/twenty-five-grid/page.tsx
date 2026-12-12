@@ -2,16 +2,20 @@
 
 /**
  * 天地人二十五宮格：出生日期 → 二十五宮格（TwentyFiveGridEngine）→ 獨立驗算器 12 線驗證 → 五行 → 統計 → 老師（規則式）→ 阿修羅。
- * 全部在瀏覽器內以固定公式運算：不送伺服器、不存任何儲存空間、不放網址；老師與阿修羅都經驗證閘門。
+ * 全部在瀏覽器內以固定公式運算：不送伺服器、不放網址。生日只有在使用者勾選後，才存進本機既有的唯一出生資料檔，給其他功能帶入。
  * 驗證失敗只顯示「計算異常」，不顯示任何宮格。
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ELEMENT_COLORS, TWENTY_FIVE_GRID_RANGE, pad2 } from '@/lib/twenty-five-grid/engine';
 import { buildGridView, type GridView } from '@/lib/twenty-five-grid/view';
 import { FIVE_ELEMENT_LIFE_CYCLE, GENERATION_ORDER_SOURCE, LIFE_CYCLE_LABEL } from '@/lib/twenty-five-grid/life-cycle';
 import { buildTwentyFiveGridTeacher } from '@/lib/twenty-five-grid/teacher';
 import { buildTwentyFiveGridAsura } from '@/lib/twenty-five-grid/asura';
+import { buildSharedBirthProfile, pickSharedBirthDate, willReplaceSharedProfile } from '@/lib/twenty-five-grid/shared-profile';
+import { GRID_NAV_LINKS } from '@/lib/twenty-five-grid/nav';
+import { readCanonicalBirthProfile, saveCanonicalBirthProfile } from '@/lib/canonical-birth-profile-client';
+import type { CanonicalBirthProfile } from '@/lib/canonical-birth-profile';
 import s from './grid25.module.css';
 
 function safe<T>(fn: () => T): T | null { try { return fn(); } catch { return null; } }
@@ -21,12 +25,32 @@ export default function TwentyFiveGridPage() {
   const [view, setView] = useState<GridView | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const [openLines, setOpenLines] = useState(false);
+  const [prefilled, setPrefilled] = useState(false);
+  const [shareLocal, setShareLocal] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [replaceWarn, setReplaceWarn] = useState(false);
+
+  useEffect(() => {
+    const d = pickSharedBirthDate(readCanonicalBirthProfile() as never);
+    if (d) { setDate(d); setPrefilled(true); }
+  }, []);
+  useEffect(() => {
+    setReplaceWarn(Boolean(date) && safe(() => willReplaceSharedProfile(readCanonicalBirthProfile() as never, date)) === true);
+  }, [date]);
 
   const ok = view && view.state === 'ok' ? view : null;
   const teacher = useMemo(() => (ok ? safe(() => buildTwentyFiveGridTeacher(ok.result)) : null), [ok]);
   const asura = useMemo(() => (ok ? safe(() => buildTwentyFiveGridAsura(ok.result)) : null), [ok]);
 
-  const submit = () => { setPicked(null); setView(buildGridView(date)); };
+  const submit = () => {
+    setPicked(null); setSaved(false);
+    const next = buildGridView(date);
+    setView(next);
+    if (next.state === 'ok' && shareLocal) {
+      const profile = safe(() => buildSharedBirthProfile(readCanonicalBirthProfile() as never, next.result.birthDate));
+      if (profile) { saveCanonicalBirthProfile(profile as unknown as CanonicalBirthProfile); setSaved(true); }
+    }
+  };
   const stats = ok ? ok.stats : null;
   const result = ok ? ok.result : null;
   const pickedValue = picked !== null && stats ? stats.cells[picked - 1].value : null;
@@ -41,10 +65,17 @@ export default function TwentyFiveGridPage() {
         <section className={s.card}>
           <label className={s.label} htmlFor="grid25-date">西元出生日期</label>
           <div className={s.row}>
-            <input id="grid25-date" data-testid="grid25-date" className={s.input} type="date" autoComplete="off" min={TWENTY_FIVE_GRID_RANGE.min} max={TWENTY_FIVE_GRID_RANGE.max} value={date} onChange={(e) => { setDate(e.target.value); setView(null); }} />
+            <input id="grid25-date" data-testid="grid25-date" className={s.input} type="date" autoComplete="off" min={TWENTY_FIVE_GRID_RANGE.min} max={TWENTY_FIVE_GRID_RANGE.max} value={date} onChange={(e) => { setDate(e.target.value); setView(null); setPrefilled(false); }} />
             <button type="button" data-testid="grid25-go" className={s.go} onClick={submit}>排盤</button>
           </div>
-          <p className={s.privacy}>生日只在這個頁面運算，不上傳、不儲存。</p>
+          {prefilled && <p className={s.chipLine} data-testid="grid25-prefilled"><span className={s.chip}>已帶入本機出生資料</span></p>}
+          <label className={s.share}>
+            <input type="checkbox" data-testid="grid25-share" checked={shareLocal} onChange={(e) => setShareLocal(e.target.checked)} />
+            <span>把這個生日存在這台裝置，八字、紫微、阿修羅等功能可直接帶入（只存在本機）</span>
+          </label>
+          {shareLocal && replaceWarn && <p className={s.warn}>這台裝置已存了另一個生日；存入後會取代它，時辰等欄位會清空。</p>}
+          {saved && <p className={s.chipLine}><span className={s.chip}>已存在本機</span></p>}
+          <p className={s.privacy}>生日只在這台裝置運算，不上傳。</p>
           {view && view.state === 'invalid' && <p className={s.error} role="alert" data-testid="grid25-invalid">{view.message}</p>}
         </section>
 
@@ -61,18 +92,21 @@ export default function TwentyFiveGridPage() {
             <section className={s.card} data-testid="grid25-result">
               <h2 className={s.h2}>【我的二十五宮格】</h2>
               <div className={s.sumBadge}><span>共同總和</span><b data-testid="grid25-sum">{result.commonSum}</b><em>12 線實算全等 ✓</em></div>
-              <div className={s.grid} role="grid" aria-label="二十五宮格">
-                {stats.cells.map((cell) => {
-                  const col = ELEMENT_COLORS[cell.element];
-                  const same = pickedValue !== null && cell.value === pickedValue;
-                  return (
-                    <button type="button" key={cell.index} className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same ? ' ' + s.same : '')} style={{ ['--el' as string]: col.fill, color: col.text }} onClick={() => setPicked(picked === cell.index ? null : cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + cell.display + ' ' + cell.element}>
-                      <span className={s.num}>{cell.display}</span><span className={s.el}>{cell.element}</span>
-                    </button>
-                  );
-                })}
+              <div className={s.board}>
+                <div className={s.grid} role="grid" aria-label="二十五宮格">
+                  {stats.cells.map((cell) => {
+                    const col = ELEMENT_COLORS[cell.element];
+                    const same = pickedValue !== null && cell.value === pickedValue;
+                    return (
+                      <button type="button" key={cell.index} aria-pressed={same} className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same ? ' ' + s.same : '') + (pickedValue !== null && !same ? ' ' + s.dim : '')} style={{ ['--el' as string]: col.fill, color: col.text }} onClick={() => setPicked(picked === cell.index ? null : cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + cell.display + ' ' + cell.element}>
+                        {cell.index === 13 && <span className={s.coreRing} aria-hidden="true" />}
+                        <span className={s.num}>{cell.display}</span><span className={s.el}>{cell.element}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <p className={s.hint}>{picked ? '第 ' + picked + ' 格 ' + pad2(pickedValue ?? 0) + '：同數共 ' + stats.frequency.find((f) => f.value === pickedValue)?.count + ' 格' : '點任一格，看同數在哪裡'}</p>
+              <p className={s.hint}>{picked ? '第 ' + picked + ' 格 ' + pad2(pickedValue ?? 0) + '：同數共 ' + stats.frequency.find((f) => f.value === pickedValue)?.count + ' 格（再點一次取消）' : '點任一格，看同數在哪裡'}</p>
               <p className={s.formula}>{[result.parts.a, result.parts.b, result.parts.c, result.parts.d].map(pad2).join(' + ')} = {result.partsSum} → 各位數相加 {pad2(result.fifth)}</p>
               <p className={s.tag}>公式版本 {result.version}・驗算器 {result.verification.verifier}</p>
             </section>
@@ -93,7 +127,7 @@ export default function TwentyFiveGridPage() {
             <section className={s.card}>
               <h2 className={s.h2}>【數字交叉解析】</h2>
               <button type="button" className={s.toggle} aria-expanded={openLines} onClick={() => setOpenLines((v) => !v)}>{openLines ? '收起 12 條線' : '展開 12 條線加總'}</button>
-              {openLines && <ul className={s.lines}>{stats.lines.map((l) => <li key={l.id}><span>{l.label}</span><code>{l.values.map(pad2).join('+')}={l.total}</code></li>)}</ul>}
+              {openLines && <ul className={s.lines + ' ' + s.reveal}>{stats.lines.map((l) => <li key={l.id}><span>{l.label}</span><code>{l.values.map(pad2).join('+')}={l.total}</code></li>)}</ul>}
               <p className={s.meta}>中央第 13 格：<b>{stats.center.display}</b>（{stats.center.element}位）</p>
               <ul className={s.lines}>{stats.frequency.map((f) => <li key={f.value}><span>{f.display} × {f.count}</span><code>第 {f.positions.join('、')} 格</code></li>)}</ul>
               <ul className={s.lines}>{stats.relations.map((r) => <li key={r.id}><span>{r.label}</span><code>{Object.entries(r.counts).filter(([, n]) => n > 0).map(([k, n]) => k + ' ' + n).join('・')}</code></li>)}</ul>
@@ -113,15 +147,27 @@ export default function TwentyFiveGridPage() {
               </>) : <p className={s.error}>驗證未通過，不產生解析。</p>}
             </section>
 
-            <section className={s.card}>
-              <h2 className={s.h2}>【阿修羅命魂解讀】</h2>
+            <section className={s.asuraPanel} data-testid="grid25-asura">
+              <h2 className={s.asuraTitle}>【阿修羅命魂解讀】</h2>
               {asura ? (<>
-                <ul className={s.asura}>{asura.lines.map((l) => <li key={l.mode}><i>{l.mode}</i><p>{l.text}<small>依據：{l.basis}</small></p></li>)}</ul>
-                <p className={s.tag}>{asura.label}</p>
-                <ul className={s.sources}>{asura.sources.map((x) => <li key={x.title}><b>{x.title}</b>{x.quote && <q>{x.quote}</q>}<small>{x.where}｜{x.status}</small></li>)}</ul>
-                <p className={s.tag}>{asura.note}</p>
+                <ul className={s.asura}>{asura.lines.map((l, i) => <li key={l.mode} style={{ animationDelay: (i * 0.35) + 's' }}><i>{l.mode}</i><p>{l.text}<small>依據：{l.basis}</small></p></li>)}</ul>
+                <p className={s.asuraTag}>{asura.label}</p>
+                <ul className={s.chips}>{asura.sources.map((x) => (
+                  <li key={x.title} className={x.status === '待補' ? s.chipPending : x.quote ? s.chipCorpus : s.chipCheck}>
+                    <b>{x.title}</b>{x.quote && <q>{x.quote}</q>}<small>{x.status}</small>
+                  </li>))}
+                </ul>
+                <p className={s.asuraTag}>{asura.note}</p>
               </>) : <p className={s.error}>驗證未通過，不產生解讀。</p>}
             </section>
+
+            <nav className={s.navStrip} aria-label="同一份出生資料・繼續看" data-testid="grid25-nav">
+              <h2 className={s.h2}>同一份出生資料・繼續看</h2>
+              <p className={s.tag}>{saved ? '已存在本機：標「可帶入」的功能，選「我自己」就會帶出這個生日。' : '勾選上方「存在這台裝置」後再排盤，標「可帶入」的功能就能直接帶出生日。'}</p>
+              <ul>{GRID_NAV_LINKS.map((l) => (
+                <li key={l.href}><Link href={l.href} prefetch={false}><span>{l.label}</span><em className={l.prefill === 'canonical' ? s.navCan : s.navLink}>{l.prefill === 'canonical' ? '可帶入' : '連結'}</em></Link></li>
+              ))}</ul>
+            </nav>
           </>
         )}
       </div>

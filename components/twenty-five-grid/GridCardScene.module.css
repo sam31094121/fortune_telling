@@ -1,5 +1,10 @@
-.scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, #10152a, #0e1222 60%, #141a30); }
-.svg { width: 100%; height: 100%; display: block; }
-.star { fill: #f0dca8; opacity: 0.35; animation: g25twinkle 7s ease-in-out infinite; }
+.scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; background: linear-gradient(140deg, #141a32 0%, #0e1222 55%, #171428 100%); }
+.svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.star { position: absolute; border-radius: 50%; background: #f0dca8; opacity: 0.35; animation: g25twinkle 7s ease-in-out infinite; }
+.motif { position: absolute; top: 14px; right: 14px; z-index: 1; width: 58px; height: 58px; pointer-events: none; }
+.motifRing { position: absolute; inset: -7px; border-radius: 50%; border: 1px dashed rgba(240, 220, 168, 0.5); }
+.motifGrid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 3px; border-radius: 9px; background: rgba(14, 18, 34, 0.75); box-shadow: 0 0 0 1px rgba(214, 184, 120, 0.55), 0 4px 14px rgba(11, 14, 26, 0.6); }
+.motifGrid b { border-radius: 2px; opacity: 0.9; }
+.motifGrid .motifCore { box-shadow: 0 0 0 1px #f0dca8; }
 @keyframes g25twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.75; } }
 @media (prefers-reduced-motion: reduce) { .star { animation: none; opacity: 0.45; } }

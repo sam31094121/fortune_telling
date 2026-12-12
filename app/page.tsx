@@ -3268,8 +3268,8 @@ export default function HomePage() {
             <GridCardScene />
             <div className="relative z-10 flex min-w-0 flex-1 items-center gap-4 sm:gap-4.5">
               <div className="min-w-0 flex-1">
-                <h2 className="font-serif text-xl font-black text-amber-100"><HomeTranslatedText text="天地人二十五宮格" /></h2>
-                <div className="mt-2 text-xs leading-relaxed text-amber-100/80"><HomeTranslatedText text={"五行生命循環・二十五宮格・探索人生脈絡"} /></div>
+                <h2 className="pr-[76px] font-serif text-xl font-black text-amber-100"><HomeTranslatedText text="天地人二十五宮格" /></h2>
+                <div className="mt-3 text-xs leading-relaxed text-amber-100/80" style={{ wordBreak: 'keep-all', overflowWrap: 'anywhere', textWrap: 'balance' }}><HomeTranslatedText text={"五行生命循環・二十五宮格・探索人生脈絡"} /></div>
               </div>
             </div>
 

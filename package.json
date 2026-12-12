@@ -56,7 +56,7 @@
     "test:mobile-zoom-pan": "node tests/mobile-zoom-pan.test.cjs",
     "test:locked-cards": "node tests/locked-cards.test.cjs",
     "test:asura-karmic-cycle": "node tests/asura-karmic-cycle.test.cjs",
-    "test:twenty-five-grid": "tsc lib/twenty-five-grid/engine.ts lib/twenty-five-grid/statistics.ts lib/twenty-five-grid/life-cycle.ts lib/twenty-five-grid/teacher.ts lib/twenty-five-grid/asura.ts lib/twenty-five-grid/view.ts lib/twenty-five-grid/verifier.ts tests/twenty-five-grid.test.ts --outDir .twenty-five-grid-test-build --module commonjs --target es2020 --moduleResolution node --esModuleInterop --resolveJsonModule --types node --skipLibCheck && node .twenty-five-grid-test-build/tests/twenty-five-grid.test.js",
+    "test:twenty-five-grid": "tsc lib/twenty-five-grid/engine.ts lib/twenty-five-grid/statistics.ts lib/twenty-five-grid/life-cycle.ts lib/twenty-five-grid/teacher.ts lib/twenty-five-grid/asura.ts lib/twenty-five-grid/view.ts lib/twenty-five-grid/verifier.ts lib/twenty-five-grid/shared-profile.ts lib/twenty-five-grid/nav.ts tests/twenty-five-grid.test.ts --outDir .twenty-five-grid-test-build --module commonjs --target es2020 --moduleResolution node --esModuleInterop --resolveJsonModule --types node --skipLibCheck && node .twenty-five-grid-test-build/tests/twenty-five-grid.test.js",
     "test:ziwei-wording-authority": "npx --yes tsx tests/ziwei-wording-authority.test.mjs",
     "test:ziwei-quanshu": "node tests/ziwei-brightness-quanshu.test.cjs && node tests/ziwei-quanshu-reference.test.cjs && node tests/ziwei-single-version.test.cjs",
     "test:ziwei-unknown-time": "node tests/ziwei-unknown-time.test.cjs",
