@@ -1,0 +1,93 @@
+{
+  "檔名說明": "第三批：第四位工程師角色複審第三位段落（第十八部分，2026-12-12；第三批最後一部分）",
+  "執行者": "本助理代第四位工程師角色（非真人）",
+  "方法": "worker50-53-page-288～290.png 兩倍裁切，依右a→右b→左a→左b逐字對讀。",
+  "段落": [
+    {
+      "id": "51-1",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        288,
+        289
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p288l-a.png",
+        "reports/iching/source-scans/xr3role-p288l-b.png",
+        "reports/iching/source-scans/xr3role-p289r-a.png",
+        "reports/iching/source-scans/xr3role-p289r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注（跨頁「體夫剛德｜為卦之先…」）、疏、《象》逐字相合；第三位所列「本未→本末」與影像相符。"
+    },
+    {
+      "id": "51-2",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        289
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p289r-a.png",
+        "reports/iching/source-scans/xr3role-p289r-b.png",
+        "reports/iching/source-scans/xr3role-p289l-a.png",
+        "reports/iching/source-scans/xr3role-p289l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；第三位所列 3 處（躋於→躋于：經、疏標目；注「困於→困于」）與影像相符。疏中「必困於窮匱」「躋於九陵」（疏末）影像確實作「於」，錄文也作「於」，相合。"
+    },
+    {
+      "id": "51-3",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        289
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p289l-a.png",
+        "reports/iching/source-scans/xr3role-p289l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、注疏、《象》、疏逐字相合；無差異。觀察：注疏「驗《注》以訓震為懼」，影像作「驗註」，列為用字觀察交主責統一。"
+    },
+    {
+      "id": "51-4",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        290
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p290r-a.png",
+        "reports/iching/source-scans/xr3role-p290r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；第三位所列「安已→安己」與影像相符。"
+    },
+    {
+      "id": "51-5",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        290
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p290r-a.png",
+        "reports/iching/source-scans/xr3role-p290r-b.png",
+        "reports/iching/source-scans/xr3role-p290l-a.png",
+        "reports/iching/source-scans/xr3role-p290l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、注、疏逐字相合；無差異。"
+    }
+  ],
+  "統計": {
+    "本檔複審段數": 5,
+    "複審通過": 5
+  },
+  "第三批總結": {
+    "第三位段數": 61,
+    "複審通過": 43,
+    "退補": 1,
+    "退補段": [
+      "17-0"
+    ],
+    "待核不能審": 17,
+    "說明": "第三位 61 段全部處理完畢：43 通過、1 退補、17 待核不能審。"
+  }
+}
