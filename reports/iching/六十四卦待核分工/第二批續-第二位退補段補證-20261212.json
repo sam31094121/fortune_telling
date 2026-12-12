@@ -1,0 +1,108 @@
+{
+ "檔名說明": "第二位工程師退補段補證（2026-12-12）",
+ "執行者": "本助理代第二位工程師補證（非真人第二位）；再審留給真人第三位工程師",
+ "依據": "reports/iching/review-by-engineer-3-of-engineer-2.json（13 段退補）",
+ "方法": "逐點開啟第三位存於 source-scans 的放大裁切圖目視；照影像補列差異，不依文意改字，不改錄文，不標複審通過或主責核定。",
+ "退補理由為仍有未決疑點且第二位v2已改回待核者": [
+  "8-6",
+  "10-2",
+  "11-4",
+  "12-0",
+  "12-3",
+  "12-5",
+  "36-0"
+ ],
+ "證據影像sha256": {
+  "reports/iching/source-scans/engineer-3-review-detail-8-0-wei-ji.png": "bf080e992fb9ade64ef3fec521938a67e0959dd7dbf80e47c4146f9a15f5fac3",
+  "reports/iching/source-scans/engineer-3-review-detail-11-3-yi-hou.png": "9247e17cb6e6ae4457893db4945d3698fbc49ec0c0fcbd89bf82bd997a82d5bb",
+  "reports/iching/source-scans/engineer-3-review-detail-11-6-shi-fu-yu.png": "ff6262f4eb2c4816997519d12a9843bec0a4e5b4ed1a368fa50886cada10a9c4",
+  "reports/iching/source-scans/engineer-3-review-detail-31-6-ying.png": "98dc0b879330888e2f0dba04dd614d3392d2fb323113c84b3cfc54a7fb2ab25d",
+  "reports/iching/source-scans/engineer-3-review-detail-31-6-ying-wide.png": "7bb65e6e25105c6e19c155a3ac5915c45c8e4a241160beef388b22d02c2332dc"
+ },
+ "段落": [
+  {
+   "id": "8-0",
+   "補證影像": [
+    "reports/iching/source-scans/engineer-3-review-detail-8-0-wei-ji.png"
+   ],
+   "補證項目": [
+    {
+     "底本頁碼": 101,
+     "影像定位": "p101 第2欄帶上半右起第2行右小行末字",
+     "原錄文": "為已有大長貞正",
+     "影像所見": "為己有大長貞正",
+     "判讀": "上方不封口，左豎自中橫起，作「己」"
+    }
+   ],
+   "狀態": "已補證、待第三位（真人）再審"
+  },
+  {
+   "id": "11-3",
+   "補證影像": [
+    "reports/iching/source-scans/engineer-3-review-detail-11-3-yi-hou.png"
+   ],
+   "補證項目": [
+    {
+     "底本頁碼": 114,
+     "影像定位": "p114 第1欄帶下半右起第4行右小行第12–13字",
+     "原錄文": "自今已後（第二位改後文字）",
+     "影像所見": "自今已后",
+     "判讀": "清楚作「后」，無彳旁；後／后體例交主責"
+    }
+   ],
+   "狀態": "已補證、待第三位（真人）再審"
+  },
+  {
+   "id": "11-6",
+   "補證影像": [
+    "reports/iching/source-scans/engineer-3-review-detail-11-6-shi-fu-yu.png"
+   ],
+   "補證項目": [
+    {
+     "底本頁碼": 115,
+     "影像定位": "p115 第3欄帶上半右起第3行右小行首字",
+     "原錄文": "使復於隍",
+     "影像所見": "使復于隍",
+     "判讀": "清楚作「于」；于／於體例交主責"
+    }
+   ],
+   "狀態": "已補證、待第三位（真人）再審"
+  },
+  {
+   "id": "31-6",
+   "補證影像": [
+    "reports/iching/source-scans/engineer-3-review-detail-31-6-ying.png",
+    "reports/iching/source-scans/engineer-3-review-detail-31-6-ying-wide.png"
+   ],
+   "補證項目": [
+    {
+     "底本頁碼": 212,
+     "影像定位": "p212 第3欄帶下半右起第1行左小行第2–3字",
+     "原錄文": "鄭玄又作媵。媵，送也",
+     "影像所見": "作□○口送也",
+     "判讀": "第2字右下作「水」形，近「滕」，非明確女旁；其後有○校勘圈，再下為方框「口」形，非「媵」。字形不能確定，照實列待核交主責"
+    }
+   ],
+   "狀態": "已補證（字形未決，改列待核交主責）"
+  },
+  {
+   "id": "54-0",
+   "補證項目": [],
+   "狀態": "未補證",
+   "原因": "第三位所引 k297 裁切圖不在 source-scans，本輪未另裁圖目視，沿用第三位紀錄，留待下一輪"
+  },
+  {
+   "id": "54-1",
+   "補證項目": [],
+   "狀態": "未補證",
+   "原因": "第三位所引 k298 裁切圖不在 source-scans，本輪未另裁圖目視，留待下一輪"
+  }
+ ],
+ "統計": {
+  "退補總數": 13,
+  "v2已改回待核": 7,
+  "本輪補證": 4,
+  "其中字形未決改列待核": 1,
+  "未補證": 2
+ }
+}
