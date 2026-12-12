@@ -1,0 +1,69 @@
+{
+ "檔名說明": "第二批續：第三位工程師角色逐字複審第二位未複審段（第二部分，2026-12-12）",
+ "執行者": "本助理代第三位工程師角色（非真人）；段落為第二位工程師所寫",
+ "方法": "同第一部分：worker50-53-page-285.png、worker50-53-page-287.png 最近鄰兩倍放大裁切，逐字對讀錄文並核對差異。裁切圖只存本機 source-scans（xr3role-*）。",
+ "段落": [
+  {
+   "id": "50-1",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    285
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p285r-a.png",
+    "reports/iching/source-scans/xr3role-p285r-b.png",
+    "reports/iching/source-scans/xr3role-p285l-a.png",
+    "reports/iching/source-scans/xr3role-p285l-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》及注疏、「利出否以從貴也」及注疏逐字相合；無差異。"
+  },
+  {
+   "id": "50-2",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    285,
+    286
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p285l-a.png",
+    "reports/iching/source-scans/xr3role-p285l-b.png"
+   ],
+   "結論": "退補",
+   "理由": "漏列差異：王注錄文「我仇，謂五也」，p285 左半葉第3行右小行影像作「我仇謂九也」，「謂」旁有圈識（校勘圈）；第二位差異清單只列兩處巳／已，未列此處。請第二位補證並交主責裁定。觀察：經文大字「我」「能」右側各有小圈，供主責參考。p286 部分（《象》以下）本輪未讀，補證後再審時一併逐字回查。"
+  },
+  {
+   "id": "50-5",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    287
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p287r-a.png",
+    "reports/iching/source-scans/xr3role-p287r-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》、象注、象疏逐字相合；無差異。"
+  },
+  {
+   "id": "50-6",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    287
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p287r-a.png",
+    "reports/iching/source-scans/xr3role-p287r-b.png",
+    "reports/iching/source-scans/xr3role-p287l-a.png",
+    "reports/iching/source-scans/xr3role-p287l-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》、象疏逐字相合；無差異。"
+  }
+ ],
+ "統計": {
+  "本檔複審段數": 4,
+  "複審通過": 3,
+  "退補": 1
+ }
+}
