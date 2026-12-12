@@ -1,0 +1,95 @@
+{
+  "檔名說明": "第三批：第四位工程師角色複審第三位段落（第十七部分，2026-12-12）",
+  "執行者": "本助理代第四位工程師角色（非真人）",
+  "方法": "worker45-49-272.png、273.png 兩倍裁切，依右a→右b→左a→左b逐字對讀。",
+  "段落": [
+    {
+      "id": "46-1",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        272
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p272l-a.png",
+        "reports/iching/source-scans/xr3role-p272l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；無差異。"
+    },
+    {
+      "id": "46-2",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        272,
+        273
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p272l-a.png",
+        "reports/iching/source-scans/xr3role-p272l-b.png",
+        "reports/iching/source-scans/xr3role-p273r-a.png",
+        "reports/iching/source-scans/xr3role-p273r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏（跨頁）逐字相合；第三位所列 2 處（於神明→于神明）與影像相符。"
+    },
+    {
+      "id": "46-3",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        273
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p273r-a.png",
+        "reports/iching/source-scans/xr3role-p273r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、注、疏逐字相合；無差異。"
+    },
+    {
+      "id": "46-4",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        273
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p273r-a.png",
+        "reports/iching/source-scans/xr3role-p273r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；第三位所列 3 處（亨於→亨于：經、疏標目、《象》）與影像相符；疏末「王用亨於岐山也」影像確實作「於」，錄文也作「於」，相合。"
+    },
+    {
+      "id": "46-5",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        273
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p273r-a.png",
+        "reports/iching/source-scans/xr3role-p273r-b.png",
+        "reports/iching/source-scans/xr3role-p273l-a.png",
+        "reports/iching/source-scans/xr3role-p273l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；無差異。"
+    },
+    {
+      "id": "46-6",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        273
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p273l-a.png",
+        "reports/iching/source-scans/xr3role-p273l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、注、疏逐字相合；第三位所列 4 處（利於→利于：經、疏標目；宴升→冥升；潔已→潔己）與影像相符。觀察：《象》後的小字「勞不可久也」是王注，錄文沒有加注文括號，只是格式問題，不涉及文字。"
+    }
+  ],
+  "統計": {
+    "本檔複審段數": 6,
+    "複審通過": 6
+  },
+  "備註": "46-0 第三位校記為待核，維持「待核，不能審」。"
+}
