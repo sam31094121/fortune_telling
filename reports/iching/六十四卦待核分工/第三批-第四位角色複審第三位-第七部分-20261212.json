@@ -1,0 +1,41 @@
+{
+  "檔名說明": "第三批：第四位工程師角色複審第三位段落（第七部分，2026-12-12）",
+  "執行者": "本助理代第四位工程師角色（非真人）",
+  "段落": [
+    {
+      "id": "14-5",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        123,
+        124
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p123r-a.png",
+        "reports/iching/source-scans/xr3role-p123r-b.png",
+        "reports/iching/source-scans/xr3role-p123l-a.png",
+        "reports/iching/source-scans/xr3role-p123l-b.png",
+        "reports/iching/source-scans/xr3role-p124r-a.png",
+        "reports/iching/source-scans/xr3role-p124r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "p123 部分上一部分已對；p124 象疏後半「應之與之交接也…故云易而无備也」依右a→右b→左a→左b逐字相合。第三位所列「巳→己」「已→己」2 處與影像相符。"
+    },
+    {
+      "id": "14-6",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        124
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p124r-a.png",
+        "reports/iching/source-scans/xr3role-p124r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、注疏、《象》逐字相合；第三位所列 4 處（巳→己×3、從天巳下→已下）與影像相符。觀察：注「故《系辭》具焉」與疏「不系累於位」，影像分別作「繫辭」「繫累」，列為用字觀察交主責統一。"
+    }
+  ],
+  "統計": {
+    "本檔複審段數": 2,
+    "複審通過": 2
+  }
+}
