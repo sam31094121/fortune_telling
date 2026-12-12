@@ -1,13 +1,14 @@
 'use client';
 
 /**
- * 天地人二十五宮格：出生日期 → 二十五宮格（TwentyFiveGridEngine）→ 12 線驗證 → 五行 → 統計 → 老師（規則式）→ 阿修羅。
- * 全部在前端以固定公式運算（離線、無 AI 呼叫）；老師與阿修羅都經驗證閘門，未通過不產生任何解讀。
+ * 天地人二十五宮格：出生日期 → 二十五宮格（TwentyFiveGridEngine）→ 獨立驗算器 12 線驗證 → 五行 → 統計 → 老師（規則式）→ 阿修羅。
+ * 全部在瀏覽器內以固定公式運算：不送伺服器、不存任何儲存空間、不放網址；老師與阿修羅都經驗證閘門。
+ * 驗證失敗只顯示「計算異常」，不顯示任何宮格。
  */
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ELEMENT_COLORS, TWENTY_FIVE_GRID_RANGE, generateTwentyFiveGrid, pad2, type TwentyFiveGridResult } from '@/lib/twenty-five-grid/engine';
-import { computeTwentyFiveGridStatistics } from '@/lib/twenty-five-grid/statistics';
+import { ELEMENT_COLORS, TWENTY_FIVE_GRID_RANGE, pad2 } from '@/lib/twenty-five-grid/engine';
+import { buildGridView, type GridView } from '@/lib/twenty-five-grid/view';
 import { FIVE_ELEMENT_LIFE_CYCLE, GENERATION_ORDER_SOURCE, LIFE_CYCLE_LABEL } from '@/lib/twenty-five-grid/life-cycle';
 import { buildTwentyFiveGridTeacher } from '@/lib/twenty-five-grid/teacher';
 import { buildTwentyFiveGridAsura } from '@/lib/twenty-five-grid/asura';
@@ -17,21 +18,17 @@ function safe<T>(fn: () => T): T | null { try { return fn(); } catch { return nu
 
 export default function TwentyFiveGridPage() {
   const [date, setDate] = useState('');
-  const [result, setResult] = useState<TwentyFiveGridResult | null>(null);
-  const [error, setError] = useState('');
+  const [view, setView] = useState<GridView | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const [openLines, setOpenLines] = useState(false);
 
-  const stats = useMemo(() => (result ? computeTwentyFiveGridStatistics(result) : null), [result]);
-  const teacher = useMemo(() => (result ? safe(() => buildTwentyFiveGridTeacher(result)) : null), [result]);
-  const asura = useMemo(() => (result ? safe(() => buildTwentyFiveGridAsura(result)) : null), [result]);
+  const ok = view && view.state === 'ok' ? view : null;
+  const teacher = useMemo(() => (ok ? safe(() => buildTwentyFiveGridTeacher(ok.result)) : null), [ok]);
+  const asura = useMemo(() => (ok ? safe(() => buildTwentyFiveGridAsura(ok.result)) : null), [ok]);
 
-  const submit = () => {
-    setPicked(null);
-    if (!date) { setError('請先選出生日期'); return; }
-    if (date < TWENTY_FIVE_GRID_RANGE.min || date > TWENTY_FIVE_GRID_RANGE.max) { setError('目前開放 1900–2099 年'); return; }
-    try { setResult(generateTwentyFiveGrid(date)); setError(''); } catch { setResult(null); setError('日期不存在，請再確認'); }
-  };
+  const submit = () => { setPicked(null); setView(buildGridView(date)); };
+  const stats = ok ? ok.stats : null;
+  const result = ok ? ok.result : null;
   const pickedValue = picked !== null && stats ? stats.cells[picked - 1].value : null;
 
   return (
@@ -44,17 +41,26 @@ export default function TwentyFiveGridPage() {
         <section className={s.card}>
           <label className={s.label} htmlFor="grid25-date">西元出生日期</label>
           <div className={s.row}>
-            <input id="grid25-date" data-testid="grid25-date" className={s.input} type="date" min={TWENTY_FIVE_GRID_RANGE.min} max={TWENTY_FIVE_GRID_RANGE.max} value={date} onChange={(e) => { setDate(e.target.value); setError(''); }} />
+            <input id="grid25-date" data-testid="grid25-date" className={s.input} type="date" autoComplete="off" min={TWENTY_FIVE_GRID_RANGE.min} max={TWENTY_FIVE_GRID_RANGE.max} value={date} onChange={(e) => { setDate(e.target.value); setView(null); }} />
             <button type="button" data-testid="grid25-go" className={s.go} onClick={submit}>排盤</button>
           </div>
-          {error && <p className={s.error} role="alert">{error}</p>}
+          <p className={s.privacy}>生日只在這個頁面運算，不上傳、不儲存。</p>
+          {view && view.state === 'invalid' && <p className={s.error} role="alert" data-testid="grid25-invalid">{view.message}</p>}
         </section>
+
+        {view && view.state === 'abnormal' && (
+          <section className={s.abnormal} role="alert" data-testid="grid25-abnormal">
+            <h2 className={s.h2}>計算異常</h2>
+            <p>驗證沒有通過，所以不顯示宮格，也不產生任何解讀。請重新輸入，或稍後再試。</p>
+            <code>{view.reasons.join('、')}</code>
+          </section>
+        )}
 
         {result && stats && (
           <>
             <section className={s.card} data-testid="grid25-result">
               <h2 className={s.h2}>【我的二十五宮格】</h2>
-              <div className={s.sumBadge}><span>共同總和</span><b data-testid="grid25-sum">{result.commonSum}</b><em>{result.verified ? '12 線實算全等 ✓' : '驗證未通過'}</em></div>
+              <div className={s.sumBadge}><span>共同總和</span><b data-testid="grid25-sum">{result.commonSum}</b><em>12 線實算全等 ✓</em></div>
               <div className={s.grid} role="grid" aria-label="二十五宮格">
                 {stats.cells.map((cell) => {
                   const col = ELEMENT_COLORS[cell.element];
@@ -67,7 +73,8 @@ export default function TwentyFiveGridPage() {
                 })}
               </div>
               <p className={s.hint}>{picked ? '第 ' + picked + ' 格 ' + pad2(pickedValue ?? 0) + '：同數共 ' + stats.frequency.find((f) => f.value === pickedValue)?.count + ' 格' : '點任一格，看同數在哪裡'}</p>
-              <p className={s.formula}>{[result.parts.a, result.parts.b, result.parts.c, result.parts.d].map(pad2).join(' + ')} = {result.partsSum} → 位數相加 {pad2(result.fifth)}</p>
+              <p className={s.formula}>{[result.parts.a, result.parts.b, result.parts.c, result.parts.d].map(pad2).join(' + ')} = {result.partsSum} → 各位數相加 {pad2(result.fifth)}</p>
+              <p className={s.tag}>公式版本 {result.version}・驗算器 {result.verification.verifier}</p>
             </section>
 
             <section className={s.card}>
@@ -96,8 +103,12 @@ export default function TwentyFiveGridPage() {
             <section className={s.card}>
               <h2 className={s.h2}>【AI 老師專業解析】</h2>
               {teacher ? (<>
-                <ul className={s.facts}>{teacher.facts.map((f) => <li key={f.text}>{f.text}<small>依據：{f.basis}</small></li>)}</ul>
-                <ul className={s.pending}>{teacher.pending.map((p) => <li key={p.topic}>{p.topic}<span>{p.status}</span></li>)}</ul>
+                {teacher.categories.map((c) => (
+                  <div key={c.id} className={s.cat} data-testid={'grid25-teacher-' + c.id}>
+                    <h3 className={s.h3}>{c.title}<span>{c.label}</span></h3>
+                    <ul className={s.facts}>{c.items.map((f) => <li key={f.text}>{f.text}<small>依據：{f.basis}</small></li>)}</ul>
+                  </div>
+                ))}
                 <p className={s.tag}>{teacher.note}</p>
               </>) : <p className={s.error}>驗證未通過，不產生解析。</p>}
             </section>

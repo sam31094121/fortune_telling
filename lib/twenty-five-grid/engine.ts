@@ -1,15 +1,16 @@
 /**
- * 天地人二十五宮格 TwentyFiveGridEngine（純數學，前後端共用，離線可算）
- * 規則（業主規格 2026-12-12，版本 TWENTY_FIVE_GRID_V1）：
- * - 輸入西元國曆 YYYY-MM-DD（也接受 YYYY/MM/DD）。年份必須 4 位數（1000–9999），日期必須真實存在。
- * - 拆成 a＝年前兩位、b＝年後兩位、c＝月、d＝日；第五格 e＝(a+b+c+d) 的各位數字相加（只加一次，例：127→1+2+7＝10）。
- * - 邊界規則：若 e 大於 99 則再做位數相加直到 ≤99（a+b+c+d 最大 99+99+12+31＝241，實際不會發生，只作防護）。
- * - 第一排＝[a,b,c,d,e]；每往下一排，前一排向左循環移動兩格。matrix[r][col]＝第一排[(col+2r) mod 5]。
- * - 共同總和＝a+b+c+d+e。五橫、五直、兩條主對角線各含第一排五數各一次，所以 12 線等和。
+ * 天地人二十五宮格 TwentyFiveGridEngine V1（純數學，前後端共用，離線可算）— 公式封存版
+ * 規則（業主規格 二十五宮格核心技能檔案 V1.0，版本 TWENTY_FIVE_GRID_V1，不得靜默更改）：
+ * - 輸入西元國曆 YYYY-MM-DD（也接受 YYYY/MM/DD、月日不補零、前後空白）。年份必須 4 位數（1000–9999），日期必須真實存在（含閏年）。
+ * - 拆成 a＝年前兩位、b＝年後兩位、c＝月、d＝日；第五格 e＝(a+b+c+d) 各位數字「只相加一次」，不反覆縮減（例：104→1+0+4＝05）。
+ * - 邊界規則：e 大於 99 視為錯誤並拋出（a+b+c+d 最大 99+99+12+31＝241，一次位數相加最大 19，實際不會發生，只作防護）。
+ * - 第一排＝[a,b,c,d,e]；每往下一排，前一排向左循環移動兩格。共同總和＝a+b+c+d+e。
  * - 顯示一律補成兩位數（6→06）；運算用整數。
- * - verified 只由實際加總決定；assertVerifiedTwentyFiveGrid 會從 matrix 重新實算（防竄改）。
- * - 五行只是宮位屬性（同一循環排列），不改任何數字。
+ * - 結果由獨立驗算器（verifier.ts，不共用本檔函式）重算；失敗就不輸出正式結果。
+ * - 五行宮位只是屬性（固定表），不改任何數字。
  */
+import { verifyTwentyFiveGrid, TWENTY_FIVE_GRID_VERIFIER_VERSION } from './verifier';
+
 export const TWENTY_FIVE_GRID_VERSION = 'TWENTY_FIVE_GRID_V1';
 export const TWENTY_FIVE_GRID_VERIFICATION_FAILED = 'TWENTY_FIVE_GRID_VERIFICATION_FAILED';
 export const TWENTY_FIVE_GRID_RANGE = { min: '1900-01-01', max: '2099-12-31' } as const;
@@ -36,6 +37,8 @@ export const GRID_LINES: ReadonlyArray<GridLine> = [
   { id: 'diagonal-anti', kind: 'diagonal', label: '副對角線（右上→左下）', cells: IDX.map((i) => [i, 4 - i] as const) },
 ];
 
+export interface GridVerification { ok: boolean; reasons: string[]; verifier: string }
+/** 每筆正式結果都帶：公式版本、正規化輸入日期、矩陣、驗證狀態（含原因） */
 export interface TwentyFiveGridResult {
   version: typeof TWENTY_FIVE_GRID_VERSION;
   birthDate: string;
@@ -47,10 +50,17 @@ export interface TwentyFiveGridResult {
   elements: Element[][];
   commonSum: number;
   lineSums: { id: string; label: string; kind: GridLineKind; values: number[]; total: number }[];
+  verification: GridVerification;
   verified: boolean;
 }
 
+export class TwentyFiveGridVerificationError extends Error {
+  readonly reasons: string[];
+  constructor(reasons: string[]) { super(TWENTY_FIVE_GRID_VERIFICATION_FAILED); this.name = 'TwentyFiveGridVerificationError'; this.reasons = reasons; }
+}
+
 export const pad2 = (n: number) => String(n).padStart(2, '0');
+/** 各位數字相加一次（不反覆縮減） */
 export const digitSum = (n: number) => String(Math.abs(Math.trunc(n))).split('').reduce((s, ch) => s + Number(ch), 0);
 
 export function parseGridBirthDate(input: string): { year: number; month: number; day: number; iso: string } {
@@ -80,35 +90,40 @@ function sumLines(matrix: number[][]) {
   });
 }
 
+/** 交給獨立驗算器重算；本檔不自己判斷對錯。 */
+export function verifyGridResult(result: TwentyFiveGridResult): GridVerification {
+  const v = verifyTwentyFiveGrid({ birthDate: result && result.birthDate, matrix: result && result.matrix, elements: result && result.elements, commonSum: result && result.commonSum });
+  const reasons = v.reasons.slice();
+  if (!result || result.version !== TWENTY_FIVE_GRID_VERSION) reasons.push('VERSION_NOT_V1');
+  return { ok: reasons.length === 0, reasons, verifier: v.verifier || TWENTY_FIVE_GRID_VERIFIER_VERSION };
+}
+
+/** 產生正式結果；驗證失敗不輸出結果，直接拋出（帶原因）。 */
 export function generateTwentyFiveGrid(birthDate: string): TwentyFiveGridResult {
   const { year, month, day, iso } = parseGridBirthDate(birthDate);
   const a = Math.floor(year / 100), b = year % 100, c = month, d = day;
   const partsSum = a + b + c + d;
-  let fifth = digitSum(partsSum);
-  while (fifth > 99) fifth = digitSum(fifth);
+  const fifth = digitSum(partsSum);
+  if (fifth > 99) throw new TwentyFiveGridVerificationError(['FIFTH_CELL_OVER_99']);
   const firstRow = [a, b, c, d, fifth];
   const matrix = buildCycle(firstRow);
   const elements = buildCycle<Element>([...ELEMENTS]);
   const commonSum = firstRow.reduce((s, v) => s + v, 0);
-  const lineSums = sumLines(matrix);
-  const result: TwentyFiveGridResult = { version: TWENTY_FIVE_GRID_VERSION, birthDate: iso, parts: { a, b, c, d }, partsSum, fifth, firstRow, matrix, elements, commonSum, lineSums, verified: false };
-  result.verified = recomputeTwentyFiveGridVerified(result);
+  const result: TwentyFiveGridResult = { version: TWENTY_FIVE_GRID_VERSION, birthDate: iso, parts: { a, b, c, d }, partsSum, fifth, firstRow, matrix, elements, commonSum, lineSums: sumLines(matrix), verification: { ok: false, reasons: [], verifier: TWENTY_FIVE_GRID_VERIFIER_VERSION }, verified: false };
+  result.verification = verifyGridResult(result);
+  result.verified = result.verification.ok;
+  if (!result.verified) throw new TwentyFiveGridVerificationError(result.verification.reasons);
   return result;
 }
 
-/** 從 matrix 重新實算 12 條線、檢查每格 00–99 整數與五行拉丁方陣；不信任既有旗標。 */
+/** 從 matrix 重新驗算（走獨立驗算器）；不信任既有旗標。 */
 export function recomputeTwentyFiveGridVerified(result: TwentyFiveGridResult): boolean {
-  const matrix = result && result.matrix;
-  if (!Array.isArray(matrix) || matrix.length !== 5) return false;
-  if (!matrix.every((row) => Array.isArray(row) && row.length === 5 && row.every((v) => Number.isInteger(v) && v >= 0 && v <= 99))) return false;
-  if (!Number.isInteger(result.commonSum)) return false;
-  if (!sumLines(matrix).every((l) => l.total === result.commonSum)) return false;
-  const el = result.elements;
-  if (!Array.isArray(el) || el.length !== 5) return false;
-  return GRID_LINES.every((line) => new Set(line.cells.map(([r, c]) => el[r] && el[r][c])).size === 5 && line.cells.every(([r, c]) => (ELEMENTS as readonly string[]).includes(el[r][c])));
+  return verifyGridResult(result).ok;
 }
 
+/** 老師與阿修羅共用的驗證閘門：旗標必須為 true，且獨立驗算器重算通過。 */
 export function assertVerifiedTwentyFiveGrid(result: TwentyFiveGridResult): void {
-  if (!result || result.verified !== true) throw new Error(TWENTY_FIVE_GRID_VERIFICATION_FAILED);
-  if (!recomputeTwentyFiveGridVerified(result)) throw new Error(TWENTY_FIVE_GRID_VERIFICATION_FAILED);
+  if (!result || result.verified !== true) throw new TwentyFiveGridVerificationError(['FLAG_NOT_VERIFIED']);
+  const v = verifyGridResult(result);
+  if (!v.ok) throw new TwentyFiveGridVerificationError(v.reasons);
 }
