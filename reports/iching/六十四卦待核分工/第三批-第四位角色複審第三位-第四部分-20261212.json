@@ -1,0 +1,40 @@
+{
+  "檔名說明": "第三批：第四位工程師角色複審第三位段落（第四部分，2026-12-12）",
+  "執行者": "本助理代第四位工程師角色（非真人）",
+  "段落": [
+    {
+      "id": "13-1",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        119
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p119r-a.png",
+        "reports/iching/source-scans/xr3role-p119r-b.png",
+        "reports/iching/source-scans/xr3role-p119l-a.png",
+        "reports/iching/source-scans/xr3role-p119l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、疏逐字相合；第三位所列 4 處（于門×3、過咎→通咎）與影像相符。觀察：影像作「係」（心无係吝、係應），錄文作「系」；不在无／無慣例之內，列為用字觀察交主責統一，不另改錄文。"
+    },
+    {
+      "id": "13-2",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        119
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p119r-a.png",
+        "reports/iching/source-scans/xr3role-p119r-b.png",
+        "reports/iching/source-scans/xr3role-p119l-a.png",
+        "reports/iching/source-scans/xr3role-p119l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》逐字相合；無差異。觀察：影像作「係」（心无係吝、係應），錄文作「系」；不在无／無慣例之內，列為用字觀察交主責統一，不另改錄文。"
+    }
+  ],
+  "統計": {
+    "本檔複審段數": 2,
+    "複審通過": 2
+  }
+}
