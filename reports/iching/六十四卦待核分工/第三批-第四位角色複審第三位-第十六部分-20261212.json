@@ -1,0 +1,38 @@
+{
+  "檔名說明": "第三批：第四位工程師角色複審第三位段落（第十六部分，2026-12-12）",
+  "執行者": "本助理代第四位工程師角色（非真人）",
+  "段落": [
+    {
+      "id": "17-5",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        150
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p150r-a.png",
+        "reports/iching/source-scans/xr3role-p150r-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》逐字相合；無差異。"
+    },
+    {
+      "id": "17-6",
+      "主辦": "第三位工程師",
+      "頁碼": [
+        150
+      ],
+      "影像": [
+        "reports/iching/source-scans/xr3role-p150r-a.png",
+        "reports/iching/source-scans/xr3role-p150r-b.png",
+        "reports/iching/source-scans/xr3role-p150l-a.png",
+        "reports/iching/source-scans/xr3role-p150l-b.png"
+      ],
+      "結論": "複審通過",
+      "理由": "經、王注、疏、《象》、注、疏逐字相合；第三位所列 4 處（巳→已×2、補「也」、于→於）與影像相符。觀察：本段「系」影像都作「係」，列為用字觀察交主責統一。17 卦可審段至此全部完成（17-0 退補，17-1、17-2、17-5、17-6 通過）。"
+    }
+  ],
+  "統計": {
+    "本檔複審段數": 2,
+    "複審通過": 2
+  }
+}
