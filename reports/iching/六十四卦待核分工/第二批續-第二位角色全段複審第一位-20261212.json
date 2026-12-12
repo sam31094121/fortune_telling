@@ -1,0 +1,62 @@
+{
+ "檔名說明": "第二批續：第二位工程師角色對第一位 7-3、49-2、49-3 全段逐字複審（2026-12-12）",
+ "執行者": "本助理代第二位工程師角色（非真人）；段落為第一位工程師所寫",
+ "方法": "以四部備要原頁影像（team-03-07-page-099.png、worker45-49-282.png、worker45-49-283.png）用最近鄰兩倍放大裁切，依雙行小字右行先、左行後的次序，自段首大字至段末疏逐字對讀錄文（transcriptionText）。无／無、尸／屍、於／于等依既有正規化慣例不計差異。",
+ "證據影像sha256": {
+  "reports/iching/source-scans/xr2role-p099-7-3-a.png": "fd1426bc69991c795c420d114e14d40b4035568d748cd3f733363d9fdf20f318",
+  "reports/iching/source-scans/xr2role-p099-7-3-b.png": "cf10739d06e48aacb6364328d12d89afd4fc3af6dfc634a320098776fa5934d8",
+  "reports/iching/source-scans/xr2role-p282-49-2-a.png": "de7ab1f66949794176383e3677e34a32a666cd8692011797005400f64e99dcb0",
+  "reports/iching/source-scans/xr2role-p282-49-2-b.png": "8e055717621f7ac77ea817d8f74817347262faeb1fcd6537273a06eccb87cceb",
+  "reports/iching/source-scans/xr2role-p283-49-3-a.png": "f5e200f65e5bf5f81fff942f532f22308015aad463cb1b4249423c2050906bdf",
+  "reports/iching/source-scans/xr2role-p283-49-3-b.png": "5a5ac2ff8cc3d9d7eb71f4ad05e60d442e9042b1c080ffa9153fd07ff08132c6"
+ },
+ "段落": [
+  {
+   "id": "7-3",
+   "頁碼": [
+    99
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr2role-p099-7-3-a.png",
+    "reports/iching/source-scans/xr2role-p099-7-3-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經「六三師或輿尸凶」、王注、疏（含「乘二之剛已又以陰居陽」）、《象》及象疏逐字相合；「已」字左豎上升近頂、頂留缺口，與第一位 v2 撤回「已→己」一致；未發現漏列差異。"
+  },
+  {
+   "id": "49-2",
+   "頁碼": [
+    282
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr2role-p282-49-2-a.png",
+    "reports/iching/source-scans/xr2role-p282-49-2-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》、象疏逐字相合；唯一差異「相克→相尅」影像與第一位所記相符；巳字均上方封口作「巳」，與錄文同（文淵閣作已，屬用字議題，已列交主責）。"
+  },
+  {
+   "id": "49-3",
+   "頁碼": [
+    282,
+    283
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr2role-p283-49-3-a.png",
+    "reports/iching/source-scans/xr2role-p283-49-3-b.png"
+   ],
+   "結論": "退補",
+   "理由": "其餘逐字相合；但疏「既革言三就有孚」之「革」，p283 第四行右小行（「既」「言」之間）兩倍放大字形似「不」且旁有小圈，錄文作「革」；請第一位工程師以高倍裁切補證後再審。"
+  },
+  {
+   "id": "49-6",
+   "結論": "未完成",
+   "理由": "本輪時間不足，尚未逐字複審，留待下一輪。"
+  }
+ ],
+ "統計": {
+  "複審通過": 2,
+  "退補": 1,
+  "未完成": 1
+ }
+}
