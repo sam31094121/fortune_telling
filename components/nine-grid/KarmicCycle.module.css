@@ -1,0 +1,40 @@
+/* 玄墨星光：墨底（不深於 #0b0e1a）、香檳金、1px 金漸層邊、霧面玻璃；不用純白。 */
+.cycle{margin:18px 0 4px;padding:16px 14px;border:1px solid transparent;border-radius:16px;
+  background:linear-gradient(160deg,#171d33e6,#10142ae6) padding-box,linear-gradient(135deg,#f1dfb4,#7d6a44 45%,#e8d3a2) border-box;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px #0b0e1a80;color:#efe6d2}
+.eyebrow{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.18em;color:#e8d3a2}
+.status{margin:0;font-size:14px;color:#d9cdb3}
+.ringWrap{display:flex;justify-content:center}
+.ring{width:min(220px,62vw);height:auto;overflow:visible}
+.trail{stroke-dasharray:10 50;transform-origin:120px 120px;transform:rotate(-90deg);animation:karmicTrail 9s linear infinite;opacity:.7}
+.node{opacity:.45;animation:karmicLight 9s ease-in-out infinite}
+.nodeNum{fill:#f1dfb4;font-size:13px;font-weight:900}
+.centerNums{fill:#f1dfb4;font-size:20px;font-weight:900;letter-spacing:.04em}
+.centerSub{fill:#bfae8a;font-size:11px;letter-spacing:.2em}
+.steps{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:4px}
+.step{display:grid;grid-template-columns:20px auto 1fr;align-items:baseline;gap:8px;padding:5px 8px;border-radius:8px;opacity:.6;animation:karmicLight 9s ease-in-out infinite;font-size:13px;line-height:1.5}
+.step b{color:#e8d3a2;font-size:12px}
+.stepName{color:#e8d3a2;font-weight:800;white-space:nowrap}
+.stepLine{color:#e6dcc6;min-width:0;overflow-wrap:anywhere}
+.core{margin:0;padding:10px 12px;border-left:2px solid #e8d3a2;border-radius:6px;background:#e8d3a20f}
+.core p{margin:0;font-size:16px;font-weight:900;line-height:1.75;color:#f6ecd6}
+.core cite{display:block;margin-top:6px;font-size:11px;font-style:normal;color:#bfae8a}
+.more{margin-top:10px}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #e8d3a255;border-radius:999px;color:#e8d3a2;font-weight:800;font-size:14px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.moreBody{display:grid;gap:8px;padding-top:10px}
+.coreRest{margin:0;font-size:15px;line-height:1.75;color:#efe6d2}
+.note{margin:0;font-size:12px;color:#bfae8a}
+.row{padding:8px 10px;border:1px solid #e8d3a226;border-radius:10px;background:#1a2038b3}
+.row p{margin:0;font-size:14px;line-height:1.7;color:#efe6d2}
+.basis{display:block;margin-top:4px;font-size:11px;line-height:1.55;color:#a99b7c}
+.sub{margin:6px 0 0;font-size:13px;font-weight:900;color:#e8d3a2;letter-spacing:.08em}
+.toggle{display:flex;gap:6px;margin-bottom:6px}
+.toggle button{flex:1;min-height:40px;border:1px solid #e8d3a255;border-radius:999px;background:transparent;color:#d9cdb3;font-weight:800}
+.toggle button[aria-pressed=true]{background:#e8d3a226;color:#f6ecd6;border-color:#e8d3a2}
+.sources{margin:0;padding-left:16px;display:grid;gap:6px;font-size:13px;line-height:1.6;color:#efe6d2}
+.sources small{display:block;font-size:11px;color:#a99b7c}
+.sources li[data-status=PENDING] b{color:#d9b46a}
+@keyframes karmicLight{0%,100%{opacity:.45}4%,14%{opacity:1}22%{opacity:.45}}
+@keyframes karmicTrail{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+@media (prefers-reduced-motion:reduce){.node,.step,.trail{animation:none}.node,.step{opacity:1}.trail{display:none}}
