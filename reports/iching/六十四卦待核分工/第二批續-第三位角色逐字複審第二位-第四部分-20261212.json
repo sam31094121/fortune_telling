@@ -1,0 +1,56 @@
+{
+ "檔名說明": "第二批續：第三位工程師角色逐字複審第二位未複審段（第四部分，2026-12-12）",
+ "執行者": "本助理代第三位工程師角色（非真人）；段落為第二位工程師所寫",
+ "方法": "team-25-27-page-173.png、team-25-27-page-174.png 最近鄰兩倍放大裁切，依雙行小字右行先、左行後逐字對讀錄文。裁切圖只存本機 source-scans（xr3role-*）。",
+ "段落": [
+  {
+   "id": "25-4",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    173
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p173r-a.png",
+    "reports/iching/source-scans/xr3role-p173r-b.png",
+    "reports/iching/source-scans/xr3role-p173l-a.png",
+    "reports/iching/source-scans/xr3role-p173l-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》、象疏逐字相合；無差異。"
+  },
+  {
+   "id": "25-5",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    173,
+    174
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p173l-a.png",
+    "reports/iching/source-scans/xr3role-p173l-b.png",
+    "reports/iching/source-scans/xr3role-p174r-a.png",
+    "reports/iching/source-scans/xr3role-p174r-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、長疏（含堯湯之厄、鯀禹治水）、《象》、象注、象疏至 p174「亦恐反傷其性」逐字相合；無差異。"
+  },
+  {
+   "id": "25-6",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    174
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p174r-a.png",
+    "reports/iching/source-scans/xr3role-p174r-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》逐字相合；無差異。"
+  }
+ ],
+ "統計": {
+  "本檔複審段數": 3,
+  "複審通過": 3,
+  "退補": 0
+ }
+}
