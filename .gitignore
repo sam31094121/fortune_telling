@@ -142,3 +142,4 @@ _backup-*/
 # scripts/health 健康檢查輸出（預設在系統暫存，指定在 repo 內時也不進版控）
 /reports/health-runs/
 .birthday-magic-square-test-build
+.twenty-five-grid-test-build
