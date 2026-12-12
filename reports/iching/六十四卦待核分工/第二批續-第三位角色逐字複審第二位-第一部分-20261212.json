@@ -1,0 +1,84 @@
+{
+ "檔名說明": "第二批續：第三位工程師角色逐字複審第二位未複審段（第一部分，2026-12-12）",
+ "執行者": "本助理代第三位工程師角色（非真人）；段落為第二位工程師所寫，非本助理所寫",
+ "方法": "以四部備要原頁影像（worker40-44-page-267.png、worker40-44-page-268.png）最近鄰兩倍放大裁切，依雙行小字右行先、左行後的次序，自段首大字至段末疏逐字對讀錄文（transcriptionText），並核對第二位所列差異與出現次數。无／無等依既有正規化慣例不計差異。裁切圖受 .gitignore 排除，只存於本機 source-scans（xr3role-*）。",
+ "段落": [
+  {
+   "id": "44-2",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    267
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p267r-a.png",
+    "reports/iching/source-scans/xr3role-p267r-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》、象疏逐字相合；第二位所列 4 處（應己之廚、以為己惠、為己之廚、故捨九四）與影像相符。觀察：經文大字「包」右側有一小圈，疑為校勘圈（疏作「庖」），供主責參考，不影響結論。"
+  },
+  {
+   "id": "44-3",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    267
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p267r-a.png",
+    "reports/iching/source-scans/xr3role-p267r-b.png",
+    "reports/iching/source-scans/xr3role-p267l-a.png",
+    "reports/iching/source-scans/xr3role-p267l-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》、象疏逐字相合；「不為己乘」1 處、「災非己招」注疏 2 處與影像相符。"
+  },
+  {
+   "id": "44-4",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    267
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p267l-a.png",
+    "reports/iching/source-scans/xr3role-p267l-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》、象疏逐字相合；無差異。"
+  },
+  {
+   "id": "44-5",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    267,
+    268
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p267l-a.png",
+    "reports/iching/source-scans/xr3role-p267l-b.png",
+    "reports/iching/source-scans/xr3role-p268r-a.png",
+    "reports/iching/source-scans/xr3role-p268r-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏（含先儒說杞一段）、注疏、《象》、象疏逐字相合；「繫而不食」2 處、「志不舍命」4 處與影像相符。觀察：經文大字「包」右側同有小圈，供主責參考。"
+  },
+  {
+   "id": "44-6",
+   "主辦": "第二位工程師",
+   "頁碼": [
+    268
+   ],
+   "影像": [
+    "reports/iching/source-scans/xr3role-p268r-a.png",
+    "reports/iching/source-scans/xr3role-p268r-b.png",
+    "reports/iching/source-scans/xr3role-p268l-a.png",
+    "reports/iching/source-scans/xr3role-p268l-b.png"
+   ],
+   "結論": "複審通過",
+   "理由": "經、王注、疏、《象》、象疏逐字相合；無差異。"
+  }
+ ],
+ "統計": {
+  "本檔複審段數": 5,
+  "複審通過": 5,
+  "退補": 0
+ }
+}
