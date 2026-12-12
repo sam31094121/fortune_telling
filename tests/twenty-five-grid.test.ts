@@ -10,6 +10,8 @@ import { FIVE_ELEMENT_LIFE_CYCLE, LIFE_CYCLE_LABEL } from '../lib/twenty-five-gr
 import { buildGridView } from '../lib/twenty-five-grid/view';
 import { buildSharedBirthProfile, pickSharedBirthDate, willReplaceSharedProfile } from '../lib/twenty-five-grid/shared-profile';
 import { GRID_NAV_LINKS } from '../lib/twenty-five-grid/nav';
+import { APPROVAL_PENDING_LABEL, TWENTY_FIVE_GRID_INTERPRETATION_ENABLED } from '../lib/twenty-five-grid/config';
+import { ELEMENT_TONES, INK_RAMP, PORCELAIN_RAMP } from '../lib/twenty-five-grid/palette';
 
 let passed = 0;
 const test = (name: string, fn: () => void) => { fn(); passed += 1; console.log('  ✓ ' + name); };
@@ -287,6 +289,40 @@ test('視覺規則：新頁與首頁卡場景不用純白、最暗不低於 #0b0
     for (const m of src.matchAll(/#([0-9a-f]{6})\b/gi)) { const n = parseInt(m[1], 16); const lum = ((n >> 16) & 255) + ((n >> 8) & 255) + (n & 255); assert.ok(lum >= 0x0b + 0x0e + 0x1a, f + ' 顏色過暗 ' + m[0]); }
     if (f.endsWith('.css') && /animation:/.test(src)) assert.ok(/prefers-reduced-motion: reduce/.test(src), f + ' 缺減少動態');
   }
+});
+
+test('第四輪：命理判讀開關預設關閉；老師回報 interpretationEnabled=false；待威諺核准標記齊全', () => {
+  assert.equal(TWENTY_FIVE_GRID_INTERPRETATION_ENABLED, false, '判讀開關必須預設關閉');
+  assert.equal(APPROVAL_PENDING_LABEL, '待威諺核准');
+  const t = buildTwentyFiveGridTeacher(generateTwentyFiveGrid('1974-09-02'));
+  assert.equal(t.interpretationEnabled, false);
+  assert.ok(RULE_PENDING.includes('待威諺核准'));
+  const a = buildTwentyFiveGridAsura(generateTwentyFiveGrid('1974-09-02'));
+  assert.ok(a.sources.filter((x) => x.approval === '待威諺核准').length >= 2, '2 個來源標待威諺核准');
+  assert.ok(!JSON.stringify(t).includes('VERIFIED') && !JSON.stringify(a).includes('已核准'));
+  const page = readFileSync('app/twenty-five-grid/page.tsx', 'utf8');
+  assert.ok(/APPROVAL_PENDING_LABEL/.test(page) && /interpretationEnabled/.test(page), '頁面顯示待威諺核准');
+  const md = readFileSync('docs/技能戰鬥檔案/二十五宮格/TwentyFiveGridSkill.md', 'utf8');
+  assert.ok(md.includes('待威諺核准') && md.includes('待核准清單.md'));
+  const list = readFileSync('docs/技能戰鬥檔案/二十五宮格/待核准清單.md', 'utf8');
+  for (const k of ['R1', 'R2', 'R3', 'R4', 'S1', 'S2', '春秋繁露', '待威諺核准']) assert.ok(list.includes(k), '待核准清單缺 ' + k);
+  assert.ok(!/已核准|VERIFIED/.test(list.replace(/^.*不(得|標).*$/gm, '')), '清單不得自行標核准');
+});
+
+test('第四輪：修圖技能 56 靜態守門（佔位沿用 TaijiVeil、慢速核心環、無整圈外發光、淡入夠長、色階）', () => {
+  const page = readFileSync('app/twenty-five-grid/page.tsx', 'utf8');
+  assert.ok(/from '@\/components\/numerology\/TaijiVeil'/.test(page) && /<TaijiVeil pending=/.test(page), '沿用既有太極佔位');
+  const css = readFileSync('app/twenty-five-grid/grid25.module.css', 'utf8');
+  const spin = /\.coreRing[^}]*animation:\s*g25spin\s+(\d+)s/.exec(css);
+  assert.ok(spin && (2 * Math.PI) / Number(spin[1]) <= 0.02, '核心環角速度須 ≤0.02 rad/s');
+  for (const m of css.matchAll(/box-shadow:([^;]+);/g)) for (const part of m[1].split(/,(?![^(]*\))/)) { const p = part.trim(); if (p.startsWith('inset')) continue; const nums = p.match(/-?[\d.]+px|\b0\b/g) || []; assert.ok(!(parseFloat(nums[0] ?? '1') === 0 && parseFloat(nums[1] ?? '1') === 0 && parseFloat(nums[2] || '0') > 0 && !(parseFloat(nums[3] || '0') < 0)), '不得整圈外發光 ' + p); }
+  for (const m of css.matchAll(/opacity\s+([\d.]+)s/g)) assert.ok(Number(m[1]) >= 0.6, '透明度轉場過快 ' + m[0]);
+  for (const m of css.matchAll(/animation:\s*g25fade\s+([\d.]+)s/g)) assert.ok(Number(m[1]) >= 0.9, '淡入過快 ' + m[0]);
+  assert.ok(/seed='7'/.test(css) && /opacity:\s*0\.01[0-5];/.test(css), '固定種子抖動 ≤1.5%');
+  assert.ok(!/\{[^}]*openLines\s*&&/.test(page) && /foldOpen/.test(page), '12 線清單用收合轉場，不在單影格掛載');
+  for (const tone of Object.values(ELEMENT_TONES)) for (const c of [tone.deep, tone.base, tone.lift]) { const n = parseInt(c.slice(1), 16); assert.ok(((n >> 16) & 255) + ((n >> 8) & 255) + (n & 255) >= 0x0b + 0x0e + 0x1a); }
+  for (const r of [INK_RAMP, PORCELAIN_RAMP]) for (let i = 1; i < r.length; i += 1) { const d = Math.abs(parseInt(r[i].slice(1, 3), 16) - parseInt(r[i - 1].slice(1, 3), 16)); assert.ok(d >= 2 && d <= 4, '色階間距 2–4'); }
+  assert.ok(parseInt(INK_RAMP[0].slice(1), 16) >= 0x0b0e1a);
 });
 
 console.log('\n天地人二十五宮格 V1 守門 ' + passed + ' 項全過');

@@ -17,6 +17,6 @@ export const GENERATION_ORDER_SOURCE = {
   id: 'S-CHUNQIU-FANLU-WUXING',
   title: '漢・董仲舒《春秋繁露》〈五行相生〉',
   registry: 'docs/技能戰鬥檔案/易經/易經技能檔.md（來源登記 S-CHUNQIU-FANLU-WUXING）',
-  status: '來源已登記，頁碼與底本待人工查核；原文逐字待補',
+  status: '來源已登記，頁碼與底本待人工查核；原文逐字待補；待威諺核准',
   supports: '只支持「木生火、火生土、土生金、金生水、水生木」次序，不支持數字配五行',
 } as const;

@@ -7,6 +7,7 @@ import { KARMIC_PLATFORM_LABEL, KARMIC_SOURCES } from '../asura-karmic-cycle';
 import { assertVerifiedTwentyFiveGrid, pad2, type TwentyFiveGridResult } from './engine';
 import { computeTwentyFiveGridStatistics } from './statistics';
 import { GENERATION_ORDER_SOURCE } from './life-cycle';
+import { APPROVAL_PENDING_LABEL } from './config';
 
 export function buildTwentyFiveGridAsura(result: TwentyFiveGridResult) {
   assertVerifiedTwentyFiveGrid(result);
@@ -18,10 +19,10 @@ export function buildTwentyFiveGridAsura(result: TwentyFiveGridResult) {
     { mode: '快', text: '橫看相生，直看相剋。生與剋同在一張盤上——果，又成了下一個因。', basis: '生剋統計＋因果循環語料（見出處）' },
   ];
   const cycle = KARMIC_SOURCES.find((x) => x.id === 'ABHIDHARMAKOSA-10');
-  const sources: { title: string; quote: string | null; where: string; status: string }[] = [
+  const sources: { title: string; quote: string | null; where: string; status: string; approval?: string }[] = [
     ...(cycle ? [{ title: cycle.title, quote: cycle.quote, where: cycle.repoFile + '｜' + cycle.repoLocation, status: cycle.statusLabel }] : []),
-    { title: GENERATION_ORDER_SOURCE.title, quote: null, where: GENERATION_ORDER_SOURCE.registry, status: GENERATION_ORDER_SOURCE.status },
-    { title: '二十五宮格數字與命理對應的傳統出處', quote: null, where: '—', status: '待補' },
+    { title: GENERATION_ORDER_SOURCE.title, quote: null, where: GENERATION_ORDER_SOURCE.registry, status: GENERATION_ORDER_SOURCE.status, approval: APPROVAL_PENDING_LABEL },
+    { title: '二十五宮格數字與命理對應的傳統出處', quote: null, where: '—', status: '待補', approval: APPROVAL_PENDING_LABEL },
   ];
   return { label: KARMIC_PLATFORM_LABEL, lines, sources, note: '以上是數字象徵的自我對照，不是已驗證的命運預測。' };
 }

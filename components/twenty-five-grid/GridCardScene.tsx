@@ -4,8 +4,9 @@
  * 動態只有星點 7 秒週期的明暗（遠低於每秒 3 次），「減少動態」設定下停止。
  */
 import styles from './GridCardScene.module.css';
+import { ELEMENT_TONES } from '@/lib/twenty-five-grid/palette';
 
-const EL = ['#2f8f5b', '#c0392b', '#b8862b', '#8e97a6', '#2b6cb0'];
+const EL = [ELEMENT_TONES['木'].base, ELEMENT_TONES['火'].base, ELEMENT_TONES['土'].base, ELEMENT_TONES['金'].base, ELEMENT_TONES['水'].base];
 const STARS: [number, number, number][] = [[6, 12, 1.1], [18, 70, 0.8], [30, 30, 1.2], [44, 88, 0.9], [58, 16, 0.8], [70, 62, 1.1], [84, 92, 0.9], [92, 40, 1.0], [12, 46, 0.7], [64, 84, 0.7]];
 
 export default function GridCardScene() {
