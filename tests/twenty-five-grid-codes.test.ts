@@ -68,10 +68,10 @@ test('驗證閘門：旗標被改、矩陣被改、缺引擎欄位時都不顯�
 test('版面與內容：只掛在宮格卡片之後；無意境、吉凶、貴人、阿修羅用語；無動畫、無外發光', () => {
   const page = readFileSync('app/twenty-five-grid/page.tsx', 'utf8');
   assert.ok(page.indexOf('<LifeCodesSection') > page.indexOf('data-testid="grid25-result"'));
-  assert.ok(page.indexOf('<LifeCodesSection') < page.indexOf('【五行生命循環】'));
+  assert.ok(page.indexOf('<LifeCodesSection') < page.indexOf('【五行生命密碼・輪迴因果】'));
   const comp = readFileSync('app/twenty-five-grid/LifeCodesSection.tsx', 'utf8');
   for (const w of ['意境', '吉凶', '貴人', '阿修羅']) assert.ok(!comp.includes(w), w);
-  for (const w of ['投胎密碼', '終身生命密碼', '終身幸運密碼']) assert.ok(comp.includes(w), w);
+  assert.deepEqual(Array.from(comp.matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g), m => m[1]), ['投胎出生密碼', '影響生命密碼', '終身幸運密碼']);
   const css = readFileSync('app/twenty-five-grid/grid25.module.css', 'utf8');
   const block = css.slice(css.indexOf('生命三密碼：三層'));
   assert.ok(block.length > 200);

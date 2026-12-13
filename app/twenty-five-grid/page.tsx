@@ -231,7 +231,7 @@ export default function TwentyFiveGridPage() {
             <LifeCodesSection result={result} />
 
             <section className={s.card}>
-              <h2 className={s.h2}>【五行生命循環】</h2>
+              <h2 className={s.h2}>【五行生命密碼・輪迴因果】</h2>
               <svg viewBox="0 0 200 200" className={s.ring} aria-hidden="true">
                 <circle cx="100" cy="100" r="70" className={s.ringLine} />
                 {FIVE_ELEMENT_LIFE_CYCLE.map((x, i) => { const a = (-90 + i * 72) * Math.PI / 180; return (

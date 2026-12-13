@@ -18,7 +18,7 @@ export default function LifeCodesSection({ result }: { result: TwentyFiveGridRes
     <section className={s.card + ' ' + s.codes} data-testid="grid25-codes">
       <h2 className={s.h2}>【生命三密碼】</h2>
       <div className={s.codeLayer} data-testid="grid25-code-birth">
-        <h3 className={s.codeName}>投胎密碼</h3>
+        <h3 className={s.codeName}>投胎出生密碼</h3>
         <ol className={s.codeCells}>
           {codes.birthCode.map((c) => {
             const t = ELEMENT_TONES[c.element];
@@ -33,7 +33,7 @@ export default function LifeCodesSection({ result }: { result: TwentyFiveGridRes
         <p className={s.codeCalc} data-testid="grid25-code-calc-digits">{codes.calc.digits}</p>
       </div>
       <div className={s.codeLayer + ' ' + s.codeLife} data-testid="grid25-code-life">
-        <h3 className={s.codeName}>終身生命密碼</h3>
+        <h3 className={s.codeName}>影響生命密碼</h3>
         <b className={s.codeBig} data-testid="grid25-code-life-value">{codes.lifeCode.display}</b>
         <p className={s.codeCalc} data-testid="grid25-code-calc-total">{codes.calc.total}</p>
       </div>
