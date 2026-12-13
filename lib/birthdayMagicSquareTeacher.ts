@@ -4,7 +4,7 @@
  * 文字是象徵性故事，不是命運預測；不產生任何吉凶分數。
  * 句子與數字分段回傳（text 段為固定中文，可被顯示層字典翻譯；number 段原樣顯示）。
  */
-import type { MagicSquareResult } from './birthdayMagicSquare';
+import { assertVerifiedMagicSquare, type MagicSquareResult } from './birthdayMagicSquare';
 
 export type TeacherSegment = { text: string } | { number: number };
 export type TeacherParagraph = TeacherSegment[];
@@ -15,6 +15,8 @@ const t = (text: string): TeacherSegment => ({ text });
 const n = (number: number): TeacherSegment => ({ number });
 
 export function buildMagicSquareTeacherReading(result: MagicSquareResult): TeacherLayer[] {
+  // 驗證閘門：未通過驗證就拋出 BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED，不產生任何解讀。
+  assertVerifiedMagicSquare(result);
   const [a, b, c, d] = result.matrix[0];
   const flat = result.matrix.flat();
   const max = Math.max(...flat);

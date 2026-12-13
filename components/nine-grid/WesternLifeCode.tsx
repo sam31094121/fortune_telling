@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { LifeCodeCard, LifeCodeResult } from '@/lib/western-life-code/engine';
 import styles from './WesternLifeCode.module.css';
+import KarmicCycle from './KarmicCycle';
 
 function ResultCard({ card, expanded = false, compact = false }: { card: LifeCodeCard; expanded?: boolean; compact?: boolean }) {
   return <details open={expanded || undefined} className={styles.resultCard} data-status={card.status} data-module={card.id}>
@@ -176,6 +177,7 @@ function FinalAnswer({ data }: { data: LifeCodeResult['exploration'] }) {
                   </article>
                 ))}
               </div>
+              {primary.content.karmicCycle && <KarmicCycle data={primary.content.karmicCycle} />}
             </section>}
             <button type="button" className={styles.primary} onClick={() => setPracticeIndex(0)}>{primary.labels.next} →</button>
           </> : <>

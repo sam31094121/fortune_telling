@@ -58,4 +58,7 @@ export const homeEnglishCopy: Record<string, string> = {
   '輸入西元出生年月日，畫出你的九宮格，看哪些數字與連線亮起來。': 'Enter your birth date to draw your nine-grid and see which numbers and lines light up.',
   '輸入密碼': 'Enter password',
   '字體大小': 'Text size', '中': 'M', '大': 'L', '特大': 'XL',
+  '天地人二十五宮格': 'Heaven-Earth-Human 25-Grid',
+  '五行生命循環・二十五宮格・探索人生脈絡': 'Five-element life cycle · 25-grid · explore your life path',
+  '開始我的二十五宮格': 'Start my 25-grid',
 };

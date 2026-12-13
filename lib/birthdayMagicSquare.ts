@@ -109,6 +109,42 @@ export function generateBirthdayMagicSquare(
   };
 }
 
+/**
+ * 老師意境解析的驗證閘門（業主規格，2026-12-12）。
+ * 只有 verified === true 才允許進入老師解讀數字意境。
+ * 除了看結果上的 verified 旗標，也從 matrix 重新實算 4 橫列、4 直行、2 對角線、4 個 2×2 區塊，
+ * 避免結果被竄改後旗標仍是 true；不改上方核心演算與既有輸出。
+ */
+export const BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED = 'BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED';
+
+export function recomputeMagicSquareVerified(result: MagicSquareResult): boolean {
+  const matrix = result && result.matrix;
+  if (!Array.isArray(matrix) || matrix.length !== 4) return false;
+  if (!matrix.every(row => Array.isArray(row) && row.length === 4 && row.every(v => typeof v === 'number' && Number.isFinite(v)))) return false;
+  if (typeof result.magicSum !== 'number' || !Number.isFinite(result.magicSum)) return false;
+  const sum = (values: number[]) => values.reduce((total, n) => total + n, 0);
+  const sums = [
+    ...matrix.map(sum),
+    ...[0, 1, 2, 3].map(col => sum(matrix.map(row => row[col]))),
+    sum([0, 1, 2, 3].map(i => matrix[i][i])),
+    sum([0, 1, 2, 3].map(i => matrix[i][3 - i])),
+    sum([matrix[0][0], matrix[0][1], matrix[1][0], matrix[1][1]]),
+    sum([matrix[0][2], matrix[0][3], matrix[1][2], matrix[1][3]]),
+    sum([matrix[2][0], matrix[2][1], matrix[3][0], matrix[3][1]]),
+    sum([matrix[2][2], matrix[2][3], matrix[3][2], matrix[3][3]]),
+  ];
+  return sums.every(value => value === result.magicSum);
+}
+
+export function assertVerifiedMagicSquare(result: MagicSquareResult): void {
+  if (!result || !result.verified) {
+    throw new Error("BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED");
+  }
+  if (!recomputeMagicSquareVerified(result)) {
+    throw new Error("BIRTHDAY_MAGIC_SQUARE_VERIFICATION_FAILED");
+  }
+}
+
 /* ---------- 以下為畫面用的輔助資料（不改上方核心邏輯） ---------- */
 
 /** 本版畫面支援的國曆日期範圍（核心函式本身可算 0100 年以後；畫面只開放這段，超出要明確提示）。 */

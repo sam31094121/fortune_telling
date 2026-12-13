@@ -3,6 +3,7 @@ import skill from '../../docs/技能戰鬥檔案/西方生命密碼/西方生命
 import registry from '../../docs/技能戰鬥檔案/西方生命密碼/來源登記.json';
 import meanings from '../../docs/技能戰鬥檔案/西方生命密碼/主數解說.json';
 import { createHash } from 'node:crypto';
+import { AsuraKarmicCycleEngine } from '../asura-karmic-cycle';
 
 type RuleKey = keyof typeof skill.rules;
 type Status = 'PASSED' | 'FAILED' | 'UNVERIFIED' | 'CONFLICT';
@@ -266,6 +267,16 @@ export function calculateLifeCode(body: unknown) {
   const yearNum = (evidenceCards.find(c => c.id === 'year')?.final_value as number) ?? 1;
   const baseYearDirection = meanings.personalYearDirections[String(yearNum) as keyof typeof meanings.personalYearDirections] ?? '';
   const presentDirection = isStageTransitionPending ? `${stageInfo.transitionPendingHook}${baseYearDirection}` : baseYearDirection;
+  // 因果輪迴：只取既有三週期數、挑戰數與流年數，不新增算法（lib/asura-karmic-cycle.ts）。
+  const periodsCard = evidenceCards.find(c => c.id === 'periods');
+  const challengesCard = evidenceCards.find(c => c.id === 'challenges');
+  const yearCard = evidenceCards.find(c => c.id === 'year');
+  const karmicCycle = AsuraKarmicCycleEngine({
+    periods: periodsCard?.status === 'PASSED' && Array.isArray(periodsCard.final_value) ? periodsCard.final_value : null,
+    challenges: challengesCard?.status === 'PASSED' && Array.isArray(challengesCard.final_value) ? challengesCard.final_value : null,
+    personalYear: yearCard?.status === 'PASSED' && typeof yearCard.final_value === 'number' ? yearCard.final_value : null,
+    targetDate: target.text,
+  });
   const primaryReading = {
     version: meanings.version,
     status: meaningAvailable ? 'AVAILABLE' as const : 'UNAVAILABLE' as const,
@@ -319,6 +330,7 @@ export function calculateLifeCode(body: unknown) {
           },
         ],
       },
+      karmicCycle,
       sections: [
         { id: 'strength', title: meanings.labels.strength, text: meaning.strength, next: meanings.labels.nextChallenge },
         { id: 'challenge', title: meanings.labels.challenge, text: meaning.challenge, next: meanings.labels.nextAction },

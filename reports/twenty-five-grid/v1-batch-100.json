@@ -1,0 +1,740 @@
+{
+ "formulaVersion": "TWENTY_FIVE_GRID_V1",
+ "note": "合成測試日期（固定清單＋固定種子），不含任何客戶資料",
+ "count": 122,
+ "passed": 122,
+ "entries": [
+  {
+   "date": "1900-01-01",
+   "row1": "19|00|01|01|03",
+   "commonSum": 24,
+   "pass": true
+  },
+  {
+   "date": "1900-02-28",
+   "row1": "19|00|02|28|13",
+   "commonSum": 62,
+   "pass": true
+  },
+  {
+   "date": "1900-03-01",
+   "row1": "19|00|03|01|05",
+   "commonSum": 28,
+   "pass": true
+  },
+  {
+   "date": "1900-12-31",
+   "row1": "19|00|12|31|08",
+   "commonSum": 70,
+   "pass": true
+  },
+  {
+   "date": "1999-12-31",
+   "row1": "19|99|12|31|08",
+   "commonSum": 169,
+   "pass": true
+  },
+  {
+   "date": "2000-01-01",
+   "row1": "20|00|01|01|04",
+   "commonSum": 26,
+   "pass": true
+  },
+  {
+   "date": "2000-02-29",
+   "row1": "20|00|02|29|06",
+   "commonSum": 57,
+   "pass": true
+  },
+  {
+   "date": "2000-12-31",
+   "row1": "20|00|12|31|09",
+   "commonSum": 72,
+   "pass": true
+  },
+  {
+   "date": "2004-02-29",
+   "row1": "20|04|02|29|10",
+   "commonSum": 65,
+   "pass": true
+  },
+  {
+   "date": "2024-02-29",
+   "row1": "20|24|02|29|12",
+   "commonSum": 87,
+   "pass": true
+  },
+  {
+   "date": "2023-02-28",
+   "row1": "20|23|02|28|10",
+   "commonSum": 83,
+   "pass": true
+  },
+  {
+   "date": "2099-12-31",
+   "row1": "20|99|12|31|09",
+   "commonSum": 171,
+   "pass": true
+  },
+  {
+   "date": "2099-01-01",
+   "row1": "20|99|01|01|04",
+   "commonSum": 125,
+   "pass": true
+  },
+  {
+   "date": "2099-02-28",
+   "row1": "20|99|02|28|14",
+   "commonSum": 163,
+   "pass": true
+  },
+  {
+   "date": "1970-01-01",
+   "row1": "19|70|01|01|10",
+   "commonSum": 101,
+   "pass": true
+  },
+  {
+   "date": "1999-09-09",
+   "row1": "19|99|09|09|10",
+   "commonSum": 146,
+   "pass": true
+  },
+  {
+   "date": "2012-12-12",
+   "row1": "20|12|12|12|11",
+   "commonSum": 67,
+   "pass": true
+  },
+  {
+   "date": "2001-01-01",
+   "row1": "20|01|01|01|05",
+   "commonSum": 28,
+   "pass": true
+  },
+  {
+   "date": "1960-02-29",
+   "row1": "19|60|02|29|02",
+   "commonSum": 112,
+   "pass": true
+  },
+  {
+   "date": "2096-02-29",
+   "row1": "20|96|02|29|12",
+   "commonSum": 159,
+   "pass": true
+  },
+  {
+   "date": "1904-02-29",
+   "row1": "19|04|02|29|09",
+   "commonSum": 63,
+   "pass": true
+  },
+  {
+   "date": "2023-12-31",
+   "row1": "20|23|12|31|14",
+   "commonSum": 100,
+   "pass": true
+  },
+  {
+   "date": "1931-09-09",
+   "row1": "19|31|09|09|14",
+   "commonSum": 82,
+   "pass": true
+  },
+  {
+   "date": "1903-09-06",
+   "row1": "19|03|09|06|10",
+   "commonSum": 47,
+   "pass": true
+  },
+  {
+   "date": "1991-08-19",
+   "row1": "19|91|08|19|11",
+   "commonSum": 148,
+   "pass": true
+  },
+  {
+   "date": "2042-11-20",
+   "row1": "20|42|11|20|12",
+   "commonSum": 105,
+   "pass": true
+  },
+  {
+   "date": "2087-11-29",
+   "row1": "20|87|11|29|12",
+   "commonSum": 159,
+   "pass": true
+  },
+  {
+   "date": "2088-01-28",
+   "row1": "20|88|01|28|11",
+   "commonSum": 148,
+   "pass": true
+  },
+  {
+   "date": "2094-09-28",
+   "row1": "20|94|09|28|07",
+   "commonSum": 158,
+   "pass": true
+  },
+  {
+   "date": "1967-07-21",
+   "row1": "19|67|07|21|06",
+   "commonSum": 120,
+   "pass": true
+  },
+  {
+   "date": "1948-09-13",
+   "row1": "19|48|09|13|17",
+   "commonSum": 106,
+   "pass": true
+  },
+  {
+   "date": "2071-12-21",
+   "row1": "20|71|12|21|07",
+   "commonSum": 131,
+   "pass": true
+  },
+  {
+   "date": "1989-09-18",
+   "row1": "19|89|09|18|09",
+   "commonSum": 144,
+   "pass": true
+  },
+  {
+   "date": "1990-09-17",
+   "row1": "19|90|09|17|09",
+   "commonSum": 144,
+   "pass": true
+  },
+  {
+   "date": "2059-08-11",
+   "row1": "20|59|08|11|17",
+   "commonSum": 115,
+   "pass": true
+  },
+  {
+   "date": "1951-03-18",
+   "row1": "19|51|03|18|10",
+   "commonSum": 101,
+   "pass": true
+  },
+  {
+   "date": "2033-09-04",
+   "row1": "20|33|09|04|12",
+   "commonSum": 78,
+   "pass": true
+  },
+  {
+   "date": "2043-08-01",
+   "row1": "20|43|08|01|09",
+   "commonSum": 81,
+   "pass": true
+  },
+  {
+   "date": "2022-03-06",
+   "row1": "20|22|03|06|06",
+   "commonSum": 57,
+   "pass": true
+  },
+  {
+   "date": "2016-08-28",
+   "row1": "20|16|08|28|09",
+   "commonSum": 81,
+   "pass": true
+  },
+  {
+   "date": "1912-01-19",
+   "row1": "19|12|01|19|06",
+   "commonSum": 57,
+   "pass": true
+  },
+  {
+   "date": "1983-12-11",
+   "row1": "19|83|12|11|08",
+   "commonSum": 133,
+   "pass": true
+  },
+  {
+   "date": "2040-02-09",
+   "row1": "20|40|02|09|08",
+   "commonSum": 79,
+   "pass": true
+  },
+  {
+   "date": "2024-02-03",
+   "row1": "20|24|02|03|13",
+   "commonSum": 62,
+   "pass": true
+  },
+  {
+   "date": "2004-06-17",
+   "row1": "20|04|06|17|11",
+   "commonSum": 58,
+   "pass": true
+  },
+  {
+   "date": "2091-07-19",
+   "row1": "20|91|07|19|11",
+   "commonSum": 148,
+   "pass": true
+  },
+  {
+   "date": "1963-12-01",
+   "row1": "19|63|12|01|14",
+   "commonSum": 109,
+   "pass": true
+  },
+  {
+   "date": "1911-01-21",
+   "row1": "19|11|01|21|07",
+   "commonSum": 59,
+   "pass": true
+  },
+  {
+   "date": "1992-12-19",
+   "row1": "19|92|12|19|07",
+   "commonSum": 149,
+   "pass": true
+  },
+  {
+   "date": "2049-04-19",
+   "row1": "20|49|04|19|11",
+   "commonSum": 103,
+   "pass": true
+  },
+  {
+   "date": "1919-04-19",
+   "row1": "19|19|04|19|07",
+   "commonSum": 68,
+   "pass": true
+  },
+  {
+   "date": "1905-09-12",
+   "row1": "19|05|09|12|09",
+   "commonSum": 54,
+   "pass": true
+  },
+  {
+   "date": "1907-03-10",
+   "row1": "19|07|03|10|12",
+   "commonSum": 51,
+   "pass": true
+  },
+  {
+   "date": "1999-08-07",
+   "row1": "19|99|08|07|07",
+   "commonSum": 140,
+   "pass": true
+  },
+  {
+   "date": "2063-07-22",
+   "row1": "20|63|07|22|04",
+   "commonSum": 116,
+   "pass": true
+  },
+  {
+   "date": "2052-09-06",
+   "row1": "20|52|09|06|15",
+   "commonSum": 102,
+   "pass": true
+  },
+  {
+   "date": "2091-01-01",
+   "row1": "20|91|01|01|05",
+   "commonSum": 118,
+   "pass": true
+  },
+  {
+   "date": "1928-10-28",
+   "row1": "19|28|10|28|13",
+   "commonSum": 98,
+   "pass": true
+  },
+  {
+   "date": "2028-01-25",
+   "row1": "20|28|01|25|11",
+   "commonSum": 85,
+   "pass": true
+  },
+  {
+   "date": "2050-04-01",
+   "row1": "20|50|04|01|12",
+   "commonSum": 87,
+   "pass": true
+  },
+  {
+   "date": "1961-11-11",
+   "row1": "19|61|11|11|03",
+   "commonSum": 105,
+   "pass": true
+  },
+  {
+   "date": "2084-03-20",
+   "row1": "20|84|03|20|10",
+   "commonSum": 137,
+   "pass": true
+  },
+  {
+   "date": "1918-10-23",
+   "row1": "19|18|10|23|07",
+   "commonSum": 77,
+   "pass": true
+  },
+  {
+   "date": "2087-02-18",
+   "row1": "20|87|02|18|10",
+   "commonSum": 137,
+   "pass": true
+  },
+  {
+   "date": "1960-04-22",
+   "row1": "19|60|04|22|06",
+   "commonSum": 111,
+   "pass": true
+  },
+  {
+   "date": "1952-07-01",
+   "row1": "19|52|07|01|16",
+   "commonSum": 95,
+   "pass": true
+  },
+  {
+   "date": "1919-04-05",
+   "row1": "19|19|04|05|11",
+   "commonSum": 58,
+   "pass": true
+  },
+  {
+   "date": "2081-10-22",
+   "row1": "20|81|10|22|07",
+   "commonSum": 140,
+   "pass": true
+  },
+  {
+   "date": "2076-08-09",
+   "row1": "20|76|08|09|05",
+   "commonSum": 118,
+   "pass": true
+  },
+  {
+   "date": "2011-03-21",
+   "row1": "20|11|03|21|10",
+   "commonSum": 65,
+   "pass": true
+  },
+  {
+   "date": "2066-01-18",
+   "row1": "20|66|01|18|06",
+   "commonSum": 111,
+   "pass": true
+  },
+  {
+   "date": "1916-08-23",
+   "row1": "19|16|08|23|12",
+   "commonSum": 78,
+   "pass": true
+  },
+  {
+   "date": "2018-12-24",
+   "row1": "20|18|12|24|11",
+   "commonSum": 85,
+   "pass": true
+  },
+  {
+   "date": "2096-02-10",
+   "row1": "20|96|02|10|11",
+   "commonSum": 139,
+   "pass": true
+  },
+  {
+   "date": "1957-07-08",
+   "row1": "19|57|07|08|10",
+   "commonSum": 101,
+   "pass": true
+  },
+  {
+   "date": "1970-09-11",
+   "row1": "19|70|09|11|10",
+   "commonSum": 119,
+   "pass": true
+  },
+  {
+   "date": "1933-08-23",
+   "row1": "19|33|08|23|11",
+   "commonSum": 94,
+   "pass": true
+  },
+  {
+   "date": "2076-07-15",
+   "row1": "20|76|07|15|10",
+   "commonSum": 128,
+   "pass": true
+  },
+  {
+   "date": "2033-02-04",
+   "row1": "20|33|02|04|14",
+   "commonSum": 73,
+   "pass": true
+  },
+  {
+   "date": "2047-01-05",
+   "row1": "20|47|01|05|10",
+   "commonSum": 83,
+   "pass": true
+  },
+  {
+   "date": "2041-08-11",
+   "row1": "20|41|08|11|08",
+   "commonSum": 88,
+   "pass": true
+  },
+  {
+   "date": "1992-01-22",
+   "row1": "19|92|01|22|08",
+   "commonSum": 142,
+   "pass": true
+  },
+  {
+   "date": "1926-08-09",
+   "row1": "19|26|08|09|08",
+   "commonSum": 70,
+   "pass": true
+  },
+  {
+   "date": "2076-01-06",
+   "row1": "20|76|01|06|04",
+   "commonSum": 107,
+   "pass": true
+  },
+  {
+   "date": "1982-04-11",
+   "row1": "19|82|04|11|08",
+   "commonSum": 124,
+   "pass": true
+  },
+  {
+   "date": "2048-10-02",
+   "row1": "20|48|10|02|08",
+   "commonSum": 88,
+   "pass": true
+  },
+  {
+   "date": "1994-06-27",
+   "row1": "19|94|06|27|11",
+   "commonSum": 157,
+   "pass": true
+  },
+  {
+   "date": "2021-10-19",
+   "row1": "20|21|10|19|07",
+   "commonSum": 77,
+   "pass": true
+  },
+  {
+   "date": "1959-12-26",
+   "row1": "19|59|12|26|08",
+   "commonSum": 124,
+   "pass": true
+  },
+  {
+   "date": "1905-06-05",
+   "row1": "19|05|06|05|08",
+   "commonSum": 43,
+   "pass": true
+  },
+  {
+   "date": "2043-03-12",
+   "row1": "20|43|03|12|15",
+   "commonSum": 93,
+   "pass": true
+  },
+  {
+   "date": "2048-10-14",
+   "row1": "20|48|10|14|11",
+   "commonSum": 103,
+   "pass": true
+  },
+  {
+   "date": "1947-11-13",
+   "row1": "19|47|11|13|09",
+   "commonSum": 99,
+   "pass": true
+  },
+  {
+   "date": "1975-07-15",
+   "row1": "19|75|07|15|08",
+   "commonSum": 124,
+   "pass": true
+  },
+  {
+   "date": "2048-10-23",
+   "row1": "20|48|10|23|02",
+   "commonSum": 103,
+   "pass": true
+  },
+  {
+   "date": "2094-09-27",
+   "row1": "20|94|09|27|06",
+   "commonSum": 156,
+   "pass": true
+  },
+  {
+   "date": "1975-09-23",
+   "row1": "19|75|09|23|09",
+   "commonSum": 135,
+   "pass": true
+  },
+  {
+   "date": "2064-09-23",
+   "row1": "20|64|09|23|08",
+   "commonSum": 124,
+   "pass": true
+  },
+  {
+   "date": "1989-11-10",
+   "row1": "19|89|11|10|12",
+   "commonSum": 141,
+   "pass": true
+  },
+  {
+   "date": "1991-01-03",
+   "row1": "19|91|01|03|06",
+   "commonSum": 120,
+   "pass": true
+  },
+  {
+   "date": "2047-10-21",
+   "row1": "20|47|10|21|17",
+   "commonSum": 115,
+   "pass": true
+  },
+  {
+   "date": "1952-08-28",
+   "row1": "19|52|08|28|08",
+   "commonSum": 115,
+   "pass": true
+  },
+  {
+   "date": "1901-09-02",
+   "row1": "19|01|09|02|04",
+   "commonSum": 35,
+   "pass": true
+  },
+  {
+   "date": "1983-02-14",
+   "row1": "19|83|02|14|10",
+   "commonSum": 128,
+   "pass": true
+  },
+  {
+   "date": "1990-08-30",
+   "row1": "19|90|08|30|12",
+   "commonSum": 159,
+   "pass": true
+  },
+  {
+   "date": "1968-03-23",
+   "row1": "19|68|03|23|05",
+   "commonSum": 118,
+   "pass": true
+  },
+  {
+   "date": "1951-01-29",
+   "row1": "19|51|01|29|01",
+   "commonSum": 101,
+   "pass": true
+  },
+  {
+   "date": "2093-01-08",
+   "row1": "20|93|01|08|05",
+   "commonSum": 127,
+   "pass": true
+  },
+  {
+   "date": "1927-06-08",
+   "row1": "19|27|06|08|06",
+   "commonSum": 66,
+   "pass": true
+  },
+  {
+   "date": "2052-04-07",
+   "row1": "20|52|04|07|11",
+   "commonSum": 94,
+   "pass": true
+  },
+  {
+   "date": "1963-02-26",
+   "row1": "19|63|02|26|02",
+   "commonSum": 112,
+   "pass": true
+  },
+  {
+   "date": "2076-12-13",
+   "row1": "20|76|12|13|04",
+   "commonSum": 125,
+   "pass": true
+  },
+  {
+   "date": "1937-03-23",
+   "row1": "19|37|03|23|10",
+   "commonSum": 92,
+   "pass": true
+  },
+  {
+   "date": "2045-01-31",
+   "row1": "20|45|01|31|16",
+   "commonSum": 113,
+   "pass": true
+  },
+  {
+   "date": "2075-05-26",
+   "row1": "20|75|05|26|09",
+   "commonSum": 135,
+   "pass": true
+  },
+  {
+   "date": "1916-03-12",
+   "row1": "19|16|03|12|05",
+   "commonSum": 55,
+   "pass": true
+  },
+  {
+   "date": "1906-02-18",
+   "row1": "19|06|02|18|09",
+   "commonSum": 54,
+   "pass": true
+  },
+  {
+   "date": "2019-06-01",
+   "row1": "20|19|06|01|10",
+   "commonSum": 56,
+   "pass": true
+  },
+  {
+   "date": "2065-02-04",
+   "row1": "20|65|02|04|10",
+   "commonSum": 101,
+   "pass": true
+  },
+  {
+   "date": "1903-09-13",
+   "row1": "19|03|09|13|08",
+   "commonSum": 52,
+   "pass": true
+  },
+  {
+   "date": "2039-03-06",
+   "row1": "20|39|03|06|14",
+   "commonSum": 82,
+   "pass": true
+  },
+  {
+   "date": "2077-12-26",
+   "row1": "20|77|12|26|09",
+   "commonSum": 144,
+   "pass": true
+  }
+ ]
+}

@@ -10,6 +10,7 @@ import zodiacArtwork from '@/components/ZodiacHomeArtwork.module.css';
 import matchArtwork from '@/components/MatchHomeArtwork.module.css';
 import ziweiArtwork from '@/components/ZiweiHomeArtwork.module.css';
 import numberArtwork from '@/components/NumberHomeArtwork.module.css';
+import GridCardScene from '@/components/twenty-five-grid/GridCardScene';
 import { XuanmoDots, XuanmoRing } from '@/components/numerology/XuanmoParts';
 import xuanmoStyles from '@/components/numerology/xuanmo.module.css';
 
@@ -3256,6 +3257,25 @@ export default function HomePage() {
             <HomeTrustEvidence items={["免費","需生日","免登入"]} />
             <div className="home-feature-cta flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-5 py-3 text-xs font-bold text-amber-200 transition group-hover:bg-amber-500/25">
               <span><HomeTranslatedText text={"請點我開啟"} /></span>
+              <span className="transition-transform group-hover:translate-x-1.5">➜</span>
+            </div>
+          </Link>
+          {/* 2026-12-12 天地人二十五宮格：新增獨立功能卡（只動這張卡）；場景為程式繪製。副標題用 div：全站規則 .home-feature-launch p 會把卡內 p 隱藏，這裡避開，不改共用 CSS */}
+          <Link
+            href="/twenty-five-grid"
+            className="home-feature-launch home-feature-amber home-feature-tier-explore order-[17] w-full relative group overflow-hidden rounded-3xl border border-amber-500/30 p-6 text-left shadow-[0_0_30px_rgba(245,158,11,0.15)] transition-[border-color,box-shadow,transform] duration-500 hover:border-amber-400 hover:shadow-[0_0_50px_rgba(245,158,11,0.3)] active:scale-[0.99] flex items-center justify-between gap-6 flex-wrap"
+          >
+            <GridCardScene />
+            <div className="relative z-10 flex min-w-0 flex-1 items-center gap-4 sm:gap-4.5">
+              <div className="min-w-0 flex-1">
+                <h2 className="pr-[76px] font-serif text-xl font-black text-amber-100"><HomeTranslatedText text="天地人二十五宮格" /></h2>
+                <div className="mt-3 text-xs leading-relaxed text-amber-100/80" style={{ wordBreak: 'keep-all', overflowWrap: 'anywhere', textWrap: 'balance' }}><HomeTranslatedText text={"五行生命循環・二十五宮格・探索人生脈絡"} /></div>
+              </div>
+            </div>
+
+            <div className="relative z-10 w-full"><HomeTrustEvidence items={["免費","需生日","免登入"]} /></div>
+            <div className="home-feature-cta relative z-10 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-5 py-3 text-xs font-bold text-amber-200 transition group-hover:bg-amber-500/25">
+              <span><HomeTranslatedText text={"開始我的二十五宮格"} /></span>
               <span className="transition-transform group-hover:translate-x-1.5">➜</span>
             </div>
           </Link>
