@@ -26,6 +26,7 @@ import { APPROVAL_PENDING_LABEL } from '@/lib/twenty-five-grid/config';
 import { readCanonicalBirthProfile, saveCanonicalBirthProfile } from '@/lib/canonical-birth-profile-client';
 import type { CanonicalBirthProfile } from '@/lib/canonical-birth-profile';
 import TaijiVeil from '@/components/numerology/TaijiVeil';
+import LifeCodesSection from './LifeCodesSection';
 import s from './grid25.module.css';
 
 function safe<T>(fn: () => T): T | null { try { return fn(); } catch { return null; } }
@@ -226,6 +227,8 @@ export default function TwentyFiveGridPage() {
               <p className={s.formula}>{[result.parts.a, result.parts.b, result.parts.c, result.parts.d].map(pad2).join(' + ')} = {result.partsSum} → 各位數相加 {pad2(result.fifth)}</p>
               <p className={s.tag}>公式版本 {result.version}・驗算器 {result.verification.verifier}</p>
             </section>
+
+            <LifeCodesSection result={result} />
 
             <section className={s.card}>
               <h2 className={s.h2}>【五行生命循環】</h2>
