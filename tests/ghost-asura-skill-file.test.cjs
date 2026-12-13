@@ -15,6 +15,21 @@ const ts = require('typescript');
 const load = require('./helpers/load-iching-shensha-ui.cjs');
 
 const root = path.resolve(__dirname, '..');
+{
+  const dir = path.join(root, 'docs/技能戰鬥檔案/鬼魅阿修羅');
+  const file = '核心精神與話術.markdown';
+  for (const index of ['SKILL_LOCK.md', '技能清單.md']) {
+    assert.ok(fs.readFileSync(path.join(dir, index), 'utf8').includes(`](${file})`));
+  }
+  const rules = fs.readFileSync(path.join(dir, file), 'utf8');
+  const chapters = [...rules.matchAll(/^## ([一二三四五六七八九十]+)、/gm)].map(match => match[1]);
+  assert.deepEqual(chapters, ['一','二','三','四','五','六','七','八','九','十','十二','十三']);
+  assert.equal((rules.split('## 三、')[1].split('## 四、')[0].match(/^\d+\. /gm) || []).length, 8);
+  assert.equal((rules.split('## 六、')[1].split('## 七、')[0].match(/^- /gm) || []).length, 13);
+  for (const chapter of ['十二','十三']) {
+    assert.equal((rules.split(`## ${chapter}、`)[1].split('\n## ')[0].match(/^### \d+\./gm) || []).length, 6);
+  }
+}
 const cache = new Map();
 const L = (file) => load(file, 'zh-Hant', cache);
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');

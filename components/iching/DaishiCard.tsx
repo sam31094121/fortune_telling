@@ -16,6 +16,17 @@ export default function DaishiCard() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const requestId = useRef(0);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (result) resultHeading.current?.focus(); }, [result]);
+  const [teacherOpen, setTeacherOpen] = useState(false);
+  useEffect(() => { setTeacherOpen(false); }, [result]);
+  function openClassic(event: { preventDefault(): void }, id: string) {
+    event.preventDefault(); setTeacherOpen(true);
+    requestAnimationFrame(() => setTimeout(() => {
+      document.getElementById(`classic-${id}`)?.scrollIntoView({ block: 'start' });
+      history.replaceState(null, '', `#classic-${id}`);
+    }, 0));
+  }
   const controller = useRef<AbortController | null>(null);
   useEffect(() => {
     const control = new AbortController();
@@ -85,7 +96,28 @@ export default function DaishiCard() {
         {error && <p role="alert" className="mt-4 rounded-xl border border-rose-200/20 bg-rose-500/10 p-3 text-rose-100">{error}</p>}
       </section>
       {result && <section aria-label="六爻卦象結果" aria-live="polite" className={card}>
-        <p className="text-sm tracking-widest text-amber-200/75">六爻成象</p><p className="mt-3 whitespace-pre-wrap break-words text-amber-50">所問之事：{result.question}</p>
+        <h2 ref={resultHeading} tabIndex={-1} className="font-serif text-2xl text-amber-100">阿修羅帶你讀卦</h2>
+        <p className="mt-3 whitespace-pre-wrap break-words text-amber-50">你問的是：{result.question}</p>
+        {result.asuraGuide && <div className="my-4 space-y-2 leading-7">
+          <p>{result.asuraGuide.overview}</p>
+          {(result.asuraGuide.background?.modern?.draft || result.asuraGuide.passages.some(p => p.modern?.draft)) &&
+            <p className="text-sm text-amber-200">本機試讀・白話稿待審</p>}
+          {result.asuraGuide.background && <div>
+            <p className="font-semibold">本卦怎麼看</p>
+            {result.asuraGuide.background.modern?.lines?.map((line, i) => <p key={i}>{line}</p>) ??
+              <p>{result.asuraGuide.background.modern?.text ?? '這卦的現代白話正在核對，你可以先看卦辭。'}</p>}
+            <a href={result.asuraGuide.background.url} target="_blank" rel="noreferrer" className="text-cyan-200 underline">{result.asuraGuide.background.title}原文</a>
+          </div>}
+          {result.asuraGuide.passages.map(passage => <div key={passage.id}>
+            <p>{passage.priority === 'primary' ? '這次的重點' : '搭配這段一起看'}：<a className="text-cyan-200 underline" href={`#classic-${passage.id}`} onClick={event => openClassic(event, passage.id)}>{passage.title}</a></p>
+            {passage.modern ? <><blockquote>「{passage.modern.quote}」</blockquote>{passage.id !== result.asuraGuide.background?.id &&
+              (passage.modern.lines?.map((line, i) => <p key={i}>{line}</p>) ?? <p>{passage.modern.text}</p>)}</>
+              : <p className="text-sm text-white/75">這一段的白話還在核對。點上面的段名，可以看老師版原文。</p>}
+          </div>)}
+        </div>}
+        <details open={teacherOpen} onToggle={event => setTeacherOpen(event.currentTarget.open)} aria-label="老師版・卦象、經注與來源" className="mt-5 rounded-2xl border border-amber-200/20 p-4">
+        <summary className="cursor-pointer font-serif text-xl text-amber-100">老師版・卦象、經注與來源</summary>
+        <p className="mt-4 text-sm tracking-widest text-amber-200/75">六爻成象</p>
         <div className="mt-4 grid grid-cols-6 gap-2" aria-label="六爻動靜燈帶">
           {result.lines.map(line => <div key={line.position} className={`rounded-xl border px-1 py-3 text-center ${line.moving ? 'border-amber-200/60 bg-amber-300/15 shadow-[0_0_18px_rgba(251,191,36,0.25)]' : 'border-white/10 bg-white/[0.03]'}`}>
             <span aria-hidden className={`mx-auto mb-2 block h-2.5 w-2.5 rounded-full ${line.moving ? 'bg-amber-200 shadow-[0_0_10px_#fbbf24]' : 'bg-slate-500'}`} />
@@ -104,12 +136,12 @@ export default function DaishiCard() {
           <p className="mt-2 text-sm leading-7 text-white/70">{result.reading.scope}</p>
           <p className="mt-3 rounded-xl border border-amber-200/20 bg-amber-200/5 p-3 leading-7 text-amber-100">取辭：{result.reading.selection.selection}</p>
           {result.reading.authorInferenceNote && <p className="mt-2 text-sm leading-6 text-white/65">{result.reading.authorInferenceNote}</p>}
-          {result.reading.passages.map(passage => <article key={passage.id} className="mt-4 rounded-2xl border border-amber-200/20 bg-black/20 p-4 sm:p-5">
+          {result.reading.passages.map(passage => <article key={passage.id} id={`classic-${passage.id}`} className="mt-4 rounded-2xl border border-amber-200/20 bg-black/20 p-4 sm:p-5">
             <p className="text-sm tracking-widest text-amber-200/70">{passage.priorityLabel}</p>
             <h3 className="mt-2 font-serif text-xl font-semibold text-amber-50">{passage.title}</h3>
-            <details open className="mt-3"><summary className="cursor-pointer text-sm text-amber-100/80">經文與古注原文</summary>
+            <div className="mt-3"><p className="text-sm text-amber-100/80">經文與古注原文</p>
               <div className="mt-3 whitespace-pre-wrap break-words text-base leading-8 text-white/85">{passage.text}</div>
-            </details>
+            </div>
             <a href={passage.source.url} target="_blank" rel="noreferrer" className="mt-4 block text-sm text-cyan-200 underline">{passage.source.title}・固定版本</a>
             <p className="mt-2 text-xs leading-6 text-white/55">{passage.source.authors}</p>
             {passage.parallelEdition && <p className="mt-2 text-sm leading-6 text-white/70">
@@ -127,6 +159,7 @@ export default function DaishiCard() {
           <div className="mt-3 space-y-2">{result.displayLines.map(line => <p key={line.position} className="flex justify-between gap-2 text-sm text-white/75"><span>{line.detail}</span><span>{line.inputLabel}</span></p>)}</div>
           <a className="mt-4 block text-sm text-cyan-200 underline" href={result.source.url} target="_blank" rel="noreferrer">{result.source.title}</a>
           <p className="mt-2 text-xs leading-6 text-white/55">{result.source.scope}</p>
+        </details>
         </details>
       </section>}
       {form && <p className="px-2 text-center text-sm leading-6 text-amber-100/55">取法：{form.title}・不使用時辰或舊評分</p>}

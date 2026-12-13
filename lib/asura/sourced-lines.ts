@@ -48,6 +48,8 @@ function listFiles(dir: string): string[] {
   let entries: string[] = [];
   try { entries = readdirSync(dir); } catch { return out; }
   for (const name of entries) {
+    // 卜卦專用語料含待審稿，只能由逐段審定的解卦選句器使用。
+    if (name === '易經現代解卦話術.json') continue;
     const full = path.join(dir, name);
     try {
       const st = statSync(full);

@@ -12,7 +12,9 @@ export async function POST(request: Request) {
   try {
     const throws = body && typeof body === 'object' && 'throws' in body ? body.throws : undefined;
     const question = body && typeof body === 'object' && 'question' in body ? body.question : '';
-    return NextResponse.json(calculateDaishi(throws, question), { headers: { 'Cache-Control': 'no-store' } });
+    const localPreview = process.env.NODE_ENV === 'development' &&
+      /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(request.headers.get('host') ?? '');
+    return NextResponse.json(calculateDaishi(throws, question, localPreview), { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : '暫時無法取得卦象。' }, { status: 400 });
   }

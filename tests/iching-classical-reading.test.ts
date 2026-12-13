@@ -3,6 +3,38 @@ import fs from 'node:fs';
 import { calculateDaishi } from '../lib/iching-daishi';
 import { readClassicalPassages } from '../lib/iching-classical-reading';
 import skill from '../data/iching-skill-file.generated.json';
+import registry from '../docs/技能戰鬥檔案/鬼魅阿修羅/易經現代解卦話術.json';
+import { approvedModernReading } from '../lib/iching-modern-reading';
+
+for (const chapter of skill.classicalCorpus) assert.ok(`${chapter.kingWen}-0` in registry.entries);
+for (const [id, entry] of Object.entries(registry.entries)) {
+  const [number, index] = id.split('-').map(Number);
+  const original = skill.classicalCorpus.find(chapter => chapter.kingWen === number)!.passages[index];
+  assert.equal(original.sha256, entry.passageSha256);
+  assert.ok(original.text.includes(entry.quote));
+}
+const primaryPassage = readClassicalPassages(1, 1, []).passages[0];
+for (const number of [9, 10, 11, 12]) {
+  const chapter = skill.classicalCorpus.find(record => record.kingWen === number)!;
+  for (let position = number === 9 ? 0 : 1; position <= 6; position++) {
+    const coins = chapter.passages.slice(1, 7).map((line, index) => {
+      const yang = line.label.includes('九');
+      if (index + 1 === position) return yang ? '333' : '222';
+      return yang ? '223' : '233';
+    });
+    const selected = calculateDaishi(coins, '今天任務能完成嗎？', true).asuraGuide.passages[0];
+    assert.equal(selected.id, `${number}-${position}`);
+    assert.equal(selected.modern?.lines?.length, 3);
+    assert.equal(new Set(selected.modern.lines).size, 3);
+    assert.equal(calculateDaishi(coins).asuraGuide.passages[0].modern, null);
+  }
+}
+const reviewed = { ...registry.entries['1-0'], review: '已審定', reviewedBy: '測試用', reviewedVersion: registry.version };
+assert.equal(approvedModernReading(primaryPassage, reviewed)?.text, reviewed.copy);
+assert.equal(approvedModernReading(primaryPassage, { ...reviewed, review: '待逐段審定' }), null);
+assert.equal(approvedModernReading(primaryPassage, { ...reviewed, reviewedVersion: '舊版' }), null);
+assert.equal(approvedModernReading(primaryPassage, { ...reviewed, quote: '不屬於原文' }), null);
+assert.equal(approvedModernReading(readClassicalPassages(2, 2, []).passages[0], reviewed), null);
 
 const seen = new Set<string>();
 const correctionCases = new Map<string, {coins: string[]; passage: ReturnType<typeof readClassicalPassages>['passages'][number]}>();
@@ -10,6 +42,13 @@ for(let base=0;base<64;base++) for(let changes=0;changes<64;changes++) {
   const coins=Array.from({length:6},(_,i)=>base&(1<<i) ? changes&(1<<i)?'333':'223' : changes&(1<<i)?'222':'233');
   const result=calculateDaishi(coins,'測試問題，不用於生成答案');
   const reading=result.reading;
+  assert.equal(result.asuraGuide.background.id, `${result.primary.kingWen}-0`);
+  assert.ok(result.asuraGuide.overview.includes(`第 ${result.primary.kingWen} 卦「${result.primary.name}」`));
+  assert.ok(result.asuraGuide.overview.includes(result.changingText));
+  assert.equal(result.asuraGuide.overview.includes('變卦是'), changes !== 0);
+  assert.deepEqual(result.asuraGuide.passages.map(({ id, title, priority }) => ({ id, title, priority })),
+    reading.passages.map(({ id, title, priority }) => ({ id, title, priority })));
+  assert.ok(result.asuraGuide.modernStatus.includes('暫不提供解說'));
   const originalChapter=skill.classicalCorpus.find(record=>record.kingWen===result.primary.kingWen)!;
   result.lines.forEach((line,index)=>assert.equal(originalChapter.passages[index+1].label.includes(line.yang?'九':'六'),true,'卦表六爻陰陽須與原典爻名一致'));
   assert.equal(reading.status,'SOURCED_CLASSICAL_TEXT');
