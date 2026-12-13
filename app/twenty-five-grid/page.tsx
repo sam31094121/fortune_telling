@@ -16,6 +16,8 @@ import { FIVE_ELEMENT_LIFE_CYCLE, GENERATION_ORDER_SOURCE, LIFE_CYCLE_LABEL } fr
 import { buildTwentyFiveGridTeacher } from '@/lib/twenty-five-grid/teacher';
 import { buildGridMathFacts } from '@/lib/twenty-five-grid/math-facts';
 import { buildAsuraContext, linesThrough, neighborRelations, type AsuraContext } from '@/lib/twenty-five-grid/asura-context';
+import { buildTwentyFiveGridTwelveCore, TWELVE_CORE_PANEL_TITLE } from '@/lib/twenty-five-grid/asura-twelve-core';
+import { buildAsuraThreeThemes } from '@/lib/twenty-five-grid/asura-three-themes';
 import { BAZI_EXTENSION_TITLE, baziExtensionReadiness, type CanonicalProfileLike } from '@/lib/twenty-five-grid/bazi-extension-ready';
 import type { BaziExtensionView } from '@/lib/twenty-five-grid/bazi-extension';
 import { buildSharedBirthProfile, pickSharedBirthDate, willReplaceSharedProfile } from '@/lib/twenty-five-grid/shared-profile';
@@ -33,6 +35,8 @@ const TILT_MAX_DEG = 12;
 const TILT_STEP_DEG = 1.1;
 const taipeiToday = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
 
+const TWELVE_MARK: Record<string, string> = { realm1: '一', realm2: '二', realm3: '三', causal: '因', outcome: '果', reflection: '四' };
+
 export default function TwentyFiveGridPage() {
   const [painted, setPainted] = useState(false);
   const [date, setDate] = useState('');
@@ -49,6 +53,7 @@ export default function TwentyFiveGridPage() {
   const [profile, setProfile] = useState<CanonicalProfileLike | null>(null);
   const [bazi, setBazi] = useState<BaziExtensionView | { state: 'error'; reason: string } | null>(null);
   const [asuraCtx, setAsuraCtx] = useState<AsuraContext>({ kind: 'overview' });
+  const [openTwelve, setOpenTwelve] = useState(false);
   const [tilting, setTilting] = useState(false);
   const tiltRef = useRef<HTMLDivElement | null>(null);
   const tilt = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0, sx: 0, sy: 0, reduced: false });
@@ -83,6 +88,8 @@ export default function TwentyFiveGridPage() {
   const teacher = useMemo(() => (ok ? safe(() => buildTwentyFiveGridTeacher(ok.result)) : null), [ok]);
   const mathFacts = useMemo(() => (ok ? safe(() => buildGridMathFacts(ok.result, baziReady ? baziReady.facts : null)) : null), [ok, baziReady]);
   const asura = useMemo(() => (ok ? safe(() => buildAsuraContext(ok.result, asuraCtx)) : null), [ok, asuraCtx]);
+  const twelve = useMemo(() => (ok && openTwelve ? safe(() => buildTwentyFiveGridTwelveCore(ok.result)) : null), [ok, openTwelve]);
+  const themes3 = useMemo(() => (ok && openTwelve ? safe(() => buildAsuraThreeThemes(ok.result)) : null), [ok, openTwelve]);
 
   const submit = () => {
     setPicked(null); setPickedLine(null); setSaved(false); setAsuraCtx({ kind: 'overview' });
@@ -339,6 +346,14 @@ export default function TwentyFiveGridPage() {
                   </li>))}
                 </ul>
                 <p className={s.asuraTag}>{asura.note}</p>
+                <button type="button" className={s.toggle} aria-expanded={openTwelve} onClick={() => setOpenTwelve((v) => !v)} data-testid="grid25-twelve-toggle">{TWELVE_CORE_PANEL_TITLE}</button>
+                {openTwelve && (twelve && twelve.status === 'OK' ? (<div data-testid="grid25-twelve">
+                  {themes3 && themes3.status === 'OK' ? (<ul className={s.asura} data-testid="grid25-three-themes">{themes3.themes.map((t, i) => <li key={t.id} style={{ animationDelay: (0.1 + i * 0.25) + 's' }}><i>{t.number}</i><p><b>{t.title}</b>{t.lines.map((l, j) => <span key={j}><br />{l.text}<small>{l.sourceLabel}</small></span>)}</p></li>)}</ul>) : <p className={s.error}>校驗未通過，不產生解讀。</p>}
+                  {themes3 && themes3.status === 'OK' && <p className={s.asuraTag}>{themes3.mappingLabel}｜{themes3.note}</p>}
+                  <ul className={s.asura}>{twelve.segments.map((x, i) => <li key={x.stage + i} style={{ animationDelay: (0.2 + i * 0.3) + 's' }}><i>{TWELVE_MARK[x.stage]}</i><p><b>{x.stageLabel}・{x.category}</b><br />{x.text}<small>依據：{x.basis}</small></p></li>)}</ul>
+                  <p className={s.asuraTag}>{twelve.originLabel}｜第四境：{twelve.realm4Label}</p>
+                  <p className={s.asuraTag}>{twelve.note}</p>
+                </div>) : <p className={s.error}>校驗未通過，不產生解讀。</p>)}
               </>) : <p className={s.error}>驗證未通過，不產生解讀。</p>}
             </section>
 
