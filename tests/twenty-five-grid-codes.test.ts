@@ -86,4 +86,30 @@ test('B 穩定性：傾斜把手的 touch-action 必須蓋過 globals.css 的 a,
   assert.ok(/a,\s*button,\s*input,[^{]*\{[^}]*touch-action:\s*manipulation\s*!important/.test(globals), '全站規則仍在（本頁不改 globals.css）');
 });
 
+test('白話導讀：三個密碼各有一句，位置在標題與數字之間；只說明這個數字是什麼，不含吉凶、好壞、運勢、意境、貴人、阿修羅等字眼', () => {
+  const comp = readFileSync('app/twenty-five-grid/LifeCodesSection.tsx', 'utf8');
+  const guides = Array.from(comp.matchAll(/data-testid="grid25-code-guide-(birth|life|lucky)">([^<]+)<\/p>/g), (m) => [m[1], m[2]]);
+  assert.deepEqual(guides.map((g) => g[0]), ['birth', 'life', 'lucky']);
+  for (const [, text] of guides) {
+    assert.ok(text.length >= 12 && text.length <= 32, '一句、不寫成文字牆：' + text);
+    for (const w of ['吉', '凶', '好壞', '運勢', '意境', '貴人', '阿修羅', '必然', '注定', '保證']) assert.ok(!text.includes(w), text + ' 含 ' + w);
+  }
+  assert.ok(guides[0][1].includes('入世時帶著的底子') && guides[0][1].includes('第五格'));
+  assert.ok(guides[1][1].includes('五格加總'));
+  assert.ok(guides[2][1].includes('第五格'));
+  const idx = (k: string) => comp.indexOf(k);
+  assert.ok(idx('<h3 className={s.codeName}>投胎出生密碼</h3>') < idx('grid25-code-guide-birth') && idx('grid25-code-guide-birth') < idx('<ol className={s.codeCells}>'));
+  assert.ok(idx('<h3 className={s.codeName}>影響生命密碼</h3>') < idx('grid25-code-guide-life') && idx('grid25-code-guide-life') < idx('grid25-code-life-value'));
+  assert.ok(idx('<h3 className={s.codeName}>終身幸運密碼</h3>') < idx('grid25-code-guide-lucky') && idx('grid25-code-guide-lucky') < idx('grid25-code-lucky-value'));
+});
+
+test('版面：上方主焦點五格、下方左右並排影響生命密碼與終身幸運密碼，算式收合；三組 h3 標題與數字測試編號不變', () => {
+  const comp = readFileSync('app/twenty-five-grid/LifeCodesSection.tsx', 'utf8');
+  assert.ok(comp.indexOf('grid25-code-birth') < comp.indexOf('s.codeDuo') && comp.indexOf('s.codeDuo') < comp.indexOf('grid25-code-life"') && comp.indexOf('grid25-code-life"') < comp.indexOf('grid25-code-lucky"'));
+  assert.ok(comp.includes('<details className={s.codeCalcBox}>'));
+  for (const id of ['grid25-code-calc-parts', 'grid25-code-calc-digits', 'grid25-code-calc-total', 'grid25-code-life-value', 'grid25-code-lucky-value']) assert.ok(comp.includes(id), id);
+  const css = readFileSync('app/twenty-five-grid/grid25.module.css', 'utf8');
+  assert.ok(/\.codeDuo\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/.test(css));
+});
+
 console.log('\n天地人二十五宮格 生命三密碼 ' + passed + ' 項全過');

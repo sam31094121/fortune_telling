@@ -16,8 +16,8 @@ import { FIVE_ELEMENT_LIFE_CYCLE, GENERATION_ORDER_SOURCE, LIFE_CYCLE_LABEL } fr
 import { buildTwentyFiveGridTeacher } from '@/lib/twenty-five-grid/teacher';
 import { buildGridMathFacts } from '@/lib/twenty-five-grid/math-facts';
 import { buildAsuraContext, linesThrough, neighborRelations, type AsuraContext } from '@/lib/twenty-five-grid/asura-context';
-import { buildTwentyFiveGridTwelveCore, TWELVE_CORE_PANEL_TITLE } from '@/lib/twenty-five-grid/asura-twelve-core';
-import { buildAsuraThreeThemes } from '@/lib/twenty-five-grid/asura-three-themes';
+import { TWELVE_CORE_PANEL_TITLE } from '@/lib/twenty-five-grid/asura-twelve-core';
+import { resolveSkillScene, type SkillHubLine } from '@/lib/skill-hub';
 import { BAZI_EXTENSION_TITLE, baziExtensionReadiness, type CanonicalProfileLike } from '@/lib/twenty-five-grid/bazi-extension-ready';
 import type { BaziExtensionView } from '@/lib/twenty-five-grid/bazi-extension';
 import { buildSharedBirthProfile, pickSharedBirthDate, willReplaceSharedProfile } from '@/lib/twenty-five-grid/shared-profile';
@@ -26,7 +26,10 @@ import { APPROVAL_PENDING_LABEL } from '@/lib/twenty-five-grid/config';
 import { readCanonicalBirthProfile, saveCanonicalBirthProfile } from '@/lib/canonical-birth-profile-client';
 import type { CanonicalBirthProfile } from '@/lib/canonical-birth-profile';
 import TaijiVeil from '@/components/numerology/TaijiVeil';
+import { buildFullLines, summarizeFullLines } from '@/lib/twenty-five-grid/full-lines';
 import LifeCodesSection from './LifeCodesSection';
+import LinePatternBar from './LinePatternBar';
+import Zone from './Zone';
 import s from './grid25.module.css';
 
 function safe<T>(fn: () => T): T | null { try { return fn(); } catch { return null; } }
@@ -37,6 +40,8 @@ const TILT_STEP_DEG = 1.1;
 const taipeiToday = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
 
 const TWELVE_MARK: Record<string, string> = { realm1: '一', realm2: '二', realm3: '三', causal: '因', outcome: '果', reflection: '四' };
+/** 貫通層的句子小標是「境界名｜類別」；用境界名對回原本的境界記號。 */
+const STAGE_BY_LABEL: Record<string, string> = { '聽、看、行': 'realm1', '快、狠、準': 'realm2', '空間、距離、時間': 'realm3', '行為與因緣分析': 'causal', '可能結果推演': 'outcome', '破、無、空的生命反思': 'reflection' };
 
 export default function TwentyFiveGridPage() {
   const [painted, setPainted] = useState(false);
@@ -56,6 +61,11 @@ export default function TwentyFiveGridPage() {
   const [asuraCtx, setAsuraCtx] = useState<AsuraContext>({ kind: 'overview' });
   const [openTwelve, setOpenTwelve] = useState(false);
   const [tilting, setTilting] = useState(false);
+  const [flId, setFlId] = useState('row-1');
+  const [zones, setZones] = useState({ cycle: false, cross: false, bazi: false, teacher: false, asura: false });
+  const [askTick, setAskTick] = useState(0);
+  const resultRef = useRef<HTMLElement | null>(null);
+  const asuraRef = useRef<HTMLElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
   const tilt = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0, sx: 0, sy: 0, reduced: false });
 
@@ -89,11 +99,38 @@ export default function TwentyFiveGridPage() {
   const teacher = useMemo(() => (ok ? safe(() => buildTwentyFiveGridTeacher(ok.result)) : null), [ok]);
   const mathFacts = useMemo(() => (ok ? safe(() => buildGridMathFacts(ok.result, baziReady ? baziReady.facts : null)) : null), [ok, baziReady]);
   const asura = useMemo(() => (ok ? safe(() => buildAsuraContext(ok.result, asuraCtx)) : null), [ok, asuraCtx]);
-  const twelve = useMemo(() => (ok && openTwelve ? safe(() => buildTwentyFiveGridTwelveCore(ok.result)) : null), [ok, openTwelve]);
-  const themes3 = useMemo(() => (ok && openTwelve ? safe(() => buildAsuraThreeThemes(ok.result)) : null), [ok, openTwelve]);
+  const twelve = useMemo(() => (ok ? safe(() => resolveSkillScene(ok.result, 'twelve-core')) : null), [ok]);
+  const themes3 = useMemo(() => (ok ? safe(() => resolveSkillScene(ok.result, 'three-themes')) : null), [ok]);
+  const themeGroups = useMemo(() => {
+    if (!themes3 || themes3.status !== 'OK') return null;
+    const out: { title: string; number: string; lines: SkillHubLine[] }[] = [];
+    for (const l of themes3.lines) {
+      const title = l.tag ?? '';
+      let g = out.find((x) => x.title === title);
+      if (!g) { g = { title, number: /數字 (\d+)/.exec(l.text)?.[1] ?? '', lines: [] }; out.push(g); }
+      g.lines.push(l);
+    }
+    return out;
+  }, [themes3]);
+
+  const lines20 = useMemo(() => (ok ? safe(() => buildFullLines(ok.result)) : null), [ok]);
+  const lineSummary = useMemo(() => (ok && lines20 ? safe(() => summarizeFullLines(lines20, ok.result.commonSum)) : null), [ok, lines20]);
+  const fl = lines20 ? lines20.find((l) => l.id === flId) ?? null : null;
+  const toggleZone = (k: keyof typeof zones) => setZones((z) => ({ ...z, [k]: !z[k] }));
+  const askAsura = (ctx: AsuraContext) => { setAsuraCtx(ctx); setZones((z) => ({ ...z, asura: true })); setAskTick((n) => n + 1); };
+  useEffect(() => {
+    if (askTick === 0) return;
+    const id = requestAnimationFrame(() => asuraRef.current?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(id);
+  }, [askTick]);
+  useEffect(() => {
+    if (runId === 0) return;
+    const id = requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(id);
+  }, [runId]);
 
   const submit = () => {
-    setPicked(null); setPickedLine(null); setSaved(false); setAsuraCtx({ kind: 'overview' });
+    setPicked(null); setPickedLine(null); setSaved(false); setAsuraCtx({ kind: 'overview' }); setFlId('row-1');
     const next = buildGridView(date);
     setView(next); setRunId((n) => n + 1);
     if (next.state === 'ok' && shareLocal) {
@@ -122,6 +159,12 @@ export default function TwentyFiveGridPage() {
   const pickedCell = picked !== null && stats ? stats.cells[picked - 1] : null;
   const pickedValue = pickedCell ? pickedCell.value : null;
   const linePositions = pickedLine && stats ? stats.lines.find((l) => l.id === pickedLine)?.positions ?? [] : [];
+  const oldPick = pickedValue !== null || linePositions.length > 0;
+  const pickFullLine = (id: string) => {
+    setFlId(id);
+    if (picked !== null || pickedLine !== null) setAsuraCtx({ kind: 'overview' });
+    setPicked(null); setPickedLine(null);
+  };
   const pickCell = (index: number) => {
     if (!stats) return;
     const next = picked === index ? null : index;
@@ -165,7 +208,7 @@ export default function TwentyFiveGridPage() {
 
         {result && stats && (
           <div key={runId} className={s.enter}>
-            <section className={s.card} data-testid="grid25-result">
+            <section ref={resultRef} className={s.card + ' ' + s.resultCard} data-testid="grid25-result">
               <h2 className={s.h2}>【我的二十五宮格】</h2>
               <div className={s.sumBadge}><span>共同總和</span><b data-testid="grid25-sum">{result.commonSum}</b><em>12 線實算全等 ✓</em></div>
               <div className={s.board}>
@@ -174,15 +217,29 @@ export default function TwentyFiveGridPage() {
                     {stats.cells.map((cell) => {
                       const same = pickedValue !== null && cell.value === pickedValue;
                       const onLine = linePositions.includes(cell.index);
-                      const dim = (pickedValue !== null && !same) || (linePositions.length > 0 && !onLine);
+                      const flOrder = !oldPick && fl ? fl.cells.findIndex(([fr, fc]) => fr * 5 + fc + 1 === cell.index) + 1 : 0;
+                      const flHit = flOrder > 0;
+                      const dim = (pickedValue !== null && !same) || (linePositions.length > 0 && !onLine) || (!oldPick && fl !== null && !flHit);
                       return (
-                        <button type="button" key={cell.index} data-testid={'grid25-cell-' + cell.index} aria-pressed={same || onLine} className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same || onLine ? ' ' + s.same : '') + (dim ? ' ' + s.dim : '')} style={toneVars(cell.element)} onClick={() => pickCell(cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + cell.display + ' ' + cell.element}>
+                        <button type="button" key={cell.index} data-testid={'grid25-cell-' + cell.index} aria-pressed={same || onLine} className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same || onLine ? ' ' + s.same : '') + (dim ? ' ' + s.dim : '') + (flHit ? ' ' + s.flOn : '')} style={toneVars(cell.element)} onClick={() => pickCell(cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + cell.display + ' ' + cell.element}>
                           {cell.index === 13 && <span className={s.coreRing} aria-hidden="true" />}
+                          {flHit && <span className={s.ord} aria-hidden="true">{flOrder}</span>}
                           <span className={s.num}>{cell.display}</span><span className={s.el}>{cell.element}</span>
                         </button>
                       );
                     })}
                   </div>
+                  {fl && !oldPick && (
+                    <svg className={s.trace} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-testid="grid25-trace">
+                      {fl.cells.slice(1).map(([r2, c2], i) => {
+                        const [r1, c1] = fl.cells[i];
+                        const dr = r2 - r1; const dc = c2 - c1;
+                        if (Math.abs(dr) > 1 || Math.abs(dc) > 1) return null;
+                        const X = (n: number) => n * 20.41 + 9.18;
+                        return <line key={i} x1={X(c1) + dc * 9.18} y1={X(r1) + dr * 9.18} x2={X(c2) - dc * 9.18} y2={X(r2) - dr * 9.18} className={s.traceLine} vectorEffect="non-scaling-stroke" />;
+                      })}
+                    </svg>
+                  )}
                 </div>
                 <button type="button" className={s.tiltHandle + (tilting ? ' ' + s.tiltOn : '')} data-testid="grid25-tilt" aria-label="拖曳或用方向鍵傾斜宮格（Esc 回正）"
                   onPointerDown={(e) => { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); tilt.current.sx = e.clientX; tilt.current.sy = e.clientY; setTilting(true); }}
@@ -199,6 +256,7 @@ export default function TwentyFiveGridPage() {
                   <span aria-hidden="true">⟲</span>
                 </button>
               </div>
+              {lines20 && fl && <LinePatternBar lines={lines20} selected={fl} onSelect={pickFullLine} commonSum={result.commonSum} allComplete={Boolean(lineSummary && lineSummary.allComplete)} />}
               <p className={s.hint}>{pickedCell ? '第 ' + pickedCell.index + ' 格 ' + pickedCell.display + '：同數共 ' + stats.frequency.find((f) => f.value === pickedValue)?.count + ' 格（再點一次收起）' : '點任一格看詳情；按住右下角把手拖曳可傾斜宮格'}</p>
 
               <div className={s.fold + (pickedCell ? ' ' + s.foldOpen : '')} aria-hidden={!pickedCell}>
@@ -216,22 +274,24 @@ export default function TwentyFiveGridPage() {
                           <dt>穿過的線</dt><dd>{linesThrough(pickedCell.index).map((l) => l.label).join('、')}</dd>
                         </dl>
                         <div className={s.sheetActs}>
-                          <button type="button" className={s.toggle} onClick={() => setAsuraCtx({ kind: 'element', element: pickedCell.element })}>問阿修羅：{pickedCell.element}位</button>
-                          <button type="button" className={s.toggle} onClick={() => setAsuraCtx({ kind: 'number', value: pickedCell.value })}>問阿修羅：{pickedCell.display}</button>
+                          <button type="button" className={s.toggle} onClick={() => askAsura({ kind: 'element', element: pickedCell.element })}>問阿修羅：{pickedCell.element}位</button>
+                          <button type="button" className={s.toggle} onClick={() => askAsura({ kind: 'number', value: pickedCell.value })}>問阿修羅：{pickedCell.display}</button>
                         </div>
                       </div>
                     );
                   })()}
                 </div>
               </div>
+              <details className={s.mini}>
+                <summary>算式與版本</summary>
               <p className={s.formula}>{[result.parts.a, result.parts.b, result.parts.c, result.parts.d].map(pad2).join(' + ')} = {result.partsSum} → 各位數相加 {pad2(result.fifth)}</p>
               <p className={s.tag}>公式版本 {result.version}・驗算器 {result.verification.verifier}</p>
+              </details>
             </section>
 
             <LifeCodesSection result={result} />
 
-            <section className={s.card}>
-              <h2 className={s.h2}>【五行生命密碼・輪迴因果】</h2>
+            <Zone title="【五行生命密碼・輪迴因果】" open={zones.cycle} onToggle={() => toggleZone('cycle')} testId="grid25-zone-cycle">
               <svg viewBox="0 0 200 200" className={s.ring} aria-hidden="true">
                 <circle cx="100" cy="100" r="70" className={s.ringLine} />
                 {FIVE_ELEMENT_LIFE_CYCLE.map((x, i) => { const a = (-90 + i * 72) * Math.PI / 180; return (
@@ -241,10 +301,9 @@ export default function TwentyFiveGridPage() {
               <ol className={s.stages}>{FIVE_ELEMENT_LIFE_CYCLE.map((x) => <li key={x.element}><b style={{ color: ELEMENT_TONES[x.element].lift }}>{x.element}・{x.stage}</b> {x.keywords} → {x.next}</li>)}</ol>
               <p className={s.tag}>{LIFE_CYCLE_LABEL}</p>
               <p className={s.tag}>相生次序出處：{GENERATION_ORDER_SOURCE.title}（{GENERATION_ORDER_SOURCE.status}）</p>
-            </section>
+            </Zone>
 
-            <section className={s.card}>
-              <h2 className={s.h2}>【數字交叉解析】</h2>
+            <Zone title="【數字交叉解析】" open={zones.cross} onToggle={() => toggleZone('cross')} testId="grid25-zone-cross">
               <button type="button" className={s.toggle} aria-expanded={openLines} onClick={() => setOpenLines((v) => !v)}>{openLines ? '收起 12 條線' : '展開 12 條線加總'}</button>
               <div className={s.fold + (openLines ? ' ' + s.foldOpen : '')} aria-hidden={!openLines}>
                 <ul className={s.lines + ' ' + s.foldInner}>{stats.lines.map((l) => (
@@ -255,10 +314,9 @@ export default function TwentyFiveGridPage() {
               <ul className={s.lines}>{stats.frequency.map((f) => <li key={f.value}><span>{f.display} × {f.count}</span><code>第 {f.positions.join('、')} 格</code></li>)}</ul>
               <ul className={s.lines}>{stats.relations.map((r) => <li key={r.id}><span>{r.label}</span><code>{Object.entries(r.counts).filter(([, n]) => n > 0).map(([k, n]) => k + ' ' + n).join('・')}</code></li>)}</ul>
               <p className={s.tag}>{stats.note}</p>
-            </section>
+            </Zone>
 
-            <section className={s.card + ' ' + s.baziCard} data-testid="grid25-bazi">
-              <h2 className={s.h2}>【{BAZI_EXTENSION_TITLE}】</h2>
+            <Zone title={'【' + BAZI_EXTENSION_TITLE + '】'} open={zones.bazi} onToggle={() => toggleZone('bazi')} className={s.baziCard} testId="grid25-bazi">
               {!('input' in readiness) ? (
                 <div data-testid="grid25-bazi-need">
                   <p className={s.meta}>這一層需要出生時辰（還需要性別、國曆生日）。本頁不猜時辰。</p>
@@ -309,13 +367,12 @@ export default function TwentyFiveGridPage() {
                       </ul>
                     </div>
                   </>)}
-                  <button type="button" className={s.toggle} onClick={() => setAsuraCtx({ kind: 'bazi', facts: bazi.facts })}>問阿修羅：八字延伸層</button>
+                  <button type="button" className={s.toggle} onClick={() => askAsura({ kind: 'bazi', facts: bazi.facts })}>問阿修羅：八字延伸層</button>
                 </div>
               )}
-            </section>
+            </Zone>
 
-            <section className={s.card + ' ' + s.teacherCard}>
-              <h2 className={s.h2}>【AI 老師專業解析】</h2>
+            <Zone title="【AI 老師專業解析】" open={zones.teacher} onToggle={() => toggleZone('teacher')} className={s.teacherCard} testId="grid25-zone-teacher">
               {teacher ? (<>
                 {teacher.categories.map((c) => (
                   <div key={c.id} className={s.cat} data-testid={'grid25-teacher-' + c.id}>
@@ -332,10 +389,9 @@ export default function TwentyFiveGridPage() {
                 {!teacher.interpretationEnabled && <p className={s.approval} data-testid="grid25-approval"><span>{APPROVAL_PENDING_LABEL}</span>命理判讀目前關閉：4 條對應規則與 2 個來源核准後才會開啟。</p>}
                 <p className={s.tag}>{teacher.note}</p>
               </>) : <p className={s.error}>驗證未通過，不產生解析。</p>}
-            </section>
+            </Zone>
 
-            <section className={s.asuraPanel} data-testid="grid25-asura">
-              <h2 className={s.asuraTitle}>【阿修羅命魂解讀】</h2>
+            <Zone title="【阿修羅命魂解讀】" variant="asura" open={zones.asura} onToggle={() => toggleZone('asura')} innerRef={asuraRef} testId="grid25-asura">
               <div className={s.ctxTabs} role="group" aria-label="阿修羅正在看">
                 <button type="button" aria-pressed={asuraCtx.kind === 'overview'} onClick={() => { setAsuraCtx({ kind: 'overview' }); setPicked(null); setPickedLine(null); }}>總覽</button>
                 {asura && asura.context !== 'overview' && <span data-testid="grid25-asura-ctx">正在看：{asura.title}</span>}
@@ -349,16 +405,18 @@ export default function TwentyFiveGridPage() {
                   </li>))}
                 </ul>
                 <p className={s.asuraTag}>{asura.note}</p>
-                <button type="button" className={s.toggle} aria-expanded={openTwelve} onClick={() => setOpenTwelve((v) => !v)} data-testid="grid25-twelve-toggle">{TWELVE_CORE_PANEL_TITLE}</button>
-                {openTwelve && (twelve && twelve.status === 'OK' ? (<div data-testid="grid25-twelve">
-                  {themes3 && themes3.status === 'OK' ? (<ul className={s.asura} data-testid="grid25-three-themes">{themes3.themes.map((t, i) => <li key={t.id} style={{ animationDelay: (0.1 + i * 0.25) + 's' }}><i>{t.number}</i><p><b>{t.title}</b>{t.lines.map((l, j) => <span key={j}><br />{l.text}<small>{l.sourceLabel}</small></span>)}</p></li>)}</ul>) : <p className={s.error}>校驗未通過，不產生解讀。</p>}
-                  {themes3 && themes3.status === 'OK' && <p className={s.asuraTag}>{themes3.mappingLabel}｜{themes3.note}</p>}
-                  <ul className={s.asura}>{twelve.segments.map((x, i) => <li key={x.stage + i} style={{ animationDelay: (0.2 + i * 0.3) + 's' }}><i>{TWELVE_MARK[x.stage]}</i><p><b>{x.stageLabel}・{x.category}</b><br />{x.text}<small>依據：{x.basis}</small></p></li>)}</ul>
-                  <p className={s.asuraTag}>{twelve.originLabel}｜第四境：{twelve.realm4Label}</p>
-                  <p className={s.asuraTag}>{twelve.note}</p>
-                </div>) : <p className={s.error}>校驗未通過，不產生解讀。</p>)}
+                {twelve && twelve.status === 'OK' && (<>
+                  <button type="button" className={s.toggle} aria-expanded={openTwelve} onClick={() => setOpenTwelve((v) => !v)} data-testid="grid25-twelve-toggle">{TWELVE_CORE_PANEL_TITLE}</button>
+                  {openTwelve && (<div data-testid="grid25-twelve">
+                    {themeGroups && (<ul className={s.asura} data-testid="grid25-three-themes">{themeGroups.map((t, i) => <li key={t.title} style={{ animationDelay: (0.1 + i * 0.25) + 's' }}><i>{t.number}</i><p><b>{t.title}</b>{t.lines.map((l, j) => <span key={j}><br />{l.text}<small>{l.sourceLabel}</small></span>)}</p></li>)}</ul>)}
+                    {themes3 && themes3.status === 'OK' && <p className={s.asuraTag}>{themes3.statusLabel}｜{themes3.note}</p>}
+                    <ul className={s.asura}>{twelve.lines.map((x, i) => { const [stage, cat] = (x.tag ?? '').split('｜'); return <li key={stage + i} style={{ animationDelay: (0.2 + i * 0.3) + 's' }}><i>{TWELVE_MARK[STAGE_BY_LABEL[stage]] ?? '·'}</i><p><b>{stage}・{cat}</b><br />{x.text}<small>依據：{x.sourceLabel}</small></p></li>; })}</ul>
+                    <p className={s.asuraTag}>{twelve.statusLabel}</p>
+                    {twelve.note && <p className={s.asuraTag}>{twelve.note}</p>}
+                  </div>)}
+                </>)}
               </>) : <p className={s.error}>驗證未通過，不產生解讀。</p>}
-            </section>
+            </Zone>
 
             <nav className={s.navStrip} aria-label="同一份出生資料・繼續看" data-testid="grid25-nav">
               <h2 className={s.h2}>同一份出生資料・繼續看</h2>

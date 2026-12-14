@@ -1,24 +1,34 @@
 'use client';
 
 /**
- * 生命三密碼顯示區（二十五宮格下方）：三層——投胎密碼（五格）→ 終身生命密碼 → 終身幸運密碼，下方附算式。
- * 只讀引擎輸出，不新增公式；驗證閘門未通過就整區不出現。靜態呈現（無動畫、無光暈）。
+ * 生命三密碼顯示區（二十五宮格下方）：上方是主焦點「投胎出生密碼」五格，下方左右並排「影響生命密碼」與「終身幸運密碼」，算式收在最下方的收合列。
+ * 先過技能貫通層（resolveSkillScene 的 life-codes 場景）：閘門沒過＝BLOCKED＝整區不出現；色塊與算式列仍直接讀 buildLifeCodes 的結構化輸出。
+ * 只讀引擎輸出，不新增公式。靜態呈現（無動畫、無光暈）。
+ * 每個密碼附一句白話導讀，只說明這個數字是什麼（出生五格／五格總和／第五格），不加任何額外意義。
  */
 import { ELEMENT_TONES } from '@/lib/twenty-five-grid/palette';
 import { buildLifeCodes } from '@/lib/twenty-five-grid/life-codes';
+import { resolveSkillScene } from '@/lib/skill-hub';
 import type { TwentyFiveGridResult } from '@/lib/twenty-five-grid/engine';
 import s from './grid25.module.css';
 
 export default function LifeCodesSection({ result }: { result: TwentyFiveGridResult }) {
   let codes = null;
-  try { codes = buildLifeCodes(result); } catch { codes = null; }
+  let hubLabel = '';
+  try {
+    const hub = resolveSkillScene(result, 'life-codes');
+    if (hub.status !== 'OK') return null;
+    hubLabel = hub.statusLabel;
+    codes = buildLifeCodes(result);
+  } catch { codes = null; }
   if (!codes) return null;
   const lucky = ELEMENT_TONES[codes.luckyCode.element];
   return (
     <section className={s.card + ' ' + s.codes} data-testid="grid25-codes">
       <h2 className={s.h2}>【生命三密碼】</h2>
-      <div className={s.codeLayer} data-testid="grid25-code-birth">
+      <div className={s.codeLayer + ' ' + s.codeBirth} data-testid="grid25-code-birth">
         <h3 className={s.codeName}>投胎出生密碼</h3>
+        <p className={s.codeGuide} data-testid="grid25-code-guide-birth">這是你入世時帶著的底子：生日拆出的四段數字，再加上第五格。</p>
         <ol className={s.codeCells}>
           {codes.birthCode.map((c) => {
             const t = ELEMENT_TONES[c.element];
@@ -29,19 +39,27 @@ export default function LifeCodesSection({ result }: { result: TwentyFiveGridRes
             );
           })}
         </ol>
+      </div>
+      <div className={s.codeDuo}>
+        <div className={s.codeLayer + ' ' + s.codeLife} data-testid="grid25-code-life">
+          <h3 className={s.codeName}>影響生命密碼</h3>
+          <p className={s.codeGuide} data-testid="grid25-code-guide-life">五格加總的結果，像串起整張宮格的一條主線。</p>
+          <b className={s.codeBig} data-testid="grid25-code-life-value">{codes.lifeCode.display}</b>
+        </div>
+        <div className={s.codeLayer + ' ' + s.codeLucky} data-testid="grid25-code-lucky" style={{ ['--el-deep' as string]: lucky.deep, ['--el' as string]: lucky.base, ['--el-lift' as string]: lucky.lift, color: lucky.text }}>
+          <h3 className={s.codeName}>終身幸運密碼</h3>
+          <p className={s.codeGuide} data-testid="grid25-code-guide-lucky">生日數字加總後的第五格，是你一路帶著的那一格。</p>
+          <b className={s.codeBig} data-testid="grid25-code-lucky-value">{codes.luckyCode.display}</b>
+          <span className={s.codeEl}>{codes.luckyCode.element}</span>
+        </div>
+      </div>
+      <details className={s.codeCalcBox}>
+        <summary>算式</summary>
         <p className={s.codeCalc} data-testid="grid25-code-calc-parts">{codes.calc.parts}</p>
         <p className={s.codeCalc} data-testid="grid25-code-calc-digits">{codes.calc.digits}</p>
-      </div>
-      <div className={s.codeLayer + ' ' + s.codeLife} data-testid="grid25-code-life">
-        <h3 className={s.codeName}>影響生命密碼</h3>
-        <b className={s.codeBig} data-testid="grid25-code-life-value">{codes.lifeCode.display}</b>
         <p className={s.codeCalc} data-testid="grid25-code-calc-total">{codes.calc.total}</p>
-      </div>
-      <div className={s.codeLayer + ' ' + s.codeLucky} data-testid="grid25-code-lucky" style={{ ['--el-deep' as string]: lucky.deep, ['--el' as string]: lucky.base, ['--el-lift' as string]: lucky.lift, color: lucky.text }}>
-        <h3 className={s.codeName}>終身幸運密碼</h3>
-        <b className={s.codeBig} data-testid="grid25-code-lucky-value">{codes.luckyCode.display}</b>
-        <span className={s.codeEl}>{codes.luckyCode.element}</span>
-      </div>
+        <p className={s.codeStatus} data-testid="grid25-code-status">{hubLabel}</p>
+      </details>
     </section>
   );
 }
