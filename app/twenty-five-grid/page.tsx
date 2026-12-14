@@ -230,7 +230,7 @@ export default function TwentyFiveGridPage() {
                     })}
                   </div>
                   {fl && !oldPick && (
-                    <svg className={s.trace} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-testid="grid25-trace">
+                    <svg key={fl.id} className={s.trace} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-testid="grid25-trace">
                       {fl.cells.slice(1).map(([r2, c2], i) => {
                         const [r1, c1] = fl.cells[i];
                         const dr = r2 - r1; const dc = c2 - c1;

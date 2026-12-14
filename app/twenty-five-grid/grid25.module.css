@@ -145,6 +145,77 @@
 a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .tiltStage { transform: none !important; } .tiltHandle, .lineBtn { transition: none; } }
 
+/* 視覺層微調（2026-12-14）：只動這個頁面；以 390×844 為準。
+   字級三層：標題（18px／900）→ 數字（24–46px／900，tabular）→ 說明（12.5–14px／400，行距 1.6–1.8）。
+   高亮（邊框、陰影、位移、顏色）與選線描線 0.2 秒、展開收合高度 0.36 秒；透明度的轉場一律 ≥0.6 秒，沿用本檔既有的護眼規格（每影格變化 ≤0.02；沒有閃爍、沒有閃白、沒有整圈外發光）；邊框與陰影改細、分層；色溫往溫潤微調、不用死白死黑。
+   prefers-reduced-motion 時全部停止（本段末尾）。 */
+.page { --muted: #bdb39c; --faint: #a69d89; --pearl: #e8e4da; --moon: #ece7dc; --ivory: #e6e1d6; --soft: 0.2s; --slow: 0.36s; }
+.sub { line-height: 1.65; }
+.h2 { font-size: 18px; line-height: 1.3; font-weight: 900; letter-spacing: 0.06em; margin-bottom: 14px; }
+.card, .navStrip { box-shadow: 0 1px 2px rgba(11, 14, 26, 0.55), 0 16px 30px -14px rgba(11, 14, 26, 0.8), inset 0 1px 0 rgba(233, 220, 180, 0.09); }
+.card::before, .navStrip::before { background: linear-gradient(140deg, rgba(227, 201, 143, 0.55), rgba(214, 184, 120, 0.08) 45%, rgba(227, 201, 143, 0.34)); }
+.go { box-shadow: 0 1px 1px rgba(11, 14, 26, 0.4), 0 6px 14px -6px rgba(180, 143, 75, 0.55), inset 0 1px 0 rgba(255, 244, 214, 0.35); transition: transform var(--soft) var(--ease), box-shadow var(--soft) var(--ease); }
+.input { transition: border-color var(--soft) var(--ease); }
+.input:focus-visible { outline: 2px solid #e3c98f; outline-offset: 2px; border-color: rgba(227, 201, 143, 0.8); }
+.share { line-height: 1.6; }
+.sumBadge span { font-weight: 400; }
+.sumBadge b { font-size: 42px; font-weight: 900; }
+.board { box-shadow: inset 0 0 0 1px rgba(214, 184, 120, 0.2), inset 0 8px 18px rgba(11, 14, 26, 0.5), 0 1px 0 rgba(233, 220, 180, 0.05); }
+.cell { border-color: rgba(227, 201, 143, 0.24); box-shadow: 0 1px 1px rgba(11, 14, 26, 0.35), 0 6px 10px -6px rgba(11, 14, 26, 0.7), inset 0 1px 0 rgba(233, 230, 222, 0.18), inset 0 -2px 4px rgba(11, 14, 26, 0.22); transition: transform var(--soft) var(--ease), opacity 0.6s var(--ease), box-shadow var(--soft) var(--ease), border-color var(--soft) var(--ease); }
+.num { font-size: 24px; font-weight: 900; text-shadow: 0 1px 1px rgba(11, 14, 26, 0.35); }
+.el { font-size: 11px; font-weight: 500; opacity: 0.88; }
+.same { box-shadow: 0 1px 1px rgba(11, 14, 26, 0.35), 0 10px 14px -8px rgba(184, 149, 79, 0.7), inset 0 0 0 2px rgba(233, 220, 180, 0.85); }
+.dim { opacity: 0.46; }
+.hint, .formula, .meta { line-height: 1.7; }
+.stages { line-height: 1.8; }
+.tag { line-height: 1.65; font-size: 12.5px; }
+.facts li { line-height: 1.7; }
+.asura p { line-height: 1.75; }
+.toggle { transition: transform var(--soft) var(--ease), background-color var(--soft) var(--ease); }
+.navStrip a { transition: transform var(--soft) var(--ease), border-color var(--soft) var(--ease); }
+.lineBtn { transition: background-color var(--soft) var(--ease); }
+.lines li { padding: 8px 0; border-bottom-color: rgba(214, 184, 120, 0.12); }
+
+/* 選線：線與算式淡入、按鈕狀態平順切換 */
+.traceLine { stroke-dasharray: 300; animation: g25lineIn 0.22s var(--ease) both; }
+.flKinds { box-shadow: inset 0 1px 2px rgba(11, 14, 26, 0.45); }
+.flKinds button[aria-pressed='true'] { box-shadow: inset 0 0 0 1px rgba(233, 220, 180, 0.4); }
+.flChips small { font-size: 10.5px; font-weight: 500; letter-spacing: 0.02em; color: var(--faint); transition: color var(--soft) var(--ease); }
+.flChips button[aria-pressed='true'] small { color: var(--gold); }
+.flFormula { animation: g25pick 0.6s var(--ease) both; }
+.flDir { margin: 2px 0 0; font-size: 16px; line-height: 1.4; font-weight: 800; letter-spacing: 0.05em; color: var(--gold); animation: g25pick 0.6s var(--ease) both; }
+.flCell { box-shadow: 0 1px 1px rgba(11, 14, 26, 0.3), inset 0 1px 0 rgba(233, 230, 222, 0.16); }
+
+/* 方位羅盤：宮格上方為北、下方為南、左為西、右為東；六個快捷，各點一下選到對應那一組（點擊範圍 ≥44px） */
+.compass { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'nwse north nesw' 'west mid east' '. south .'; gap: 6px; }
+.compass button { min-height: 44px; min-width: 44px; padding: 0 4px; border-radius: 10px; border: 1px solid rgba(214, 184, 120, 0.3); background: rgba(214, 184, 120, 0.06); color: var(--ivory); font-size: 14px; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; transition: background-color var(--soft) var(--ease), border-color var(--soft) var(--ease), color var(--soft) var(--ease); }
+.compass button[aria-pressed='true'] { border-color: rgba(233, 220, 180, 0.9); background: rgba(214, 184, 120, 0.22); color: var(--gold); }
+.compass button:focus-visible { outline: 2px solid #e3c98f; outline-offset: 2px; }
+.compass_north { grid-area: north; }
+.compass_south { grid-area: south; }
+.compass_west { grid-area: west; }
+.compass_east { grid-area: east; }
+.compass_nwse { grid-area: nwse; }
+.compass_nesw { grid-area: nesw; }
+.compassMid { grid-area: mid; display: grid; place-items: center; font-size: 18px; color: var(--faint); }
+
+/* 收合：高度與透明度平順（區塊、細節列都一樣） */
+.fold { transition: grid-template-rows var(--slow) var(--ease), opacity 0.6s var(--ease); }
+.mini, .codeCalcBox { box-shadow: inset 0 1px 0 rgba(233, 220, 180, 0.05); }
+@supports (selector(::details-content)) {
+  .mini, .codeCalcBox { interpolate-size: allow-keywords; }
+  .mini::details-content, .codeCalcBox::details-content { block-size: 0; overflow: clip; transition: block-size var(--slow) var(--ease), content-visibility var(--slow) allow-discrete; }
+  .mini[open]::details-content, .codeCalcBox[open]::details-content { block-size: auto; }
+}
+
+@keyframes g25lineIn { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
+@keyframes g25pick { from { opacity: 0.6; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .cell, .go, .input, .toggle, .navStrip a, .lineBtn, .fold, .zoneBtn i, .flKinds button, .flChips button, .flChips small, .compass button { transition: none; }
+  .traceLine, .flFormula, .flDir { animation: none; }
+  .mini::details-content, .codeCalcBox::details-content { transition: none; }
+}
+
 /* 單一焦點版面：上方主焦點（宮格）→ 五格一組的線 → 下方生命三密碼 → 其餘分區收合。全部靜態、無圖片；動態只有既有的慢速淡入與收合 */
 .resultCard { scroll-margin-top: 10px; }
 .tiltStage { position: relative; }
@@ -162,26 +233,26 @@ a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
 .mini .tag { margin: 4px 0 10px; }
 .fl { margin-top: 12px; display: grid; gap: 8px; }
 .flKinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 12px; background: #111525; border: 1px solid rgba(214, 184, 120, 0.22); }
-.flKinds button { min-height: 40px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); font-size: 16px; font-weight: 800; transition: background-color 0.9s var(--ease), color 0.9s var(--ease); }
+.flKinds button { min-height: 44px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); font-size: 16px; font-weight: 800; transition: background-color var(--soft) var(--ease), color var(--soft) var(--ease); }
 .flKinds button[aria-pressed='true'] { background: rgba(214, 184, 120, 0.2); color: var(--gold); }
 .flChips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.flChips button { min-height: 44px; border-radius: 10px; border: 1px solid rgba(214, 184, 120, 0.3); background: rgba(214, 184, 120, 0.06); color: var(--ivory); font-size: 14px; font-weight: 700; transition: background-color 0.9s var(--ease), border-color 0.9s var(--ease); }
+.flChips button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; line-height: 1.15; border-radius: 10px; border: 1px solid rgba(214, 184, 120, 0.3); background: rgba(214, 184, 120, 0.06); color: var(--ivory); font-size: 14px; font-weight: 700; transition: background-color var(--soft) var(--ease), border-color var(--soft) var(--ease), color var(--soft) var(--ease); }
 .flChips button[aria-pressed='true'] { border-color: rgba(233, 220, 180, 0.9); background: rgba(214, 184, 120, 0.22); color: var(--gold); }
 .flKinds button:focus-visible, .flChips button:focus-visible, .zoneBtn:focus-visible { outline: 2px solid #e3c98f; outline-offset: 2px; }
 .flFormula { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 8px; align-items: center; }
 .flCell { position: relative; display: flex; flex-direction: column; align-items: center; padding: 7px 0 6px; border-radius: 11px; border: 1px solid rgba(227, 201, 143, 0.26); background: radial-gradient(circle at 28% 20%, var(--el-lift), transparent 62%), linear-gradient(165deg, var(--el) 0%, var(--el-deep) 100%); }
 .flCell:nth-child(-n+4)::after { content: ''; position: absolute; top: 50%; right: -9px; width: 9px; height: 1.5px; background: rgba(233, 220, 180, 0.6); }
-.flCell b { font-size: 17px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.flCell b { font-size: 18px; line-height: 1.1; font-weight: 900; font-variant-numeric: tabular-nums; }
 .flCell span { margin-top: 3px; font-size: 10.5px; opacity: 0.85; letter-spacing: 0.12em; }
-.flSum { font-size: 15px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
-.flCap { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 12px; color: var(--faint); }
+.flSum { font-size: 16px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+.flCap { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--faint); }
 .flCap em { font-style: normal; color: #a9cdb3; }
 .flCap em[data-ok='0'] { color: #e9a59b; }
 .zone { padding-top: 0; padding-bottom: 0; }
-.zoneHead { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: 0.06em; color: var(--gold); }
+.zoneHead { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 900; letter-spacing: 0.06em; color: var(--gold); }
 .zoneAsura .zoneHead { color: #e6b3a4; letter-spacing: 0.08em; }
 .zoneBtn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 54px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.zoneBtn i { font-style: normal; font-size: 15px; color: var(--faint); transition: transform 0.6s var(--ease); }
+.zoneBtn i { font-style: normal; font-size: 15px; color: var(--faint); transition: transform var(--slow) var(--ease); }
 .zoneBtn[aria-expanded='true'] i { transform: rotate(180deg); }
 .zoneBody { padding: 0 0 18px; }
 @media (prefers-reduced-motion: reduce) { .zoneBtn i, .flKinds button, .flChips button { transition: none; } }
@@ -189,20 +260,20 @@ a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
 /* 生命三密碼：三層（五格 → 總和 → 第五格）；上方主焦點、下方左右並排；靜態、無光暈、無閃白；窄螢幕 390 優先 */
 .codes { overflow: hidden; display: grid; gap: 10px; }
 .codes .h2 { margin: 0 0 2px; }
-.codeLayer { min-width: 0; padding: 12px; border-radius: 14px; background: #111525; border: 1px solid rgba(214, 184, 120, 0.26); }
+.codeLayer { min-width: 0; padding: 12px; border-radius: 14px; background: linear-gradient(180deg, #151a2b, #111525); border: 1px solid rgba(214, 184, 120, 0.26); }
 .codeBirth { border-color: rgba(227, 201, 143, 0.5); }
-.codeName { margin: 0; font-size: 14px; font-weight: 900; color: var(--gold); letter-spacing: 0.1em; }
-.codeGuide { margin: 4px 0 10px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.codeName { margin: 0; font-size: 14px; font-weight: 800; color: var(--gold); letter-spacing: 0.1em; }
+.codeGuide { margin: 4px 0 10px; font-size: 13px; line-height: 1.65; font-weight: 400; color: var(--muted); }
 .codeCells { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .codeCell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 12px 0 9px; border-radius: 12px; border: 1px solid rgba(227, 201, 143, 0.26); background: radial-gradient(circle at 28% 20%, var(--el-lift), transparent 62%), linear-gradient(165deg, var(--el) 0%, var(--el-deep) 100%); }
-.codeCell b { font-size: 24px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.codeCell b { font-size: 26px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
 .codeCell span { margin-top: 5px; font-size: 11px; opacity: 0.85; letter-spacing: 0.12em; }
 .codeDuo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .codeDuo .codeLayer { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 10px; }
 .codeDuo .codeName { font-size: 13px; letter-spacing: 0.06em; }
-.codeDuo .codeGuide { margin-bottom: 6px; font-size: 12px; }
+.codeDuo .codeGuide { margin-bottom: 6px; font-size: 12.5px; line-height: 1.6; }
 .codeLife { border-color: rgba(227, 201, 143, 0.6); }
-.codeBig { margin-top: auto; font-size: 44px; line-height: 1.05; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; background: linear-gradient(180deg, #e9dcb4, #c4a061); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.codeBig { margin-top: auto; font-size: 46px; line-height: 1.05; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; background: linear-gradient(180deg, #e9dcb4, #c4a061); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .codeLucky { background: radial-gradient(circle at 20% 10%, var(--el-lift), transparent 65%), linear-gradient(165deg, var(--el) 0%, var(--el-deep) 100%); border-color: rgba(227, 201, 143, 0.5); }
 .codeLucky .codeName { color: inherit; }
 .codeLucky .codeGuide { color: inherit; opacity: 0.9; }
@@ -213,5 +284,5 @@ a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
 .codeCalcBox summary::-webkit-details-marker { display: none; }
 .codeCalcBox summary::after { content: '▾'; color: var(--faint); }
 .codeCalcBox[open] summary::after { content: '▴'; }
-.codeCalc { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.codeCalc { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .codeStatus { margin: 0 0 10px; font-size: 12px; color: var(--faint); }
