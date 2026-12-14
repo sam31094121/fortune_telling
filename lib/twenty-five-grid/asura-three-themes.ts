@@ -8,7 +8,7 @@
  * 先過既有獨立驗算閘門 recomputeTwentyFiveGridVerified；不是 PASS＝BLOCKED，不出任何解讀。
  * 不新增公式、不改 engine.ts／verifier.ts；不作吉凶判定。
  *
- * 主題對應（待威諺核准，status=PENDING_APPROVAL）：沿用既有平台自訂生命敘事模型 FIVE_ELEMENT_LIFE_CYCLE
+ * 主題對應（暫定，待威諺細修；威諺 2026-12-14 11:56 暫定接受；status=PROVISIONAL_PENDING_REFINEMENT）：沿用既有平台自訂生命敘事模型 FIVE_ELEMENT_LIFE_CYCLE
  *   你自己 ← 木格（起點：出生、萌芽、生命起點）；戰功 ← 火格（成長：成長、發展、行動力量）；錢袋 ← 土格（成熟：累積、穩定根基）。
  * 出處標籤鐵律：只有原文可在專案內逐字核對時才寫「出自《…》」並附原文；否則一律「來源待核」。絕不編造出處。
  *   目前《春秋繁露》〈五行相生〉在專案登記為「原文逐字待補」，所以本模組一律標「來源待核」。
@@ -20,8 +20,8 @@ import { ASURA_TWELVE_REALM_WISDOM, ASURA_TWELVE_REALM_WISDOM_ORIGIN } from '../
 import type { AsuraCoreId } from '../asura/twelve-core-four-realms';
 
 export type AsuraThemeId = 'self' | 'merit' | 'purse';
-export const ASURA_THEME_MAPPING_STATUS = 'PENDING_APPROVAL' as const;
-export const ASURA_THEME_MAPPING_LABEL = '主題對應待威諺核准' as const;
+export const ASURA_THEME_MAPPING_STATUS = 'PROVISIONAL_PENDING_REFINEMENT' as const;
+export const ASURA_THEME_MAPPING_LABEL = '主題對應暫定，待威諺細修' as const;
 export const SOURCE_PENDING_LABEL = '來源待核' as const;
 
 /** 規格名（只在文件／程式內部，畫面不顯示）→ 白話主題。 */

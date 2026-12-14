@@ -65,7 +65,7 @@ const r = buildAsuraThreeThemes(g);
 ok(r.status === 'OK', '三主題 OK');
 if (r.status === 'OK') {
   eq(r.themes.map((t) => t.title), ['你自己', '戰功', '錢袋'], '白話主題');
-  eq(r.mappingStatus, 'PENDING_APPROVAL', '主題對應待核准');
+  eq(r.mappingStatus, 'PROVISIONAL_PENDING_REFINEMENT', '主題對應暫定，待威諺細修');
   for (const t of r.themes) {
     const col = g.elements[0].indexOf(t.element);
     eq(t.number, String(g.firstRow[col]).padStart(2, '0'), '數字直接讀引擎：' + t.title);
@@ -98,4 +98,23 @@ ok(y1.inter.includes('14'), '1974-09-02 中間數含 14');
 eq([y2.common, y2.lp], [57, 6], '2020-09-02：57／6');
 
 // 9. 引擎檔未被改動（git 工作區乾淨）
+// 10. 技能文件一致性（2026-12-14）：路徑存在、暫定狀態文字、22～25 兩邊說法並列、C1～C7 仍在
+const mdPath = 'docs/技能戰鬥檔案/阿修羅十二核心/AsuraTwelveCoreFourRealms.md';
+const mdDir = 'docs/技能戰鬥檔案/阿修羅十二核心';
+const mdDoc = fs.readFileSync(mdPath, 'utf8');
+for (const m of mdDoc.matchAll(/`([^`\s]+\/[^.`\s]*\.[a-z0-9]+)`/g)) {
+  const ref = m[1];
+  ok(fs.existsSync(ref) || fs.existsSync(mdDir + '/' + ref), '文件引用路徑存在：' + ref);
+}
+ok(mdDoc.includes('暫定，待威諺細修'), '三主題對應標暫定');
+ok(!mdDoc.includes('PENDING_APPROVAL（待威諺核准）'), '舊的待核准字樣已更新');
+ok(mdDoc.includes('使用者 12/14 指為二十五宮格技能檔'), '22～25：使用者說法保留');
+ok(mdDoc.includes('暫定維持未定'), '22～25：威諺說法保留，暫定未定');
+ok(mdDoc.includes('歷史查核紀錄（2026-12-13，保留不刪）'), '22～25：歷史查核保留');
+ok(fs.existsSync('docs/技能戰鬥檔案/二十五宮格/TwentyFiveGridSkill.md'), '二十五宮格技能檔存在');
+for (const c of ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7']) ok(mdDoc.includes('| ' + c + ' |'), '衝突保留 ' + c);
+ok(mdDoc.includes('來源待核'), '春秋繁露維持來源待核');
+ok(!/VERIFIED/.test(mdDoc), '文件不標 VERIFIED');
+eq(r.status === 'OK' ? r.mappingLabel : '', '主題對應暫定，待威諺細修', '畫面上的對應狀態標記');
+
 console.log('asura-twelve-realm-wisdom: ' + checks + ' checks passed');
