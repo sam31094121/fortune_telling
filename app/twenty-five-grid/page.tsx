@@ -36,6 +36,11 @@ import { buildLifeEvidence } from '@/lib/twenty-five-grid/life-evidence';
 import LifeCodesSection from './LifeCodesSection';
 import LinePatternBar from './LinePatternBar';
 import Zone from './Zone';
+import SumScale from './SumScale';
+import CalcFlow from './CalcFlow';
+import OriginRow from './OriginRow';
+import CodeText from './CodeText';
+import { CODE_FOCUS_CELLS, CODE_FOCUS_LABEL, ZONE_PREVIEWS, type CodeFocus } from './visual';
 import s from './grid25.module.css';
 
 function safe<T>(fn: () => T): T | null { try { return fn(); } catch { return null; } }
@@ -76,6 +81,9 @@ export default function TwentyFiveGridPage() {
   const [flId, setFlId] = useState('row-1');
   const [zones, setZones] = useState({ cycle: false, cross: false, bazi: false, teacher: false, asura: false });
   const [askTick, setAskTick] = useState(0);
+  const [codeFocus, setCodeFocus] = useState<CodeFocus | null>(null);
+  const boardRef = useRef<HTMLDivElement | null>(null);
+  const scaleRef = useRef<HTMLDivElement | null>(null);
   const resultRef = useRef<HTMLElement | null>(null);
   const pendingDate = useRef<number | undefined>(undefined);
   const automatic = useRef(false);
@@ -147,6 +155,11 @@ export default function TwentyFiveGridPage() {
     return () => cancelAnimationFrame(id);
   }, [askTick]);
   useEffect(() => {
+    if (!codeFocus) return;
+    const id = requestAnimationFrame(() => (codeFocus === 'life' ? scaleRef.current : boardRef.current)?.scrollIntoView({ block: 'center' }));
+    return () => cancelAnimationFrame(id);
+  }, [codeFocus]);
+  useEffect(() => {
     if (runId === 0) return;
     const id = requestAnimationFrame(() => {
       const field = dateField.current;
@@ -164,7 +177,7 @@ export default function TwentyFiveGridPage() {
     const submittedPreview = !preview && next.state === 'ok' && ok?.result.birthDate === next.result.birthDate;
     if (!submittedPreview) {
       guide.clear(); setResponse(null);
-      setPicked(null); setPickedLine(null); setSaved(false); setAsuraCtx({ kind: 'overview' }); setFlId('row-1');
+      setPicked(null); setPickedLine(null); setSaved(false); setAsuraCtx({ kind: 'overview' }); setFlId('row-1'); setCodeFocus(null);
       setView(next); setRunId((n) => n + 1);
       if (next.state === 'ok') guide.beginEntry();
     }
@@ -221,10 +234,12 @@ export default function TwentyFiveGridPage() {
   const pickedCell = picked !== null && stats ? stats.cells[picked - 1] : null;
   const pickedValue = pickedCell ? pickedCell.value : null;
   const linePositions = pickedLine && stats ? stats.lines.find((l) => l.id === pickedLine)?.positions ?? [] : [];
-  const oldPick = pickedValue !== null || linePositions.length > 0;
+  const codeCells: readonly number[] = codeFocus ? CODE_FOCUS_CELLS[codeFocus] : [];
+  const oldPick = pickedValue !== null || linePositions.length > 0 || codeCells.length > 0;
+  const toggleCodeFocus = (k: CodeFocus) => setCodeFocus((v) => (v === k ? null : k));
   const pickFullLine = (id: string) => {
     guide.clear();
-    setFlId(id);
+    setFlId(id); setCodeFocus(null);
     if (picked !== null || pickedLine !== null) setAsuraCtx({ kind: 'overview' });
     setPicked(null); setPickedLine(null);
   };
@@ -232,7 +247,7 @@ export default function TwentyFiveGridPage() {
     if (!stats) return;
     guide.clear();
     const next = picked === index ? null : index;
-    setPicked(next); setPickedLine(null);
+    setPicked(next); setPickedLine(null); setCodeFocus(null);
     setAsuraCtx(next ? { kind: 'cell', index: next } : { kind: 'overview' });
   };
 
@@ -255,6 +270,7 @@ export default function TwentyFiveGridPage() {
         <p className={s.kicker}>天地人和・數理宮格</p>
         <h1 className={s.title}>天地人二十五宮格</h1>
         <p className={s.sub}>五行生命循環・二十五宮格・探索人生脈絡</p>
+        <span className={s.lux} aria-hidden="true"><i /></span>
 
         <section className={s.card}>
           <label className={s.label} htmlFor="grid25-date">填入西元生日，看看你的生命密碼</label>
@@ -324,7 +340,9 @@ export default function TwentyFiveGridPage() {
           <div key={runId} className={s.entryResult}>
             <section ref={resultRef} className={s.card + ' ' + s.resultCard} data-testid="grid25-result">
               {guide.controls(evidence)}
-              <div className={s.board} data-guided={guide.step || guide.filling ? 'true' : undefined}>
+              <div ref={scaleRef} className={s.scaleWrap}><SumScale value={result.commonSum} lit={codeFocus === 'life'} /></div>
+              <div className={s.board + (codeCells.length > 0 ? ' ' + s.boardLit : '')} ref={boardRef} data-guided={guide.step || guide.filling ? 'true' : undefined}>
+                <OriginRow lit={codeFocus === 'birth'} />
                 <div className={s.tiltStage} ref={tiltRef}>
                   <div className={s.grid} role="grid" aria-label="二十五宮格" data-paused={guide.paused || undefined}>
                     {stats.cells.map((cell) => {
@@ -334,12 +352,13 @@ export default function TwentyFiveGridPage() {
                       const waiting = entry && cell.sourceIndex > entry.sourceIndex;
                       const flOrder = entry ? 0 : guide.step ? guide.step.positions.indexOf(cell.index) + 1 : !oldPick && fl ? fl.cells.findIndex(([fr, fc]) => fr * 5 + fc + 1 === cell.index) + 1 : 0;
                       const flHit = flOrder > 0;
-                      const dim = entry ? false : guide.step ? !flHit : (pickedValue !== null && !same) || (linePositions.length > 0 && !onLine) || (!oldPick && fl !== null && !flHit);
+                      const codeHit = codeCells.includes(cell.index);
+                      const dim = entry ? false : guide.step ? !flHit : (pickedValue !== null && !same) || (linePositions.length > 0 && !onLine) || (!oldPick && fl !== null && !flHit) || (codeCells.length > 0 && !codeHit);
                       return (
                         <button type="button" key={cell.index} data-testid={'grid25-cell-' + cell.index} aria-pressed={guide.step ? flHit : same || onLine}
                           data-landed={entry && !waiting ? 'date' : undefined}
                           data-entry={waiting ? 'waiting' : entry?.positions.includes(cell.index) ? 'current' : undefined}
-                          className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same || onLine ? ' ' + s.same : '') + (dim ? ' ' + s.dim : '') + (flHit ? ' ' + s.flOn : '')} style={toneVars(cell.element)} onClick={() => pickCell(cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + (waiting ? '待入格' : cell.display + ' ' + cell.element)}>
+                          className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same || onLine ? ' ' + s.same : '') + (dim ? ' ' + s.dim : '') + (flHit ? ' ' + s.flOn : '') + (codeHit ? ' ' + s.codeLit : '')} style={toneVars(cell.element)} onClick={() => pickCell(cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + (waiting ? '待入格' : cell.display + ' ' + cell.element)}>
                           {cell.index === 13 && <span className={s.coreRing} aria-hidden="true" />}
                           {flHit && <span className={s.ord} aria-hidden="true">{flOrder}</span>}
                           <span className={s.num} data-landing={cell.index} onAnimationStart={event => {
@@ -378,6 +397,7 @@ export default function TwentyFiveGridPage() {
               <h2 className={s.h2}>【我的二十五宮格】</h2>
               <div className={s.sumBadge}><span>共同總和</span><b data-testid="grid25-sum">{result.commonSum}</b><em>12 線實算全等 ✓</em></div>
               {options}
+              {codeFocus && <p className={s.codeFocusBar} data-testid="grid25-code-focus"><span>正在亮：{CODE_FOCUS_LABEL[codeFocus]}</span><button type="button" onClick={() => setCodeFocus(null)}>取消亮格</button></p>}
               {lines20 && fl && <LinePatternBar lines={lines20} selected={fl} onSelect={pickFullLine} commonSum={result.commonSum} allComplete={Boolean(lineSummary && lineSummary.allComplete)} />}
               <p className={s.hint}>{pickedCell ? '第 ' + pickedCell.index + ' 格 ' + pickedCell.display + '：同數共 ' + stats.frequency.find((f) => f.value === pickedValue)?.count + ' 格（再點一次收起）' : '點任一格看詳情；按住右下角把手拖曳可傾斜宮格'}</p>
 
@@ -404,6 +424,7 @@ export default function TwentyFiveGridPage() {
                   })()}
                 </div>
               </div>
+              <CalcFlow result={result} />
               <details className={s.mini}>
                 <summary>算式與版本</summary>
               <p className={s.formula}>{[result.parts.a, result.parts.b, result.parts.c, result.parts.d].map(pad2).join(' + ')} = {result.partsSum} → 各位數相加 {pad2(result.fifth)}</p>
@@ -411,12 +432,12 @@ export default function TwentyFiveGridPage() {
               </details>
             </section>
 
-            <LifeCodesSection result={result} evidence={evidence} topic={guide.topic} onStart={(kind, button, guided) => {
-              setPicked(null); setPickedLine(null); setAsuraCtx({ kind: 'overview' });
+            <LifeCodesSection result={result} evidence={evidence} topic={guide.topic} focus={codeFocus} onFocus={toggleCodeFocus} onStart={(kind, button, guided) => {
+              setPicked(null); setPickedLine(null); setAsuraCtx({ kind: 'overview' }); setCodeFocus(null);
               guide.start(kind, button, guided);
             }} />
 
-            <Zone title="【五行生命密碼・輪迴因果】" open={zones.cycle} onToggle={() => toggleZone('cycle')} testId="grid25-zone-cycle">
+            <Zone title="【五行生命密碼・輪迴因果】" open={zones.cycle} onToggle={() => toggleZone('cycle')} preview={ZONE_PREVIEWS.cycle} testId="grid25-zone-cycle">
               <svg viewBox="0 0 200 200" className={s.ring} aria-hidden="true">
                 <circle cx="100" cy="100" r="70" className={s.ringLine} />
                 {FIVE_ELEMENT_LIFE_CYCLE.map((x, i) => { const a = (-90 + i * 72) * Math.PI / 180; return (
@@ -428,7 +449,7 @@ export default function TwentyFiveGridPage() {
               <p className={s.tag}>相生次序出處：{GENERATION_ORDER_SOURCE.title}（{GENERATION_ORDER_SOURCE.status}）</p>
             </Zone>
 
-            <Zone title="【數字交叉解析】" open={zones.cross} onToggle={() => toggleZone('cross')} testId="grid25-zone-cross">
+            <Zone title="【數字交叉解析】" open={zones.cross} onToggle={() => toggleZone('cross')} preview={ZONE_PREVIEWS.cross} testId="grid25-zone-cross">
               <button type="button" className={s.toggle} aria-expanded={openLines} onClick={() => setOpenLines((v) => !v)}>{openLines ? '收起 12 條線' : '展開 12 條線加總'}</button>
               <div className={s.fold + (openLines ? ' ' + s.foldOpen : '')} aria-hidden={!openLines}>
                 <ul className={s.lines + ' ' + s.foldInner}>{stats.lines.map((l) => (
@@ -441,7 +462,7 @@ export default function TwentyFiveGridPage() {
               <p className={s.tag}>{stats.note}</p>
             </Zone>
 
-            <Zone title={'【' + BAZI_EXTENSION_TITLE + '】'} open={zones.bazi} onToggle={() => toggleZone('bazi')} className={s.baziCard} testId="grid25-bazi">
+            <Zone title={'【' + BAZI_EXTENSION_TITLE + '】'} open={zones.bazi} onToggle={() => toggleZone('bazi')} preview={ZONE_PREVIEWS.bazi} className={s.baziCard} testId="grid25-bazi">
               {!('input' in readiness) ? (
                 <div data-testid="grid25-bazi-need">
                   <p className={s.meta}>這一層需要出生時辰（還需要性別、國曆生日）。本頁不猜時辰。</p>
@@ -459,17 +480,17 @@ export default function TwentyFiveGridPage() {
                   <p className={s.tag}>{bazi.note}　引擎 {bazi.engineVersion}{bazi.shenShaVersion ? '・神煞 ' + bazi.shenShaVersion : ''}</p>
                   <ul className={s.pillars}>{bazi.pillars.map((p) => <li key={p.key}><small>{p.label}</small><b>{p.ganZhi}</b></li>)}</ul>
                   <p className={s.tag}>日主 {bazi.dayMaster.stem}（{bazi.dayMaster.element}）・四柱核對：{bazi.pillarCheck.passed ? '八字與紫微四柱一致' : bazi.pillarCheck.mismatches.join('；')}</p>
-                  <h3 className={s.h3}>大運<span>core.daYun</span></h3>
-                  {bazi.daYun === 'NOT_CALCULATED' ? <p className={s.meta}>NOT_CALCULATED</p> : (
+                  <h3 className={s.h3}>大運<span title="core.daYun">由八字模組排出</span></h3>
+                  {bazi.daYun === 'NOT_CALCULATED' ? <p className={s.meta}><CodeText code={bazi.daYun} /></p> : (
                     <ul className={s.luck}>{bazi.daYun.map((d) => <li key={d.index} className={d.current ? s.luckOn : ''}><b>{d.ganZhi}</b><small>{d.startAge}–{d.endAge} 歲・{d.startYear} 起{d.stemTenGod ? '・' + d.stemTenGod : ''}</small></li>)}</ul>
                   )}
-                  <h3 className={s.h3}>流年<span>flowYears（{bazi.currentFlowYear} 年以立春為界）</span></h3>
+                  <h3 className={s.h3}>流年<span title="flowYears">{bazi.currentFlowYear} 年以立春為界</span></h3>
                   <ul className={s.luck}>{bazi.flowYears.map((y) => <li key={y.year} className={y.current ? s.luckOn : ''}><b>{y.year} {y.ganZhi}</b><small>{y.stemTenGod}／{y.branchTenGod}</small></li>)}</ul>
                   <h3 className={s.h3}>格局<span>{bazi.pattern.label}</span></h3>
                   <p className={s.meta}>{bazi.pattern.displayText}</p>
-                  <p className={s.tag}>狀態 {bazi.pattern.status}・{bazi.pattern.reasonCode}・來源 {bazi.pattern.sourceStatus}・成格 {bazi.pattern.formationStatus}{bazi.pattern.primaryPattern ? '・主格 ' + bazi.pattern.primaryPattern : ''}</p>
+                  <p className={s.tag}>狀態 <CodeText code={bazi.pattern.status} />・<CodeText code={bazi.pattern.reasonCode} />・來源 <CodeText code={bazi.pattern.sourceStatus} />・成格 <CodeText code={bazi.pattern.formationStatus} />{bazi.pattern.primaryPattern ? '・主格 ' + bazi.pattern.primaryPattern : ''}</p>
                   <h3 className={s.h3}>八字核心神煞<span>全部列出，不篩選</span></h3>
-                  {bazi.coreShenShaStatus ? <p className={s.meta}>{bazi.coreShenShaStatus}</p> : (
+                  {bazi.coreShenShaStatus ? <p className={s.meta}><CodeText code={bazi.coreShenShaStatus} /></p> : (
                     <ul className={s.facts}>{bazi.coreShenSha.map((x) => <li key={x.id}>{x.name}<small>{x.rule}・{x.evidence}{x.source ? '・' + x.source : '・出處未附'}</small></li>)}</ul>
                   )}
                   {bazi.classicShenSha && (<>
@@ -487,8 +508,8 @@ export default function TwentyFiveGridPage() {
                     <button type="button" className={s.toggle} aria-expanded={openRules} onClick={() => setOpenRules((v) => !v)}>{openRules ? '收起規則狀態' : '展開規則狀態（含未完成與來源不足項）'}</button>
                     <div className={s.fold + (openRules ? ' ' + s.foldOpen : '')} aria-hidden={!openRules}>
                       <ul className={s.lines + ' ' + s.foldInner}>
-                        {bazi.classicShenSha.coverage.filter((c) => c.status !== 'MATCHED' && c.status !== 'NOT_MATCHED').map((c) => <li key={c.id}><span>{c.name}</span><code>{c.status}{c.reason ? '・' + c.reason : ''}</code></li>)}
-                        {bazi.classicShenSha.unavailable.map((u) => <li key={u.name}><span>{u.name}</span><code>{u.status}・{u.reason}</code></li>)}
+                        {bazi.classicShenSha.coverage.filter((c) => c.status !== 'MATCHED' && c.status !== 'NOT_MATCHED').map((c) => <li key={c.id}><span>{c.name}</span><code><CodeText code={c.status} />{c.reason ? '・' + c.reason : ''}</code></li>)}
+                        {bazi.classicShenSha.unavailable.map((u) => <li key={u.name}><span>{u.name}</span><code><CodeText code={u.status} />・{u.reason}</code></li>)}
                       </ul>
                     </div>
                   </>)}
@@ -497,7 +518,7 @@ export default function TwentyFiveGridPage() {
               )}
             </Zone>
 
-            <Zone title="【AI 老師專業解析】" open={zones.teacher} onToggle={() => toggleZone('teacher')} className={s.teacherCard} testId="grid25-zone-teacher">
+            <Zone title="【AI 老師專業解析】" open={zones.teacher} onToggle={() => toggleZone('teacher')} preview={ZONE_PREVIEWS.teacher} className={s.teacherCard} testId="grid25-zone-teacher">
               {teacher ? (<>
                 {teacher.categories.map((c) => (
                   <div key={c.id} className={s.cat} data-testid={'grid25-teacher-' + c.id}>
@@ -516,7 +537,7 @@ export default function TwentyFiveGridPage() {
               </>) : <p className={s.error}>驗證未通過，不產生解析。</p>}
             </Zone>
 
-            <Zone title="【阿修羅命魂解讀】" variant="asura" open={zones.asura} onToggle={() => toggleZone('asura')} innerRef={asuraRef} testId="grid25-asura">
+            <Zone title="【阿修羅命魂解讀】" variant="asura" open={zones.asura} onToggle={() => toggleZone('asura')} preview={ZONE_PREVIEWS.asura} innerRef={asuraRef} testId="grid25-asura">
               <div className={s.ctxTabs} role="group" aria-label="阿修羅正在看">
                 <button type="button" aria-pressed={asuraCtx.kind === 'overview'} onClick={() => { setAsuraCtx({ kind: 'overview' }); setPicked(null); setPickedLine(null); }}>總覽</button>
                 {asura && asura.context !== 'overview' && <span data-testid="grid25-asura-ctx">正在看：{asura.title}</span>}

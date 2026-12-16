@@ -1,0 +1,108 @@
+/** 二十五宮格 高端視覺重做（2026-12-17）守門：刻度尺 24～174、第一排來由、三格動線只讀 result、八字延伸代碼白話對照、收合預覽、三密碼連動亮格；lib 不得有任何差異。 */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { generateTwentyFiveGrid } from '../lib/twenty-five-grid/engine';
+import { CODE_FOCUS_CELLS, CODE_FOCUS_LABEL, FIRST_ROW_ORIGINS, GRID25_SUM_MAX, GRID25_SUM_MIN, GRID25_SUM_TICKS, ZONE_PREVIEWS, sumScalePercent } from '../app/twenty-five-grid/visual';
+import { BAZI_CODE_LABELS, UNKNOWN_CODE_LABEL, baziCodeLabel } from '../app/twenty-five-grid/codeLabels';
+
+let passed = 0;
+const test = (name: string, fn: () => void) => { fn(); passed += 1; console.log('  ✓ ' + name); };
+console.log('天地人二十五宮格 高端視覺重做');
+const read = (f: string) => readFileSync(f, 'utf8');
+const page = read('app/twenty-five-grid/page.tsx');
+const css = read('app/twenty-five-grid/grid25.module.css');
+
+test('刻度尺：常數 24～174、刻度含 24 與 174，兩端極值與引擎現算一致；比例換算貼齊兩端', () => {
+  assert.equal(GRID25_SUM_MIN, 24); assert.equal(GRID25_SUM_MAX, 174);
+  assert.deepEqual([...GRID25_SUM_TICKS], [24, 50, 100, 150, 174]);
+  assert.equal(generateTwentyFiveGrid('1900-01-01').commonSum, 24);
+  assert.equal(generateTwentyFiveGrid('1999-12-29').commonSum, 174);
+  assert.equal(sumScalePercent(24), 0); assert.equal(sumScalePercent(174), 100); assert.equal(sumScalePercent(99), 50);
+  assert.equal(sumScalePercent(10), 0); assert.equal(sumScalePercent(999), 100);
+  const comp = read('app/twenty-five-grid/SumScale.tsx');
+  assert.ok(comp.includes('data-testid="grid25-scale"') && comp.includes('GRID25_SUM_TICKS.map'));
+  assert.ok(page.includes('<SumScale value={result.commonSum}'), '刻度尺直接讀 result.commonSum');
+});
+
+test('刻度尺極值：1900–2027 逐日現算，最小 24、最大 174（不只抽樣）', () => {
+  let min = Infinity; let max = -Infinity;
+  for (let t = Date.UTC(1900, 0, 1); t <= Date.UTC(2027, 11, 31); t += 86400000) { const g = generateTwentyFiveGrid(new Date(t).toISOString().slice(0, 10)); min = Math.min(min, g.commonSum); max = Math.max(max, g.commonSum); }
+  assert.equal(min, GRID25_SUM_MIN); assert.equal(max, GRID25_SUM_MAX);
+});
+
+test('第一排五格有來由小字（西元前兩碼、後兩碼、月、日、位數和），標籤列在宮格之前、五欄對齊', () => {
+  assert.deepEqual([...FIRST_ROW_ORIGINS], ['西元前兩碼', '後兩碼', '月', '日', '位數和']);
+  const comp = read('app/twenty-five-grid/OriginRow.tsx');
+  assert.ok(comp.includes('FIRST_ROW_ORIGINS.map') && comp.includes("'grid25-origin-'"));
+  assert.ok(page.indexOf('<OriginRow') > 0 && page.indexOf('<OriginRow') < page.indexOf('role="grid"'));
+  assert.match(css, /\.originRow\s*\{[^}]*repeat\(5, minmax\(0, 1fr\)\)/);
+});
+
+test('三格動線：只用 result.parts／partsSum／fifth／commonSum，不自己加總；三步算式對 8 個日期都成立', () => {
+  const comp = read('app/twenty-five-grid/CalcFlow.tsx');
+  for (const k of ['result.parts.a', 'result.parts.b', 'result.parts.c', 'result.parts.d', 'result.partsSum', 'result.fifth', 'result.commonSum', 'grid25-flow-1', 'grid25-flow-2', 'grid25-flow-3']) assert.ok(comp.includes(k), k);
+  assert.ok(!/reduce\(|Number\(|parseInt|\+=|digitSum/.test(comp), '動線元件不做任何加總');
+  assert.ok(page.includes('<CalcFlow result={result} />') && page.indexOf('<CalcFlow') < page.indexOf('算式與版本'), '動線在原「算式與版本」之前，原 details 保留');
+  for (const d of ['1979-09-02', '1974-06-28', '1974-09-02', '2020-09-02', '2000-01-01', '1999-12-31', '1900-01-01', '2099-12-31']) {
+    const g = generateTwentyFiveGrid(d);
+    assert.equal(g.parts.a + g.parts.b + g.parts.c + g.parts.d, g.partsSum, d + ' ①');
+    assert.equal(String(g.partsSum).split('').reduce((s, x) => s + Number(x), 0), g.fifth, d + ' ②');
+    assert.equal(g.partsSum + g.fifth, g.commonSum, d + ' ③');
+  }
+  const g = generateTwentyFiveGrid('1979-09-02'); assert.deepEqual([g.partsSum, g.fifth, g.commonSum], [109, 10, 119]);
+});
+
+test('八字延伸代碼對照表：涵蓋 NOT_CALCULATED、core.daYun 等；查不到顯示「其他狀態」；頁面不再直接印代碼', () => {
+  for (const k of ['NOT_CALCULATED', 'core.daYun', 'flowYears', 'MATCHED', 'NOT_MATCHED', 'CALCULATED', 'PENDING_POOL', 'UNRESOLVED', 'NOT_CALCULATED_FOR_HOUR_ITEMS', 'INSUFFICIENT_DATA', 'RULE_COVERAGE_INCOMPLETE']) assert.ok(BAZI_CODE_LABELS[k], k);
+  assert.equal(baziCodeLabel('NOT_CALCULATED').text, '這一項尚未計算');
+  assert.equal(baziCodeLabel('core.daYun').text, '大運');
+  const u = baziCodeLabel('SOMETHING_NEW'); assert.equal(u.text, UNKNOWN_CODE_LABEL); assert.equal(u.code, 'SOMETHING_NEW'); assert.equal(u.known, false);
+  assert.equal(UNKNOWN_CODE_LABEL, '其他狀態');
+  for (const v of Object.values(BAZI_CODE_LABELS)) assert.ok(!/[A-Z_]{3,}/.test(v), '白話不得夾代碼：' + v);
+  assert.ok(!Object.values(BAZI_CODE_LABELS).some((v) => /已核准|核定/.test(v)), '不自行標核准');
+  const ct = read('app/twenty-five-grid/CodeText.tsx'); assert.ok(ct.includes('title={l.code}'), '原代碼保留在 title');
+  assert.ok(!page.includes('<span>core.daYun</span>') && !page.includes('>NOT_CALCULATED<') && !page.includes('flowYears（'));
+  for (const k of ['bazi.pattern.status', 'bazi.pattern.reasonCode', 'bazi.pattern.sourceStatus', 'bazi.pattern.formationStatus', 'bazi.coreShenShaStatus', 'c.status', 'u.status']) assert.ok(page.includes('<CodeText code={' + k + '} />'), k);
+});
+
+test('收合區塊：五區都有一行預覽（新增文字、短句、無阿修羅禁用詞），Zone 只新增 preview 不改既有結構', () => {
+  assert.deepEqual(Object.keys(ZONE_PREVIEWS), ['cycle', 'cross', 'bazi', 'teacher', 'asura']);
+  for (const [k, v] of Object.entries(ZONE_PREVIEWS)) {
+    assert.ok(v.length >= 8 && v.length <= 30, k + ' 一行：' + v);
+    assert.ok(page.includes('preview={ZONE_PREVIEWS.' + k + '}'), k);
+    for (const w of ['長生', '博士', '歲前', '將前', '十二神', '宮名', '星曜', '干支', '吉', '凶']) assert.ok(!v.includes(w), k + ' 含 ' + w);
+  }
+  const zone = read('app/twenty-five-grid/Zone.tsx');
+  assert.ok(zone.includes('inert={!open}') && zone.includes('aria-expanded={open}') && zone.includes('<span>{title}</span>'));
+});
+
+test('生命三密碼連動亮格：投胎＝第 1～5 格、幸運＝第 5 格、影響＝刻度尺；亮格效果在宮格與刻度尺，三密碼區塊本身不加動畫', () => {
+  assert.deepEqual([...CODE_FOCUS_CELLS.birth], [1, 2, 3, 4, 5]); assert.deepEqual([...CODE_FOCUS_CELLS.lucky], [5]); assert.deepEqual([...CODE_FOCUS_CELLS.life], []);
+  assert.ok(CODE_FOCUS_LABEL.birth.includes('投胎出生密碼') && CODE_FOCUS_LABEL.life.includes('影響生命密碼') && CODE_FOCUS_LABEL.lucky.includes('終身幸運密碼'));
+  assert.ok(page.includes("lit={codeFocus === 'life'}") && page.includes("s.codeLit") && page.includes("<OriginRow lit={codeFocus === 'birth'} />"));
+  const life = read('app/twenty-five-grid/LifeCodesSection.tsx');
+  for (const k of ['birth', 'life', 'lucky']) assert.ok(life.includes("link('" + k + "')"), k);
+  assert.ok(!/animation|transition/i.test(life));
+});
+
+const MARK = '高端視覺重做（2026-12-17）';
+test('CSS：新段落定義配色與四層字級變數；不含動畫、外陰影、純白、圖檔；減少動態時關閉過渡；透明度轉場維持 ≥0.6 秒', () => {
+  const at = css.indexOf(MARK); assert.ok(at > css.indexOf('生命三密碼：三層'));
+  const blk = css.slice(at);
+  for (const v of ['--g25-gold:', '--g25-ink:', '--fs-title: 30px', '--fs-section: 18px', '--fs-body: 15px', '--fs-note: 12.5px']) assert.ok(blk.includes(v), v);
+  assert.ok(!/animation|@keyframes|box-shadow|drop-shadow|blur|white|#fff\b|url\(/i.test(blk));
+  const rm = blk.slice(blk.lastIndexOf('@media (prefers-reduced-motion: reduce)'));
+  for (const k of ['.scale', '.originRow li', '.codeLit']) assert.ok(rm.includes(k), k);
+  for (const m of css.matchAll(/opacity\s+([\d.]+)s/g)) assert.ok(Number(m[1]) >= 0.6, m[0]);
+  for (const k of ['.codeLink', '.codeFocusBar button']) assert.match(blk, new RegExp('\\' + k.replace(' ', '\\s+') + '\\s*\\{[^}]*min-height:\\s*44px'), k + ' ≥44px');
+});
+
+test('範圍：lib/、globals.css、tsconfig.json、首頁 app/page.tsx、docs/ 對 origin/main 沒有任何差異', () => {
+  for (const p of ['lib/', 'app/globals.css', 'tsconfig.json', 'app/page.tsx', 'docs/', 'app/api/']) {
+    const out = execSync('git diff --stat origin/main -- ' + p, { encoding: 'utf8' }).trim();
+    assert.equal(out, '', p + ' 有差異：' + out);
+  }
+});
+
+console.log('\n' + passed + ' 項通過');
