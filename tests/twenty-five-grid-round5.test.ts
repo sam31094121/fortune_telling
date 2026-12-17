@@ -200,12 +200,20 @@ test('找貴人：兩入口同一問句，當次雙碼、10 專句、02 原句�
   for (const choice of a.steps.choices) assert.doesNotMatch(choice.request, /老師|密碼|137/);
   assert.equal(b.steps, null);
   assert.equal(c.steps, null);
-  assert.deepEqual(a.topics, ['工作', '人際', '生活', '還沒想好']);
+  assert.deepEqual(a.topics, ['事業', '感情', '財運', '工作', '人際', '生活', '還沒想好']);
   for (const data of [a, b, c]) {
     assert.equal(consultationMessages(data, null, null).teacher, data.question);
     assert.equal(consultationMessages(data, '還沒想好', null).teacher, data.question);
     assert.equal(consultationMessages(data, '未授權', 99).teacher, data.question);
-    for (const topic of data.topics.slice(0, 3)) {
+    for (const sheet of data.sheets) {
+      for (const item of [sheet.direct, ...sheet.choices]) {
+        assert.ok(item.teacher.includes(data.sum) && item.teacher.includes(data.code));
+        if (sheet.topic && sheet.topic !== '還沒想好') assert.ok(item.teacher.includes(sheet.topic));
+        assert.doesNotMatch(item.teacher, /\d{4}-|姓名|電話|https:/);
+        if (!data.title) assert.ok(!item.teacher.includes('貴人號碼'));
+      }
+    }
+    for (const topic of data.topics.slice(0, -1)) {
       const choices = data.steps?.choices ?? data.genericChoices;
       choices.forEach((item, i) => {
         const msg = consultationMessages(data, topic, i);

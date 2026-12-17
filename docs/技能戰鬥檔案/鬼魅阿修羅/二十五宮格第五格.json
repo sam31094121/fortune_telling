@@ -9,7 +9,8 @@
   "consultation": {
     "scope": "2026-12-17 業主選定提問，僅當次驗算總和與第五格。專用引導限 10，未登記號碼只用通用提問。",
     "heading": "誰能幫我？",
-    "topics": ["工作", "人際", "生活", "還沒想好"],
+    "neutralIntro": "老師，我的影響生命密碼是{sum}，第五格號碼是{code}。",
+    "topics": ["事業", "感情", "財運", "工作", "人際", "生活", "還沒想好"],
     "topicPrefix": "關於{topic}，",
     "teacherIntro": "老師，我的影響生命密碼是{sum}，貴人號碼是{code}。",
     "teacherRequest": "我需要有人{help}，可以從身邊哪些人開始找？",

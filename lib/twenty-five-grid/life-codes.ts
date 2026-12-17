@@ -13,14 +13,19 @@ export type GuideKind = 'birth' | 'life' | 'lucky';
 export interface GuideStep { positions: number[]; formula: string }
 
 /** Only the verified twelve lines, independent of the optional twenty-pattern selector. */
-export function buildCodeGuide(result: TwentyFiveGridResult): Record<GuideKind, GuideStep[]> | null {
+export function buildCodeGuide(result: TwentyFiveGridResult) {
   const codes = buildLifeCodes(result);
   if (!codes) return null;
-  const { lines } = computeTwentyFiveGridStatistics(result);
+  const { lines, cells } = computeTwentyFiveGridStatistics(result);
   const first = lines[0].positions;
   const [a,b,c,d] = codes.birthCode.map(cell => cell.display);
   const fifth = codes.luckyCode;
   return {
+    entry: cells.slice(0, 5).map(cell => ({
+      index: cell.index, sourceIndex: cell.sourceIndex,
+      positions: cells.filter(c => c.sourceIndex === cell.sourceIndex).map(c => c.index),
+      delay: 1160,
+    })),
     birth: [
       { positions: first.slice(0,1), formula: `年首　${a}${b} → ${a}` },
       { positions: first.slice(0,2), formula: `年尾　${a}${b} → ${a}｜${b}` },

@@ -6,6 +6,7 @@ import type { TwentyFiveGridResult } from '@/lib/twenty-five-grid/engine';
 import type { LifeEvidence } from '@/lib/twenty-five-grid/life-evidence';
 import s from './grid25.module.css';
 import AskTeacher from './AskTeacher';
+import { useLandingSound } from './useLandingSound';
 
 const names = { birth: '出生', life: '影響', lucky: '幸運' };
 const questions = {
@@ -14,23 +15,42 @@ const questions = {
   lucky: '3/3　誰能幫我走下一步？',
 };
 type Playback = { kind: GuideKind; index: number; playing: boolean; guided: boolean };
+type EntryPlayback = { index: number; paused: boolean };
 
 export function useCodeGuide(result: TwentyFiveGridResult | null) {
   const steps = useMemo(() => result && buildCodeGuide(result), [result]);
   const [play, setPlay] = useState<Playback | null>(null);
+  const [entry, setEntry] = useState<EntryPlayback | null>(null);
+  const sound = useLandingSound();
+  const entryStep = entry && steps ? steps.entry[entry.index] : null;
+  const filling = !!entryStep;
+  const beginEntry = () => {
+    setPlay(null);
+    setTopic(null);
+    setEntry({ index: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 5 : 0, paused: false });
+  };
+  useEffect(() => {
+    if (!entry || entry.paused || !entryStep) return;
+    const timer = window.setTimeout(() => {
+      setEntry(current => current === entry ? { ...entry, index: entry.index + 1 } : current);
+    }, entryStep.delay);
+    return () => window.clearTimeout(timer);
+  }, [entry, entryStep]);
   const [topic, setTopic] = useState<string | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const origin = useRef<HTMLButtonElement | null>(null);
   const sequence = play && steps ? steps[play.kind] : null;
   const step = sequence && play ? sequence[play.index] : null;
   const end = !!play && play.index + 1 === sequence?.length;
-  const clear = () => { setPlay(null); setTopic(null); };
+  const clear = () => { sound.stop(); setPlay(null); setTopic(null); setEntry(null); };
   const stop = () => {
     clear();
     origin.current?.focus();
   };
   const start = (kind: GuideKind, button?: HTMLButtonElement, guided = false) => {
     if (!steps) return;
+    sound.stop();
+    setEntry(null);
     if (button && guided) setTopic(null);
     if (button) origin.current = button;
     const manual = (guided && kind === 'life') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,6 +72,24 @@ export function useCodeGuide(result: TwentyFiveGridResult | null) {
     return () => window.removeEventListener('keydown', escape);
   }, [!!play]);
 
+  function entryControls(onReplay: () => void) {
+    if (entry && steps) {
+      const finish = () => { sound.stop(); setEntry({ index: steps.entry.length, paused: false }); };
+      return <div className={s.entryBar} data-testid="grid25-entry" onKeyDown={e => {
+        if (e.key === 'Escape') finish();
+      }}>
+        <button type="button" onClick={sound.toggle}>{sound.muted || !sound.ready ? '開啟音效' : '靜音'}</button>
+        {entryStep && <button type="button" onClick={() => { sound.stop(); setEntry({ ...entry, paused: !entry.paused }); }}>{entry.paused ? '繼續' : '暫停'}</button>}
+        {entryStep ? <button type="button" onClick={finish}>跳過</button>
+          : <button type="button" onClick={() => {
+            onReplay();
+            if (!sound.muted) sound.unlock();
+            setEntry({ index: 0, paused: false });
+          }}>重播入格</button>}
+      </div>;
+    }
+    return null;
+  }
   function controls(evidence: LifeEvidence) {
     if (!sequence || !play || !step) return null;
     const move = (index: number) => setPlay({ ...play, index, playing: false });
@@ -97,7 +135,7 @@ export function useCodeGuide(result: TwentyFiveGridResult | null) {
           <small>{fifth.reference}</small>
         </details>
       </section> : <p aria-live="polite" aria-atomic="true"><small>{play.index + 1}/{sequence.length}</small> {step.formula}</p>}
-      {kind === 'lucky' && evidence?.consultation && <AskTeacher data={evidence.consultation} topic={topic} />}
+      {kind === 'lucky' && evidence?.consultation && <AskTeacher data={evidence.consultation} topic={topic} key={topic} guided onDismiss={() => setTopic(null)} onReselect={() => { setTopic(null); change('life'); }} />}
       {kind === 'lucky' ? <details key="water"><summary>八字五行對照</summary>
         {evidence?.chart ? <>
           <p>{evidence.chart.lines.find(l => l.mode === '看')?.text}</p>
@@ -126,5 +164,5 @@ export function useCodeGuide(result: TwentyFiveGridResult | null) {
       </>}
     </div>;
   }
-  return { start, step, clear, controls, topic };
+  return { start, step, clear, controls, topic, beginEntry, filling, entryStep, entryControls, paused: !!entry?.paused, sound };
 }

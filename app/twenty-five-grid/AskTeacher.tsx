@@ -1,13 +1,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { consultationMessages, type LifeEvidence } from '@/lib/twenty-five-grid/life-evidence';
+import { type LifeEvidence } from '@/lib/twenty-five-grid/life-evidence';
 import s from './grid25.module.css';
 
 type Consultation = NonNullable<NonNullable<LifeEvidence>['consultation']>;
 type Step = 'start' | 'recall' | 'person' | 'hint' | 'teacher';
 
-export default function AskTeacher({ data, topic }: { data: Consultation; topic: string | null }) {
+export default function AskTeacher({ data, topic, guided, onReselect, onDismiss }: { guided?: boolean; onDismiss?: () => void; onReselect?: () => void; data: Consultation; topic: string | null }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const question = useRef<HTMLTextAreaElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -18,7 +18,12 @@ export default function AskTeacher({ data, topic }: { data: Consultation; topic:
   const step = path[path.length - 1];
   const choices = data.steps?.choices ?? data.genericChoices;
   const selected = choice === null ? null : choices[choice];
-  const messages = consultationMessages(data, topic, choice);
+  const sheet = data.sheets.find(item => item.topic === topic) ?? data.sheets[0];
+  const messages = choice === null ? sheet.direct : sheet.choices[choice];
+  const numbers = <section className={s.askNumbers}>
+    <span>影響生命密碼<b>{data.numberLabel}</b>十二線共同總和</span>
+    <span>{data.title ? '貴人號碼' : '第五格號碼'}<b>{data.code}</b>第一排第五格</span>
+  </section>;
   const text = step === 'person' ? messages.person : step === 'teacher' ? messages.teacher : null;
   function navigate(next: Step[]) {
     revision.current++;
@@ -49,12 +54,16 @@ export default function AskTeacher({ data, topic }: { data: Consultation; topic:
       navigate(['start']);
       dialog.current?.showModal();
     }}>怎麼找貴人？</button>
-    <dialog className={s.askDialog} aria-label="幫我找貴人" ref={dialog} onKeyDown={e => e.stopPropagation()}>
-      <header><strong>幫我找貴人</strong><button type="button" onClick={() => dialog.current?.close()}>關閉</button></header>
-      <div className={s.askNumbers}>
-        <span>改變人生，從這個號碼開始。 <b>{data.numberLabel}</b></span>
-        <span>第五格 <b>{data.code}</b></span>
-      </div>
+    {guided && <>
+      {numbers}
+      <button className={s.consult} type="button" aria-haspopup="dialog" onClick={() => {
+        navigate(['teacher']);
+        dialog.current?.showModal();
+      }}>請老師為我解讀</button>
+    </>}
+    <dialog onClose={() => { navigate(['start']); onDismiss?.(); }} className={s.askDialog} aria-label={step === 'teacher' ? '諮詢單預覽' : '幫我找貴人'} ref={dialog} onKeyDown={e => e.stopPropagation()}>
+      <header><strong>{step === 'teacher' ? '諮詢單預覽' : '幫我找貴人'}</strong><button type="button" onClick={() => dialog.current?.close()}>關閉</button></header>
+      {numbers}
       <div className={s.askStep} tabIndex={-1} ref={panel} aria-live="polite">
         <strong>{[data.title, topic, selected?.label].filter(Boolean).join(' · ')}</strong>
         {step === 'start' && <>
@@ -83,13 +92,16 @@ export default function AskTeacher({ data, topic }: { data: Consultation; topic:
           </div>
           <small role="status">{notice}</small>
         </>}
-        {step === 'teacher' && <small>尚無已核實的老師電話。開啟 LINE 不會自動傳送問句。</small>}
+        {step === 'teacher' && <small>開啟 LINE 不會自動傳送問句。</small>}
         {step === 'hint' && data.steps && data.guide && <details><summary>找人提示</summary>{data.guide}</details>}
       </div>
       <div className={s.askNav}>
-        {step !== 'start' && <button type="button" onClick={() => navigate(path.slice(0, -1))}>上一步</button>}
-        {step !== 'start' && <button type="button" onClick={() => navigate(['start'])}>重選</button>}
-        {step !== 'teacher' && <button type="button" onClick={() => go('teacher')}>問老師</button>}
+        {path.length > 1 && <button type="button" onClick={() => navigate(path.slice(0, -1))}>上一步</button>}
+        {step === 'teacher' && onReselect ? <button type="button" onClick={() => {
+          dialog.current?.close();
+          onReselect();
+        }}>重選主題</button> : step !== 'start' && <button type="button" onClick={() => navigate(['start'])}>重選</button>}
+        {step !== 'teacher' && <button type="button" onClick={() => go('teacher')} className={s.consult}>請老師為我解讀</button>}
       </div>
     </dialog>
   </>;

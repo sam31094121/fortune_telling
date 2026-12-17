@@ -9,7 +9,9 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { TWENTY_FIVE_GRID_RANGE, pad2 } from '@/lib/twenty-five-grid/engine';
+import BirthCalendar from './BirthCalendar';
+import { draftFor, complete, draftParts, editPart, emptyDraft, resolveGridBirthday, type CalendarDraft, type GridBirthdaySource } from '@/lib/twenty-five-grid/birth-calendar';
+import { pad2 } from '@/lib/twenty-five-grid/engine';
 import { ELEMENT_TONES } from '@/lib/twenty-five-grid/palette';
 import { buildGridView, type GridView } from '@/lib/twenty-five-grid/view';
 import { FIVE_ELEMENT_LIFE_CYCLE, GENERATION_ORDER_SOURCE, LIFE_CYCLE_LABEL } from '@/lib/twenty-five-grid/life-cycle';
@@ -28,6 +30,7 @@ import type { CanonicalBirthProfile } from '@/lib/canonical-birth-profile';
 import TaijiVeil from '@/components/numerology/TaijiVeil';
 import { buildFullLines, summarizeFullLines } from '@/lib/twenty-five-grid/full-lines';
 import { useCodeGuide } from './CodeGuide';
+import DateFlight from './DateFlight';
 import { buildLifeEvidence } from '@/lib/twenty-five-grid/life-evidence';
 import LifeCodesSection from './LifeCodesSection';
 import LinePatternBar from './LinePatternBar';
@@ -47,6 +50,10 @@ const STAGE_BY_LABEL: Record<string, string> = { '聽、看、行': 'realm1', '�
 
 export default function TwentyFiveGridPage() {
   const [painted, setPainted] = useState(false);
+  const [draft, setDraft] = useState(emptyDraft);
+  const [lunar, setLunar] = useState(false);
+  const [calendarError, setCalendarError] = useState('');
+  const [source, setSource] = useState<GridBirthdaySource>(null);
   const [date, setDate] = useState('');
   const [view, setView] = useState<GridView | null>(null);
   const [runId, setRunId] = useState(0);
@@ -54,7 +61,8 @@ export default function TwentyFiveGridPage() {
   const [pickedLine, setPickedLine] = useState<string | null>(null);
   const [openLines, setOpenLines] = useState(false);
   const [openRules, setOpenRules] = useState(false);
-  const [prefilled, setPrefilled] = useState(false);
+  const [storedDate, setStoredDate] = useState('');
+  const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const [shareLocal, setShareLocal] = useState(false);
   const [saved, setSaved] = useState(false);
   const [replaceWarn, setReplaceWarn] = useState(false);
@@ -67,6 +75,10 @@ export default function TwentyFiveGridPage() {
   const [zones, setZones] = useState({ cycle: false, cross: false, bazi: false, teacher: false, asura: false });
   const [askTick, setAskTick] = useState(0);
   const resultRef = useRef<HTMLElement | null>(null);
+  const pendingDate = useRef<number | undefined>(undefined);
+  const automatic = useRef(false);
+  const dateField = useRef<HTMLDivElement>(null);
+  useEffect(() => () => window.clearTimeout(pendingDate.current), []);
   const asuraRef = useRef<HTMLElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
   const tilt = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0, sx: 0, sy: 0, reduced: false });
@@ -76,7 +88,7 @@ export default function TwentyFiveGridPage() {
     const p = readCanonicalBirthProfile() as unknown as CanonicalProfileLike | null;
     setProfile(p);
     const d = pickSharedBirthDate(p as never);
-    if (d) { setDate(d); setPrefilled(true); }
+    if (d) setStoredDate(d);
     tilt.current.reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
   useEffect(() => {
@@ -134,20 +146,57 @@ export default function TwentyFiveGridPage() {
   }, [askTick]);
   useEffect(() => {
     if (runId === 0) return;
-    const id = requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: 'start' }));
+    const id = requestAnimationFrame(() => {
+      const field = dateField.current;
+      if (field && resultRef.current && (!automatic.current || field.contains(document.activeElement) || lunar || document.activeElement === document.body)) {
+        field.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
     return () => cancelAnimationFrame(id);
-  }, [runId]);
+  }, [runId, lunar]);
 
-  const submit = () => {
-    guide.clear(); setResponse(null);
-    setPicked(null); setPickedLine(null); setSaved(false); setAsuraCtx({ kind: 'overview' }); setFlId('row-1');
-    const next = buildGridView(date);
-    setView(next); setRunId((n) => n + 1);
+  const showGrid = (value: string, preview: boolean) => {
+    window.clearTimeout(pendingDate.current);
+    const next = buildGridView(value);
+    automatic.current = preview;
+    const submittedPreview = !preview && next.state === 'ok' && ok?.result.birthDate === next.result.birthDate;
+    if (!submittedPreview) {
+      guide.clear(); setResponse(null);
+      setPicked(null); setPickedLine(null); setSaved(false); setAsuraCtx({ kind: 'overview' }); setFlId('row-1');
+      setView(next); setRunId((n) => n + 1);
+      if (next.state === 'ok') guide.beginEntry();
+    }
+    if (preview) return;
     if (next.state === 'ok' && shareLocal) {
-      const profileNext = safe(() => buildSharedBirthProfile(readCanonicalBirthProfile() as never, next.result.birthDate));
-      if (profileNext) { saveCanonicalBirthProfile(profileNext as unknown as CanonicalBirthProfile); setSaved(true); }
+      const profileNext = safe(() => ({
+        ...buildSharedBirthProfile(readCanonicalBirthProfile() as never, next.result.birthDate),
+        grid25Source: source?.solarDate === next.result.birthDate ? source : undefined,
+      }));
+      if (profileNext) { saveCanonicalBirthProfile(profileNext as unknown as CanonicalBirthProfile); setSaved(true); setStoredDate(next.result.birthDate); }
     }
     setProfile(readCanonicalBirthProfile() as unknown as CanonicalProfileLike | null);
+  };
+  const resetInput = () => {
+    window.clearTimeout(pendingDate.current);
+    guide.clear(); guide.sound.unlock(); setView(null); setDate(''); setSource(null);
+    setCalendarError(''); setResponse(null); setSaved(false);
+    setProfile(readCanonicalBirthProfile() as unknown as CanonicalProfileLike | null);
+  };
+  const changeBirthday = (next: CalendarDraft, picked = false, submit = false) => {
+    resetInput();
+    setDraft(next);
+    if (!submit && !complete(next)) return;
+    const resolved = resolveGridBirthday(lunar, next);
+    if (!resolved.date) {
+      setCalendarError(resolved.error || '請填完整出生年月日。');
+      return;
+    }
+    setDate(resolved.date);
+    setSource(resolved.source);
+    pendingDate.current = window.setTimeout(() => {
+
+      showGrid(resolved.date, true);
+    }, picked ? 500 : 850);
   };
 
   const stepTilt = useCallback(() => {
@@ -184,6 +233,17 @@ export default function TwentyFiveGridPage() {
     setAsuraCtx(next ? { kind: 'cell', index: next } : { kind: 'overview' });
   };
 
+  const options = <>
+          {storedDate && !lunar && !draft.year && !draft.month && !draft.day && <button className={s.chip} type="button" onClick={() => changeBirthday(draftFor(storedDate), true)}>帶入本機出生資料</button>}
+          <label className={s.share}>
+            <input type="checkbox" data-testid="grid25-share" checked={shareLocal} onChange={(e) => setShareLocal(e.target.checked)} />
+            <span>把這個生日存在這台裝置，八字、紫微、阿修羅等功能可直接帶入（只存在本機）</span>
+          </label>
+          {shareLocal && !saved && <p className={s.hint}>按「排盤」才會儲存，入格演示不會存檔。</p>}
+          {shareLocal && replaceWarn && <p className={s.warn}>這台裝置已存了另一個生日；存入後會取代它，時辰等欄位會清空。</p>}
+          {saved && <p className={s.chipLine}><span className={s.chip}>已存在本機</span></p>}
+          <p className={s.privacy}>生日只在這台裝置運算，不上傳。</p>
+  </>;
   return (
     <main className={s.page}>
       <TaijiVeil pending={!painted} />
@@ -194,19 +254,57 @@ export default function TwentyFiveGridPage() {
         <p className={s.sub}>五行生命循環・二十五宮格・探索人生脈絡</p>
 
         <section className={s.card}>
-          <label className={s.label} htmlFor="grid25-date">西元出生日期</label>
-          <div className={s.row}>
-            <input id="grid25-date" data-testid="grid25-date" className={s.input} type="date" autoComplete="off" min={TWENTY_FIVE_GRID_RANGE.min} max={TWENTY_FIVE_GRID_RANGE.max} value={date} onChange={(e) => { guide.clear(); setDate(e.target.value); setView(null); setPrefilled(false); }} />
-            <button type="button" data-testid="grid25-go" className={s.go} onClick={submit}>排盤</button>
-          </div>
-          {prefilled && <p className={s.chipLine} data-testid="grid25-prefilled"><span className={s.chip}>已帶入本機出生資料</span></p>}
-          <label className={s.share}>
-            <input type="checkbox" data-testid="grid25-share" checked={shareLocal} onChange={(e) => setShareLocal(e.target.checked)} />
-            <span>把這個生日存在這台裝置，八字、紫微、阿修羅等功能可直接帶入（只存在本機）</span>
-          </label>
-          {shareLocal && replaceWarn && <p className={s.warn}>這台裝置已存了另一個生日；存入後會取代它，時辰等欄位會清空。</p>}
-          {saved && <p className={s.chipLine}><span className={s.chip}>已存在本機</span></p>}
-          <p className={s.privacy}>生日只在這台裝置運算，不上傳。</p>
+          <label className={s.label} htmlFor="grid25-date">填入西元生日，看看你的生命密碼</label>
+          <BirthCalendar lunar={lunar} draft={draft} error={calendarError} change={changeBirthday}
+            stop={() => { window.clearTimeout(pendingDate.current); guide.clear(); }}
+            switchMode={mode => { resetInput(); setShareLocal(false); setLunar(mode); setDraft(emptyDraft); }}>
+            <div className={s.row} ref={dateField}>
+              <div className={s.fields} data-filling={!lunar && guide.filling && evidence ? 'yes' : undefined}>
+                {draftParts(draft).map((part,i) => <label key={i}>
+                  <input id={i === 0 ? 'grid25-date' : undefined} data-testid={['grid25-date','grid25-month','grid25-day'][i]}
+                    ref={el => { inputs.current[i] = el; }} disabled={!painted} className={s.input} inputMode="numeric" autoComplete="off" maxLength={i === 0 ? 4 : 2}
+                    aria-label={['西元出生年','出生月','出生日'][i]} value={part}
+                    onPointerDown={() => { if (guide.filling) guide.clear(); guide.sound.unlock(); }}
+                    onFocus={e => e.currentTarget.select()}
+                    onKeyDown={e => {
+                      if (e.key === 'Backspace' && !part && i) {
+                        e.preventDefault();
+                        inputs.current[i-1]?.focus();
+                        changeBirthday(editPart(draft, i-1, draftParts(draft)[i-1].slice(0,-1)));
+                      }
+                    }}
+                    onPaste={e => {
+                      const digits = e.clipboardData.getData('text').normalize('NFKC').replace(/[年月日\s/.-]/g,'');
+                      if (/^\d{8}$/.test(digits)) {
+                        e.preventDefault();
+                        changeBirthday({ year: digits.slice(0,4), month: digits.slice(4,6), day: digits.slice(6), leap: draft.leap });
+                        inputs.current[2]?.focus();
+                      } else if (digits.length > 2) e.preventDefault();
+                    }}
+                    onChange={e => {
+                      const value = e.target.value.normalize('NFKC');
+                      if (!/^\d*$/.test(value) || value.length > e.currentTarget.maxLength) return;
+                      changeBirthday(editPart(draft, i, value));
+                      if (value.length === e.currentTarget.maxLength) inputs.current[i+1]?.focus();
+                    }} />
+                  {['年','月','日'][i]}
+                </label>)}
+                {!lunar && guide.entryStep && evidence && <DateFlight codes={evidence.codes} index={guide.entryStep.index} paused={guide.paused} board={tiltRef} />}
+              </div>
+              <button type="button" data-testid="grid25-go" className={s.go} onClick={() => {
+                guide.sound.unlock();
+                if (!date) { changeBirthday(draft, false, true); return; }
+                showGrid(date, false);
+              }}>排盤</button>
+            </div>
+            {lunar && date && <div className={s.converted}>換算國曆
+              <div className={s.fields} data-filling={guide.filling && evidence ? 'yes' : undefined}>
+                <label><b>{date.slice(0,4)}</b>年</label><label><b>{date.slice(5,7)}</b>月</label><label><b>{date.slice(8)}</b>日</label>
+                {guide.entryStep && evidence && <DateFlight codes={evidence.codes} index={guide.entryStep.index} paused={guide.paused} board={tiltRef} />}
+              </div>
+            </div>}
+          </BirthCalendar>
+          {!result && options}
           {view && view.state === 'invalid' && <p className={s.error} role="alert" data-testid="grid25-invalid">{view.message}</p>}
         </section>
 
@@ -219,30 +317,35 @@ export default function TwentyFiveGridPage() {
         )}
 
         {result && stats && (
-          <div key={runId} className={s.enter}>
+          <div key={runId} className={s.entryResult}>
             <section ref={resultRef} className={s.card + ' ' + s.resultCard} data-testid="grid25-result">
-              <h2 className={s.h2}>【我的二十五宮格】</h2>
-              <div className={s.sumBadge}><span>共同總和</span><b data-testid="grid25-sum">{result.commonSum}</b><em>12 線實算全等 ✓</em></div>
               {guide.controls(evidence)}
-              <div className={s.board} data-guided={guide.step ? 'true' : undefined}>
+              <div className={s.board} data-guided={guide.step || guide.filling ? 'true' : undefined}>
                 <div className={s.tiltStage} ref={tiltRef}>
-                  <div className={s.grid} role="grid" aria-label="二十五宮格">
+                  <div className={s.grid} role="grid" aria-label="二十五宮格" data-paused={guide.paused || undefined}>
                     {stats.cells.map((cell) => {
                       const same = pickedValue !== null && cell.value === pickedValue;
                       const onLine = linePositions.includes(cell.index);
-                      const flOrder = guide.step ? guide.step.positions.indexOf(cell.index) + 1 : !oldPick && fl ? fl.cells.findIndex(([fr, fc]) => fr * 5 + fc + 1 === cell.index) + 1 : 0;
+                      const entry = guide.entryStep;
+                      const waiting = entry && cell.sourceIndex > entry.sourceIndex;
+                      const flOrder = entry ? 0 : guide.step ? guide.step.positions.indexOf(cell.index) + 1 : !oldPick && fl ? fl.cells.findIndex(([fr, fc]) => fr * 5 + fc + 1 === cell.index) + 1 : 0;
                       const flHit = flOrder > 0;
-                      const dim = guide.step ? !flHit : (pickedValue !== null && !same) || (linePositions.length > 0 && !onLine) || (!oldPick && fl !== null && !flHit);
+                      const dim = entry ? false : guide.step ? !flHit : (pickedValue !== null && !same) || (linePositions.length > 0 && !onLine) || (!oldPick && fl !== null && !flHit);
                       return (
-                        <button type="button" key={cell.index} data-testid={'grid25-cell-' + cell.index} aria-pressed={guide.step ? flHit : same || onLine} className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same || onLine ? ' ' + s.same : '') + (dim ? ' ' + s.dim : '') + (flHit ? ' ' + s.flOn : '')} style={toneVars(cell.element)} onClick={() => pickCell(cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + cell.display + ' ' + cell.element}>
+                        <button type="button" key={cell.index} data-testid={'grid25-cell-' + cell.index} aria-pressed={guide.step ? flHit : same || onLine}
+                          data-landed={entry && !waiting ? 'date' : undefined}
+                          data-entry={waiting ? 'waiting' : entry?.positions.includes(cell.index) ? 'current' : undefined}
+                          className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same || onLine ? ' ' + s.same : '') + (dim ? ' ' + s.dim : '') + (flHit ? ' ' + s.flOn : '')} style={toneVars(cell.element)} onClick={() => pickCell(cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + (waiting ? '待入格' : cell.display + ' ' + cell.element)}>
                           {cell.index === 13 && <span className={s.coreRing} aria-hidden="true" />}
                           {flHit && <span className={s.ord} aria-hidden="true">{flOrder}</span>}
-                          <span className={s.num}>{cell.display}</span><span className={s.el}>{cell.element}</span>
+                          <span className={s.num} data-landing={cell.index} onAnimationStart={event => {
+                            if (entry?.index === cell.index && !guide.paused && event.animationName.includes('grid25Impact')) guide.sound.hit();
+                          }}>{cell.display}</span><span className={s.el}>{cell.element}</span>
                         </button>
                       );
                     })}
                   </div>
-                  {fl && !oldPick && !guide.step && (
+                  {fl && !oldPick && !guide.step && !guide.filling && (
                     <svg key={fl.id} className={s.trace} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-testid="grid25-trace">
                       {fl.cells.slice(1).map(([r2, c2], i) => {
                         const [r1, c1] = fl.cells[i];
@@ -265,10 +368,12 @@ export default function TwentyFiveGridPage() {
                     else if (k === 'ArrowLeft') aimTilt(t.tx, t.ty - 4); else if (k === 'ArrowRight') aimTilt(t.tx, t.ty + 4);
                     else if (k === 'Escape' || k === 'Enter' || k === ' ') aimTilt(0, 0); else return;
                     e.preventDefault();
-                  }}>
-                  <span aria-hidden="true">⟲</span>
-                </button>
+                  }} />
               </div>
+              {guide.entryControls(() => dateField.current?.scrollIntoView({ block: 'start', behavior: 'instant' }))}
+              <h2 className={s.h2}>【我的二十五宮格】</h2>
+              <div className={s.sumBadge}><span>共同總和</span><b data-testid="grid25-sum">{result.commonSum}</b><em>12 線實算全等 ✓</em></div>
+              {options}
               {lines20 && fl && <LinePatternBar lines={lines20} selected={fl} onSelect={pickFullLine} commonSum={result.commonSum} allComplete={Boolean(lineSummary && lineSummary.allComplete)} />}
               <p className={s.hint}>{pickedCell ? '第 ' + pickedCell.index + ' 格 ' + pickedCell.display + '：同數共 ' + stats.frequency.find((f) => f.value === pickedValue)?.count + ' 格（再點一次收起）' : '點任一格看詳情；按住右下角把手拖曳可傾斜宮格'}</p>
 

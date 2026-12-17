@@ -36,7 +36,7 @@ export function buildLifeEvidence(result: TwentyFiveGridResult, profile: Profile
   const copy = fifthSkill.consultation;
   const special = fifthGuide?.code === copy.special.code;
   const template = special ? copy.special.question : fifthGuide ? copy.question : copy.general;
-  const consultation = bound ? {
+  const base = bound ? {
     heading: copy.heading, sum: codes.lifeCode.display, numberLabel: codes.lifeCode.numberLabel, code: codes.luckyCode.display,
     topics: copy.topics, genericChoices: copy.genericChoices,
     steps: special ? { prompt: copy.special.prompt, choices: copy.special.choices, hint: copy.special.hint } : null,
@@ -44,6 +44,17 @@ export function buildLifeEvidence(result: TwentyFiveGridResult, profile: Profile
     question: template.replace('{sum}', codes.lifeCode.display).replace('{code}', codes.luckyCode.display),
     contactUrl: copy.contactUrl,
   } : null;
+  const consultation = base && {
+    ...base,
+    sheets: [null, ...base.topics].map(topic => {
+      const sheet = (choice: number | null) => {
+        const message = consultationMessages(base, topic, choice);
+        const neutral = base.title ? '' : copy.neutralIntro.replace('{sum}', base.sum).replace('{code}', base.code);
+        return { ...message, teacher: neutral + message.teacher };
+      };
+      return { topic, direct: sheet(null), choices: (base.steps?.choices ?? base.genericChoices).map((_, i) => sheet(i)) };
+    }),
+  };
   const grid = { codes, pending, source, label: row.label, arithmetic: row.lines, fifthGuide, consultation };
   const empty = (status: string) => ({ ...grid, status, chart: null });
   if ('missing' in readiness) return empty('八字、紫微暫時無法取得。需要' + readiness.missing.join('、') + '。');
@@ -73,7 +84,7 @@ export function buildLifeEvidence(result: TwentyFiveGridResult, profile: Profile
 }
 export type LifeEvidence = ReturnType<typeof buildLifeEvidence>;
 
-type Consultation = NonNullable<NonNullable<LifeEvidence>['consultation']>;
+type Consultation = { title?: string; sum: string; code: string; question: string; steps: { choices: { label: string; request: string }[] } | null; genericChoices: { label: string; request: string }[] };
 
 /** Fixed conversation templates. Topic and help selection are local to this viewing. */
 export function consultationMessages(data: Consultation, topic: string | null, choice: number | null) {

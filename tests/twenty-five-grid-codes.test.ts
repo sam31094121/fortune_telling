@@ -4,8 +4,39 @@ import { readFileSync } from 'node:fs';
 import { generateTwentyFiveGrid, pad2, type TwentyFiveGridResult } from '../lib/twenty-five-grid/engine';
 import { buildCodeGuide, buildLifeCodes } from '../lib/twenty-five-grid/life-codes';
 
+import { calendarMonth, complete, draftFor, draftParts, editPart, emptyDraft, resolveGridBirthday } from '../lib/twenty-five-grid/birth-calendar';
+
 let passed = 0;
 const test = (name: string, fn: () => void) => { fn(); passed += 1; console.log('  ✓ ' + name); };
+test('生日四二二三欄不預填，編輯不移位，國農曆同盤、閏月、跨年與邊界', () => {
+  let d = editPart(emptyDraft, 0, '20');
+  assert.deepEqual(draftParts(d), ['20','','']);
+  assert.equal(complete({ ...d, month:'06', day:'28' }), false);
+  d = editPart(d, 0, '2012');
+  assert.deepEqual(draftParts(d), ['2012','','']);
+  assert.deepEqual(draftParts(editPart(d,0,'201')), ['201','','']);
+  d = editPart(d,1,'06');
+  assert.equal(complete(d), false);
+  d = editPart(d,2,'28');
+  assert.equal(complete(d), true);
+  const iso = resolveGridBirthday(false,d).date;
+  assert.equal(iso, '2012-06-28');
+  assert.deepEqual(generateTwentyFiveGrid(iso).firstRow.slice(0,4), [20,12,6,28]);
+  const resolve = (date: string, leap = false) => resolveGridBirthday(true, { ...draftFor(date), leap });
+  for (const [lunar, leap, solar] of [['1974-05-09',false,'1974-06-28'],['2023-02-01',true,'2023-03-22'],['2023-12-30',false,'2024-02-09']] as const) {
+    const value = resolve(lunar, leap);
+    assert.equal(value.date, solar);
+    assert.equal(value.source?.leap, leap);
+    assert.deepEqual(generateTwentyFiveGrid(value.date).matrix, generateTwentyFiveGrid(resolveGridBirthday(false,draftFor(solar)).date).matrix);
+  }
+  assert.equal(calendarMonth(false, draftFor('2024-02-01')).days.length,29);
+  assert.equal(resolveGridBirthday(false,draftFor('2023-02-29')).date,'');
+  assert.equal(resolve('2023-02-30',true).date,'');
+  assert.equal(resolve('2024-02-01',true).date,'');
+  assert.equal(resolve('1911-12-01').date,'');
+  assert.match(resolve('2099-12-25').error,/超出/);
+  assert.equal(resolveGridBirthday(false,draftFor('1900-01-01')).date,'1900-01-01');
+});
 test('出生世紀只依驗算過的國曆年，跨世紀與換人均不改原盤', () => {
   for (const [date, century, decade] of [
     ['1900-01-01', 19, 1900], ['1900-12-31', 19, 1900], ['1901-01-01', 20, 1900], ['1974-06-28', 20, 1970],
@@ -32,6 +63,18 @@ test('演示以格位定位，十二線依序與驗算相符；重數、閏日�
     const grid = generateTwentyFiveGrid(date);
     const guide = buildCodeGuide(grid);
     assert.ok(guide);
+    assert.equal(guide.entry.length, 5);
+    assert.deepEqual(guide.entry.map(cell => cell.sourceIndex), [0,1,2,3,4]);
+    const parts = buildLifeCodes(grid)!.birthCode.slice(0, 4).map(c => c.display);
+    assert.equal(parts.join(''), date.replace(/-/g, ''));
+    assert.deepEqual(parts, grid.firstRow.slice(0, 4).map(n => String(n).padStart(2,'0')));
+    assert.equal(new Set(guide.entry.flatMap(batch => batch.positions)).size, 25);
+    guide.entry.forEach((step, i) => {
+      assert.equal(step.index, i + 1);
+      assert.equal(step.positions.length, 5);
+      for (const pos of step.positions) assert.equal(grid.firstRow[step.sourceIndex], grid.matrix.flat()[pos - 1]);
+      assert.ok(step.delay > 0);
+    });
     assert.deepEqual(guide.birth.map(x => x.positions), [[1],[1,2],[1,2,3],[1,2,3,4],[1,2,3,4,5],[1,2,3,4,5]]);
     assert.deepEqual(guide.lucky[0].positions, [5]);
     assert.ok(guide.lucky[0].formula.endsWith(String(grid.fifth).padStart(2,'0') + ' 水'));
@@ -44,6 +87,21 @@ test('演示以格位定位，十二線依序與驗算相符；重數、閏日�
     });
     assert.equal(buildCodeGuide({ ...grid, verified: false }), null);
   }
+});
+test('入格使用四段文字座標、第五批從計算格出發，預覽不寫入，只在落點播放可靜音音效', () => {
+  const page = readFileSync('app/twenty-five-grid/page.tsx', 'utf8');
+  const flight = readFileSync('app/twenty-five-grid/DateFlight.tsx', 'utf8');
+  const player = readFileSync('app/twenty-five-grid/CodeGuide.tsx', 'utf8');
+  const css = readFileSync('app/twenty-five-grid/grid25.module.css', 'utf8');
+  assert.deepEqual(Array.from(flight.matchAll(/data-part="(\d)"/g), m => m[1]), ['1','2','3','4']);
+  assert.ok(flight.includes('source.getBoundingClientRect()') && flight.includes('target.getBoundingClientRect()'));
+  assert.ok(flight.includes('index > 4') && flight.includes('prefers-reduced-motion: reduce'));
+  assert.match(css, /prefers-reduced-motion: no-preference[\s\S]*grid25Ripple/);
+  assert.ok(page.includes('if (preview) return;') && page.indexOf('if (preview) return;') < page.indexOf('saveCanonicalBirthProfile(profileNext'));
+  const sound = readFileSync('app/twenty-five-grid/useLandingSound.ts', 'utf8');
+  assert.doesNotMatch(page + flight + player + sound, /speechSynthesis|createOscillator|new Audio\(/);
+  assert.ok(page.includes("event.animationName.includes('grid25Impact')") && page.includes('guide.sound.hit()'));
+  assert.ok(sound.includes('if (muted ||') && sound.includes('current.current?.stop()'));
 });
 console.log('天地人二十五宮格 生命三密碼');
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
