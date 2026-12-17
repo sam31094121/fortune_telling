@@ -1454,7 +1454,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     // 先算預演（純運算、幾毫秒），讓請求能帶著「我演的長這樣」的指紋交給後端裁判；動畫另在請求送出後才開演。
     const computePrediction = () => {
       if (!rigEnabled || prediction) return;
-      prediction = predictOrbBoard(board, magic, path, (init.seed + moves * 2654435761) >>> 0, cfg.diagonal, stage.minChain);
+      prediction = predictOrbBoard(board, magic, path, (init.seed + moves * 2654435761) >>> 0, cfg.diagonal, stage.minChain, cfg.id === 'hard45' && init.resumeInput?.longLinkVersion === 1);
     };
     const startPrediction = () => {
       if (!rigEnabled || predictedPlayback) return;

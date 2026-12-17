@@ -49,7 +49,7 @@ export function beginGuestOrb(raw:HardCampaign,seed:number,tweakInitial?:(initia
   }
   if(!validateCampaignTeam(p,p.teamIds))throw new Error('請選定主角，可另選最多四位夥伴。');
   const stats=Object.fromEntries(playableCards().map(c=>[c.id,campaignCardAttack(p,c.id)]));
-  const built=initialSharedOrb({...p,shared:{availableIds:p.teamIds,cards:[],stats,selectedEntries:[]}},seed,'hard45');
+  const built=initialSharedOrb({...p,shared:{availableIds:p.teamIds,cards:[],stats,selectedEntries:[]}},seed,'hard45',tweakInitial ? undefined : 1);
   const initial=tweakInitial?tweakInitial(built):built; // 只有開發環境捷徑會傳入
   p={...p,treasures:initial.treasures};
   const ticket:GuestOrbTicket={kind:'battle',id:randomUUID(),version:0,seed,input:initial,profile:clean(p)};

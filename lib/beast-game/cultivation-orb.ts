@@ -58,7 +58,7 @@ function mac(value:string){const key=secret();if(!key)throw new Error('寶珠簽
 export async function beginSharedOrb(owner:string,profile:unknown,operationId:string,seed:number,mode:Match3ModeId) {
   if(typeof operationId!=='string'||!operationId||operationId.length>100)throw new Error('戰局識別無效。');
   const p=await sharedOrbProfile(owner,profile);if(!validateCampaignTeam(p,p.teamIds))throw new Error('請選定完整隊伍。');
-  const initial=initialSharedOrb(p,seed,mode);
+  const initial=initialSharedOrb(p,seed,mode,mode === 'hard45' ? 1 : undefined);
   const id='orb:'+operationId;
   // 對戰中若元件重掛、重新整理或再開一場，會帶新的 operationId；此時改接續已保留的寶珠戰，避免把玩家丟進無按鈕的擋板。
   try {

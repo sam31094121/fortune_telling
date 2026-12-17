@@ -21,12 +21,12 @@ import { comebackBoard } from './comeback-board';
 import { saturatingAdd } from './orb-drop';
 export interface TurnUnit extends Match3Fighter { maxHp: number; energy: number; name: string; thumbnail: string }
 export interface TurnFoe extends Match3Foe { name: string; thumbnail: string }
-export interface TurnInput { /** 敗部復活（全滅復活）已用次數；只由伺服端寫入，保存在資料庫戰局或簽章憑據內。 */ revive?: import('./revive-state').ReviveState; /** #P 最終關雙魔王已復活過的魔王 id（伺服端寫入）。 */ bossRevive?: { version: 1; used: string[] }; singleCatchWidth?: number; comebackText?: string; comeback?: ComebackState; treasures?: TreasureBook; actionId?: string; treasureGuard?: number; action?: 'treasure' | 'energy' | 'link' | 'forfeit'; treasureVariant?: number; treasureElement?: import('../elements').BeastElement; /** 能量技／連結攻擊（card-attack.ts）：施放者、連線卡、沿用前端原 eventId。 */ attackerId?: string; linkIds?: string[]; eventId?: string; board: Board; magic: MagicGrid; path: Cell[]; team: TurnUnit[]; foes: TurnFoe[]; mode: Match3ModeId; wins: number; target: number; seed: number; move: number; chosen: LeadChoice; rule: SameElementRule; attackBoost: number }
+export interface TurnInput { longLinkVersion?: 1; /** 敗部復活（全滅復活）已用次數；只由伺服端寫入，保存在資料庫戰局或簽章憑據內。 */ revive?: import('./revive-state').ReviveState; /** #P 最終關雙魔王已復活過的魔王 id（伺服端寫入）。 */ bossRevive?: { version: 1; used: string[] }; singleCatchWidth?: number; comebackText?: string; comeback?: ComebackState; treasures?: TreasureBook; actionId?: string; treasureGuard?: number; action?: 'treasure' | 'energy' | 'link' | 'forfeit'; treasureVariant?: number; treasureElement?: import('../elements').BeastElement; /** 能量技／連結攻擊（card-attack.ts）：施放者、連線卡、沿用前端原 eventId。 */ attackerId?: string; linkIds?: string[]; eventId?: string; board: Board; magic: MagicGrid; path: Cell[]; team: TurnUnit[]; foes: TurnFoe[]; mode: Match3ModeId; wins: number; target: number; seed: number; move: number; chosen: LeadChoice; rule: SameElementRule; attackBoost: number }
 import { detectLineClear } from './line-clear';
 export function resolveOrbTurn(input: TurnInput) {
   const cfg = match3Mode(input.mode), hard = cfg.id !== 'medium', stage = progressionStage(input.wins), eventId = `${input.seed}:${input.move}`;
   // Validate the action before running any skills. An invalid drag cannot create healing.
-  const res = resolveDrag(input.board, input.path, seededRng(input.seed), input.magic, 50, cfg.diagonal, hard, hard ? stage.minChain : 3);
+  const res = resolveDrag(input.board, input.path, seededRng(input.seed), input.magic, 50, cfg.diagonal, hard, hard ? stage.minChain : 3, input.mode === 'hard45' && input.longLinkVersion === 1);
   const shield = res.valid && hard ? shieldPlan(input.board, input.magic, input.path) : null;
   const opening = res.valid ? finishComeback(input.team, input.foes, input.comeback, false) : {team: input.team, state: input.comeback, facts: [], message: ''};
   let team = opening.team, foes = input.foes, startDamage = 0;

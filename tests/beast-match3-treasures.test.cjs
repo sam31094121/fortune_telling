@@ -40,6 +40,34 @@ const normal={...input,board:b,magic:M.emptyMagic(b),path:[0,1,2].map(c=>({r:7,c
 const guarded=resolveOrbTurn(normal),plain=resolveOrbTurn({...normal,treasureGuard:1});assert(guarded.counter.hits.length);assert.equal(guarded.nextTreasureGuard,1);assert(guarded.counter.hits[0].actualDamage<=plain.counter.hits[0].actualDamage/2+1);
 assert.equal(resolveOrbTurn({...normal,foes:normal.foes.map(f=>({...f,attackEnergy:0}))}).nextTreasureGuard,.5);
 
+// A slot is positional; tier two is determined by same-element order.
+{
+ const {chargeEnemyAttack,counterPhase}=require('../lib/beast-game/match3/enemies.ts');
+ const moved=[team[1],team[0],...team.slice(2)];
+ const original={...input,treasures:book,foes:[input.foes[0]]};
+ assert.equal(T.resolveTreasureUse(original,'AIR').effect.energyAfter,75);
+ assert.equal(T.resolveTreasureUse({...original,team:moved},'SPACE').effect.energyAfter,75);
+ const secondSpace=pool.find(c=>c.element==='SPACE' && c.id!==team[0].id);
+ const tierTeam=[team[0],team[1],{...team[0],id:secondSpace.id},...team.slice(3)];
+ const tierBook={...book,variants:{'SPACE:1':2}};
+ const use=state=>T.resolveTreasureUse({...original,team:tierTeam,treasures:tierBook,...state},'SPACE',1);
+ const drain=use({});
+ assert.equal(drain.effect.hits.length,3);
+ assert.deepEqual([drain.effect.energyBefore,drain.effect.energyAfter],[75,50]);
+ assert.ok(drain.effect.description.includes('蓄力 75 → 50'));
+ assert.equal(use({mode:'hard45b'}).effect.energyAfter,75);
+ assert.equal(use({foes:[{...input.foes[0],attackEnergy:10}]}).effect.energyAfter,0);
+ assert.equal(use({foes:[{...input.foes[0],hp:1}]}).effect.energyAfter,75);
+ assert.throws(()=>use({treasures:drain.book}));
+ assert.equal(use({treasures:drain.book,foes:drain.foes,actionId:'second-use'}).effect.energyAfter,25);
+ assert.equal(original.foes[0].attackEnergy,75);
+ const counter=(foes,id)=>counterPhase(team,chargeEnemyAttack(foes,1,id),1,0,1,1,{turnId:id,energyGate:true});
+ assert.equal(counter(original.foes,'control').hits.length,1);
+ const delayed=counter(drain.foes,'first');
+ assert.equal(delayed.hits.length,0);
+ assert.equal(delayed.foes[0].attackEnergy,75);
+ assert.equal(counter(delayed.foes,'second').hits.length,1);
+}
 // All 25 roles: same-element slots never duplicate, strength grows, swaps preserve saved stock.
 for(const element of E.ELEMENTS){
  const same=pool.filter(c=>c.element===element).slice(0,5).map(c=>({...team[0],id:c.id,name:c.name,element}));
@@ -52,6 +80,16 @@ for(const element of E.ELEMENTS){
  }
  const slots=T.treasureCatalog(earned,same);assert.equal(new Set(slots.map(x=>x.role)).size,5);assert.equal(new Set(slots.map(x=>x.name)).size,5);assert(slots.every(x=>x.element===element&&x.count===1));
  let last=-1;for(let variant=0;variant<5;variant++){const result=T.resolveTreasureUse({...input,team:same,treasures:earned,actionId:'tier'+variant},element,variant);assert(result.effect.damage>last,'tier damage increases on same unshielded target');last=result.effect.damage;assert.equal(result.effect.variant,variant);assert.equal(T.treasureCount(result.book,element,variant),0);assert.equal(result.effect.ownerId,same[variant].id);}
+ const firstOther=team.find(x=>x.element!==element);
+ for(const lineup of [same,[firstOther,...same.slice(0,4)]]){
+   const req={...input,team:lineup,treasures:earned,actionId:'slot-tier-'+element};
+   const one=T.resolveTreasureUse(req,element,1);
+   assert.equal(one.effect.energyAfter,50);
+   assert.equal(one.foes[0].attackEnergy,50);
+   assert.equal(one.effect.damage,T.resolveTreasureUse({...req,mode:'hard45b'},element,1).effect.damage);
+   assert.equal(T.resolveTreasureUse({...req,mode:'hard45b'},element,1).effect.energyAfter,element==='AIR'?50:75);
+   assert.throws(()=>T.resolveTreasureUse({...req,treasures:one.book},element,1));
+ }
  const mixed=[...same.slice(0,2),...team.filter(x=>x.element!==element).slice(0,3)];const before=JSON.stringify(earned),two=T.treasureCatalog(earned,mixed);assert.deepEqual(two.filter(x=>x.element===element).map(x=>x.variant),[0,1]);assert.equal(JSON.stringify(earned),before);
  assert.throws(()=>T.resolveTreasureUse({...input,team:mixed,treasures:earned},element,2));
  assert.throws(()=>T.resolveTreasureUse({...input,team:same.map((x,i)=>i===1?{...x,hp:0}:x),treasures:earned},element,1));

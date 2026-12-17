@@ -136,7 +136,10 @@ export function resolveTreasureUse(input: TurnInput, element: BeastElement, vari
     return { ...unit, hp };
   }) : input.team;
   const energyBefore = foes[target].attackEnergy ?? 0;
-  const energyAfter = d.role === 'drain' && foes[target].hp > 0 ? Math.max(0, energyBefore - policy.WATER.energyDrain) : energyBefore;
+  // Same-colour five-shield tier, independent of the owner's position.
+  // One deduction per accepted use, including volleys and existing drains.
+  const drains = d.role === 'drain' || (input.mode === 'hard45' && variant === 1);
+  const energyAfter = drains && foes[target].hp > 0 ? Math.max(0, energyBefore - policy.WATER.energyDrain) : energyBefore;
   foes[target] = { ...foes[target], attackEnergy: energyAfter };
   const guardScale = d.role === 'guard' ? policy.EARTH.guardScale : input.treasureGuard ?? 1;
   const damage = hits.reduce((sum, hit) => sum + hit.damage, 0);

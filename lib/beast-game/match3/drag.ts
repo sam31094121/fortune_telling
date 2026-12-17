@@ -6,6 +6,7 @@
 import type { BeastElement } from '../elements';
 import { MAGIC_ORB_MIN_LENGTH, MAGIC_ORB_SPAWN_ENABLED, MATCH3_COLS, MATCH3_MIN_RUN, MATCH3_ORB_ELEMENTS, MATCH3_ROWS, SKILL5_LENGTH, normalPower } from './config';
 import { cloneBoard, generateBoard, inBounds, isAdjacent, randomOrb, type Board, type Cell, type Rng } from './board';
+import { guideRefill } from './long-links';
 import { findGroups, type MatchGroup } from './match';
 import type { CascadeStep } from './cascade';
 
@@ -284,7 +285,7 @@ function scoreGroup(g: MatchGroup, m: MagicGrid, chain: number, triggers: MagicT
 }
 
 /** Hard mode settles survivors before generating new beads; holes are explicit metadata. */
-function resolveHardDrag(board: Board, path: readonly Cell[], rng: Rng, magic0: MagicGrid, maxChains: number, diagonal: boolean, minimum: number): DragResult {
+function resolveHardDrag(board: Board, path: readonly Cell[], rng: Rng, magic0: MagicGrid, maxChains: number, diagonal: boolean, minimum: number, longLinks: boolean): DragResult {
   const effectiveLength = effectiveDragCount(path, magic0), n = path.length;
   const converting = isShieldConversionPath(board, path, magic0);
   const shieldFusion = !converting && isShieldFusionPath(path, magic0), element = board[path[0].r][path[0].c];
@@ -302,6 +303,9 @@ function resolveHardDrag(board: Board, path: readonly Cell[], rng: Rng, magic0: 
   if (skill5) firstGroups[0].skill5 = true;
   let b = cloneBoard(board), m = magic0.map(row => row.slice()), holes = new Set<number>();
   const decode = (values: ReadonlySet<number>): Cell[] => [...values].map(value => ({ r: Math.floor(value / 1000), c: value % 1000 }));
+  // A manual attack can guide at most three refill waves. Never refresh
+  // this budget from a cascade, shield fusion or the number of prior losses.
+  let guidedWaves = !shieldFusion && effectiveLength >= minimum ? (n >= 8 ? 3 : 2) : 0;
   const stage = (groups: DragGroup[], cleared: Set<number>, rewards: MagicSpawn[], chain: number, refill = false) => {
     cleared.forEach(value => { holes.add(value); m[Math.floor(value / 1000)][value % 1000] = 0; });
     rewards.forEach(reward => { holes.delete(key(reward)); m[reward.r][reward.c] = reward.power; });
@@ -320,6 +324,10 @@ function resolveHardDrag(board: Board, path: readonly Cell[], rng: Rng, magic0: 
         } else if (refill) { nb[r][c] = randomOrb(rng); falls.push({ r, c, fromRow: r - missing }); }
         else nextHoles.add(key({ r, c }));
       }
+    }
+    if (longLinks && refill && !boardShieldUpgrade) {
+      guideRefill(nb, nm, falls, canExtend, guidedWaves > 0 ? element : undefined);
+      if (guidedWaves > 0) guidedWaves--;
     }
     b = nb; m = nm; holes = nextHoles;
     steps.push({ chain, groups, boardAfter: cloneBoard(b), magicAfter: m.map(row => row.slice()), falls, clearedCells: decode(cleared), emptyCells: decode(holes), rewards: placed });
@@ -375,13 +383,13 @@ function resolveHardDrag(board: Board, path: readonly Cell[], rng: Rng, magic0: 
   return { valid: true, attackAllowed, shieldFusion, board: b, magic: m, steps, chainLength: n, effectiveLength, element: shieldFusion ? null : element, shieldConversion, magicSpawn: spawn, skill5, magicTriggered: triggers, reshuffled, cascadeCount: steps.filter(step => step.groups.length > 0).length };
 }
 
-export function resolveDrag(board: Board, path: readonly Cell[], rng: Rng, magicIn?: MagicGrid, maxChains = 50, diagonal = false, shieldMode = false, minimum = MATCH3_MIN_RUN): DragResult {
+export function resolveDrag(board: Board, path: readonly Cell[], rng: Rng, magicIn?: MagicGrid, maxChains = 50, diagonal = false, shieldMode = false, minimum = MATCH3_MIN_RUN, longLinks = false): DragResult {
   const magic0 = magicIn ?? emptyMagic(board);
   const effectiveLength = effectiveDragCount(path, magic0);
   const fail = (reason: 'short' | 'path'): DragResult => ({ valid: false, attackAllowed: false, shieldFusion: false, reason, board, magic: magic0, steps: [], chainLength: path.length, effectiveLength, element: null, magicSpawn: null, skill5: false, magicTriggered: [], reshuffled: false });
   if (!isValidPath(board, path, diagonal, magic0, shieldMode)) return fail('path');
   if (path.length < MATCH3_MIN_RUN) return fail('short');
-  if (shieldMode) return resolveHardDrag(board, path, rng, magic0, maxChains, diagonal, minimum);
+  if (shieldMode) return resolveHardDrag(board, path, rng, magic0, maxChains, diagonal, minimum, longLinks);
   const shieldFusion = shieldMode && isShieldFusionPath(path, magic0);
   const element = board[path[0].r][path[0].c];
   const n = path.length;
