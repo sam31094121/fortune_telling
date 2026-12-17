@@ -1,0 +1,270 @@
+/* 易經八卦（/numerology → DaishiCard）視覺精修 2026-12-12：純樣式，程式繪製，不含外部素材。
+   暗部：墨 #0b0e1a → 墨靛 #101426 → 煙墨 #171b30；亮部：月瓷 #ece6d6 → 珍珠 #e6dcc3 → 象牙 #d9c9a0；金線 #c9a45c。 */
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background:
+    radial-gradient(110% 55% at 50% 16%, rgba(201, 164, 92, 0.12), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgba(64, 92, 130, 0.12), transparent 60%),
+    linear-gradient(180deg, #0b0e1a 0%, #101426 46%, #171b30 100%);
+}
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(217, 201, 160, 0.035) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(217, 201, 160, 0.035) 0 1px, transparent 1px 48px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 0%, transparent 78%);
+}
+.stage::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  z-index: -1;
+  width: min(760px, 150vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(201, 164, 92, 0.11) 0deg 0.35deg, transparent 0.35deg 7.5deg),
+    repeating-conic-gradient(from 0deg, rgba(201, 164, 92, 0.16) 0deg 0.5deg, transparent 0.5deg 45deg);
+  mask-image: radial-gradient(circle, transparent 47%, #000 47.3%, #000 49.6%, transparent 49.9%, transparent 62%, #000 62.2%, #000 63%, transparent 63.3%);
+  -webkit-mask-image: radial-gradient(circle, transparent 47%, #000 47.3%, #000 49.6%, transparent 49.9%, transparent 62%, #000 62.2%, #000 63%, transparent 63.3%);
+  opacity: 0.85;
+}
+
+.stage:global(.text-amber-50) { color: #f1e9d6; }
+/* 亮部去死白：Tailwind 的 amber-50 / amber-100 / cyan-50 會落在 254–255，改月瓷／珍珠階 */
+.stage :global(.text-amber-50) { color: #f1e9d6; }
+.stage :global(.text-amber-100) { color: #e9dcbc; }
+.stage :global(.text-cyan-50) { color: #e3eeec; }
+.stage :global(.feature-home-link) { color: #cdeeee; }
+
+/* 玻璃面板＋1px 金色漸層細邊＋層次陰影 */
+.panel {
+  position: relative;
+  border-color: transparent !important;
+  background:
+    linear-gradient(155deg, rgba(23, 27, 48, 0.82), rgba(16, 20, 38, 0.9) 48%, rgba(11, 14, 26, 0.94)) padding-box,
+    linear-gradient(140deg, rgba(236, 227, 204, 0.42), rgba(201, 164, 92, 0.2) 30%, rgba(143, 115, 64, 0.1) 62%, rgba(217, 201, 160, 0.34)) border-box !important;
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  box-shadow:
+    0 1px 0 rgba(236, 227, 204, 0.07) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.35) inset,
+    0 10px 24px -12px rgba(5, 7, 14, 0.7),
+    0 28px 64px -28px rgba(5, 7, 14, 0.85) !important;
+}
+.panel::before, .panel::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(217, 201, 160, 0.55);
+  border-style: solid;
+}
+.panel::before { top: 9px; left: 9px; border-width: 1px 0 0 1px; border-top-left-radius: 6px; }
+.panel::after { bottom: 9px; right: 9px; border-width: 0 1px 1px 0; border-bottom-right-radius: 6px; }
+.panelCool {
+  background:
+    linear-gradient(160deg, rgba(16, 22, 38, 0.86), rgba(14, 26, 34, 0.86) 50%, rgba(11, 14, 26, 0.94)) padding-box,
+    linear-gradient(150deg, rgba(196, 226, 222, 0.3), rgba(201, 164, 92, 0.16) 40%, rgba(80, 120, 140, 0.1) 70%, rgba(217, 201, 160, 0.28)) border-box !important;
+}
+
+/* 標題字距與字級階層 */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.22em !important;
+  color: #c9b483 !important;
+}
+@media (min-width: 640px) { .eyebrow { letter-spacing: 0.32em !important; } }
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a45c);
+}
+.title {
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #f1e9d6 0%, #e6dcc3 46%, #c9a45c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.rule {
+  display: block;
+  height: 1px;
+  margin-top: 0.9rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(201, 164, 92, 0.6) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat,
+    linear-gradient(90deg, rgba(201, 164, 92, 0.55), rgba(217, 201, 160, 0.2) 55%, transparent);
+  height: 5px;
+  background-size: 100% 4px, 100% 1px;
+  background-position: 0 0, 0 100%;
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
+}
+
+/* 「易」徽章：程式繪製的八卦刻度盤，慢轉 */
+.seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  flex-shrink: 0;
+}
+.sealRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #c9a45c;
+  animation: sealTurn 150s linear infinite;
+}
+.sealCore {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 201, 160, 0.5);
+  background: radial-gradient(circle at 35% 28%, rgba(236, 227, 204, 0.16), rgba(23, 27, 48, 0.9) 70%);
+  box-shadow: inset 0 1px 0 rgba(236, 227, 204, 0.2), 0 4px 14px -4px rgba(5, 7, 14, 0.8);
+  font-family: var(--font-serif, serif);
+  font-size: 1.35rem;
+  color: #ece0c2;
+}
+@keyframes sealTurn { to { transform: rotate(360deg); } }
+
+/* 輸入框 */
+.field {
+  border-color: rgba(217, 201, 160, 0.22) !important;
+  background: linear-gradient(180deg, rgba(11, 14, 26, 0.85), rgba(16, 20, 38, 0.85)) !important;
+  box-shadow: inset 0 1px 3px rgba(5, 7, 14, 0.6);
+  color: #ece6d6 !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.field:focus {
+  outline: none;
+  border-color: rgba(201, 164, 92, 0.7) !important;
+  box-shadow: inset 0 1px 3px rgba(5, 7, 14, 0.6), 0 0 0 3px rgba(201, 164, 92, 0.14);
+}
+
+/* 銅錢台 */
+.tray {
+  position: relative;
+  border-color: rgba(217, 201, 160, 0.18) !important;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(201, 164, 92, 0.07), transparent 70%),
+    linear-gradient(180deg, rgba(11, 14, 26, 0.55), rgba(11, 14, 26, 0.8)) !important;
+  box-shadow: inset 0 1px 0 rgba(236, 227, 204, 0.05), inset 0 0 0 1px rgba(5, 7, 14, 0.3);
+}
+.step { position: relative; overflow: hidden; }
+.step[aria-current='step']::before {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d9c9a0, transparent);
+}
+.step[aria-current='step'] {
+  box-shadow: inset 0 1px 0 rgba(236, 227, 204, 0.12), 0 6px 16px -10px rgba(201, 164, 92, 0.6) !important;
+}
+
+/* 主按鈕：香檳金漸層＋細高光，不用死白 */
+.primary {
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.18em;
+  border-color: rgba(236, 227, 204, 0.55) !important;
+  background: linear-gradient(180deg, #e8d9ad 0%, #d6bd7c 42%, #b8924c 100%) !important;
+  color: #1a1408 !important;
+  box-shadow: inset 0 1px 0 rgba(250, 244, 226, 0.7), inset 0 -2px 0 rgba(110, 82, 36, 0.45), 0 10px 26px -12px rgba(201, 164, 92, 0.55) !important;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.primary:not(:disabled):hover { filter: brightness(1.04); }
+.primary:not(:disabled):active { transform: translateY(1px); }
+.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(250, 244, 226, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: sheen 7s ease-in-out infinite;
+}
+@keyframes sheen { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.secondary {
+  letter-spacing: 0.14em;
+  border-color: rgba(201, 164, 92, 0.45) !important;
+  background: linear-gradient(180deg, rgba(201, 164, 92, 0.14), rgba(201, 164, 92, 0.05)) !important;
+  box-shadow: inset 0 1px 0 rgba(236, 227, 204, 0.1);
+}
+
+/* 結果區 */
+.lineCell { position: relative; overflow: hidden; }
+.lineCell::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 6px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 201, 160, 0.35), transparent);
+}
+.hexCard {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(201, 164, 92, 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(11, 14, 26, 0.55), rgba(16, 20, 38, 0.75)) !important;
+  border-color: rgba(217, 201, 160, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(236, 227, 204, 0.06);
+}
+.hexCard::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 2.6rem;
+  width: 7.2rem;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(rgba(201, 164, 92, 0.28) 0deg 0.6deg, transparent 0.6deg 15deg);
+  mask-image: radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%);
+  -webkit-mask-image: radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%);
+}
+.glyph { position: relative; text-shadow: 0 2px 12px rgba(201, 164, 92, 0.22); }
+.passage {
+  border-color: rgba(217, 201, 160, 0.18) !important;
+  background: linear-gradient(180deg, rgba(11, 14, 26, 0.5), rgba(16, 20, 38, 0.6)) !important;
+  box-shadow: inset 2px 0 0 rgba(201, 164, 92, 0.45);
+}
+.drawer {
+  border-color: rgba(217, 201, 160, 0.2) !important;
+  background: linear-gradient(180deg, rgba(11, 14, 26, 0.35), rgba(11, 14, 26, 0.6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sealRing, .primary::after { animation: none; }
+  .primary, .field { transition: none; }
+}
+@media print {
+  .stage::before, .stage::after, .primary::after { display: none; }
+}

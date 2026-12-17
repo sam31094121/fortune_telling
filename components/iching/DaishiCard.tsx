@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import styles from './DaishiCoin.module.css';
+import lux from './DaishiLux.module.css';
 import { useEffect, useRef, useState } from 'react';
 import type { DaishiForm, DaishiResult } from '@/lib/iching-daishi';
 
@@ -56,25 +57,26 @@ export default function DaishiCard() {
       if (id === requestId.current && !(error instanceof Error && error.name === 'AbortError')) setError('暫時無法取得卦象，請稍後重試。');
     } finally { if (id === requestId.current) setBusy(false); }
   }
-  return <main className="min-h-screen bg-[#080a10] px-4 py-5 text-amber-50 sm:px-6">
+  return <main className={`${lux.stage} min-h-screen bg-[#080a10] px-4 py-5 text-amber-50 sm:px-6`}>
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <Link href="/" className="feature-home-link feature-home-link--cyan w-fit">返回首頁</Link>
-      <section className={card}>
+      <section className={`${card} ${lux.panel}`}>
         <div className="flex items-start justify-between gap-4">
-          <div><p className="text-sm tracking-[0.18em] text-amber-200/75">古籍取法・六次成卦</p>
-            <h1 className="mt-2 font-serif text-3xl font-bold text-amber-50">易經八卦</h1>
+          <div><p className={`${lux.eyebrow} text-sm tracking-[0.18em] text-amber-200/75`}>古籍取法・六次成卦</p>
+            <h1 className={`${lux.title} mt-2 font-serif text-3xl font-bold text-amber-50`}>易經八卦</h1>
+            <span aria-hidden className={lux.rule} />
             <p className="mt-3 leading-7 text-amber-50/75">記錄真實結果，從初爻向上，呈現本卦與變卦。</p></div>
-          <div aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-amber-200/35 bg-amber-300/10 font-serif text-3xl text-amber-100 shadow-[0_0_24px_rgba(251,191,36,0.2)]">易</div>
+          <span aria-hidden className={lux.seal}><svg viewBox="0 0 100 100" className={lux.sealRing} fill="none" stroke="currentColor"><circle cx="50" cy="50" r="48" strokeOpacity="0.55" strokeWidth="0.6" /><circle cx="50" cy="50" r="31" strokeOpacity="0.4" strokeWidth="0.5" />{Array.from({ length: 8 }, (_, k) => <g key={k} transform={`rotate(${k * 45} 50 50)`} strokeWidth="1.6" strokeOpacity="0.8">{[0, 1, 2].map(row => ((k >> row) & 1) ? <line key={row} x1="43" x2="57" y1={8 + row * 4} y2={8 + row * 4} /> : <g key={row}><line x1="43" x2="48.5" y1={8 + row * 4} y2={8 + row * 4} /><line x1="51.5" x2="57" y1={8 + row * 4} y2={8 + row * 4} /></g>)}</g>)}{Array.from({ length: 64 }, (_, k) => <line key={'t' + k} transform={`rotate(${k * 5.625} 50 50)`} x1="50" x2="50" y1="20" y2={k % 8 === 0 ? 23.5 : 21.6} strokeWidth="0.45" strokeOpacity="0.6" />)}</svg><span className={lux.sealCore}>易</span></span>
         </div>
       </section>
-      <section className="rounded-[26px] border border-cyan-200/20 bg-[linear-gradient(160deg,#0c0f16,#121d20,#080a10)] p-5 sm:p-6">
-        <p className="text-sm tracking-widest text-cyan-100/65">六次紀錄</p>
+      <section className={`${lux.panel} ${lux.panelCool} rounded-[26px] border border-cyan-200/20 bg-[linear-gradient(160deg,#0c0f16,#121d20,#080a10)] p-5 sm:p-6`}>
+        <p className={`${lux.eyebrow} text-sm tracking-widest text-cyan-100/65`}>六次紀錄</p>
         <h2 className="mt-2 font-serif text-2xl font-bold text-cyan-50">由下而上，逐次成爻</h2>
         <p className="mt-3 text-sm leading-7 text-white/70">{form?.instructions}</p>
         <form onSubmit={event => { event.preventDefault(); void submit(); }}>
-          <label className="mt-5 block text-amber-100">這次想問什麼？<textarea required maxLength={500} value={question} onChange={event => { change(0, values[0]); setQuestion(event.target.value); }} className="mt-2 block w-full rounded-xl border border-amber-100/20 bg-[#111722] p-3 text-white" rows={3} /></label>
-          {form && <div className="mt-5 rounded-2xl border border-amber-200/20 bg-black/20 p-3 sm:p-5">
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="六次紀錄進度">{form.fields.map((field,index) => <button key={field.label} type="button" aria-label={`${field.label}・${confirmed[index] ? '已確認' : '待確認'}`} aria-current={step === index ? 'step' : undefined} onClick={() => setStep(index)} className={`min-h-16 rounded-xl border px-2 py-3 transition-colors ${step === index ? 'border-amber-200/80 bg-gradient-to-b from-amber-200/20 to-amber-200/5 text-amber-50 shadow-[inset_0_1px_0_#ffefc52b]' : confirmed[index] ? 'border-amber-200/30 bg-amber-200/[0.06] text-amber-100' : 'border-white/10 bg-black/20 text-white/55'}`}><span className="block font-serif text-base font-semibold">第{ordinal[index]}次</span><span className={`mt-1 block text-xs ${confirmed[index] ? 'text-amber-200' : 'text-white/45'}`}>{confirmed[index] ? '✓ 已確認' : '待確認'}</span></button>)}</div>
+          <label className="mt-5 block text-amber-100">這次想問什麼？<textarea required maxLength={500} value={question} onChange={event => { change(0, values[0]); setQuestion(event.target.value); }} className={`${lux.field} mt-2 block w-full rounded-xl border border-amber-100/20 bg-[#111722] p-3 text-white`} rows={3} /></label>
+          {form && <div className={`${lux.tray} mt-5 rounded-2xl border border-amber-200/20 bg-black/20 p-3 sm:p-5`}>
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="六次紀錄進度">{form.fields.map((field,index) => <button key={field.label} type="button" aria-label={`${field.label}・${confirmed[index] ? '已確認' : '待確認'}`} aria-current={step === index ? 'step' : undefined} onClick={() => setStep(index)} className={`${lux.step} min-h-16 rounded-xl border px-2 py-3 transition-colors ${step === index ? 'border-amber-200/80 bg-gradient-to-b from-amber-200/20 to-amber-200/5 text-amber-50 shadow-[inset_0_1px_0_#ffefc52b]' : confirmed[index] ? 'border-amber-200/30 bg-amber-200/[0.06] text-amber-100' : 'border-white/10 bg-black/20 text-white/55'}`}><span className="block font-serif text-base font-semibold">第{ordinal[index]}次</span><span className={`mt-1 block text-xs ${confirmed[index] ? 'text-amber-200' : 'text-white/45'}`}>{confirmed[index] ? '✓ 已確認' : '待確認'}</span></button>)}</div>
             <h3 className="mt-5 text-center font-serif text-xl text-amber-100">{form.fields[step].label}</h3>
             <p className="mt-2 text-center text-sm leading-6 text-white/70">投完三枚銅錢，點下方銅幣記錄實際朝上的面；再點可切換字面／背面，也可用下方選項。三枚都選好，按「確認第{ordinal[step]}次」。</p>
             <p aria-live="polite" className="sr-only">{confirmed.map((done, index) => done ? `第${ordinal[index]}次已確認` : '').filter(Boolean).join('、')}</p>
@@ -87,15 +89,15 @@ export default function DaishiCard() {
                 <span className={styles.reflection} />
                 <span className={styles.engraving}>{face || '？'}</span>
               </button>
-              <div className="mt-5 flex flex-col gap-2 sm:flex-row">{['字','背'].map(side => <button key={side} type="button" aria-label={`第 ${index+1} 枚${side}面`} aria-pressed={face === side} onClick={() => change(step, values[step].map((old,item) => item === index ? side : old))} className={`min-h-11 flex-1 rounded-lg border font-serif text-base font-semibold tracking-[0.16em] ${face === side ? (side === '字' ? 'border-[#e8cb87] bg-[linear-gradient(135deg,#fffef7,#dcdedb)] text-[#34332e] shadow-[inset_0_0_0_1px_#fffdf4,0_0_12px_#e3be6125]' : 'border-[#e8cb87] bg-[linear-gradient(135deg,#33343a,#08090c)] text-[#e8ce94] shadow-[inset_0_0_0_1px_#d1b677,0_0_12px_#e3be6125]') : (side === '字' ? 'border-[#e2e0d6]/40 bg-[#d1d2cc] text-[#45443e]' : 'border-[#c4a76b]/30 bg-[#101115] text-[#bfa778]')}`}>{side}面</button>)}</div>
+              <div className="mt-5 flex flex-col gap-2 sm:flex-row">{['字','背'].map(side => <button key={side} type="button" aria-label={`第 ${index+1} 枚${side}面`} aria-pressed={face === side} onClick={() => change(step, values[step].map((old,item) => item === index ? side : old))} className={`min-h-11 flex-1 rounded-lg border font-serif text-base font-semibold tracking-[0.16em] ${face === side ? (side === '字' ? 'border-[#e8cb87] bg-[linear-gradient(135deg,#f3eee2,#d6d8d3)] text-[#34332e] shadow-[inset_0_0_0_1px_#f4eee0,0_0_12px_#e3be6125]' : 'border-[#e8cb87] bg-[linear-gradient(135deg,#33343a,#08090c)] text-[#e8ce94] shadow-[inset_0_0_0_1px_#d1b677,0_0_12px_#e3be6125]') : (side === '字' ? 'border-[#e2e0d6]/40 bg-[#d1d2cc] text-[#45443e]' : 'border-[#c4a76b]/30 bg-[#101115] text-[#bfa778]')}`}>{side}面</button>)}</div>
             </div>)}</div>
-            <button type="button" disabled={values[step].some(face => !face) || confirmed[step]} onClick={() => { setConfirmed(previous => previous.map((old,index) => index === step ? true : old)); if(step < 5) setStep(step+1); }} className="mt-5 min-h-12 w-full rounded-xl border border-amber-200/40 bg-amber-200/10 py-3 text-amber-100 disabled:opacity-40">{confirmed[step] ? `第${ordinal[step]}次已確認` : `確認第${ordinal[step]}次${step === 5 ? '・完成紀錄' : ''}`}</button>
+            <button type="button" disabled={values[step].some(face => !face) || confirmed[step]} onClick={() => { setConfirmed(previous => previous.map((old,index) => index === step ? true : old)); if(step < 5) setStep(step+1); }} className={`${lux.secondary} mt-5 min-h-12 w-full rounded-xl border border-amber-200/40 bg-amber-200/10 py-3 text-amber-100 disabled:opacity-40`}>{confirmed[step] ? `第${ordinal[step]}次已確認` : `確認第${ordinal[step]}次${step === 5 ? '・完成紀錄' : ''}`}</button>
           </div>}
-          <button disabled={!form || busy || confirmed.some(value => !value)} className="mt-5 w-full rounded-2xl border border-amber-100/40 bg-gradient-to-r from-amber-200 to-yellow-600 px-5 py-4 text-lg font-bold text-stone-950 shadow-[0_6px_26px_rgba(214,164,62,0.2)] disabled:opacity-50">{busy ? '正在排卦' : '查看本卦與變卦'}</button>
+          <button disabled={!form || busy || confirmed.some(value => !value)} className={`${lux.primary} mt-5 w-full rounded-2xl border border-amber-100/40 bg-gradient-to-r from-amber-200 to-yellow-600 px-5 py-4 text-lg font-bold text-stone-950 shadow-[0_6px_26px_rgba(214,164,62,0.2)] disabled:opacity-50`}>{busy ? '正在排卦' : '查看本卦與變卦'}</button>
         </form>
         {error && <p role="alert" className="mt-4 rounded-xl border border-rose-200/20 bg-rose-500/10 p-3 text-rose-100">{error}</p>}
       </section>
-      {result && <section aria-label="六爻卦象結果" aria-live="polite" className={card}>
+      {result && <section aria-label="六爻卦象結果" aria-live="polite" className={`${card} ${lux.panel}`}>
         <h2 ref={resultHeading} tabIndex={-1} className="font-serif text-2xl text-amber-100">阿修羅帶你讀卦</h2>
         <p className="mt-3 whitespace-pre-wrap break-words text-amber-50">你問的是：{result.question}</p>
         {result.asuraGuide && <div className="my-4 space-y-2 leading-7">
@@ -115,19 +117,19 @@ export default function DaishiCard() {
               : <p className="text-sm text-white/75">這一段的白話還在核對。點上面的段名，可以看老師版原文。</p>}
           </div>)}
         </div>}
-        <details open={teacherOpen} onToggle={event => setTeacherOpen(event.currentTarget.open)} aria-label="老師版・卦象、經注與來源" className="mt-5 rounded-2xl border border-amber-200/20 p-4">
+        <details open={teacherOpen} onToggle={event => setTeacherOpen(event.currentTarget.open)} aria-label="老師版・卦象、經注與來源" className={`${lux.drawer} mt-5 rounded-2xl border border-amber-200/20 p-4`}>
         <summary className="cursor-pointer font-serif text-xl text-amber-100">老師版・卦象、經注與來源</summary>
         <p className="mt-4 text-sm tracking-widest text-amber-200/75">六爻成象</p>
         <div className="mt-4 grid grid-cols-6 gap-2" aria-label="六爻動靜燈帶">
-          {result.lines.map(line => <div key={line.position} className={`rounded-xl border px-1 py-3 text-center ${line.moving ? 'border-amber-200/60 bg-amber-300/15 shadow-[0_0_18px_rgba(251,191,36,0.25)]' : 'border-white/10 bg-white/[0.03]'}`}>
+          {result.lines.map(line => <div key={line.position} className={`${lux.lineCell} rounded-xl border px-1 py-3 text-center ${line.moving ? 'border-amber-200/60 bg-amber-300/15 shadow-[0_0_18px_rgba(251,191,36,0.25)]' : 'border-white/10 bg-white/[0.03]'}`}>
             <span aria-hidden className={`mx-auto mb-2 block h-2.5 w-2.5 rounded-full ${line.moving ? 'bg-amber-200 shadow-[0_0_10px_#fbbf24]' : 'bg-slate-500'}`} />
             <span className="block text-sm">{line.label}</span><span className="text-xs text-amber-100/70">{line.moving ? '動' : '靜'}</span>
           </div>)}
         </div>
         <p className="mt-4 text-center text-amber-100">{result.changingText}</p>
         <div className="mt-5 grid grid-cols-2 gap-3">
-          {[{ label: '本卦', hex: result.primary }, { label: '變卦', hex: result.changed }].map(item => <div key={item.label} className="rounded-2xl border border-amber-200/15 bg-black/20 p-4 text-center">
-            <p className="text-sm tracking-widest text-amber-100/65">{item.label}</p><p aria-hidden className="my-2 font-serif text-6xl text-amber-100">{item.hex.glyph}</p>
+          {[{ label: '本卦', hex: result.primary }, { label: '變卦', hex: result.changed }].map(item => <div key={item.label} className={`${lux.hexCard} rounded-2xl border border-amber-200/15 bg-black/20 p-4 text-center`}>
+            <p className="text-sm tracking-widest text-amber-100/65">{item.label}</p><p aria-hidden className={`${lux.glyph} my-2 font-serif text-6xl text-amber-100`}>{item.hex.glyph}</p>
             <h2 className="font-serif text-xl font-bold sm:text-2xl">{item.hex.name}</h2><p className="mt-2 text-sm text-white/65">上{item.hex.upper}・下{item.hex.lower}</p>
           </div>)}
         </div>
@@ -136,7 +138,7 @@ export default function DaishiCard() {
           <p className="mt-2 text-sm leading-7 text-white/70">{result.reading.scope}</p>
           <p className="mt-3 rounded-xl border border-amber-200/20 bg-amber-200/5 p-3 leading-7 text-amber-100">取辭：{result.reading.selection.selection}</p>
           {result.reading.authorInferenceNote && <p className="mt-2 text-sm leading-6 text-white/65">{result.reading.authorInferenceNote}</p>}
-          {result.reading.passages.map(passage => <article key={passage.id} id={`classic-${passage.id}`} className="mt-4 rounded-2xl border border-amber-200/20 bg-black/20 p-4 sm:p-5">
+          {result.reading.passages.map(passage => <article key={passage.id} id={`classic-${passage.id}`} className={`${lux.passage} mt-4 rounded-2xl border border-amber-200/20 bg-black/20 p-4 sm:p-5`}>
             <p className="text-sm tracking-widest text-amber-200/70">{passage.priorityLabel}</p>
             <h3 className="mt-2 font-serif text-xl font-semibold text-amber-50">{passage.title}</h3>
             <div className="mt-3"><p className="text-sm text-amber-100/80">經文與古注原文</p>
