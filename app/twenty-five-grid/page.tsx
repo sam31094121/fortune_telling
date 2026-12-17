@@ -11,7 +11,7 @@ import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import BirthCalendar from './BirthCalendar';
-import { draftFor, complete, draftParts, editPart, emptyDraft, resolveGridBirthday, type CalendarDraft, type GridBirthdaySource } from '@/lib/twenty-five-grid/birth-calendar';
+import { draftFor, complete, draftParts, editPart, emptyDraft, resolveGridBirthday, padSingleDigitParts, parsePastedBirthday, type CalendarDraft, type GridBirthdaySource } from '@/lib/twenty-five-grid/birth-calendar';
 import { pad2 } from '@/lib/twenty-five-grid/engine';
 import { ELEMENT_TONES } from '@/lib/twenty-five-grid/palette';
 import { buildGridView, type GridView } from '@/lib/twenty-five-grid/view';
@@ -186,6 +186,7 @@ export default function TwentyFiveGridPage() {
   };
   const changeBirthday = (next: CalendarDraft, picked = false, submit = false) => {
     resetInput();
+    if (submit) next = padSingleDigitParts(next);
     setDraft(next);
     if (!submit && !complete(next)) return;
     const resolved = resolveGridBirthday(lunar, next);
@@ -277,9 +278,10 @@ export default function TwentyFiveGridPage() {
                     }}
                     onPaste={e => {
                       const digits = e.clipboardData.getData('text').normalize('NFKC').replace(/[年月日\s/.-]/g,'');
-                      if (/^\d{8}$/.test(digits)) {
+                      const pasted = parsePastedBirthday(e.clipboardData.getData('text'));
+                      if (pasted) {
                         e.preventDefault();
-                        changeBirthday({ year: digits.slice(0,4), month: digits.slice(4,6), day: digits.slice(6), leap: draft.leap });
+                        changeBirthday({ ...pasted, leap: draft.leap });
                         inputs.current[2]?.focus();
                       } else if (digits.length > 2) e.preventDefault();
                     }}

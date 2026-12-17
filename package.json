@@ -63,6 +63,7 @@
     "test:twenty-five-grid-codes": "tsc lib/twenty-five-grid/life-codes.ts lib/twenty-five-grid/engine.ts lib/twenty-five-grid/verifier.ts tests/twenty-five-grid-codes.test.ts --outDir .twenty-five-grid-codes-build --module commonjs --target es2020 --moduleResolution node --esModuleInterop --resolveJsonModule --types node --skipLibCheck && node .twenty-five-grid-codes-build/tests/twenty-five-grid-codes.test.js",
     "test:twenty-five-grid-lines": "npx --yes tsx tests/twenty-five-grid-lines.test.ts",
     "test:twenty-five-grid-polish": "npx --yes tsx tests/twenty-five-grid-polish.test.ts",
+    "test:twenty-five-grid-stability": "npx --yes tsx tests/twenty-five-grid-stability.test.ts",
     "test:ziwei-wording-authority": "npx --yes tsx tests/ziwei-wording-authority.test.mjs",
     "test:ziwei-quanshu": "node tests/ziwei-brightness-quanshu.test.cjs && node tests/ziwei-quanshu-reference.test.cjs && node tests/ziwei-single-version.test.cjs",
     "test:ziwei-unknown-time": "node tests/ziwei-unknown-time.test.cjs",
