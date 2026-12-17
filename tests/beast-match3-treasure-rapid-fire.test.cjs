@@ -97,8 +97,12 @@ assert.deepEqual(deathWarmTargets(all, { deathPending: false, warmFreeze: ['old'
 
 
 const boardSrc = fs.readFileSync(path.resolve(__dirname, '../components/battlefield/Match3Board.tsx'), 'utf8');
-assert.match(boardSrc, /treasureFlights\.map\(flight => <TreasureAnimation key=\{flight\.effect\.id\} flight=\{flight\}\/>\)/);
+assert.match(boardSrc, /treasureFlights\.map\(flight => <TreasureAnimation key=\{flight\.effect\.id\} flight=\{flight\} onImpact=\{fireTreasureImpact\}\/>\)/);
 assert.match(boardSrc, /disabled=\{\!\!over \|\| \(busy && treasureVisuals === 0\)\}/);
+assert.match(boardSrc, /impactLedger\.current\.settle\(id\)/);
+assert.match(boardSrc, /later\(\(\) => fireTreasureImpact\(actionId\), damageDelay\)/);
+const ledger=require('../lib/beast-game/match3/treasure-rapid-fire.ts').createImpactLedger();
+assert.deepEqual(['a','a','b','b'].map(id=>ledger.settle(id)),[true,false,true,false]);
 assert.match(boardSrc, /canAcceptTreasurePress/);
 assert.match(boardSrc, /requestIdleCallback\(kick, \{ timeout: 200 \}\)/);
 assert.doesNotMatch(boardSrc, /disabled=\{busy \|\| \!\!over\}/);

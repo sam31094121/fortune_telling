@@ -23,8 +23,26 @@ function outcome(r){return r.outcome??r.verdict??r.winner;}
  const w=await post(win);check('last enemy takes actual 1 HP; player remains alive',()=>{assert.equal(w.status,200);assert.equal(w.body.actualDamage,1);assert(w.body.foes.every(f=>f.hp===0));assert.equal(w.body.team[0].hp,1)});
  check('server explicitly confirms player victory',()=>assert(['win','player','PLAYER','WON'].includes(outcome(w.body)),'no authoritative terminal result in response'));
  const loss=fixture();loss.board[0].fill(loss.team[0].element);loss.path=[0,1,2].map(c=>({r:0,c}));loss.team[0].attack=0;loss.foes[0].hp=100;
+ // 499ad1d / 071ba67: the first two lethal counters revive the last
+ // standing member. Only a signed exhausted state is a terminal fixture.
+ for (const used of [0,1]) {
+   const state={...loss,revive:{version:1,used}};
+   const revived=await post(signedFixture(state,'authority-revive-'+used));
+   assert.equal(revived.status,200);
+   assert.equal(revived.body.outcome,null);
+   assert.equal(revived.body.revive.used,used+1);
+   assert.equal(revived.body.revive.left,1-used);
+   const saved=openGuestOrb(revived.body.guestBattleToken);
+   assert.equal(saved.input.revive.used,used+1);
+   assert.deepEqual(saved.input.team.filter(u=>u.hp>0).map(u=>u.id),[state.team[0].id]);
+   assert.equal(saved.profile.receipts.length,0);
+ }
+ loss.revive={version:1,used:2};
  Object.assign(loss,signedFixture(loss,'authority-loss'));
  const l=await post(loss);check('living enemy counter kills last player; no victory from attack animation',()=>{assert.equal(l.status,200);assert(l.body.counter.team.every(f=>f.hp===0));assert(l.body.counter.foes.some(f=>f.hp>0));assert(l.body.counter.hits.some(h=>h.hpBefore===1&&h.hpAfter===0&&h.actualDamage===1))});
+ assert.equal(l.body.outcome,'lose');
+ assert.equal(l.body.revive,undefined);
+ assert.equal(openGuestOrb(l.body.guestBattleToken).profile.receipts.length,0);
  check('server explicitly confirms player defeat',()=>assert(['lose','opponent','OPPONENT','LOST'].includes(outcome(l.body)),'no authoritative terminal result in response'));
  const replay=await post(win);check('guest replay deterministic (not a persistent receipt test)',()=>assert.deepEqual(replay,w));
  const rawCommand={...win,guestBattleToken:undefined,foes:win.foes.map((f,i)=>({...f,hp:i?0:100}))};

@@ -19,7 +19,8 @@ const fixtures = [
   // 卯：天狗（巳順十）、災煞（巳酉丑在卯）、沐浴（丙至卯）、桃花（寅午戌咸池卯）、外桃花（桃花在時）
   ['05:30', '辛卯', ['天狗', '災煞', '沐浴', '桃花', '外桃花']],
   // 壬辰：月德（子月壬，時干壬）、隔角（寅順兩位辰）
-  ['07:30', '壬辰', ['月德', '隔角', '寡宿', '病符', '截路空亡']],
+  // 2026-12-06 特星神煞公式表 §68（5c31b11、e920a90）：巳年只查月日時，辰命中天喜，僅為待核參考。
+  ['07:30', '壬辰', ['月德', '隔角', '寡宿', '病符', '截路空亡', '天喜']],
   // 午：月破（子沖午）、將星（寅午戌將星午）、羊刃（丙刃午）；問真指定參考表子月查午＝血刃。
   ['11:30', '甲午', ['月破', '將星', '羊刃', '血刃']],
   // 申：天德合（子月合在申）、日破（寅沖申）、驛馬（寅日馬在申）、文昌（丙見申）
@@ -69,8 +70,13 @@ for (const [birthTime, hour, expected] of fixtures) {
   ],'independent source-table derivations, not only total counts');
   assert.equal(data.specialStars.rules.fude.status,'PENDING_POOL');
   assert(!data.specialStars.iching.items.some(h=>h.id==='fude'));
+  assert.equal(data.specialStars.rules.tianxi.status, 'PENDING_POOL');
+  assert.equal(data.specialStars.rules.tianxi.referenceMethod, true);
+  assert(!data.specialStars.iching.items.some(h => h.id === 'tianxi'), '天喜只查表，不產生老師解讀');
   for (const key of ['year', 'month', 'day', 'hour']) {
     const actualHits=data.specialStars.byPillar[key];
+    assert.deepEqual(actualHits.filter(s => s.id === 'tianxi').map(s => s.name),
+      key === 'hour' && birthTime === '07:30' ? ['天喜'] : [], `${birthTime} ${key}: 天喜限辰時一次`);
     assert.deepEqual(actualHits.filter(s=>!s.supplementaryOnly).map(s => s.name), expectedByPillar[key], `${birthTime} ${key} original hand-derived names`);
     // Independent official tables for fixed 己巳/丙子/丙寅, plus the declared hour.
     const branch={year:'巳',month:'子',day:'寅',hour:hour.slice(-1)}[key];
