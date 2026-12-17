@@ -9,7 +9,7 @@
 import { flowYearAt, flowYears, type BaziProfessionalResult, type Stem } from '../bazi/engine';
 import { analyzeBazi } from '../bazi-engine';
 import { attachBaziProfessionalCoreV5, type BaziRuntimeInput } from '../bazi-professional-result-v5';
-import { runBaziLayer, runZiweiLayer } from '../three-core-engine';
+import { isZiweiCertified, runBaziLayer, runZiweiLayer } from '../three-core-engine';
 import { verifyFourPillars } from '../four-pillar-verification';
 import { buildDualChartShenSha } from '../dual-chart-iching-shensha';
 import { calculateSupplementaryPattern } from '../dual-chart';
@@ -59,6 +59,20 @@ export function buildBaziExtension(input: { birthDate: string; birthTime: string
   return {
     state: 'ready' as const,
     title: BAZI_EXTENSION_TITLE, note: BAZI_EXTENSION_NOTE,
+    // Only expose the checked projection. Never send the profile or the full chart to the display.
+    lifeEvidence: gate?.coreReady && check.passed && ziweiLayer.status === 'READY' && isZiweiCertified(ziweiLayer)
+      ? (() => {
+        const ming = ziweiLayer.analysis.allPalaces.find(p => p.key === 'MING');
+        if (!ming?.branch || !pillars.every(p => p.ganZhi)) return null;
+        const chart = professional.professionalChart;
+        return {
+          ming: ming.branch, stars: ming.majorStars, version: ziweiLayer.analysis.methodVersion,
+          water: core.fiveElements.rawCount['水'], partyShare: core.seasonalStrength.partyShare,
+          strength: gate.interpretationReady ? chart.strengthAnalysis.verdict : null,
+          gods: gate.interpretationReady ? { joy: chart.gods.joyGod, useful: chart.gods.usefulGod } : null,
+          classicsStatus: gate.classicsStatus, godsStatus: gate.fiveGodsStatus,
+        };
+      })() : null,
     engineVersion: core.engine.version, shenShaVersion: stars ? String((stars as { version?: string }).version ?? '') : '',
     pillars, dayMaster: core.dayMaster,
     pillarCheck: { passed: mismatches.length === 0, mismatches },

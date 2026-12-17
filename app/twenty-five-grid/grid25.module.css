@@ -273,6 +273,7 @@ a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
 .codeDuo .codeName { font-size: 13px; letter-spacing: 0.06em; }
 .codeDuo .codeGuide { margin-bottom: 6px; font-size: 12.5px; line-height: 1.6; }
 .codeLife { border-color: rgba(227, 201, 143, 0.6); }
+.codeLife .codeBig { min-inline-size: calc(3ch + 0.06em); text-align: right; }
 .codeBig { margin-top: auto; font-size: 46px; line-height: 1.05; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; background: linear-gradient(180deg, #e9dcb4, #c4a061); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .codeLucky { background: radial-gradient(circle at 20% 10%, var(--el-lift), transparent 65%), linear-gradient(165deg, var(--el) 0%, var(--el-deep) 100%); border-color: rgba(227, 201, 143, 0.5); }
 .codeLucky .codeName { color: inherit; }
@@ -286,3 +287,68 @@ a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
 .codeCalcBox[open] summary::after { content: '▴'; }
 .codeCalc { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .codeStatus { margin: 0 0 10px; font-size: 12px; color: var(--faint); }
+
+/* 生命三密碼：播放區緊靠原盤，保持五格比例。 */
+.codeLayer { position: relative; }
+.codeLayer .codeName { padding-right: 20px; }
+.codePlay { position: absolute; inset: 0; width: 100%; height: 100%; padding: 10px; display: flex; justify-content: flex-end; align-items: flex-start; background: transparent; border: 0; border-radius: inherit; color: inherit; font-size: 14px; cursor: pointer; z-index: 1; }
+.codePlay:focus-visible, .guide button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.codePlay:hover { outline: 1px solid var(--gold); }
+.walk { padding: 0 12px; min-height: 44px; border-radius: 12px; background: var(--gold); color: #141828; border: none; font-weight: 800; cursor: pointer; }
+.guide { scroll-margin-block-start: 12px; margin: 8px auto; color: var(--gold); }
+.guide > div { display: flex; gap: 5px; }
+.guide .topics button:last-child { flex-grow: 1.6; }
+.guide:has(.topics) + .board[data-guided] { max-width: max(240px, calc(100svh - 295px)); }
+.guide button { flex: 1; min-height: 44px; padding: 0 3px; border: 1px solid #63563f; border-radius: 10px; background: #171b2b; font-size: 14px; color: inherit; cursor: pointer; }
+.guide button[aria-pressed=true] { background: var(--gold); color: #141828; font-weight: 800; }
+.guide button:disabled { opacity: .5; cursor: default; }
+.guide p { margin: 8px 0; font-size: clamp(13px, 3.6vw, 17px); text-align: center; font-variant-numeric: tabular-nums; }
+.guide small { color: var(--muted); }
+.guide summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+.guide details, .codeCalcBox p { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.board[data-guided] { max-width: max(240px, calc(100svh - 235px)); margin-inline: auto; }
+.board[data-guided] .ord { min-width: 12px; height: 12px; padding: 0 1px; top: 1px; left: 1px; font-size: 9px; }
+.board[data-guided] .num { font-size: clamp(16px, 5vw, 26px); }
+.guide h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
+.guide:focus { outline: none; }
+.board[data-guided] .cell { transition: none; }
+.board[data-guided] .cell.dim { opacity: .36; }
+.board[data-guided] .cell.flOn { outline: 2px solid #f9d681; outline-offset: 1px; }
+.fifthCard { margin-top: 10px; padding: 12px 14px 0; border: 1px solid #405675; border-radius: 16px; background: linear-gradient(120deg, #1a304c, #111b30 76%); }
+.fifthCard header { display: flex; align-items: center; gap: 14px; }
+.fifthCard header b { display: flex; align-items: baseline; gap: 4px; color: #bddef9; font-size: 40px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.fifthCard header span { font-size: 16px; }
+.fifthCard header small { color: #bccde3; font-size: 12px; }
+.fifthCard strong { display: block; color: var(--gold); }
+.fifthCard header strong { font-size: 20px; letter-spacing: .06em; }
+.fifthCard p { color: #edeff6; text-align: left; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.fifthCard details { border-top: 1px solid #394c66; padding-bottom: 0; }
+.fifthCard details[open] { padding-bottom: 12px; }
+.fifthCard summary { color: #c9e3fc; font-weight: 700; }
+.fifthCard a { display: block; margin-bottom: 12px; color: #b4d9fc; text-decoration: underline; }
+.codeLife .askOpen, .guide .askOpen { position: relative; z-index: 2; width: 100%; min-height: 44px; margin-top: 8px; padding: 4px; border: 1px solid #9c8557; border-radius: 10px; background: #22243a; color: #f4db9d; font: inherit; font-size: 14px; cursor: pointer; }
+.askDialog { position: fixed; inset: 0; margin: auto; width: min(420px, 94vw); max-height: 92svh; overflow: auto; overscroll-behavior: contain; padding: 16px; background: #121b2d; border: 1px solid #776640; border-radius: 18px; color: #edf1fc; text-align: left; font-size: 15px; line-height: 1.55; }
+.askDialog::backdrop { background: rgba(5,9,19,.8); }
+.askDialog header, .askNumbers, .askActions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.askDialog strong, .askDialog label { color: #f3d99d; }
+.askDialog header strong { font-size: 20px; }
+.askDialog summary { min-height: 44px; line-height: 44px; cursor: pointer; font-weight: 700; color: #bddcff; border-top: 1px solid #3d4961; }
+.askDialog button, .askDialog a { display: grid; place-items: center; min-height: 44px; border-radius: 10px; padding: 5px 10px; font-size: 14px; background: #243958; border: 1px solid #465e82; color: #deebfc; cursor: pointer; }
+.askDialog header button { flex: none; }
+.askNumbers { padding: 12px 0; font-size: 13px; color: #cedef5; border-bottom: 1px solid #3d4961; }
+.askNumbers b { display: block; color: #f5da9e; font-size: 28px; font-variant-numeric: tabular-nums; }
+.askDialog p { margin: 12px 0; text-align: left; font-size: 15px; }
+.askDialog textarea { display: block; width: 100%; margin: 6px 0 12px; padding: 10px; border: 1px solid #435474; background: #0c1426; border-radius: 10px; color: #e4edfa; font-size: 16px; line-height: 1.5; resize: vertical; }
+.askActions > * { flex: 1; text-decoration: none; text-align: center; }
+.askActions button { background: #efd395; border-color: #efd395; color: #121b2d; font-weight: 700; }
+.askDialog small { display: block; margin-top: 8px; color: #becce2; font-size: 13px; }
+.askStep { padding: 16px 0; outline: none; }
+.askStep > strong { display: block; margin-bottom: 10px; font-size: 14px; }
+.askStep > p:first-of-type { margin: 0 0 14px; font-size: 19px; font-weight: 700; }
+.askStep .askActions button + button { background: #243958; border-color: #465e82; color: #deebfc; }
+.askChoices { display: grid; gap: 8px; }
+.askChoices button { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding-inline: 16px; font-size: 16px; }
+.askChoices button::after { content: '›'; color: #efcf93; font-size: 20px; }
+.askNav { display: flex; gap: 6px; padding-top: 12px; border-top: 1px solid #3d4961; }
+.askNav button { flex: 1; padding-inline: 3px; }
+.askNav button:last-child { color: #efd395; border-color: #8e754a; background: #22243a; }

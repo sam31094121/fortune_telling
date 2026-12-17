@@ -7,11 +7,40 @@
  * 只有在既有驗證閘門（assertVerifiedTwentyFiveGrid）通過、且所需欄位都在時才輸出；缺欄位就回傳 null，不補算。
  */
 import { ELEMENTS, assertVerifiedTwentyFiveGrid, pad2, type Element, type TwentyFiveGridResult } from './engine';
+import { computeTwentyFiveGridStatistics } from './statistics';
+
+export type GuideKind = 'birth' | 'life' | 'lucky';
+export interface GuideStep { positions: number[]; formula: string }
+
+/** Only the verified twelve lines, independent of the optional twenty-pattern selector. */
+export function buildCodeGuide(result: TwentyFiveGridResult): Record<GuideKind, GuideStep[]> | null {
+  const codes = buildLifeCodes(result);
+  if (!codes) return null;
+  const { lines } = computeTwentyFiveGridStatistics(result);
+  const first = lines[0].positions;
+  const [a,b,c,d] = codes.birthCode.map(cell => cell.display);
+  const fifth = codes.luckyCode;
+  return {
+    birth: [
+      { positions: first.slice(0,1), formula: `年首　${a}${b} → ${a}` },
+      { positions: first.slice(0,2), formula: `年尾　${a}${b} → ${a}｜${b}` },
+      { positions: first.slice(0,3), formula: `月　${a}＋${b}＋${c}` },
+      { positions: first.slice(0,4), formula: '日　' + codes.calc.parts },
+      { positions: first, formula: '第五格　' + codes.calc.digits },
+      { positions: first, formula: codes.birthCode.map(x => x.display + x.element).join(' · ') },
+    ],
+    life: lines.map(line => ({
+      positions: line.positions, formula: line.label.split('（')[0] + '　' + line.values.map(pad2).join('＋') + '＝' + line.total,
+    })),
+    lucky: [{ positions: [first[4]], formula: '第五格　' + codes.calc.digits + ' ' + fifth.element }],
+  };
+}
 
 export interface LifeCodeCell { element: Element; value: number; display: string }
 export interface LifeCodes {
+  basis: { birth: string; life: string; lucky: string };
   birthCode: LifeCodeCell[];
-  lifeCode: { value: number; display: string };
+  lifeCode: { value: number; display: string; numberLabel: string };
   luckyCode: LifeCodeCell;
   calc: { parts: string; partsSum: string; digits: string; fifth: string; total: string };
 }
@@ -26,9 +55,17 @@ export function buildLifeCodes(result: TwentyFiveGridResult): LifeCodes | null {
   if (!ELEMENTS.every((e, i) => els[i] === e)) return null;
   if (row[4] !== result.fifth) return null;
   const birthCode = row.map((value, i) => ({ element: els[i] as Element, value, display: pad2(value) }));
+  const year = Number(result.birthDate.slice(0, 4));
+  const century = Math.floor((year - 1) / 100) + 1;
+  const decade = Math.floor(year / 10) * 10;
   return {
     birthCode,
-    lifeCode: { value: result.commonSum, display: String(result.commonSum) },
+    basis: {
+      birth: `${year} 年出生｜第 ${century} 世紀・${decade} 年代（${decade}–${decade + 9}）。那時家裡看重的事，今天還影響你的選擇嗎？西元年拆成 ${pad2(p.a)}、${pad2(p.b)}，加上 ${pad2(p.c)} 月、${pad2(p.d)} 日。總和的各位數只加一次，得到第五格。`,
+      life: '第一排五格相加。五橫、五直、兩條對角線，十二線總和相同。',
+      lucky: `取第一排第五格 ${pad2(result.fifth)}。水是這一格的固定五行。`,
+    },
+    lifeCode: { value: result.commonSum, display: String(result.commonSum), numberLabel: String(result.commonSum).padStart(3, '0') },
     luckyCode: birthCode[4],
     calc: {
       parts: [p.a, p.b, p.c, p.d].map(pad2).join('＋') + '＝' + result.partsSum,

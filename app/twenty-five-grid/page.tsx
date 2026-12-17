@@ -27,6 +27,8 @@ import { readCanonicalBirthProfile, saveCanonicalBirthProfile } from '@/lib/cano
 import type { CanonicalBirthProfile } from '@/lib/canonical-birth-profile';
 import TaijiVeil from '@/components/numerology/TaijiVeil';
 import { buildFullLines, summarizeFullLines } from '@/lib/twenty-five-grid/full-lines';
+import { useCodeGuide } from './CodeGuide';
+import { buildLifeEvidence } from '@/lib/twenty-five-grid/life-evidence';
 import LifeCodesSection from './LifeCodesSection';
 import LinePatternBar from './LinePatternBar';
 import Zone from './Zone';
@@ -57,7 +59,7 @@ export default function TwentyFiveGridPage() {
   const [saved, setSaved] = useState(false);
   const [replaceWarn, setReplaceWarn] = useState(false);
   const [profile, setProfile] = useState<CanonicalProfileLike | null>(null);
-  const [bazi, setBazi] = useState<BaziExtensionView | { state: 'error'; reason: string } | null>(null);
+  const [response, setResponse] = useState<Parameters<typeof buildLifeEvidence>[3]>(null);
   const [asuraCtx, setAsuraCtx] = useState<AsuraContext>({ kind: 'overview' });
   const [openTwelve, setOpenTwelve] = useState(false);
   const [tilting, setTilting] = useState(false);
@@ -85,15 +87,22 @@ export default function TwentyFiveGridPage() {
   const readiness = useMemo(() => baziExtensionReadiness(profile), [profile]);
   const sameDate = Boolean(ok && readiness.ok && 'input' in readiness && readiness.input.birthDate === ok.result.birthDate);
   useEffect(() => {
-    setBazi(null);
+    setResponse(null);
     if (!ok || !sameDate || !('input' in readiness)) return;
     let alive = true;
+    const setBazi = (value: BaziExtensionView | { state: 'error'; reason: string }) => {
+      if (alive) setResponse({ input: readiness.input, value });
+    };
     import('@/lib/twenty-five-grid/bazi-extension').then((m) => {
       if (!alive) return;
       try { setBazi(m.buildBaziExtension(readiness.input, taipeiToday())); } catch (e) { setBazi({ state: 'error', reason: e instanceof Error ? e.message : '八字模組未完成計算' }); }
     }).catch(() => { if (alive) setBazi({ state: 'error', reason: '八字模組載入失敗，請稍後再試。' }); });
     return () => { alive = false; };
   }, [ok, sameDate, readiness]);
+  const bazi = sameDate && 'input' in readiness && response?.input === readiness.input ? response.value : null;
+  const evidence = useMemo(() => ok ? safe(() => buildLifeEvidence(ok.result, profile, readiness, response)) : null,
+    [ok, profile, readiness, response]);
+  const guide = useCodeGuide(ok?.result ?? null);
   const baziReady = bazi && bazi.state === 'ready' ? bazi : null;
 
   const teacher = useMemo(() => (ok ? safe(() => buildTwentyFiveGridTeacher(ok.result)) : null), [ok]);
@@ -130,6 +139,7 @@ export default function TwentyFiveGridPage() {
   }, [runId]);
 
   const submit = () => {
+    guide.clear(); setResponse(null);
     setPicked(null); setPickedLine(null); setSaved(false); setAsuraCtx({ kind: 'overview' }); setFlId('row-1');
     const next = buildGridView(date);
     setView(next); setRunId((n) => n + 1);
@@ -161,12 +171,14 @@ export default function TwentyFiveGridPage() {
   const linePositions = pickedLine && stats ? stats.lines.find((l) => l.id === pickedLine)?.positions ?? [] : [];
   const oldPick = pickedValue !== null || linePositions.length > 0;
   const pickFullLine = (id: string) => {
+    guide.clear();
     setFlId(id);
     if (picked !== null || pickedLine !== null) setAsuraCtx({ kind: 'overview' });
     setPicked(null); setPickedLine(null);
   };
   const pickCell = (index: number) => {
     if (!stats) return;
+    guide.clear();
     const next = picked === index ? null : index;
     setPicked(next); setPickedLine(null);
     setAsuraCtx(next ? { kind: 'cell', index: next } : { kind: 'overview' });
@@ -184,7 +196,7 @@ export default function TwentyFiveGridPage() {
         <section className={s.card}>
           <label className={s.label} htmlFor="grid25-date">西元出生日期</label>
           <div className={s.row}>
-            <input id="grid25-date" data-testid="grid25-date" className={s.input} type="date" autoComplete="off" min={TWENTY_FIVE_GRID_RANGE.min} max={TWENTY_FIVE_GRID_RANGE.max} value={date} onChange={(e) => { setDate(e.target.value); setView(null); setPrefilled(false); }} />
+            <input id="grid25-date" data-testid="grid25-date" className={s.input} type="date" autoComplete="off" min={TWENTY_FIVE_GRID_RANGE.min} max={TWENTY_FIVE_GRID_RANGE.max} value={date} onChange={(e) => { guide.clear(); setDate(e.target.value); setView(null); setPrefilled(false); }} />
             <button type="button" data-testid="grid25-go" className={s.go} onClick={submit}>排盤</button>
           </div>
           {prefilled && <p className={s.chipLine} data-testid="grid25-prefilled"><span className={s.chip}>已帶入本機出生資料</span></p>}
@@ -211,17 +223,18 @@ export default function TwentyFiveGridPage() {
             <section ref={resultRef} className={s.card + ' ' + s.resultCard} data-testid="grid25-result">
               <h2 className={s.h2}>【我的二十五宮格】</h2>
               <div className={s.sumBadge}><span>共同總和</span><b data-testid="grid25-sum">{result.commonSum}</b><em>12 線實算全等 ✓</em></div>
-              <div className={s.board}>
+              {guide.controls(evidence)}
+              <div className={s.board} data-guided={guide.step ? 'true' : undefined}>
                 <div className={s.tiltStage} ref={tiltRef}>
                   <div className={s.grid} role="grid" aria-label="二十五宮格">
                     {stats.cells.map((cell) => {
                       const same = pickedValue !== null && cell.value === pickedValue;
                       const onLine = linePositions.includes(cell.index);
-                      const flOrder = !oldPick && fl ? fl.cells.findIndex(([fr, fc]) => fr * 5 + fc + 1 === cell.index) + 1 : 0;
+                      const flOrder = guide.step ? guide.step.positions.indexOf(cell.index) + 1 : !oldPick && fl ? fl.cells.findIndex(([fr, fc]) => fr * 5 + fc + 1 === cell.index) + 1 : 0;
                       const flHit = flOrder > 0;
-                      const dim = (pickedValue !== null && !same) || (linePositions.length > 0 && !onLine) || (!oldPick && fl !== null && !flHit);
+                      const dim = guide.step ? !flHit : (pickedValue !== null && !same) || (linePositions.length > 0 && !onLine) || (!oldPick && fl !== null && !flHit);
                       return (
-                        <button type="button" key={cell.index} data-testid={'grid25-cell-' + cell.index} aria-pressed={same || onLine} className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same || onLine ? ' ' + s.same : '') + (dim ? ' ' + s.dim : '') + (flHit ? ' ' + s.flOn : '')} style={toneVars(cell.element)} onClick={() => pickCell(cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + cell.display + ' ' + cell.element}>
+                        <button type="button" key={cell.index} data-testid={'grid25-cell-' + cell.index} aria-pressed={guide.step ? flHit : same || onLine} className={s.cell + (cell.index === 13 ? ' ' + s.center : '') + (same || onLine ? ' ' + s.same : '') + (dim ? ' ' + s.dim : '') + (flHit ? ' ' + s.flOn : '')} style={toneVars(cell.element)} onClick={() => pickCell(cell.index)} aria-label={'第 ' + cell.index + ' 格 ' + cell.display + ' ' + cell.element}>
                           {cell.index === 13 && <span className={s.coreRing} aria-hidden="true" />}
                           {flHit && <span className={s.ord} aria-hidden="true">{flOrder}</span>}
                           <span className={s.num}>{cell.display}</span><span className={s.el}>{cell.element}</span>
@@ -229,7 +242,7 @@ export default function TwentyFiveGridPage() {
                       );
                     })}
                   </div>
-                  {fl && !oldPick && (
+                  {fl && !oldPick && !guide.step && (
                     <svg key={fl.id} className={s.trace} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-testid="grid25-trace">
                       {fl.cells.slice(1).map(([r2, c2], i) => {
                         const [r1, c1] = fl.cells[i];
@@ -289,7 +302,10 @@ export default function TwentyFiveGridPage() {
               </details>
             </section>
 
-            <LifeCodesSection result={result} />
+            <LifeCodesSection result={result} evidence={evidence} topic={guide.topic} onStart={(kind, button, guided) => {
+              setPicked(null); setPickedLine(null); setAsuraCtx({ kind: 'overview' });
+              guide.start(kind, button, guided);
+            }} />
 
             <Zone title="【五行生命密碼・輪迴因果】" open={zones.cycle} onToggle={() => toggleZone('cycle')} testId="grid25-zone-cycle">
               <svg viewBox="0 0 200 200" className={s.ring} aria-hidden="true">
@@ -307,7 +323,7 @@ export default function TwentyFiveGridPage() {
               <button type="button" className={s.toggle} aria-expanded={openLines} onClick={() => setOpenLines((v) => !v)}>{openLines ? '收起 12 條線' : '展開 12 條線加總'}</button>
               <div className={s.fold + (openLines ? ' ' + s.foldOpen : '')} aria-hidden={!openLines}>
                 <ul className={s.lines + ' ' + s.foldInner}>{stats.lines.map((l) => (
-                  <li key={l.id}><button type="button" className={s.lineBtn + (pickedLine === l.id ? ' ' + s.lineOn : '')} tabIndex={openLines ? 0 : -1} data-testid={'grid25-line-' + l.id} onClick={() => { const next = pickedLine === l.id ? null : l.id; setPickedLine(next); setPicked(null); setAsuraCtx(next ? { kind: 'line', id: next } : { kind: 'overview' }); }}><span>{l.label}</span><code>{l.values.map(pad2).join('+')}={l.total}</code></button></li>
+                  <li key={l.id}><button type="button" className={s.lineBtn + (pickedLine === l.id ? ' ' + s.lineOn : '')} tabIndex={openLines ? 0 : -1} data-testid={'grid25-line-' + l.id} onClick={() => { guide.clear(); const next = pickedLine === l.id ? null : l.id; setPickedLine(next); setPicked(null); setAsuraCtx(next ? { kind: 'line', id: next } : { kind: 'overview' }); }}><span>{l.label}</span><code>{l.values.map(pad2).join('+')}={l.total}</code></button></li>
                 ))}</ul>
               </div>
               <p className={s.meta}>中央第 13 格：<b>{stats.center.display}</b>（{stats.center.element}位）</p>

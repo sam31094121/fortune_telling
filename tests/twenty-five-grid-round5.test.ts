@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generateTwentyFiveGrid } from '../lib/twenty-five-grid/engine';
+import { buildLifeEvidence, consultationMessages } from '../lib/twenty-five-grid/life-evidence';
 import { buildGridMathFacts } from '../lib/twenty-five-grid/math-facts';
 import { buildAsuraContext, linesThrough, neighborRelations, type AsuraContext } from '../lib/twenty-five-grid/asura-context';
 import { baziExtensionReadiness, baziPathDirect, buildBaziExtension, BAZI_EXTENSION_TITLE } from '../lib/twenty-five-grid/bazi-extension';
@@ -96,6 +97,166 @@ test('頁面：八字層標明來源、缺時辰導向 /bazi、可拖曳傾斜�
   const css = readFileSync('app/twenty-five-grid/grid25.module.css', 'utf8');
   assert.ok(/\.tiltHandle[^}]*touch-action:\s*none/.test(css), '只有把手攔截觸控，頁面仍可捲動');
   assert.ok(!/\.board[^}]*touch-action:\s*none/.test(css) && !/\.grid[^}]*touch-action:\s*none/.test(css));
+});
+
+test('三密碼：同人四柱核對後才可引用，來源狀態與既有話術不改', () => {
+  const profile = { subjectType: 'SELF', calendarType: 'SOLAR', birthDate: SAMPLE.birthDate, birthTime: SAMPLE.birthTime, birthTimeKnown: true, timePrecision: 'EXACT', gender: 'MALE' };
+  const r = baziExtensionReadiness(profile);
+  assert.ok(r.ok);
+  const grid = generateTwentyFiveGrid(SAMPLE.birthDate);
+  const original = JSON.stringify(grid);
+  const answer = { input: r.input, value: buildBaziExtension(r.input, REF) };
+  const b = answer.value;
+  assert.ok(b.state === 'ready' && b.lifeEvidence);
+  const view = buildLifeEvidence(grid, profile, r, answer);
+  assert.ok(view?.chart);
+  for (const p of b.pillars) assert.ok(view.chart.birth.includes(p.label + ' ' + p.ganZhi));
+  assert.ok(view.chart.ziwei.includes(b.lifeEvidence.ming));
+  assert.ok(view.chart.pattern.includes(b.pattern.sourceStatus));
+  assert.ok(view.chart.water.includes('水 ' + b.lifeEvidence.water + ' 字'));
+  if (!b.lifeEvidence.gods) assert.ok(view.chart.water.includes('暫時無法取得'));
+  assert.deepEqual(view.chart.lines, buildAsuraContext(grid, { kind: 'bazi', facts: b.facts }).lines.slice(0, 2));
+  assert.match(view.chart.voiceSource, /八字.json L169–177/);
+  assert.equal(JSON.stringify(grid), original);
+  assert.equal(JSON.stringify(view).includes(SAMPLE.birthTime), false);
+  const other = { ...profile, gender: 'FEMALE', birthTime: '08:00' };
+  assert.equal(buildLifeEvidence(grid, other, baziExtensionReadiness(other), answer)?.chart, null);
+  assert.equal(buildLifeEvidence(generateTwentyFiveGrid('1974-06-28'), profile, r, answer)?.chart, null);
+  assert.equal(buildLifeEvidence(grid, profile, r, { input: r.input, value: { ...b, pillarCheck: { passed: false, mismatches: [] } } })?.chart, null);
+  assert.deepEqual(buildLifeEvidence(grid, profile, r, answer), view);
+});
+
+test('三密碼：缺時辰只留驗算結果，失敗不補盤', () => {
+  const grid = generateTwentyFiveGrid('1974-06-28');
+  const p = { subjectType: 'SELF', calendarType: 'SOLAR', birthDate: grid.birthDate, gender: 'FEMALE' };
+  const r = baziExtensionReadiness(p);
+  const v = buildLifeEvidence(grid, p, r, null);
+  assert.ok(v && !v.chart && v.status?.includes('出生時辰'));
+  assert.equal(v.codes.lifeCode.value, 137);
+  assert.equal(v.codes.luckyCode.display, '10');
+  assert.deepEqual(v.arithmetic, buildAsuraContext(grid, { kind: 'line', id: 'row-1' }).lines);
+  assert.ok(v.arithmetic[1].text.includes('137'));
+  assert.match(v.label, /平台白話解讀/);
+  assert.equal(buildLifeEvidence({ ...grid, commonSum: 138 }, p, r, null), null);
+});
+
+test('第五格：十句只按驗算水位整值匹配，河圖成土不改水位', () => {
+  const titles = ['泉眼・指路','春雨・鼓舞','引水・啟蒙','清泉・點醒','水庫・托底','匯流・牽線','推浪・助陣','灌溉・栽培','水閘・把關','入海・成全'];
+  const dates = ['1952-01-28','1953-01-28', ...Array.from({ length: 8 }, (_, i) => '1900-01-0' + (i + 1))];
+  const skill = JSON.parse(readFileSync('docs/技能戰鬥檔案/鬼魅阿修羅/二十五宮格第五格.json', 'utf8'));
+  assert.equal(skill.entries.length, 10);
+  dates.forEach((date, i) => {
+    const g = generateTwentyFiveGrid(date);
+    const before = JSON.stringify(g);
+    const v = buildLifeEvidence(g, null, baziExtensionReadiness(null), null);
+    assert.ok(v?.fifthGuide);
+    assert.equal(g.fifth, i + 1);
+    assert.equal(v.fifthGuide.code, String(i + 1).padStart(2, '0'));
+    assert.equal(v.fifthGuide.title, titles[i]);
+    assert.ok(!('mapping' in v.fifthGuide) && !('entries' in v.fifthGuide));
+    assert.deepEqual(titles.filter(title => JSON.stringify(v.fifthGuide).includes(title)), [titles[i]]);
+    assert.equal(v.fifthGuide.text, skill.entries[i].text);
+    assert.equal(v.fifthGuide.number, '一二三四五六七八九十'[i] + (i < 5 ? '生' : '成') + '水火木金土水火木金土'[i]);
+    assert.equal(v.codes.luckyCode.element, '水');
+    assert.match(v.fifthGuide.url, /圖翼卷01#五行生成數解$/);
+    assert.match(v.fifthGuide.provenance, /本站引申/);
+    assert.equal(JSON.stringify(g), before);
+  });
+});
+
+test('第五格：換人、11 同尾及其他格、驗算異常、偽造第五格均不借句', () => {
+  const read = (g: ReturnType<typeof generateTwentyFiveGrid>) =>
+    buildLifeEvidence(g, null, baziExtensionReadiness(null), null)?.fifthGuide ?? null;
+  const a = generateTwentyFiveGrid('1974-06-28');
+  const first = read(a);
+  assert.equal(first?.text, '很多人陪你開頭，他在最後還願意留下來，陪你把事情做完。');
+  const b = generateTwentyFiveGrid('1900-01-09');
+  assert.equal(b.fifth, 11);
+  assert.ok(b.firstRow.includes(1));
+  assert.equal(read(b), null);
+  assert.equal(read(generateTwentyFiveGrid('1951-01-28')), null);
+  assert.equal(read({ ...a, verification: { ...a.verification, ok: false } }), null);
+  assert.equal(read({ ...a, verified: false }), null);
+  for (const fifth of [0, 1, 11, 20]) {
+    assert.equal(read({ ...a, fifth, firstRow: [...a.firstRow.slice(0, 4), fifth] }), null);
+  }
+  assert.deepEqual(read(a), first);
+  assert.equal(TWENTY_FIVE_GRID_INTERPRETATION_ENABLED, false);
+});
+
+test('找貴人：兩入口同一問句，當次雙碼、10 專句、02 原句、越界通用問題與官方入口', () => {
+  const lookup = (date: string) => buildLifeEvidence(generateTwentyFiveGrid(date), null, baziExtensionReadiness(null), null)?.consultation;
+  const a = lookup('1974-06-28'), b = lookup('1953-01-28'), c = lookup('1900-01-09');
+  assert.ok(a && b && c);
+  assert.equal(a.question, '老師，我的影響生命密碼是137，貴人號碼是10。我現在卡在最後一步，可以從身邊哪些人開始找？');
+  assert.ok(a.steps);
+  assert.equal(a.steps.prompt, '你還差哪一步？');
+  assert.deepEqual(a.steps.choices.map(x => x.label), ['幫我檢查', '陪我決定', '一起完成']);
+  assert.equal(a.steps.choices[0].prompt, '上次誰幫你看出遺漏？');
+  assert.equal(a.steps.choices[0].request, '我快做完了，你方便幫我看一下有沒有漏掉什麼嗎？');
+  assert.match(a.steps.choices[1].request, /決定/);
+  assert.match(a.steps.choices[2].request, /做完/);
+  assert.equal(a.steps.hint, '從做過同類事情的同事或朋友想起。');
+  for (const choice of a.steps.choices) assert.doesNotMatch(choice.request, /老師|密碼|137/);
+  assert.equal(b.steps, null);
+  assert.equal(c.steps, null);
+  assert.deepEqual(a.topics, ['工作', '人際', '生活', '還沒想好']);
+  for (const data of [a, b, c]) {
+    assert.equal(consultationMessages(data, null, null).teacher, data.question);
+    assert.equal(consultationMessages(data, '還沒想好', null).teacher, data.question);
+    assert.equal(consultationMessages(data, '未授權', 99).teacher, data.question);
+    for (const topic of data.topics.slice(0, 3)) {
+      const choices = data.steps?.choices ?? data.genericChoices;
+      choices.forEach((item, i) => {
+        const msg = consultationMessages(data, topic, i);
+        assert.ok(msg.person);
+        assert.ok(msg.person.includes(topic) && msg.person.endsWith(item.request));
+        assert.ok(msg.teacher.includes(topic) && msg.teacher.includes(item.label));
+        assert.doesNotMatch(msg.person, /密碼|老師/);
+        if (data !== a) assert.doesNotMatch(msg.person + msg.teacher, /最後一步|入海/);
+      });
+    }
+  }
+  assert.match(lookup('1900-01-08')!.question, /是38，貴人號碼是10/);
+  assert.equal(b.guide, '你想試又怕失敗，他說「我陪你試一次」。');
+  assert.equal(b.question, '老師，我的影響生命密碼是103，貴人號碼是02。可以從身邊哪些人開始找？');
+  assert.equal(c.guide, undefined);
+  assert.equal(c.question, '可以從身邊哪些人開始找？');
+  assert.equal(c.code, '11');
+  assert.deepEqual(lookup('1974-06-28'), a);
+  assert.equal(a.contactUrl, 'https://line.me/R/ti/p/@497lembe');
+  assert.ok(readFileSync('app/page.tsx','utf8').includes("lineFriendHref = '" + a.contactUrl + "'"));
+  for (const file of ['CodeGuide', 'LifeCodesSection']) {
+    assert.ok(readFileSync('app/twenty-five-grid/' + file + '.tsx','utf8').includes('<AskTeacher data={evidence.consultation}'));
+  }
+  const invalid = { ...generateTwentyFiveGrid('1974-06-28'), verified: false };
+  assert.equal(buildLifeEvidence(invalid, null, baziExtensionReadiness(null), null), null);
+});
+
+test('三位格式只給影響生命密碼號碼欄，十二線和、白話、問句與第五格保留原值', () => {
+  for (const [date, total, label] of [
+    ['1926-01-28', 85, '085'], ['1947-01-28', 109, '109'], ['1974-06-28', 137, '137'], ['1900-01-08', 38, '038'],
+  ] as const) {
+    const grid = generateTwentyFiveGrid(date);
+    const view = buildLifeEvidence(grid, null, baziExtensionReadiness(null), null);
+    assert.ok(view?.consultation);
+    assert.equal(view.codes.lifeCode.numberLabel, label);
+    assert.equal(view.consultation.numberLabel, label);
+    assert.equal(view.consultation.sum, String(total));
+    assert.equal(view.codes.lifeCode.value, total);
+    assert.equal(view.codes.luckyCode.display, String(grid.fifth).padStart(2, '0'));
+    assert.equal(grid.lineSums.length, 12);
+    assert.ok(grid.lineSums.every(line => line.total === total && line.values.reduce((a,b) => a+b,0) === total));
+    assert.ok(view.codes.calc.total.endsWith('＝' + total));
+    if (total < 100) {
+      assert.ok(!JSON.stringify(view.arithmetic).includes(label));
+      for (const topic of view.consultation.topics) {
+        const msg = consultationMessages(view.consultation, topic, 0);
+        assert.ok(!msg.teacher.includes(label));
+        if (view.fifthGuide) assert.ok(msg.teacher.includes(String(total)));
+      }
+    }
+  }
 });
 
 console.log('\n天地人二十五宮格 第五輪 ' + passed + ' 項全過');

@@ -2,10 +2,49 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generateTwentyFiveGrid, pad2, type TwentyFiveGridResult } from '../lib/twenty-five-grid/engine';
-import { buildLifeCodes } from '../lib/twenty-five-grid/life-codes';
+import { buildCodeGuide, buildLifeCodes } from '../lib/twenty-five-grid/life-codes';
 
 let passed = 0;
 const test = (name: string, fn: () => void) => { fn(); passed += 1; console.log('  ✓ ' + name); };
+test('出生世紀只依驗算過的國曆年，跨世紀與換人均不改原盤', () => {
+  for (const [date, century, decade] of [
+    ['1900-01-01', 19, 1900], ['1900-12-31', 19, 1900], ['1901-01-01', 20, 1900], ['1974-06-28', 20, 1970],
+    ['1979-12-31', 20, 1970], ['1980-01-01', 20, 1980], ['1999-12-31', 20, 1990], ['2000-01-01', 20, 2000],
+    ['2000-12-31', 20, 2000], ['2001-01-01', 21, 2000], ['2099-12-31', 21, 2090], ['2023-12-31', 21, 2020],
+    ['1974-06-28', 20, 1970],
+  ] as const) {
+    const g = generateTwentyFiveGrid(date);
+    const before = JSON.stringify(g);
+    const c = buildLifeCodes(g);
+    assert.ok(c);
+    assert.ok(c.basis.birth.startsWith(`${date.slice(0, 4)} 年出生｜第 ${century} 世紀・${decade} 年代（${decade}–${decade + 9}）。那時家裡看重的事，今天還影響你的選擇嗎？`));
+    assert.equal(JSON.stringify(g), before);
+    if (date === '2023-12-31') {
+      assert.equal(c.lifeCode.value, 100);
+      assert.equal(c.calc.total, '86＋14＝100');
+    }
+    assert.equal(buildLifeCodes({ ...g, birthDate: '' }), null);
+    assert.equal(buildLifeCodes({ ...g, verified: false }), null);
+  }
+});
+test('演示以格位定位，十二線依序與驗算相符；重數、閏日、換人不沿用舊值', () => {
+  for (const date of ['1974-06-28', '2006-06-06', '2000-02-29', '1990-03-15']) {
+    const grid = generateTwentyFiveGrid(date);
+    const guide = buildCodeGuide(grid);
+    assert.ok(guide);
+    assert.deepEqual(guide.birth.map(x => x.positions), [[1],[1,2],[1,2,3],[1,2,3,4],[1,2,3,4,5],[1,2,3,4,5]]);
+    assert.deepEqual(guide.lucky[0].positions, [5]);
+    assert.ok(guide.lucky[0].formula.endsWith(String(grid.fifth).padStart(2,'0') + ' 水'));
+    assert.equal(guide.life.length, 12);
+    guide.life.forEach((step, i) => {
+      const expected = Array.from({ length: 5 }, (_, k) => i < 5 ? 5*i+k+1 : i < 10 ? 5*k+i-4 : i === 10 ? 6*k+1 : 4*k+5);
+      assert.deepEqual(step.positions, expected);
+      assert.deepEqual(expected.map(n => grid.matrix.flat()[n-1]), grid.lineSums[i].values);
+      assert.ok(step.formula.endsWith('＝' + grid.commonSum));
+    });
+    assert.equal(buildCodeGuide({ ...grid, verified: false }), null);
+  }
+});
 console.log('天地人二十五宮格 生命三密碼');
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 
@@ -16,6 +55,9 @@ test('驗收 1974-06-28：投胎密碼 19・74・06・28・10（木火土金水�
   assert.deepEqual(c.birthCode.map((x) => x.display), ['19', '74', '06', '28', '10']);
   assert.deepEqual(c.birthCode.map((x) => x.element), ['木', '火', '土', '金', '水']);
   assert.deepEqual(c.birthCode.map((x) => x.value), g.firstRow);
+  assert.match(c.basis.birth, /19、74.*06 月、28 日.*只加一次/);
+  assert.match(c.basis.life, /五橫、五直、兩條對角線/);
+  assert.match(c.basis.lucky, /第五格 10.*水/);
   assert.equal(c.lifeCode.value, g.commonSum); assert.equal(c.lifeCode.display, '137');
   assert.equal(c.luckyCode.value, g.fifth); assert.equal(c.luckyCode.display, '10'); assert.equal(c.luckyCode.element, '水');
 });
@@ -70,7 +112,9 @@ test('版面與內容：只掛在宮格卡片之後；無意境、吉凶、貴�
   assert.ok(page.indexOf('<LifeCodesSection') > page.indexOf('data-testid="grid25-result"'));
   assert.ok(page.indexOf('<LifeCodesSection') < page.indexOf('【五行生命密碼・輪迴因果】'));
   const comp = readFileSync('app/twenty-five-grid/LifeCodesSection.tsx', 'utf8');
-  for (const w of ['意境', '吉凶', '貴人', '阿修羅']) assert.ok(!comp.includes(w), w);
+  for (const w of ['意境', '吉凶', '貴人']) assert.ok(!comp.includes(w), w);
+  assert.match(comp, /<summary>阿修羅命魂解說與依據<\/summary>/);
+  assert.equal(comp.replace('<summary>阿修羅命魂解說與依據</summary>', '').includes('阿修羅'), false);
   assert.deepEqual(Array.from(comp.matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g), m => m[1]), ['投胎出生密碼', '影響生命密碼', '終身幸運密碼']);
   const css = readFileSync('app/twenty-five-grid/grid25.module.css', 'utf8');
   const block = css.slice(css.indexOf('生命三密碼：三層'));

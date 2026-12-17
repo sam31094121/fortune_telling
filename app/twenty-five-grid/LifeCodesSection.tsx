@@ -7,12 +7,19 @@
  * 每個密碼附一句白話導讀，只說明這個數字是什麼（出生五格／五格總和／第五格），不加任何額外意義。
  */
 import { ELEMENT_TONES } from '@/lib/twenty-five-grid/palette';
-import { buildLifeCodes } from '@/lib/twenty-five-grid/life-codes';
+import type { LifeEvidence } from '@/lib/twenty-five-grid/life-evidence';
+import { buildLifeCodes, type GuideKind } from '@/lib/twenty-five-grid/life-codes';
 import { resolveSkillScene } from '@/lib/skill-hub';
 import type { TwentyFiveGridResult } from '@/lib/twenty-five-grid/engine';
 import s from './grid25.module.css';
+import AskTeacher from './AskTeacher';
 
-export default function LifeCodesSection({ result }: { result: TwentyFiveGridResult }) {
+export default function LifeCodesSection({ result, evidence, onStart, topic }: {
+  topic: string | null;
+  result: TwentyFiveGridResult;
+  evidence: LifeEvidence;
+  onStart: (kind: GuideKind, button: HTMLButtonElement, guided?: boolean) => void;
+}) {
   let codes = null;
   let hubLabel = '';
   try {
@@ -26,8 +33,10 @@ export default function LifeCodesSection({ result }: { result: TwentyFiveGridRes
   return (
     <section className={s.card + ' ' + s.codes} data-testid="grid25-codes">
       <h2 className={s.h2}>【生命三密碼】</h2>
+      <button type="button" className={s.walk} onClick={e => onStart('birth', e.currentTarget, true)}>帶我看懂　›</button>
       <div className={s.codeLayer + ' ' + s.codeBirth} data-testid="grid25-code-birth">
         <h3 className={s.codeName}>投胎出生密碼</h3>
+        <button type="button" className={s.codePlay} aria-label="演示投胎出生密碼" onClick={e => onStart('birth', e.currentTarget)}>▶</button>
         <p className={s.codeGuide} data-testid="grid25-code-guide-birth">這是你入世時帶著的底子：生日拆出的四段數字，再加上第五格。</p>
         <ol className={s.codeCells}>
           {codes.birthCode.map((c) => {
@@ -43,11 +52,14 @@ export default function LifeCodesSection({ result }: { result: TwentyFiveGridRes
       <div className={s.codeDuo}>
         <div className={s.codeLayer + ' ' + s.codeLife} data-testid="grid25-code-life">
           <h3 className={s.codeName}>影響生命密碼</h3>
+        <button type="button" className={s.codePlay} aria-label="演示影響生命密碼" onClick={e => onStart('life', e.currentTarget)}>▶</button>
           <p className={s.codeGuide} data-testid="grid25-code-guide-life">五格加總的結果，像串起整張宮格的一條主線。</p>
-          <b className={s.codeBig} data-testid="grid25-code-life-value">{codes.lifeCode.display}</b>
+          <b className={s.codeBig} data-testid="grid25-code-life-value">{codes.lifeCode.numberLabel}</b>
+          {evidence?.consultation && <AskTeacher data={evidence.consultation} topic={topic} />}
         </div>
         <div className={s.codeLayer + ' ' + s.codeLucky} data-testid="grid25-code-lucky" style={{ ['--el-deep' as string]: lucky.deep, ['--el' as string]: lucky.base, ['--el-lift' as string]: lucky.lift, color: lucky.text }}>
           <h3 className={s.codeName}>終身幸運密碼</h3>
+        <button type="button" className={s.codePlay} aria-label="演示終身幸運密碼" onClick={e => onStart('lucky', e.currentTarget)}>▶</button>
           <p className={s.codeGuide} data-testid="grid25-code-guide-lucky">生日數字加總後的第五格，是你一路帶著的那一格。</p>
           <b className={s.codeBig} data-testid="grid25-code-lucky-value">{codes.luckyCode.display}</b>
           <span className={s.codeEl}>{codes.luckyCode.element}</span>
@@ -55,11 +67,27 @@ export default function LifeCodesSection({ result }: { result: TwentyFiveGridRes
       </div>
       <details className={s.codeCalcBox}>
         <summary>算式</summary>
+        <p className={s.codeCalc}>{codes.basis.birth}</p>
         <p className={s.codeCalc} data-testid="grid25-code-calc-parts">{codes.calc.parts}</p>
         <p className={s.codeCalc} data-testid="grid25-code-calc-digits">{codes.calc.digits}</p>
+        <p className={s.codeCalc}>{codes.basis.life}</p>
         <p className={s.codeCalc} data-testid="grid25-code-calc-total">{codes.calc.total}</p>
+        <p className={s.codeCalc}>{codes.basis.lucky}</p>
         <p className={s.codeStatus} data-testid="grid25-code-status">{hubLabel}</p>
       </details>
+      {evidence && <details className={s.codeCalcBox}>
+        <summary>阿修羅命魂解說與依據</summary>
+        <p>{evidence.label}</p><p>{evidence.source}</p>
+        {evidence.arithmetic.map(line => <p key={line.mode}><b>{line.mode}</b>　{line.text}</p>)}
+        {evidence.chart ? <>
+          <p>{evidence.chart.birth}</p><p>{evidence.chart.ziwei}</p>
+          <p>{evidence.chart.life}</p><p>{evidence.chart.pattern}</p><p>{evidence.chart.strength}</p>
+          <p>{evidence.chart.water}</p><p>{evidence.chart.voiceSource}</p>
+          {evidence.chart.lines.map(line => <p key={line.mode}><b>{line.mode}</b>　{line.text}</p>)}
+          <p>{evidence.chart.detail}</p>
+        </> : <p>{evidence.status}</p>}
+        <p>數字與命盤的個人判讀 · {evidence.pending} · 出處待補</p>
+      </details>}
     </section>
   );
 }
