@@ -30,15 +30,21 @@ export function calculateDaishi(input: unknown, question: unknown = undefined, l
   const changed = describeHexagramLines(lines.map(line => line.moving ? 1 - line.yang : line.yang));
   const reading = readClassicalPassages(primary.kingWen, changed.kingWen, moving.map(line => line.position));
   // 本卦卦辭作背景；主要取辭與並讀次序仍由原取辭規則決定。
-  const background = reading.passages.find(passage => passage.id === `${primary.kingWen}-0`)
-    ?? readClassicalPassages(primary.kingWen, primary.kingWen, []).passages[0];
+  const selectedBackground = reading.passages.find(passage => passage.id === `${primary.kingWen}-0`);
+  const background = selectedBackground ?? readClassicalPassages(primary.kingWen, primary.kingWen, []).passages[0];
   const changingText = moving.length ? moving.map(line => line.label).join('、') + '動' : '無動爻，本卦不變';
   return {
     status: 'CALCULATED' as const, question: typeof question === 'string' ? question.trim() : '', ruleVersion: rule.version,
     primary, changed,
     reading,
     asuraGuide: {
-      background: { title: background.title, id: background.id, url: background.source.url, modern: approvedModernReading(background, undefined, localPreview) },
+      background: {
+        title: background.title, id: background.id, url: background.source.url,
+        modern: approvedModernReading(background, undefined, localPreview),
+        supplement: selectedBackground ? null : {
+          ...background, priority: 'background' as const, priorityLabel: '本卦背景・不列入此次取辭',
+        },
+      },
       overview: `先看這次的卦象。本卦是第 ${primary.kingWen} 卦「${primary.name}」。${changingText}。${moving.length ? `變卦是第 ${changed.kingWen} 卦「${changed.name}」。` : ''}`,
       passages: reading.passages.map(passage => ({
         id: passage.id, title: passage.title, priority: passage.priority, modern: approvedModernReading(passage, undefined, localPreview),

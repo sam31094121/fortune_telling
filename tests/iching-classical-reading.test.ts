@@ -37,12 +37,31 @@ assert.equal(approvedModernReading(primaryPassage, { ...reviewed, quote: '不屬
 assert.equal(approvedModernReading(readClassicalPassages(2, 2, []).passages[0], reviewed), null);
 
 const seen = new Set<string>();
+let supplements = 0;
 const correctionCases = new Map<string, {coins: string[]; passage: ReturnType<typeof readClassicalPassages>['passages'][number]}>();
 for(let base=0;base<64;base++) for(let changes=0;changes<64;changes++) {
   const coins=Array.from({length:6},(_,i)=>base&(1<<i) ? changes&(1<<i)?'333':'223' : changes&(1<<i)?'222':'233');
   const result=calculateDaishi(coins,'測試問題，不用於生成答案');
   const reading=result.reading;
   assert.equal(result.asuraGuide.background.id, `${result.primary.kingWen}-0`);
+  const background = result.asuraGuide.background;
+  const selected = reading.passages.some(p => p.id === background.id);
+  assert.equal(background.supplement === null, selected);
+  if (background.supplement) {
+    supplements++;
+    assert.equal(background.supplement.priority, 'background');
+    assert.match(background.supplement.priorityLabel, /不列入此次取辭/);
+  }
+  const articles = [...reading.passages, ...(background.supplement ? [background.supplement] : [])];
+  assert.equal(new Set(articles.map(p => p.id)).size, articles.length);
+  const article = articles.find(p => p.id === background.id)!;
+  const original = skill.classicalCorpus.find(c => c.kingWen === result.primary.kingWen)!;
+  assert.equal(article.text, original.passages[0].text);
+  assert.equal(article.source.passageSha256, original.passages[0].sha256);
+  assert.equal(article.source.url, original.sourceUrl);
+  assert.equal(background.url, article.source.url);
+  assert.deepEqual(article.source.corrections, original.passages[0].corrections);
+  assert.deepEqual(article.parallelEdition, skill.parallelEditionReferences.find(p => p.id === background.id));
   assert.ok(result.asuraGuide.overview.includes(`第 ${result.primary.kingWen} 卦「${result.primary.name}」`));
   assert.ok(result.asuraGuide.overview.includes(result.changingText));
   assert.equal(result.asuraGuide.overview.includes('變卦是'), changes !== 0);
@@ -67,6 +86,7 @@ for(let base=0;base<64;base++) for(let changes=0;changes<64;changes++) {
   assert.equal('verdict' in result,false);
 }
 assert.equal(seen.size,64+384+2,'全部450個卦辭/爻辭/二用段落都可達');
+assert.equal(supplements, 2752, '只在本卦卦辭未列入取辭時補上背景');
 const qian=calculateDaishi(['333','223','223','223','223','223']);
 assert.match(qian.reading.passages[0].text,/初九：潛龍勿用/);
 assert.match(qian.reading.passages[0].text,/張氏云/);

@@ -20,12 +20,24 @@ export default function DaishiCard() {
   const resultHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (result) resultHeading.current?.focus(); }, [result]);
   const [teacherOpen, setTeacherOpen] = useState(false);
-  useEffect(() => { setTeacherOpen(false); }, [result]);
+  const sourceJump = useRef(0);
+  useEffect(() => {
+    setTeacherOpen(false);
+    if (!result && typeof window !== 'undefined' && /^#classic-\d+-\d+$/.test(window.location.hash)) {
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
+    return () => { sourceJump.current++; };
+  }, [result]);
   function openClassic(event: { preventDefault(): void }, id: string) {
     event.preventDefault(); setTeacherOpen(true);
+    const jump = ++sourceJump.current;
     requestAnimationFrame(() => setTimeout(() => {
-      document.getElementById(`classic-${id}`)?.scrollIntoView({ block: 'start' });
-      history.replaceState(null, '', `#classic-${id}`);
+      if (jump !== sourceJump.current) return;
+      const article = document.getElementById(`classic-${id}`);
+      if (!article?.closest('details')?.open) return;
+      article.focus({ preventScroll: true });
+      article.scrollIntoView({ block: 'start' });
+      history.replaceState(history.state, '', `#classic-${id}`);
     }, 0));
   }
   const controller = useRef<AbortController | null>(null);
@@ -57,6 +69,7 @@ export default function DaishiCard() {
       if (id === requestId.current && !(error instanceof Error && error.name === 'AbortError')) setError('暫時無法取得卦象，請稍後重試。');
     } finally { if (id === requestId.current) setBusy(false); }
   }
+  const background = result?.asuraGuide?.background;
   return <main className={`${lux.stage} min-h-screen bg-[#080a10] px-4 py-5 text-amber-50 sm:px-6`}>
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <Link href="/" className="feature-home-link feature-home-link--cyan w-fit">返回首頁</Link>
@@ -128,11 +141,15 @@ export default function DaishiCard() {
           <p>{result.asuraGuide.overview}</p>
           {(result.asuraGuide.background?.modern?.draft || result.asuraGuide.passages.some(p => p.modern?.draft)) &&
             <p className="text-sm text-amber-200">本機試讀・白話稿待審</p>}
-          {result.asuraGuide.background && <div>
+          {background && <div>
             <p className="font-semibold">本卦怎麼看</p>
             {result.asuraGuide.background.modern?.lines?.map((line, i) => <p key={i}>{line}</p>) ??
               <p>{result.asuraGuide.background.modern?.text ?? '這卦的現代白話正在核對，你可以先看卦辭。'}</p>}
-            <a href={result.asuraGuide.background.url} target="_blank" rel="noreferrer" className="text-cyan-200 underline">{result.asuraGuide.background.title}原文</a>
+            {background.supplement === undefined
+              ? <a href={background.url} target="_blank" rel="noreferrer" className="text-cyan-200 underline">{background.title}原文</a>
+              : <a href={`#classic-${background.id}`} onClick={event => openClassic(event, background.id)} className="text-cyan-200 underline">
+                  {background.supplement ? '本卦背景' : '本卦背景・同此次取辭'}｜{background.title}原文
+                </a>}
           </div>}
           {result.asuraGuide.passages.map(passage => <div key={passage.id}>
             <p>{passage.priority === 'primary' ? '這次的重點' : '搭配這段一起看'}：<a className="text-cyan-200 underline" href={`#classic-${passage.id}`} onClick={event => openClassic(event, passage.id)}>{passage.title}</a></p>
@@ -162,7 +179,7 @@ export default function DaishiCard() {
           <p className="mt-2 text-sm leading-7 text-white/70">{result.reading.scope}</p>
           <p className="mt-3 rounded-xl border border-amber-200/20 bg-amber-200/5 p-3 leading-7 text-amber-100">取辭：{result.reading.selection.selection}</p>
           {result.reading.authorInferenceNote && <p className="mt-2 text-sm leading-6 text-white/65">{result.reading.authorInferenceNote}</p>}
-          {result.reading.passages.map(passage => <article key={passage.id} id={`classic-${passage.id}`} className={`${lux.passage} mt-4 rounded-2xl border border-amber-200/20 bg-black/20 p-4 sm:p-5`}>
+          {[...result.reading.passages, ...(background?.supplement ? [background.supplement] : [])].map(passage => <article key={passage.id} tabIndex={-1} id={`classic-${passage.id}`} className={`${lux.passage} mt-4 rounded-2xl border border-amber-200/20 bg-black/20 p-4 sm:p-5`}>
             <p className="text-sm tracking-widest text-amber-200/70">{passage.priorityLabel}</p>
             <h3 className="mt-2 font-serif text-xl font-semibold text-amber-50">{passage.title}</h3>
             <div className="mt-3"><p className="text-sm text-amber-100/80">經文與古注原文</p>
