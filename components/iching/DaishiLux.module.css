@@ -268,3 +268,56 @@
 @media print {
   .stage::before, .stage::after, .primary::after { display: none; }
 }
+.intro.panel { padding: 14px 22px; }
+.intro .rule { display: none; }
+.intro > div { align-items: center; }
+.intro .title { margin-top: 3px; }
+.recordLabel { display: inline-flex; }
+.instructions { color: #d2dfdf; font-size: .9rem; line-height: 1.65; }
+.instructions summary { cursor: pointer; padding-block: 10px; min-height: 44px; color: #e2c999; }
+.instructions p { margin-bottom: .75rem; }
+.progress { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); }
+.progress .step {
+  min-height: 44px; display: grid; place-items: center; border-radius: 50%; color: #bdc2cd;
+  font-family: serif; cursor: pointer;
+}
+.progress .step[aria-current] { box-shadow: none !important; }
+.progress .step::before { display: none; }
+.step span {
+  display: grid; place-items: center; width: min(36px, 94%); aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid #81796580; background: #0e121b;
+}
+.step[data-done=true]::after {
+  content: '✓'; position: absolute; bottom: 0; right: calc(50% - 21px);
+  background: #9de6d7; color: #123431; border-radius: 50%; font: bold 12px/15px sans-serif; width: 15px;
+}
+.step[data-done=true] span { color: #a0e9db; border-color: #599e95; background: #123431; }
+.step[aria-current] span {
+  color: #35240e; border-color: #fff0c2; background: linear-gradient(#fff1c7,#d5ae68);
+  box-shadow: 0 0 0 2px #372c19,0 0 0 3px #daba70;
+}
+.panel button:focus-visible, .panel summary:focus-visible { outline: 2px solid #a9f3fc; outline-offset: 2px; }
+.tray button[aria-pressed=true] { outline: 2px solid #ffdd89; outline-offset: 1px; box-shadow: 0 0 12px #ffc85c52; }
+.chartHeading { text-align: center; font-family: serif; font-size: 1.25rem; letter-spacing: .15em; color: #f6dea6; }
+.chartHeading:focus-visible { outline: 1px solid #efce8b; outline-offset: 3px; }
+.charts { display: flex; gap: 12px; margin: 14px 0; }
+.chart { flex: 1; text-align: center; padding: 12px 4px; border: 1px solid #d9b77950; border-radius: 16px; background: linear-gradient(150deg,#44362442,#090c14); color: #efce8b; }
+.chart strong { display: block; margin-top: 4px; font: bold clamp(17px,5vw,24px) serif; color: #fff5dc; }
+.bars { display: flex; flex-direction: column-reverse; gap: 6px; margin: 14px auto 4px; width: min(88px,80%); }
+.bars span { height: 6px; background: currentColor; border-radius: 1px; }
+.bars span[data-yang="0"] { background: linear-gradient(to right,currentColor 43%,transparent 43% 57%,currentColor 57%); }
+.changeNote { color: #e9d8b9; text-align: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #d9b77940; }
+@media (max-width: 639px) {
+  .stage { padding: 10px; }
+  .stage > div { gap: 10px; }
+  .stage .panel { padding: 14px; }
+  .stage .intro { padding: 10px 18px; }
+  .intro .title { font-size: 1.35rem; }
+  .intro .seal { width: 56px; height: 56px; }
+  .panel .tray { padding: 8px; }
+  .panel .field { padding: 8px; }
+  .recordLabel { display: none; }
+}
+@media (max-width: 340px) {
+  .progress { grid-template-columns: repeat(3,1fr); }
+}

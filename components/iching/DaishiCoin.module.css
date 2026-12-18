@@ -71,3 +71,13 @@
 @media print {
   .coin { transform: none; print-color-adjust: exact; }
 }
+.coin .bezel {
+  background: conic-gradient(from 20deg,#b28a52,#fff1c6 14%,#715335 26%,#dfbc7c 43%,#745538 55%,#ffe9b4 75%,#937448 90%,#b28a52);
+  box-shadow: inset 0 0 0 1px #ffedbc, inset 0 0 0 3px #50351470, inset 0 0 0 4px #ffefcbab;
+}
+.coin[data-face='背'] .engraving { color: #ffe5aa; text-shadow: 0 -1px #fff3ce,0 2px #8c612e,0 4px 3px #000; }
+.coin[data-face='字'] .engraving { color: #34423e; text-shadow: 0 1px #fff9df,0 -2px 1px #887d62; }
+.coin:not([data-face='unset'])::after {
+  content: ''; position: absolute; inset: -3px; pointer-events: none;
+  border: 1px solid #ffdf97; border-radius: 50%; box-shadow: 0 0 10px #f4c46850;
+}
