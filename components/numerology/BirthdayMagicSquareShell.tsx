@@ -1,6 +1,6 @@
 'use client';
 /**
- * 數字論好壞卡片（/numerology）的外框：上方放【我的生日數字方陣】入口，
+ * 易經八卦（/numerology）的外框：可選顯示【我的生日數字方陣】入口，
  * 點開後切到方陣畫面；原本的數字論好壞內容只是暫時隱藏（狀態保留），返回即回到原處。
  * 網址加上 #birthday-magic-square 可直接開啟方陣；手機返回鍵也能回到原功能。
  */
@@ -14,6 +14,7 @@ import x from './xuanmo.module.css';
 const BirthdayMagicSquare = dynamic(() => import('@/components/numerology/BirthdayMagicSquare'), { ssr: false, loading: () => null });
 
 export const BIRTHDAY_MAGIC_SQUARE_HASH = '#birthday-magic-square';
+const SHOW_BIRTHDAY_SQUARE_ENTRY = false;
 
 export default function BirthdayMagicSquareShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -62,7 +63,7 @@ export default function BirthdayMagicSquareShell({ children }: { children: React
       <TaijiVeil pending={!pagePainted || (open && !squareShown)} />
       {open ? (
         <BirthdayMagicSquare onBack={closeSquare} onShown={markSquareShown} />
-      ) : (
+      ) : SHOW_BIRTHDAY_SQUARE_ENTRY && (
         <div className={`${x.shellBar} px-4 pt-4 sm:px-6`}>
           <div className="mx-auto w-full max-w-3xl">
             <button
