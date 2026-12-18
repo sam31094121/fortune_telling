@@ -4,6 +4,30 @@ import BeastRigStage, { type BeastRigGeometry } from './BeastRigStage';
 import { rigFor, RIG_CARD_HIDDEN, RIG_IMPACT_MS, RIG_STRIKE_MS, type BeastRig } from '@/lib/beast-game/beast-rig';
 import { ART_RETRY_DELAYS_MS, MAX_ART_RETRIES, artOnError, artOnLoad, artRetry, initialArtState } from '@/lib/beast-game/match3/art-retry';
 
+// Share the frame budget across all attack sprites on this battlefield.
+const pendingFrames = new Set<() => void>();
+let frameRequest: number | null = null;
+function prepareNextFrame() {
+  frameRequest = null;
+  const next = pendingFrames.values().next().value;
+  if (next) {
+    pendingFrames.delete(next);
+    next();
+  }
+  if (pendingFrames.size) frameRequest = requestAnimationFrame(prepareNextFrame);
+}
+function scheduleFrame(work: () => void) {
+  pendingFrames.add(work);
+  if (frameRequest === null) frameRequest = requestAnimationFrame(prepareNextFrame);
+  return () => {
+    pendingFrames.delete(work);
+    if (!pendingFrames.size && frameRequest !== null) {
+      cancelAnimationFrame(frameRequest);
+      frameRequest = null;
+    }
+  };
+}
+
 export interface Match3Strike { key: number; targetId: string; attackerIds: string[]; summon?: { guardianId: string; sourceId: string } | null }
 /** Presentation only: consume recorded HP changes; never decide damage or eligibility. */
 export function match3RigAttackers(hits: readonly { attackerId?: string | null; amount: number }[], beforeHp: number, afterHp: number, actualDamage?: number): string[] {
@@ -105,7 +129,7 @@ function Strike({ rig, root, strike, tear, onImpact }: { rig: BeastRig; root: Re
     if (!ready || reduced || key === null) restore();
   }, [strike?.key, ready, reduced, restore, tear, rig.cardId]);
   const camera = useCallback(() => null, []);
-  return <BeastRigStage rig={rig} playKey={ready && !reduced && accepted === strike?.key && strike?.attackerIds.includes(rig.cardId) ? strike.key : null} onReady={setReady} measureGeometry={measure} cameraElement={camera} onFrame={frame} layerZIndex={51} stableMotion />;
+  return <BeastRigStage rig={rig} playKey={ready && !reduced && accepted === strike?.key && strike?.attackerIds.includes(rig.cardId) ? strike.key : null} onReady={setReady} measureGeometry={measure} cameraElement={camera} onFrame={frame} layerZIndex={51} stableMotion scheduleFrame={scheduleFrame} />;
 }
 export default function Match3RigAttack({ ids, root, strike, onImpact }: { ids: readonly string[]; root: RefObject<HTMLElement | null>; strike: Match3Strike | null; onImpact?: () => void }) {
   const lastImpact = useRef<number | null>(null);

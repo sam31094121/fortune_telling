@@ -140,7 +140,8 @@ export function shardOutsideReadabilityZones(x: number, y: number, size: number,
   return zones.every(zone => Math.hypot(x - zone.x, y - zone.y) > zone.radius + radius);
 }
 
-export default function BeastRigStage({ rig, playKey, delayMs = 0, onReady, onFrame, seek = null, measureGeometry, cameraElement, layerZIndex = 10, stableMotion = false, variant = 'attack', tint = '#ffd9a0' }: {
+export default function BeastRigStage({ rig, playKey, delayMs = 0, onReady, onFrame, seek = null, measureGeometry, cameraElement, layerZIndex = 10, stableMotion = false, scheduleFrame, variant = 'attack', tint = '#ffd9a0' }: {
+  scheduleFrame?: (work: () => void) => () => void;
   rig: BeastRig;
   /** 每次出擊換一個數字（用戰局 revision）；null＝待命，不畫 */
   playKey: number | null;
@@ -181,12 +182,14 @@ export default function BeastRigStage({ rig, playKey, delayMs = 0, onReady, onFr
     bitmaps.current = new Map();
     let cancelled = false;
     let pending = rig.frames.length;
+    const cancelFrames: (() => void)[] = [];
     let failed = false;
     const map = new Map<RigFrameId, HTMLImageElement>();
     for (const spec of rig.frames) {
       const image = new Image();
       image.decoding = 'async';
       image.onload = () => {
+        if (cancelled) return;
         // 先在背景解碼完才算就緒：否則第一次出招畫到畫布時才在主執行緒解碼（單張約 140ms），按寶珠就會卡一下。
         const settle = () => {
           if (cancelled) return;
@@ -194,12 +197,17 @@ export default function BeastRigStage({ rig, playKey, delayMs = 0, onReady, onFr
           if (--pending === 0 && !failed) { images.current = map; setLoaded(true); onReady?.(true); }
         };
         const toBitmap = () => (typeof createImageBitmap === 'function' ? createImageBitmap(image).then((bitmap) => { if (cancelled) bitmap.close(); else bitmaps.current.set(spec.id, bitmap); }, () => undefined) : Promise.resolve()).then(settle);
-        if (typeof image.decode === 'function') image.decode().then(toBitmap, toBitmap); else toBitmap();
+        const enqueue = () => {
+          if (cancelled) return;
+          if (scheduleFrame) cancelFrames.push(scheduleFrame(toBitmap));
+          else void toBitmap();
+        };
+        if (typeof image.decode === 'function') image.decode().then(enqueue, enqueue); else enqueue();
       };
       image.onerror = () => { if (!cancelled && !failed) { failed = true; onReady?.(false); } };
       image.src = rigFrameUrl(rig, spec.id);
     }
-    return () => { cancelled = true; bitmaps.current.forEach((b) => b.close()); };
+    return () => { cancelled = true; cancelFrames.forEach(cancel => cancel()); bitmaps.current.forEach((b) => b.close()); };
     // rig 與 onReady 在整個掛載期間不變
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rig.dir]);

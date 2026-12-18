@@ -286,6 +286,9 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
         if(opened.profile)campaign.profile=opened.profile;shared=opened;
       }
       if(owner==='guest' && cfg.id==='hard45' && campaign?.profile){
+        // Let an immediately disposed mount cancel before issuing a guest ticket.
+        await Promise.resolve();
+        if (!active) return;
         const response=await fetch('/api/beast-game/orb-guest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({profile:campaign.profile,seed:s,...(process.env.NODE_ENV==='development'&&new URLSearchParams(window.location.search).get('devChain')==='17'?{devChain:17}:{})})});
         const opened=await response.json();
         if(!response.ok)throw new Error(opened.error ?? '暫時無法開戰。');
@@ -616,9 +619,14 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     const current = readCampaign(init.owner);
     if (!current.ok || !current.profile) return;
     const book = init.resumeInput?.treasures ?? current.profile.treasures ?? { version: 1, counts: { SPACE:0, AIR:0, WATER:0, FIRE:0, EARTH:0 }, receipts: [] };
-    fetch('/api/beast-game/orb-treasures', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({book:{...book,receipts:[]},team:init.team,mode:cfg.id}), signal:controller.signal })
+    const loadCatalog = async () => {
+      if (cfg.id === 'hard45') await Promise.resolve();
+      if (controller.signal.aborted) return;
+      return fetch('/api/beast-game/orb-treasures', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({book:{...book,receipts:[]},team:init.team,mode:cfg.id}), signal:controller.signal })
       .then(async r => { if (!r.ok) throw new Error(); const catalog = await r.json(); if (catalogRevision.current === 0) setTreasures(catalog); })
       .catch(() => { if (!controller.signal.aborted) setLog('暫時無法讀取寶器，請重新進入戰場。'); });
+    };
+    void loadCatalog();
     return () => controller.abort();
   }, [rigEnabled, campaignEnabled, init.owner]);
   const turnRequest = useRef<AbortController | null>(null);

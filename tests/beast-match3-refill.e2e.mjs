@@ -127,7 +127,16 @@ try {
     await sleep(150);
     return releaseToReadyMs;
   };
+  const starts = { '/api/beast-game/orb-guest': 0, '/api/beast-game/orb-treasures': 0 };
+  await send('Network.enable');
+  ws.addEventListener('message', event => {
+    const m = JSON.parse(event.data);
+    if (m.method !== 'Network.requestWillBeSent' || m.params.request.method !== 'POST') return;
+    const path = new URL(m.params.request.url).pathname;
+    if (Object.hasOwn(starts, path)) starts[path]++;
+  });
   const start = async (wins, width) => {
+    for (const path of Object.keys(starts)) starts[path] = 0;
     // Layout audit exercises classic scrollbars. Select that mode before mounting
     // the battlefield, not after it has cached its mobile viewport geometry.
     await send('Emulation.setDeviceMetricsOverride', { width, height: Number(process.env.MATCH3_VIEWPORT_HEIGHT)||844, deviceScaleFactor: 2, mobile: process.env.MATCH3_LAYOUT_AUDIT==='1' ? false : width < 768 });
@@ -152,6 +161,7 @@ try {
     // 5ca0da3：新困難局固定7×7；下方注入的8列舊存檔仍保留56格斷言。
     await wait(`document.querySelectorAll('[data-testid="match3-board"] [data-r]').length===49`);
     await sleep(300);
+    for (const [path, count] of Object.entries(starts)) assert.equal(count, 1, path + ' once per guest start');
   };
   const state = async (fixture=false) => js(`(()=>{
     const root=document.querySelector('[data-testid="match3-board"]');
