@@ -3,6 +3,7 @@
 GPT／Codex、Grok Bot、Cursor、Claude Code 開發前，先依索引讀對應技能檔；本檔既有規則不變。
 - 命理工程師：`shensha-core.md`、`ziwei-twelve-gods.md`、`iching-pipeline.md`
 - 命理工程師2號：`beast-cards-retouch-and-taiji-transition.md`、`bead-battle-cards.md`、`asura-cards-and-retouch.md`、`asura-audio-bgm.md`、`stage-clear-crisis-and-rollback.md`
+- 命理組共用／命理工程師：`five-locale-translation.md`
 
 ---
 

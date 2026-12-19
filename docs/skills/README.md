@@ -14,6 +14,7 @@
 | [asura-cards-and-retouch.md](asura-cards-and-retouch.md) | `skill-1793942656347`（含 `氣場語料.md`） | 鬼魅阿修羅話術、年齡時間線、修圖、現在音效 | 命理工程師2號 |
 | [asura-audio-bgm.md](asura-audio-bgm.md) | `skill-1795338521333` | 鬼魅阿修羅配音／BGM | 命理工程師2號 |
 | [stage-clear-crisis-and-rollback.md](stage-clear-crisis-and-rollback.md) | `skill-1795622293959` | 過關技能檔、危機處理、Vercel 回滾 | 命理工程師2號 |
+| [five-locale-translation.md](five-locale-translation.md) | 原 3 份五國／五語翻譯技能合併 | 五國在地化翻譯（台灣・中國・美國・日本・韓國） | 命理組共用／命理工程師 |
 
 ## 什麼時候讀哪一份
 - 四柱神煞 → `shensha-core.md`，並先看 `docs/技能戰鬥檔案/八字/shensha-rule-integrity/`
