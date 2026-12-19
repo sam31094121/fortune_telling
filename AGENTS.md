@@ -1,3 +1,9 @@
+## 命理專案技能檔入口（2026-12-19）
+本專案技能總索引是 [`docs/skills/README.md`](docs/skills/README.md)。`AGENTS.md` 與 `CLAUDE.md` 都只指向這一份索引，不複製正文。
+GPT／Codex、Grok Bot、Cursor、Claude Code 開發前，先依總索引讀對應技能檔；本檔既有規則不變。
+
+---
+
 # 專案 Git 工作規則
 
 ## 八字、紫微正式整合版本鎖定（2026-12-03 業主確認）

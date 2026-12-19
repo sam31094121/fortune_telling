@@ -1,3 +1,9 @@
+## 技能檔入口
+本專案技能總索引是 [`docs/skills/README.md`](docs/skills/README.md)。`AGENTS.md` 與本檔都只指向這一份索引，不複製正文。
+Claude Code 進本專案時，先讀根目錄 [`AGENTS.md`](AGENTS.md)，再依總索引讀對應技能檔。
+
+---
+
 # CLAUDE.md
 
 使用者說「幫我開啟8888」時，執行：

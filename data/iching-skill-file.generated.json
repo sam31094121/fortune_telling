@@ -4481,6 +4481,24 @@
         "conflicts": [],
         "status": "PENDING_POOL",
         "note": "依各段實際來源引用，影像核定另見校勘簿。"
+      },
+      {
+        "claim_id": "C-ICHING-PIPELINE-SKILL",
+        "title": "docs/skills 易經流程技能正文",
+        "domain": "易經知識",
+        "files": [
+          "docs/skills/iching-pipeline.md"
+        ],
+        "authority_files": [
+          "S-ZHOUYI-ZHENGYI"
+        ],
+        "big_data_sources": [],
+        "cross_references": [
+          "S-ZHOUYI-ZHENGYI"
+        ],
+        "conflicts": [],
+        "status": "PENDING_POOL",
+        "note": "2026-12-19 補登記遷移後的技能正文路徑；未升格為已驗證，既有登記項目未改。"
       }
     ]
   },
