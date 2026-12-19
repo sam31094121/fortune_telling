@@ -1,3 +1,11 @@
+## 命理專案技能檔入口（2026-12-19）
+本專案的技能規則正文統一放在 `docs/skills/`，索引見 [`docs/skills/README.md`](docs/skills/README.md)。
+GPT／Codex、Grok Bot、Cursor、Claude Code 開發前，先依索引讀對應技能檔；本檔既有規則不變。
+- 命理工程師：`shensha-core.md`、`ziwei-twelve-gods.md`、`iching-pipeline.md`
+- 命理工程師2號：`beast-cards-retouch-and-taiji-transition.md`、`bead-battle-cards.md`、`asura-cards-and-retouch.md`、`asura-audio-bgm.md`、`stage-clear-crisis-and-rollback.md`
+
+---
+
 # 專案 Git 工作規則
 
 ## 八字、紫微正式整合版本鎖定（2026-12-03 業主確認）

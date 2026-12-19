@@ -1,3 +1,8 @@
+## 技能檔入口
+Claude Code 進本專案時，先讀根目錄 [`AGENTS.md`](AGENTS.md)，再依 [`docs/skills/README.md`](docs/skills/README.md) 讀對應技能檔。技能正文只存在 `docs/skills/`，本檔不複製。
+
+---
+
 # CLAUDE.md
 
 使用者說「幫我開啟8888」時，執行：
