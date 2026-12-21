@@ -16,7 +16,7 @@ const BirthdayMagicSquare = dynamic(() => import('@/components/numerology/Birthd
 export const BIRTHDAY_MAGIC_SQUARE_HASH = '#birthday-magic-square';
 const SHOW_BIRTHDAY_SQUARE_ENTRY = false;
 
-export default function BirthdayMagicSquareShell({ children }: { children: ReactNode }) {
+export default function BirthdayMagicSquareShell({ children, showEntry = SHOW_BIRTHDAY_SQUARE_ENTRY }: { children: ReactNode; showEntry?: boolean }) {
   const [open, setOpen] = useState(false);
   const [squareShown, setSquareShown] = useState(false);
   const [pagePainted, setPagePainted] = useState(false);
@@ -63,7 +63,7 @@ export default function BirthdayMagicSquareShell({ children }: { children: React
       <TaijiVeil pending={!pagePainted || (open && !squareShown)} />
       {open ? (
         <BirthdayMagicSquare onBack={closeSquare} onShown={markSquareShown} />
-      ) : SHOW_BIRTHDAY_SQUARE_ENTRY && (
+      ) : showEntry && (
         <div className={`${x.shellBar} px-4 pt-4 sm:px-6`}>
           <div className="mx-auto w-full max-w-3xl">
             <button

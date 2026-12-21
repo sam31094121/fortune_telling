@@ -61,4 +61,6 @@ export const homeEnglishCopy: Record<string, string> = {
   '天地人二十五宮格': 'Heaven-Earth-Human 25-Grid',
   '五行生命循環・二十五宮格・探索人生脈絡': 'Five-element life cycle · 25-grid · explore your life path',
   '開始我的二十五宮格': 'Start my 25-grid',
+  '數字論好壞': 'Number reading',
+  '輸入 2 到 10 碼，看這組數字的結構節奏。': 'Enter 2 to 10 digits to see the structure and rhythm of this number.',
 };

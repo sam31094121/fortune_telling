@@ -1,0 +1,103 @@
+/* 數字論好壞首頁入口：結構對齊其他首頁卡（scenery 背景層 + artwork 神獸前景層 + title 標題層）。
+ * 合規前景／背景圖尚未入庫前，背景只用程式繪製的玄墨底，不挪用其他卡圖、不引用舊神獸卡圖。
+ * 動畫只用 opacity／transform；無整圈外發光、無白閃。prefers-reduced-motion 時改靜態。 */
+.scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #0b0e1a;
+  background-image:
+    radial-gradient(1px 1px at 12% 16%, rgba(217, 201, 160, 0.55), transparent 100%),
+    radial-gradient(1px 1px at 86% 22%, rgba(230, 220, 195, 0.42), transparent 100%),
+    radial-gradient(1.2px 1.2px at 24% 62%, rgba(217, 201, 160, 0.36), transparent 100%),
+    radial-gradient(1px 1px at 74% 70%, rgba(217, 201, 160, 0.38), transparent 100%),
+    radial-gradient(1px 1px at 52% 10%, rgba(230, 220, 195, 0.4), transparent 100%),
+    linear-gradient(90deg, rgba(201, 164, 92, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(201, 164, 92, 0.07) 1px, transparent 1px),
+    radial-gradient(circle at 50% 58%, rgba(95, 143, 196, 0.16), transparent 42%),
+    linear-gradient(180deg, #101426 0%, #0b0e1a 100%);
+  background-size: auto, auto, auto, auto, auto, 28px 28px, 28px 28px, auto, auto;
+}
+.scenery:global(.is-art-ready),
+.scenery[data-art-eager] {
+  background-image:
+    radial-gradient(1px 1px at 12% 16%, rgba(217, 201, 160, 0.55), transparent 100%),
+    radial-gradient(1px 1px at 86% 22%, rgba(230, 220, 195, 0.42), transparent 100%),
+    linear-gradient(90deg, rgba(201, 164, 92, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(201, 164, 92, 0.07) 1px, transparent 1px),
+    radial-gradient(circle at 50% 58%, rgba(95, 143, 196, 0.16), transparent 42%),
+    linear-gradient(180deg, #101426 0%, #0b0e1a 100%);
+  background-size: auto, auto, 28px 28px, 28px 28px, auto, auto;
+}
+.artwork { position: absolute; pointer-events: none; }
+.title {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 900;
+  color: #d9c9a0;
+  text-shadow: 0 2px 5px #000;
+  pointer-events: none;
+  z-index: 3;
+}
+:global(body #home-eight-card-route) a:has(.artwork) { opacity: 1 !important; }
+:global(body #home-eight-card-route) a:has(.artwork)::after { display: none; }
+:global(body #home-eight-card-route) a:has(.artwork) .title { opacity: 1 !important; }
+:global(body #home-eight-card-route) a:has(.artwork) .artwork {
+  top: 58px;
+  left: 50%;
+  width: auto;
+  height: calc(100% - 104px);
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+  object-fit: contain;
+  z-index: 2;
+  filter: none !important;
+  opacity: 1 !important;
+}
+:global(body #home-eight-card-route) a:has(.artwork) :global(.home-feature-cta) {
+  position: relative;
+  z-index: 1;
+  opacity: 0 !important;
+  transition: opacity 150ms ease;
+}
+:global(body #home-eight-card-route) a:has(.artwork):active :global(.home-feature-cta),
+:global(body #home-eight-card-route) a:has(.artwork):focus-visible :global(.home-feature-cta) { opacity: 1 !important; }
+@media (hover: hover) {
+  :global(body #home-eight-card-route) a:has(.artwork):hover :global(.home-feature-cta) { opacity: 1 !important; }
+}
+
+.card.card {
+  min-height: 248px;
+  border-color: rgba(201, 164, 92, 0.46);
+  box-shadow: inset 0 1px 0 rgba(217, 201, 160, 0.12);
+}
+.card.card:hover { border-color: #d9c9a0; box-shadow: inset 0 1px 0 rgba(217, 201, 160, 0.18); }
+.card.card:active { transform: scale(0.99); }
+.card.card:focus-visible { outline: 2px solid #c9a45c; outline-offset: 3px; }
+.cta.cta {
+  min-height: 44px;
+  border-color: rgba(201, 164, 92, 0.6);
+  background: rgba(23, 27, 48, 0.72);
+  color: #ece3cc;
+}
+.helper {
+  position: relative;
+  z-index: 3;
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d9c9a0;
+  text-align: center;
+}
+@media (max-width: 420px) {
+  .title { font-size: 16px; }
+  .helper { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.card, .card.card:active { transition: none; transform: none; }
+}
