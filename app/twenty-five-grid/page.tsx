@@ -40,6 +40,8 @@ import SumScale from './SumScale';
 import CalcFlow from './CalcFlow';
 import OriginRow from './OriginRow';
 import CodeText from './CodeText';
+import { plainGridReasons, plainPillarText } from './codeLabels';
+import { scrollGridIntoView } from './scroll';
 import { CODE_FOCUS_CELLS, CODE_FOCUS_LABEL, ZONE_PREVIEWS, type CodeFocus } from './visual';
 import s from './grid25.module.css';
 
@@ -151,12 +153,12 @@ export default function TwentyFiveGridPage() {
   const askAsura = (ctx: AsuraContext) => { setAsuraCtx(ctx); setZones((z) => ({ ...z, asura: true })); setAskTick((n) => n + 1); };
   useEffect(() => {
     if (askTick === 0) return;
-    const id = requestAnimationFrame(() => asuraRef.current?.scrollIntoView({ block: 'start' }));
+    const id = requestAnimationFrame(() => scrollGridIntoView(asuraRef.current, 'start'));
     return () => cancelAnimationFrame(id);
   }, [askTick]);
   useEffect(() => {
     if (!codeFocus) return;
-    const id = requestAnimationFrame(() => (codeFocus === 'life' ? scaleRef.current : boardRef.current)?.scrollIntoView({ block: 'center' }));
+    const id = requestAnimationFrame(() => scrollGridIntoView(codeFocus === 'life' ? scaleRef.current : boardRef.current, 'center'));
     return () => cancelAnimationFrame(id);
   }, [codeFocus]);
   useEffect(() => {
@@ -332,7 +334,7 @@ export default function TwentyFiveGridPage() {
           <section className={s.abnormal} role="alert" data-testid="grid25-abnormal">
             <h2 className={s.h2}>計算異常</h2>
             <p>驗證沒有通過，所以不顯示宮格，也不產生任何解讀。請重新輸入，或稍後再試。</p>
-            <code>{view.reasons.join('、')}</code>
+            <code data-testid="grid25-abnormal-reasons" title={view.reasons.join('、')}>{plainGridReasons(view.reasons)}</code>
           </section>
         )}
 
@@ -491,7 +493,7 @@ export default function TwentyFiveGridPage() {
                   <p className={s.tag}>狀態 <CodeText code={bazi.pattern.status} />・<CodeText code={bazi.pattern.reasonCode} />・來源 <CodeText code={bazi.pattern.sourceStatus} />・成格 <CodeText code={bazi.pattern.formationStatus} />{bazi.pattern.primaryPattern ? '・主格 ' + bazi.pattern.primaryPattern : ''}</p>
                   <h3 className={s.h3}>八字核心神煞<span>全部列出，不篩選</span></h3>
                   {bazi.coreShenShaStatus ? <p className={s.meta}><CodeText code={bazi.coreShenShaStatus} /></p> : (
-                    <ul className={s.facts}>{bazi.coreShenSha.map((x) => <li key={x.id}>{x.name}<small>{x.rule}・{x.evidence}{x.source ? '・' + x.source : '・出處未附'}</small></li>)}</ul>
+                    <ul className={s.facts}>{bazi.coreShenSha.map((x) => <li key={x.id}>{x.name}<small>{plainPillarText(x.rule)}・{plainPillarText(x.evidence)}{x.source ? '・' + x.source : '・出處未附'}</small></li>)}</ul>
                   )}
                   {bazi.classicShenSha && (<>
                     <h3 className={s.h3}>古典神煞（逐柱）<span>沿用八字模組的逐柱檢視</span></h3>
@@ -508,8 +510,8 @@ export default function TwentyFiveGridPage() {
                     <button type="button" className={s.toggle} aria-expanded={openRules} onClick={() => setOpenRules((v) => !v)}>{openRules ? '收起規則狀態' : '展開規則狀態（含未完成與來源不足項）'}</button>
                     <div className={s.fold + (openRules ? ' ' + s.foldOpen : '')} aria-hidden={!openRules}>
                       <ul className={s.lines + ' ' + s.foldInner}>
-                        {bazi.classicShenSha.coverage.filter((c) => c.status !== 'MATCHED' && c.status !== 'NOT_MATCHED').map((c) => <li key={c.id}><span>{c.name}</span><code><CodeText code={c.status} />{c.reason ? '・' + c.reason : ''}</code></li>)}
-                        {bazi.classicShenSha.unavailable.map((u) => <li key={u.name}><span>{u.name}</span><code><CodeText code={u.status} />・{u.reason}</code></li>)}
+                        {bazi.classicShenSha.coverage.filter((c) => c.status !== 'MATCHED' && c.status !== 'NOT_MATCHED').map((c) => <li key={c.id}><span>{c.name}</span><code><CodeText code={c.status} />{c.reason ? '・' + plainPillarText(c.reason) : ''}</code></li>)}
+                        {bazi.classicShenSha.unavailable.map((u) => <li key={u.name}><span>{u.name}</span><code><CodeText code={u.status} />・{plainPillarText(u.reason)}</code></li>)}
                       </ul>
                     </div>
                   </>)}

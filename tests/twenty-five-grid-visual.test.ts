@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { generateTwentyFiveGrid } from '../lib/twenty-five-grid/engine';
 import { CODE_FOCUS_CELLS, CODE_FOCUS_LABEL, FIRST_ROW_ORIGINS, GRID25_SUM_MAX, GRID25_SUM_MIN, GRID25_SUM_TICKS, ZONE_PREVIEWS, sumScalePercent } from '../app/twenty-five-grid/visual';
-import { BAZI_CODE_LABELS, UNKNOWN_CODE_LABEL, baziCodeLabel } from '../app/twenty-five-grid/codeLabels';
+import { BAZI_CODE_LABELS, UNKNOWN_CODE_LABEL, UNKNOWN_REASON_LABEL, baziCodeLabel, gridReasonLabel, plainGridReasons, plainPillarText } from '../app/twenty-five-grid/codeLabels';
+import { gridScrollBehavior, scrollGridIntoView } from '../app/twenty-five-grid/scroll';
 
 let passed = 0;
 const test = (name: string, fn: () => void) => { fn(); passed += 1; console.log('  ✓ ' + name); };
@@ -77,6 +78,54 @@ test('收合區塊：五區都有一行預覽（新增文字、短句、無阿�
   assert.ok(zone.includes('inert={!open}') && zone.includes('aria-expanded={open}') && zone.includes('<span>{title}</span>'));
 });
 
+test('亮格與區段捲動：一般模式 smooth，減少動態 instant；入格日期欄仍即時定位，避免飛入動畫期間畫面跟著滑', () => {
+  const normal = { matchMedia: (q: string) => ({ matches: false && q.includes('reduce') }) };
+  const reduced = { matchMedia: (q: string) => ({ matches: q.includes('prefers-reduced-motion: reduce') }) };
+  assert.equal(gridScrollBehavior(normal), 'smooth');
+  assert.equal(gridScrollBehavior(reduced), 'instant');
+  const calls: Array<{ block?: string; behavior?: string }> = [];
+  const el = { scrollIntoView: (opt: { block?: string; behavior?: string }) => { calls.push(opt); } } as unknown as Element;
+  scrollGridIntoView(el, 'center', normal);
+  scrollGridIntoView(el, 'start', reduced);
+  assert.deepEqual(calls, [{ block: 'center', behavior: 'smooth' }, { block: 'start', behavior: 'instant' }]);
+  const scroll = read('app/twenty-five-grid/scroll.ts');
+  assert.ok(scroll.includes("behavior: gridScrollBehavior") || scroll.includes('behavior: gridScrollBehavior(win)'));
+  assert.ok(scroll.includes("prefers-reduced-motion: reduce") && scroll.includes("'smooth'") && scroll.includes("'instant'"));
+  assert.ok(page.includes("scrollGridIntoView(codeFocus === 'life' ? scaleRef.current : boardRef.current, 'center')"));
+  assert.ok(page.includes("scrollGridIntoView(asuraRef.current, 'start')"));
+  assert.ok(page.includes("field.scrollIntoView({ block: 'start', behavior: 'instant' })"), '排盤後日期欄維持即時定位');
+  assert.ok(page.includes("dateField.current?.scrollIntoView({ block: 'start', behavior: 'instant' })"), '重播入格維持即時定位');
+  const guide = read('app/twenty-five-grid/CodeGuide.tsx');
+  assert.ok(guide.includes("scrollGridIntoView(panel.current, 'start')"));
+  const flight = read('app/twenty-five-grid/DateFlight.tsx');
+  assert.ok(flight.includes('source.getBoundingClientRect()') && flight.includes('hits(c, cr)'), '飛入防重疊仍用量測矩形');
+  assert.match(css, /\.codePlay\s*\{[^}]*z-index:\s*1/);
+  assert.match(css, /\.codeLink\s*\{[^}]*z-index:\s*2/, '亮格按鈕要能點到，不被整卡播放層蓋住');
+});
+
+test('八字神煞柱位英文與計算異常 reasons 改白話；查無對照不露原始代碼', () => {
+  assert.equal(plainPillarText('HOUR 支巳'), '時柱 支巳');
+  assert.equal(plainPillarText('YEAR 支寅'), '年柱 支寅');
+  assert.equal(plainPillarText('MONTH 支申'), '月柱 支申');
+  assert.equal(plainPillarText('DAY 支子'), '日柱 支子');
+  assert.equal(plainPillarText('日支卯三合局驛馬位巳・HOUR 支巳'), '日支卯三合局驛馬位巳・時柱 支巳');
+  assert.ok(!/\bHOUR\b/.test(plainPillarText('HOUR 支寅')));
+  assert.equal(gridReasonLabel('MATRIX_SHAPE_NOT_5X5').text, '宮格不是五乘五');
+  assert.equal(gridReasonLabel('CELL_OUT_OF_RANGE:r2c3').text, '第二排第三格的數字超出範圍');
+  assert.equal(gridReasonLabel('LINE_SUM_MISMATCH:row-1').text, '第一橫線加總不符');
+  assert.equal(gridReasonLabel('ROTATION_MISMATCH:row-2').text, '第二排循環移位不符');
+  assert.equal(gridReasonLabel('ELEMENT_LINE_NOT_ALL_FIVE:diagonal-main').text, '主對角線未含齊五行');
+  const unknown = gridReasonLabel('SOME_NEW_REASON');
+  assert.equal(unknown.text, UNKNOWN_REASON_LABEL); assert.equal(unknown.known, false);
+  assert.ok(!/[A-Za-z_]{3,}/.test(unknown.text));
+  assert.equal(plainGridReasons(['LINE_SUM_MISMATCH:column-5', 'UNKNOWN_ERROR']), '第五直線加總不符、計算沒有完成');
+  assert.equal(plainGridReasons(['NOT_A_REAL_CODE']), UNKNOWN_REASON_LABEL);
+  assert.ok(page.includes('plainPillarText(x.evidence)') && page.includes('plainGridReasons(view.reasons)'));
+  assert.ok(page.includes('>{plainGridReasons(view.reasons)}</code>'), '異常區畫面印白話');
+  assert.ok(!page.includes('<code>{view.reasons.join('), '異常區不再直接印原始 reasons');
+  assert.ok(!page.includes('{x.rule}・{x.evidence}'), '神煞整句不再直接印柱位英文');
+});
+
 test('生命三密碼連動亮格：投胎＝第 1～5 格、幸運＝第 5 格、影響＝刻度尺；亮格效果在宮格與刻度尺，三密碼區塊本身不加動畫', () => {
   assert.deepEqual([...CODE_FOCUS_CELLS.birth], [1, 2, 3, 4, 5]); assert.deepEqual([...CODE_FOCUS_CELLS.lucky], [5]); assert.deepEqual([...CODE_FOCUS_CELLS.life], []);
   assert.ok(CODE_FOCUS_LABEL.birth.includes('投胎出生密碼') && CODE_FOCUS_LABEL.life.includes('影響生命密碼') && CODE_FOCUS_LABEL.lucky.includes('終身幸運密碼'));
@@ -101,7 +150,7 @@ test('CSS：新段落定義配色與四層字級變數；不含動畫、外陰�
 // 業主 2026-12-21 核定：空白鍵隔開的生日貼上要改 birth-calendar.ts 的貼上解析，這一檔另外檢查只動貼上解析。
 test('範圍：lib/、globals.css、tsconfig.json、首頁 app/page.tsx、docs/ 對 origin/main 沒有任何差異（birth-calendar.ts 除外）', () => {
   for (const p of ['lib/ :(exclude)lib/twenty-five-grid/birth-calendar.ts', 'app/globals.css', 'tsconfig.json', 'app/page.tsx', 'docs/', 'app/api/']) {
-    const out = execSync('git diff --stat origin/main -- ' + p, { encoding: 'utf8' }).trim();
+    const out = execSync("git diff --stat origin/main -- '" + p + "'", { encoding: 'utf8' }).trim();
     assert.equal(out, '', p + ' 有差異：' + out);
   }
   const cal = execSync('git diff --unified=0 origin/main -- lib/twenty-five-grid/birth-calendar.ts', { encoding: 'utf8' });

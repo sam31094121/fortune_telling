@@ -469,7 +469,7 @@ a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
 .codeFocusBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 0; padding: 4px 6px 4px 12px; border-radius: 12px; border: 1px solid rgba(227, 201, 143, 0.55); background: rgba(214, 184, 120, 0.1); font-size: 14px; line-height: 1.4; color: var(--g25-gold); }
 .codeFocusBar button { flex: none; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(214, 184, 120, 0.5); background: rgba(17, 21, 37, 0.6); color: var(--g25-text); font-size: 13px; }
 .codeFocusBar button:focus-visible, .codeLink:focus-visible { outline: 2px solid #e3c98f; outline-offset: 2px; }
-.codeLink { margin-top: 10px; min-height: 44px; width: 100%; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(214, 184, 120, 0.45); background: rgba(17, 21, 37, 0.55); color: var(--g25-gold); font-size: 13.5px; font-weight: 700; letter-spacing: 0.04em; }
+.codeLink { position: relative; z-index: 2; margin-top: 10px; min-height: 44px; width: 100%; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(214, 184, 120, 0.45); background: rgba(17, 21, 37, 0.55); color: var(--g25-gold); font-size: 13.5px; font-weight: 700; letter-spacing: 0.04em; }
 .codeLink[aria-pressed='true'] { border-color: rgba(233, 220, 180, 0.9); background: rgba(214, 184, 120, 0.22); }
 
 /* 三格動線：① 四格相加 → ② 位數和得第五格 → ③ 五格相加得共同總和 */
