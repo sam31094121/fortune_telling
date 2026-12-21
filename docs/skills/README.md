@@ -13,21 +13,21 @@
 | 檔案 | 觸發情境／關鍵詞 | 負責 | 備註 |
 |---|---|---|---|
 | [shensha-core.md](shensha-core.md) | 四柱神煞、LOCKED_STANDARD | 命理工程師 | 並先看 `docs/技能戰鬥檔案/八字/shensha-rule-integrity/` |
-| [ziwei-twelve-gods.md](ziwei-twelve-gods.md) | 紫微長生十二神、博士十二神 | 命理工程師 | |
-| [iching-pipeline.md](iching-pipeline.md) | 《易經》、易經老師、梅花 | 命理工程師 | 並先看鎖定原檔 `docs/技能戰鬥檔案/易經/易經技能檔.md` |
-| [iching-bagua.md](iching-bagua.md) | 易經、八卦、六十四卦、爻辭、古籍來源、歷史故事、占卦、跨功能整合、阿修羅話術、鬼魅阿修羅話術、易經解卦、`/numerology`、`/yijing-history` | 命理工程師 | 《易經八卦》唯一正文。阿修羅話術須經八字＋紫微＋四百五十段古籍易經三大核心後才生成；舊現代解卦話術已停用封存。鎖定原檔仍看 `易經技能檔.md` |
-| [three-core-cross-validation.md](three-core-cross-validation.md) | 三合一、八字→紫微→易經 | 命理工程師 | 舊路徑 `docs/three-core-cross-validation-skill.md` 已改薄指標 |
+| [ziwei-twelve-gods.md](ziwei-twelve-gods.md) | 紫微長生十二神、博士十二神 | 命理工程師 | 三核心第二層；阿修羅話術須連同易經八卦見 [iching-bagua.md](iching-bagua.md) |
+| [iching-pipeline.md](iching-pipeline.md) | 《易經》、易經老師、梅花 | 命理工程師 | 並先看鎖定原檔 `docs/技能戰鬥檔案/易經/易經技能檔.md`；阿修羅話術易經標準見 [iching-bagua.md](iching-bagua.md) |
+| [iching-bagua.md](iching-bagua.md) | 易經、八卦、六十四卦、爻辭、古籍來源、歷史故事、占卦、跨功能整合、阿修羅話術、鬼魅阿修羅話術、易經解卦、`/numerology`、`/yijing-history` | 命理工程師 | 《易經八卦》唯一正文，已納入阿修羅技能標準。阿修羅話術須經八字＋紫微＋四百五十段古籍易經三大核心後才生成；舊現代解卦話術已停用封存。鎖定原檔仍看 `易經技能檔.md` |
+| [three-core-cross-validation.md](three-core-cross-validation.md) | 三合一、八字→紫微→易經 | 命理工程師 | 舊路徑 `docs/three-core-cross-validation-skill.md` 已改薄指標；阿修羅話術的三合一易經層見 [iching-bagua.md](iching-bagua.md) |
 | [beast-cards-retouch-and-taiji-transition.md](beast-cards-retouch-and-taiji-transition.md) | 56 張神獸卡修圖、太極 24 段、切換佔位 | 命理工程師2號 | |
-| [bead-battle-cards.md](bead-battle-cards.md) | 寶珠戰鬥、阿修羅死亡動畫 | 命理工程師2號 | 第 5 章寫「尚未實作」，現況以 `components/battlefield/asura-death/` 為準 |
-| [asura-cards-and-retouch.md](asura-cards-and-retouch.md) | 阿修羅卡文案、修圖、現在音效 | 命理工程師2號 | |
-| [asura-audio-bgm.md](asura-audio-bgm.md) | 阿修羅配音、BGM | 命理工程師2號 | |
+| [bead-battle-cards.md](bead-battle-cards.md) | 寶珠戰鬥、阿修羅死亡動畫 | 命理工程師2號 | 第 5 章寫「尚未實作」，現況以 `components/battlefield/asura-death/` 為準；阿修羅話術標準見 [iching-bagua.md](iching-bagua.md) |
+| [asura-cards-and-retouch.md](asura-cards-and-retouch.md) | 阿修羅卡文案、修圖、現在音效 | 命理工程師2號 | 阿修羅技能體系已升級；話術與易經八卦標準見 [iching-bagua.md](iching-bagua.md) |
+| [asura-audio-bgm.md](asura-audio-bgm.md) | 阿修羅配音、BGM | 命理工程師2號 | 阿修羅技能體系已升級；話術與易經八卦標準見 [iching-bagua.md](iching-bagua.md) |
 | [stage-clear-crisis-and-rollback.md](stage-clear-crisis-and-rollback.md) | 過關、危機處理、正式站回滾 | 命理工程師2號 | 完整腳本 `過關技能檔.sh` 未收錄 |
 | [five-locale-translation.md](five-locale-translation.md) | 五國在地化、zh-TW／zh-CN／en-US／ja-JP／ko-KR | 命理組共用／命理工程師 | 已併入 multilingual 獨有規則 |
 | [multilingual-translation.md](multilingual-translation.md) | 多語閱讀、Google 翻譯串接、字幕 SRT | 命理組共用／命理工程師 | 舊路徑 `docs/技能戰鬥檔案/翻譯/multilingual-translation/SKILL.md` 已改薄指標 |
 | [mobile-health-check.md](mobile-health-check.md) | 健康檢查、手機優先掃描 | 命理組共用 | 舊路徑 `.codex/skills/mobile-health-check/SKILL.md` 已改薄指標 |
 | [precision-arrow-review.md](precision-arrow-review.md) | 螢幕箭頭指令、右側頁面對準 | 命理組共用 | 舊路徑 `.codex/skills/precision-arrow-review/SKILL.md` 已改薄指標 |
 | [beast-six-second-production.md](beast-six-second-production.md) | 六秒戰鬥影片、互咬、細修 | 命理工程師2號 | 舊路徑 `.codex/skills/beast-six-second-production/SKILL.md` 已改薄指標 |
-| [home-beast-entry-blending.md](home-beast-entry-blending.md) | 修圖技能檔案、首頁神獸入口、阿修羅修圖 | 命理工程師2號 | 鎖定原檔仍留 `.codex/skills/home-beast-entry-blending/SKILL.md` |
+| [home-beast-entry-blending.md](home-beast-entry-blending.md) | 修圖技能檔案、首頁神獸入口、阿修羅修圖 | 命理工程師2號 | 鎖定原檔仍留 `.codex/skills/home-beast-entry-blending/SKILL.md`；阿修羅話術標準見 [iching-bagua.md](iching-bagua.md) |
 | [beast-rage-fusion.md](beast-rage-fusion.md) | 暴怒合體 | 命理工程師2號 | 舊路徑 `docs/beast-rage-fusion-skill.md` 已改薄指標 |
 | [beast-skill-adjudication.md](beast-skill-adjudication.md) | 戰鬥技能判決、stake-duel | 命理工程師2號 | 舊路徑 `docs/beast-skill-adjudication.md` 已改薄指標 |
 | [beast-battle-skill-registration.md](beast-battle-skill-registration.md) | 六十隻神獸戰鬥技能登錄 | 命理工程師2號 | 舊路徑 `docs/beast-battle-skill-registration.md` 已改薄指標 |
@@ -49,8 +49,8 @@
 | `lib/iching-modern-reading.ts`、`docs/技能戰鬥檔案/鬼魅阿修羅/易經現代解卦話術.json` | 舊版無來源現代解卦話術；已停用／封存，未來不再引用。原檔暫留，本輪不刪 | [iching-bagua.md](iching-bagua.md) |
 | `docs/技能戰鬥檔案/八字/shensha-rule-integrity/SKILL.md` | 來源登記與程式註解引用行號／路徑 | [shensha-core.md](shensha-core.md) |
 | `docs/技能戰鬥檔案/二十五宮格/TwentyFiveGridSkill.md` | `tests/twenty-five-grid.test.ts` 讀取正文 | 二十五宮格制度仍以原檔為準 |
-| `docs/技能戰鬥檔案/鬼魅阿修羅/SKILL_LOCK.md` | 鎖定檔；測試核對其連結 | [asura-cards-and-retouch.md](asura-cards-and-retouch.md) |
-| `docs/技能戰鬥檔案/鬼魅阿修羅/技能清單.md` | `tests/ghost-asura-skill-file.test.cjs` 讀取 | 阿修羅技能清單仍以原檔為準 |
+| `docs/技能戰鬥檔案/鬼魅阿修羅/SKILL_LOCK.md` | 鎖定檔；測試核對其連結。本輪不改原檔 | [asura-cards-and-retouch.md](asura-cards-and-retouch.md)；阿修羅話術與易經八卦標準見 [iching-bagua.md](iching-bagua.md) |
+| `docs/技能戰鬥檔案/鬼魅阿修羅/技能清單.md` | `tests/ghost-asura-skill-file.test.cjs` 讀取。本輪不改原檔 | 阿修羅技能清單仍以原檔為準；話術與易經八卦標準見 [iching-bagua.md](iching-bagua.md) |
 | `docs/技能戰鬥檔案/鬼魅阿修羅/核心精神與話術.markdown` | 同上測試讀取章節結構 | 話術正文仍以原檔為準 |
 | `docs/技能戰鬥檔案/鬼魅阿修羅/阿修羅脾氣系統.md` | `tests/red-luan-heartbeat.test.ts` 讀取 | 仍以原檔為準 |
 | `docs/技能戰鬥檔案/鬼魅阿修羅/首頁箴言修圖規則.md` | `tests/home-motto-retouch.test.cjs` 指定為規則檔 | 仍以原檔為準 |
@@ -99,9 +99,10 @@
 ## 什麼時候讀哪一份
 - 先讀本表，再打開對應正文。
 - 四柱神煞 → `shensha-core.md`，並核對鎖定原檔 `shensha-rule-integrity/`
-- 三合一 → `three-core-cross-validation.md`
+- 三合一 → `three-core-cross-validation.md`；阿修羅話術的易經層另讀 `iching-bagua.md`
 - 易經老師、梅花、三核心流程 → `iching-pipeline.md`，鎖定正文仍看 `易經技能檔.md`
 - 易經、八卦、六十四卦、爻辭、古籍來源、歷史故事、占卦、阿修羅話術、`/numerology`、`/yijing-history` → `iching-bagua.md`
+- 阿修羅技能體系升級、鬼魅阿修羅話術 → 先讀 `iching-bagua.md`；`SKILL_LOCK.md`、`技能清單.md` 仍留原位不改
 - 神獸卡制度 → 仍讀鎖定原檔 `docs/beast-game-skill.md`
 - 五語在地化 → `five-locale-translation.md`；多語串接與字幕 → `multilingual-translation.md`
 - 健康檢查 → `mobile-health-check.md`
