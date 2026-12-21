@@ -43,4 +43,24 @@ assert.ok(manual.entries.some((entry) => entry.status === 'VERIFIED'), '既有�
 assert.match(sidecar.entries['49-0'].經, /已日乃孚/);
 assert.match(sidecar.entries['49-0'].字形備註, /已日/);
 
+for (const id of ids) {
+  const jing = String(sidecar.entries[id].經 || '');
+  const zhu = String(sidecar.entries[id].注 || '');
+  assert.doesNotMatch(jing, /象曰|彖曰|文言曰/, `${id} 經欄混入小象或彖傳`);
+  assert.doesNotMatch(jing, /也$/, `${id} 經欄疑似黏入王注`);
+  assert.equal(skill.classicalCollation['網路直抓'].entries[id].經, jing, `${id} 技能檔經欄與報告不一致`);
+  assert.equal(skill.classicalCollation['網路直抓'].entries[id].注 || '', zhu, `${id} 技能檔注欄與報告不一致`);
+}
+
+assert.equal(sidecar.entries['12-3'].經, '六三包羞');
+assert.equal(sidecar.entries['31-3'].經, '九三咸其股執其隨往吝');
+assert.equal(sidecar.entries['34-2'].經, '九二貞吉');
+assert.equal(sidecar.entries['22-1'].經, '初九賁其趾車而徒');
+assert.match(sidecar.entries['22-1'].字形備註, /舍/);
+assert.doesNotMatch(sidecar.entries['22-1'].經, /舍/);
+assert.equal(sidecar.entries['52-0'].經, '艮其背不獲其身行其庭不見其人无咎');
+assert.match(sidecar.entries['52-0'].注, /^目无患也/);
+assert.equal(sidecar.entries['22-4'].經, '六四賁如皤如白馬翰如匪宼婚媾');
+assert.match(sidecar.entries['22-4'].注, /^有應在初/);
+
 console.log('PASS: 450段網路古籍來源齊全，漏抓與暫緩已補，缺注已標原因，手工 VERIFIED 仍在');

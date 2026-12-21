@@ -39,7 +39,7 @@
 .period {
   letter-spacing: 0.08em;
   color: rgba(232, 214, 170, 0.78);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -166,7 +166,7 @@
   background: rgba(255, 255, 255, 0.03);
 }
 
-.counts dt { color: rgba(232, 214, 170, 0.72); font-size: 0.82rem; }
+.counts dt { color: rgba(232, 214, 170, 0.72); font-size: 14px; }
 .counts dd { margin: 4px 0 0; font-size: 1.15rem; }
 
 .node {
@@ -178,7 +178,7 @@
   border: 1px solid rgba(232, 203, 135, 0.28);
   border-radius: 999px;
   padding: 4px 10px;
-  font-size: 0.82rem;
+  font-size: 14px;
 }
 
 .caution,
@@ -190,6 +190,25 @@
 .sourceList a {
   color: #b9e3ea;
   word-break: break-word;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.floatToc {
+  position: fixed;
+  right: 12px;
+  bottom: 16px;
+  z-index: 3;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 203, 135, 0.4);
+  background: rgba(16, 20, 34, 0.94);
+  color: #f7edd4;
+  font-size: 14px;
 }
 
 .sourceList li {
@@ -199,7 +218,7 @@
 .sourceList span {
   display: block;
   color: rgba(232, 214, 170, 0.7);
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
 @media (min-width: 768px) {

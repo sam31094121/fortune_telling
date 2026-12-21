@@ -17,4 +17,8 @@ assert.match(layout, /YijingHistoryEntry/);
 assert.match(layout, /\/yijing-history|YijingHistoryEntry/);
 assert.doesNotMatch(daishi, /yijing-history/);
 assert.doesNotMatch(reader, /openai|generateText|Math\.random/);
+assert.match(reader, /回到章節選單/);
+const css = fs.readFileSync('components/yijing-history/YijingHistoryReader.module.css', 'utf8');
+assert.match(css, /min-height:\s*44px/);
+assert.match(css, /font-size:\s*14px/);
 console.log('PASS: 歷史故事頁只讀 V1.1 JSON，入口在易經頁外層，未改 DaishiCard');

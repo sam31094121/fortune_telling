@@ -175,7 +175,8 @@ def compact(s: str) -> str:
 VARIANT = str.maketrans({
     "徃": "往", "濳": "潛", "无": "無", "於": "于", "羣": "群", "衆": "眾",
     "爲": "為", "旣": "既", "戸": "戶", "靣": "面", "寳": "寶", "内": "內",
-    "兑": "兌", "恒": "恆", "遯": "遁", "剥": "剝",
+    "兑": "兌", "恒": "恆", "遯": "遁", "剥": "剝", "宼": "寇", "巳": "已", "己": "已",
+    "𫎇": "蒙", "穫": "獲", "黄": "黃", "卽": "即", "係": "系", "舎": "舍", "甁": "瓶", "剝": "剥",
 })
 
 
@@ -224,8 +225,8 @@ def main_text_without_commentary(chunk: str) -> str:
 
 def parse_zhengyi_passage(text: str) -> dict:
     """從既有《周易正義》固定錄文切出經／王注／孔疏，只作對讀定位，不改字。"""
-    # 卦辭段止於彖傳；爻段保留小象與疏，與原網路直抓範圍一致。
-    head = re.split(r"\n《彖》曰|\n文言曰", text, maxsplit=1)[0]
+    # 經欄只取卦辭／爻辭，小象「象曰」不得混入經文。
+    head = re.split(r"\n《彖》曰|\n《象》曰|\n文言曰", text, maxsplit=1)[0]
     jing_parts: list[str] = []
     zhu_parts: list[str] = []
     shu_parts: list[str] = []
@@ -248,7 +249,7 @@ def parse_zhengyi_passage(text: str) -> dict:
             continue
         notes = [n.strip() for n in re.findall(r"〈([^〉]+)〉", line)]
         bare = re.sub(r"〈[^〉]+〉", "", line).strip()
-        if bare and jing_line.search(bare):
+        if bare and (jing_line.search(bare) or (jing_parts and not bare.startswith("正義") and "曰" not in bare[:4])):
             in_shu = False
             jing_parts.append(bare)
             zhu_parts.extend(notes)
@@ -298,65 +299,121 @@ def find_norm_span(raw: str, target: str) -> tuple[int, int] | None:
     return start, end
 
 
+def jing_locator(zhengyi_jing: str) -> str:
+    text = re.split(r"《象》曰|象曰|《彖》曰", zhengyi_jing, maxsplit=1)[0]
+    text = re.sub(r"〈[^〉]*〉", "", text)
+    # 《周易正義》偶把王注直接寫在經文行內，這些句子以「也」收尾，不是卦爻辭。
+    text = re.sub(r"[^，。]*也。", "", text)
+    return norm_match(text)
+
+
+def consume_prefix(piece: str, remaining: str) -> tuple[str, str, str]:
+    jing_chars = []
+    i = 0
+    t = 0
+    while i < len(piece) and t < len(remaining):
+        ch = piece[i]
+        nch = norm_match(ch)
+        if not nch:
+            i += 1
+            continue
+        if nch == remaining[t]:
+            jing_chars.append(ch)
+            t += 1
+            i += 1
+            continue
+        if t + 1 < len(remaining) and nch == remaining[t + 1]:
+            t += 1
+            continue
+        break
+    return "".join(jing_chars), piece[i:], remaining[t:]
+
+
+def take_jing_from_piece(piece: str, remaining: str, first: bool) -> tuple[str, str, str]:
+    """只從本段四庫全書本文字取經，缺字不補；對不上的字留在注。"""
+    if not remaining:
+        return "", piece, remaining
+    if first:
+        jing, rest, remaining = consume_prefix(piece, remaining)
+        return jing, rest, remaining
+    # 後段是「王注 + 下一截經文」，經文只從段末取，避免把注裡重出的經字吞進經欄。
+    for length in range(len(remaining), 0, -1):
+        span = find_norm_span(piece, remaining[:length])
+        if span and span[1] == len(piece):
+            start, end = span
+            return piece[start:end], piece[:start], remaining[length:]
+        # 定位稿多字而固定版段末沒有該字時，允許跳過定位字再對段末
+        if length < len(remaining):
+            span = find_norm_span(piece, remaining[1:1 + length])
+            if span and span[1] == len(piece):
+                start, end = span
+                return piece[start:end], piece[:start], remaining[1 + length:]
+    return "", piece, remaining
+
+
 def extract_jing_zhu(chunk: str, zhengyi_jing: str = "") -> tuple[str, str]:
     body = main_text_without_commentary(chunk)
-    target = norm_match(zhengyi_jing) if zhengyi_jing else ""
+    # 小象不入經欄，也不拿來補經字。
+    body_core = re.split(r"象曰", body, maxsplit=1)[0]
+    target = jing_locator(zhengyi_jing) if zhengyi_jing else ""
     if target:
-        # 經文在四庫全書本常被王注切開，依序在各「注」段中找回經文字。
-        pieces = body.split("注")
+        pieces = body_core.split("注")
         jing_parts = []
         zhu_parts = []
+        if len(pieces) == 1:
+            # 少數段落沒有「注」標記，王注直接黏在經文後。
+            jing, rest, _ = consume_prefix(pieces[0], target)
+            return jing or pieces[0], rest
+        # 四庫全書本「注」前第一段就是經文開頭，照原頁收錄。
+        first = pieces[0]
+        jing_parts.append(first)
         remaining = target
-        ok = True
-        for idx, piece in enumerate(pieces):
-            if not remaining:
-                if idx > 0:
-                    zhu_parts.append(piece)
-                elif piece:
-                    zhu_parts.append(piece)
-                continue
-            span = find_norm_span(piece, remaining)
-            if span:
-                start, end = span
-                if start:
-                    zhu_parts.append(piece[:start])
-                jing_parts.append(piece[start:end])
-                remaining = ""
-                if end < len(piece):
-                    zhu_parts.append(piece[end:])
-                continue
-            # 本段只含部分經文：取能對上的最長前綴
-            matched = 0
-            best = None
-            for length in range(len(remaining), 0, -1):
-                span = find_norm_span(piece, remaining[:length])
-                if span:
-                    best = (span, length)
+        consumed = 0
+        first_norm = norm_match(first)
+        while consumed < len(remaining) and consumed < len(first_norm) and remaining[consumed] == first_norm[consumed]:
+            consumed += 1
+        # 定位稿若多出固定版沒有的字，略過該定位字
+        if consumed < len(first_norm):
+            remaining = remaining  # 仍用完整定位，後段再對
+        else:
+            remaining = remaining[consumed:]
+            # 若定位開頭與首段不完全相同，改以首段長度對齊可對上的定位前綴
+        if not remaining.startswith(first_norm[:1] if first_norm else ""):
+            pass
+        # 以首段實際文字重算剩餘定位
+        remaining = target
+        t = 0
+        for ch in first_norm:
+            if t < len(remaining) and remaining[t] == ch:
+                t += 1
+            elif t + 1 < len(remaining) and remaining[t + 1] == ch:
+                t += 2
+        remaining = remaining[t:]
+        for piece in pieces[1:]:
+            piece_norm = norm_match(piece)
+            # 定位稿若把王注誤寫進經文，而該句只出現在本段開頭、不是段末經文，則從定位中剔除。
+            for length in range(4, min(len(remaining), max(len(piece_norm) - 1, 0)) + 1):
+                head = remaining[:length]
+                tail = remaining[length:]
+                if (
+                    piece_norm.startswith(head)
+                    and tail
+                    and piece_norm.endswith(tail)
+                    and not piece_norm.endswith(head)
+                ):
+                    remaining = remaining[length:]
                     break
-            if not best:
-                if idx == 0:
-                    jing_parts.append(piece)
-                    remaining = remaining  # 仍待後段
-                else:
-                    zhu_parts.append(piece)
-                continue
-            (start, end), length = best
-            if start:
-                zhu_parts.append(piece[:start])
-            jing_parts.append(piece[start:end])
-            remaining = remaining[length:]
-            if end < len(piece) and remaining:
-                # 經文之後若還有字，視為注
-                zhu_parts.append(piece[end:])
-            elif end < len(piece):
-                zhu_parts.append(piece[end:])
+            jing, zhu, remaining = take_jing_from_piece(piece, remaining, False)
+            if jing:
+                jing_parts.append(jing)
+            zhu_parts.append(zhu if zhu or not jing else piece)
         jing = "".join(jing_parts)
         zhu = "".join(zhu_parts)
-        if jing and not remaining:
+        if jing:
             return jing, zhu
-    if "注" not in body:
-        return body, ""
-    pieces = body.split("注")
+    if "注" not in body_core:
+        return body_core, ""
+    pieces = body_core.split("注")
     return pieces[0], "".join(pieces[1:])
 
 
@@ -553,6 +610,8 @@ def main() -> None:
                 entry["原因"] = "；".join(reasons)
             if king == 49 and index == 0:
                 entry["字形備註"] = "公開頁卦辭作「已日乃孚」；本地現代解卦引文或作「己日」。本次照錄公開頁字形，不自行改字。"
+            if king == 22 and index == 1:
+                entry["字形備註"] = "維基文庫固定版經文行作「初九賁其趾車而徒」；「舍」僅見於疏與象曰。本次照固定版原頁還原，不自行補字。"
             entries[pid] = entry
 
     ids = expected_ids()

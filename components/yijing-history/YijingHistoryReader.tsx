@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import styles from './YijingHistoryReader.module.css';
 
 type EvidenceCode = 'A' | 'B' | 'C' | 'D';
@@ -70,9 +70,17 @@ export default function YijingHistoryReader({ story }: { story: YijingHistorySto
     return items;
   }, [story]);
   const [active, setActive] = useState(chapters[0]?.id ?? 'guide');
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 480);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   function jump(id: string) {
-    setActive(id);
+    if (id !== 'history-toc') setActive(id);
     const node = document.getElementById(id);
     node?.scrollIntoView({ block: 'start' });
     history.replaceState(history.state, '', `#${id}`);
@@ -92,7 +100,7 @@ export default function YijingHistoryReader({ story }: { story: YijingHistorySto
           </div>
         </header>
 
-        <nav className={styles.toc} aria-label="章節導覽">
+        <nav id="history-toc" className={styles.toc} aria-label="章節導覽">
           <label className={styles.tocLabel} htmlFor="history-chapter">章節</label>
           <select
             id="history-chapter"
@@ -204,6 +212,11 @@ export default function YijingHistoryReader({ story }: { story: YijingHistorySto
           <Link href="/numerology" className={styles.backLink}>讀完回到易經八卦</Link>
         </section>
       </div>
+      {showTop ? (
+        <button type="button" className={styles.floatToc} onClick={() => jump('history-toc')}>
+          回到章節選單
+        </button>
+      ) : null}
     </main>
   );
 }
