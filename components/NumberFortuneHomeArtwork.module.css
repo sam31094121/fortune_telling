@@ -1,0 +1,95 @@
+/* 數字論好壞首頁入口：玄金玉麟以完整高度靠右呈現，左側用同一張圖的柔邊鋪底，避免矩形拼貼縫。
+ * 無整圈外發光。動畫只用 opacity／transform。 */
+.scenery {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 62px;
+  pointer-events: none;
+  background-color: #0b0e1a;
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+}
+.scenery:global(.is-art-ready),
+.scenery[data-art-eager] {
+  background-image: url('/home-entry/number-fortune-qilin-scenery-v1.thumb.webp');
+}
+.scenery::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(11, 14, 26, 0.72) 0%, rgba(11, 14, 26, 0.42) 32%, rgba(11, 14, 26, 0.08) 54%, transparent 68%);
+}
+.artwork { position: absolute; pointer-events: none; }
+.title {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 52%;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.15;
+  font-size: 18px;
+  font-weight: 900;
+  color: #f1e8d2;
+  text-shadow: 0 1px 2px #0b0e1a, 0 2px 8px rgba(11, 14, 26, 0.85);
+  pointer-events: none;
+  z-index: 3;
+}
+.card.card {
+  min-height: 320px !important;
+  border-color: rgba(201, 164, 92, 0.46);
+  box-shadow: inset 0 1px 0 rgba(217, 201, 160, 0.12);
+  background: #0b0e1a;
+}
+.card.card:hover { border-color: #d9c9a0; box-shadow: inset 0 1px 0 rgba(217, 201, 160, 0.18); }
+.card.card:active { transform: scale(0.99); }
+.card.card:focus-visible { outline: 2px solid #c9a45c; outline-offset: 3px; }
+.cta.cta {
+  min-height: 48px;
+  border-color: rgba(201, 164, 92, 0.6);
+  background: rgba(11, 14, 26, 0.78);
+  color: #ece3cc;
+}
+.helper {
+  position: relative;
+  z-index: 3;
+  display: block;
+  max-width: 48%;
+  margin-top: 32px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ece3cc;
+  text-align: left;
+  text-shadow: 0 1px 2px #0b0e1a, 0 2px 8px rgba(11, 14, 26, 0.8);
+}
+@media (max-width: 420px) {
+  .title { font-size: 17px; right: 54%; }
+  .helper { font-size: 14px; max-width: 50%; }
+  .card.card { min-height: 336px !important; }
+  .scenery { bottom: 64px; }
+}
+@media (min-width: 640px) {
+  .title { font-size: 22px; right: 56%; }
+  .helper { max-width: 40%; font-size: 15px; }
+  .card.card {
+    aspect-ratio: 16 / 9;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .scenery {
+    inset: 0;
+    background-size: cover;
+    background-position: right center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.card, .card.card:active { transition: none; transform: none; }
+}

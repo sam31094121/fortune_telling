@@ -114,6 +114,7 @@ export const enNumerologyCopy: Record<string, string> = {
   "數字分析暫時無法完成，請再試一次。": "The number analysis could not be completed right now. Please try again.",
 
   // Page header and steps
+  "數字論好壞": "Number reading",
   "數字文化解讀": "Number culture reading",
   "免費輸入一組數字，30 秒看它的節奏訊號。": "Enter a number for free and see its rhythm signal in 30 seconds.",
   "接收": "Receive",

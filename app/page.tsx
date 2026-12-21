@@ -10,6 +10,7 @@ import zodiacArtwork from '@/components/ZodiacHomeArtwork.module.css';
 import matchArtwork from '@/components/MatchHomeArtwork.module.css';
 import ziweiArtwork from '@/components/ZiweiHomeArtwork.module.css';
 import numberArtwork from '@/components/NumberHomeArtwork.module.css';
+import numberFortuneArtwork from '@/components/NumberFortuneHomeArtwork.module.css';
 import GridCardScene from '@/components/twenty-five-grid/GridCardScene';
 import { XuanmoDots, XuanmoRing } from '@/components/numerology/XuanmoParts';
 import xuanmoStyles from '@/components/numerology/xuanmo.module.css';
@@ -3276,6 +3277,26 @@ export default function HomePage() {
             <div className="relative z-10 w-full"><HomeTrustEvidence items={["免費","需生日","免登入"]} /></div>
             <div className="home-feature-cta relative z-10 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-5 py-3 text-xs font-bold text-amber-200 transition group-hover:bg-amber-500/25">
               <span><HomeTranslatedText text={"開始我的二十五宮格"} /></span>
+              <span className="transition-transform group-hover:translate-x-1.5">➜</span>
+            </div>
+          </Link>
+          {/* 數字論好壞：業主指定放在功能卡片清單最尾端，不改既有卡片順序 */}
+          <Link
+            href="/number-fortune"
+            prefetch
+            className={`${numberFortuneArtwork.card} home-feature-launch home-feature-tier-explore order-[18] w-full relative group overflow-hidden rounded-3xl border border-amber-200/30 bg-gradient-to-r from-slate-950 via-amber-950/15 to-slate-950 p-6 text-left transition-[border-color,transform] duration-300 active:scale-[0.99] flex items-center justify-between gap-6 flex-wrap`}
+            aria-label="開啟 數字論好壞"
+          >
+            <div className={numberFortuneArtwork.scenery} data-lazy-art="1" aria-hidden="true" />
+            <span className={numberFortuneArtwork.title}><HomeTranslatedText text="數字論好壞" /></span>
+            <div className="relative z-[1] flex min-w-0 flex-1 items-start gap-4 pt-8 sm:gap-4.5">
+              <div className="min-w-0 flex-1">
+                <div className={numberFortuneArtwork.helper}><HomeTranslatedText text={"輸入 2 到 10 碼，看這組數字的結構節奏。"} /></div>
+              </div>
+            </div>
+            <HomeTrustEvidence items={["免費","約 30 秒","只需數字"]} />
+            <div className={`${numberFortuneArtwork.cta} home-feature-cta relative z-[1] flex min-h-[44px] items-center gap-2 rounded-xl border px-5 py-3 text-sm font-bold transition`}>
+              <span><HomeTranslatedText text={"請點我開啟"} /></span>
               <span className="transition-transform group-hover:translate-x-1.5">➜</span>
             </div>
           </Link>
