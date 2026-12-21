@@ -1,5 +1,6 @@
 import skill from '../data/iching-skill-file.generated.json';
 import { selectClassicalReferences } from './iching-classical-selection';
+import { requireClassicalPassageSource } from './iching-wikisource-source-gate';
 
 /** 原文檢索層；不接舊摘要、分數、LLM或按問題文字生成結論。 */
 export function readClassicalPassages(primary: number, changed: number, moving: readonly number[]) {
@@ -12,6 +13,7 @@ export function readClassicalPassages(primary: number, changed: number, moving: 
     const index = reference.passage === 'judgment' ? 0 : reference.passage === 'use' ? 7 : reference.position;
     const passage = index === undefined ? undefined : chapter?.passages[index];
     if (!chapter || !passage) throw new Error('暫時無法取得對應古籍經注，請稍後重試。');
+    const wikisource = requireClassicalPassageSource(`${number}-${index}`);
     return {
       id: `${number}-${index}`, kingWen: number,
       title: `${reference.hexagram === 'primary' ? '本卦' : '變卦'}・${chapter.chapter.split('·').at(-1)}・${passage.label}`,
@@ -22,7 +24,8 @@ export function readClassicalPassages(primary: number, changed: number, moving: 
         authors:'王弼、韓康伯注；孔穎達等正義', status:chapter.sourceStatus,
         chapterSha256:chapter.sourceSha256, passageSha256:passage.sha256,
         transcriptionSha256:passage.transcriptionSha256, corrections:passage.corrections,
-        start:passage.sourceStart,end:passage.sourceEnd },
+        start:passage.sourceStart,end:passage.sourceEnd,
+        wikisource: { title: '《周易注疏（四庫全書本）》', url: wikisource.url, 經: wikisource.經, 注: wikisource.注, 疏: wikisource.疏, 缺欄: wikisource.缺欄, 原因: wikisource.原因 ?? null } },
     };
   });
   return {

@@ -1,5 +1,6 @@
 import registry from '../docs/技能戰鬥檔案/鬼魅阿修羅/易經現代解卦話術.json';
 import type { readClassicalPassages } from './iching-classical-reading';
+import { getClassicalPassageSource } from './iching-wikisource-source-gate';
 
 type Passage = ReturnType<typeof readClassicalPassages>['passages'][number];
 interface ModernEntry {
@@ -16,6 +17,8 @@ interface ModernEntry {
 const entries: Readonly<Record<string, ModernEntry>> = registry.entries;
 
 export function approvedModernReading(passage: Passage, entry = entries[passage.id], localPreview = false) {
+  const classical = getClassicalPassageSource(passage.id);
+  if (!classical) return null;
   if (!entry || entry.passageSha256 !== passage.source.passageSha256 ||
       !entry.quote.trim() || !passage.text.includes(entry.quote)) return null;
   const reviewed = entry.review === '已審定' && Boolean(entry.reviewedBy?.trim()) && entry.reviewedVersion === registry.version;

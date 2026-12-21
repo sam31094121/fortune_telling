@@ -1,7 +1,13 @@
 import type { ReactNode } from 'react';
 import BirthdayMagicSquareShell from '@/components/numerology/BirthdayMagicSquareShell';
+import YijingHistoryEntry from '@/components/yijing-history/YijingHistoryEntry';
 
-/** 數字論好壞卡片：原本頁面內容不動，只在外框加上【我的生日數字方陣】入口。 */
+/** 易經八卦頁外框：保留原卡片，只在外層加上歷史故事入口。 */
 export default function NumerologyLayout({ children }: { children: ReactNode }) {
-  return <BirthdayMagicSquareShell>{children}</BirthdayMagicSquareShell>;
+  return (
+    <BirthdayMagicSquareShell>
+      <YijingHistoryEntry />
+      {children}
+    </BirthdayMagicSquareShell>
+  );
 }
