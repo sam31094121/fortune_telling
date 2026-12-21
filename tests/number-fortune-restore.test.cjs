@@ -54,8 +54,13 @@ assert.doesNotMatch(home, /href="\/number-fortune"[\s\S]{0,800}number-young-fore
 assert.match(artwork, /\.scenery/);
 assert.match(artwork, /\.artwork/);
 assert.match(artwork, /\.title/);
+assert.match(artwork, /\/home-entry\/number-fortune-qilin-scenery-v1\.thumb\.webp/);
+assert.ok(fs.existsSync('public/home-entry/number-fortune-qilin-scenery-v1.webp'));
+assert.ok(fs.existsSync('public/home-entry/number-fortune-qilin-scenery-v1.thumb.webp'));
 assert.doesNotMatch(artwork, /\/beast-game\/front\//);
+assert.doesNotMatch(artwork, /number-young-foreground/);
 assert.doesNotMatch(artwork, /box-shadow:\s*0 0 \d+px/);
+assert.doesNotMatch(home, /href="\/number-fortune"[\s\S]{0,1200}number-fortune-qilin[\s\S]{0,200}\/beast-game\/front\//);
 
 for (const file of ['lib/home-english-copy.ts', 'lib/home-japanese-copy.ts', 'lib/korean-copy/home.ts']) {
   const text = fs.readFileSync(file, 'utf8');

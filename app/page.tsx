@@ -3289,9 +3289,9 @@ export default function HomePage() {
           >
             <div className={numberFortuneArtwork.scenery} data-lazy-art="1" aria-hidden="true" />
             <span className={numberFortuneArtwork.title}><HomeTranslatedText text="數字論好壞" /></span>
-            <div className="relative z-[1] flex min-w-0 flex-1 items-center gap-4 pt-10 sm:gap-4.5">
+            <div className="relative z-[1] flex min-w-0 flex-1 items-start gap-4 pt-8 sm:gap-4.5">
               <div className="min-w-0 flex-1">
-                <div className={`${numberFortuneArtwork.helper} mt-1 text-[color:var(--text-sub)]`}><HomeTranslatedText text={"輸入 2 到 10 碼，看這組數字的結構節奏。"} /></div>
+                <div className={numberFortuneArtwork.helper}><HomeTranslatedText text={"輸入 2 到 10 碼，看這組數字的結構節奏。"} /></div>
               </div>
             </div>
             <HomeTrustEvidence items={["免費","約 30 秒","只需數字"]} />
