@@ -2,6 +2,7 @@ import skill from '../data/iching-skill-file.generated.json';
 import { describeHexagramLines } from './iching-engine';
 import { readClassicalPassages } from './iching-classical-reading';
 import { approvedModernReading } from './iching-modern-reading';
+import { assertClassicalSourcesReady, requireClassicalPassageSource } from './iching-wikisource-source-gate';
 
 const rule = skill.daishiCasting;
 const positions = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
@@ -28,7 +29,9 @@ export function calculateDaishi(input: unknown, question: unknown = undefined, l
   const moving = lines.filter(line => line.moving);
   const primary = describeHexagramLines(lines.map(line => line.yang));
   const changed = describeHexagramLines(lines.map(line => line.moving ? 1 - line.yang : line.yang));
+  assertClassicalSourcesReady();
   const reading = readClassicalPassages(primary.kingWen, changed.kingWen, moving.map(line => line.position));
+  for (const passage of reading.passages) requireClassicalPassageSource(passage.id);
   // 本卦卦辭作背景；主要取辭與並讀次序仍由原取辭規則決定。
   const selectedBackground = reading.passages.find(passage => passage.id === `${primary.kingWen}-0`);
   const background = selectedBackground ?? readClassicalPassages(primary.kingWen, primary.kingWen, []).passages[0];

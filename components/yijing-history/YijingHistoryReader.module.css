@@ -1,0 +1,235 @@
+.page {
+  min-height: 100vh;
+  overflow-x: clip;
+  color: #f4ead2;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(201, 164, 92, 0.14), transparent 58%),
+    linear-gradient(180deg, #0b0e1a 0%, #12182a 48%, #0c1018 100%);
+}
+
+.shell {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 20px 16px 24px;
+  box-sizing: border-box;
+}
+
+.hero,
+.section,
+.toc,
+.node {
+  border: 1px solid rgba(232, 203, 135, 0.18);
+  background: linear-gradient(160deg, rgba(16, 20, 34, 0.96), rgba(12, 16, 26, 0.94));
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.hero,
+.section,
+.toc {
+  padding: 20px 16px;
+  margin-bottom: 16px;
+}
+
+.kicker,
+.edition,
+.era,
+.nodeId,
+.caption,
+.period {
+  letter-spacing: 0.08em;
+  color: rgba(232, 214, 170, 0.78);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.title {
+  margin: 8px 0;
+  font-family: "Songti TC", "Noto Serif TC", serif;
+  font-size: clamp(1.45rem, 6.2vw, 2.4rem);
+  line-height: 1.4;
+  color: #f7edd4;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.summary,
+.section p,
+.node p,
+.principles,
+.reminders,
+.sourceList {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+.heroActions,
+.tocChips,
+.badges,
+.sourceLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.backLink,
+.ghostLink,
+.chip,
+.tocSelect {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 203, 135, 0.35);
+  color: #f7edd4;
+  background: rgba(201, 164, 92, 0.12);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  font-size: 0.98rem;
+}
+
+.ghostLink,
+.chip {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.chip[data-active="true"] {
+  background: rgba(201, 164, 92, 0.22);
+}
+
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.tocLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(232, 214, 170, 0.8);
+}
+
+.tocSelect {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.tocChips {
+  display: none;
+}
+
+.section h2,
+.node h3,
+.evidenceCard h3 {
+  font-family: "Songti TC", "Noto Serif TC", serif;
+  line-height: 1.45;
+  color: #f3e2b8;
+}
+
+.principles,
+.reminders,
+.sourceList {
+  padding-left: 1.2rem;
+}
+
+.evidenceGrid,
+.counts {
+  display: grid;
+  gap: 10px;
+}
+
+.evidenceCard {
+  border-radius: 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.evidenceCard[data-code="A"],
+.badges span[data-code="A"] { border-color: rgba(125, 186, 138, 0.45); }
+.evidenceCard[data-code="B"],
+.badges span[data-code="B"] { border-color: rgba(126, 168, 214, 0.45); }
+.evidenceCard[data-code="C"],
+.badges span[data-code="C"] { border-color: rgba(214, 176, 106, 0.45); }
+.evidenceCard[data-code="D"],
+.badges span[data-code="D"] { border-color: rgba(186, 154, 214, 0.45); }
+
+.counts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0 0;
+}
+
+.counts div {
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.counts dt { color: rgba(232, 214, 170, 0.72); font-size: 14px; }
+.counts dd { margin: 4px 0 0; font-size: 1.15rem; }
+
+.node {
+  padding: 16px 14px;
+  margin-top: 14px;
+}
+
+.badges span {
+  border: 1px solid rgba(232, 203, 135, 0.28);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.caution,
+.note {
+  color: #f0d7a2;
+}
+
+.sourceLine a,
+.sourceList a {
+  color: #b9e3ea;
+  word-break: break-word;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.floatToc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 203, 135, 0.4);
+  background: rgba(16, 20, 34, 0.96);
+  color: #f7edd4;
+  font-size: 14px;
+}
+
+.sourceList li {
+  margin-bottom: 10px;
+}
+
+.sourceList span {
+  display: block;
+  color: rgba(232, 214, 170, 0.7);
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .shell { padding: 32px 24px 64px; }
+  .hero, .section, .toc { padding: 28px 24px; }
+  .tocSelect { display: none; }
+  .tocChips { display: flex; }
+  .evidenceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * { scroll-behavior: auto; }
+}
