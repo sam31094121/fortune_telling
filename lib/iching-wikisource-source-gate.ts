@@ -20,10 +20,12 @@ type WikisourceEntry = {
   缺欄: string[];
   url: string;
   原因?: string;
+  周易正義url?: string;
 };
 
 type WikisourceArchive = {
   段數: number;
+  版本?: string;
   entries: Record<string, WikisourceEntry>;
 };
 
@@ -67,4 +69,9 @@ export function requireClassicalPassageSource(id: string): WikisourceEntry {
   const entry = getClassicalPassageSource(id);
   if (!entry) throw new Error(CLASSICAL_SOURCE_UNAVAILABLE);
   return entry;
+}
+
+/** 技能檔已登記的四庫全書本版本名稱；缺欄則回空字串，不自行補寫。 */
+export function classicalWikisourceEdition(): string {
+  return String(archive().版本 ?? '').trim();
 }

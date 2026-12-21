@@ -15,6 +15,7 @@ assert.match(reader, /返回易經八卦/);
 assert.match(reader, /story\.meta\.summary/);
 assert.match(layout, /YijingHistoryEntry/);
 assert.match(layout, /\/yijing-history|YijingHistoryEntry/);
+assert.match(layout, /ClassicalSourceCitation/);
 assert.doesNotMatch(daishi, /yijing-history/);
 assert.doesNotMatch(reader, /openai|generateText|Math\.random/);
 const css = fs.readFileSync('components/yijing-history/YijingHistoryReader.module.css', 'utf8');

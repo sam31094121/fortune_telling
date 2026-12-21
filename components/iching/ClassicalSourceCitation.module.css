@@ -1,0 +1,145 @@
+.card {
+  border: 1px solid rgba(232, 203, 135, 0.22);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(16, 20, 34, 0.96), rgba(28, 24, 16, 0.94));
+  color: #f8efd8;
+  overflow: hidden;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.badge {
+  flex: 0 0 auto;
+  border: 1px solid rgba(232, 203, 135, 0.35);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f3d48a;
+}
+
+.meta {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: rgba(248, 239, 216, 0.72);
+}
+
+.action {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: #c9e7ff;
+}
+
+.body,
+.status {
+  padding: 0 12px 12px;
+}
+
+.status {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #f8efd8;
+}
+
+.line {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.line span,
+.quote span {
+  display: inline-block;
+  min-width: 2.5em;
+  margin-right: 8px;
+  color: rgba(243, 212, 138, 0.82);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 12px;
+  color: #c9e7ff;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.passages {
+  margin-top: 8px;
+}
+
+.resultTitle {
+  margin: 8px 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.passage {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid rgba(232, 203, 135, 0.16);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.passageHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.quote,
+.missing,
+.shu p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.missing {
+  color: rgba(248, 239, 216, 0.78);
+}
+
+.shu summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: #f3d48a;
+}
+
+@media (max-width: 390px) {
+  .summary {
+    flex-wrap: wrap;
+  }
+
+  .meta {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+}
