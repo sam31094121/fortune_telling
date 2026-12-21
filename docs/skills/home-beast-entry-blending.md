@@ -1,4 +1,5 @@
 > 來源：`.codex/skills/home-beast-entry-blending/SKILL.md`，2026-12-19 整併。因 `docs/技能戰鬥檔案/鬼魅阿修羅/SKILL_LOCK.md` 引用原檔錨點 `#asura-retouch-integration`，原路徑與原內容保留；本檔為總索引可讀正文。參考檔仍在 `.codex/skills/home-beast-entry-blending/references/`。
+> **阿修羅技能體系升級（2026-12-21 業主確認）**：阿修羅技能體系已升級。《易經八卦》（四百五十段古籍來源＋防幻覺把關）正式納入阿修羅技能標準。未來阿修羅話術一律由「八字＋紫微斗數＋具備古籍來源的新版易經」三合一綜合生成；舊版無來源現代解卦話術徹底停用。唯一正文見 [`docs/skills/iching-bagua.md`](iching-bagua.md)，本檔不複製該正文。鎖定原檔 `SKILL_LOCK.md` 本輪不改。
 
 # 修圖技能檔案
 

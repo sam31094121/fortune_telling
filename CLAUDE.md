@@ -1,6 +1,7 @@
 ## 技能檔入口
 本專案技能總索引是 [`docs/skills/README.md`](docs/skills/README.md)。`AGENTS.md` 與本檔都只指向這一份索引，不複製正文。
 Claude Code 進本專案時，先讀根目錄 [`AGENTS.md`](AGENTS.md)，再依總索引讀對應技能檔。
+涉及易經、八卦、六十四卦、爻辭、古籍來源、歷史故事、占卦、阿修羅話術，或路徑含 `/numerology`、`/yijing-history`、`iching-wikisource-source-gate` 時，先讀 [`docs/skills/iching-bagua.md`](docs/skills/iching-bagua.md)。
 
 ---
 

@@ -429,3 +429,68 @@ a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
   background: linear-gradient(125deg,#ffe4a6,#d9af69); color: #171d2e; font-weight: 700; font-size: 16px;
 }
 .askNav button.consult:last-child { flex: 2; margin: 0; }
+/* 高端視覺重做（2026-12-17）：只動這個頁面，以 390×844 為準；全部靜態或 0.2 秒的邊框／顏色過渡，不加閃爍、不加外光暈、不用圖檔。
+   配色：深墨底（#141828／#1a1f33）＋金色系主色（#e3c98f 主金、#c9a660 深金、半透明金線）；五行色只留在格子類元素（宮格、密碼格、算式格）。
+   字級四層：標題 30px／區塊標題 18px／內文 15px／附註 12.5px（變數只定義在本檔，不碰全站樣式）。 */
+.page { --g25-gold: #e3c98f; --g25-gold-2: #c9a660; --g25-gold-line: rgba(227, 201, 143, 0.32); --g25-ink: #141828; --g25-ink-2: #1a1f33; --g25-text: #ece7dc; --g25-text-2: #bdb39c; --g25-text-3: #a69d89;
+  --fs-title: 30px; --fs-section: 18px; --fs-body: 15px; --fs-note: 12.5px; }
+.title { font-size: var(--fs-title); letter-spacing: 0.12em; }
+.kicker { color: var(--g25-gold-2); }
+.h2, .zoneHead { font-size: var(--fs-section); }
+.hint, .meta, .stages, .facts { font-size: var(--fs-body); }
+.tag, .privacy, .facts small, .scaleNote { font-size: var(--fs-note); }
+.sumBadge b { font-size: 48px; }
+.lux { display: block; position: relative; height: 12px; margin: 0 0 2px; }
+.lux::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, rgba(227, 201, 143, 0.55) 28%, rgba(227, 201, 143, 0.55) 72%, transparent); }
+.lux i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); background: var(--g25-gold); border: 1px solid var(--g25-ink); }
+
+/* 共同總和刻度尺：24～174，金色填到這個人的位置；亮起時只換邊框與底色 */
+.scaleWrap { margin: -4px 0 14px; scroll-margin: 90px; }
+.scale { padding: 8px 12px 10px; border-radius: 14px; border: 1px solid rgba(214, 184, 120, 0.2); background: linear-gradient(180deg, rgba(26, 31, 51, 0.75), rgba(17, 21, 37, 0.75)); transition: border-color var(--soft) var(--ease), background-color var(--soft) var(--ease); }
+.scaleLit { border-color: rgba(233, 220, 180, 0.9); background-color: rgba(214, 184, 120, 0.14); outline: 2px solid rgba(227, 201, 143, 0.6); outline-offset: 2px; }
+.scaleTrack { position: relative; height: 8px; margin: 30px 12px 0; border-radius: 99px; background: rgba(214, 184, 120, 0.14); }
+.scaleFill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(184, 149, 79, 0.5), #e3c98f); }
+.scaleTick { position: absolute; top: -3px; width: 1px; height: 14px; background: rgba(233, 220, 180, 0.45); transform: translateX(-0.5px); }
+.scalePin { position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; transform: translate(-50%, -50%); background: #e9dcb4; border: 2px solid #1c160b; }
+.scalePin b { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); padding: 1px 8px; border-radius: 99px; font-size: 13px; line-height: 1.4; font-weight: 900; color: #1c160b; background: linear-gradient(160deg, #e1c88f, #b48f4b); font-variant-numeric: tabular-nums; width: max-content; }
+.scaleLabels { position: relative; list-style: none; margin: 6px 12px 0; padding: 0; height: 16px; font-size: 11.5px; line-height: 16px; color: var(--g25-text-3); font-variant-numeric: tabular-nums; }
+.scaleLabels li { position: absolute; top: 0; transform: translateX(-50%); }
+.scaleLabels li.scaleFirst, .scaleLabels li.scaleLast { color: var(--g25-gold); font-weight: 800; }
+.scaleNote { margin: 6px 0 0; line-height: 1.5; color: var(--g25-text-3); }
+
+/* 第一排五格的來由：貼在宮格正上方，五欄與宮格對齊 */
+.originRow { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.originRow li { min-width: 0; text-align: center; font-size: 10.5px; line-height: 1.25; letter-spacing: 0.02em; color: var(--g25-text-2); padding: 2px 0 4px; border-bottom: 1px solid rgba(214, 184, 120, 0.35); overflow-wrap: anywhere; transition: color var(--soft) var(--ease), border-color var(--soft) var(--ease); }
+.originLit li { color: var(--g25-gold); border-bottom-color: rgba(233, 220, 180, 0.9); }
+
+/* 生命三密碼連動亮格：亮的效果只做在宮格（金色描邊＋上浮 2px）與刻度尺上 */
+.codeLit { border-color: rgba(233, 220, 180, 0.95); outline: 2px solid #e3c98f; outline-offset: 1px; transform: translateY(-2px); z-index: 1; }
+.boardLit { outline: 1px solid rgba(227, 201, 143, 0.5); }
+.codeFocusBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 0; padding: 4px 6px 4px 12px; border-radius: 12px; border: 1px solid rgba(227, 201, 143, 0.55); background: rgba(214, 184, 120, 0.1); font-size: 14px; line-height: 1.4; color: var(--g25-gold); }
+.codeFocusBar button { flex: none; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(214, 184, 120, 0.5); background: rgba(17, 21, 37, 0.6); color: var(--g25-text); font-size: 13px; }
+.codeFocusBar button:focus-visible, .codeLink:focus-visible { outline: 2px solid #e3c98f; outline-offset: 2px; }
+.codeLink { margin-top: 10px; min-height: 44px; width: 100%; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(214, 184, 120, 0.45); background: rgba(17, 21, 37, 0.55); color: var(--g25-gold); font-size: 13.5px; font-weight: 700; letter-spacing: 0.04em; }
+.codeLink[aria-pressed='true'] { border-color: rgba(233, 220, 180, 0.9); background: rgba(214, 184, 120, 0.22); }
+
+/* 三格動線：① 四格相加 → ② 位數和得第五格 → ③ 五格相加得共同總和 */
+.flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.flowStep { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(214, 184, 120, 0.26); background: linear-gradient(180deg, rgba(26, 31, 51, 0.85), rgba(17, 21, 37, 0.85)); }
+.flowStep::after { content: '↓'; position: absolute; left: 22px; bottom: -15px; width: 14px; text-align: center; font-size: 13px; line-height: 18px; font-weight: 900; color: var(--g25-gold); z-index: 1; }
+.flowLast { border-color: rgba(227, 201, 143, 0.6); }
+.flowLast::after { content: none; }
+.flowStep i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 900; color: #1c160b; background: linear-gradient(160deg, #e1c88f, #b48f4b); }
+.flowStep b { display: block; font-size: 15px; font-weight: 900; color: var(--g25-gold); letter-spacing: 0.04em; }
+.flowStep small { display: block; margin-top: 2px; font-size: var(--fs-note); line-height: 1.5; color: var(--g25-text-3); }
+.flowEq { margin: 6px 0 0; font-size: 18px; line-height: 1.4; font-weight: 800; color: var(--g25-text); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.flowEq em { font-style: normal; color: var(--g25-text-3); }
+.flowEq strong { font-size: 22px; font-weight: 900; color: var(--g25-gold); }
+
+/* 收合區塊：標題下一行內容預覽 */
+.zoneTitle { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 12px 0; text-align: left; }
+.zonePreview { font-size: var(--fs-note); font-weight: 400; letter-spacing: 0.02em; line-height: 1.5; color: var(--g25-text-3); }
+.zoneAsura .zonePreview { color: #bca49b; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scale, .originRow li { transition: none; }
+  .codeLit { transform: none; }
+}

@@ -60,3 +60,25 @@ export function resolveGridBirthday(lunar: boolean, draft: CalendarDraft) {
   return { date, error: '', source: lunar ? { ...draft, calendar: 'lunar' as const, solarDate: date } : null };
 }
 export type GridBirthdaySource = ReturnType<typeof resolveGridBirthday>['source'];
+
+/** 穩定性補強：按「排盤」時，月、日只填一位數（例如 5、3）也視為已填，補成兩位再驗算；輸入過程不補，維持原本逐字輸入行為。 */
+export function padSingleDigitParts(draft: CalendarDraft): CalendarDraft {
+  const pad = (v: string) => (/^\d$/.test(v) ? '0' + v : v);
+  return { ...draft, month: pad(draft.month), day: pad(draft.day) };
+}
+
+/**
+ * 穩定性補強：貼上生日。原本只接受去掉分隔後剛好 8 碼的字串，「1990/5/3」「1990年5月3日」會被無聲擋掉。
+ * 先試有分隔的「年 月 日」（月、日可一位數），再沿用原本的 8 碼規則；解析不出來回 null，呼叫端維持原本行為。
+ */
+export function parsePastedBirthday(text: string): { year: string; month: string; day: string } | null {
+  const t = text.normalize('NFKC').trim();
+  const m = /^(\d{4})\s*[年\/.\-]\s*(\d{1,2})\s*[月\/.\-]\s*(\d{1,2})\s*日?$/.exec(t);
+  if (m) return { year: m[1], month: m[2].padStart(2, '0'), day: m[3].padStart(2, '0') };
+  // 空白鍵或 Tab 隔開的生日，例如「1990 5 3」「1990  05  03」。
+  const sp = /^(\d{4})\s+(\d{1,2})\s+(\d{1,2})$/.exec(t);
+  if (sp) return { year: sp[1], month: sp[2].padStart(2, '0'), day: sp[3].padStart(2, '0') };
+  const digits = t.replace(/[年月日\s\/.\-]/g, '');
+  if (/^\d{8}$/.test(digits)) return { year: digits.slice(0, 4), month: digits.slice(4, 6), day: digits.slice(6) };
+  return null;
+}
