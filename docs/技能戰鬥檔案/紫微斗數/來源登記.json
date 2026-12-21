@@ -740,6 +740,24 @@
       ],
       "status": "CONFLICT",
       "note": "十二宮次序、命宮、身宮、五行局、十四主星、36 顆有口訣的星逐盤一致（944 盤、67971 項）；10 顆口訣含糊者位置一致並於 coverage 標註。"
+    },
+    {
+      "claim_id": "C-ZIWEI-TWELVE-GODS-SKILL",
+      "title": "docs/skills 紫微長生十二神與博士十二神技能正文",
+      "domain": "紫微斗數知識",
+      "files": [
+        "docs/skills/ziwei-twelve-gods.md"
+      ],
+      "authority_files": [
+        "S-ZWDS-QUANSHU"
+      ],
+      "big_data_sources": [],
+      "cross_references": [
+        "S-ZWDS-QUANSHU"
+      ],
+      "conflicts": [],
+      "status": "PENDING_POOL",
+      "note": "2026-12-19 補登記遷移後的技能正文路徑；未升格為已驗證，既有登記項目未改。"
     }
   ]
 }

@@ -1013,7 +1013,9 @@
         "lib/bazi-verified-reading.ts",
         "docs/技能戰鬥檔案/八字/八字工程公式.md",
         "docs/技能戰鬥檔案/八字/特星神煞公式表.md",
-        "docs/技能戰鬥檔案/八字/八字後端盤點報告.md"
+        "docs/技能戰鬥檔案/八字/八字後端盤點報告.md",
+        "lib/twenty-five-grid/bazi-extension-ready.ts",
+        "lib/twenty-five-grid/bazi-extension.ts"
       ],
       "authority_files": [
         "S-BAZI-JSON"
