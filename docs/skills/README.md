@@ -15,6 +15,7 @@
 | [shensha-core.md](shensha-core.md) | 四柱神煞、LOCKED_STANDARD | 命理工程師 | 並先看 `docs/技能戰鬥檔案/八字/shensha-rule-integrity/` |
 | [ziwei-twelve-gods.md](ziwei-twelve-gods.md) | 紫微長生十二神、博士十二神 | 命理工程師 | |
 | [iching-pipeline.md](iching-pipeline.md) | 《易經》、易經老師、梅花 | 命理工程師 | 並先看鎖定原檔 `docs/技能戰鬥檔案/易經/易經技能檔.md` |
+| [iching-bagua.md](iching-bagua.md) | 易經、八卦、六十四卦、爻辭、古籍來源、歷史故事、占卦、跨功能整合、阿修羅話術、鬼魅阿修羅話術、易經解卦、`/numerology`、`/yijing-history` | 命理工程師 | 《易經八卦》唯一正文。阿修羅話術與全站易經解卦只准用四百五十段古籍閘門；舊現代解卦話術已停用封存。鎖定原檔仍看 `易經技能檔.md` |
 | [three-core-cross-validation.md](three-core-cross-validation.md) | 三合一、八字→紫微→易經 | 命理工程師 | 舊路徑 `docs/three-core-cross-validation-skill.md` 已改薄指標 |
 | [beast-cards-retouch-and-taiji-transition.md](beast-cards-retouch-and-taiji-transition.md) | 56 張神獸卡修圖、太極 24 段、切換佔位 | 命理工程師2號 | |
 | [bead-battle-cards.md](bead-battle-cards.md) | 寶珠戰鬥、阿修羅死亡動畫 | 命理工程師2號 | 第 5 章寫「尚未實作」，現況以 `components/battlefield/asura-death/` 為準 |
@@ -38,9 +39,14 @@
 | 原路徑 | 原因 | 對應 `docs/skills/` |
 |---|---|---|
 | `docs/beast-game-skill.md` | 多支測試直接讀取正文；`CLAUDE.md` 定為神獸卡唯一制度檔 | 寶珠／暴怒等已拆出的主題見上表；制度正文仍以本檔為準 |
-| `docs/iching-skill-manual.md` | `data/iching-skill-file.generated.json` 與程式註解引用其章節 | [iching-pipeline.md](iching-pipeline.md) |
 | `.codex/skills/home-beast-entry-blending/SKILL.md` | `SKILL_LOCK.md` 引用 `#asura-retouch-integration` | [home-beast-entry-blending.md](home-beast-entry-blending.md) |
-| `docs/技能戰鬥檔案/易經/易經技能檔.md` | 測試讀取機器可讀區塊與章節 | [iching-pipeline.md](iching-pipeline.md) |
+| `docs/技能戰鬥檔案/易經/易經技能檔.md` | 測試讀取機器可讀區塊與章節 | [iching-pipeline.md](iching-pipeline.md)、[iching-bagua.md](iching-bagua.md) |
+| `docs/iching-skill-manual.md` | `data/iching-skill-file.generated.json` 與程式註解引用其章節 | [iching-pipeline.md](iching-pipeline.md)、[iching-bagua.md](iching-bagua.md) |
+| `data/iching-skill-file.generated.json` | 網頁與後端讀取的易經生成檔；由 `npm run gen:iching-skill-file` 產生 | [iching-bagua.md](iching-bagua.md) |
+| `reports/iching/網路直抓來源-20261212.json` | 四百五十段四庫全書本直抓 sidecar；測試直接讀取 | [iching-bagua.md](iching-bagua.md) |
+| `reports/iching/manual-scan-collations.json` | 114 段手工影像 `VERIFIED` 與 9 段待第二影像比對 | [iching-bagua.md](iching-bagua.md) |
+| `docs/knowledge/yijing-history-story-v1.1.json` | `/yijing-history` 只讀此歷史知識檔 | [iching-bagua.md](iching-bagua.md) |
+| `lib/iching-modern-reading.ts`、`docs/技能戰鬥檔案/鬼魅阿修羅/易經現代解卦話術.json` | 舊版無來源現代解卦話術；已停用／封存，未來不再引用。原檔暫留，本輪不刪 | [iching-bagua.md](iching-bagua.md) |
 | `docs/技能戰鬥檔案/八字/shensha-rule-integrity/SKILL.md` | 來源登記與程式註解引用行號／路徑 | [shensha-core.md](shensha-core.md) |
 | `docs/技能戰鬥檔案/二十五宮格/TwentyFiveGridSkill.md` | `tests/twenty-five-grid.test.ts` 讀取正文 | 二十五宮格制度仍以原檔為準 |
 | `docs/技能戰鬥檔案/鬼魅阿修羅/SKILL_LOCK.md` | 鎖定檔；測試核對其連結 | [asura-cards-and-retouch.md](asura-cards-and-retouch.md) |
@@ -94,7 +100,8 @@
 - 先讀本表，再打開對應正文。
 - 四柱神煞 → `shensha-core.md`，並核對鎖定原檔 `shensha-rule-integrity/`
 - 三合一 → `three-core-cross-validation.md`
-- 易經 → `iching-pipeline.md`，鎖定正文仍看 `易經技能檔.md`
+- 易經老師、梅花、三核心流程 → `iching-pipeline.md`，鎖定正文仍看 `易經技能檔.md`
+- 易經、八卦、六十四卦、爻辭、古籍來源、歷史故事、占卦、阿修羅話術、`/numerology`、`/yijing-history` → `iching-bagua.md`
 - 神獸卡制度 → 仍讀鎖定原檔 `docs/beast-game-skill.md`
 - 五語在地化 → `five-locale-translation.md`；多語串接與字幕 → `multilingual-translation.md`
 - 健康檢查 → `mobile-health-check.md`
