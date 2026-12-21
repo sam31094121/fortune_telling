@@ -18,6 +18,7 @@
    - `docs/技能戰鬥檔案/鬼魅阿修羅/易經現代解卦話術.json`
 3. **本輪只寫規則、不改程式**：上述兩個封存檔目前仍留在倉庫。`lib/iching-daishi.ts` 仍匯入 `approvedModernReading`；`lib/asura/sourced-lines.ts` 仍跳過檔名 `易經現代解卦話術.json`。正式環境下，`tests/iching-reading-source-gate.test.ts` 與 `tests/iching-classical-reading.test.ts` 核對：未審定現代解說不得顯示，`modern` 為 `null`。話術 JSON 版本 `2026-12-10.1`，111 筆 `review` 皆為 `待逐段審定`。拆除接線須另案由業主指定範圍後才做。
 4. **無來源就停**：`lib/iching-wikisource-source-gate.ts` 的缺來源訊息是 `暫時無法取得對應古籍來源，暫不提供解卦。` 沒有對應古籍來源時，顯示明確中文狀態，不得用舊話術、AI 文字或佔位句頂替。
+5. **鬼魅阿修羅話術生成唯一管線**：以後凡是鬼魅阿修羅的話術，一律必須經過 **「八字＋紫微斗數＋具備古籍來源的新版易經（六十四卦／四百五十段）」三大核心綜合後**，再交由阿修羅生成話術；徹底停用過去沒有古籍來源、僅靠邏輯拼湊的舊話術。三核心整合入口沿用既有 `lib/three-in-one.ts` 的 `runThreeInOne()`，四柱唯一來源仍是 `lib/bazi/engine.ts`；易經層只准讀本節第 1 點的四百五十段古籍閘門。三大核心缺一不可，不得跳過八字或紫微直接出阿修羅話術。
 
 ---
 

@@ -15,7 +15,7 @@
 | [shensha-core.md](shensha-core.md) | 四柱神煞、LOCKED_STANDARD | 命理工程師 | 並先看 `docs/技能戰鬥檔案/八字/shensha-rule-integrity/` |
 | [ziwei-twelve-gods.md](ziwei-twelve-gods.md) | 紫微長生十二神、博士十二神 | 命理工程師 | |
 | [iching-pipeline.md](iching-pipeline.md) | 《易經》、易經老師、梅花 | 命理工程師 | 並先看鎖定原檔 `docs/技能戰鬥檔案/易經/易經技能檔.md` |
-| [iching-bagua.md](iching-bagua.md) | 易經、八卦、六十四卦、爻辭、古籍來源、歷史故事、占卦、跨功能整合、阿修羅話術、鬼魅阿修羅話術、易經解卦、`/numerology`、`/yijing-history` | 命理工程師 | 《易經八卦》唯一正文。阿修羅話術與全站易經解卦只准用四百五十段古籍閘門；舊現代解卦話術已停用封存。鎖定原檔仍看 `易經技能檔.md` |
+| [iching-bagua.md](iching-bagua.md) | 易經、八卦、六十四卦、爻辭、古籍來源、歷史故事、占卦、跨功能整合、阿修羅話術、鬼魅阿修羅話術、易經解卦、`/numerology`、`/yijing-history` | 命理工程師 | 《易經八卦》唯一正文。阿修羅話術須經八字＋紫微＋四百五十段古籍易經三大核心後才生成；舊現代解卦話術已停用封存。鎖定原檔仍看 `易經技能檔.md` |
 | [three-core-cross-validation.md](three-core-cross-validation.md) | 三合一、八字→紫微→易經 | 命理工程師 | 舊路徑 `docs/three-core-cross-validation-skill.md` 已改薄指標 |
 | [beast-cards-retouch-and-taiji-transition.md](beast-cards-retouch-and-taiji-transition.md) | 56 張神獸卡修圖、太極 24 段、切換佔位 | 命理工程師2號 | |
 | [bead-battle-cards.md](bead-battle-cards.md) | 寶珠戰鬥、阿修羅死亡動畫 | 命理工程師2號 | 第 5 章寫「尚未實作」，現況以 `components/battlefield/asura-death/` 為準 |
