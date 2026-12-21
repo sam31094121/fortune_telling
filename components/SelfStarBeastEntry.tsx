@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useRef, useState } from 'react';
 import { Lunar } from 'lunar-typescript';
 import { UnifiedBirthForm, type BirthProfile } from './UnifiedBirthForm';
@@ -13,6 +14,7 @@ export default function SelfStarBeastEntry({ onFound, onGo }: { onFound: (guardi
   const [profile, setProfile] = useState<BirthProfile>({ timeUnknown: true, calendarType: 'solar' });
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
+  useCardWait(busy, false);
   const [message, setMessage] = useState('');
   const [note, setNote] = useState('');
   const [found, setFound] = useState<string | null>(null);

@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import BaziInk from '@/components/bazi/BaziInk';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -978,6 +979,7 @@ export default function NameologyPage() {
   const [threeInOne, setThreeInOne] = useState<ThreeInOneResult | null>(null);
   const [fiveElement, setFiveElement] = useState<FiveElementIntegrationResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  useCardWait(isLoading);
   const [error, setError] = useState('');
   const [identity, setIdentity] = useState<'self' | 'guest' | null>(null);
   const [sessionReady, setSessionReady] = useState(false);

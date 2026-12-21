@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useMemo, useState, useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
 import { APPROVED_PHRASES, FRONTEND_COPY } from '@/lib/credibility-phrases';
 import Link from 'next/link';
@@ -1250,6 +1251,7 @@ export default function MatchPage() {
   const [personASelectionConfirm, setPersonASelectionConfirm] = useState<SelectionConfirm>(EMPTY_SELECTION_CONFIRM);
   const [personBSelectionConfirm, setPersonBSelectionConfirm] = useState<SelectionConfirm>(EMPTY_SELECTION_CONFIRM);
   const [loading, setLoading] = useState(false);
+  useCardWait(loading);
   const [error, setError] = useState('');
   const [data, setData] = useState<MatchResponse | null>(null);
   const [dailyRecord, setDailyRecord] = useState<DailyAnalysisRecord<MatchDailyResult> | null>(null);

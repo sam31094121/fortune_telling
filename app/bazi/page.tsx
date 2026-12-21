@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import HomeTranslatedText from '@/components/HomeTranslatedText';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -368,6 +369,7 @@ function ReinforcementCard({ item }: { item: BaziReinforcementItem }) {
 export default function BaziPage() {
   const [form, setForm] = useState(DEFAULT_FORM);
   const [loading, setLoading] = useState(false);
+  useCardWait(loading);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [result, setResult] = useState<BaziResult | null>(null);

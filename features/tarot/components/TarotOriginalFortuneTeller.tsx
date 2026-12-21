@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { TAROT_CARD_BACK_URL } from '@/features/tarot/constants/cardBack';
@@ -138,6 +139,7 @@ export default function TarotOriginalFortuneTeller({
   const [finished, setFinished] = useState(false);
   const [growthSyncState, setGrowthSyncState] = useState<'idle' | 'saved' | 'single_use'>('idle');
   const [aiReadingState, setAiReadingState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  useCardWait(aiReadingState === 'loading', false);
   const [aiReading, setAiReading] = useState<TarotReadingApiResponse | null>(null);
   const [aiReadingError, setAiReadingError] = useState('');
   const [questStarted, setQuestStarted] = useState(false);

@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import type * as THREE from 'three';
 import type { CSSProperties } from 'react';
@@ -37,6 +38,7 @@ function modelDefaults(model: LabModel | undefined): Partial<StageSettings> {
 const INITIAL_MODEL = LAB_MODELS[0];
 
 export default function ModelLab() {
+  useCardWait(false);
   const [inside, setInside] = useState(false);
   const [entrance, setEntrance] = useState(false);
   const enterInterior = useCallback(() => { setEntrance(false); setInside(true); }, []);

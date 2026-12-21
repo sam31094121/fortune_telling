@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -15,6 +16,7 @@ export default function PasswordGate({ title, hint }: { title: string; hint?: st
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
+  useCardWait(busy && typeof window !== 'undefined' && window.location.pathname === '/music');
   const [error, setError] = useState('');
 
   async function unlock(event: FormEvent) {

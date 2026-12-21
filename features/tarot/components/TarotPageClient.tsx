@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import IdentitySplitSelector from '@/components/IdentitySplitSelector';
@@ -59,6 +60,7 @@ export default function TarotPageClient() {
   const [isGenerating, setIsGenerating] = useState(false);
   /** 真實洗牌演出（2026-08-12 依指示）：只做視覺呈現，洗牌順序仍 100% 由後端決定，零改核心 */
   const [isShuffling, setIsShuffling] = useState(false);
+  useCardWait(isGenerating || isShuffling);
   const [error, setError] = useState('');
   const [tarotQuestion, setTarotQuestion] = useState('');
   const [activeQuestion, setActiveQuestion] = useState('');

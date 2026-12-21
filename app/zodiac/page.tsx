@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import AnalysisReadingFlow from '@/components/AnalysisReadingFlow';
@@ -786,6 +787,7 @@ export default function ZodiacPage() {
   const [result, setResult] = useState<ZodiacResult | null>(null);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  useCardWait(submitting);
   const [showMissingFields, setShowMissingFields] = useState(false);
   const [dailyRecord, setDailyRecord] = useState<DailyAnalysisRecord<ZodiacResult> | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);

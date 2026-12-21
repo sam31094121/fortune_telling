@@ -6,6 +6,7 @@
  * docs/技能戰鬥檔案/九宮格靈動數字/九宮格靈動數字.json），這裡只負責好看、好填與逐步提示。
  * 輸入只要西元出生年月日（日期元件支援國曆、農曆與民國年，會自動換成西元），不需要姓名、性別、時辰，也不用登入。
  */
+import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import LunarBirthdayInput from '@/components/LunarBirthdayInput';
@@ -30,6 +31,8 @@ export default function NineGridPage() {
   const [error, setError] = useState('');
   const [guideOff, setGuideOff] = useState(false);
   const [guidanceSettled, setGuidanceSettled] = useState(false);
+  const [fusionPending, setFusionPending] = useState(false);
+  useCardWait(loading || !guidanceSettled || fusionPending);
   const resultRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -52,12 +55,15 @@ export default function NineGridPage() {
   const loadFusion = useCallback(async (date: string, name?: string) => {
     fusionRun.current += 1;
     const run = fusionRun.current;
+    setFusionPending(true);
     try {
       const response = await fetch('/api/nine-grid/asura', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(name ? { birthDate: date, name } : { birthDate: date }) });
       const data = (await response.json()) as { ok: boolean; asuraFusion?: AsuraFusion };
       if (run === fusionRun.current && response.ok && data.ok && data.asuraFusion) setFusion(data.asuraFusion);
     } catch {
       // 融會取不到時不顯示該卡，九宮格本身不受影響。
+    } finally {
+      if (run === fusionRun.current) setFusionPending(false);
     }
   }, []);
 

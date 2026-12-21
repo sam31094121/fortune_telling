@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { LifeCodeCard, LifeCodeResult } from '@/lib/western-life-code/engine';
 import styles from './WesternLifeCode.module.css';
@@ -250,6 +251,7 @@ export default function WesternLifeCode({ birthDate, initialName = '' }: { birth
   const [result, setResult] = useState<LifeCodeResult | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  useCardWait(busy, false);
   const [guideRun, setGuideRun] = useState(0);
   const serial = useRef(0);
   const request = useRef<AbortController | null>(null);

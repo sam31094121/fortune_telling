@@ -1,4 +1,5 @@
 'use client';
+import { useCardWait } from '@/components/useCardWait';
 import Link from 'next/link';
 import styles from './DaishiCoin.module.css';
 import lux from './DaishiLux.module.css';
@@ -16,6 +17,7 @@ export default function DaishiCard() {
   const [question, setQuestion] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  useCardWait(busy || (!form && !error));
   const requestId = useRef(0);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (result) resultHeading.current?.focus(); }, [result]);

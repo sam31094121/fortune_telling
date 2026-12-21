@@ -7,6 +7,7 @@
  * 「八字延伸（由本站八字模組計算）」只在唯一出生資料有時辰、性別且為國曆時，於本機呼叫既有八字模組（唯讀）；缺就提示去 /bazi，不猜時辰。
  * 外框沿用既有太極過渡佔位 TaijiVeil（250 ms 內已首繪就不顯示），只包在外層。
  */
+import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import BirthCalendar from './BirthCalendar';
@@ -50,6 +51,7 @@ const STAGE_BY_LABEL: Record<string, string> = { '聽、看、行': 'realm1', '�
 
 export default function TwentyFiveGridPage() {
   const [painted, setPainted] = useState(false);
+  useCardWait(!painted);
   const [draft, setDraft] = useState(emptyDraft);
   const [lunar, setLunar] = useState(false);
   const [calendarError, setCalendarError] = useState('');

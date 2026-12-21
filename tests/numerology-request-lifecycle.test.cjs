@@ -16,6 +16,7 @@ const source = ts.transpileModule(fs.readFileSync('components/iching/DaishiCard.
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const THROWS = [['字','字','字'],['背','背','背'],['字','背','背'],['字','字','背'],['背','背','背'],['字','背','字']];
 function mount() {
+  let waiting = false;
   let cursor = 0, dirty = true;
   const hooks = [], queue = [], requests = [];
   const jsx = (type, props) => ({ type, props: props || {} });
@@ -37,6 +38,7 @@ function mount() {
       requests.push(entry);
     }); },
     require(id) {
+      if (id === '@/components/useCardWait') return { useCardWait(value) { waiting = value; } };
       if (id === 'react') return react;
       if (id === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
       if (id === 'next/link') return () => null;
@@ -64,6 +66,7 @@ function mount() {
   const byLabel = label => find(n => n.props?.['aria-label'] === label);
   const byText = value => find(n => n.type === 'button' && text(n) === value);
   const api = {
+    waiting() { render(); return waiting; },
     requests,
     loadForm() { render(); const r = requests.find(x => !x.options.method); r.resolve({ ok: true, json: async () => daishiForm() }); return tick().then(render); },
     async record(throws = THROWS) {
@@ -107,7 +110,9 @@ test('六次全部確認前不能送出；確認後送出六次紀錄並顯示�
 test('改動已確認的銅錢會取消進行中的請求，舊回應不得覆蓋', async () => {
   const p = mount(); await p.loadForm(); p.question('測試'); await p.record();
   const run = p.submit(); const [post] = p.posts();
+  assert.equal(p.waiting(), true);
   p.clickCoinOption('第 1 枚背面');
+  assert.equal(p.waiting(), false);
   assert.ok(post.options.signal.aborted, '舊請求已取消');
   p.succeed(post); await settle(run).catch(() => {});
   assert.equal(p.resultSection(), undefined); assert.equal(p.alert(), undefined);

@@ -1,17 +1,23 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Component, useEffect, useState, type ReactNode } from 'react';
 
 const ModelLab = dynamic(() => import('./ModelLab'), {
   ssr: false,
-  loading: () => (
+  loading: ModelWait,
+});
+
+function ModelWait() {
+  useCardWait(true, false);
+  return (
     <div role="status" style={{ height: '100dvh', display: 'grid', placeItems: 'center', background: '#070910', color: '#8592ac' }}>
       正在開啟 3D 工作室…
     </div>
-  ),
-});
+  );
+}
 
 /*
   2026-10-17 QA：沒有 WebGL（瀏覽器關閉硬體加速、舊機、企業政策）時，
@@ -32,6 +38,7 @@ function hasWebGL() {
 }
 
 function NoWebGLNotice({ reason }: { reason: 'unsupported' | 'crashed' }) {
+  useCardWait(false);
   return (
     <div role="alert" style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#070910', color: '#c9d2e6', padding: '24px' }}>
       <div style={{ maxWidth: 420, textAlign: 'center', lineHeight: 1.8 }}>
@@ -58,6 +65,7 @@ class ModelLabBoundary extends Component<{ children: ReactNode }, { crashed: boo
 
 export default function ModelLabMount() {
   const [webgl, setWebgl] = useState<boolean | null>(null);
+  useCardWait(webgl === null, webgl === false);
   useEffect(() => { setWebgl(hasWebGL()); }, []);
   if (webgl === null) {
     return (

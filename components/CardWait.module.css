@@ -1,0 +1,52 @@
+.wait {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #10172b40, #05081761);
+}
+:global(html[data-card-opening]) .wait,
+:global(html[data-card-working]) .wait { display: grid; }
+.working, :global(html[data-card-working]) .opening { display: none; }
+:global(html[data-card-working]) .working { display: inline; }
+.panel {
+  display: grid;
+  justify-items: center;
+  padding: 14px 26px 22px;
+  border: 1px solid #edcf8f88;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 40%, #314058fa, #121929fa 58%, #090e1bfa);
+  box-shadow: 0 12px 42px #0007, inset 0 0 0 4px #101827, inset 0 0 0 5px #ffe6a61f;
+  color: #fff1cc;
+  font: 600 17px/1.6 system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-indent: .18em;
+}
+.seal {
+  width: clamp(104px, min(36vw, 25svh), 158px);
+  aspect-ratio: 1;
+  position: relative;
+  background: radial-gradient(circle, #efcc7899, #edbd5500 73%);
+}
+.seal > svg { width: 100%; height: 100%; animation: turn 4.8s linear infinite; }
+.seal::before, .seal::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 1px solid #e8c88a66;
+  border-radius: 50%;
+}
+.seal::after {
+  inset: 2%;
+  border-color: #ffdf98 transparent;
+  animation: turn 8s linear reverse infinite;
+}
+@keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .seal > svg, .seal::after, .seal * { animation: none !important; transition: none !important; }
+}
+@media print { .wait { display: none !important; } }
+
+:global(html[data-card-opening]) .wait ~ :global([data-testid=route-loading]) { visibility: hidden; }

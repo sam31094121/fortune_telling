@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import modeStyles from './GameModes.module.css';
@@ -118,6 +119,7 @@ const ORB_ENTRY_CELLS = ORB_ENTRY_BOARD.flatMap((row, y) => [...row].map((elemen
 )));
 
 export default function StarBeastsPage() {
+  useCardWait(false);
   const [season, setSeason] = useState<Season>('all');
   const [form, setForm] = useState<Form>('awakened');
   const [selectedId, setSelectedId] = useState<number | null>(null);

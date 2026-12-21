@@ -10,6 +10,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
+    delete document.documentElement.dataset.cardOpening;
     console.error('[Error Boundary]', error.digest ?? error.message);
   }, [error]);
 

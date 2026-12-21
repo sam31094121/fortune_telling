@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { buildComplementReference } from '@/lib/red-luan-complement-reference';
@@ -577,6 +578,7 @@ function RedLuanHeartbeatExperience() {
   const [guidedQuestion, setGuidedQuestion] = useState(0);
   const [missing, setMissing] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
+  useCardWait(loading);
   const [error, setError] = useState('');
   const [reading, setReading] = useState<Reading | null>(null);
   const [openedLayer, setOpenedLayer] = useState(0);

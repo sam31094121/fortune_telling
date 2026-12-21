@@ -5,6 +5,7 @@
  * 後端運算、前端只顯示：所有解說、算出來的事實與來源說明都來自 /api/nine-grid 的 study
  * （lib/nine-grid-numbers.ts，解說全部來自技能檔案），這裡只負責排版、配色、連線畫面與選取狀態，不組任何結論句子。
  */
+import { useCardWait } from '@/components/useCardWait';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import dynamic from 'next/dynamic';
 // Keep the new card's scoped CSS available when its lazy module mounts or hot reloads.
@@ -88,6 +89,7 @@ function NineGridResult({ study, birthDate, onNameApplied }: { study: NineGridSt
   const [nameInput, setNameInput] = useState('');
   const [overlay, setOverlay] = useState<NineGridNameOverlay | null>(null);
   const [nameBusy, setNameBusy] = useState(false);
+  useCardWait(nameBusy, false);
   const [nameError, setNameError] = useState('');
   const nameStage = useRef<HTMLDivElement>(null);
   const playbackRegion = useRef<HTMLDivElement>(null);

@@ -1,3 +1,4 @@
+import CardWait from '@/components/CardWait';
 import type { CSSProperties } from 'react';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
@@ -150,6 +151,7 @@ export default function RootLayout({
             </Script>
           </>
         ) : null}
+        <CardWait />
         <AppStabilityGuard />
         <ScreenArrowReview />
         <ServiceWorkerRegister />

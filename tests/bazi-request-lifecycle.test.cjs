@@ -8,6 +8,7 @@ const source = ts.transpileModule(fs.readFileSync('app/bazi/page.tsx','utf8'), {
 }).outputText;
 const profile = { name:'測試甲', birthDate:'1990-01-01', gender:'male', timeUnknown:true, birthHourBranch:'unknown' };
 function mount() {
+  let waiting = false;
   let cursor=0, dirty=true, tree, writes=0;
   const hooks=[], queue=[], jobs=[], listeners=new Map();
   const jsx=(type,props)=>({type,props:props||{}});
@@ -22,6 +23,7 @@ function mount() {
     window:{addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){}}},
     document:{querySelector:()=>null},
     require(id){
+      if (id === '@/components/useCardWait') return { useCardWait(value) { waiting = value; } };
       if(id==='react')return react;
       if(id==='react/jsx-runtime')return {jsx,jsxs:jsx};
       if(id==='@/components/ZiHourConfirm')return {needsZiConfirm:()=>false,keepZiChoice:(previous,incoming)=>incoming,ZI_HOUR_PENDING_STATUS:'zi-pending',ZiHourSelect:'ZiHourSelect'};
@@ -43,7 +45,7 @@ function mount() {
     submit(){form().props.onSubmit();render();},
     open(){find(render(),n=>n.type==='Ceremony')?.props.onOpenResult();render();},
     result(){return find(render(),n=>n.type==='Result')?.props.result;},
-    busy(){return form().props.isSubmitting;},
+    busy(){const busy = form().props.isSubmitting; assert.equal(waiting, busy); return busy;},
     input(){return form().props.value;},
     identity(){listeners.get('identity')?.();render();},
     unmount(){hooks.forEach(h=>h?.cleanup?.());},

@@ -9,7 +9,8 @@
 
 'use client';
 
-import { startTransition, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCardWait } from '@/components/useCardWait';
+import { useTransition, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { UnifiedBirthForm, hourBranchToBirthTime, type BirthProfile } from '@/components/UnifiedBirthForm';
@@ -87,6 +88,8 @@ export default function GhostAsuraPageClient({
   });
   const [identityTarget, setIdentityTarget] = useState<AnalysisIdentityTarget | null>(() => getAnalysisIdentityTarget() ?? 'self');
   const [busy, setBusy] = useState(false);
+  const [rendering, startTransition] = useTransition();
+  useCardWait(busy || rendering);
   const [error, setError] = useState('');
   const [missing, setMissing] = useState<string[]>([]);
   const [result, setResult] = useState<AsuraDisplay | null>(null);

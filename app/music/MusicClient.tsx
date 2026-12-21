@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useEffect, useRef, useState, type PointerEvent, type RefObject } from 'react';
 import Link from 'next/link';
 import PersonalityMusicFlow, { type MusicFormData } from '@/components/PersonalityMusicFlow';
@@ -351,6 +352,7 @@ function VoiceResultCard({ voiceProfile }: { voiceProfile: VoiceProfile }) {
 export default function MusicSystemPage() {
   const [pageState, setPageState] = useState<PageState>('landing');
   const [loading, setLoading] = useState(false);
+  useCardWait(loading);
   const [result, setResult] = useState<MusicGenerateResponse | null>(null);
   const [submittedName, setSubmittedName] = useState('');
   const [errorMsg, setErrorMsg] = useState('');

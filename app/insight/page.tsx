@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import BaziInk from '@/components/bazi/BaziInk';
 import './insight-ziwei-page.css';
 
@@ -3077,6 +3078,7 @@ function ZiweiTeacherSynthesisPanel({
   const narrativeLoading = !!loadingKeys[combinedNarrativeCacheKey];
   const teacherError = errorKeys[cacheKey] ?? errorKeys[combinedNarrativeCacheKey] ?? null;
   const entertainmentLoading = !!loadingKeys[entertainmentCacheKey];
+  useCardWait(mode === 'PROFESSIONAL' ? teacherLoading || narrativeLoading : entertainmentLoading, false);
   const entertainmentError = errorKeys[entertainmentCacheKey] ?? null;
   const setKeyLoading = (key: string, value: boolean) => setLoadingKeys((prev) => ({ ...prev, [key]: value }));
   const setKeyError = (key: string, message: string | null) => setErrorKeys((prev) => {
@@ -4540,6 +4542,7 @@ export default function InsightPage() {
   const identityInputRef = useRef(input);
   identityInputRef.current = input;
   const [loading, setLoading] = useState(false);
+  useCardWait(loading);
   const [error, setError] = useState('');
   const [result, setResult] = useState<InsightResult | null>(null);
   const [dailyRecord, setDailyRecord] = useState<DailyAnalysisRecord<InsightResult> | null>(null);

@@ -1,5 +1,6 @@
 'use client';
 
+import { useCardWait } from '@/components/useCardWait';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -39,6 +40,7 @@ export default function DualChart({ unlocked, configured }: { unlocked: boolean;
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState<BirthProfile>({ name: '', gender: '', birthDate: '', calendarType: 'solar', country: '台灣', city: '台北' });
   const [busy, setBusy] = useState(false);
+  useCardWait(busy);
   const [error, setError] = useState('');
   const [missing, setMissing] = useState<string[]>([]);
   const [result, setResult] = useState<DualChartResult | null>(null);
