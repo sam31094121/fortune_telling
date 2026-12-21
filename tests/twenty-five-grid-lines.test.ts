@@ -83,7 +83,7 @@ test('版面：宮格卡片有五格一組的線選擇器（預設第一橫線�
 test('分區收合：其餘分區預設收起；問阿修羅會自動展開並捲到阿修羅區；貫通層 BLOCKED 時整區不出現（不是顯示錯誤字）', () => {
   const page = readFileSync('app/twenty-five-grid/page.tsx', 'utf8');
   assert.ok(/useState\(\{ cycle: false, cross: false, bazi: false, teacher: false, asura: false \}\)/.test(page));
-  assert.ok(page.includes('askAsura(') && page.includes('scrollIntoView'));
+  assert.ok(page.includes('askAsura(') && (page.includes('scrollIntoView') || page.includes('scrollGridIntoView')));
   const zone = readFileSync('app/twenty-five-grid/Zone.tsx', 'utf8');
   assert.ok(zone.includes('inert={!open}') && zone.includes('aria-expanded={open}'));
   assert.ok(/twelve && twelve\.status === 'OK'/.test(page));

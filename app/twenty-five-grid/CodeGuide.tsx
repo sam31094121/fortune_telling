@@ -7,6 +7,7 @@ import type { LifeEvidence } from '@/lib/twenty-five-grid/life-evidence';
 import s from './grid25.module.css';
 import AskTeacher from './AskTeacher';
 import { useLandingSound } from './useLandingSound';
+import { scrollGridIntoView } from './scroll';
 
 const names = { birth: '出生', life: '影響', lucky: '幸運' };
 const questions = {
@@ -57,7 +58,7 @@ export function useCodeGuide(result: TwentyFiveGridResult | null) {
     setPlay({ kind, index: 0, guided, playing: steps[kind].length > 1 && !manual });
     if (button) requestAnimationFrame(() => {
       panel.current?.focus({ preventScroll: true });
-      panel.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      scrollGridIntoView(panel.current, 'start');
     });
   };
   useEffect(() => {
@@ -99,7 +100,7 @@ export function useCodeGuide(result: TwentyFiveGridResult | null) {
     const change = (next: GuideKind) => {
       if (kind === 'lucky' && next === 'birth') setTopic(null);
       start(next, undefined, true);
-      requestAnimationFrame(() => panel.current?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      requestAnimationFrame(() => scrollGridIntoView(panel.current, 'start'));
     };
     return <div className={s.guide} ref={panel} tabIndex={-1} data-testid="grid25-guide" aria-label="生命三密碼演示" role="group">
       {guided ? <>
