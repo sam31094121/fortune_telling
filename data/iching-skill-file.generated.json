@@ -8253,6 +8253,7 @@
         "domain": "易經知識",
         "files": [
           "lib/iching-classical-reading.ts",
+          "lib/iching-classical-citation.ts",
           "reports/iching/文淵閣本待核段原文.json",
           "reports/iching/網路直抓來源-20261212.json",
           "lib/iching-wikisource-source-gate.ts"

@@ -153,9 +153,10 @@
 
 - 首頁入口文字為「易經八卦」，連到 `/numerology`
 - `app/numerology/page.tsx` 目前重新匯出 `DaishiCard`
-- `app/numerology/layout.tsx` 在原卡片外層掛 `YijingHistoryEntry` 與 `BirthdayMagicSquareShell`
+- `app/numerology/layout.tsx` 在原卡片外層掛 `YijingHistoryEntry`、`ClassicalSourceCitation` 與 `BirthdayMagicSquareShell`
 - `components/yijing-history/YijingHistoryEntry.tsx` 連到 `/yijing-history`，註解寫明不改 `DaishiCard` 既有文案與邏輯
-- **不可改 `components/iching/DaishiCard.tsx` 的文字或邏輯。** 歷史入口只放在 layout 外層
+- `components/iching/ClassicalSourceCitation.tsx` 只照印 `GET /api/iching-classical-citation` 的閘門欄位；缺王注如實顯示原因，不自標 `VERIFIED`
+- **不可改 `components/iching/DaishiCard.tsx` 的文字或邏輯。** 歷史入口與古籍出典只放在 layout 外層
 - 手機驗收以 **390×844** 為優先：無水平溢位、入口可點、歷史頁章節按鈕不遮內文。先前歷史頁驗收亦使用此尺寸
 - `tests/iching-scan-audit.test.cjs` 與 `tests/numerology-request-lifecycle.test.cjs` 都要求 `/numerology` 掛載 `DaishiCard`，且卡片不得再走舊數字評分 `/api/number-fortune`
 
