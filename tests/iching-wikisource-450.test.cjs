@@ -63,4 +63,22 @@ assert.match(sidecar.entries['52-0'].注, /^目无患也/);
 assert.equal(sidecar.entries['22-4'].經, '六四賁如皤如白馬翰如匪宼婚媾');
 assert.match(sidecar.entries['22-4'].注, /^有應在初/);
 
+const missingZhu = ids.filter((id) => !String(sidecar.entries[id].注 || '').trim());
+assert.equal(missingZhu.length, 33, `缺王注應固定 33 段，實際 ${missingZhu.length}：${missingZhu.join('、')}`);
+assert.equal(ids.filter((id) => !String(sidecar.entries[id].疏 || '').trim()).length, 0);
+
+const intactJudgments = {
+  '8-0': '比吉原筮元永貞无咎不寧方來後夫凶',
+  '13-0': '同人于野亨利渉大川利君子貞',
+  '26-0': '大畜利貞不家食吉利渉大川',
+  '42-0': '益利有攸往利渉大川',
+  '59-0': '渙亨王假有廟利渉大川利貞',
+  '61-0': '中孚豚魚吉利渉大川利貞',
+};
+for (const [id, jing] of Object.entries(intactJudgments)) {
+  assert.equal(sidecar.entries[id].經, jing, `${id} 完整卦辭不可切斷`);
+  assert.equal(String(sidecar.entries[id].注 || '').trim(), '', `${id} 原頁無王注，注欄應留空`);
+  assert.ok(String(sidecar.entries[id].原因 || '').includes('未見王注'), `${id} 應恢復缺注標記`);
+}
+
 console.log('PASS: 450段網路古籍來源齊全，漏抓與暫緩已補，缺注已標原因，手工 VERIFIED 仍在');

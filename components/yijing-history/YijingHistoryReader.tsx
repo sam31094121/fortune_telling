@@ -125,6 +125,11 @@ export default function YijingHistoryReader({ story }: { story: YijingHistorySto
               </button>
             ))}
           </div>
+          {showTop ? (
+            <button type="button" className={styles.floatToc} onClick={() => jump('history-toc')}>
+              回到章節選單
+            </button>
+          ) : null}
         </nav>
 
         <section id="guide" className={styles.section}>
@@ -212,11 +217,6 @@ export default function YijingHistoryReader({ story }: { story: YijingHistorySto
           <Link href="/numerology" className={styles.backLink}>讀完回到易經八卦</Link>
         </section>
       </div>
-      {showTop ? (
-        <button type="button" className={styles.floatToc} onClick={() => jump('history-toc')}>
-          回到章節選單
-        </button>
-      ) : null}
     </main>
   );
 }
