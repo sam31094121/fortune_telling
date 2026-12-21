@@ -30,6 +30,16 @@ test('貼上：有分隔、月日一位數、中文年月日、全形', () => {
   }
 });
 
+test('貼上：空白鍵或 Tab 隔開的生日', () => {
+  for (const text of ['1990 5 3', '1990 05 03', '1990  5  3', '1990\t05\t03', ' 1990 5 03 ', '１９９０　５　３', '1990 12 25']) {
+    const want = text.includes('12') ? { year: '1990', month: '12', day: '25' } : { year: '1990', month: '05', day: '03' };
+    assert.deepEqual(parsePastedBirthday(text), want, JSON.stringify(text));
+  }
+  for (const text of ['1990 5', '1990 5 3 1', '90 5 3']) {
+    assert.equal(parsePastedBirthday(text), null, JSON.stringify(text));
+  }
+});
+
 test('貼上：原本就接受的 8 碼格式結果不變；無法判斷的回 null', () => {
   for (const text of ['19900503', '1990/05/03', '1990年05月03日', '１９９０／０５／０３']) {
     assert.deepEqual(parsePastedBirthday(text), { year: '1990', month: '05', day: '03' }, text);

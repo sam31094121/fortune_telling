@@ -75,6 +75,9 @@ export function parsePastedBirthday(text: string): { year: string; month: string
   const t = text.normalize('NFKC').trim();
   const m = /^(\d{4})\s*[年\/.\-]\s*(\d{1,2})\s*[月\/.\-]\s*(\d{1,2})\s*日?$/.exec(t);
   if (m) return { year: m[1], month: m[2].padStart(2, '0'), day: m[3].padStart(2, '0') };
+  // 空白鍵或 Tab 隔開的生日，例如「1990 5 3」「1990  05  03」。
+  const sp = /^(\d{4})\s+(\d{1,2})\s+(\d{1,2})$/.exec(t);
+  if (sp) return { year: sp[1], month: sp[2].padStart(2, '0'), day: sp[3].padStart(2, '0') };
   const digits = t.replace(/[年月日\s\/.\-]/g, '');
   if (/^\d{8}$/.test(digits)) return { year: digits.slice(0, 4), month: digits.slice(4, 6), day: digits.slice(6) };
   return null;

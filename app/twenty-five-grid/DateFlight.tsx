@@ -10,6 +10,8 @@ export default function DateFlight({ codes, index, paused, board }: {
 }) {
   const date = useRef<HTMLSpanElement>(null);
   const running = useRef<Animation[]>([]);
+  // 入格動畫期間，飛入的數字複本若壓到已落位的格子數字或日期欄數字，先把底下那一層藏起來，避免兩層數字疊在一起。
+  const masked = useRef<HTMLElement[]>([]);
   useLayoutEffect(() => {
     if (!date.current || !board.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const targets = Array.from(board.current.querySelectorAll<HTMLElement>('[data-entry="current"] [data-landing]'));
@@ -47,7 +49,50 @@ export default function DateFlight({ codes, index, paused, board }: {
         { opacity: 1, transform: landing, color: getComputedStyle(target).color },
       ], { duration, fill: 'forwards' }), target.animate([{opacity:0},{opacity:0}], duration));
     }
+    let frame = 0;
+    let scale: HTMLElement | null = null;
+    const unmask = () => { for (const el of masked.current) el.style.visibility = ''; masked.current = []; if (scale) scale.style.visibility = ''; scale = null; };
+    const shown = (el: HTMLElement) => { const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && Number(cs.opacity) > 0.05; };
+    const hits = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const guard = () => {
+      unmask();
+      for (const copy of copies) copy.style.visibility = '';
+      // 動畫取樣比這裡的檢查晚一步，飛入的數字下一格畫面可能已經往前移動；把範圍往外放寬一點，底下的數字才不會慢一格才被藏起來。
+      const flying = copies.filter(shown).map(c => { const r = c.getBoundingClientRect(); return new DOMRect(r.left - 16, r.top - 16, r.width + 32, r.height + 32); });
+      scale = board.current?.closest<HTMLElement>('[data-testid="grid25-result"]')?.querySelector<HTMLElement>('[class*=scaleWrap]') ?? null;
+      const under: HTMLElement[] = [];
+      for (const cell of Array.from(board.current?.querySelectorAll<HTMLElement>('[data-testid^="grid25-cell-"]') ?? [])) {
+        if (!shown(cell)) continue;
+        const cr = cell.getBoundingClientRect();
+        if (!flying.some(c => hits(c, cr))) continue;
+        for (const child of Array.from(cell.querySelectorAll<HTMLElement>(':scope > span'))) {
+          if (getComputedStyle(child).visibility === 'hidden') continue;
+          child.style.visibility = 'hidden'; masked.current.push(child);
+        }
+      }
+      for (const li of Array.from(board.current?.closest<HTMLElement>('[data-testid="grid25-result"]')?.querySelectorAll<HTMLElement>('[data-testid^="grid25-origin-"]') ?? [])) under.push(li);
+      for (const part of Array.from(date.current?.querySelectorAll<HTMLElement>('[data-part]') ?? [])) under.push(part);
+      for (const el of under) {
+        if (!shown(el)) continue;
+        const r = el.getBoundingClientRect();
+        if (flying.some(c => hits(c, r))) { el.style.visibility = 'hidden'; masked.current.push(el); }
+      }
+      const scaleBox = scale;
+      if (scaleBox && flying.some(c => hits(c, scaleBox.getBoundingClientRect()))) scaleBox.style.visibility = 'hidden';
+      // 同一批複本從同一點出發、彼此還沒分開時只留一個，避免同一來源疊出好幾層數字。
+      const seen: DOMRect[] = [];
+      for (const copy of copies) {
+        if (!shown(copy)) continue;
+        const r = copy.getBoundingClientRect();
+        if (seen.some(o => hits(o, r))) copy.style.visibility = 'hidden'; else seen.push(r);
+      }
+      frame = requestAnimationFrame(guard);
+    };
+    frame = requestAnimationFrame(guard);
     const cancel = () => {
+      cancelAnimationFrame(frame);
+      unmask();
+      for (const copy of copies) copy.style.visibility = '';
       for (const animation of running.current) animation.cancel();
       for (const copy of copies) copy.remove();
       running.current = [];

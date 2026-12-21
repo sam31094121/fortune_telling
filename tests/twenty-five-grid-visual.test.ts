@@ -98,11 +98,15 @@ test('CSS：新段落定義配色與四層字級變數；不含動畫、外陰�
   for (const k of ['.codeLink', '.codeFocusBar button']) assert.match(blk, new RegExp('\\' + k.replace(' ', '\\s+') + '\\s*\\{[^}]*min-height:\\s*44px'), k + ' ≥44px');
 });
 
-test('範圍：lib/、globals.css、tsconfig.json、首頁 app/page.tsx、docs/ 對 origin/main 沒有任何差異', () => {
-  for (const p of ['lib/', 'app/globals.css', 'tsconfig.json', 'app/page.tsx', 'docs/', 'app/api/']) {
+// 業主 2026-12-21 核定：空白鍵隔開的生日貼上要改 birth-calendar.ts 的貼上解析，這一檔另外檢查只動貼上解析。
+test('範圍：lib/、globals.css、tsconfig.json、首頁 app/page.tsx、docs/ 對 origin/main 沒有任何差異（birth-calendar.ts 除外）', () => {
+  for (const p of ['lib/ :(exclude)lib/twenty-five-grid/birth-calendar.ts', 'app/globals.css', 'tsconfig.json', 'app/page.tsx', 'docs/', 'app/api/']) {
     const out = execSync('git diff --stat origin/main -- ' + p, { encoding: 'utf8' }).trim();
     assert.equal(out, '', p + ' 有差異：' + out);
   }
+  const cal = execSync('git diff --unified=0 origin/main -- lib/twenty-five-grid/birth-calendar.ts', { encoding: 'utf8' });
+  const changed = cal.split('\n').filter(l => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
+  for (const l of changed) assert.ok(l.startsWith('+') && /空白鍵|const sp = |if \(sp\) return/.test(l), 'birth-calendar.ts 只能新增空白鍵貼上解析：' + l);
 });
 
 console.log('\n' + passed + ' 項通過');
