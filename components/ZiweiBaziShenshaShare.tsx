@@ -155,7 +155,7 @@ export default function ZiweiBaziShenshaShare() {
               <Shield className={styles.btnShield} />
               <span className={styles.copyGlyph}>{copied ? <CheckIcon /> : <LinkIcon />}</span>
             </span>
-            <span className={styles.copyLabel}>{copied ? '已複製連結 ✓' : '複製連結'}</span>
+            <span className={styles.copyLabel}>{copied ? '已複製連結' : '複製連結'}</span>
           </button>
         </div>
       </div>

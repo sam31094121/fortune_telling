@@ -292,3 +292,13 @@
   .inviteShieldWrap { width: 72px; height: 72px; }
   .inviteShield { width: 60px; height: 60px; }
 }
+
+/* 2026-12-22 手機版整理：320px 窄螢幕按下「已複製連結」時，文字仍完整收在按鈕框內 */
+@media (max-width: 340px) {
+  .line, .copy { padding: 6px 4px; gap: 4px; }
+  .copyIcons { gap: 2px; }
+  .copyLabel { min-width: 0; }
+}@media (max-width: 340px) {
+  .copy[data-copied="true"] .copyGlyph { display: none; }
+  .inviteBrand { font-size: 15px; white-space: nowrap; }
+}

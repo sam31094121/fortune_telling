@@ -351,3 +351,14 @@
   .brand .brandCode { font-size: 25px; letter-spacing: 0.12em; }
   .brandName { font-size: 17px; letter-spacing: 0.06em; }
 }
+
+/* 2026-12-22 手機版整理：窄螢幕頂部徽章維持一行不折斷；手機上兩顆「幫誰看」按鈕等高 */
+.brandCode, .brandName { white-space: nowrap; }
+@media (max-width: 380px) {
+  .brandBadge { gap: 6px; padding: 6px 12px; }
+  .brand .brandCode { font-size: 22px; letter-spacing: 0.06em; }
+  .brandName { font-size: 15px; letter-spacing: 0.02em; }
+}
+@media (max-width: 560px) {
+  .whoButton { min-height: 90px; }
+}
