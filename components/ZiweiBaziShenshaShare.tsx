@@ -9,16 +9,17 @@ import styles from './ZiweiBaziShenshaShare.module.css';
  * 不行再用 LINE 分享），另外提供一鍵複製連結。分享網址一律指向獨立頁 /ziwei-bazi-shensha，
  * 並照 lib/share-preview.ts 的規則補上預覽版本號。
  * 三種方式送出的內容統一為：中文邀請文字一行 ＋ 獨立頁網址一行（LINE 會在下面展開盾牌大圖預覽卡）。
- * 畫面上不顯示英文字母網址，只顯示 08000 盾牌與「08000 零八靈靈命運情報局｜紫微八字神煞」。
+ * 畫面上不顯示英文字母網址，只顯示 0800 盾牌與「0800 零八靈靈命運情報局｜紫微八字神煞」。
  */
 const SHARE_PATH = '/ziwei-bazi-shensha';
-const SHARE_TITLE = '08000 零八靈靈命運情報局｜紫微八字神煞';
-const SHARE_INVITE = '🛡️ 08000 零八靈靈命運情報局｜紫微八字神煞（免費生辰排盤）';
+const SHARE_TITLE = '0800 零八靈靈命運情報局｜紫微八字神煞';
+const SHARE_INVITE = '🛡️ 0800 零八靈靈命運情報局｜紫微八字神煞（免費生辰排盤）';
 const SHIELD_SRC = '/scroll-top-080-shield.sm.webp';
 const RESET_MS = 2500;
 
 function buildShareUrl() {
-  return withShareVersion(window.location.origin + SHARE_PATH);
+  // 版本號改成 3：換了新的 1:1 盾牌預覽圖，讓 LINE 把連結當新網址重新抓圖，不沿用舊預覽。
+  return withShareVersion(window.location.origin + SHARE_PATH).replace(/([?&])v=[^&#]*/, '$1v=3');
 }
 function buildShareMessage() {
   return SHARE_INVITE + '\n' + buildShareUrl();
@@ -136,7 +137,7 @@ export default function ZiweiBaziShenshaShare() {
         <div className={styles.inviteInfo}>
           <span className={styles.inviteShieldWrap}><Shield className={styles.inviteShield} /></span>
           <span className={styles.inviteText}>
-            <span className={styles.inviteBrand}><span className={styles.inviteCode}>08000</span> 零八靈靈命運情報局</span>
+            <span className={styles.inviteBrand}><span className={styles.inviteCode}>0800</span> 零八靈靈命運情報局</span>
             <span className={styles.inviteTitle}>紫微八字神煞・免費生辰排盤</span>
           </span>
         </div>

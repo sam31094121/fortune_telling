@@ -220,3 +220,54 @@
   .main:hover, .line:hover, .copy:hover, .main:active, .line:active, .copy:active { transform: none; }
   .capsule { animation: none; }
 }
+
+
+/* 2026-12-22 視覺精修：邀請卡盾牌放大＋雙層流金光環；LINE 轉傳按鈕升級為翠綠＋流金微光邊框 */
+.inviteShieldWrap {
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle, rgba(255, 226, 140, 0.34), rgba(248, 199, 88, 0.08) 62%, transparent 72%);
+  box-shadow:
+    0 0 0 2px rgba(255, 243, 176, 0.85),
+    0 0 0 5px rgba(20, 17, 38, 0.9),
+    0 0 0 6.5px rgba(248, 199, 88, 0.6),
+    0 0 26px 2px rgba(248, 199, 88, 0.45);
+}
+.inviteShield {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+.line {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(160deg, rgba(10, 48, 34, 0.96), rgba(8, 30, 26, 0.96)) padding-box,
+    linear-gradient(135deg, #fff3b0, #c48a29 40%, #6ee7b7 70%, #fcea86) border-box;
+  color: #eafff3;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 18px -8px rgba(110, 231, 183, 0.7),
+    0 6px 16px -10px rgba(0, 0, 0, 0.9);
+}
+.line .btnShield {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 4px rgba(252, 234, 134, 0.55));
+}
+@media (hover: hover) {
+  .line:hover {
+    background:
+      linear-gradient(160deg, rgba(14, 66, 46, 0.98), rgba(10, 40, 32, 0.98)) padding-box,
+      linear-gradient(135deg, #fff7cc, #e0a93a 40%, #8ff0c8 70%, #fff3b0) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 24px -6px rgba(110, 231, 183, 0.85),
+      0 0 22px -8px rgba(248, 199, 88, 0.7);
+  }
+}
+.line:focus-visible { outline: 2px solid #8ff0c8; outline-offset: 3px; }
+@media (max-width: 360px) {
+  .inviteShieldWrap { width: 64px; height: 64px; }
+  .inviteShield { width: 52px; height: 52px; }
+  .line .btnShield { width: 26px; height: 26px; }
+}
