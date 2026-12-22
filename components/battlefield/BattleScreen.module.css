@@ -338,3 +338,8 @@
 .settlementScroll [data-free-battle-shards] ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .settlementScroll [data-free-battle-shards] ul > li { padding: 1px 7px; font-size: 14px; line-height: 1.45; }
 .settlementScroll [data-winner] { padding: 10px 10px; }
+
+/* 2026-12-22 業主：戰場左上「回首頁」點擊區 ≥44×44、字 ≥14px。只在標題列直接放「回首頁」連結時（準備／結束畫面）把標題列加高到 44px，
+   避免往下延伸的點擊區蓋住下方「選卡佈陣」；對戰中左側是「對戰中」文字，標題列維持 28px，節奏條與戰場高度不變。 */
+.header > a { min-width: 44px; min-height: 44px; height: 44px; justify-content: center; padding: 0 4px; font-size: 14px; white-space: nowrap; touch-action: manipulation; }
+.shell:has(> .header > a) { grid-template-rows: 44px minmax(0, 1fr); }
