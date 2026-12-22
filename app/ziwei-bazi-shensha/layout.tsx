@@ -8,8 +8,8 @@ const shareTitle = '0800 零八靈靈命運情報局｜紫微八字神煞';
 /** 分享預覽大圖：1:1 正方形，深藍紫星空＋置中放大的 0800 金色盾牌＋下方一行「0800 紫微八字神煞」，1080×1080。 */
 const shareImage = {
   url: '/images/og-0800-ziwei-bazi-shensha.jpg',
-  width: 1080,
-  height: 1080,
+  width: 1280,
+  height: 1280,
   type: 'image/jpeg',
   alt: '0800 零八靈靈命運情報局｜紫微八字神煞・0800 金色盾牌',
 };
