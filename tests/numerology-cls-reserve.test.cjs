@@ -17,7 +17,8 @@ assert.match(css, /:not\(:has\(> div\)\)/);
 assert.match(css, /:not\(:has\(> details\)\)/);
 assert.doesNotMatch(css, /display:\s*flex/);
 assert.doesNotMatch(daishi, /numerology-cls/);
-assert.match(citationCss, /min-height:\s*49px/);
-assert.match(citationCss, /min-height:\s*104px/);
+assert.match(citationCss, /min-height:\s*48px/);
+assert.match(layout, /numerology-visual\.module\.css/);
+assert.match(layout, /NumerologyHomeNav/);
 
 console.log('PASS: /numerology 以預留高度穩定代筮表單與出典卡，未改 DaishiCard');

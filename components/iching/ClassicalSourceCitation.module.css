@@ -1,10 +1,23 @@
+.wrap {
+  min-width: 0;
+}
+
+.inner {
+  width: 100%;
+}
+
 .card {
-  border: 1px solid rgba(232, 203, 135, 0.22);
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(16, 20, 34, 0.96), rgba(28, 24, 16, 0.94));
-  color: #f8efd8;
+  border: 1px solid rgba(201, 164, 92, 0.38);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(16, 20, 38, 0.96), rgba(11, 14, 26, 0.98));
+  color: #f1e9d6;
   overflow: hidden;
-  min-height: 49px;
+  min-height: 48px;
+  box-shadow: inset 0 1px 0 rgba(236, 227, 204, 0.08);
+}
+
+.card[open] {
+  border-radius: 18px;
 }
 
 .summary {
@@ -22,30 +35,44 @@
 }
 
 .badge {
-  flex: 0 0 auto;
-  border: 1px solid rgba(232, 203, 135, 0.35);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 14px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #f3d48a;
+  letter-spacing: 0.02em;
+  color: #e6d3a3;
 }
 
 .meta {
+  display: none;
+}
+
+.action {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: #d9c9a0;
+}
+
+.card[open] .summary {
+  border-bottom: 1px solid rgba(201, 164, 92, 0.18);
+}
+
+.card[open] .meta {
+  display: block;
   min-width: 0;
   flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
-  color: rgba(248, 239, 216, 0.72);
+  color: rgba(241, 233, 214, 0.72);
 }
 
-.action {
+.card[open] .badge {
   flex: 0 0 auto;
-  font-size: 13px;
-  color: #c9e7ff;
 }
 
 .body,
@@ -57,7 +84,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
-  color: #f8efd8;
+  color: #f1e9d6;
 }
 
 .line {
@@ -72,7 +99,7 @@
   display: inline-block;
   min-width: 2.5em;
   margin-right: 8px;
-  color: rgba(243, 212, 138, 0.82);
+  color: rgba(230, 211, 163, 0.86);
 }
 
 .link {
@@ -80,7 +107,7 @@
   align-items: center;
   min-height: 44px;
   margin-right: 12px;
-  color: #c9e7ff;
+  color: #d9c9a0;
   text-decoration: underline;
   font-size: 14px;
 }
@@ -98,9 +125,9 @@
 .passage {
   margin-top: 8px;
   padding: 10px;
-  border: 1px solid rgba(232, 203, 135, 0.16);
+  border: 1px solid rgba(201, 164, 92, 0.18);
   border-radius: 14px;
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(11, 14, 26, 0.45);
 }
 
 .passageHead {
@@ -122,7 +149,7 @@
 }
 
 .missing {
-  color: rgba(248, 239, 216, 0.78);
+  color: rgba(241, 233, 214, 0.78);
 }
 
 .shu summary {
@@ -131,20 +158,25 @@
   align-items: center;
   cursor: pointer;
   font-size: 14px;
-  color: #f3d48a;
+  color: #e6d3a3;
 }
 
 @media (max-width: 390px) {
   .card {
-    min-height: 104px;
+    min-height: 48px;
   }
 
   .summary {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
-  .meta {
-    flex-basis: 100%;
-    white-space: normal;
+  .badge {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 640px) {
+  .badge {
+    font-size: 14px;
   }
 }
