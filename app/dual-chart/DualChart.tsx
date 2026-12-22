@@ -14,6 +14,16 @@ import { useInterfaceLanguage } from '@/components/InterfaceLanguage';
 import { dualChartHourStatus } from '@/lib/dual-chart-form';
 
 const CALCULATE_TIMEOUT_MS = 30000;
+/** 2026-12-22 更名：/dual-chart 頁面上的「神煞易經」一律顯示為「紫微八字神煞」。只換顯示文字，不動共用的 lib/dual-chart-form.ts（單一神煞、鬼魅阿修羅也在用）。 */
+const PAGE_FORM_COPY = {
+  progressTitle: '依序完成欄位，紫微八字神煞才會開始運算',
+  unknownHourHint: '紫微八字神煞需要出生時辰；不知道時暫不排盤，確認後可回來補填。',
+  hourPickerHint: '還沒選——請在下面點選出生時辰；不知道時暫不產生紫微八字神煞。',
+};
+function pageHourStatus(profile: BirthProfile) {
+  const status = dualChartHourStatus(profile);
+  return { ...status, message: status.message.replace('神煞易經', '紫微八字神煞') };
+}
 const CJK_TEXT = /[\u3400-\u9fff]/;
 /** 只讓中文的伺服器／程式訊息直達客人；英文技術訊息（Failed to fetch、Unexpected token…）一律換成白話。 */
 function customerError(e: unknown, fallback: string) {
@@ -166,7 +176,7 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
     if (fields.length) {
       calculateRequestRef.current = null;
       setBusy(false);
-      setError([!profile.birthDate && '請完成出生日期。', !profile.gender && '請選擇性別。', !hour.done && hour.message].filter(Boolean).join(''));
+      setError([!profile.birthDate && '請完成出生日期。', !profile.gender && '請選擇性別。', !hour.done && pageHourStatus(profile).message].filter(Boolean).join(''));
       return;
     }
     setBusy(true);
@@ -233,24 +243,24 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
   return <main className={`${styles.page} ${printMode ? styles.printPreview : ''} ${printMode && monochrome ? styles.monochrome : ''}`}>
     {printMode && <nav className={styles.printTools} aria-label="列印專用版操作"><button disabled={pdfBusy} onClick={() => setPrintMode(false)}>← 返回命盤</button><strong>列印專用版</strong><div className={styles.selectionPanel} role="radiogroup" aria-label="每次選擇一張命盤">{(['bazi', 'ziwei'] as const).map(value => <label key={value}><input type="radio" name="print-chart" checked={printSelection === value} onChange={() => setPrintSelection(value)} disabled={pdfBusy} /> {value === 'bazi' ? '八字（一張）' : '紫微（一張）'}</label>)}</div><div className={styles.outputChoice} role="group" aria-label="輸出色彩">{[false, true].map(value => <button key={String(value)} disabled={pdfBusy} aria-pressed={monochrome === value} onClick={() => { setMonochrome(value); setPdfUrl(''); setPdfProgress(0); }}>{value ? '黑白日常版' : '彩色客戶版'}</button>)}</div><button disabled={pdfBusy} onClick={() => void exportPdf()}>{pdfBusy ? pdfProgress > 0 && pdfProgress < 100 ? `正在排版…${pdfProgress}%` : '正在製作 PDF…' : `製作${monochrome ? '黑白' : '彩色'} A4 PDF`}</button>{pdfBusy && pdfProgress > 0 && <div className={styles.progressBar} role="progressbar" aria-valuenow={pdfProgress} aria-valuemin={0} aria-valuemax={100}><div className={styles.progressFill} style={{ width: `${pdfProgress}%` }}></div></div>}<button disabled={pdfBusy} onClick={() => window.print()}>列印{printSelection === 'bazi' ? '八字' : '紫微'}一張</button>{pdfUrl && <a className={styles.pdfDownload} href={pdfUrl} download={generatePdfFilename()}>下載{monochrome ? '黑白' : '彩色'} PDF（{pdfPageCount} 頁）</a>}<p className={styles.printHint}>只印目前這張，份數請選 1。若無法列印，可下載 PDF 後再印。</p></nav>}
     <nav className={styles.nav}><Link href="/">← 返回首頁</Link>{unlocked && passwordRequired && <button disabled={busy} onClick={() => void lock()}>鎖定離開</button>}</nav>
-    <header className={styles.header}><p>{passwordRequired ? '生辰排盤 · 密碼保護' : '生辰排盤'}</p><h1>神煞易經</h1><p>填寫一份出生資料，查看三張命盤：八字、紫微斗數、易經神煞。</p></header>
+    <header className={styles.header}><p>{passwordRequired ? '生辰排盤 · 密碼保護' : '生辰排盤'}</p><h1>紫微八字神煞</h1><p>填寫一份出生資料，查看三張命盤：八字、紫微斗數、紫微八字神煞。</p></header>
     {!unlocked ? <section className={styles.panel}>
-      <h2>{configured ? '輸入密碼，開啟神煞易經' : '神煞易經暫未開放登入'}</h2>
+      <h2>{configured ? '輸入密碼，開啟紫微八字神煞' : '紫微八字神煞暫未開放登入'}</h2>
       {!configured ? <div className={styles.login} role="status"><p className={styles.note}>網站的登入設定尚未完成，目前無法驗證密碼。這不是您輸入錯誤，請聯絡網站管理員啟用後再試。</p><button type="button" onClick={() => router.refresh()}>重新檢查入口</button><Link href="/">先返回首頁</Link></div> : <form onSubmit={unlock} className={styles.login} aria-busy={busy}>
         <p id="dual-password-help" className={styles.note}>請輸入您已取得的進入密碼。解鎖後即可填寫一份出生資料，查看八字與紫微命盤。</p>
         <label htmlFor="dual-password">進入密碼</label>
         <div className={styles.passwordField}><input id="dual-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" autoCapitalize="none" spellCheck={false} aria-describedby="dual-password-help" value={password} maxLength={256} required disabled={busy} onChange={e => setPassword(e.target.value)} /><button type="button" className={styles.passwordToggle} disabled={busy} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? '隱藏密碼' : '顯示密碼'}</button></div>
-        <button disabled={busy || !password}>{busy ? '正在驗證，請稍候…' : '解鎖神煞易經'}</button>
+        <button disabled={busy || !password}>{busy ? '正在驗證，請稍候…' : '解鎖紫微八字神煞'}</button>
         <p className={styles.note}>若密碼不符，請重新輸入後再試；不必重新整理頁面。</p>
       </form>}
     </section> : <>
       <section className={`${styles.panel} ${styles.inputPanel}`}>
         <p className={styles.note}>沿用系統萬年曆：國曆或農曆生日會統一換算後排盤。採台灣標準時間（UTC+8），未做真太陽時校正；時辰卡採代表時間，若只知子時，請補選午夜前後。</p>
-        <UnifiedBirthForm value={form} fields={{ name: true, gender: true, birthDate: true, birthHourBranch: true, calendarType: true }} optionalFields={['name']} autoFillIdentity={false} persistIdentity={false} requireExplicitHourPick requireKnownHour hourCompletion={dualChartHourStatus(form)} missing={missing} disabled={busy} isSubmitting={busy} submitLabel="排出神煞易經" loadingLabel="正在排盤…"
+        <UnifiedBirthForm value={form} fields={{ name: true, gender: true, birthDate: true, birthHourBranch: true, calendarType: true }} optionalFields={['name']} autoFillIdentity={false} persistIdentity={false} requireExplicitHourPick requireKnownHour hourCompletion={pageHourStatus(form)} missing={missing} disabled={busy} isSubmitting={busy} submitLabel="排出紫微八字神煞" loadingLabel="正在排盤…" copy={PAGE_FORM_COPY}
           onChange={profile => updateForm(profile.birthHourBranch === 'zi' ? { ...profile, birthTime: form.birthHourBranch === 'zi' ? form.birthTime : '' } : profile)} onSubmit={profile => void calculate(profile)}
           afterHourPicker={form.birthHourBranch === 'zi' && <label className={styles.zi}>子時跨日確認<select disabled={busy} value={form.birthTime ?? ''} onChange={e => updateForm({ ...form, birthTime: e.target.value })}><option value="">請確認午夜前或午夜後</option><option value="23:30">晚子時：23:00–23:59（出生當日）</option><option value="00:30">早子時：00:00–00:59（出生當日）</option></select></label>} />
       </section>
-      {result && <section ref={resultRef} className={styles.results} aria-label="神煞易經結果">
+      {result && <section ref={resultRef} className={styles.results} aria-label="紫微八字神煞結果">
         {!printMode && (
           <>
             {isMobile && <nav className={styles.chartTabNav} role="tablist">

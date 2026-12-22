@@ -76,6 +76,13 @@ export const enLeftoversCopy: Record<string, string> = {
 
   // Dual chart entry
   "神煞易經": "I Ching Shen Sha",
+  "紫微八字神煞": "Zi Wei Ba Zi Shen Sha",
+  "填寫一份出生資料，查看三張命盤：八字、紫微斗數、紫微八字神煞。": "Enter one set of birth details to view three charts: Ba Zi, Zi Wei Dou Shu and Zi Wei Ba Zi Shen Sha.",
+  "排出紫微八字神煞": "Lay out Zi Wei Ba Zi Shen Sha",
+  "依序完成欄位，紫微八字神煞才會開始運算": "Complete the fields in order, and Zi Wei Ba Zi Shen Sha will start calculating",
+  "紫微八字神煞需要出生時辰；不知道時暫不排盤，確認後可回來補填。": "Zi Wei Ba Zi Shen Sha needs the birth hour. If you don't know it, no chart is laid out for now, and you can come back to fill it in once confirmed.",
+  "還沒選——請在下面點選出生時辰；不知道時暫不產生紫微八字神煞。": "Not selected yet — please choose the birth hour below. If you don't know it, Zi Wei Ba Zi Shen Sha is not generated for now.",
+  "時辰不明時，暫不產生紫微八字神煞；請確認出生時辰後再排盤。": "When the birth hour is unknown, Zi Wei Ba Zi Shen Sha is not generated for now. Please confirm the birth hour and try again.",
   "填寫一份出生資料，查看三張命盤：八字、紫微斗數、易經神煞。": "Enter one set of birth details to view three charts: Ba Zi, Zi Wei Dou Shu and I Ching Shen Sha.",
   "神煞易經需要出生時辰；不知道時暫不排盤，確認後可回來補填。": "I Ching Shen Sha needs the birth hour. If you don't know it, no chart is laid out for now, and you can come back to fill it in once confirmed.",
   "排出神煞易經": "Lay out I Ching Shen Sha",
