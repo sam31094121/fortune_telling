@@ -43,6 +43,10 @@ function mount() {
       if (id === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
       if (id === 'next/link') return () => null;
       if (id.endsWith('.module.css')) return {};
+      if (id === './DaishiCastVisual' || id.endsWith('/DaishiCastVisual')) {
+        const passthrough = ({ children }) => children ?? null;
+        return { DaishiCoinSpin: passthrough, DaishiHexagramProgress: () => null, DaishiTaijiReveal: passthrough };
+      }
       throw new Error('unexpected import ' + id);
     },
   });
