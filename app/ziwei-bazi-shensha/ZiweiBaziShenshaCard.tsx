@@ -10,6 +10,7 @@ import '../home-leather.css';
 import styles from './standalone.module.css';
 import HomeGuestbook from '@/components/HomeGuestbook';
 import ZiweiBaziShenshaShare from '@/components/ZiweiBaziShenshaShare';
+import InstallDesktopShortcut from '@/components/InstallDesktopShortcut';
 
 /**
  * 與首頁 app/page.tsx 的「紫微八字神煞」入口卡完全相同的結構與 class，
@@ -96,6 +97,7 @@ export default function ZiweiBaziShenshaCard() {
             </div>
           </nav>
           <ZiweiBaziShenshaShare />
+          <InstallDesktopShortcut />
         </section>
 
         {/* 命理老師解說／引導區：之後要換成老師影片或語音，只要替換這個區塊的內容即可 */}

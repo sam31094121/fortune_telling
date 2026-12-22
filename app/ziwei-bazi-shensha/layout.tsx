@@ -21,6 +21,10 @@ export const metadata: Metadata = {
   keywords: ['0800', '命運情報局', '零八靈靈命運情報局', '紫微八字神煞', '命理', '命運', '八字', '紫微', '生肖', '紫微斗數', '八字神煞', '生辰排盤'],
   alternates: { canonical: '/ziwei-bazi-shensha' },
   robots: { index: true, follow: true },
+  // 專屬桌面捷徑：親友可把這一頁加到電腦或手機桌面，圖示是 0800 盾牌。
+  manifest: '/manifest-ziwei-bazi-shensha.webmanifest',
+  icons: { icon: '/pwa/shensha-0800-192.png', apple: '/pwa/shensha-0800-192.png' },
+  appleWebApp: { capable: true, title: '紫微八字', statusBarStyle: 'black-translucent' },
   openGraph: {
     title: shareTitle,
     description,
@@ -39,5 +43,11 @@ export const metadata: Metadata = {
 };
 
 export default function ZiweiBaziShenshaLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      {/* 全站 app/manifest.ts 會輸出 /manifest.webmanifest，瀏覽器只認第一個 manifest，所以在這裡先放這一頁專屬的 0800 盾牌 manifest。 */}
+      <link rel="manifest" href="/manifest-ziwei-bazi-shensha.webmanifest" />
+      {children}
+    </>
+  );
 }
