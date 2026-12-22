@@ -47,7 +47,7 @@ export default function ZiweiBaziShenshaCard() {
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-4 pb-10 sm:px-6 sm:pt-6 lg:pt-8 lg:pb-14">
         <h1 className={styles.srOnly}>紫微八字神煞</h1>
         <section id="home-eight-card-route" className={`home-eight-card-route mb-8 scroll-mt-6 ${styles.stage}`} data-home-step="4">
-          <p className={styles.brand} lang="zh-Hant"><span className={styles.brandCode}>0800</span> 零八靈靈命運情報局</p>
+          <p className={styles.brand} lang="zh-Hant"><span className={styles.brandBadge}><span className={styles.brandStar} aria-hidden="true">✦</span><span className={styles.brandCode}>0800</span><span className={styles.brandName}>零八靈靈命運情報局</span><span className={styles.brandStar} aria-hidden="true">✦</span></span></p>
           <div className="home-feature-stack home-feature-stack--expanded flex w-full flex-col gap-3 sm:gap-4">
             <Link href="/dual-chart?for=self" lang={readingLanguage} aria-label={DUAL_CHART_PASSWORD_REQUIRED ? readingCopy.enter : readingCopy.dual} className={`${dualChartEntryStyles.entry} home-feature-launch home-feature-violet home-feature-tier-primary order-[13] w-full mb-3 relative group overflow-hidden rounded-3xl border border-violet-500/30 bg-gradient-to-r from-slate-950 via-violet-950/20 to-slate-950 p-5 sm:p-6 text-left shadow-[0_0_30px_rgba(139,92,246,0.15)] transition-[border-color,box-shadow,transform] duration-500 hover:border-violet-400 hover:shadow-[0_0_50px_rgba(139,92,246,0.3)] active:scale-[0.99] flex flex-wrap items-center justify-between gap-5 sm:gap-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300`}>
               <span className={dualChartEntryStyles.title}>{readingCopy.dual}</span>

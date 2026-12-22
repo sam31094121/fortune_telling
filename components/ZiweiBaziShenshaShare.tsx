@@ -19,7 +19,11 @@ const RESET_MS = 2500;
 
 function buildShareUrl() {
   // 版本號改成 3：換了新的 1:1 盾牌預覽圖，讓 LINE 把連結當新網址重新抓圖，不沿用舊預覽。
-  return withShareVersion(window.location.origin + SHARE_PATH).replace(/([?&])v=[^&#]*/, '$1v=3');
+  // 在本機 localhost 點分享時，改送正式站網址，親友才打得開、LINE 才抓得到預覽圖。
+  const host = window.location.hostname;
+  const origin = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' ? 'https://heaven-earth-humanity-pair.vercel.app' : window.location.origin;
+  // 版本號 4：讓 LINE 重新抓取最新預覽圖。
+  return withShareVersion(origin + SHARE_PATH).replace(/([?&])v=[^&#]*/, '$1v=4');
 }
 function buildShareMessage() {
   return SHARE_INVITE + '\n' + buildShareUrl();
@@ -138,7 +142,7 @@ export default function ZiweiBaziShenshaShare() {
           <span className={styles.inviteShieldWrap}><Shield className={styles.inviteShield} /></span>
           <span className={styles.inviteText}>
             <span className={styles.inviteBrand}><span className={styles.inviteCode}>0800</span> 零八靈靈命運情報局</span>
-            <span className={styles.inviteTitle}>紫微八字神煞・免費生辰排盤</span>
+            
           </span>
         </div>
         <div className={styles.inviteActions}>

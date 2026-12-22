@@ -281,3 +281,73 @@
 .guestbook :global([data-home-guestbook] span) {
   font-size: 14px;
 }
+
+/* 2026-12-22 頂部品牌徽標：單一主標「0800 零八靈靈命運情報局」，流金徽章＋細緻微光邊框＋左右星芒；不加任何重複副語 */
+.brand { margin: 0 0 16px; gap: 0; }
+.brand::before, .brand::after { display: none; }
+.brandBadge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, rgba(24, 20, 44, 0.78), rgba(12, 10, 26, 0.72)) padding-box,
+    linear-gradient(135deg, rgba(255, 243, 176, 0.95), rgba(196, 138, 41, 0.55) 30%, rgba(252, 234, 134, 0.25) 55%, rgba(196, 138, 41, 0.6) 78%, rgba(255, 243, 176, 0.95)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 176, 0.18),
+    inset 0 0 18px rgba(248, 199, 88, 0.06),
+    0 10px 28px -18px rgba(0, 0, 0, 0.9),
+    0 0 26px -12px rgba(248, 199, 88, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* 徽章上下的細流金短線 */
+.brandBadge::before,
+.brandBadge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 46%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(255, 243, 176, 0.85), transparent);
+  pointer-events: none;
+}
+.brandBadge::before { top: 4px; }
+.brandBadge::after { bottom: 4px; }
+.brandStar {
+  font-size: 14px;
+  line-height: 1;
+  color: #fcea86;
+  text-shadow: 0 0 8px rgba(248, 199, 88, 0.8);
+}
+.brand .brandCode {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  background: linear-gradient(180deg, #fff8d0 0%, #fcea86 40%, #e0a93a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(248, 199, 88, 0.45)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8));
+}
+.brandName {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  color: #fff3cf;
+  text-shadow: 0 0 12px rgba(248, 199, 88, 0.25), 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+@media (max-width: 420px) {
+  .brand { margin-bottom: 14px; }
+  .brandBadge { gap: 9px; padding: 6px 18px; min-height: 48px; }
+  .brand .brandCode { font-size: 25px; letter-spacing: 0.12em; }
+  .brandName { font-size: 17px; letter-spacing: 0.06em; }
+}

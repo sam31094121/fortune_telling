@@ -271,3 +271,24 @@
   .inviteShield { width: 52px; height: 52px; }
   .line .btnShield { width: 26px; height: 26px; }
 }
+
+/* 2026-12-22 邀請卡盾牌再放大，保持立體醒目 */
+.inviteShieldWrap {
+  width: 84px;
+  height: 84px;
+  box-shadow:
+    0 0 0 2px rgba(255, 243, 176, 0.9),
+    0 0 0 6px rgba(20, 17, 38, 0.9),
+    0 0 0 7.5px rgba(248, 199, 88, 0.65),
+    0 0 32px 4px rgba(248, 199, 88, 0.5);
+}
+.inviteShield {
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.6));
+}
+.mainShield { width: 44px; height: 44px; }
+@media (max-width: 360px) {
+  .inviteShieldWrap { width: 72px; height: 72px; }
+  .inviteShield { width: 60px; height: 60px; }
+}
