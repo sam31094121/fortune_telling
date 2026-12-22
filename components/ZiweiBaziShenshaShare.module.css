@@ -1,0 +1,85 @@
+.share {
+  width: 100%;
+  max-width: 760px;
+  margin: 18px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 20px;
+  border: 2px solid #fff3b0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fcea86 0%, #f8c758 55%, #e0a93a 100%);
+  color: #1a1203;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(248, 199, 88, 0.16), 0 12px 32px -14px rgba(248, 199, 88, 0.7);
+  transition: transform 140ms ease, box-shadow 200ms ease, filter 200ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.mainIcon { font-size: 24px; line-height: 1; }
+@media (hover: hover) {
+  .main:hover { filter: brightness(1.06); box-shadow: 0 0 0 5px rgba(248, 199, 88, 0.24), 0 16px 38px -14px rgba(248, 199, 88, 0.85); }
+}
+.main:active { transform: scale(0.985); }
+.main:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(252, 234, 134, 0.6);
+  background: rgba(23, 22, 39, 0.85);
+  color: #fff3b0;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .sub:hover { background: rgba(248, 199, 88, 0.14); border-color: #fcea86; }
+}
+.sub:focus-visible { outline: 2px solid #fcea86; outline-offset: 3px; }
+.status {
+  margin: 0;
+  min-height: 26px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #fcea86;
+}
+.manual {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(252, 234, 134, 0.6);
+  background: #08070d;
+  color: #f3ead2;
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .main, .sub { transition: none; }
+}

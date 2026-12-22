@@ -12,6 +12,13 @@ import ZiweiChart from './ZiweiChart';
 import ComparisonCard from './ComparisonCard';
 import { useInterfaceLanguage } from '@/components/InterfaceLanguage';
 import { dualChartHourStatus } from '@/lib/dual-chart-form';
+import DualChartWhoSwitch, { type DualChartWho } from './DualChartWhoSwitch';
+import whoStyles from './who-switch.module.css';
+import ZiweiBaziShenshaShare from '@/components/ZiweiBaziShenshaShare';
+import { readSelfBirthProfile, saveSelfBirthProfile } from '@/lib/self-profile-client';
+import { readCanonicalBirthProfile, saveCanonicalBirthProfile } from '@/lib/canonical-birth-profile-client';
+import { fromUnifiedBirthProfile, toUnifiedBirthProfile } from '@/lib/canonical-birth-profile';
+import { setAnalysisIdentityTarget } from '@/lib/identity-split-client';
 
 const CALCULATE_TIMEOUT_MS = 30000;
 /** 2026-12-22 更名：/dual-chart 頁面上的「神煞易經」一律顯示為「紫微八字神煞」。只換顯示文字，不動共用的 lib/dual-chart-form.ts（單一神煞、鬼魅阿修羅也在用）。 */
@@ -41,7 +48,30 @@ function serverError(data: { error?: unknown } | null, status: number, fallback:
   return new Error(text && CJK_TEXT.test(text) ? text : `${fallback}（代碼 ${status}）。`);
 }
 
-export default function DualChart({ unlocked, configured, passwordRequired = true }: { unlocked: boolean; configured: boolean; passwordRequired?: boolean }) {
+/** 空白表單（與原本初始值相同） */
+const EMPTY_BIRTH: BirthProfile = { name: '', gender: '', birthDate: '', calendarType: 'solar', country: '台灣', city: '台北' };
+
+/**
+ * 讀「我自己」記住的生辰：直接沿用全站既有的本人資料檔
+ * （lib/self-profile-client.ts 的 tdh_self_birth_profile_v1；沒有時退回 lib/canonical-birth-profile-client.ts 的共用唯一出生資料）。
+ * 與 components/UnifiedBirthForm.tsx 選「我自己」時的讀法相同，不另建新的記憶。
+ */
+function readOwnBirthProfile(): BirthProfile | null {
+  const saved = readSelfBirthProfile();
+  if (saved && saved.birthDate) return saved;
+  const canonical = readCanonicalBirthProfile();
+  if (canonical && canonical.subjectType !== 'OTHER' && canonical.birthDate) return toUnifiedBirthProfile(canonical);
+  return null;
+}
+
+/** 只在「我自己」模式寫入：同步更新既有的本人資料檔與共用唯一出生資料，讓其他頁也能帶出。 */
+function rememberOwnBirthProfile(profile: BirthProfile) {
+  if (!profile.birthDate) return;
+  saveSelfBirthProfile(profile);
+  saveCanonicalBirthProfile(fromUnifiedBirthProfile(profile));
+}
+
+export default function DualChart({ unlocked, configured, passwordRequired = true, initialFor = 'self' }: { unlocked: boolean; configured: boolean; passwordRequired?: boolean; initialFor?: DualChartWho }) {
   const router = useRouter();
   const { language } = useInterfaceLanguage();
   const languageRef = useRef(language);
@@ -65,6 +95,52 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
   const [printSelection, setPrintSelection] = useState<'bazi' | 'ziwei'>('bazi');
   const resultRef = useRef<HTMLElement>(null);
   const calculateRequestRef = useRef<AbortController | null>(null);
+  // ===== 「我自己／親朋好友」雙模式 =====
+  const [who, setWho] = useState<DualChartWho>(initialFor);
+  const whoRef = useRef<DualChartWho>(initialFor);
+  const [ownRemembered, setOwnRemembered] = useState(false);
+  const formRef = useRef(form);
+  formRef.current = form;
+
+  function resetChartView() {
+    calculateRequestRef.current?.abort();
+    calculateRequestRef.current = null;
+    setBusy(false);
+    setResult(null);
+    setPrintMode(false);
+    setError('');
+    setMissing([]);
+  }
+  function applyWho(next: DualChartWho) {
+    whoRef.current = next;
+    setWho(next);
+    // 與全站既有的「我自己／親朋好友」身分一致（lib/identity-split-client.ts）
+    setAnalysisIdentityTarget(next === 'family' ? 'guest' : 'self');
+    if (next === 'self') {
+      const own = readOwnBirthProfile();
+      setForm(own ? { ...EMPTY_BIRTH, ...own } : { ...EMPTY_BIRTH });
+      setOwnRemembered(Boolean(own));
+    } else {
+      // 親朋好友：清空重填；只清畫面，完全不動記住的本人資料
+      setForm({ ...EMPTY_BIRTH });
+    }
+  }
+  useEffect(() => {
+    applyWho(initialFor);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialFor]);
+  function chooseWho(next: DualChartWho) {
+    if (next === whoRef.current) return;
+    // 從「我自己」切走前，先把已填好的本人資料記下來（只在本人模式）
+    if (whoRef.current === 'self') rememberOwnBirthProfile(formRef.current);
+    resetChartView();
+    applyWho(next);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('for', next);
+      window.history.replaceState(window.history.state, '', url);
+    } catch { /* 網址更新失敗不影響切換 */ }
+  }
 
   useEffect(() => {
     return () => {
@@ -243,6 +319,7 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
   return <main className={`${styles.page} ${printMode ? styles.printPreview : ''} ${printMode && monochrome ? styles.monochrome : ''}`}>
     {printMode && <nav className={styles.printTools} aria-label="列印專用版操作"><button disabled={pdfBusy} onClick={() => setPrintMode(false)}>← 返回命盤</button><strong>列印專用版</strong><div className={styles.selectionPanel} role="radiogroup" aria-label="每次選擇一張命盤">{(['bazi', 'ziwei'] as const).map(value => <label key={value}><input type="radio" name="print-chart" checked={printSelection === value} onChange={() => setPrintSelection(value)} disabled={pdfBusy} /> {value === 'bazi' ? '八字（一張）' : '紫微（一張）'}</label>)}</div><div className={styles.outputChoice} role="group" aria-label="輸出色彩">{[false, true].map(value => <button key={String(value)} disabled={pdfBusy} aria-pressed={monochrome === value} onClick={() => { setMonochrome(value); setPdfUrl(''); setPdfProgress(0); }}>{value ? '黑白日常版' : '彩色客戶版'}</button>)}</div><button disabled={pdfBusy} onClick={() => void exportPdf()}>{pdfBusy ? pdfProgress > 0 && pdfProgress < 100 ? `正在排版…${pdfProgress}%` : '正在製作 PDF…' : `製作${monochrome ? '黑白' : '彩色'} A4 PDF`}</button>{pdfBusy && pdfProgress > 0 && <div className={styles.progressBar} role="progressbar" aria-valuenow={pdfProgress} aria-valuemin={0} aria-valuemax={100}><div className={styles.progressFill} style={{ width: `${pdfProgress}%` }}></div></div>}<button disabled={pdfBusy} onClick={() => window.print()}>列印{printSelection === 'bazi' ? '八字' : '紫微'}一張</button>{pdfUrl && <a className={styles.pdfDownload} href={pdfUrl} download={generatePdfFilename()}>下載{monochrome ? '黑白' : '彩色'} PDF（{pdfPageCount} 頁）</a>}<p className={styles.printHint}>只印目前這張，份數請選 1。若無法列印，可下載 PDF 後再印。</p></nav>}
     <nav className={styles.nav}><Link href="/">← 返回首頁</Link>{unlocked && passwordRequired && <button disabled={busy} onClick={() => void lock()}>鎖定離開</button>}</nav>
+    {!printMode && <ZiweiBaziShenshaShare />}
     <header className={styles.header}><p>{passwordRequired ? '生辰排盤 · 密碼保護' : '生辰排盤'}</p><h1>紫微八字神煞</h1><p>填寫一份出生資料，查看三張命盤：八字、紫微斗數、紫微八字神煞。</p></header>
     {!unlocked ? <section className={styles.panel}>
       <h2>{configured ? '輸入密碼，開啟紫微八字神煞' : '紫微八字神煞暫未開放登入'}</h2>
@@ -254,10 +331,16 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
         <p className={styles.note}>若密碼不符，請重新輸入後再試；不必重新整理頁面。</p>
       </form>}
     </section> : <>
-      <section className={`${styles.panel} ${styles.inputPanel}`}>
+      <section className={`${styles.panel} ${styles.inputPanel}`} data-who-mode={who}>
+        <DualChartWhoSwitch value={who} disabled={busy} onChange={chooseWho} />
+        <p className={whoStyles.hint} role="status" aria-live="polite" data-who-hint>
+          {who === 'self'
+            ? (ownRemembered ? '已為你帶入並記住自己的資料，下次選「我自己」不用重填。' : '選「我自己」排出命盤後，會記住你的資料，下次不用重填。')
+            : '幫親朋好友看：請重新填寫對方的出生資料。這裡填的不會存起來，也不會蓋掉你自己記住的資料。'}
+        </p>
         <p className={styles.note}>沿用系統萬年曆：國曆或農曆生日會統一換算後排盤。採台灣標準時間（UTC+8），未做真太陽時校正；時辰卡採代表時間，若只知子時，請補選午夜前後。</p>
         <UnifiedBirthForm value={form} fields={{ name: true, gender: true, birthDate: true, birthHourBranch: true, calendarType: true }} optionalFields={['name']} autoFillIdentity={false} persistIdentity={false} requireExplicitHourPick requireKnownHour hourCompletion={pageHourStatus(form)} missing={missing} disabled={busy} isSubmitting={busy} submitLabel="排出紫微八字神煞" loadingLabel="正在排盤…" copy={PAGE_FORM_COPY}
-          onChange={profile => updateForm(profile.birthHourBranch === 'zi' ? { ...profile, birthTime: form.birthHourBranch === 'zi' ? form.birthTime : '' } : profile)} onSubmit={profile => void calculate(profile)}
+          onChange={profile => updateForm(profile.birthHourBranch === 'zi' ? { ...profile, birthTime: form.birthHourBranch === 'zi' ? form.birthTime : '' } : profile)} onSubmit={profile => { if (whoRef.current === 'self' && profile.birthDate && profile.gender && dualChartHourStatus(profile).done) { rememberOwnBirthProfile(profile); setOwnRemembered(true); } void calculate(profile); }}
           afterHourPicker={form.birthHourBranch === 'zi' && <label className={styles.zi}>子時跨日確認<select disabled={busy} value={form.birthTime ?? ''} onChange={e => updateForm({ ...form, birthTime: e.target.value })}><option value="">請確認午夜前或午夜後</option><option value="23:30">晚子時：23:00–23:59（出生當日）</option><option value="00:30">早子時：00:00–00:59（出生當日）</option></select></label>} />
       </section>
       {result && <section ref={resultRef} className={styles.results} aria-label="紫微八字神煞結果">

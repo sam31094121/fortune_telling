@@ -134,3 +134,150 @@
 @media (prefers-reduced-motion: reduce) {
   .stage :global(a.home-feature-launch) { transition: none !important; }
 }
+
+/* 「這次要幫誰看？」：盾牌卡下方的雙入口（我自己／親朋好友），像喜帖點選一樣直接選 */
+.whoChooser {
+  margin: 22px auto 0;
+  width: 100%;
+  max-width: 760px;
+}
+.whoTitle {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fcea86;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.whoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.whoButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  background: linear-gradient(135deg, rgba(23, 22, 39, 0.92), rgba(46, 16, 101, 0.55));
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #f5f3ff;
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.whoButton[data-who="self"] { border-color: rgba(248, 199, 88, 0.55); }
+@media (hover: hover) {
+  .whoButton:hover {
+    transform: translateY(-2px);
+    border-color: rgba(252, 234, 134, 0.85);
+    box-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.95), 0 0 30px -10px rgba(248, 199, 88, 0.45);
+  }
+}
+.whoButton:active { transform: scale(0.985); }
+.whoButton:focus-visible { outline: 2px solid #fcea86; outline-offset: 3px; }
+.whoIcon { flex: none; font-size: 28px; line-height: 1; }
+.whoText { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.whoMain { font-size: 19px; font-weight: 900; line-height: 1.3; color: #fff7d6; }
+.whoSub { font-size: 14px; font-weight: 600; line-height: 1.5; color: #ddd6fe; }
+@media (max-width: 560px) {
+  .whoChooser { margin-top: 18px; }
+  .whoGrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .whoButton { min-height: 64px; padding: 10px 14px; }
+  .whoMain { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whoButton { transition: none; }
+}
+
+
+/* 內容變長（入口、轉傳、老師說明、留言）後改為靠上排列，避免置中把上下內容擠出畫面 */
+.stage {
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+@media (min-height: 1100px) and (min-width: 561px) {
+  .stage { justify-content: center; padding-top: 0; }
+}
+
+/* 命理老師解說／引導區 */
+.teacher {
+  width: 100%;
+  max-width: 760px;
+  margin: 28px auto 0;
+  padding: 20px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(196, 181, 253, 0.38);
+  background: linear-gradient(160deg, rgba(23, 22, 39, 0.92), rgba(30, 16, 60, 0.7));
+  box-shadow: 0 12px 36px -22px rgba(0, 0, 0, 0.9);
+  color: #f3ead2;
+}
+.teacherBadge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 234, 134, 0.55);
+  background: rgba(248, 199, 88, 0.12);
+  color: #fcea86;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.teacherTitle {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: #fff7d6;
+}
+.teacherSteps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.teacherSteps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #ece7fb;
+}
+.stepNo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #fcea86;
+  color: #1a1203;
+  font-size: 15px;
+  font-weight: 900;
+}
+.teacherNote {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #ddd6fe;
+}
+
+/* 留言板：沿用首頁元件，只在本頁把小於 14px 的小字放大到 14px */
+.guestbook {
+  width: 100%;
+  max-width: 760px;
+  margin: 22px auto 0;
+}
+.guestbook :global([data-home-guestbook] span) {
+  font-size: 14px;
+}
