@@ -31,7 +31,7 @@ function serverError(data: { error?: unknown } | null, status: number, fallback:
   return new Error(text && CJK_TEXT.test(text) ? text : `${fallback}（代碼 ${status}）。`);
 }
 
-export default function DualChart({ unlocked, configured }: { unlocked: boolean; configured: boolean }) {
+export default function DualChart({ unlocked, configured, passwordRequired = true }: { unlocked: boolean; configured: boolean; passwordRequired?: boolean }) {
   const router = useRouter();
   const { language } = useInterfaceLanguage();
   const languageRef = useRef(language);
@@ -232,8 +232,8 @@ export default function DualChart({ unlocked, configured }: { unlocked: boolean;
   }
   return <main className={`${styles.page} ${printMode ? styles.printPreview : ''} ${printMode && monochrome ? styles.monochrome : ''}`}>
     {printMode && <nav className={styles.printTools} aria-label="列印專用版操作"><button disabled={pdfBusy} onClick={() => setPrintMode(false)}>← 返回命盤</button><strong>列印專用版</strong><div className={styles.selectionPanel} role="radiogroup" aria-label="每次選擇一張命盤">{(['bazi', 'ziwei'] as const).map(value => <label key={value}><input type="radio" name="print-chart" checked={printSelection === value} onChange={() => setPrintSelection(value)} disabled={pdfBusy} /> {value === 'bazi' ? '八字（一張）' : '紫微（一張）'}</label>)}</div><div className={styles.outputChoice} role="group" aria-label="輸出色彩">{[false, true].map(value => <button key={String(value)} disabled={pdfBusy} aria-pressed={monochrome === value} onClick={() => { setMonochrome(value); setPdfUrl(''); setPdfProgress(0); }}>{value ? '黑白日常版' : '彩色客戶版'}</button>)}</div><button disabled={pdfBusy} onClick={() => void exportPdf()}>{pdfBusy ? pdfProgress > 0 && pdfProgress < 100 ? `正在排版…${pdfProgress}%` : '正在製作 PDF…' : `製作${monochrome ? '黑白' : '彩色'} A4 PDF`}</button>{pdfBusy && pdfProgress > 0 && <div className={styles.progressBar} role="progressbar" aria-valuenow={pdfProgress} aria-valuemin={0} aria-valuemax={100}><div className={styles.progressFill} style={{ width: `${pdfProgress}%` }}></div></div>}<button disabled={pdfBusy} onClick={() => window.print()}>列印{printSelection === 'bazi' ? '八字' : '紫微'}一張</button>{pdfUrl && <a className={styles.pdfDownload} href={pdfUrl} download={generatePdfFilename()}>下載{monochrome ? '黑白' : '彩色'} PDF（{pdfPageCount} 頁）</a>}<p className={styles.printHint}>只印目前這張，份數請選 1。若無法列印，可下載 PDF 後再印。</p></nav>}
-    <nav className={styles.nav}><Link href="/">← 返回首頁</Link>{unlocked && <button disabled={busy} onClick={() => void lock()}>鎖定離開</button>}</nav>
-    <header className={styles.header}><p>生辰排盤 · 密碼保護</p><h1>神煞易經</h1><p>填寫一份出生資料，查看三張命盤：八字、紫微斗數、易經神煞。</p></header>
+    <nav className={styles.nav}><Link href="/">← 返回首頁</Link>{unlocked && passwordRequired && <button disabled={busy} onClick={() => void lock()}>鎖定離開</button>}</nav>
+    <header className={styles.header}><p>{passwordRequired ? '生辰排盤 · 密碼保護' : '生辰排盤'}</p><h1>神煞易經</h1><p>填寫一份出生資料，查看三張命盤：八字、紫微斗數、易經神煞。</p></header>
     {!unlocked ? <section className={styles.panel}>
       <h2>{configured ? '輸入密碼，開啟神煞易經' : '神煞易經暫未開放登入'}</h2>
       {!configured ? <div className={styles.login} role="status"><p className={styles.note}>網站的登入設定尚未完成，目前無法驗證密碼。這不是您輸入錯誤，請聯絡網站管理員啟用後再試。</p><button type="button" onClick={() => router.refresh()}>重新檢查入口</button><Link href="/">先返回首頁</Link></div> : <form onSubmit={unlock} className={styles.login} aria-busy={busy}>

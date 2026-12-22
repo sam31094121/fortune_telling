@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { lockedCardGuard, sameOrigin, checkAPIRateLimit } from '@/lib/dual-chart-auth';
 import { calculateDualChart } from '@/lib/dual-chart';
+import { DUAL_CHART_PASSWORD_REQUIRED } from '@/lib/dual-chart-password-toggle';
 import { recordDualChartAudit } from '@/lib/dual-chart-admin-logger';
 import { createHash } from 'node:crypto';
 
@@ -44,7 +45,8 @@ export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return reply({ error: '請從本站開啟。' }, 403);
 
   // ========== 安全防護第二點五層：密碼 session（與頁面同一組，沒輸入密碼就不能直接呼叫） ==========
-  const locked = lockedCardGuard(request);
+  // 密碼暫時關閉時略過；改回 DUAL_CHART_PASSWORD_REQUIRED=true 即恢復守門。
+  const locked = DUAL_CHART_PASSWORD_REQUIRED ? lockedCardGuard(request) : null;
   if (locked) return locked as NextResponse;
 
   try {

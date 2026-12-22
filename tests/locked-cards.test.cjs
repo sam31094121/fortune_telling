@@ -46,7 +46,10 @@ for (const card of cards) {
     if (i !== -1) ctas.push(block.slice(i, i + 400));
   }
   yes(ctas.length > 0, `首頁要有連到 ${card.route} 的卡片`);
-  yes(ctas[0].includes('輸入密碼') && !ctas[0].includes('請點我開啟'), `${card.route} 的首頁按鈕要寫「輸入密碼」`);
+  // 2026-12-22：/dual-chart（紫微八字神煞）密碼可暫時關閉，開關在 lib/dual-chart-password-toggle.ts；關閉時首頁按鈕改寫「請點我開啟」。
+  const dualPaused = card.route === '/dual-chart' && /export const DUAL_CHART_PASSWORD_REQUIRED = false;/.test(read('lib/dual-chart-password-toggle.ts'));
+  if (dualPaused) yes(ctas[0].includes('DUAL_CHART_PASSWORD_REQUIRED ? "輸入密碼" : "請點我開啟"'), 'dual-chart 密碼暫時關閉時，首頁按鈕不應寫輸入密碼');
+  else yes(ctas[0].includes('輸入密碼') && !ctas[0].includes('請點我開啟'), `${card.route} 的首頁按鈕要寫「輸入密碼」`);
 }
 
 // 4. 密碼畫面不得自己存或比對密碼，只能丟給同一個登入口
