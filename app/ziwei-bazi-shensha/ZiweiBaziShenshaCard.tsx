@@ -11,6 +11,7 @@ import styles from './standalone.module.css';
 import HomeGuestbook from '@/components/HomeGuestbook';
 import ZiweiBaziShenshaShare from '@/components/ZiweiBaziShenshaShare';
 import InstallDesktopShortcut from '@/components/InstallDesktopShortcut';
+import ClassicalPageCitation from '@/components/common/ClassicalPageCitation';
 
 /**
  * 與首頁 app/page.tsx 的「紫微八字神煞」入口卡完全相同的結構與 class，
@@ -116,6 +117,9 @@ export default function ZiweiBaziShenshaCard() {
         <div className={styles.guestbook} lang="zh-Hant">
           <HomeGuestbook enhancedFeedback />
         </div>
+
+        {/* 古籍來源：頁尾一般文件流，預設收合，放在首屏之外，不影響首屏載入與畫面穩定 */}
+        <ClassicalPageCitation pageId="ziwei-bazi-shensha" placement="footer" />
       </main>
     </div>
   );

@@ -15,6 +15,10 @@ export const CLASSICAL_PAGE_IDS = [
   'zodiac',
   'tarot',
   'music',
+  'ziwei-bazi-shensha',
+  'nine-grid',
+  'bazi',
+  'dual-chart',
 ] as const;
 
 export type ClassicalPageId = (typeof CLASSICAL_PAGE_IDS)[number];
@@ -322,6 +326,32 @@ export const CLASSICAL_PAGE_CITATIONS: Record<ClassicalPageId, ClassicalPageCita
     route: '/music',
     heading: '易經聲音歌曲',
     entries: [LIJI_YUEJI, NEIJING_JINKUI, NEIJING_YINYANG, HANSHU_LULI],
+  },
+  // 2026-12-23：紫微八字神煞獨立頁與三張舊頁，只重用上方已核對的條目，不新增未核對來源。
+  'ziwei-bazi-shensha': {
+    pageId: 'ziwei-bazi-shensha',
+    route: '/ziwei-bazi-shensha',
+    heading: '紫微八字神煞',
+    entries: [SANMING_TONGHUI, ZIWEI_QUANSHU, YUANHAI_ZIPING, XINGXUE_DACHENG, DITIAN_SUI],
+  },
+  'nine-grid': {
+    pageId: 'nine-grid',
+    route: '/nine-grid',
+    heading: '九宮格靈動數字',
+    honesty: '西元生日填入 3×3 九宮格與靈動連線為現代操作，不是古代原典；下列只列已核對之《周易注疏》〈繫辭上〉〈說卦〉象數框架。',
+    entries: [ZHOUYI_XICI_SHANG, ZHOUYI_SHUOGUA],
+  },
+  bazi: {
+    pageId: 'bazi',
+    route: '/bazi',
+    heading: '易經八字',
+    entries: [SANMING_TONGHUI, YUANHAI_ZIPING, DITIAN_SUI],
+  },
+  'dual-chart': {
+    pageId: 'dual-chart',
+    route: '/dual-chart',
+    heading: '八字紫微神煞',
+    entries: [SANMING_TONGHUI, XINGXUE_DACHENG, ZIWEI_QUANSHU, ZHOUYI_XICI_SHANG],
   },
 };
 

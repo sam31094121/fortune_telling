@@ -38,7 +38,7 @@ export default function ClassicalTextCitation({ entries, intro, tone = 'beasts' 
       <details className={styles.details}>
         <summary className={styles.summary}>
           <span className={styles.summaryText}>
-            <span className={styles.badge} aria-hidden="true">典</span>
+            <span className={styles.badge}>古籍來源</span>
             古籍來源（{`${entries.length}`} 筆，點開查閱）
           </span>
           <span className={styles.chevron} aria-hidden="true">▾</span>

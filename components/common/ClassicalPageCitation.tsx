@@ -72,14 +72,14 @@ const COPY: Record<InterfaceLanguage, {
 };
 
 /** 各頁外層古籍出處：只照印來源表，不運算、不補頁碼。 */
-export default function ClassicalPageCitation({ pageId }: { pageId: ClassicalPageId }) {
+export default function ClassicalPageCitation({ pageId, placement = 'top' }: { pageId: ClassicalPageId; placement?: 'top' | 'footer' }) {
   const { language } = useInterfaceLanguage();
   const copy = COPY[language] ?? COPY['zh-Hant'];
   const citation = classicalCitationFor(pageId);
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={styles.wrap} data-classical-citation={pageId}>
+    <div className={placement === 'footer' ? [styles.wrap, styles.footer].join(' ') : styles.wrap} data-classical-citation={pageId} data-citation-placement={placement}>
       <details
         className={styles.card}
         open={open}
