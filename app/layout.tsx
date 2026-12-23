@@ -1,4 +1,5 @@
 import CardWait from '@/components/CardWait';
+import CardRelaxBgmToggle from '@/components/audio/CardRelaxBgmToggle';
 import type { CSSProperties } from 'react';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
@@ -152,6 +153,8 @@ export default function RootLayout({
           </>
         ) : null}
         <CardWait />
+        {/* 其餘 14 張首頁卡片頁面：預設靜音、點擊才播放的舒適放鬆古典背景音開關（fixed，不影響版面） */}
+        <CardRelaxBgmToggle />
         <AppStabilityGuard />
         <ScreenArrowReview />
         <ServiceWorkerRegister />

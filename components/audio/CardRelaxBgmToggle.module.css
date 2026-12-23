@@ -1,0 +1,56 @@
+/* 其餘 14 張卡片頁面：預設靜音的舒適放鬆背景音開關。
+   放在頁面最上方的一般文件流（伺服器端就畫出來，CLS = 0），不用 fixed 浮在底部，避免蓋住各頁的按鈕、輸入框與底部導覽。 */
+.toggle {
+  display: flex;
+  width: fit-content;
+  margin: 10px max(12px, env(safe-area-inset-right)) 6px auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.75);
+  background: rgba(11, 16, 36, 0.94);
+  color: #fef3c7;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.toggle:hover {
+  border-color: rgba(253, 230, 138, 0.95);
+}
+
+.toggle:focus-visible {
+  outline: 3px solid #fde68a;
+  outline-offset: 2px;
+}
+
+.toggle[data-card-relax-bgm='playing'] {
+  background: rgba(69, 26, 3, 0.94);
+  border-color: rgba(252, 211, 77, 0.95);
+  color: #fef9c3;
+}
+
+.icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.text {
+  white-space: nowrap;
+}
+
+@media print {
+  .toggle {
+    display: none !important;
+  }
+}
