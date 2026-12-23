@@ -213,6 +213,104 @@ async function gateTaiji(input) {
   return { ok: reasons.length === 0, reasons, info: '圓盤 R≈' + b.R.toFixed(1) + '（128 基準）｜S 形吻合度 ' + b.sBest.toFixed(3) + '｜直線對切吻合度 ' + b.lBest.toFixed(3) + '｜差距 ' + margin.toFixed(3) };
 }
 
+
+// ---------------- 進出品質對比（永久最高核心原則：進出品質提升原則） ----------------
+async function grayAt(input, w, h) {
+  let p = sharp(input, { density: 300 }).rotate();
+  if (w) p = p.resize(w, h, { kernel: 'lanczos3', fit: 'fill' });
+  const { data, info } = await p.flatten({ background: '#000' }).greyscale().raw().toBuffer({ resolveWithObject: true });
+  return { g: Float32Array.from(data), W: info.width, H: info.height };
+}
+function lapVarOf(g, W, H) {
+  let s = 0, s2 = 0, n = 0;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const l = 4 * g[y * W + x] - g[y * W + x - 1] - g[y * W + x + 1] - g[(y - 1) * W + x] - g[(y + 1) * W + x];
+    s += l; s2 += l * l; n++;
+  }
+  return n ? s2 / n - (s / n) ** 2 : 0;
+}
+function localContrastOf(g, W, H, r = 4) {
+  const a = W + 1;
+  const I = new Float64Array(a * (H + 1)), I2 = new Float64Array(a * (H + 1));
+  for (let y = 0; y < H; y++) { let rs = 0, rs2 = 0; for (let x = 0; x < W; x++) { const v = g[y * W + x]; rs += v; rs2 += v * v; I[(y + 1) * a + x + 1] = I[y * a + x + 1] + rs; I2[(y + 1) * a + x + 1] = I2[y * a + x + 1] + rs2; } }
+  let sum = 0, n = 0;
+  for (let y = r; y < H - r; y += 2) for (let x = r; x < W - r; x += 2) {
+    const x0 = x - r, y0 = y - r, x1 = x + r + 1, y1 = y + r + 1;
+    const sm = I[y1 * a + x1] - I[y0 * a + x1] - I[y1 * a + x0] + I[y0 * a + x0];
+    const s2 = I2[y1 * a + x1] - I2[y0 * a + x1] - I2[y1 * a + x0] + I2[y0 * a + x0];
+    const cnt = (x1 - x0) * (y1 - y0); const m = sm / cnt;
+    sum += Math.sqrt(Math.max(0, s2 / cnt - m * m)); n++;
+  }
+  return n ? sum / n : 0;
+}
+function blockRatioOf(g, W, H) {
+  let bD = 0, bN = 0, iD = 0, iN = 0;
+  for (let y = 0; y < H; y++) for (let x = 1; x < W; x++) { const d = Math.abs(g[y * W + x] - g[y * W + x - 1]); if (x % 8 === 0) { bD += d; bN++; } else { iD += d; iN++; } }
+  for (let x = 0; x < W; x++) for (let y = 1; y < H; y++) { const d = Math.abs(g[y * W + x] - g[(y - 1) * W + x]); if (y % 8 === 0) { bD += d; bN++; } else { iD += d; iN++; } }
+  return (bD / Math.max(1, bN)) / Math.max(0.01, iD / Math.max(1, iN));
+}
+function tonalOf(g) {
+  const h = new Array(256).fill(0); for (const v of g) h[Math.max(0, Math.min(255, Math.round(v)))]++;
+  const n = g.length; let c = 0, lo = 0, hi = 255;
+  for (let i = 0; i < 256; i++) { c += h[i]; if (c >= n * 0.01) { lo = i; break; } }
+  c = 0; for (let i = 255; i >= 0; i--) { c += h[i]; if (c >= n * 0.01) { hi = i; break; } }
+  let ent = 0; for (const k of h) if (k) { const p = k / n; ent -= p * Math.log2(p); }
+  return { range: hi - lo, entropy: ent };
+}
+async function dimsOf(input) {
+  const m = await sharp(input, { density: 300 }).metadata();
+  let w = m.width, h = m.height;
+  if (m.orientation && m.orientation >= 5) [w, h] = [h, w];
+  return { w, h, meta: m };
+}
+const pct = (a, b) => (b > 0 ? (a / b - 1) * 100 : 0);
+const fp = (v) => (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
+
+// 比較輸入與輸出。opts.thumbnail：明確縮圖用途時允許尺寸變小；opts.requireElevation：要求客觀指標顯著提升。
+async function compareQuality(inputPath, output, opts = {}) {
+  const din = await dimsOf(inputPath);
+  const dout = await dimsOf(output);
+  // 共同尺寸＝輸入尺寸：把輸出縮回輸入尺寸再比，放大不會被當成變清晰
+  const A = await grayAt(inputPath);
+  const B = await grayAt(output, din.w, din.h);
+  const inM = { sharp: lapVarOf(A.g, A.W, A.H), contrast: localContrastOf(A.g, A.W, A.H), block: blockRatioOf(A.g, A.W, A.H), tonal: tonalOf(A.g) };
+  const outM = { sharp: lapVarOf(B.g, B.W, B.H), contrast: localContrastOf(B.g, B.W, B.H), block: blockRatioOf(B.g, B.W, B.H), tonal: tonalOf(B.g) };
+  const reasons = [];
+  const shortIn = Math.min(din.w, din.h), shortOut = Math.min(dout.w, dout.h);
+  const pxIn = din.w * din.h, pxOut = dout.w * dout.h;
+  if (!opts.thumbnail) {
+    if (shortOut < shortIn || pxOut < pxIn * 0.999) reasons.push('解析度縮水：輸出 ' + dout.w + 'x' + dout.h + ' 小於輸入 ' + din.w + 'x' + din.h + '（非明確縮圖用途）');
+  }
+  if (outM.sharp < inM.sharp * 0.97) reasons.push('清晰度低於輸入基準：輸出 ' + outM.sharp.toFixed(1) + ' < 輸入 ' + inM.sharp.toFixed(1) + ' 的 97%（變模糊或失去細節）');
+  if (outM.contrast < inM.contrast * 0.97) reasons.push('局部微對比／層次低於輸入基準：輸出 ' + outM.contrast.toFixed(2) + ' < 輸入 ' + inM.contrast.toFixed(2) + ' 的 97%（變平面）');
+  if (outM.block > Math.max(inM.block + 0.30, 1.6)) reasons.push('壓縮糊塊／劣化高於輸入：輸出區塊比 ' + outM.block.toFixed(3) + '，輸入 ' + inM.block.toFixed(3));
+  const notWorse = reasons.length === 0;
+  const sharpGain = pct(outM.sharp, inM.sharp), contrastGain = pct(outM.contrast, inM.contrast);
+  const elevReasons = [];
+  if (opts.requireElevation) {
+    if (sharpGain < 10) elevReasons.push('清晰度提升不足：' + fp(sharpGain) + '（要求至少 +10%）');
+    if (contrastGain < 5) elevReasons.push('局部微對比／色彩層次提升不足：' + fp(contrastGain) + '（要求至少 +5%）');
+  }
+  const m = dout.meta;
+  const metaLeft = [m.exif && 'EXIF', m.xmp && 'XMP', m.icc && 'ICC', m.iptc && 'IPTC'].filter(Boolean);
+  if (opts.requireElevation && metaLeft.length) elevReasons.push('輸出仍含中繼資料：' + metaLeft.join('／'));
+  const lines = [];
+  lines.push('── 進出品質對比（進出品質提升原則）：輸入 ' + (opts.inputLabel || inputPath) + ' → 輸出 ' + (opts.outputLabel || (typeof output === 'string' ? output : '<輸出>')) + (opts.requireElevation ? '（要求品質提升）' : ''));
+  lines.push('  項目             | 輸入        | 輸出        | 變化');
+  lines.push('  解析度           | ' + (din.w + 'x' + din.h).padEnd(11) + ' | ' + (dout.w + 'x' + dout.h).padEnd(11) + ' | 總像素 ' + fp(pct(pxOut, pxIn)) + (opts.thumbnail ? '（縮圖用途）' : ''));
+  lines.push('  清晰度指標       | ' + inM.sharp.toFixed(1).padEnd(11) + ' | ' + outM.sharp.toFixed(1).padEnd(11) + ' | ' + fp(sharpGain));
+  lines.push('  局部微對比／層次 | ' + inM.contrast.toFixed(2).padEnd(11) + ' | ' + outM.contrast.toFixed(2).padEnd(11) + ' | ' + fp(contrastGain));
+  lines.push('  壓縮糊塊區塊比   | ' + inM.block.toFixed(3).padEnd(11) + ' | ' + outM.block.toFixed(3).padEnd(11) + ' | ' + (outM.block - inM.block >= 0 ? '+' : '') + (outM.block - inM.block).toFixed(3));
+  lines.push('  色階範圍／熵     | ' + (inM.tonal.range + '/' + inM.tonal.entropy.toFixed(2)).padEnd(11) + ' | ' + (outM.tonal.range + '/' + outM.tonal.entropy.toFixed(2)).padEnd(11) + ' |');
+  lines.push('  輸出中繼資料     | -           | ' + (metaLeft.length ? metaLeft.join('／') : '零殘留').padEnd(11) + ' |');
+  const pass = notWorse && elevReasons.length === 0;
+  if (!notWorse) lines.push('  原因：' + reasons.join('；'), '結果：CRITICAL FAIL / BLOCKED（違反進出品質提升原則：輸出低於輸入基準）── 嚴重不合格，硬阻斷，禁止交件。');
+  else if (elevReasons.length) lines.push('  原因：' + elevReasons.join('；'), '結果：CRITICAL FAIL / BLOCKED（未達主動精修提質要求：輸出沒有明顯優於輸入）── 禁止交件。');
+  else if (opts.requireElevation) lines.push('結果：PASS（輸出在客觀指標上明顯優於輸入，且零劣化、零中繼資料；仍須親自目視審查確認更精緻、更有層次、更有質感）');
+  else lines.push('結果：PASS（輸出品質未低於輸入基準；仍須親自目視審查）');
+  return { pass, text: lines.join('\n'), sharpGain, contrastGain };
+}
+
 // ---------------- 主流程 ----------------
 async function evaluate(input, opts = {}) {
   const subject = opts.subject || null;
@@ -276,28 +374,83 @@ async function selfTest() {
     greenPass = g.pass;
     console.log('綠燈基準判定：' + (greenPass ? '通過（PASS）✔' : '未通過 ✘'));
   }
-  const ok = redBlocked && greenPass;
-  console.log('===== 自測總結：' + (ok ? 'PASS（紅燈必擋、綠燈必過，攔截門正常）' : 'FAIL（攔截門異常，禁止交付任何成品）') + ' =====');
+  // ---- 進出品質對比自測（記憶體內產生樣本，不留暫存檔）----
+  let cmpRed = false, cmpGreen = false, elevOk = false;
+  if (greenPass || fs.existsSync(GREEN_BASELINE)) {
+    console.log('\n----- 進出品質對比自測 -----');
+    const src = fs.readFileSync(GREEN_BASELINE);
+    const degraded = [
+      ['模糊劣化版', await sharp(src).blur(2).png().toBuffer()],
+      ['降解析版（512x512）', await sharp(src).resize(512, 512).png().toBuffer()],
+      ['低品質壓縮版（JPEG 品質 15）', await sharp(src).jpeg({ quality: 15 }).toBuffer()],
+    ];
+    cmpRed = true;
+    for (const [name, buf] of degraded) {
+      const c = await compareQuality(GREEN_BASELINE, buf, { inputLabel: 'public/taiji.png', outputLabel: name });
+      console.log(c.text);
+      const blocked = !c.pass;
+      console.log('紅燈對比判定（' + name + '）：' + (blocked ? '已正確攔截 ✔' : '未攔截 ✘'));
+      if (!blocked) cmpRed = false;
+    }
+    const same = await compareQuality(GREEN_BASELINE, src, { inputLabel: 'public/taiji.png', outputLabel: '與輸入相同品質' });
+    console.log(same.text);
+    cmpGreen = same.pass;
+    console.log('綠燈對比判定（品質不低於輸入）：' + (cmpGreen ? '通過 ✔' : '未通過 ✘'));
+
+    // ---- 實圖提質自測：真實素材 → enhance-quality → --require-elevation ----
+    console.log('\n----- 實圖主動提質自測（處理前 vs 處理後）-----');
+    const real = path.join(PROJECT_ROOT, 'public', 'images', 'line-share-taichi.jpg');
+    if (!fs.existsSync(real)) { console.log('找不到實圖素材 ' + real + ' ✘'); }
+    else {
+      const { enhance } = await import('./enhance-quality.mjs');
+      elevOk = true;
+      for (const preset of ['boutique', 'art-illustration']) {
+        const e = await enhance(real, { preset });
+        const c = await compareQuality(real, e.buf, { requireElevation: true, inputLabel: 'public/images/line-share-taichi.jpg', outputLabel: 'enhance-quality 提質後（' + preset + '）' });
+        console.log(c.text);
+        console.log('提質自測判定（' + preset + '）：' + (c.pass ? '通過 ✔' : '未通過 ✘'));
+        if (!c.pass) elevOk = false;
+      }
+      const e2 = await enhance(GREEN_BASELINE, { preset: 'clean-symbol' });
+      const c2 = await compareQuality(GREEN_BASELINE, e2.buf, { requireElevation: true, inputLabel: 'public/taiji.png', outputLabel: 'enhance-quality 提質後（clean-symbol）' });
+      console.log(c2.text);
+      console.log('提質自測判定（clean-symbol）：' + (c2.pass ? '通過 ✔' : '未通過 ✘'));
+      if (!c2.pass) elevOk = false;
+    }
+  }
+  const ok = redBlocked && greenPass && cmpRed && cmpGreen && elevOk;
+  console.log('\n===== 自測總結：' + (ok ? 'PASS（直線太極紅燈必擋、public/taiji.png 綠燈必過、劣化輸出對比必擋、同等品質對比放行、實圖提質明顯優於輸入）' : 'FAIL（攔截門或提質能力異常，禁止交付任何成品）') + ' =====');
   process.exit(ok ? 0 : 1);
 }
 
 function usage() {
-  console.log('用法：node visual-quality-gate.mjs <圖片> [--subject taiji]\n      node visual-quality-gate.mjs --self-test');
+  console.log('用法：node visual-quality-gate.mjs <輸出圖> [--subject taiji] [--input <輸入圖>] [--require-elevation] [--thumbnail]\n      node visual-quality-gate.mjs --self-test');
 }
 
 (async () => {
   const args = process.argv.slice(2);
   if (args.includes('--self-test')) return selfTest();
-  const file = args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--subject');
+  const ii = args.indexOf('--input');
+  const inputPath = ii >= 0 ? args[ii + 1] : null;
   const si = args.indexOf('--subject');
   const subject = si >= 0 ? args[si + 1] : null;
+  const valueIdx = new Set([ii, si].filter(i => i >= 0).map(i => i + 1));
+  const file = args.find((a, i) => !a.startsWith('--') && !valueIdx.has(i));
   if (!file) { usage(); process.exit(2); }
   if (!fs.existsSync(file)) { console.error('找不到檔案：' + file); process.exit(2); }
   if (/\.(mp4|webm|mov|mkv)$/i.test(file)) { console.error('影片請先逐段擷取關鍵影格（PNG）再逐格檢查。'); process.exit(2); }
   try {
     const r = await evaluate(file, { subject });
     console.log(r.text);
-    process.exit(r.pass ? 0 : 1);
+    let pass = r.pass;
+    if (inputPath) {
+      if (!fs.existsSync(inputPath)) { console.error('找不到輸入檔：' + inputPath); process.exit(2); }
+      const c = await compareQuality(inputPath, file, { thumbnail: args.includes('--thumbnail'), requireElevation: args.includes('--require-elevation') });
+      console.log(c.text);
+      pass = pass && c.pass;
+      if (!pass) console.log('綜合結果：CRITICAL FAIL / BLOCKED ── 禁止交件。');
+    }
+    process.exit(pass ? 0 : 1);
   } catch (e) {
     console.error('讀取或檢查失敗：' + e.message + '\n結果：CRITICAL FAIL / BLOCKED');
     process.exit(1);
