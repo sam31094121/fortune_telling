@@ -8,6 +8,10 @@
  * 外框沿用既有太極過渡佔位 TaijiVeil（250 ms 內已首繪就不顯示），只包在外層。
  */
 import { useCardWait } from '@/components/useCardWait';
+import cy from '@/components/current-year/current-year-highlight.module.css';
+import { CurrentYearBadge } from '@/components/current-year/CurrentYearBadge';
+import { useCurrentTaipeiYear } from '@/components/current-year/useCurrentTaipeiYear';
+import { currentYearElementOf } from '@/lib/current-year-highlight';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import BirthCalendar from './BirthCalendar';
@@ -58,6 +62,7 @@ const TWELVE_MARK: Record<string, string> = { realm1: '一', realm2: '二', real
 const STAGE_BY_LABEL: Record<string, string> = { '聽、看、行': 'realm1', '快、狠、準': 'realm2', '空間、距離、時間': 'realm3', '行為與因緣分析': 'causal', '可能結果推演': 'outcome', '破、無、空的生命反思': 'reflection' };
 
 export default function TwentyFiveGridPage() {
+  const currentTaipeiYear = useCurrentTaipeiYear();
   const [painted, setPainted] = useState(false);
   useCardWait(!painted);
   const [draft, setDraft] = useState(emptyDraft);
@@ -488,7 +493,7 @@ export default function TwentyFiveGridPage() {
                     <ul className={s.luck}>{bazi.daYun.map((d) => <li key={d.index} className={d.current ? s.luckOn : ''}><b>{d.ganZhi}</b><small>{d.startAge}–{d.endAge} 歲・{d.startYear} 起{d.stemTenGod ? '・' + d.stemTenGod : ''}</small></li>)}</ul>
                   )}
                   <h3 className={s.h3}>流年<span title="flowYears">{bazi.currentFlowYear} 年以立春為界</span></h3>
-                  <ul className={s.luck}>{bazi.flowYears.map((y) => <li key={y.year} className={y.current ? s.luckOn : ''}><b>{y.year} {y.ganZhi}</b><small>{y.stemTenGod}／{y.branchTenGod}</small></li>)}</ul>
+                  <ul className={s.luck}>{bazi.flowYears.map((y) => { const isCurrent = y.year === currentTaipeiYear; return <li key={y.year} className={[y.current ? s.luckOn : '', isCurrent ? cy.plaque : ''].filter(Boolean).join(' ') || undefined} data-current-year={isCurrent ? 'true' : undefined} data-current-year-element={isCurrent ? currentYearElementOf({ ganzhi: y.ganZhi }) : undefined}><b>{y.year} {y.ganZhi}</b><small>{y.stemTenGod}／{y.branchTenGod}</small>{isCurrent && <CurrentYearBadge block />}</li>; })}</ul>
                   <h3 className={s.h3}>格局<span>{bazi.pattern.label}</span></h3>
                   <p className={s.meta}>{bazi.pattern.displayText}</p>
                   <p className={s.tag}>狀態 <CodeText code={bazi.pattern.status} />・<CodeText code={bazi.pattern.reasonCode} />・來源 <CodeText code={bazi.pattern.sourceStatus} />・成格 <CodeText code={bazi.pattern.formationStatus} />{bazi.pattern.primaryPattern ? '・主格 ' + bazi.pattern.primaryPattern : ''}</p>

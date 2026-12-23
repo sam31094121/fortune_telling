@@ -84,7 +84,7 @@ function ShenShaItemBody({ item }: { item: ShenShaIChingReady['items'][number] }
     {item.teacher && <p className={styles.shenshaTeacher}>{item.teacher.text}</p>}
     {item.onion && <div className={styles.shenshaOnion} aria-label={`${item.name}洋蔥心理學`}>{item.onion.layers.map(layer => <p key={layer.layer}><b>{layer.layer}</b><small>{layer.label}</small><span>{layer.text}</span></p>)}
       {item.onion.term && <p className={styles.shenshaTerm}><b>心理學</b><span>{item.onion.term.name}｜{item.onion.term.link}<cite>{item.onion.term.citation}</cite></span></p>}</div>}
-    {item.imagery?.chars?.length > 0 && <ul className={styles.shenshaImagery} aria-label={`${item.name}字的意境`}>{item.imagery.chars.map((c, index) => <li key={index}><b>{c.char}</b><small>{c.element}</small><span>{c.senseText ?? c.sense}</span></li>)}</ul>}
+    {item.imagery?.chars?.length > 0 && <ul className={styles.shenshaImagery} aria-label={`${item.name}字的意境`}>{item.imagery.chars.map((c, index) => <li key={index}><b>{c.char}</b><small data-element-label={c.element}>{c.element}</small><span>{c.senseText ?? c.sense}</span></li>)}</ul>}
     <p className={styles.shenshaDerive}>推導：{item.derivation}</p>
   </>;
 }

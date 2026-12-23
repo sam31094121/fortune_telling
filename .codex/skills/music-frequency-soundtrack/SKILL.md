@@ -163,9 +163,14 @@ description: 全站音樂與影片自動配樂技能檔。以「赫茲共鳴概�
 | 震撼類 | 霍爾斯特《行星組曲・火星，戰爭使者》（The Planets, Op. 32, I. Mars） | `library/epic/holst-planets-mars.m4a` | 古斯塔夫・霍爾斯特（Gustav Holst） | 美國空軍樂隊（United States Air Force Band，管樂改編版，1998 年《Frontiers》） | [來源頁](https://commons.wikimedia.org/wiki/File:Holst-_mars.ogg) | Public Domain（美國聯邦政府作品，PD US Air Force） | 原曲 0–56 秒（開頭五拍頑固節奏，由弱漸強的鋪陳段；避開 80 秒後銅管最強奏） | 56.0 秒／1334.1 KB／48000 Hz 立體聲 AAC 193 kbps | -19.6 LUFS | -3.6 dBTP | 低音與節奏由輕而重、一層層穩穩推進，莊嚴而有重量感，像電影開場；開頭不是突然爆出，漸強自然，厚實但不轟耳。 | 厚實基底 |
 | 震撼類 | 華格納《女武神的騎行》（Ride of the Valkyries，《女武神》第三幕前奏曲） | `library/epic/wagner-ride-of-the-valkyries.m4a` | 理查・華格納（Richard Wagner） | 烏爾姆愛樂（Ulm Philharmonic），指揮 Piu John Piu / James Allen Gähres（Commons 頁面兩處記載不同） | [來源頁](https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_The_Valkyrie_-_Ride_of_the_Valkyries.ogg) | EFF Open Audio License v1（OAL-1，自由開放授權，允許重製、修改與散布） | 原曲 0–56 秒（開頭奔馳主題段） | 56.0 秒／1332.9 KB／48000 Hz 立體聲 AAC 193 kbps | -19.7 LUFS | -6.7 dBTP | 弦樂快速流動如騎行，銅管在上方奏出雄壯的號角主題，有英雄出場的氣勢；已柔化高頻，但仍是本庫中最明亮的一首。 | 雙層疊合 |
 | 震撼類 | 德弗札克《第九號交響曲「新世界」第四樂章》（Symphony No. 9, Op. 95, IV. Allegro con fuoco） | `library/epic/dvorak-new-world-mvt4.m4a` | 安東寧・德弗札克（Antonín Dvořák） | Musopen 提供之交響樂團錄音（Commons 未載明樂團名稱） | [來源頁](https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_iv._allegro_con_fuoco.ogg) | Public Domain（Musopen 公領域錄音，PD-author） | 原曲 0–42 秒（開頭序奏到第一主題，結束在 42 秒附近的自然段落） | 42.0 秒／1001.5 KB／48000 Hz 立體聲 AAC 194 kbps | -19.5 LUFS | -6.9 dBTP | 開頭莊嚴厚重的序奏，接著樂團以飽滿的音色推出壯闊主題，氣勢大而穩，有重量感但不尖銳。 | 厚實基底 |
+| 放鬆類（木行專屬） | 蕭邦《G 小調大提琴奏鳴曲・第三樂章 廣板》（Cello Sonata in G minor, Op. 65, III. Largo） | `library/relaxation/chopin-cello-sonata-largo.m4a` | 弗雷德里克・蕭邦（Frédéric Chopin） | Musopen 提供之錄音（Commons 與 Musopen 頁面未載明演奏者姓名） | [來源頁](https://commons.wikimedia.org/wiki/File:Sonata_for_Piano_and_Cello_in_G_Minor,_Op._65_-_III._Largo.mp3) | CC0（Musopen 錄音，公眾領域貢獻） | 原曲 4.0–64.0 秒（開頭大提琴主題段，已略過前導弱音） | 60.0 秒／1425.9 KB／48000 Hz 立體聲 AAC 195 kbps | -19.7 LUFS | -3.1 dBTP | 大提琴以溫潤厚實的低中音緩緩吟唱，鋼琴在下方輕輕托底，旋律像樹木向上舒展生長，柔和、有生機而不張揚。 | 雙層疊合 |
+| 放鬆類（火行專屬） | 阿爾比諾尼《D 小調雙簧管協奏曲・第二樂章 柔板》（Oboe Concerto in D minor, Op. 9 No. 2, II. Adagio） | `library/relaxation/albinoni-oboe-concerto-adagio.m4a` | 托馬索・阿爾比諾尼（Tomaso Albinoni） | Paul Arden-Taylor（雙簧管）與弦樂團（Musopen 提供） | [來源頁](https://commons.wikimedia.org/wiki/File:Albinoni,_Concerto_for_Oboe_and_Strings_No._2_in_D_minor,_Op._9,_II._Adagio.ogg) | CC0（Musopen 錄音，公眾領域貢獻） | 原曲 3.0–63.0 秒（開頭弦樂鋪陳與雙簧管主題段） | 60.0 秒／1421.2 KB／48000 Hz 立體聲 AAC 194 kbps | -19.4 LUFS | -4.8 dBTP | 弦樂團鋪出溫暖厚實的底色，雙簧管在上方唱出溫暖如陽光的悠長旋律，明亮但不尖銳，聽起來溫暖、安定。 | 雙層疊合 |
+| 放鬆類（土行專屬） | 帕海貝爾《D 大調卡農》（Canon in D major, P. 37） | `library/relaxation/pachelbel-canon-in-d.m4a` | 約翰・帕海貝爾（Johann Pachelbel） | 美國空軍樂隊・漫步弦樂團（United States Air Force Band, Strolling Strings；Frank Hudson 改編） | [來源頁](https://commons.wikimedia.org/wiki/File:Canon_(2004)_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3) | Public Domain（美國聯邦政府作品，PD US Air Force） | 原曲 1.0–61.0 秒（開頭固定低音與三聲部輪唱逐層疊入段） | 60.0 秒／1425.7 KB／48000 Hz 立體聲 AAC 195 kbps | -19.6 LUFS | -6.5 dBTP | 弦樂團以沉穩的固定低音托底，三個聲部像蓋樓一樣一層一層輪流疊上，溫厚安定、起伏很小，久聽不膩。 | 雙層疊合 |
+| 放鬆類（金行專屬） | 蕭邦《降 E 大調夜曲》（Nocturne in E-flat major, Op. 9 No. 2） | `library/relaxation/chopin-nocturne-op9-no2.m4a` | 弗雷德里克・蕭邦（Frédéric Chopin） | Frank Lévy（鋼琴，Musopen「Set Chopin Free」計畫） | [來源頁](https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac) | Public Domain（Musopen 公領域錄音，PD-author） | 原曲 0.3–60.3 秒（開頭夜曲主題段） | 60.0 秒／1424.3 KB／48000 Hz 立體聲 AAC 194 kbps | -19.6 LUFS | -3.1 dBTP | 鋼琴獨奏，音色晶瑩清澈、觸鍵圓潤，左手平穩擺動托住右手如歌的旋律，典雅細緻，像夜裡的清光。 | 單層溫柔 |
+| 放鬆類（水行專屬） | 德布西《神聖之舞》（Danse sacrée，選自《豎琴與弦樂團雙舞曲》L. 103） | `library/relaxation/debussy-danse-sacree.m4a` | 克洛德・德布西（Claude Debussy） | 美國海軍陸戰隊室內樂團（United States Marine Chamber Orchestra），指揮 Major Jason K. Fettig，豎琴獨奏 MSgt Karen Grimsey | [來源頁](https://commons.wikimedia.org/wiki/File:Danse_Sacr%C3%A9e.ogg) | Public Domain（美國聯邦政府作品，PD US Marines） | 原曲 56.0–116.0 秒（豎琴主題完整展開的中段，避開開頭與 120 秒附近的弱奏空檔） | 60.0 秒／1422.9 KB／48000 Hz 立體聲 AAC 194 kbps | -19.5 LUFS | -3.2 dBTP | 豎琴如水波般流動的分解和弦，弦樂團在下方以柔和低音輕輕托住，空靈沉靜、像溪水緩緩流過，適合靜心。 | 雙層疊合 |
 
 **適用情境速查**
-- 放鬆類（命盤靜心閱讀、靜心、柔和轉場）：薩提《吉諾佩第第 1 號》、德布西《月光》、巴赫《G 弦之歌》、巴赫《郭德堡變奏曲・詠嘆調》。
+- 放鬆類（命盤靜心閱讀、靜心、柔和轉場）：薩提《吉諾佩第第 1 號》、德布西《月光》、巴赫《G 弦之歌》、巴赫《郭德堡變奏曲・詠嘆調》，以及 2026-12-23 新增的五行專屬曲：蕭邦《大提琴奏鳴曲・廣板》（木）、阿爾比諾尼《雙簧管協奏曲・柔板》（火）、帕海貝爾《D 大調卡農》（土）、蕭邦《降 E 大調夜曲》（金）、德布西《神聖之舞》（水）。
 - 震撼類（氣勢開場、神獸展示、莊嚴段落）：貝多芬《命運》第一樂章、霍爾斯特《火星》、華格納《女武神騎行》、德弗札克《新世界》第四樂章。
 - 華格納《女武神騎行》是本庫中最明亮的一首（錄音授權為 EFF Open Audio License v1，自由開放授權），長輩或需要特別柔和時不優先選它。
 
@@ -189,13 +194,16 @@ ffmpeg -nostats -i output.mp4 -af ebur128=peak=true -f null -
 **誠實標示**：五行配五音（木角／火徵／土宮／金商／水羽）是《黃帝內經・素問・金匱真言論》與《禮記・樂記》的傳統概念；**把現代交響曲與鋼琴曲對應到五行，是本站自訂的個人化配樂規則，不是古籍原本的配法**。
 
 ### 1. 八字五行喜用
-| 喜用五行 | 傳統五音 | 氣質 | 放鬆類優先 | 震撼類優先 |
-| --- | --- | --- | --- | --- |
-| 木 | 角 | 柔和流動、生長感 | 德布西《月光》→ 薩提《吉諾佩第》 | 貝多芬《命運》→ 德弗札克《新世界》 |
-| 火 | 徵 | 昂揚大氣 | 巴赫《G 弦之歌》→ 德布西《月光》 | 霍爾斯特《火星》→ 華格納《女武神騎行》→ 貝多芬《命運》 |
-| 土 | 宮 | 穩重厚實 | 巴赫《G 弦之歌》→ 巴赫《郭德堡詠嘆調》 | 德弗札克《新世界》→ 霍爾斯特《火星》 |
-| 金 | 商 | 清朗堅定 | 巴赫《郭德堡詠嘆調》→ 巴赫《G 弦之歌》 | 德弗札克《新世界》→ 華格納《女武神騎行》 |
-| 水 | 羽 | 柔和流動、沉靜 | 薩提《吉諾佩第》→ 德布西《月光》 | 德弗札克《新世界》→ 霍爾斯特《火星》 |
+
+> 2026-12-23 五行細分升級：每一種五行都有專屬的「放鬆主推薦」（本次新增的五行專屬曲）＋「放鬆次推薦」＋「震撼類主推薦」，指定五行時主推薦額外 +30，確保不同五行在放鬆情境下選到截然不同、貼合五行特質的曲目。
+
+| 喜用五行 | 傳統五音 | 五行專屬氣質 | 放鬆主推薦 | 放鬆次推薦 | 震撼類主推薦 → 次選 |
+| --- | --- | --- | --- | --- | --- |
+| 木 | 角 | 舒展生機・溫潤大提琴 | 蕭邦《大提琴奏鳴曲・廣板》（新增） | 德布西《月光》 | 貝多芬《命運》→ 德弗札克《新世界》 |
+| 火 | 徵 | 溫暖光明・雙簧管與弦樂 | 阿爾比諾尼《雙簧管協奏曲・柔板》（新增） | 巴赫《G 弦之歌》 | 霍爾斯特《火星》→ 華格納《女武神騎行》→ 貝多芬《命運》 |
+| 土 | 宮 | 沉穩厚實・弦樂卡農 | 帕海貝爾《D 大調卡農》（新增） | 巴赫《G 弦之歌》 | 德弗札克《新世界》→ 霍爾斯特《火星》 |
+| 金 | 商 | 清澈典雅・晶瑩鋼琴夜曲 | 蕭邦《降 E 大調夜曲 Op. 9 No. 2》（新增） | 巴赫《郭德堡詠嘆調》 | 華格納《女武神騎行》→ 德弗札克《新世界》（長輩改德弗札克《新世界》） |
+| 水 | 羽 | 流動靜心・空靈豎琴 | 德布西《神聖之舞》（新增） | 薩提《吉諾佩第》 | 霍爾斯特《火星》→ 德弗札克《新世界》 |
 
 ### 2. 年齡層聽感微調
 | 年齡層 | 方向 | 放鬆類偏好 | 震撼類偏好 |
@@ -210,7 +218,7 @@ ffmpeg -nostats -i output.mp4 -af ebur128=peak=true -f null -
 - 情境類別的權重最高，先決定放鬆或震撼，再依五行與年齡層挑該類中最適合的一首。
 
 ### 4. 評分方式
-情境類別相符 +100（不符 −100）；五行相符 +10，五行偏好序 +6～+1；年齡層相符 +4，年齡層偏好序 +5～+1；同分時以聽感舒適度（comfortScore）較高者優先。長輩的震撼類改以舒適度優先並排除起伏大的曲目。
+情境類別相符 +100（不符 −100）；五行相符 +10，五行偏好序 +6～+1，五行主推薦（偏好序第 1 首）額外 +30（長輩的震撼類除外，仍以舒適度優先）；年齡層相符 +4，年齡層偏好序 +5～+1；同分時以聽感舒適度（comfortScore）較高者優先。長輩的震撼類改以舒適度優先並排除起伏大的曲目。
 
 ### 5. 呼叫方式
 ```

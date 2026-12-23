@@ -1,5 +1,6 @@
 import type { DualChartResult } from '@/lib/dual-chart';
 import styles from './dual-chart.module.css';
+import '@/components/current-year/current-year-highlight.module.css';
 
 /** Owner-authorized local-method reference display; source status and shared gates stay unchanged. */
 export default function BaziElementReading({ chart, core, tianYun, zodiac, supplementaryPattern }: { chart: DualChartResult['bazi']['professionalChart']; core: DualChartResult['core']; tianYun?: DualChartResult['tianYun']; zodiac?: string; supplementaryPattern?: DualChartResult['supplementaryPattern'] }) {
@@ -21,7 +22,7 @@ export default function BaziElementReading({ chart, core, tianYun, zodiac, suppl
     ].filter(([, input]) => Boolean(input))
       // 版面整齊：整格字數少的排上面、最多的排最下面；字數相同維持原順序（Array.sort 為穩定排序）
       .sort((x, y) => (x[0].length + String(x[1]).length) - (y[0].length + String(y[1]).length))
-      .map(([label, input]) => <div key={label} data-reading={['強弱', '喜用神', '忌神', '格局', '天運五行', '星座'].includes(label) || undefined}><dt>{label}</dt><dd>{input}</dd></div>)}
+      .map(([label, input]) => <div key={label} data-reading={['強弱', '喜用神', '忌神', '格局', '天運五行', '星座'].includes(label) || undefined}><dt>{label}</dt><dd data-element-label={typeof input === 'string' && /^[金木水火土]$/.test(input.trim()) ? input.trim() : undefined}>{input}</dd></div>)}
     {supplementaryPattern && <div data-reading="supplementary-pattern"><dt>{supplementaryPattern.label}</dt><dd>{supplementaryPattern.displayText}</dd></div>}
   </dl>;
 }

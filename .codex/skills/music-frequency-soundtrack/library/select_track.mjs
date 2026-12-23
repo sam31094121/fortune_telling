@@ -42,6 +42,8 @@ function select({ element, ageGroup, style, mood } = {}) {
       const pref = m.personalization.elementPreference[el]?.[t.category] ?? [];
       const i = pref.indexOf(t.id);
       if (i >= 0) { s += 6 - i; why.push("五行" + el + "偏好序 +" + (6 - i)); }
+      // 五行主推薦：偏好序第 1 首額外 +30（長輩震撼類除外，仍以舒適度優先）
+      if (i === 0 && !(age === "senior" && t.category === "epic")) { s += 30; why.push("五行" + el + "主推薦 +30"); }
     }
     if (age === "senior" && t.category === "epic") {
       if (SENIOR_EPIC_EXCLUDE.includes(t.id)) { s -= 20; why.push("長輩震撼類排除強弱起伏大的曲目 −20"); }
@@ -67,6 +69,25 @@ function select({ element, ageGroup, style, mood } = {}) {
   };
 }
 
+// 五行細分檢查：5 五行 × 3 年齡層 × 放鬆／震撼，列出每個組合的選曲；放鬆類要求同一年齡層下五種五行主推薦各不相同
+function elementGrid() {
+  const els = ["木", "火", "土", "金", "水"];
+  const ages = ["young", "middle", "senior"];
+  const styles = [["命盤靜心閱讀", "relaxation"], ["莊嚴開場", "epic"]];
+  const rows = [];
+  let relaxDistinct = true;
+  for (const [style, cat] of styles) {
+    for (const age of ages) {
+      const picks = {};
+      for (const el of els) picks[el] = select({ element: el, ageGroup: age, style }).selected.id;
+      const uniq = new Set(Object.values(picks)).size;
+      if (cat === "relaxation" && uniq !== 5) relaxDistinct = false;
+      rows.push({ category: cat, ageGroup: age, picks, distinctCount: uniq });
+    }
+  }
+  return { rows, relaxDistinct };
+}
+
 const SELFTEST = [
   { element: "水", ageGroup: "senior", style: "命盤靜心閱讀" },
   { element: "木", ageGroup: "young", style: "命盤靜心閱讀" },
@@ -89,7 +110,8 @@ function selftest() {
     return { ...q, selected: r.selected.id, path: r.selected.path, fileExists: exists };
   });
   const distinct = [...new Set(cases.map((c) => c.selected))].sort();
-  const out = { cases, distinctTracks: distinct, distinctCount: distinct.length, allFilesExist: ok, pass: ok && distinct.length >= 5 };
+  const grid = elementGrid();
+  const out = { cases, distinctTracks: distinct, distinctCount: distinct.length, allFilesExist: ok, elementGrid: grid.rows, relaxationPrimaryDistinct: grid.relaxDistinct, pass: ok && distinct.length >= 5 && grid.relaxDistinct };
   console.log(JSON.stringify(out, null, 2));
   return out.pass ? 0 : 1;
 }

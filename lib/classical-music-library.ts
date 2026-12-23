@@ -84,6 +84,38 @@ export const CLASSICAL_TRACKS: ClassicalTrack[] = manifest.tracks.map((t) => ({
   truePeakDbtp: t.measured.truePeakDbtp,
 }));
 
+export interface ElementSignature {
+  element: FiveElement;
+  mood: string;
+  tone: string;
+  relaxationPrimary: ClassicalTrack;
+  relaxationSecondary: ClassicalTrack;
+  epicPrimary: ClassicalTrack;
+}
+
+interface ElementSignatureRaw {
+  氣質: string;
+  relaxationPrimary: string;
+  relaxationSecondary: string;
+  epicPrimary: string;
+}
+
+const ELEMENT_SIGNATURES = (manifest.personalization as unknown as { elementSignature: Record<FiveElement, ElementSignatureRaw> })
+  .elementSignature;
+const ELEMENT_TONES = manifest.personalization.elementTone as Record<FiveElement, string>;
+
+export function getElementSignature(element: FiveElement): ElementSignature {
+  const sig = ELEMENT_SIGNATURES[element];
+  return {
+    element,
+    mood: sig.氣質,
+    tone: ELEMENT_TONES[element],
+    relaxationPrimary: getClassicalTrackById(sig.relaxationPrimary),
+    relaxationSecondary: getClassicalTrackById(sig.relaxationSecondary),
+    epicPrimary: getClassicalTrackById(sig.epicPrimary),
+  };
+}
+
 export const CARD_BGM_ASSIGNMENTS = {
   home: {
     cardName: '全站共用背景音（首頁系統）',
@@ -107,7 +139,7 @@ export const CARD_BGM_ASSIGNMENTS = {
     cardName: '易經聲音歌曲',
     route: '/music',
     trackId: 'bach-air-on-the-g-string',
-    reason: '完整接入 8 首公領域古典樂庫與個人化選曲（依八字五行、年齡層與情境自動配對）。',
+    reason: '完整接入 13 首公領域古典樂庫與金木水火土五行專屬個人化選曲（依八字五行、年齡層與情境自動配對）。',
   },
 } as const;
 
@@ -195,6 +227,11 @@ export function selectPersonalizedClassicalTrack(query: PersonalizedTrackQuery =
       if (idx >= 0) {
         score += 6 - idx;
         reasons.push(`五行「${element}」優先序第 ${idx + 1}`);
+        // 五行主推薦：偏好序第 1 首額外 +30（長輩震撼類除外，仍以舒適度優先）
+        if (idx === 0 && !(ageGroup === 'senior' && track.category === 'epic')) {
+          score += 30;
+          reasons.push(`五行「${element}」專屬主推薦`);
+        }
       }
     }
 

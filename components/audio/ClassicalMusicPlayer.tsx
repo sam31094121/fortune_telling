@@ -5,6 +5,7 @@ import {
   CLASSICAL_CORE_AESTHETIC,
   CLASSICAL_TRACKS,
   getClassicalTrackById,
+  getElementSignature,
   selectPersonalizedClassicalTrack,
   type ClassicalCategory,
   type FiveElement,
@@ -52,6 +53,7 @@ export default function ClassicalMusicPlayer({
   );
 
   const activeTrack = manualTrackId ? getClassicalTrackById(manualTrackId) : personalized.selected;
+  const elementSignature = useMemo(() => getElementSignature(element), [element]);
 
   const applyPersonalization = (nextEl: FiveElement, nextAge: ListenerAgeGroup, nextStyle: string) => {
     setElement(nextEl);
@@ -188,6 +190,15 @@ export default function ClassicalMusicPlayer({
           </div>
         </div>
 
+        <div className="rounded-lg border border-amber-300/20 bg-[#080c1c]/70 p-3 text-sm text-slate-200 space-y-1">
+          <p className="font-semibold text-amber-100">
+            {element}行專屬配樂（{elementSignature.mood}・傳統五音「{elementSignature.tone}」）
+          </p>
+          <p>放鬆主推薦：{elementSignature.relaxationPrimary.title}</p>
+          <p>放鬆次推薦：{elementSignature.relaxationSecondary.title}</p>
+          <p>厚實・莊嚴情境：{elementSignature.epicPrimary.title}</p>
+        </div>
+
         {manualTrackId === null && (
           <p className="text-sm text-slate-300">
             推薦依據：{personalized.reasons.join('・')}
@@ -195,9 +206,9 @@ export default function ClassicalMusicPlayer({
         )}
       </div>
 
-      {/* 全 8 首快速切換 */}
+      {/* 全曲庫快速切換 */}
       <div className="space-y-2">
-        <p className="text-sm font-semibold text-slate-300">全部 8 首公領域真實曲庫快速試聽：</p>
+        <p className="text-sm font-semibold text-slate-300">全部 {CLASSICAL_TRACKS.length} 首公領域真實曲庫快速試聽：</p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {CLASSICAL_TRACKS.map((track) => {
             const selected = track.id === activeTrack.id;
@@ -250,7 +261,7 @@ export default function ClassicalMusicPlayer({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-bold text-amber-100">
-          {cardLabel}｜公領域古典真實配樂室（8 首護耳實錄）
+          {cardLabel}｜公領域古典真實配樂室（{CLASSICAL_TRACKS.length} 首護耳實錄）
         </h2>
         <span className="rounded-full border border-amber-300/40 bg-amber-300/15 px-3 py-1 text-sm font-semibold text-amber-100">
           溫柔＋厚實・一層一音

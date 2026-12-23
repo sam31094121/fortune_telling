@@ -62,8 +62,12 @@ def select(element=None, ageGroup=None, style=None, mood=None, manifest=None):
                 s += 10; why.append(f"五行{el}相符 +10")
             pref = m["personalization"]["elementPreference"].get(el, {}).get(t["category"], [])
             if t["id"] in pref:
-                bonus = 6 - pref.index(t["id"])
+                idx = pref.index(t["id"])
+                bonus = 6 - idx
                 s += bonus; why.append(f"五行{el}偏好序 +{bonus}")
+                # 五行主推薦：偏好序第 1 首額外 +30（長輩震撼類除外，仍以舒適度優先）
+                if idx == 0 and not (age == "senior" and t["category"] == "epic"):
+                    s += 30; why.append(f"五行{el}主推薦 +30")
         if age == "senior" and t["category"] == "epic":
             if t["id"] in ("beethoven-symphony-no5-mvt1", "wagner-ride-of-the-valkyries"):
                 s -= 20; why.append("長輩震撼類排除強弱起伏大的曲目 −20")
@@ -105,6 +109,19 @@ SELFTEST = [
 ]
 
 
+def element_grid(m):
+    """五行細分檢查：5 五行 × 3 年齡層 × 放鬆／震撼；放鬆類要求同一年齡層下五種五行主推薦各不相同"""
+    rows, relax_distinct = [], True
+    for style, cat in (("命盤靜心閱讀", "relaxation"), ("莊嚴開場", "epic")):
+        for age in ("young", "middle", "senior"):
+            picks = {el: select(el, age, style, manifest=m)["selected"]["id"] for el in ("木", "火", "土", "金", "水")}
+            uniq = len(set(picks.values()))
+            if cat == "relaxation" and uniq != 5:
+                relax_distinct = False
+            rows.append({"category": cat, "ageGroup": age, "picks": picks, "distinctCount": uniq})
+    return rows, relax_distinct
+
+
 def selftest():
     m = load()
     rows, ok = [], True
@@ -115,8 +132,10 @@ def selftest():
         ok = ok and exists
         rows.append({**q, "selected": r["selected"]["id"], "path": r["selected"]["path"], "fileExists": exists})
     distinct = sorted(set(r["selected"] for r in rows))
+    grid = element_grid(m)
     out = {"cases": rows, "distinctTracks": distinct, "distinctCount": len(distinct),
-           "allFilesExist": ok, "pass": ok and len(distinct) >= 5}
+           "allFilesExist": ok, "elementGrid": grid[0], "relaxationPrimaryDistinct": grid[1],
+           "pass": ok and len(distinct) >= 5 and grid[1]}
     print(json.dumps(out, ensure_ascii=False, indent=2))
     return 0 if out["pass"] else 1
 

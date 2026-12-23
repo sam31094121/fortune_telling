@@ -1,6 +1,6 @@
 {
   "library": "music-frequency-soundtrack 公領域真實音樂庫",
-  "generatedAt": "2026-12-23（台北時間）",
+  "generatedAt": "2026-12-23（台北時間）；同日擴充五行專屬 5 首，共 13 首",
   "rootNote": "file 欄位是相對於本 tracks-manifest.json 所在資料夾的路徑。",
   "coreAesthetic": {
     "highestGoal": "聽起來很舒服放鬆，是最高且最終的目標。",
@@ -17,8 +17,8 @@
     "channels": 2,
     "bitrate": "約 192 kbps",
     "highpass": "70 Hz",
-    "integratedLoudness": "≤ −18 LUFS",
-    "truePeak": "≤ −1.5 dBTP",
+    "integratedLoudness": "≤ −18 LUFS（2026-12-23 新增 5 首精準落在 −19.0 至 −20.0 LUFS）",
+    "truePeak": "≤ −1.5 dBTP（2026-12-23 新增 5 首 ≤ −2.0 dBTP）",
     "fades": "頭尾各 1.5 秒",
     "metadata": "全部清除"
   },
@@ -34,6 +34,7 @@
     "elementPreference": {
       "木": {
         "relaxation": [
+          "chopin-cello-sonata-largo",
           "debussy-clair-de-lune",
           "satie-gymnopedie-no1"
         ],
@@ -44,6 +45,7 @@
       },
       "火": {
         "relaxation": [
+          "albinoni-oboe-concerto-adagio",
           "bach-air-on-the-g-string",
           "debussy-clair-de-lune"
         ],
@@ -55,6 +57,7 @@
       },
       "土": {
         "relaxation": [
+          "pachelbel-canon-in-d",
           "bach-air-on-the-g-string",
           "bach-goldberg-aria"
         ],
@@ -65,22 +68,24 @@
       },
       "金": {
         "relaxation": [
+          "chopin-nocturne-op9-no2",
           "bach-goldberg-aria",
           "bach-air-on-the-g-string"
         ],
         "epic": [
-          "dvorak-new-world-mvt4",
-          "wagner-ride-of-the-valkyries"
+          "wagner-ride-of-the-valkyries",
+          "dvorak-new-world-mvt4"
         ]
       },
       "水": {
         "relaxation": [
+          "debussy-danse-sacree",
           "satie-gymnopedie-no1",
           "debussy-clair-de-lune"
         ],
         "epic": [
-          "dvorak-new-world-mvt4",
-          "holst-planets-mars"
+          "holst-planets-mars",
+          "dvorak-new-world-mvt4"
         ]
       }
     },
@@ -146,8 +151,42 @@
         "莊嚴"
       ]
     },
-    "scoring": "情境類別相符 +100（不符 −100）；五行相符 +10，五行偏好序 +6～+1；年齡層相符 +4，年齡層偏好序 +5～+1；同分時以 comfortScore（聽感舒適度）較高者優先。",
-    "seniorEpicRule": "長輩的震撼類不套年齡偏好加分，改為只在舒適度優先下挑選：候選曲 comfortScore 每高 1 分加 6 分，並排除強弱起伏大的曲目（貝多芬《命運》、華格納《女武神騎行》），以符合「溫潤舒緩、避免突兀強拍」。"
+    "scoring": "情境類別相符 +100（不符 −100）；五行相符 +10，五行偏好序 +6～+1，五行主推薦（偏好序第 1 首）額外 +30（長輩震撼類除外）；年齡層相符 +4，年齡層偏好序 +5～+1；同分時以 comfortScore（聽感舒適度）較高者優先。",
+    "seniorEpicRule": "長輩的震撼類不套年齡偏好加分，改為只在舒適度優先下挑選：候選曲 comfortScore 每高 1 分加 6 分，並排除強弱起伏大的曲目（貝多芬《命運》、華格納《女武神騎行》），以符合「溫潤舒緩、避免突兀強拍」。",
+    "elementSignature": {
+      "木": {
+        "氣質": "舒展生機・溫潤大提琴",
+        "relaxationPrimary": "chopin-cello-sonata-largo",
+        "relaxationSecondary": "debussy-clair-de-lune",
+        "epicPrimary": "beethoven-symphony-no5-mvt1"
+      },
+      "火": {
+        "氣質": "溫暖光明・雙簧管與弦樂",
+        "relaxationPrimary": "albinoni-oboe-concerto-adagio",
+        "relaxationSecondary": "bach-air-on-the-g-string",
+        "epicPrimary": "holst-planets-mars"
+      },
+      "土": {
+        "氣質": "沉穩厚實・弦樂卡農",
+        "relaxationPrimary": "pachelbel-canon-in-d",
+        "relaxationSecondary": "bach-air-on-the-g-string",
+        "epicPrimary": "dvorak-new-world-mvt4"
+      },
+      "金": {
+        "氣質": "清澈典雅・晶瑩鋼琴夜曲",
+        "relaxationPrimary": "chopin-nocturne-op9-no2",
+        "relaxationSecondary": "bach-goldberg-aria",
+        "epicPrimary": "wagner-ride-of-the-valkyries"
+      },
+      "水": {
+        "氣質": "流動靜心・空靈豎琴",
+        "relaxationPrimary": "debussy-danse-sacree",
+        "relaxationSecondary": "satie-gymnopedie-no1",
+        "epicPrimary": "holst-planets-mars"
+      }
+    },
+    "elementPrimaryRule": "2026-12-23 五行細分：指定五行時，該情境下五行偏好序第 1 首（主推薦）額外 +30；長輩的震撼類不套用此加分，仍以舒適度優先並排除起伏大的曲目。年齡層只在同一五行內影響次推薦排序，不會蓋過該五行的主推薦曲。",
+    "epicUniquenessNote": "震撼類目前共 4 首；長輩震撼類另排除起伏大的貝多芬《命運》與較明亮的華格納《女武神騎行》，只剩 2 首可選，因此震撼類無法讓五種五行各自對應完全不同的曲目（火與水震撼類主推薦同為霍爾斯特《火星》）。放鬆類五行專屬主推薦則五種五行各不相同。"
   },
   "tracks": [
     {
@@ -632,6 +671,321 @@
           "high6kPlusHz": -34.7
         },
         "sha256": "d0ba4e6cb37828a5f4485c887446f0614207ee29f112eeef80d1e780155dd4ce",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 9,
+      "id": "chopin-cello-sonata-largo",
+      "category": "relaxation",
+      "file": "relaxation/chopin-cello-sonata-largo.m4a",
+      "title": "蕭邦《G 小調大提琴奏鳴曲・第三樂章 廣板》（Cello Sonata in G minor, Op. 65, III. Largo）",
+      "composer": "弗雷德里克・蕭邦（Frédéric Chopin）",
+      "performer": "Musopen 提供之錄音（Commons 與 Musopen 頁面未載明演奏者姓名）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sonata_for_Piano_and_Cello_in_G_Minor,_Op._65_-_III._Largo.mp3",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Sonata_for_Piano_and_Cello_in_G_Minor%2C_Op._65_-_III._Largo.mp3",
+      "sourceCredit": "https://archive.org/details/musopen-chopin（Musopen）",
+      "compositionCopyright": "公領域（蕭邦 1849 年逝世）",
+      "recordingLicense": "CC0（Musopen 錄音，公眾領域貢獻）",
+      "excerpt": "原曲 4.0–64.0 秒（開頭大提琴主題段，已略過前導弱音）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS（本次新增曲目精準落在 −19.0 至 −20.0 LUFS）、真峰值上限 −2.0 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "大提琴以溫潤厚實的低中音緩緩吟唱，鋼琴在下方輕輕托底，旋律像樹木向上舒展生長，柔和、有生機而不張揚。",
+      "layerType": "雙層疊合",
+      "layerNote": "底層鋼琴與大提琴低音厚實托住重量，上層大提琴旋律溫柔流動，一層一音、層次分明。",
+      "comfortScore": 9,
+      "elements": [
+        "木"
+      ],
+      "ageGroups": [
+        "young",
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "木行專屬",
+        "大提琴"
+      ],
+      "scenes": [
+        "木行個人化配樂",
+        "命盤講解",
+        "靜心閱讀"
+      ],
+      "primaryElement": "木",
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1460109,
+        "sizeKB": 1425.9,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 195,
+        "integratedLufs": -19.7,
+        "truePeakDbtp": -3.1,
+        "loudnessRangeLu": 9.8,
+        "spectrumDb": {
+          "below70Hz": -38.5,
+          "lowMid70to250Hz": -6.8,
+          "mid250to1000Hz": -1.4,
+          "presenceHarsh2k5to6kHz": -26.1,
+          "high6kPlusHz": -42.5
+        },
+        "sha256": "7de32c6504409445cbc081565f034a953bdb78baaaedf1cdd001b6c2d62b1e01",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 10,
+      "id": "albinoni-oboe-concerto-adagio",
+      "category": "relaxation",
+      "file": "relaxation/albinoni-oboe-concerto-adagio.m4a",
+      "title": "阿爾比諾尼《D 小調雙簧管協奏曲・第二樂章 柔板》（Oboe Concerto in D minor, Op. 9 No. 2, II. Adagio）",
+      "composer": "托馬索・阿爾比諾尼（Tomaso Albinoni）",
+      "performer": "Paul Arden-Taylor（雙簧管）與弦樂團（Musopen 提供）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Albinoni,_Concerto_for_Oboe_and_Strings_No._2_in_D_minor,_Op._9,_II._Adagio.ogg",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/d/da/Albinoni%2C_Concerto_for_Oboe_and_Strings_No._2_in_D_minor%2C_Op._9%2C_II._Adagio.ogg",
+      "sourceCredit": "http://www.musopen.org/music/piece/825（Musopen）",
+      "compositionCopyright": "公領域（阿爾比諾尼 1751 年逝世）",
+      "recordingLicense": "CC0（Musopen 錄音，公眾領域貢獻）",
+      "excerpt": "原曲 3.0–63.0 秒（開頭弦樂鋪陳與雙簧管主題段）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS（本次新增曲目精準落在 −19.0 至 −20.0 LUFS）、真峰值上限 −2.0 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "弦樂團鋪出溫暖厚實的底色，雙簧管在上方唱出溫暖如陽光的悠長旋律，明亮但不尖銳，聽起來溫暖、安定。",
+      "layerType": "雙層疊合",
+      "layerNote": "底層弦樂厚實托底，上層雙簧管溫暖旋律流動，已柔化高頻避免雙簧管鼻音偏亮。",
+      "comfortScore": 9,
+      "elements": [
+        "火"
+      ],
+      "ageGroups": [
+        "young",
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "火行專屬",
+        "雙簧管與弦樂"
+      ],
+      "scenes": [
+        "火行個人化配樂",
+        "命盤講解",
+        "溫暖陪伴"
+      ],
+      "primaryElement": "火",
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1455320,
+        "sizeKB": 1421.2,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 194,
+        "integratedLufs": -19.4,
+        "truePeakDbtp": -4.8,
+        "loudnessRangeLu": 8.9,
+        "spectrumDb": {
+          "below70Hz": -27.6,
+          "lowMid70to250Hz": -10.8,
+          "mid250to1000Hz": -3.0,
+          "presenceHarsh2k5to6kHz": -20.4,
+          "high6kPlusHz": -41.6
+        },
+        "sha256": "9fa587e7f4c4954f597e706714fdb404a30105d4d7b4063fdd59c74da6bb7801",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 11,
+      "id": "pachelbel-canon-in-d",
+      "category": "relaxation",
+      "file": "relaxation/pachelbel-canon-in-d.m4a",
+      "title": "帕海貝爾《D 大調卡農》（Canon in D major, P. 37）",
+      "composer": "約翰・帕海貝爾（Johann Pachelbel）",
+      "performer": "美國空軍樂隊・漫步弦樂團（United States Air Force Band, Strolling Strings；Frank Hudson 改編）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Canon_(2004)_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/1/12/Canon_%282004%29_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+      "sourceCredit": "https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/（2004 年專輯《The Strolling Strings 50th Anniversary》第 22 軌）",
+      "compositionCopyright": "公領域（帕海貝爾 1706 年逝世）",
+      "recordingLicense": "Public Domain（美國聯邦政府作品，PD US Air Force）",
+      "excerpt": "原曲 1.0–61.0 秒（開頭固定低音與三聲部輪唱逐層疊入段）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS（本次新增曲目精準落在 −19.0 至 −20.0 LUFS）、真峰值上限 −2.0 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "弦樂團以沉穩的固定低音托底，三個聲部像蓋樓一樣一層一層輪流疊上，溫厚安定、起伏很小，久聽不膩。",
+      "layerType": "雙層疊合",
+      "layerNote": "底層固定低音厚實沉穩，上層輪唱旋律溫柔流動，最能示範「一層一音」。",
+      "comfortScore": 10,
+      "elements": [
+        "土"
+      ],
+      "ageGroups": [
+        "young",
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "土行專屬",
+        "弦樂"
+      ],
+      "scenes": [
+        "土行個人化配樂",
+        "命盤講解",
+        "安定陪伴"
+      ],
+      "primaryElement": "土",
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1459883,
+        "sizeKB": 1425.7,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 195,
+        "integratedLufs": -19.6,
+        "truePeakDbtp": -6.5,
+        "loudnessRangeLu": 6.0,
+        "spectrumDb": {
+          "below70Hz": -23.6,
+          "lowMid70to250Hz": -3.8,
+          "mid250to1000Hz": -3.2,
+          "presenceHarsh2k5to6kHz": -19.9,
+          "high6kPlusHz": -35.7
+        },
+        "sha256": "788971a36480f86088b12f934adcbe5eafa2c343bbb2d5fe3f9c9747cf8aab47",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 12,
+      "id": "chopin-nocturne-op9-no2",
+      "category": "relaxation",
+      "file": "relaxation/chopin-nocturne-op9-no2.m4a",
+      "title": "蕭邦《降 E 大調夜曲》（Nocturne in E-flat major, Op. 9 No. 2）",
+      "composer": "弗雷德里克・蕭邦（Frédéric Chopin）",
+      "performer": "Frank Lévy（鋼琴，Musopen「Set Chopin Free」計畫）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/8/89/Chopin_-_Nocturne_No._2_in_E-flat_major%2C_Op._9_No._2_%28Frank_Levy%29.flac",
+      "sourceCredit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714（Musopen）",
+      "compositionCopyright": "公領域（蕭邦 1849 年逝世）",
+      "recordingLicense": "Public Domain（Musopen 公領域錄音，PD-author）",
+      "excerpt": "原曲 0.3–60.3 秒（開頭夜曲主題段）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS（本次新增曲目精準落在 −19.0 至 −20.0 LUFS）、真峰值上限 −2.0 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "鋼琴獨奏，音色晶瑩清澈、觸鍵圓潤，左手平穩擺動托住右手如歌的旋律，典雅細緻，像夜裡的清光。",
+      "layerType": "單層溫柔",
+      "layerNote": "以清澈典雅的鋼琴旋律層為主，左手伴奏補上柔和厚度；高頻能量極低、不刺耳。",
+      "comfortScore": 9,
+      "elements": [
+        "金"
+      ],
+      "ageGroups": [
+        "young",
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "金行專屬",
+        "鋼琴夜曲"
+      ],
+      "scenes": [
+        "金行個人化配樂",
+        "命盤講解",
+        "靜心閱讀"
+      ],
+      "primaryElement": "金",
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1458478,
+        "sizeKB": 1424.3,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 194,
+        "integratedLufs": -19.6,
+        "truePeakDbtp": -3.1,
+        "loudnessRangeLu": 8.0,
+        "spectrumDb": {
+          "below70Hz": -37.8,
+          "lowMid70to250Hz": -7.3,
+          "mid250to1000Hz": -1.0,
+          "presenceHarsh2k5to6kHz": -35.6,
+          "high6kPlusHz": -63.3
+        },
+        "sha256": "481d053a04cf9f919f979db4a5bfb1a58d83fd6f625321478de1d906db339c56",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 13,
+      "id": "debussy-danse-sacree",
+      "category": "relaxation",
+      "file": "relaxation/debussy-danse-sacree.m4a",
+      "title": "德布西《神聖之舞》（Danse sacrée，選自《豎琴與弦樂團雙舞曲》L. 103）",
+      "composer": "克洛德・德布西（Claude Debussy）",
+      "performer": "美國海軍陸戰隊室內樂團（United States Marine Chamber Orchestra），指揮 Major Jason K. Fettig，豎琴獨奏 MSgt Karen Grimsey",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Danse_Sacr%C3%A9e.ogg",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Danse_Sacr%C3%A9e.ogg",
+      "sourceCredit": "http://marineband.usmc.mil/downloads/audio/201011_web_exclusives/danses_sacre_et_profane_1.mp3（2010 年現場錄音）",
+      "compositionCopyright": "公領域（德布西 1918 年逝世）",
+      "recordingLicense": "Public Domain（美國聯邦政府作品，PD US Marines）",
+      "excerpt": "原曲 56.0–116.0 秒（豎琴主題完整展開的中段，避開開頭與 120 秒附近的弱奏空檔）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS（本次新增曲目精準落在 −19.0 至 −20.0 LUFS）、真峰值上限 −2.0 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "豎琴如水波般流動的分解和弦，弦樂團在下方以柔和低音輕輕托住，空靈沉靜、像溪水緩緩流過，適合靜心。",
+      "layerType": "雙層疊合",
+      "layerNote": "底層弦樂低音厚實托底，上層豎琴如水流般溫柔流動，空靈而不單薄。",
+      "comfortScore": 9,
+      "elements": [
+        "水"
+      ],
+      "ageGroups": [
+        "young",
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "水行專屬",
+        "豎琴"
+      ],
+      "scenes": [
+        "水行個人化配樂",
+        "命盤講解",
+        "靜心冥想"
+      ],
+      "primaryElement": "水",
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1457001,
+        "sizeKB": 1422.9,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 194,
+        "integratedLufs": -19.5,
+        "truePeakDbtp": -3.2,
+        "loudnessRangeLu": 8.4,
+        "spectrumDb": {
+          "below70Hz": -25.3,
+          "lowMid70to250Hz": -2.8,
+          "mid250to1000Hz": -3.3,
+          "presenceHarsh2k5to6kHz": -29.6,
+          "high6kPlusHz": -44.0
+        },
+        "sha256": "92e0d40a812943eb57923109041d93c9863af45aa0c74e3a0e2a5ae8d20d08a3",
         "decodeOk": true,
         "metadataClean": true
       }
