@@ -1,0 +1,30 @@
+/* /numerology 開頁 CLS：DaishiCard 在 /api/iching-daishi 回來前不渲染說明列與銅錢台，
+   載入畫面消失時表單會突然變高、整塊下移。此檔只在版位上預留同等高度，不改卡片邏輯。
+   實測（production、390×844／1280×800）：
+   - 說明列插入後表單下移 50px／44px
+   - 銅錢台插入後主按鈕下移 544px／432px */
+
+.page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* 說明列尚未插入時，先留出它出現後的垂直空間，避免整張表單下移。 */
+.page :global(main section:has(> form):not(:has(> details)) > form) {
+  margin-top: 60px;
+}
+
+/* 銅錢台尚未插入時，用主按鈕上方留白佔住銅錢台高度，按鈕位置與載入完成後一致。 */
+.page :global(main form:not(:has(> div)) > button:last-of-type) {
+  margin-top: 570px;
+}
+
+@media (min-width: 640px) {
+  .page :global(main section:has(> form):not(:has(> details)) > form) {
+    margin-top: 52px;
+  }
+
+  .page :global(main form:not(:has(> div)) > button:last-of-type) {
+    margin-top: 452px;
+  }
+}

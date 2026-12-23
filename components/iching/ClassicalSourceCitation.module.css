@@ -4,6 +4,7 @@
   background: linear-gradient(145deg, rgba(16, 20, 34, 0.96), rgba(28, 24, 16, 0.94));
   color: #f8efd8;
   overflow: hidden;
+  min-height: 49px;
 }
 
 .summary {
@@ -134,6 +135,10 @@
 }
 
 @media (max-width: 390px) {
+  .card {
+    min-height: 104px;
+  }
+
   .summary {
     flex-wrap: wrap;
   }
