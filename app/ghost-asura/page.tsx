@@ -9,6 +9,7 @@ import type { Metadata } from 'next';
 import { DUAL_COOKIE, gateConfigured, validSession } from '@/lib/dual-chart-auth';
 import GhostAsuraPageClient from './GhostAsuraPageClient';
 import PageBgm from '@/components/audio/PageBgm';
+import ClassicalMusicPlayer from '@/components/audio/ClassicalMusicPlayer';
 import ClassicalTextCitation from '@/components/ClassicalTextCitation';
 import { GHOST_ASURA_CITATIONS } from '@/components/classical-citations';
 
@@ -22,12 +23,18 @@ export const metadata: Metadata = {
 export default async function GhostAsuraPage() {
   return (
     <>
-      {/* 阿修羅戰鼓 v2（3 分鐘無縫循環）：進頁播放，被擋時第一次點擊開始；不顯示任何音訊介面 */}
-      {/* 業主 2026-12-07：配音先停用；改回 true 即恢復 */}
-      {false && <PageBgm track="asura" owner="asura-page" />}
+      {/* 公領域古典配樂（霍爾斯特《行星組曲・火星》，56 秒無縫循環）：進頁播放，被擋時第一次點擊開始 */}
+      <PageBgm track="asura" owner="asura-page" />
       <GhostAsuraPageClient
         unlocked={true}
         configured={true}
+      />
+      {/* 本頁公領域古典配樂與個人化選曲：預設收合，不影響版面穩定度 */}
+      <ClassicalMusicPlayer
+        defaultTrackId="holst-planets-mars"
+        defaultCategory="epic"
+        cardLabel="鬼魅阿修羅"
+        compact
       />
       {/* 權威古籍來源：放在頁尾一般文件流，預設收合，不擋解盤畫面 */}
       <ClassicalTextCitation

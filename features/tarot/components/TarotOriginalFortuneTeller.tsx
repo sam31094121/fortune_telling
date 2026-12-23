@@ -46,7 +46,7 @@ const AUDIO = {
   chime2: `${SOURCE_BASE}/assets/media/audio/chime2.mp3`,
   chime3: `${SOURCE_BASE}/assets/media/audio/chime3.mp3`,
   swoosh: `${SOURCE_BASE}/assets/media/audio/swoosh.mp3`,
-  piano: `${SOURCE_BASE}/assets/media/audio/piano.mp3`,
+  piano: '/audio/classical/relaxation/satie-gymnopedie-no1.m4a',
 } as const;
 
 const POSITIONS: Array<{ id: DrawnPosition; label: string }> = [

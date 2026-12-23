@@ -1,0 +1,640 @@
+{
+  "library": "music-frequency-soundtrack 公領域真實音樂庫",
+  "generatedAt": "2026-12-23（台北時間）",
+  "rootNote": "file 欄位是相對於本 tracks-manifest.json 所在資料夾的路徑。",
+  "coreAesthetic": {
+    "highestGoal": "聽起來很舒服放鬆，是最高且最終的目標。",
+    "twoTones": {
+      "溫柔": "柔潤舒緩、高頻圓滑不刺耳",
+      "厚實": "低中頻沉穩有重量感、不單薄也不轟耳"
+    },
+    "layerConcept": "一層一音：每一個聲部像蓋樓一樣一層疊一層、互不糊成一團；柔的層次與厚的層次可單獨使用（單層溫柔／厚實基底），也可雙層疊合（底層厚實托住重量＋上層溫柔旋律流動）。",
+    "rejectRule": "任何選曲或後製後聽起來緊繃、刺耳或不放鬆的，一律不合格，須重選或重調。"
+  },
+  "audioStandard": {
+    "format": "M4A（AAC）",
+    "sampleRate": 48000,
+    "channels": 2,
+    "bitrate": "約 192 kbps",
+    "highpass": "70 Hz",
+    "integratedLoudness": "≤ −18 LUFS",
+    "truePeak": "≤ −1.5 dBTP",
+    "fades": "頭尾各 1.5 秒",
+    "metadata": "全部清除"
+  },
+  "personalization": {
+    "disclaimer": "五行配五音（木角／火徵／土宮／金商／水羽）源自《黃帝內經・素問・金匱真言論》與《禮記・樂記》的傳統概念；把現代交響曲與鋼琴曲對應到五行，是本站自訂的個人化配樂規則，不是古籍原本的配法。",
+    "elementTone": {
+      "木": "角",
+      "火": "徵",
+      "土": "宮",
+      "金": "商",
+      "水": "羽"
+    },
+    "elementPreference": {
+      "木": {
+        "relaxation": [
+          "debussy-clair-de-lune",
+          "satie-gymnopedie-no1"
+        ],
+        "epic": [
+          "beethoven-symphony-no5-mvt1",
+          "dvorak-new-world-mvt4"
+        ]
+      },
+      "火": {
+        "relaxation": [
+          "bach-air-on-the-g-string",
+          "debussy-clair-de-lune"
+        ],
+        "epic": [
+          "holst-planets-mars",
+          "wagner-ride-of-the-valkyries",
+          "beethoven-symphony-no5-mvt1"
+        ]
+      },
+      "土": {
+        "relaxation": [
+          "bach-air-on-the-g-string",
+          "bach-goldberg-aria"
+        ],
+        "epic": [
+          "dvorak-new-world-mvt4",
+          "holst-planets-mars"
+        ]
+      },
+      "金": {
+        "relaxation": [
+          "bach-goldberg-aria",
+          "bach-air-on-the-g-string"
+        ],
+        "epic": [
+          "dvorak-new-world-mvt4",
+          "wagner-ride-of-the-valkyries"
+        ]
+      },
+      "水": {
+        "relaxation": [
+          "satie-gymnopedie-no1",
+          "debussy-clair-de-lune"
+        ],
+        "epic": [
+          "dvorak-new-world-mvt4",
+          "holst-planets-mars"
+        ]
+      }
+    },
+    "elementMood": {
+      "木": "柔和流動、生長感",
+      "火": "昂揚大氣",
+      "土": "穩重厚實",
+      "金": "清朗堅定",
+      "水": "柔和流動、沉靜"
+    },
+    "agePreference": {
+      "young": {
+        "relaxation": [
+          "debussy-clair-de-lune",
+          "bach-goldberg-aria",
+          "satie-gymnopedie-no1"
+        ],
+        "epic": [
+          "wagner-ride-of-the-valkyries",
+          "beethoven-symphony-no5-mvt1",
+          "holst-planets-mars"
+        ]
+      },
+      "middle": {
+        "relaxation": [
+          "bach-air-on-the-g-string",
+          "debussy-clair-de-lune",
+          "satie-gymnopedie-no1"
+        ],
+        "epic": [
+          "dvorak-new-world-mvt4",
+          "beethoven-symphony-no5-mvt1",
+          "holst-planets-mars"
+        ]
+      },
+      "senior": {
+        "relaxation": [
+          "satie-gymnopedie-no1",
+          "bach-air-on-the-g-string",
+          "debussy-clair-de-lune"
+        ],
+        "epic": []
+      }
+    },
+    "ageNote": {
+      "young": "節奏感較明快、莊嚴有推進力",
+      "middle": "沉穩大氣、弦樂與鋼琴平衡",
+      "senior": "溫潤舒緩、高頻特別柔化、避免突兀強拍；震撼類也優先選起伏平穩、舒適度較高的曲目"
+    },
+    "styleCategory": {
+      "放鬆類": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "冥想",
+        "柔和轉場"
+      ],
+      "震撼類": [
+        "氣勢開場",
+        "神獸展示",
+        "英雄出場",
+        "史詩戰鬥",
+        "莊嚴"
+      ]
+    },
+    "scoring": "情境類別相符 +100（不符 −100）；五行相符 +10，五行偏好序 +6～+1；年齡層相符 +4，年齡層偏好序 +5～+1；同分時以 comfortScore（聽感舒適度）較高者優先。",
+    "seniorEpicRule": "長輩的震撼類不套年齡偏好加分，改為只在舒適度優先下挑選：候選曲 comfortScore 每高 1 分加 6 分，並排除強弱起伏大的曲目（貝多芬《命運》、華格納《女武神騎行》），以符合「溫潤舒緩、避免突兀強拍」。"
+  },
+  "tracks": [
+    {
+      "order": 1,
+      "id": "debussy-clair-de-lune",
+      "category": "relaxation",
+      "file": "relaxation/debussy-clair-de-lune.m4a",
+      "title": "德布西《月光》（Clair de lune，貝加馬斯克組曲第三曲）",
+      "composer": "克洛德・德布西（Claude Debussy）",
+      "performer": "美國空軍飛行樂隊・萊特銅管五重奏（United States Air Force Band of Flight, Wright Brass）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Clair_de_Lune_-_Wright_Brass_-_United_States_Air_Force_Band_of_Flight.mp3",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/6/63/Clair_de_Lune_-_Wright_Brass_-_United_States_Air_Force_Band_of_Flight.mp3",
+      "sourceCredit": "https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/（1993 年專輯《Blue Skies》第 14 軌）",
+      "compositionCopyright": "公領域（德布西 1918 年逝世）",
+      "recordingLicense": "Public Domain（美國聯邦政府作品，PD US Air Force）",
+      "excerpt": "原曲 0.5–60.5 秒（開頭主題段，已略過前導空白）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS、真峰值上限 −2.5 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "銅管五重奏吹出的《月光》，音色圓潤溫暖、像柔和的晚風，旋律緩緩流動，沒有尖銳高音，適合靜靜聆聽。",
+      "layerType": "單層溫柔",
+      "layerNote": "以溫柔旋律層為主，銅管中低音補上一點厚度，單獨使用即完整。",
+      "comfortScore": 9,
+      "elements": [
+        "水",
+        "木"
+      ],
+      "ageGroups": [
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "月光氛圍"
+      ],
+      "scenes": [
+        "命盤講解",
+        "靜心閱讀",
+        "柔和轉場"
+      ],
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1459125,
+        "sizeKB": 1424.9,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 193,
+        "integratedLufs": -19.4,
+        "truePeakDbtp": -4.0,
+        "loudnessRangeLu": 8.3,
+        "spectrumDb": {
+          "below70Hz": -37.1,
+          "lowMid70to250Hz": -9.7,
+          "mid250to1000Hz": -1.6,
+          "presenceHarsh2k5to6kHz": -28.3,
+          "high6kPlusHz": -55.5
+        },
+        "sha256": "be5281fbaa0ae11354cb88450c8b3fe03b4da7fa11369b267796eb8ebfa5645d",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 2,
+      "id": "satie-gymnopedie-no1",
+      "category": "relaxation",
+      "file": "relaxation/satie-gymnopedie-no1.m4a",
+      "title": "薩提《吉諾佩第第 1 號》（Gymnopédie No. 1）",
+      "composer": "艾瑞克・薩提（Erik Satie）",
+      "performer": "Robin Alciatore（鋼琴，Musopen 提供）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+      "sourceCredit": "http://www.musopen.com",
+      "compositionCopyright": "公領域（薩提 1925 年逝世）",
+      "recordingLicense": "Public Domain（Musopen 公領域錄音，演奏者釋出；Musopen 僅禮貌性請求商業使用時註明出處）",
+      "excerpt": "原曲 1.6–61.6 秒（開頭主題段，已略過前導空白）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS、真峰值上限 −2.5 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "慢板鋼琴，左手輕輕的和弦像搖籃一樣擺動，右手旋律單純柔軟，速度舒緩、起伏很小，久聽不累。",
+      "layerType": "單層溫柔",
+      "layerNote": "純鋼琴單層溫柔，最適合長輩與純放鬆情境。",
+      "comfortScore": 10,
+      "elements": [
+        "水",
+        "木"
+      ],
+      "ageGroups": [
+        "young",
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "冥想"
+      ],
+      "scenes": [
+        "命盤講解",
+        "靜心",
+        "睡前放鬆氛圍"
+      ],
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1455078,
+        "sizeKB": 1421.0,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 192,
+        "integratedLufs": -19.6,
+        "truePeakDbtp": -2.5,
+        "loudnessRangeLu": 8.1,
+        "spectrumDb": {
+          "below70Hz": -36.6,
+          "lowMid70to250Hz": -10.4,
+          "mid250to1000Hz": -0.5,
+          "presenceHarsh2k5to6kHz": -36.9,
+          "high6kPlusHz": -61.5
+        },
+        "sha256": "3b67dab0700d833feba3666f7af0abdc2086e814091c6e1015dd7089b6dea8cf",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 3,
+      "id": "bach-air-on-the-g-string",
+      "category": "relaxation",
+      "file": "relaxation/bach-air-on-the-g-string.m4a",
+      "title": "巴赫《G 弦之歌》（第三號管弦樂組曲 BWV 1068 第二樂章 Air）",
+      "composer": "約翰・瑟巴斯提安・巴赫（Johann Sebastian Bach）",
+      "performer": "美國空軍樂隊・空軍弦樂團（United States Air Force Band, Air Force Strings）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+      "sourceCredit": "https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/（2000 年專輯《Collage》第 13 軌）",
+      "compositionCopyright": "公領域（巴赫 1750 年逝世）",
+      "recordingLicense": "Public Domain（美國聯邦政府作品，PD US Air Force）",
+      "excerpt": "原曲 3.8–63.8 秒（開頭主題段，已略過前導空白）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS、真峰值上限 −2.5 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "弦樂團齊奏，低音弦樂鋪出厚實溫暖的底，高音弦樂在上面唱出寬廣悠長的旋律，穩重又柔和，有安定感。",
+      "layerType": "雙層疊合",
+      "layerNote": "底層：低音弦樂厚實托住重量；上層：高音弦樂溫柔旋律流動。",
+      "comfortScore": 9,
+      "elements": [
+        "土",
+        "金"
+      ],
+      "ageGroups": [
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "弦樂"
+      ],
+      "scenes": [
+        "命盤講解",
+        "深度閱讀",
+        "安定氛圍"
+      ],
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1461836,
+        "sizeKB": 1427.6,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 193,
+        "integratedLufs": -19.8,
+        "truePeakDbtp": -5.7,
+        "loudnessRangeLu": 9.9,
+        "spectrumDb": {
+          "below70Hz": -29.5,
+          "lowMid70to250Hz": -6.9,
+          "mid250to1000Hz": -1.7,
+          "presenceHarsh2k5to6kHz": -17.4,
+          "high6kPlusHz": -36.6
+        },
+        "sha256": "190687871be3ce58fe1eec2b9ae1d4a6e8d17a08e3dc5418055ac3155395e76e",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 4,
+      "id": "bach-goldberg-aria",
+      "category": "relaxation",
+      "file": "relaxation/bach-goldberg-aria.m4a",
+      "title": "巴赫《郭德堡變奏曲・詠嘆調》（Goldberg Variations, BWV 988, Aria）",
+      "composer": "約翰・瑟巴斯提安・巴赫（Johann Sebastian Bach）",
+      "performer": "Shelley Katz（鋼琴，Musopen 委託錄製）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bach,_Goldberg_Variations,_Aria_(Musopen_version).ogg",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/a/af/Bach%2C_Goldberg_Variations%2C_Aria_%28Musopen_version%29.ogg",
+      "sourceCredit": "http://musopen.org/music/piece/937",
+      "compositionCopyright": "公領域（巴赫 1750 年逝世）",
+      "recordingLicense": "CC0（Musopen 委託錄音，公眾領域貢獻）",
+      "excerpt": "原曲 0–60 秒（詠嘆調主題段）",
+      "processing": "放鬆類柔化：4.5 kHz 附近 −1.5 dB、9 kHz 以上高頻架式 −2.5 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS、真峰值上限 −2.5 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "鋼琴獨奏，音色清澈乾淨、觸鍵柔和，旋律典雅平穩，帶著安定沉靜的氣質，不會有突兀的強音。",
+      "layerType": "單層溫柔",
+      "layerNote": "純鋼琴，清朗溫柔；低頻較少，需要厚度時可改選巴赫《G 弦之歌》。",
+      "comfortScore": 9,
+      "elements": [
+        "金",
+        "土"
+      ],
+      "ageGroups": [
+        "young",
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "命盤靜心閱讀",
+        "靜心",
+        "放鬆",
+        "鋼琴"
+      ],
+      "scenes": [
+        "命盤講解",
+        "沉靜閱讀"
+      ],
+      "measured": {
+        "durationSec": 60.0,
+        "sizeBytes": 1457069,
+        "sizeKB": 1422.9,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 193,
+        "integratedLufs": -19.5,
+        "truePeakDbtp": -3.6,
+        "loudnessRangeLu": 10.3,
+        "spectrumDb": {
+          "below70Hz": -43.8,
+          "lowMid70to250Hz": -10.2,
+          "mid250to1000Hz": -0.5,
+          "presenceHarsh2k5to6kHz": -38.7,
+          "high6kPlusHz": -60.0
+        },
+        "sha256": "59889fb98358f3893abd15c74d065873b461f37ab616f65931b32a45d4559193",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 5,
+      "id": "beethoven-symphony-no5-mvt1",
+      "category": "epic",
+      "file": "epic/beethoven-symphony-no5-mvt1.m4a",
+      "title": "貝多芬《第五號交響曲「命運」第一樂章》（Symphony No. 5, Op. 67, I. Allegro con brio）",
+      "composer": "路德維希・范・貝多芬（Ludwig van Beethoven）",
+      "performer": "Skidmore College Orchestra（Musopen 提供）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor%2C_op._67_-_i._allegro_con_brio.ogg",
+      "sourceCredit": "http://www.musopen.com/view.php?type=composer&id=23",
+      "compositionCopyright": "公領域（貝多芬 1827 年逝世）",
+      "recordingLicense": "Public Domain（Musopen 公領域錄音，PD-author）",
+      "excerpt": "原曲 0.3–52.3 秒（開頭「短短短長」命運動機呈示段）",
+      "processing": "震撼類柔化：4.2 kHz 附近 −2.5 dB（柔化 3.5–6 kHz 尖刺段）、9 kHz 以上高頻架式 −3 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS、真峰值上限 −2.5 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "著名的命運動機，弦樂與樂團有力地推進，強弱對比明顯、節奏有前進感；已柔化高頻，氣勢足但不刮耳。",
+      "layerType": "雙層疊合",
+      "layerNote": "底層：低音弦樂與定音鼓的厚實基底；上層：命運動機的推進旋律。強弱起伏較大。",
+      "comfortScore": 7,
+      "elements": [
+        "火",
+        "木"
+      ],
+      "ageGroups": [
+        "young",
+        "middle"
+      ],
+      "styles": [
+        "氣勢開場",
+        "神獸展示",
+        "命運",
+        "振奮"
+      ],
+      "scenes": [
+        "氣勢開場",
+        "命運轉折",
+        "振奮段落"
+      ],
+      "measured": {
+        "durationSec": 52.0,
+        "sizeBytes": 1261403,
+        "sizeKB": 1231.8,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 192,
+        "integratedLufs": -19.4,
+        "truePeakDbtp": -2.5,
+        "loudnessRangeLu": 16.8,
+        "spectrumDb": {
+          "below70Hz": -29.1,
+          "lowMid70to250Hz": -9.9,
+          "mid250to1000Hz": -1.0,
+          "presenceHarsh2k5to6kHz": -20.0,
+          "high6kPlusHz": -40.4
+        },
+        "sha256": "239d662a824416d897fda533e7d338ffb8cbf11b6a84b85a0d39107c0da21ca2",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 6,
+      "id": "holst-planets-mars",
+      "category": "epic",
+      "file": "epic/holst-planets-mars.m4a",
+      "title": "霍爾斯特《行星組曲・火星，戰爭使者》（The Planets, Op. 32, I. Mars）",
+      "composer": "古斯塔夫・霍爾斯特（Gustav Holst）",
+      "performer": "美國空軍樂隊（United States Air Force Band，管樂改編版，1998 年《Frontiers》）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Holst-_mars.ogg",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/8/85/Holst-_mars.ogg",
+      "sourceCredit": "http://www.heritageofamericaband.af.mil/recordings/frontiers.asp",
+      "compositionCopyright": "公領域（霍爾斯特 1934 年逝世）",
+      "recordingLicense": "Public Domain（美國聯邦政府作品，PD US Air Force）",
+      "excerpt": "原曲 0–56 秒（開頭五拍頑固節奏，由弱漸強的鋪陳段；避開 80 秒後銅管最強奏）",
+      "processing": "震撼類柔化：4.2 kHz 附近 −2.5 dB（柔化 3.5–6 kHz 尖刺段）、9 kHz 以上高頻架式 −3 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS、真峰值上限 −2.5 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "低音與節奏由輕而重、一層層穩穩推進，莊嚴而有重量感，像電影開場；開頭不是突然爆出，漸強自然，厚實但不轟耳。",
+      "layerType": "厚實基底",
+      "layerNote": "以低中頻厚實基底與穩定節奏為主，張力逐步累積。",
+      "comfortScore": 8,
+      "elements": [
+        "火",
+        "土"
+      ],
+      "ageGroups": [
+        "young",
+        "middle"
+      ],
+      "styles": [
+        "神獸展示",
+        "氣勢開場",
+        "史詩",
+        "戰鬥"
+      ],
+      "scenes": [
+        "神獸展示",
+        "戰鬥前奏",
+        "史詩開場"
+      ],
+      "measured": {
+        "durationSec": 56.0,
+        "sizeBytes": 1366137,
+        "sizeKB": 1334.1,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 193,
+        "integratedLufs": -19.6,
+        "truePeakDbtp": -3.6,
+        "loudnessRangeLu": 10.4,
+        "spectrumDb": {
+          "below70Hz": -23.6,
+          "lowMid70to250Hz": -2.9,
+          "mid250to1000Hz": -3.8,
+          "presenceHarsh2k5to6kHz": -22.1,
+          "high6kPlusHz": -37.1
+        },
+        "sha256": "45f07fd0f18aa79f1592acb94c271d78c0b7943253d17763fe2503c8b9f05115",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 7,
+      "id": "wagner-ride-of-the-valkyries",
+      "category": "epic",
+      "file": "epic/wagner-ride-of-the-valkyries.m4a",
+      "title": "華格納《女武神的騎行》（Ride of the Valkyries，《女武神》第三幕前奏曲）",
+      "composer": "理查・華格納（Richard Wagner）",
+      "performer": "烏爾姆愛樂（Ulm Philharmonic），指揮 Piu John Piu / James Allen Gähres（Commons 頁面兩處記載不同）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_The_Valkyrie_-_Ride_of_the_Valkyries.ogg",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Richard_Wagner_-_The_Valkyrie_-_Ride_of_the_Valkyries.ogg",
+      "sourceCredit": "Wikimedia Commons（上傳者 Sphinxdutroène）",
+      "compositionCopyright": "公領域（華格納 1883 年逝世）",
+      "recordingLicense": "EFF Open Audio License v1（OAL-1，自由開放授權，允許重製、修改與散布）",
+      "excerpt": "原曲 0–56 秒（開頭奔馳主題段）",
+      "processing": "震撼類柔化：4.2 kHz 附近 −2.5 dB（柔化 3.5–6 kHz 尖刺段）、9 kHz 以上高頻架式 −3 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS、真峰值上限 −2.5 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）；本曲原錄音高頻較多，柔化後 6 kHz 以上仍比其他曲目略高",
+      "listeningFeel": "弦樂快速流動如騎行，銅管在上方奏出雄壯的號角主題，有英雄出場的氣勢；已柔化高頻，但仍是本庫中最明亮的一首。",
+      "layerType": "雙層疊合",
+      "layerNote": "底層：弦樂奔馳音型；上層：銅管號角主題。",
+      "comfortScore": 6,
+      "elements": [
+        "火",
+        "金"
+      ],
+      "ageGroups": [
+        "young"
+      ],
+      "styles": [
+        "神獸展示",
+        "英雄出場",
+        "氣勢開場"
+      ],
+      "scenes": [
+        "英雄出場",
+        "神獸登場"
+      ],
+      "measured": {
+        "durationSec": 56.0,
+        "sizeBytes": 1364885,
+        "sizeKB": 1332.9,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 193,
+        "integratedLufs": -19.7,
+        "truePeakDbtp": -6.7,
+        "loudnessRangeLu": 5.3,
+        "spectrumDb": {
+          "below70Hz": -51.9,
+          "lowMid70to250Hz": -11.8,
+          "mid250to1000Hz": -3.0,
+          "presenceHarsh2k5to6kHz": -13.8,
+          "high6kPlusHz": -24.5
+        },
+        "sha256": "252e0fd94ad1284e814a7106217d223a48eb3706fc0e4493d87bda6d93fcf84c",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    },
+    {
+      "order": 8,
+      "id": "dvorak-new-world-mvt4",
+      "category": "epic",
+      "file": "epic/dvorak-new-world-mvt4.m4a",
+      "title": "德弗札克《第九號交響曲「新世界」第四樂章》（Symphony No. 9, Op. 95, IV. Allegro con fuoco）",
+      "composer": "安東寧・德弗札克（Antonín Dvořák）",
+      "performer": "Musopen 提供之交響樂團錄音（Commons 未載明樂團名稱）",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_iv._allegro_con_fuoco.ogg",
+      "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/1/17/Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27%2C_op._95_-_iv._allegro_con_fuoco.ogg",
+      "sourceCredit": "http://www.musopen.com",
+      "compositionCopyright": "公領域（德弗札克 1904 年逝世）",
+      "recordingLicense": "Public Domain（Musopen 公領域錄音，PD-author）",
+      "excerpt": "原曲 0–42 秒（開頭序奏到第一主題，結束在 42 秒附近的自然段落）",
+      "processing": "震撼類柔化：4.2 kHz 附近 −2.5 dB（柔化 3.5–6 kHz 尖刺段）、9 kHz 以上高頻架式 −3 dB；70 Hz 四階高通（兩級 2 階串接）；響度標準化約 −19.5 LUFS、真峰值上限 −2.5 dBTP；頭尾各 1.5 秒淡入淡出；48 kHz 立體聲 AAC 約 192 kbps（.m4a）；清除全部中繼資料與編碼器簽名（-map_metadata -1 -fflags +bitexact）",
+      "listeningFeel": "開頭莊嚴厚重的序奏，接著樂團以飽滿的音色推出壯闊主題，氣勢大而穩，有重量感但不尖銳。",
+      "layerType": "厚實基底",
+      "layerNote": "樂團整體厚實飽滿，莊嚴大氣。",
+      "comfortScore": 8,
+      "elements": [
+        "土",
+        "火",
+        "金"
+      ],
+      "ageGroups": [
+        "middle",
+        "senior"
+      ],
+      "styles": [
+        "氣勢開場",
+        "莊嚴",
+        "壯闊"
+      ],
+      "scenes": [
+        "莊嚴開場",
+        "大典氛圍",
+        "厚實氣勢"
+      ],
+      "measured": {
+        "durationSec": 42.0,
+        "sizeBytes": 1025528,
+        "sizeKB": 1001.5,
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitrateKbps": 194,
+        "integratedLufs": -19.5,
+        "truePeakDbtp": -6.9,
+        "loudnessRangeLu": 11.1,
+        "spectrumDb": {
+          "below70Hz": -37.0,
+          "lowMid70to250Hz": -8.5,
+          "mid250to1000Hz": -1.8,
+          "presenceHarsh2k5to6kHz": -16.6,
+          "high6kPlusHz": -34.7
+        },
+        "sha256": "d0ba4e6cb37828a5f4485c887446f0614207ee29f112eeef80d1e780155dd4ce",
+        "decodeOk": true,
+        "metadataClean": true
+      }
+    }
+  ]
+}

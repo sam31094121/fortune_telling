@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type PointerEvent, type RefObject } from '
 import Link from 'next/link';
 import PersonalityMusicFlow, { type MusicFormData } from '@/components/PersonalityMusicFlow';
 import PersonalityMusicReport from '@/components/PersonalityMusicReport';
+import ClassicalMusicPlayer from '@/components/audio/ClassicalMusicPlayer';
 import IdentitySplitSelector from '@/components/IdentitySplitSelector';
 import TaijiStandaloneCard from '@/components/TaijiStandaloneCard';
 import { getCompletedGrowthModules, getGrowthElements, markGrowthModuleCompleted } from '@/lib/growth-center-client';
@@ -617,6 +618,14 @@ export default function MusicSystemPage() {
           />
         </main>
       )}
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
+        <ClassicalMusicPlayer
+          defaultTrackId="bach-air-on-the-g-string"
+          defaultCategory="relaxation"
+          cardLabel="易經聲音歌曲"
+        />
+      </div>
     </div>
   );
 }
