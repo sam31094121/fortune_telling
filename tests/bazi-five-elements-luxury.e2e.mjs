@@ -103,6 +103,33 @@ async function measure(page, label) {
   if (report.visiblePlaques !== 10) throw new Error(`${label} 十神銘牌可見數 ${report.visiblePlaques}，應為 10`);
   const unique = new Set(report.colors.map((item) => item.bg));
   if (unique.size < 5) throw new Error(`${label} 五行圈本色未分開：${JSON.stringify(report.colors)}`);
+  const extra = await page.evaluate(() => {
+    const ke = document.querySelectorAll('[data-bazi-link-label="ke"]').length;
+    const center = document.querySelector('[data-bazi-center-seal]');
+    const svg = document.querySelector('[data-bazi-five-stage] svg');
+    const earthGlyph = document.querySelector('[data-wuxing="土"] p');
+    const centerBox = center?.getBoundingClientRect();
+    const shengHits = [...document.querySelectorAll('[data-bazi-link-label="sheng"]')].filter((el) => {
+      if (!centerBox) return false;
+      const r = el.getBoundingClientRect();
+      const x = Math.max(0, Math.min(centerBox.right, r.right) - Math.max(centerBox.left, r.left));
+      const y = Math.max(0, Math.min(centerBox.bottom, r.bottom) - Math.max(centerBox.top, r.top));
+      return x > 1 && y > 1;
+    }).length;
+    return {
+      ke,
+      shengHits,
+      centerZ: center ? Number(getComputedStyle(center).zIndex) : 0,
+      svgZ: svg ? Number(getComputedStyle(svg).zIndex) : 0,
+      earthColor: earthGlyph ? getComputedStyle(earthGlyph).color : '',
+    };
+  });
+  if (extra.ke !== 0) throw new Error(`${label} 仍有剋字 ${extra.ke} 個`);
+  if (extra.shengHits !== 0) throw new Error(`${label} 生字與日主圓重疊`);
+  if (!(extra.centerZ > extra.svgZ)) throw new Error(`${label} 日主圓未疊在連線之上`);
+  if (!label.includes('-print') && extra.earthColor !== 'rgb(246, 231, 194)') {
+    throw new Error(`${label} 地圈文字色不是淺象牙金：${extra.earthColor}`);
+  }
   return report;
 }
 

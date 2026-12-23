@@ -193,11 +193,6 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             const line = clipToRings(a, b);
             const energy = pairEnergy(view.items, a, b);
             const related = activeElement === null || a === activeElement || b === activeElement;
-            const dx = line.x2 - line.x1;
-            const dy = line.y2 - line.y1;
-            const len = Math.hypot(dx, dy) || 1;
-            const labelX = line.mx - (dy / len) * 3.2;
-            const labelY = line.my + (dx / len) * 3.2;
             return (
               <g key={`c${index}`}>
                 <line
@@ -211,17 +206,6 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
                   strokeWidth={0.38 + energy / 90}
                   opacity={related ? 0.34 + energy / 110 : 0.12}
                 />
-                <text
-                  data-bazi-link-label="ke"
-                  x={labelX}
-                  y={labelY}
-                  textAnchor="middle"
-                  fill={ELEMENT_LINE[a]}
-                  fontSize="2.8"
-                  fontWeight="700"
-                >
-                  剋
-                </text>
               </g>
             );
           })}
