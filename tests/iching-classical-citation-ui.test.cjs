@@ -22,10 +22,11 @@ assert.doesNotMatch(citation, /iching-modern-reading|易經現代解卦話術|VE
 assert.doesNotMatch(helper, /iching-modern-reading|易經現代解卦話術/);
 assert.doesNotMatch(helper, /status:\s*'VERIFIED'|\"VERIFIED\"/);
 assert.match(api, /buildClassicalCitationView/);
-assert.match(citation, /px-4 pt-2 sm:px-6/);
-assert.match(citation, /max-w-3xl/);
+assert.match(citation, /styles\.wrap/);
 assert.match(css, /min-height:\s*44px/);
 assert.match(css, /max-width:\s*390px/);
+assert.match(css, /rgba\(201, 164, 92/);
+assert.doesNotMatch(css, /backdrop-filter|blur\(/);
 assert.doesNotMatch(citation, /僅供參考|免責聲明|禁止/);
 
 console.log('PASS: 古籍出典掛在易經頁外層，未改 DaishiCard，五語與手機觸控已備');
