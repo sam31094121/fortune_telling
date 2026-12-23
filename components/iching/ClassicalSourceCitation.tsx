@@ -186,8 +186,8 @@ export default function ClassicalSourceCitation() {
   }, [copy.unavailable, view]);
 
   return (
-    <div className="bg-[#080a10] px-4 pt-2 sm:px-6">
-      <div className="mx-auto w-full max-w-3xl">
+    <div className={styles.wrap}>
+      <div className={styles.inner}>
         <details className={styles.card} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
           <summary className={styles.summary}>
             <span className={styles.badge}>{copy.badge}</span>

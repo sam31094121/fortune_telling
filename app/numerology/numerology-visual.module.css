@@ -1,0 +1,227 @@
+/* /numerology 第一階段視覺：只改外層色溫、導覽、膠囊與銅錢按鈕外觀，不改 DaishiCard 結構。 */
+
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 48% at 50% 0%, rgba(201, 164, 92, 0.1), transparent 58%),
+    linear-gradient(180deg, #0b0e1a 0%, #101426 48%, #0b0e1a 100%);
+  color: #f1e9d6;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.starfield {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.chrome,
+.page > :global(main) {
+  position: relative;
+  z-index: 1;
+}
+
+.chrome {
+  width: 100%;
+  padding: 8px 12px 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  max-width: 48rem;
+  margin: 0 auto 8px;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px 0 8px;
+  border: 1px solid rgba(201, 164, 92, 0.34);
+  border-radius: 999px;
+  background: rgba(16, 20, 38, 0.88);
+  color: #e6d3a3;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.homeLink:focus-visible {
+  outline: 2px solid #c9a45c;
+  outline-offset: 2px;
+}
+
+.homeMark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(201, 164, 92, 0.12);
+  color: #f1e9d6;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.capsules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.capsules > :global(div:has(details[open])) {
+  grid-column: 1 / -1;
+}
+
+.historyCapsule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(201, 164, 92, 0.38);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(16, 20, 38, 0.96), rgba(11, 14, 26, 0.98));
+  color: #e6d3a3;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(236, 227, 204, 0.08);
+}
+
+.historyCapsule:focus-visible {
+  outline: 2px solid #c9a45c;
+  outline-offset: 2px;
+}
+
+.capsuleTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.capsuleArrow {
+  flex: 0 0 auto;
+  color: #d9c9a0;
+  font-size: 13px;
+}
+
+/* 原卡片內的返回首頁改由頂部導覽列承接，避免再佔一塊高度。 */
+.page :global(main > div > a[href="/"]) {
+  display: none !important;
+}
+
+.page :global(main) {
+  background: transparent !important;
+  padding-top: 10px !important;
+}
+
+.page :global(main > div) {
+  gap: 10px !important;
+}
+
+/* 字面／背面：拿掉刺眼純白底，改溫潤古銅金邊與象牙層次。 */
+.page :global(button[aria-label$="枚字面"]),
+.page :global(button[aria-label$="枚背面"]) {
+  min-height: 44px;
+  border: 1px solid rgba(201, 164, 92, 0.48) !important;
+  background: linear-gradient(180deg, rgba(236, 227, 204, 0.14), rgba(16, 20, 38, 0.94)) !important;
+  color: #f1e9d6 !important;
+  box-shadow: inset 0 1px 0 rgba(236, 227, 204, 0.16) !important;
+}
+
+.page :global(button[aria-label$="枚背面"]) {
+  background: linear-gradient(180deg, rgba(23, 27, 48, 0.96), rgba(11, 14, 26, 0.98)) !important;
+  color: #e6d3a3 !important;
+}
+
+.page :global(button[aria-label$="枚字面"][aria-pressed="true"]) {
+  border-color: #e6d3a3 !important;
+  background: linear-gradient(180deg, #efe4c8, #d4bc86) !important;
+  color: #1a1408 !important;
+  box-shadow: inset 0 1px 0 rgba(250, 244, 226, 0.7), 0 0 0 1px rgba(201, 164, 92, 0.35) !important;
+}
+
+.page :global(button[aria-label$="枚背面"][aria-pressed="true"]) {
+  border-color: #e6d3a3 !important;
+  background: linear-gradient(180deg, #3a3428, #16140f) !important;
+  color: #f1e9d6 !important;
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.45), 0 0 0 1px rgba(201, 164, 92, 0.28) !important;
+}
+
+/* 確認鈕是當下下一步；未滿六爻的查看本卦維持次要。 */
+.page :global(main form > div > button:last-of-type:not(:disabled)) {
+  border-color: rgba(230, 211, 163, 0.7) !important;
+  background: linear-gradient(180deg, #e8d9ad 0%, #c9a45c 100%) !important;
+  color: #1a1408 !important;
+  box-shadow: inset 0 1px 0 rgba(250, 244, 226, 0.55) !important;
+}
+
+.page :global(main form > button:disabled) {
+  border-color: rgba(201, 164, 92, 0.28) !important;
+  background: rgba(16, 20, 38, 0.72) !important;
+  color: #c9b483 !important;
+  box-shadow: none !important;
+  opacity: 0.78 !important;
+}
+
+.page :global(main form > button:not(:disabled)) {
+  border-color: rgba(230, 211, 163, 0.7) !important;
+  background: linear-gradient(180deg, #e8d9ad 0%, #c9a45c 100%) !important;
+  color: #1a1408 !important;
+}
+
+@media (max-width: 430px) {
+  .page :global(main) {
+    padding: 8px 10px 16px !important;
+  }
+
+  .page :global(main section) {
+    padding: 10px 12px !important;
+  }
+
+  .page :global(main textarea) {
+    min-height: 52px;
+  }
+
+  .page :global(button[aria-label$="枚字面"]),
+  .page :global(button[aria-label$="枚背面"]) {
+    letter-spacing: 0.08em !important;
+    white-space: nowrap;
+    padding-inline: 4px;
+  }
+
+  .page :global(button[data-face]) {
+    max-width: 5.35rem !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .chrome {
+    padding: 12px 24px 0;
+  }
+
+  .capsuleTitle,
+  .page :global(summary span) {
+    font-size: 14px;
+  }
+}

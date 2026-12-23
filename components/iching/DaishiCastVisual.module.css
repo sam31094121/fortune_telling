@@ -1,0 +1,219 @@
+/* /numerology 第二階段：銅錢翻轉、六爻進度、太極過場。只動 transform 與 opacity。 */
+
+.coinSpin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
+.coinSpin[data-coin-flip] {
+  animation: coinFlipY 420ms cubic-bezier(0.2, 0.78, 0.22, 1) both;
+}
+
+.shine {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 236, 186, 0.08) 42%, rgba(255, 248, 226, 0.72) 50%, rgba(232, 196, 112, 0.18) 58%, transparent 72%);
+  transform: translateX(-80%) rotate(18deg);
+}
+
+.coinSpin[data-coin-flip] .shine {
+  animation: coinShine 420ms ease-out both;
+}
+
+@keyframes coinFlipY {
+  0% { transform: rotateY(0deg) translateY(0); }
+  46% { transform: rotateY(180deg) translateY(-5px); }
+  78% { transform: rotateY(360deg) translateY(0); }
+  90% { transform: rotateY(360deg) translateY(-3px); }
+  100% { transform: rotateY(360deg) translateY(0); }
+}
+
+@keyframes coinShine {
+  0% { opacity: 0; transform: translateX(-90%) rotate(18deg); }
+  38% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(90%) rotate(18deg); }
+}
+
+.canvas {
+  height: 78px;
+  margin: 8px 0 2px;
+  display: grid;
+  place-items: center;
+  contain: layout;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  width: min(132px, 46vw);
+  height: 70px;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 8px;
+}
+
+.slotIdle {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(201, 164, 92, 0.12);
+}
+
+.yang,
+.yinLeft,
+.yinRight {
+  display: block;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #b8924c, #f0ddb0 46%, #c9a45c);
+  transform-origin: center center;
+}
+
+.yang {
+  width: 100%;
+  animation: drawYang 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.yinLeft,
+.yinRight {
+  width: calc(50% - 5px);
+  animation: drawYin 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.yinLeft { transform-origin: left center; }
+.yinRight { transform-origin: right center; }
+
+.slot[data-moving='true'] .yang,
+.slot[data-moving='true'] .yinLeft,
+.slot[data-moving='true'] .yinRight {
+  background: linear-gradient(90deg, #d7a441, #ffe7a8 48%, #e0b45a);
+  box-shadow: 0 0 8px rgba(232, 184, 74, 0.55);
+}
+
+.movingMark {
+  position: absolute;
+  right: -11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f0c56a;
+  box-shadow: 0 0 7px rgba(240, 197, 106, 0.8);
+  animation: markIn 280ms ease-out both;
+}
+
+@keyframes drawYang {
+  from { transform: scaleX(0.08); opacity: 0.35; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes drawYin {
+  from { transform: scaleX(0.08); opacity: 0.35; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes markIn {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.reveal {
+  position: relative;
+}
+
+.revealShow {
+  opacity: 1;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgba(8, 10, 16, 0.62);
+  animation: overlayFade 800ms ease-out both;
+}
+
+.taijiSvg {
+  width: min(196px, 54vw);
+  height: min(196px, 54vw);
+  color: #e6d3a3;
+  animation: taijiConverge 800ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.ring,
+.ringInner {
+  stroke: currentColor;
+  stroke-opacity: 0.7;
+}
+
+.ring { stroke-width: 0.8; }
+.ringInner { stroke-width: 0.6; stroke-opacity: 0.45; }
+
+.trigram {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.taijiDisk {
+  fill: #1a1408;
+  stroke: #e6d3a3;
+  stroke-width: 0.8;
+}
+
+.taijiYang { fill: #e6d3a3; }
+.taijiDotYin { fill: #1a1408; }
+.taijiDotYang { fill: #e6d3a3; }
+
+@keyframes taijiConverge {
+  0% { transform: scale(1.18) rotate(-18deg); opacity: 0; }
+  28% { opacity: 1; }
+  72% { transform: scale(0.92) rotate(8deg); opacity: 1; }
+  100% { transform: scale(0.72) rotate(0deg); opacity: 0; }
+}
+
+@keyframes overlayFade {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coinSpin[data-coin-flip],
+  .coinSpin[data-coin-flip] .shine,
+  .yang,
+  .yinLeft,
+  .yinRight,
+  .movingMark,
+  .overlay,
+  .taijiSvg {
+    animation: none !important;
+  }
+
+  .overlay { display: none; }
+  .shine { opacity: 0; }
+}
+
+@media (max-width: 430px) {
+  .canvas { height: 72px; margin-top: 6px; }
+  .stack { height: 64px; width: min(124px, 52vw); }
+}
