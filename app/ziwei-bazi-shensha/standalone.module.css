@@ -362,3 +362,44 @@
 @media (max-width: 560px) {
   .whoButton { min-height: 90px; }
 }
+
+/* 2026-12-23 手機滑動順暢度：只作用在本獨立頁。
+   - 觸控點擊不等待雙擊縮放判斷（touch-action: manipulation），點了馬上有反應。
+   - 滑到頁面頂／底時不把捲動傳給外層，避免手機出現拉扯回彈卡住。
+   - 手機上拿掉小面積的背景模糊（backdrop-filter），改用幾乎不透明的同色底，看起來一樣，滑動時不用每格重算模糊。
+   - 下方區塊各自隔離繪製範圍（contain），滑動時不必重畫整頁；朱雀 SVG 濾鏡圖層獨立合成。 */
+.page a, .page button, .page textarea, .page input, .page summary {
+  touch-action: manipulation;
+}
+:global(html):has(.page),
+:global(body):has(.page) {
+  overscroll-behavior-y: contain;
+}
+.teacher, .guestbook {
+  contain: layout paint style;
+}
+.page :global([data-share-preview]),
+.page :global([data-zbs-share]) {
+  contain: layout paint style;
+}
+@media (max-width: 820px), (pointer: coarse) {
+  .brandBadge {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background:
+      linear-gradient(180deg, rgba(24, 20, 44, 0.96), rgba(12, 10, 26, 0.95)) padding-box,
+      linear-gradient(135deg, rgba(255, 243, 176, 0.95), rgba(196, 138, 41, 0.55) 30%, rgba(252, 234, 134, 0.25) 55%, rgba(196, 138, 41, 0.6) 78%, rgba(255, 243, 176, 0.95)) border-box;
+  }
+  .page :global([data-share-preview]) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background:
+      linear-gradient(135deg, rgba(20, 17, 38, 0.97), rgba(34, 20, 64, 0.96)) padding-box,
+      linear-gradient(135deg, rgba(255, 243, 176, 0.95), rgba(196, 138, 41, 0.7) 35%, rgba(252, 234, 134, 0.35) 60%, rgba(248, 199, 88, 0.9)) border-box !important;
+  }
+  .stage::before {
+    filter: none;
+    background:
+      radial-gradient(closest-side, rgba(248, 199, 88, 0.12), rgba(139, 92, 246, 0.09) 55%, transparent 100%);
+  }
+}

@@ -184,3 +184,52 @@
   font-size: 13px;
   color: rgba(243, 234, 210, 0.6);
 }
+
+/* 2026-12-23 獨立頁加強回饋（只有 /ziwei-bazi-shensha 開啟 enhancedFeedback 時才會用到這些 class；首頁外觀不變） */
+.feedbackSlot {
+  min-height: 46px; /* 預留提示高度，成功或錯誤提示出現時下面的留言不會跳動 */
+}
+.feedbackSlot .ok,
+.feedbackSlot .error {
+  font-size: 16px;
+  font-weight: 800;
+  animation: guestbookFeedbackIn 240ms ease-out both;
+}
+.feedbackSlot .ok {
+  border: 1px solid rgba(252, 234, 134, 0.65);
+  background: rgba(248, 199, 88, 0.18);
+  color: #fff3b0;
+}
+.feedbackSlot .error {
+  border: 1px solid rgba(255, 150, 150, 0.6);
+  color: #ffd0d0;
+}
+.button[data-sending="true"] {
+  opacity: 0.85;
+  cursor: progress;
+}
+.item.itemNew {
+  border-color: #fcea86;
+  background: rgba(248, 199, 88, 0.16);
+  box-shadow: 0 0 0 2px rgba(252, 234, 134, 0.35), 0 0 22px -6px rgba(248, 199, 88, 0.6);
+  animation: guestbookNewIn 600ms ease-out both;
+}
+.newTag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 234, 134, 0.7);
+  color: #fff3b0;
+  font-size: 14px;
+  font-weight: 800;
+}
+@keyframes guestbookFeedbackIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes guestbookNewIn {
+  0% { box-shadow: 0 0 0 4px rgba(252, 234, 134, 0.7), 0 0 30px -4px rgba(248, 199, 88, 0.8); }
+  100% { box-shadow: 0 0 0 2px rgba(252, 234, 134, 0.35), 0 0 22px -6px rgba(248, 199, 88, 0.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feedbackSlot .ok, .feedbackSlot .error, .item.itemNew { animation: none; }
+}

@@ -19,6 +19,7 @@ import { readSelfBirthProfile, saveSelfBirthProfile } from '@/lib/self-profile-c
 import { readCanonicalBirthProfile, saveCanonicalBirthProfile } from '@/lib/canonical-birth-profile-client';
 import { fromUnifiedBirthProfile, toUnifiedBirthProfile } from '@/lib/canonical-birth-profile';
 import { setAnalysisIdentityTarget } from '@/lib/identity-split-client';
+import confirmStyles from './submit-confirm.module.css';
 
 const CALCULATE_TIMEOUT_MS = 30000;
 /** 2026-12-22 更名：/dual-chart 頁面上的「神煞易經」一律顯示為「紫微八字神煞」。只換顯示文字，不動共用的 lib/dual-chart-form.ts（單一神煞、鬼魅阿修羅也在用）。 */
@@ -50,6 +51,24 @@ function serverError(data: { error?: unknown } | null, status: number, fallback:
 
 /** 空白表單（與原本初始值相同） */
 const EMPTY_BIRTH: BirthProfile = { name: '', gender: '', birthDate: '', calendarType: 'solar', country: '台灣', city: '台北' };
+
+/** 2026-12-23 送出後確認提示：只把使用者剛送出的時辰換成看得懂的文字，不參與任何排盤計算。 */
+const CONFIRM_HOUR_LABEL: Record<string, string> = {
+  zi: '子時（23:00–00:59）', chou: '丑時（01:00–02:59）', yin: '寅時（03:00–04:59）', mao: '卯時（05:00–06:59）',
+  chen: '辰時（07:00–08:59）', si: '巳時（09:00–10:59）', wu: '午時（11:00–12:59）', wei: '未時（13:00–14:59）',
+  shen: '申時（15:00–16:59）', you: '酉時（17:00–18:59）', xu: '戌時（19:00–20:59）', hai: '亥時（21:00–22:59）',
+};
+function confirmHourText(profile: BirthProfile) {
+  const branch = String(profile.birthHourBranch ?? '');
+  if (branch === 'zi' && profile.birthTime === '23:30') return '晚子時（23:00–23:59）';
+  if (branch === 'zi' && profile.birthTime === '00:30') return '早子時（00:00–00:59）';
+  return CONFIRM_HOUR_LABEL[branch] ?? '已選擇';
+}
+function confirmDateText(date?: string) {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(date ?? '');
+  return m ? '西元 ' + m[1] + ' 年 ' + Number(m[2]) + ' 月 ' + Number(m[3]) + ' 日' : (date || '—');
+}
+type SubmitConfirm = { who: DualChartWho; date: string; hour: string; gender: string };
 
 /**
  * 讀「我自己」記住的生辰：直接沿用全站既有的本人資料檔
@@ -101,6 +120,8 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
   const [ownRemembered, setOwnRemembered] = useState(false);
   const formRef = useRef(form);
   formRef.current = form;
+  // 送出後的確認提示：記下按下排盤當下是誰、送出的生日與時辰
+  const [submitConfirm, setSubmitConfirm] = useState<SubmitConfirm | null>(null);
 
   function resetChartView() {
     calculateRequestRef.current?.abort();
@@ -110,6 +131,7 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
     setPrintMode(false);
     setError('');
     setMissing([]);
+    setSubmitConfirm(null);
   }
   function applyWho(next: DualChartWho) {
     whoRef.current = next;
@@ -197,7 +219,7 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
       setPdfUrl('');
       setPdfPageCount(0);
     };
-    if (!unlocked) { invalidateChart(); return; }
+    if (!unlocked) { invalidateChart(); setSubmitConfirm(null); return; }
     // Revalidate the server gate on focus/back navigation; never persist charts.
     const recheck = () => { invalidateChart(); router.refresh(); };
     window.addEventListener('pageshow', recheck);
@@ -237,6 +259,7 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
     setPdfPageCount(0);
     setForm(profile);
     setError('');
+    setSubmitConfirm(null);
     setMissing(previous => previous.filter(field => field === 'birthDate' ? !profile.birthDate : field === 'gender' ? !profile.gender : field === 'birthHourBranch' ? !dualChartHourStatus(profile).done : false));
   }
   async function calculate(profile: BirthProfile) {
@@ -252,10 +275,12 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
     if (fields.length) {
       calculateRequestRef.current = null;
       setBusy(false);
+      setSubmitConfirm(null);
       setError([!profile.birthDate && '請完成出生日期。', !profile.gender && '請選擇性別。', !hour.done && pageHourStatus(profile).message].filter(Boolean).join(''));
       return;
     }
     setBusy(true);
+    setSubmitConfirm({ who: whoRef.current, date: confirmDateText(profile.birthDate), hour: confirmHourText(profile), gender: profile.gender === 'male' ? '男性' : profile.gender === 'female' ? '女性' : '' });
     let timedOut = false;
     const timeoutId = window.setTimeout(() => { timedOut = true; requestController.abort(); }, CALCULATE_TIMEOUT_MS);
     try {
@@ -278,8 +303,9 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
       setResult(data.data as DualChartResult);
     } catch (e) {
       if (calculateRequestRef.current !== requestController) return;
-      if (timedOut) { setError('排盤等了太久沒有回應，請再按一次；你填的資料都還在。'); return; }
+      if (timedOut) { setSubmitConfirm(null); setError('排盤等了太久沒有回應，請再按一次；你填的資料都還在。'); return; }
       if ((e as { name?: unknown })?.name === 'AbortError') return;
+      setSubmitConfirm(null);
       setError(customerError(e, '命盤暫時沒有排出來，請稍後再按一次；你填的資料都還在。'));
     } finally {
       window.clearTimeout(timeoutId);
@@ -344,6 +370,19 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
           afterHourPicker={form.birthHourBranch === 'zi' && <label className={styles.zi}>子時跨日確認<select disabled={busy} value={form.birthTime ?? ''} onChange={e => updateForm({ ...form, birthTime: e.target.value })}><option value="">請確認午夜前或午夜後</option><option value="23:30">晚子時：23:00–23:59（出生當日）</option><option value="00:30">早子時：00:00–00:59（出生當日）</option></select></label>} />
       </section>
       {result && <section ref={resultRef} className={styles.results} aria-label="紫微八字神煞結果">
+        {submitConfirm && !printMode && (
+          <div className={confirmStyles.banner} role="status" aria-live="polite" data-submit-confirm data-who={submitConfirm.who} data-state={result ? 'done' : 'busy'}>
+            <p className={confirmStyles.title}><span className={confirmStyles.check} aria-hidden="true">{result ? '✓' : '…'}</span>{result ? '已收到資料，命盤排好了！' : '已收到資料，正在排盤…'}</p>
+            <p className={confirmStyles.who}>
+              {submitConfirm.who === 'self' ? '我自己（已自動記住生辰，下次免重填）' : '親朋好友（本次臨時排盤，不覆蓋你的資料）'}
+            </p>
+            <dl className={confirmStyles.details}>
+              <div><dt>生日</dt><dd>{submitConfirm.date}</dd></div>
+              <div><dt>時辰</dt><dd>{submitConfirm.hour}</dd></div>
+              {submitConfirm.gender && <div><dt>性別</dt><dd>{submitConfirm.gender}</dd></div>}
+            </dl>
+          </div>
+        )}
         {!printMode && (
           <>
             {isMobile && <nav className={styles.chartTabNav} role="tablist">

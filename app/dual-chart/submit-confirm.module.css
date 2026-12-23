@@ -1,0 +1,83 @@
+/* 2026-12-23 /dual-chart 送出後的確認提示：放在命盤結果區最上方；按下排盤後頁面會自動捲到命盤，提示就在畫面最上面。
+   只在送出後才出現，而且是使用者自己按下去造成的，不會算進 CLS。字級 15px 以上，文字對比遠高於 4.5:1。 */
+.banner {
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(252, 234, 134, 0.6);
+  background: linear-gradient(160deg, #1d1a33, #14112a);
+  box-shadow: 0 0 0 1px rgba(248, 199, 88, 0.12), 0 12px 30px -20px rgba(0, 0, 0, 0.9);
+  color: #f6f1ff;
+  animation: confirmIn 280ms ease-out both;
+}
+.banner[data-who="family"] {
+  border-color: rgba(196, 181, 253, 0.7);
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: #fff3b0;
+}
+.check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fcea86;
+  color: #1a1203;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+.who {
+  margin: 0 0 8px;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: #ffffff;
+}
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+}
+.details > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.details dt {
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: #d8cffc;
+}
+.details dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff7d6;
+  overflow-wrap: anywhere;
+}
+@keyframes confirmIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner { animation: none; }
+}
+@media print {
+  .banner { display: none !important; }
+}

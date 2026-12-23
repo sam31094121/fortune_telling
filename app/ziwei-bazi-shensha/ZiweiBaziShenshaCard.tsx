@@ -114,7 +114,7 @@ export default function ZiweiBaziShenshaCard() {
 
         {/* 留言板：直接沿用首頁的留言板元件與 /api/guestbook，免登入、免密碼 */}
         <div className={styles.guestbook} lang="zh-Hant">
-          <HomeGuestbook />
+          <HomeGuestbook enhancedFeedback />
         </div>
       </main>
     </div>
