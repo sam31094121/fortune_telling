@@ -1,6 +1,10 @@
 'use client';
 
 import { useCardWait } from '@/components/useCardWait';
+import cy from '@/components/current-year/current-year-highlight.module.css';
+import { CurrentYearBadge } from '@/components/current-year/CurrentYearBadge';
+import { useCurrentTaipeiYear } from '@/components/current-year/useCurrentTaipeiYear';
+import { currentYearElementOf } from '@/lib/current-year-highlight';
 import BaziInk from '@/components/bazi/BaziInk';
 import './insight-ziwei-page.css';
 
@@ -1140,6 +1144,7 @@ function NoHourTrendCard({
   meta?: InsightResult['meta'];
   onFillHour: () => void;
 }) {
+  const currentTaipeiYear = useCurrentTaipeiYear();
   if (!analysis || analysis.timeConfidence === 'exact') return null;
   const bazi = analysis.bazi;
   if (!bazi?.day) return null;
@@ -1201,9 +1206,9 @@ function NoHourTrendCard({
       </div>
 
       {annual?.ganzhi && (
-        <div className="mt-4 rounded-2xl border border-amber-400/25 bg-amber-950/15 p-5">
+        <div className={"mt-4 rounded-2xl border border-amber-400/25 bg-amber-950/15 p-5" + (Number(annual.year) === currentTaipeiYear ? ' ' + cy.plaque : '')} data-current-year={Number(annual.year) === currentTaipeiYear ? 'true' : undefined} data-current-year-element={Number(annual.year) === currentTaipeiYear ? currentYearElementOf({ element: annual.yearElement, ganzhi: annual.ganzhi }) : undefined}>
           <p className="text-xs font-black tracking-[0.2em] text-amber-200">
-            {annual.year} {annual.ganzhi}年・{annual.yearElement}
+            {annual.year} {annual.ganzhi}年・{annual.yearElement}{Number(annual.year) === currentTaipeiYear && <CurrentYearBadge inline />}
           </p>
           {relation && (
             <p className="mt-2 text-lg font-black text-amber-100">

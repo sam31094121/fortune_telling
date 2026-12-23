@@ -4,6 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DualChartResult } from '@/lib/dual-chart';
 import type { ShenShaFlowYear } from '@/lib/iching-shensha-flow-year';
 import styles from './dual-chart.module.css';
+import cy from '@/components/current-year/current-year-highlight.module.css';
+import { CurrentYearBadge } from '@/components/current-year/CurrentYearBadge';
+import { useCurrentTaipeiYear } from '@/components/current-year/useCurrentTaipeiYear';
+import { currentYearElementOf } from '@/lib/current-year-highlight';
 import { SharedElementSealPaper } from '@/components/bazi/customer/SharedElementSealPaper';
 import ElementRing from './ElementRing';
 import BaziElementReading from './BaziElementReading';
@@ -223,14 +227,17 @@ function ShenShaShare({ share }: { share?: DualChartResult['specialStars']['shar
 
 /** 流年運勢簡要卡片：當年一覽 */
 function FlowYearSummaryCard({ year }: { year: ShenShaFlowYear }) {
+  const currentTaipeiYear = useCurrentTaipeiYear();
+  const isCurrent = year.year === currentTaipeiYear;
+  const element = currentYearElementOf({ ganzhi: year.ganZhi });
   const goodCount = year.touched.filter(s => s.tone === '福氣').length + year.suiShen.filter(s => s.tone === '福氣').length;
   const cautionCount = year.touched.filter(s => s.tone === '提醒').length + year.suiShen.filter(s => s.tone === '提醒').length;
   const totalCount = year.touched.length + year.suiShen.length;
   const vibe = totalCount === 0 ? '平順' : goodCount > cautionCount ? '吉' : cautionCount > goodCount ? '需注意' : '平衡';
 
-  return <div className={styles.flowYearSummary} data-vibe={vibe}>
+  return <div className={isCurrent ? styles.flowYearSummary + ' ' + cy.plaque : styles.flowYearSummary} data-vibe={vibe} data-current-year={isCurrent ? 'true' : undefined} data-current-year-element={isCurrent ? element : undefined}>
     <div className={styles.flowSummaryHeader}>
-      <h4>{year.label}</h4>
+      <h4>{year.label}{isCurrent && <CurrentYearBadge inline />}</h4>
       <span className={styles.vibeTag} data-vibe={vibe}>{vibe}</span>
     </div>
     <p className={styles.flowSummaryMotto}>{year.oneLiner}</p>
@@ -245,6 +252,7 @@ function FlowYearSummaryCard({ year }: { year: ShenShaFlowYear }) {
 
 /** 流年神煞：只照印後端 buildShenShaFlow 的結果（本命被觸動／今年歲神，今年＋明年）。 */
 function ShenShaFlowSection({ view }: { view?: DualChartResult['specialStars']['flow'] }) {
+  const currentTaipeiYear = useCurrentTaipeiYear();
   if (!view) return null;
   if (view.state === 'BLOCKED') return <section className={styles.shenshaFlow} aria-label="流年神煞內容"><p role="status">{view.reason}</p></section>;
   const list = (items: typeof view.years[number]['touched'], empty: string) => items.length
@@ -256,8 +264,8 @@ function ShenShaFlowSection({ view }: { view?: DualChartResult['specialStars']['
     <p className={styles.flowIntro}>{view.intro}</p>
     {view.years.map((year, idx) => <div key={year.year}>
       {idx === 0 && <FlowYearSummaryCard year={year} />}
-      <div className={styles.flowYear} data-flow-year={year.year}>
-        <h4 className={styles.shenshaSectionTitle}>{year.label}</h4>
+      <div className={year.year === currentTaipeiYear ? styles.flowYear + ' ' + cy.plaque : styles.flowYear} data-flow-year={year.year} data-current-year={year.year === currentTaipeiYear ? 'true' : undefined} data-current-year-element={year.year === currentTaipeiYear ? currentYearElementOf({ ganzhi: year.ganZhi }) : undefined}>
+        <h4 className={styles.shenshaSectionTitle}>{year.label}{year.year === currentTaipeiYear && <CurrentYearBadge inline />}</h4>
         <p className={styles.flowOneLiner}>{year.oneLiner}</p>
         <h5 className={styles.flowSubTitle}>{view.touchedTitle}</h5>{list(year.touched, view.emptyTouched)}
         <h5 className={styles.flowSubTitle}>{view.suiShenTitle}</h5>{list(year.suiShen, view.emptySuiShen)}
@@ -316,6 +324,7 @@ function ShenShaPillarCard({ column: col, showHeading = true }: { column: DualCh
 export function ShenShaCard({ result, printMode = false, hideShenShaGrid = false, hidePillarCards = false }: { result: DualChartResult; printMode?: boolean; hideShenShaGrid?: boolean; hidePillarCards?: boolean }) {
   const card = result.specialStars?.card;
   const columns = printMode ? card?.columns : card?.columns.slice().sort((a, b) => order.indexOf(a.pillar) - order.indexOf(b.pillar));
+  const currentTaipeiYear = useCurrentTaipeiYear();
   const state = card?.state ?? 'unavailable';
   const [shenshaTab, setShenShaTab] = useState<'iching' | 'ghost' | 'asura'>('iching'); // 三卡選擇：易經老師 / 鬼魅 / 阿修羅
   return <section className={styles.shenshaCard} aria-label="特星神煞" data-screen-arrow-target="dual-chart-special-stars" data-shensha-card-state={state}>
@@ -345,7 +354,7 @@ export function ShenShaCard({ result, printMode = false, hideShenShaGrid = false
     {!printMode && card?.notice && <p role="status">{card.notice}</p>}
     {!printMode && !card && <p role="status">神煞資料尚未完整，暫不能判斷有無結果。</p>}
     {!printMode && card?.footnote && <p className={styles.shenshaFootnote}>{card.footnote}</p>}
-    {!printMode && result.specialStars?.flow?.state === 'READY' && <div className={styles.flowStrip} aria-label="流年一句話">{result.specialStars.flow.years.map(year => <p key={year.year}><b>{year.label}</b>{year.oneLiner}</p>)}</div>}
+    {!printMode && result.specialStars?.flow?.state === 'READY' && <div className={styles.flowStrip} aria-label="流年一句話">{result.specialStars.flow.years.map(year => { const isCurrent = year.year === currentTaipeiYear; return <p key={year.year} className={isCurrent ? cy.plaque : undefined} data-current-year={isCurrent ? 'true' : undefined} data-current-year-element={isCurrent ? currentYearElementOf({ ganzhi: year.ganZhi }) : undefined}><b>{year.label}</b>{isCurrent && <CurrentYearBadge inline />}{year.oneLiner}</p>; })}</div>}
     {!printMode && result.specialStars?.iching?.state === 'READY' && <div className={styles.teacherTriple} aria-label="三位老師一句話">
       <div className={styles.teacherTabs} role="tablist">
         <button
@@ -451,6 +460,8 @@ export function BaziSourceNotes({result, language = 'zh'}: {result: DualChartRes
 }
 
 export default function BaziChart({ result, colorPrint = false, monochrome = false, language = 'zh', hideShenShaCard = false }: { result: DualChartResult; colorPrint?: boolean; monochrome?: boolean; language?: string; hideShenShaCard?: boolean }) {
+  const currentTaipeiYear = useCurrentTaipeiYear();
+  const currentCol = (a: { year: number; ganzhi?: string }, part: 'colTop' | 'colMid' | 'colBottom') => a.year === currentTaipeiYear ? { className: cy[part], 'data-current-year': part, 'data-current-year-element': currentYearElementOf({ ganzhi: a.ganzhi }) } : {};
   const { core, bazi, annual } = result;
   const pc = bazi.professionalChart;
   const sourceNotes = <BaziSourceNotes result={result} language={language} />;
@@ -474,9 +485,9 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
         {[0, 5, 10].map(start => <table key={start} className={styles.annualGrid} aria-label={`流年 ${annual[start === 0 ? 1 : start].year} 年起`}><tbody>
           <tr>{annual.slice(start, start + 5).reverse().map(a => a === annual[0]
             ? <th key="range" rowSpan={3} className={styles.annualRange} aria-label={`流年 ${annual[1].year} 至 ${annual.at(-1)?.year}`}><span>流年</span><span>{annual[1].year}</span><span className={styles.annualRangeDivider} aria-hidden="true">～</span><span>{annual.at(-1)?.year}</span></th>
-            : <th key={a.year}>{a.year}<small>{a.age}虛歲</small></th>)}</tr>
-          <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => <td key={a.year}><b>{a.ganzhi}</b><span>{a.stemGod}</span><span>{a.branchGod}</span></td>)}</tr>
-          <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => <td key={a.year} className={styles.annualShensha} title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>)}</tr>
+            : <th key={a.year} {...currentCol(a, 'colTop')}>{a.year}<small>{a.age}虛歲</small>{a.year === currentTaipeiYear && <CurrentYearBadge block />}</th>)}</tr>
+          <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => <td key={a.year} {...currentCol(a, 'colMid')}><b>{a.ganzhi}</b><span>{a.stemGod}</span><span>{a.branchGod}</span></td>)}</tr>
+          <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => { const cur = currentCol(a, 'colBottom'); return <td key={a.year} {...cur} className={cur.className ? styles.annualShensha + ' ' + cur.className : styles.annualShensha} title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>; })}</tr>
         </tbody></table>)}
         <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>
         <div className={styles.printNotes}><img src="/scroll-top-080-shield.png" width="34" height="34" alt="" /><span>備註：</span></div>

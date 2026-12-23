@@ -4,6 +4,10 @@ import type { BaziShenShaItem } from '@/lib/bazi/engine';
 import { useInterfaceLanguage } from '@/components/InterfaceLanguage';
 import ShenShaSourceEvidence, { ShenShaComparisonSummary, ShenShaEvidenceLinks } from './ShenShaSourceEvidence';
 import { shenShaDisplayCopy, shenShaDisplayNames } from '@/lib/iching-shensha-display-copy';
+import cy from '@/components/current-year/current-year-highlight.module.css';
+import { CurrentYearBadge } from '@/components/current-year/CurrentYearBadge';
+import { useCurrentTaipeiYear } from '@/components/current-year/useCurrentTaipeiYear';
+import { currentYearElementOf } from '@/lib/current-year-highlight';
 
 
 /**
@@ -18,6 +22,7 @@ const PILLAR_ORDER = ['year', 'month', 'day', 'hour'] as const;
 export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }: { result: any; hourUnknown: boolean; chartOnly?: boolean }) {
   const pc = result.professionalChart;
   const { language } = useInterfaceLanguage();
+  const currentTaipeiYear = useCurrentTaipeiYear();
   const locale = language === 'en' ? 'en' : 'zh';
   const copy = shenShaDisplayCopy[locale];
   const interpretationReady = pc.traditionalInterpretationGate?.interpretationReady === true;
@@ -211,9 +216,10 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"07｜完整流年"} /></h4>
         <div className="mt-3 space-y-1.5 text-sm font-semibold leading-6 text-white/60">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-          {result.annualFortunes.map((y: any) => (
-            <p key={y.year}>{y.year}｜{y.pillar}｜{y.element}{y.tenGod ? `｜${y.tenGod}` : ''}</p>
-          ))}
+          {result.annualFortunes.map((y: any) => {
+            const isCurrent = Number(y.year) === currentTaipeiYear;
+            return <p key={y.year} className={isCurrent ? cy.plaque + ' px-3 py-1.5' : undefined} data-current-year={isCurrent ? 'true' : undefined} data-current-year-element={isCurrent ? currentYearElementOf({ element: y.element, pillar: y.pillar }) : undefined}>{y.year}｜{y.pillar}｜{y.element}{y.tenGod ? '｜' + y.tenGod : ''}{isCurrent && <CurrentYearBadge inline />}</p>;
+          })}
         </div>
       </section>
 
