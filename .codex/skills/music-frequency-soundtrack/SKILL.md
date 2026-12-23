@@ -5,8 +5,25 @@ description: 全站音樂與影片自動配樂技能檔。以「赫茲共鳴概�
 
 # 全站音樂與影片自動配樂技能檔（music-frequency-soundtrack）
 
-> 建立：2026-12-23（台北時間）｜狀態：**候選技能檔**（文件規範已寫好，尚未用實際影片／音檔實測）
+> 建立：2026-12-23（台北時間）｜狀態：**候選技能檔**（2026-12-23 已升級為真實公領域音樂庫，並用真實配樂重配測試影片完成自測；最終聽感待業主人耳確認）
+> 更新：2026-12-23 新增第〇節核心聽感美學、第十節實際音樂檔案配對表、第十一節個人化配樂、第十二節實測紀錄。原有護耳與頻率知識全部保留。
 > 依業主要求建立：整理「放鬆」與「震撼」兩類音樂頻率，每一項都要有可查證的來源出處；並納入赫茲共鳴核心概念、世界著名震撼經典音樂清單、人聲配音整合規範。
+
+## 〇、核心聽感美學（最高標準）：「溫柔＋厚實，一層一音」
+
+> **最終驗收鐵律：聽起來很舒服放鬆，是最高且最終的目標。** 任何選曲或後製處理後，只要聽起來緊繃、刺耳或不放鬆，一律判定**不合格**，必須重選或重調。以客戶聽感舒適為最高標準，**絕對不要刺耳**。
+
+1. **兩大基調**
+   - **溫柔**：柔潤舒緩、高頻圓滑不刺耳。
+   - **厚實**：低中頻沉穩有重量感，不單薄，也不轟耳。
+2. **「一層一音」疊加概念**：編曲與選曲層次分明，每一個聲部像蓋樓一樣一層疊一層、互不糊成一團。
+   - **單層溫柔**：純放鬆時單獨使用柔的層次（例如薩提《吉諾佩第》、德布西《月光》、巴赫《郭德堡詠嘆調》）。
+   - **厚實基底**：莊嚴氣勢時單獨使用厚的層次（例如霍爾斯特《火星》、德弗札克《新世界》第四樂章）。
+   - **雙層疊合**：底層厚實托住重量＋上層溫柔旋律流動（例如巴赫《G 弦之歌》：低音弦樂托底、高音弦樂唱旋律）。
+3. **選段與修飾原則**
+   - 放鬆類：挑最柔和舒緩、圓潤溫暖的段落（鋼琴／弦樂柔和段），不要尖銳高音或突兀強拍。
+   - 震撼類：挑莊嚴大氣、厚實飽滿但不刺耳的樂段，避開尖銳銅管或爆裂高頻；用 EQ 溫和衰減 10 kHz 以上高頻、柔化 3.5–6 kHz 尖刺段，做到久聽舒服、氣勢宏大又不刮耳。
+4. 本節與第二節「赫茲共鳴」並用：低頻給厚實、中頻給溫柔與人聲，但一切以「舒服放鬆、不刺耳」為最終判斷。
 
 ## 一、定位與雙檔協作
 
@@ -115,6 +132,7 @@ description: 全站音樂與影片自動配樂技能檔。以「赫茲共鳴概�
 | 節奏對齊 | 轉場與重擊落在拍點 | | |
 | 音樂授權 | 來源與授權已記錄 | | |
 | 循環接縫（如適用） | 接縫 0 秒空白，連播兩遍無破綻 | | |
+| **最終聽感：舒服放鬆（最高且最終目標）** | 溫柔＋厚實、一層一音；聽起來舒服、放鬆、不緊繃、不刺耳。不合格一律重選／重調 | | 待人耳試聽 |
 
 ## 八、誠實標示邊界
 
@@ -126,3 +144,119 @@ description: 全站音樂與影片自動配樂技能檔。以「赫茲共鳴概�
 ## 九、修改規則
 - 本檔規則只能優化、往上調；要修改或放寬任何繼承自阿修羅配音技能檔的鐵律，必須業主親口指定，改之前先備份並註明日期與原因。
 - 本檔升級為「正式技能檔」前，必須用實際音檔或影片完成第七節驗收並留下紀錄。
+
+## 十、實際可呼叫音樂檔案配對表（真實公領域經典音樂庫）
+
+> 2026-12-23 升級：本檔從「頻率描述」升級為**可直接呼叫的真實音樂檔案庫**。音樂檔放在本技能檔旁的 `library/` 資料夾（`library/epic/`、`library/relaxation/`），曲目資料、授權與實測規格見 `library/tracks-manifest.json`。
+
+**統一規格**：M4A（AAC）約 192 kbps、48 kHz 立體聲；70 Hz 高通；整體響度 ≤ −18 LUFS；真峰值 ≤ −1.5 dBTP；頭尾各 1.5 秒淡入淡出；已清除全部中繼資料與編碼器簽名。震撼類另做 4.2 kHz 附近 −2.5 dB 與 9 kHz 以上 −3 dB 柔化；放鬆類做 4.5 kHz 附近 −1.5 dB 與 9 kHz 以上 −2.5 dB 柔化。
+
+**授權原則**：每一首都同時確認「原曲公領域」與「錄音本身為 Public Domain／CC0／自由開放授權」，來源全部取自 Wikimedia Commons 上可查證的頁面；不使用版權未過期的商業錄音。
+
+| 分類 | 曲名 | 本地相對路徑 | 作曲家 | 演奏者 | 來源 | 錄音授權 | 取用段落 | 規格 | 實測響度 | 實測真峰值 | 聽感描述 | 層次 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 放鬆類 | 德布西《月光》（Clair de lune，貝加馬斯克組曲第三曲） | `library/relaxation/debussy-clair-de-lune.m4a` | 克洛德・德布西（Claude Debussy） | 美國空軍飛行樂隊・萊特銅管五重奏（United States Air Force Band of Flight, Wright Brass） | [來源頁](https://commons.wikimedia.org/wiki/File:Clair_de_Lune_-_Wright_Brass_-_United_States_Air_Force_Band_of_Flight.mp3) | Public Domain（美國聯邦政府作品，PD US Air Force） | 原曲 0.5–60.5 秒（開頭主題段，已略過前導空白） | 60.0 秒／1424.9 KB／48000 Hz 立體聲 AAC 193 kbps | -19.4 LUFS | -4.0 dBTP | 銅管五重奏吹出的《月光》，音色圓潤溫暖、像柔和的晚風，旋律緩緩流動，沒有尖銳高音，適合靜靜聆聽。 | 單層溫柔 |
+| 放鬆類 | 薩提《吉諾佩第第 1 號》（Gymnopédie No. 1） | `library/relaxation/satie-gymnopedie-no1.m4a` | 艾瑞克・薩提（Erik Satie） | Robin Alciatore（鋼琴，Musopen 提供） | [來源頁](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg) | Public Domain（Musopen 公領域錄音，演奏者釋出；Musopen 僅禮貌性請求商業使用時註明出處） | 原曲 1.6–61.6 秒（開頭主題段，已略過前導空白） | 60.0 秒／1421.0 KB／48000 Hz 立體聲 AAC 192 kbps | -19.6 LUFS | -2.5 dBTP | 慢板鋼琴，左手輕輕的和弦像搖籃一樣擺動，右手旋律單純柔軟，速度舒緩、起伏很小，久聽不累。 | 單層溫柔 |
+| 放鬆類 | 巴赫《G 弦之歌》（第三號管弦樂組曲 BWV 1068 第二樂章 Air） | `library/relaxation/bach-air-on-the-g-string.m4a` | 約翰・瑟巴斯提安・巴赫（Johann Sebastian Bach） | 美國空軍樂隊・空軍弦樂團（United States Air Force Band, Air Force Strings） | [來源頁](https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3) | Public Domain（美國聯邦政府作品，PD US Air Force） | 原曲 3.8–63.8 秒（開頭主題段，已略過前導空白） | 60.0 秒／1427.6 KB／48000 Hz 立體聲 AAC 193 kbps | -19.8 LUFS | -5.7 dBTP | 弦樂團齊奏，低音弦樂鋪出厚實溫暖的底，高音弦樂在上面唱出寬廣悠長的旋律，穩重又柔和，有安定感。 | 雙層疊合 |
+| 放鬆類 | 巴赫《郭德堡變奏曲・詠嘆調》（Goldberg Variations, BWV 988, Aria） | `library/relaxation/bach-goldberg-aria.m4a` | 約翰・瑟巴斯提安・巴赫（Johann Sebastian Bach） | Shelley Katz（鋼琴，Musopen 委託錄製） | [來源頁](https://commons.wikimedia.org/wiki/File:Bach,_Goldberg_Variations,_Aria_(Musopen_version).ogg) | CC0（Musopen 委託錄音，公眾領域貢獻） | 原曲 0–60 秒（詠嘆調主題段） | 60.0 秒／1422.9 KB／48000 Hz 立體聲 AAC 193 kbps | -19.5 LUFS | -3.6 dBTP | 鋼琴獨奏，音色清澈乾淨、觸鍵柔和，旋律典雅平穩，帶著安定沉靜的氣質，不會有突兀的強音。 | 單層溫柔 |
+| 震撼類 | 貝多芬《第五號交響曲「命運」第一樂章》（Symphony No. 5, Op. 67, I. Allegro con brio） | `library/epic/beethoven-symphony-no5-mvt1.m4a` | 路德維希・范・貝多芬（Ludwig van Beethoven） | Skidmore College Orchestra（Musopen 提供） | [來源頁](https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg) | Public Domain（Musopen 公領域錄音，PD-author） | 原曲 0.3–52.3 秒（開頭「短短短長」命運動機呈示段） | 52.0 秒／1231.8 KB／48000 Hz 立體聲 AAC 192 kbps | -19.4 LUFS | -2.5 dBTP | 著名的命運動機，弦樂與樂團有力地推進，強弱對比明顯、節奏有前進感；已柔化高頻，氣勢足但不刮耳。 | 雙層疊合 |
+| 震撼類 | 霍爾斯特《行星組曲・火星，戰爭使者》（The Planets, Op. 32, I. Mars） | `library/epic/holst-planets-mars.m4a` | 古斯塔夫・霍爾斯特（Gustav Holst） | 美國空軍樂隊（United States Air Force Band，管樂改編版，1998 年《Frontiers》） | [來源頁](https://commons.wikimedia.org/wiki/File:Holst-_mars.ogg) | Public Domain（美國聯邦政府作品，PD US Air Force） | 原曲 0–56 秒（開頭五拍頑固節奏，由弱漸強的鋪陳段；避開 80 秒後銅管最強奏） | 56.0 秒／1334.1 KB／48000 Hz 立體聲 AAC 193 kbps | -19.6 LUFS | -3.6 dBTP | 低音與節奏由輕而重、一層層穩穩推進，莊嚴而有重量感，像電影開場；開頭不是突然爆出，漸強自然，厚實但不轟耳。 | 厚實基底 |
+| 震撼類 | 華格納《女武神的騎行》（Ride of the Valkyries，《女武神》第三幕前奏曲） | `library/epic/wagner-ride-of-the-valkyries.m4a` | 理查・華格納（Richard Wagner） | 烏爾姆愛樂（Ulm Philharmonic），指揮 Piu John Piu / James Allen Gähres（Commons 頁面兩處記載不同） | [來源頁](https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_The_Valkyrie_-_Ride_of_the_Valkyries.ogg) | EFF Open Audio License v1（OAL-1，自由開放授權，允許重製、修改與散布） | 原曲 0–56 秒（開頭奔馳主題段） | 56.0 秒／1332.9 KB／48000 Hz 立體聲 AAC 193 kbps | -19.7 LUFS | -6.7 dBTP | 弦樂快速流動如騎行，銅管在上方奏出雄壯的號角主題，有英雄出場的氣勢；已柔化高頻，但仍是本庫中最明亮的一首。 | 雙層疊合 |
+| 震撼類 | 德弗札克《第九號交響曲「新世界」第四樂章》（Symphony No. 9, Op. 95, IV. Allegro con fuoco） | `library/epic/dvorak-new-world-mvt4.m4a` | 安東寧・德弗札克（Antonín Dvořák） | Musopen 提供之交響樂團錄音（Commons 未載明樂團名稱） | [來源頁](https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_%27from_the_new_world%27,_op._95_-_iv._allegro_con_fuoco.ogg) | Public Domain（Musopen 公領域錄音，PD-author） | 原曲 0–42 秒（開頭序奏到第一主題，結束在 42 秒附近的自然段落） | 42.0 秒／1001.5 KB／48000 Hz 立體聲 AAC 194 kbps | -19.5 LUFS | -6.9 dBTP | 開頭莊嚴厚重的序奏，接著樂團以飽滿的音色推出壯闊主題，氣勢大而穩，有重量感但不尖銳。 | 厚實基底 |
+
+**適用情境速查**
+- 放鬆類（命盤靜心閱讀、靜心、柔和轉場）：薩提《吉諾佩第第 1 號》、德布西《月光》、巴赫《G 弦之歌》、巴赫《郭德堡變奏曲・詠嘆調》。
+- 震撼類（氣勢開場、神獸展示、莊嚴段落）：貝多芬《命運》第一樂章、霍爾斯特《火星》、華格納《女武神騎行》、德弗札克《新世界》第四樂章。
+- 華格納《女武神騎行》是本庫中最明亮的一首（錄音授權為 EFF Open Audio License v1，自由開放授權），長輩或需要特別柔和時不優先選它。
+
+**自動呼叫範例（FFmpeg，Windows／Linux 通用）**
+
+```
+# 1) 直接把音樂庫的曲子接到影片（影片比音樂短時以影片長度為準），保留原畫面
+ffmpeg -i input.mp4 -i "library/relaxation/satie-gymnopedie-no1.m4a" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -map_metadata -1 output.mp4
+
+# 2) 震撼類配樂＋旁白段自動避讓（例：旁白在 2.00–4.25 秒，背景音樂平滑壓低約 9.5 dB）
+ffmpeg -i input.mp4 -ss 20 -i "library/epic/holst-planets-mars.m4a" -i voice.wav -filter_complex "[1:a]volume=volume='pow(10,(-9.5/20)*(0.5-0.5*cos(PI*clip((t-1.75)/0.30,0,1)))*(0.5+0.5*cos(PI*clip((t-4.25)/0.30,0,1))))':eval=frame,equalizer=f=3000:t=q:w=1.0:g=-3:enable='between(t,1.9,4.4)'[bg];[bg][2:a]amix=inputs=2:normalize=0:duration=first[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -map_metadata -1 -fflags +bitexact output.mp4
+
+# 3) 輸出後驗收：響度與真峰值
+ffmpeg -nostats -i output.mp4 -af ebur128=peak=true -f null -
+```
+
+## 十一、個人化配樂配對規則與呼叫方式
+
+> 依「八字五行喜用＋年齡層＋風格來源／情境」三個維度，自動挑出最適合的一首真實音樂檔。最高原則仍是第〇節「溫柔＋厚實，一層一音」與「聽起來很舒服放鬆」。
+
+**誠實標示**：五行配五音（木角／火徵／土宮／金商／水羽）是《黃帝內經・素問・金匱真言論》與《禮記・樂記》的傳統概念；**把現代交響曲與鋼琴曲對應到五行，是本站自訂的個人化配樂規則，不是古籍原本的配法**。
+
+### 1. 八字五行喜用
+| 喜用五行 | 傳統五音 | 氣質 | 放鬆類優先 | 震撼類優先 |
+| --- | --- | --- | --- | --- |
+| 木 | 角 | 柔和流動、生長感 | 德布西《月光》→ 薩提《吉諾佩第》 | 貝多芬《命運》→ 德弗札克《新世界》 |
+| 火 | 徵 | 昂揚大氣 | 巴赫《G 弦之歌》→ 德布西《月光》 | 霍爾斯特《火星》→ 華格納《女武神騎行》→ 貝多芬《命運》 |
+| 土 | 宮 | 穩重厚實 | 巴赫《G 弦之歌》→ 巴赫《郭德堡詠嘆調》 | 德弗札克《新世界》→ 霍爾斯特《火星》 |
+| 金 | 商 | 清朗堅定 | 巴赫《郭德堡詠嘆調》→ 巴赫《G 弦之歌》 | 德弗札克《新世界》→ 華格納《女武神騎行》 |
+| 水 | 羽 | 柔和流動、沉靜 | 薩提《吉諾佩第》→ 德布西《月光》 | 德弗札克《新世界》→ 霍爾斯特《火星》 |
+
+### 2. 年齡層聽感微調
+| 年齡層 | 方向 | 放鬆類偏好 | 震撼類偏好 |
+| --- | --- | --- | --- |
+| 年輕（young） | 節奏感較明快、莊嚴有推進力 | 德布西《月光》→ 巴赫《郭德堡詠嘆調》 | 華格納《女武神騎行》→ 貝多芬《命運》→ 霍爾斯特《火星》 |
+| 中壯年（middle） | 沉穩大氣、弦樂與鋼琴平衡 | 巴赫《G 弦之歌》→ 德布西《月光》 | 德弗札克《新世界》→ 貝多芬《命運》 |
+| 長輩（senior） | 溫潤舒緩、高頻特別柔化、避免突兀強拍，久聽最舒服 | 薩提《吉諾佩第》→ 巴赫《G 弦之歌》→ 德布西《月光》 | 以舒適度優先，選起伏平穩的德弗札克《新世界》或霍爾斯特《火星》開頭漸強段；不選強弱起伏大的《命運》與較明亮的《女武神騎行》 |
+
+### 3. 風格來源與情境
+- 命盤靜心閱讀、靜心、放鬆、冥想、柔和轉場 → **放鬆類**。
+- 氣勢開場、神獸展示、英雄出場、史詩戰鬥、莊嚴 → **震撼類**。
+- 情境類別的權重最高，先決定放鬆或震撼，再依五行與年齡層挑該類中最適合的一首。
+
+### 4. 評分方式
+情境類別相符 +100（不符 −100）；五行相符 +10，五行偏好序 +6～+1；年齡層相符 +4，年齡層偏好序 +5～+1；同分時以聽感舒適度（comfortScore）較高者優先。長輩的震撼類改以舒適度優先並排除起伏大的曲目。
+
+### 5. 呼叫方式
+```
+# 輸入 JSON：{ element, ageGroup, style, mood }，回傳最適合的真實音樂檔路徑與備選
+python library/select_track.py --json '{"element":"水","ageGroup":"senior","style":"命盤靜心閱讀"}'
+python library/select_track.py --element 火 --age young --style 神獸展示
+
+# 個人化選曲自測（模擬不同五行＋年齡層＋情境）
+python library/select_track.py --selftest
+```
+選曲器只用 Python 標準庫。MSI 電腦沒有安裝 Python、但有 Node.js，因此另附規則完全相同的 Node.js 版 `library/select_track.mjs`（已用 150 組輸入比對，結果與 Python 版 100% 一致）：
+
+```
+node library/select_track.mjs --json "{\"element\":\"水\",\"ageGroup\":\"senior\",\"style\":\"命盤靜心閱讀\"}"
+node library/select_track.mjs --selftest
+```
+
+拿到 selected.path 後，接第十節的 FFmpeg 範例即可套用到影片。
+
+### 6. 個人化選曲自測紀錄（2026-12-23）
+| 五行 | 年齡層 | 情境 | 配對結果 |
+| --- | --- | --- | --- |
+| 水 | senior | 命盤靜心閱讀 | `library/relaxation/satie-gymnopedie-no1.m4a` |
+| 木 | young | 命盤靜心閱讀 | `library/relaxation/satie-gymnopedie-no1.m4a` |
+| 土 | middle | 命盤靜心閱讀 | `library/relaxation/bach-air-on-the-g-string.m4a` |
+| 金 | senior | 放鬆 | `library/relaxation/bach-air-on-the-g-string.m4a` |
+| 火 | young | 神獸展示 | `library/epic/wagner-ride-of-the-valkyries.m4a` |
+| 火 | senior | 氣勢開場 | `library/epic/holst-planets-mars.m4a` |
+| 土 | middle | 莊嚴開場 | `library/epic/dvorak-new-world-mvt4.m4a` |
+| 水 | middle | 震撼 | `library/epic/dvorak-new-world-mvt4.m4a` |
+| 金 | young | 史詩戰鬥 | `library/epic/wagner-ride-of-the-valkyries.m4a` |
+| 木 | senior | 靜心 | `library/relaxation/satie-gymnopedie-no1.m4a` |
+
+自測結果：10 組輸入全部成功回傳存在的真實音樂檔，共配對出 5 首不同曲目；30 種組合（5 五行 × 3 年齡層 × 2 情境）可涵蓋全部 8 首。
+
+## 十二、真實音樂庫實測紀錄（2026-12-23）
+
+| 項目 | 標準 | 實測值 | 判定 |
+| --- | --- | --- | --- |
+| 德布西《月光》（Clair de lune，貝加馬斯克組曲第三曲） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.4 LUFS、-4.0 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
+| 薩提《吉諾佩第第 1 號》（Gymnopédie No. 1） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.6 LUFS、-2.5 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
+| 巴赫《G 弦之歌》（第三號管弦樂組曲 BWV 1068 第二樂章 Air） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.8 LUFS、-5.7 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
+| 巴赫《郭德堡變奏曲・詠嘆調》（Goldberg Variations, BWV 988, Aria） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.5 LUFS、-3.6 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
+| 貝多芬《第五號交響曲「命運」第一樂章》（Symphony No. 5, Op. 67, I. Allegro con brio） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.4 LUFS、-2.5 dBTP、52.0 秒、解碼正常、無工具簽名 | PASS |
+| 霍爾斯特《行星組曲・火星，戰爭使者》（The Planets, Op. 32, I. Mars） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.6 LUFS、-3.6 dBTP、56.0 秒、解碼正常、無工具簽名 | PASS |
+| 華格納《女武神的騎行》（Ride of the Valkyries，《女武神》第三幕前奏曲） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.7 LUFS、-6.7 dBTP、56.0 秒、解碼正常、無工具簽名 | PASS |
+| 德弗札克《第九號交響曲「新世界」第四樂章》（Symphony No. 9, Op. 95, IV. Allegro con fuoco） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.5 LUFS、-6.9 dBTP、42.0 秒、解碼正常、無工具簽名 | PASS |
+| 重配測試影片 demo-video-real-music.mp4 | ≤ −17.75 LUFS、≤ −1 dBTP、旁白段避讓 6–12 dB、無軟體／AI 標籤 | −20.0 LUFS、−5.5 dBTP、旁白段（2.00–4.25 秒）背景音樂平滑壓低約 9.4–11.4 dB、畫面與原檔完全相同、無工具簽名 | PASS |
+| 最終聽感「舒服放鬆」 | 人耳試聽不緊繃、不刺耳、放鬆 | 頻譜量測顯示 2.5 kHz 以上能量低、無爆音；**人耳試聽須由業主確認** | 待業主試聽 |
