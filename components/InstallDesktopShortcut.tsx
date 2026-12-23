@@ -50,6 +50,12 @@ const GUIDES: Record<Guide, { title: string; steps: string[] }> = {
   },
 };
 
+const PHONE_GUIDES = {
+  line: 'LINE ⋯ → 以預設瀏覽器開啟',
+  ios: 'Safari 分享 → 加入主畫面 → 新增',
+  android: 'Chrome ⋮ → 加到主畫面或安裝',
+};
+
 function detectGuide(): Guide {
   const ua = navigator.userAgent || '';
   if (/\bLine\//i.test(ua)) return 'line';
@@ -65,6 +71,7 @@ function isStandalone() {
 }
 
 export default function InstallDesktopShortcut() {
+  const [phone, setPhone] = useState(false);
   const [mode, setMode] = useState<Mode>('checking');
   const [open, setOpen] = useState(false);
   const [guide, setGuide] = useState<Guide>('desktop');
@@ -72,12 +79,14 @@ export default function InstallDesktopShortcut() {
   const promptRef = useRef<InstallPromptEvent | null>(null);
 
   useEffect(() => {
+    const ua = navigator.userAgent;
+    setPhone(/iPhone|iPod/i.test(ua) || (/Android/i.test(ua) && /\bMobile\b/i.test(ua)));
     setGuide(detectGuide());
     setMode(isStandalone() ? 'standalone' : 'ready');
     const onPrompt = (event: Event) => {
       event.preventDefault();
       promptRef.current = event as InstallPromptEvent;
-      setMode(current => (current === 'standalone' ? current : 'ready'));
+      setMode(current => current === 'checking' ? 'ready' : current);
     };
     const onInstalled = () => {
       promptRef.current = null;
@@ -101,23 +110,30 @@ export default function InstallDesktopShortcut() {
         await pending.prompt();
         const choice = await pending.userChoice;
         if (choice.outcome === 'accepted') {
+          if (phone) {
+            // 接受邀請不等於安裝完成，只有 appinstalled 能確認。
+            setNote('已送出要求，請稍後查看主畫面');
+            setOpen(true);
+            return;
+          }
           setOpen(false);
           setMode('installed');
         } else {
-          setNote('剛才沒有安裝。想再試一次，可以照下面的步驟加到桌面。');
+          setNote(phone ? '' : '剛才沒有安裝。想再試一次，可以照下面的步驟加到桌面。');
           setOpen(true);
         }
       } catch {
+        setNote('');
         setOpen(true);
       }
       return;
     }
-    setOpen(value => !value);
+    setOpen(value => phone || !value);
   };
 
   if (mode === 'standalone' || mode === 'installed') {
     return (
-      <section className={styles.wrap} lang="zh-Hant" data-install-shortcut data-install-state={mode}>
+      <section className={styles.wrap} lang="zh-Hant" data-install-shortcut data-install-state={mode} data-phone={phone}>
         <p className={styles.done} role="status">
           <img className={styles.doneShield} src="/pwa/shensha-0800-192.png" alt="" aria-hidden="true" width={36} height={36} draggable={false} />
           <span>{mode === 'standalone' ? '已從桌面捷徑開啟' : '已加到桌面，之後點 0800 盾牌就能直接打開'}</span>
@@ -128,24 +144,28 @@ export default function InstallDesktopShortcut() {
 
   const current = GUIDES[guide];
   return (
-    <section className={styles.wrap} lang="zh-Hant" data-install-shortcut data-install-state={mode}>
+    <section className={styles.wrap} lang="zh-Hant" data-install-shortcut data-install-state={mode} data-phone={phone}>
       <button
         type="button"
         className={styles.button}
         onClick={() => void onClick()}
-        aria-expanded={open}
+        aria-expanded={phone ? undefined : open}
         aria-controls="zbs-install-guide"
         data-install-button
       >
         <img className={styles.shield} src="/pwa/shensha-0800-192.png" alt="" aria-hidden="true" width={40} height={40} draggable={false} />
         <span className={styles.label}>
-          <span className={styles.main}>加到桌面捷徑</span>
-          <span className={styles.sub}>下次點桌面的 0800 盾牌，就能直接打開</span>
+          <span className={styles.main}>{phone ? '安裝到桌面' : '加到桌面捷徑'}</span>
+          {!phone && <span className={styles.sub}>下次點桌面的 0800 盾牌，就能直接打開</span>}
         </span>
-        <span className={styles.plus} aria-hidden="true">＋</span>
+        {!phone && <span className={styles.plus} aria-hidden="true">＋</span>}
       </button>
 
-      {open && (
+      {open && phone && guide !== 'desktop' ? (
+        <div id="zbs-install-guide" className={styles.guide} data-install-guide={guide} role="status">
+          {note || PHONE_GUIDES[guide]}
+        </div>
+      ) : open && (
         <div id="zbs-install-guide" className={styles.guide} data-install-guide={guide}>
           {note && <p className={styles.note}>{note}</p>}
           <p className={styles.guideTitle}>{current.title}</p>

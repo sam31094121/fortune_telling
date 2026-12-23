@@ -7,6 +7,18 @@
   flex-direction: column;
   gap: 10px;
 }
+.wrap[data-phone="true"] {
+  order: -1;
+  margin: 0 auto 16px;
+  position: relative;
+  z-index: 1;
+}
+.wrap[data-phone="true"] .guide {
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+}
 .button {
   display: flex;
   align-items: center;
