@@ -1426,3 +1426,26 @@
       linear-gradient(180deg, rgba(248, 113, 113, 0.28) 0%, rgba(248, 113, 113, 0.12) 46%, rgba(22, 10, 12, 0.90) 100%) !important;
   }
 }
+
+/* 全站五行本色統一規範（顯示層）：三柱五行分布的五行字各自顯示本色——金＝金色、木＝綠色、水＝藍色、火＝紅色、土＝黃色。只改字色。
+   本頁與全站皮革配色規則權重較高，這裡重複屬性提高權重，確保五行本色不被蓋成單一顏色。 */
+.insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='金'] { color: #f2d27a !important; -webkit-text-fill-color: #f2d27a; }
+.insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='木'] { color: #5fd38d !important; -webkit-text-fill-color: #5fd38d; }
+.insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='水'] { color: #62b6f5 !important; -webkit-text-fill-color: #62b6f5; }
+.insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='火'] { color: #ff7b6b !important; -webkit-text-fill-color: #ff7b6b; }
+.insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='土'] { color: #f5cf4a !important; -webkit-text-fill-color: #f5cf4a; }
+
+/* 當年卡片（字紅框金）：全站卡片皮革底色規則權重較高，這裡提高權重，讓當年整框蓋滿溫潤金底 */
+.insight-ziwei-page [data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year][data-current-year] {
+  background-color: #e8c260 !important;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0 1px, rgba(255, 255, 255, 0) 1px 4px),
+    linear-gradient(135deg, #fbeab4 0%, #f1d27c 30%, #e3bb55 55%, #d6a63a 80%, #e9c869 100%) !important;
+}
+@media print {
+  .insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='金'] { color: #8a6410 !important; -webkit-text-fill-color: #8a6410; }
+  .insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='木'] { color: #176e3a !important; -webkit-text-fill-color: #176e3a; }
+  .insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='水'] { color: #1453a8 !important; -webkit-text-fill-color: #1453a8; }
+  .insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='火'] { color: #b91c1c !important; -webkit-text-fill-color: #b91c1c; }
+  .insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='土'] { color: #8a6400 !important; -webkit-text-fill-color: #8a6400; }
+}

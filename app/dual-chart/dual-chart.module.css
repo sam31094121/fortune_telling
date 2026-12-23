@@ -1995,3 +1995,42 @@ details[open] > summary .moreHint::after {
 .printPreview:not(.monochrome) .fusedChart .pillarElement[data-element="木"] { --pillar-ink: #205c40; }
 .printPreview:not(.monochrome) .fusedChart .pillarElement[data-element="土"] { --pillar-ink: #80482d; }
 .printPreview:not(.monochrome) .fusedChart .pillarElement[data-element="火"] { --pillar-ink: #983d36; }
+
+/* 全站五行本色統一規範（顯示層，當年年份標示工作順手修正）：
+   四柱旁的五行小標籤、五行摘要裡「剛好是一個五行字」的值、神煞字義旁的五行字，各自顯示五行本色：
+   金＝金色、木＝綠色、水＝藍色、火＝紅色、土＝黃色。只改顏色，不改尺寸與排版。 */
+.page:not(.printPreview) .pillarElement[data-element='金'],
+.page:not(.printPreview) [data-element-label='金'] { color: #f2d27a !important; -webkit-text-fill-color: #f2d27a; }
+.page:not(.printPreview) .pillarElement[data-element='木'],
+.page:not(.printPreview) [data-element-label='木'] { color: #5fd38d !important; -webkit-text-fill-color: #5fd38d; }
+.page:not(.printPreview) .pillarElement[data-element='水'],
+.page:not(.printPreview) [data-element-label='水'] { color: #62b6f5 !important; -webkit-text-fill-color: #62b6f5; }
+.page:not(.printPreview) .pillarElement[data-element='火'],
+.page:not(.printPreview) [data-element-label='火'] { color: #ff7b6b !important; -webkit-text-fill-color: #ff7b6b; }
+.page:not(.printPreview) .pillarElement[data-element='土'],
+.page:not(.printPreview) [data-element-label='土'] { color: #f5cf4a !important; -webkit-text-fill-color: #f5cf4a; }
+/* 列印／影印淺色底：深色五行本色 */
+.printPreview:not(.monochrome) .pillarElement[data-element='金'],
+.printPreview:not(.monochrome) [data-element-label='金'] { color: #8a6410 !important; -webkit-text-fill-color: #8a6410; }
+.printPreview:not(.monochrome) .pillarElement[data-element='木'],
+.printPreview:not(.monochrome) [data-element-label='木'] { color: #176e3a !important; -webkit-text-fill-color: #176e3a; }
+.printPreview:not(.monochrome) .pillarElement[data-element='水'],
+.printPreview:not(.monochrome) [data-element-label='水'] { color: #1453a8 !important; -webkit-text-fill-color: #1453a8; }
+.printPreview:not(.monochrome) .pillarElement[data-element='火'],
+.printPreview:not(.monochrome) [data-element-label='火'] { color: #b91c1c !important; -webkit-text-fill-color: #b91c1c; }
+.printPreview:not(.monochrome) .pillarElement[data-element='土'],
+.printPreview:not(.monochrome) [data-element-label='土'] { color: #8a6400 !important; -webkit-text-fill-color: #8a6400; }
+.printPreview.monochrome .pillarElement[data-element],
+.printPreview.monochrome [data-element-label] { color: #000 !important; -webkit-text-fill-color: #000; }
+
+/* 列印淺色底：五行摘要 dd 的棕色規則權重較高，這裡提高權重，讓摘要裡的五行字仍是各自本色 */
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='金'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='金'] { color: #8a6410 !important; -webkit-text-fill-color: #8a6410; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='木'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='木'] { color: #176e3a !important; -webkit-text-fill-color: #176e3a; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='水'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='水'] { color: #1453a8 !important; -webkit-text-fill-color: #1453a8; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='火'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='火'] { color: #b91c1c !important; -webkit-text-fill-color: #b91c1c; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='土'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='土'] { color: #8a6400 !important; -webkit-text-fill-color: #8a6400; }

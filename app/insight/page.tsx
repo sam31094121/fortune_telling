@@ -1195,6 +1195,7 @@ function NoHourTrendCard({
             {Object.entries(balance).map(([element, count]) => (
               <span
                 key={element}
+                data-element-label={element}
                 className={`rounded-full border px-2.5 py-1 text-xs font-bold ${count > 0 ? 'border-cyan-300/35 bg-cyan-300/10 text-cyan-100' : 'border-white/10 text-white/35'}`}
               >
                 {element} {count}
