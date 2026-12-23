@@ -53,8 +53,9 @@ export interface PersonalizedTrackResult {
 export const CLASSICAL_MUSIC_BASE = '/audio/classical';
 
 export const CLASSICAL_CORE_AESTHETIC = {
-  principle: manifest.coreAesthetic.principle,
-  ultimateGoal: manifest.coreAesthetic.ultimateGoal,
+  principle: manifest.coreAesthetic.layerConcept,
+  ultimateGoal: manifest.coreAesthetic.highestGoal,
+  rejectRule: manifest.coreAesthetic.rejectRule,
 } as const;
 
 export const CLASSICAL_TRACKS: ClassicalTrack[] = manifest.tracks.map((t) => ({
