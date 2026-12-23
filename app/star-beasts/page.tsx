@@ -11,6 +11,8 @@ import SelfStarBeastEntry from '@/components/SelfStarBeastEntry';
 import Match3ElementGlyph from '@/components/battlefield/Match3ElementGlyph';
 import match3Styles from '@/components/battlefield/Match3Board.module.css';
 import type { BeastElement } from '@/lib/beast-game/elements';
+import ClassicalTextCitation from '@/components/ClassicalTextCitation';
+import { STAR_BEASTS_CITATIONS } from '@/components/classical-citations';
 
 type Season = 'all' | 'spring' | 'summer' | 'autumn' | 'winter';
 type Form = 'young' | 'awakened';
@@ -375,6 +377,12 @@ export default function StarBeastsPage() {
           </div>
         </article>
       </div>
+      {/* 權威古籍來源：頁尾一般文件流，預設收合；卡片詳情視窗（z-50）開啟時會蓋在其上，不影響操作 */}
+      <ClassicalTextCitation
+        tone="beasts"
+        entries={STAR_BEASTS_CITATIONS}
+        intro="以下四象與二十八宿原文皆逐字核對自維基文庫原典，可點連結查閱。"
+      />
     </main>
   );
 }

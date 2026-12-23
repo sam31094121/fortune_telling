@@ -1,0 +1,161 @@
+/* 權威古籍來源摺疊區塊：低調深色底＋流金細邊，預設收合 */
+.wrap {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 28px auto 0;
+  padding: 0 16px 24px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #e8e2d4;
+  text-align: left;
+}
+
+.taiji {
+  max-width: none;
+  margin-top: 0;
+  padding: 14px 16px 18px;
+  background: #070910;
+}
+
+.details {
+  border: 1px solid rgba(212, 175, 95, 0.38);
+  border-radius: 14px;
+  background: rgba(10, 12, 22, 0.82);
+  overflow: hidden;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f3e0a6;
+  user-select: none;
+}
+
+.summary::-webkit-details-marker { display: none; }
+.summary::marker { content: ''; }
+
+.summary:focus-visible {
+  outline: 2px solid #f3e0a6;
+  outline-offset: -3px;
+}
+
+.summaryText {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 224, 166, 0.55);
+  font-size: 14px;
+  color: #f3e0a6;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.details[open] .chevron { transform: rotate(180deg); }
+
+.body {
+  padding: 4px 16px 16px;
+  border-top: 1px solid rgba(212, 175, 95, 0.22);
+}
+
+.intro {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  color: #cfc7b6;
+}
+
+.list {
+  margin: 0;
+  padding: 0 0 0 1.4em;
+}
+
+.item {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(212, 175, 95, 0.2);
+}
+
+.item:first-child { border-top: 0; padding-top: 4px; }
+
+.book {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #f6e7b4;
+}
+
+.chapter {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e3d6ad;
+}
+
+.era {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #c3bba9;
+}
+
+.quote {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid rgba(212, 175, 95, 0.6);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+  color: #f4efe4;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #d8d1c1;
+}
+
+.noteLabel {
+  font-weight: 700;
+  color: #e3d6ad;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 0 2px;
+  font-size: 14px;
+  color: #f3e0a6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron { transition: none; }
+}

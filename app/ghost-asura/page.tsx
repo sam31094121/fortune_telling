@@ -9,6 +9,8 @@ import type { Metadata } from 'next';
 import { DUAL_COOKIE, gateConfigured, validSession } from '@/lib/dual-chart-auth';
 import GhostAsuraPageClient from './GhostAsuraPageClient';
 import PageBgm from '@/components/audio/PageBgm';
+import ClassicalTextCitation from '@/components/ClassicalTextCitation';
+import { GHOST_ASURA_CITATIONS } from '@/components/classical-citations';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -26,6 +28,12 @@ export default async function GhostAsuraPage() {
       <GhostAsuraPageClient
         unlocked={true}
         configured={true}
+      />
+      {/* 權威古籍來源：放在頁尾一般文件流，預設收合，不擋解盤畫面 */}
+      <ClassicalTextCitation
+        tone="asura"
+        entries={GHOST_ASURA_CITATIONS}
+        intro="以下原文皆逐字核對自 CBETA 大正藏，可點連結查閱原典。"
       />
     </>
   );
