@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ClassicalPageCitation from '@/components/common/ClassicalPageCitation';
 import { SHARE_DESCRIPTION, SHARE_OG_IMAGES, SHARE_TITLE, SHARE_TWITTER_IMAGES } from '@/lib/share-preview';
 
 /**
@@ -33,5 +34,10 @@ export const metadata: Metadata = {
 };
 
 export default function RedLuanHeartbeatLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <ClassicalPageCitation pageId="red-luan-heartbeat" />
+      {children}
+    </>
+  );
 }

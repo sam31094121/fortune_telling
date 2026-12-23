@@ -96,7 +96,7 @@ export default function LifeCodesSection({ result, evidence, onStart, topic, foc
           {evidence.chart.lines.map(line => <p key={line.mode}><b>{line.mode}</b>　{line.text}</p>)}
           <p>{evidence.chart.detail}</p>
         </> : <p>{evidence.status}</p>}
-        <p>數字與命盤的個人判讀 · {evidence.pending} · 出處待補</p>
+        <p>數字與命盤的個人判讀 · {evidence.pending} · 漢・董仲舒《春秋繁露》卷十三〈五行相生第五十九〉（景印文淵閣四庫全書本，維基文庫可查）</p>
       </details>}
     </section>
   );

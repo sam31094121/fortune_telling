@@ -43,6 +43,7 @@ import CodeText from './CodeText';
 import { plainGridReasons, plainPillarText } from './codeLabels';
 import { scrollGridIntoView } from './scroll';
 import { CODE_FOCUS_CELLS, CODE_FOCUS_LABEL, ZONE_PREVIEWS, type CodeFocus } from './visual';
+import { displayTwentyFiveGridSourceChip, displayTwentyFiveGridSourceText } from '@/lib/twenty-five-grid-citation-display';
 import s from './grid25.module.css';
 
 function safe<T>(fn: () => T): T | null { try { return fn(); } catch { return null; } }
@@ -448,7 +449,7 @@ export default function TwentyFiveGridPage() {
               </svg>
               <ol className={s.stages}>{FIVE_ELEMENT_LIFE_CYCLE.map((x) => <li key={x.element}><b style={{ color: ELEMENT_TONES[x.element].lift }}>{x.element}・{x.stage}</b> {x.keywords} → {x.next}</li>)}</ol>
               <p className={s.tag}>{LIFE_CYCLE_LABEL}</p>
-              <p className={s.tag}>相生次序出處：{GENERATION_ORDER_SOURCE.title}（{GENERATION_ORDER_SOURCE.status}）</p>
+              <p className={s.tag}>相生次序出處：{GENERATION_ORDER_SOURCE.title}（{displayTwentyFiveGridSourceText(GENERATION_ORDER_SOURCE.status)}）</p>
             </Zone>
 
             <Zone title="【數字交叉解析】" open={zones.cross} onToggle={() => toggleZone('cross')} preview={ZONE_PREVIEWS.cross} testId="grid25-zone-cross">
@@ -524,8 +525,8 @@ export default function TwentyFiveGridPage() {
               {teacher ? (<>
                 {teacher.categories.map((c) => (
                   <div key={c.id} className={s.cat} data-testid={'grid25-teacher-' + c.id}>
-                    <h3 className={s.h3}>{c.title}<span>{c.label}</span></h3>
-                    <ul className={s.facts}>{c.items.map((f) => <li key={f.text}>{f.text}<small>依據：{f.basis}</small></li>)}</ul>
+                    <h3 className={s.h3}>{c.title}<span>{displayTwentyFiveGridSourceText(c.label)}</span></h3>
+                    <ul className={s.facts}>{c.items.map((f) => <li key={f.text}>{f.text}<small>依據：{displayTwentyFiveGridSourceText(f.basis)}</small></li>)}</ul>
                   </div>
                 ))}
                 {mathFacts && (
@@ -545,20 +546,23 @@ export default function TwentyFiveGridPage() {
                 {asura && asura.context !== 'overview' && <span data-testid="grid25-asura-ctx">正在看：{asura.title}</span>}
               </div>
               {asura ? (<>
-                <ul className={s.asura} key={JSON.stringify(asuraCtx)}>{asura.lines.map((l, i) => <li key={l.mode} style={{ animationDelay: (0.3 + i * 0.35) + 's' }}><i>{l.mode}</i><p>{l.text}<small>依據：{l.basis}</small></p></li>)}</ul>
+                <ul className={s.asura} key={JSON.stringify(asuraCtx)}>{asura.lines.map((l, i) => <li key={l.mode} style={{ animationDelay: (0.3 + i * 0.35) + 's' }}><i>{l.mode}</i><p>{l.text}<small>依據：{displayTwentyFiveGridSourceText(l.basis)}</small></p></li>)}</ul>
                 <p className={s.asuraTag}>{asura.label}</p>
-                <ul className={s.chips}>{asura.sources.map((x) => (
+                <ul className={s.chips}>{asura.sources.map((x) => {
+                  const shown = displayTwentyFiveGridSourceChip(x);
+                  return (
                   <li key={x.title} className={x.status === '待補' ? s.chipPending : x.quote ? s.chipCorpus : s.chipCheck}>
-                    <b>{x.title}</b>{x.quote && <q>{x.quote}</q>}<small>{x.status}</small>{x.approval && <small className={s.chipApproval}>{x.approval}</small>}
-                  </li>))}
+                    <b>{shown.title}</b>{x.quote && <q>{x.quote}</q>}<small>{shown.status}</small>{x.approval && <small className={s.chipApproval}>{x.approval}</small>}
+                  </li>);
+                })}
                 </ul>
                 <p className={s.asuraTag}>{asura.note}</p>
                 {twelve && twelve.status === 'OK' && (<>
                   <button type="button" className={s.toggle} aria-expanded={openTwelve} onClick={() => setOpenTwelve((v) => !v)} data-testid="grid25-twelve-toggle">{TWELVE_CORE_PANEL_TITLE}</button>
                   {openTwelve && (<div data-testid="grid25-twelve">
-                    {themeGroups && (<ul className={s.asura} data-testid="grid25-three-themes">{themeGroups.map((t, i) => <li key={t.title} style={{ animationDelay: (0.1 + i * 0.25) + 's' }}><i>{t.number}</i><p><b>{t.title}</b>{t.lines.map((l, j) => <span key={j}><br />{l.text}<small>{l.sourceLabel}</small></span>)}</p></li>)}</ul>)}
+                    {themeGroups && (<ul className={s.asura} data-testid="grid25-three-themes">{themeGroups.map((t, i) => <li key={t.title} style={{ animationDelay: (0.1 + i * 0.25) + 's' }}><i>{t.number}</i><p><b>{t.title}</b>{t.lines.map((l, j) => <span key={j}><br />{l.text}<small>{displayTwentyFiveGridSourceText(l.sourceLabel)}</small></span>)}</p></li>)}</ul>)}
                     {themes3 && themes3.status === 'OK' && <p className={s.asuraTag}>{themes3.statusLabel}｜{themes3.note}</p>}
-                    <ul className={s.asura}>{twelve.lines.map((x, i) => { const [stage, cat] = (x.tag ?? '').split('｜'); return <li key={stage + i} style={{ animationDelay: (0.2 + i * 0.3) + 's' }}><i>{TWELVE_MARK[STAGE_BY_LABEL[stage]] ?? '·'}</i><p><b>{stage}・{cat}</b><br />{x.text}<small>依據：{x.sourceLabel}</small></p></li>; })}</ul>
+                    <ul className={s.asura}>{twelve.lines.map((x, i) => { const [stage, cat] = (x.tag ?? '').split('｜'); return <li key={stage + i} style={{ animationDelay: (0.2 + i * 0.3) + 's' }}><i>{TWELVE_MARK[STAGE_BY_LABEL[stage]] ?? '·'}</i><p><b>{stage}・{cat}</b><br />{x.text}<small>依據：{displayTwentyFiveGridSourceText(x.sourceLabel ?? '')}</small></p></li>; })}</ul>
                     <p className={s.asuraTag}>{twelve.statusLabel}</p>
                     {twelve.note && <p className={s.asuraTag}>{twelve.note}</p>}
                   </div>)}
