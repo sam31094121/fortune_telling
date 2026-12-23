@@ -34,7 +34,12 @@ export function BaziHeroCard({ view }: {
 
       <div className="mt-5">
         <p className="mb-2.5 text-sm font-black text-white/55"><HomeTranslatedText text={"固定五行星體"} /></p>
-        <FiveElementOrbit view={view.fiveElementOrbit} evidence={view.elementEvidence} />
+        <FiveElementOrbit
+          view={view.fiveElementOrbit}
+          evidence={view.elementEvidence}
+          tenGodsRanked={view.teacher.tenGodsRanked}
+          tenGodsMissing={view.teacher.tenGodsMissing}
+        />
       </div>
     </section>
   );

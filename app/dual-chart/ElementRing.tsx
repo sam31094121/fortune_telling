@@ -5,7 +5,7 @@ import { orbBrushPaths } from './orb-brush-paths';
 import styles from './dual-chart.module.css';
 
 const elements = ['木', '火', '土', '金', '水'] as const;
-const colors = ['#43836a', '#b7584d', '#ab8745', '#84718f', '#477c9b'];
+const colors = ['#43836a', '#b7584d', '#ab8745', '#d4b36a', '#477c9b'];
 const starPoints = [[200,48],[332,143],[282,295],[118,295],[68,143]] as const;
 const textures = ['斜線', '點紋', '方格', '橫線', '直線'];
 function sectorPath(start: number, share: number) {
