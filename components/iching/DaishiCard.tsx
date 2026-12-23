@@ -8,6 +8,14 @@ import type { DaishiForm, DaishiResult } from '@/lib/iching-daishi';
 
 const card = 'rounded-[26px] border border-amber-200/20 bg-[linear-gradient(145deg,rgba(10,12,18,0.98),rgba(32,26,16,0.94)_52%,rgba(8,10,16,0.98))] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-6';
 const ordinal = ['一', '二', '三', '四', '五', '六'];
+/**
+ * 2026-12-23 CLS 修正：輸入規則要等 /api/iching-daishi 回來才出現「如何記錄六次投幣？」、「六次紀錄」銅幣區與頁尾取法，
+ * 首次載入時這些區塊從無到有，把提問表單與「查看本卦與變卦」往下推（桌面 CLS 約 0.10、手機約 0.24～0.28）。
+ * 等待期間先用與正式內容同結構、同文字的佔位（aria-hidden、不可操作），載入後原位換成真正內容，版面不再位移。
+ * 只影響顯示，不改起卦與取辭規則；規則載入失敗時仍照舊只顯示錯誤訊息。
+ */
+const PENDING_STEP_LABELS = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'].map((position, index) => `第 ${index + 1} 次・${position}`);
+const PENDING_TITLE = '《增刪卜易》卷一・占卦法';
 export default function DaishiCard() {
   const [form, setForm] = useState<DaishiForm | null>(null);
   const [values, setValues] = useState<string[][]>(Array.from({length: 6}, () => ['', '', '']));
@@ -87,6 +95,9 @@ export default function DaishiCard() {
       <section className={`${lux.panel} ${lux.panelCool} rounded-[26px] border border-cyan-200/20 bg-[linear-gradient(160deg,#0c0f16,#121d20,#080a10)] p-5 sm:p-6`}>
         <p className={`${lux.eyebrow} ${lux.recordLabel} text-sm tracking-widest text-cyan-100/65`}>六次紀錄</p>
         <h2 className="sr-only font-bold text-cyan-50">由下而上，逐次成爻</h2>
+        {!form && !error && <details className={lux.instructions} aria-hidden="true" inert>
+          <summary tabIndex={-1}>如何記錄六次投幣？</summary>
+        </details>}
         {form && <details className={lux.instructions}>
           <summary>如何記錄六次投幣？</summary>
           <p>{form.instructions}</p>
@@ -94,6 +105,22 @@ export default function DaishiCard() {
         </details>}
         <form onSubmit={event => { event.preventDefault(); void submit(); }}>
           <label className="mt-2 block text-amber-100">這次想問什麼？<textarea required maxLength={500} value={question} onChange={event => { change(0, values[0]); setQuestion(event.target.value); }} className={`${lux.field} mt-2 block w-full rounded-xl border border-amber-100/20 bg-[#111722] p-3 text-white`} rows={2} /></label>
+          {!form && !error && <div aria-hidden="true" inert className={`${lux.tray} mt-3 rounded-2xl border border-amber-200/20 bg-black/20 p-3 sm:p-5`}>
+            <div className={lux.progress}>
+              {PENDING_STEP_LABELS.map((label, index) => <button key={label} type="button" tabIndex={-1} disabled className={lux.step} aria-current={index === 0 ? 'step' : undefined}><span aria-hidden>{ordinal[index]}</span></button>)}
+            </div>
+            <h3 className="mt-2 text-center font-serif text-xl text-amber-100">{PENDING_STEP_LABELS[0]}</h3>
+            <p className="mt-1 text-center text-sm text-white/70">投完三枚銅錢，點下方銅幣記錄實際朝上的面。</p>
+            <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-5">{[0, 1, 2].map(index => <div key={index} className="text-center">
+              <p className="mb-2 text-xs tracking-widest text-amber-100/70">第 {index + 1} 枚</p>
+              <button type="button" tabIndex={-1} disabled className={styles.coin} data-face="unset">
+                <span className={styles.bezel} /><span className={styles.dial} /><span className={styles.chapterRing} /><span className={styles.reflection} />
+                <span className={styles.engraving}>？</span>
+              </button>
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row">{['字', '背'].map(side => <button key={side} type="button" tabIndex={-1} disabled className={`min-h-11 flex-1 rounded-lg border font-serif text-base font-semibold tracking-[0.16em] ${side === '字' ? 'border-[#e2e0d6]/40 bg-[#d1d2cc] text-[#45443e]' : 'border-[#c4a76b]/30 bg-[#101115] text-[#bfa778]'}`}>{side}面</button>)}</div>
+            </div>)}</div>
+            <button type="button" tabIndex={-1} disabled className={`${lux.secondary} mt-5 min-h-12 w-full rounded-xl border border-amber-200/40 bg-amber-200/10 py-3 text-amber-100 disabled:opacity-40`}>確認第一次</button>
+          </div>}
           {form && <div className={`${lux.tray} mt-3 rounded-2xl border border-amber-200/20 bg-black/20 p-3 sm:p-5`}>
             <div className={lux.progress} role="group" aria-label="六次紀錄進度">
               {form.fields.map((field,index) => <button key={field.label} type="button"
@@ -207,6 +234,7 @@ export default function DaishiCard() {
         </details>
         </details>
       </section>}
+      {!form && !error && <p aria-hidden="true" className="px-2 text-center text-sm leading-6 text-amber-100/55">取法：{PENDING_TITLE}・不使用時辰或舊評分</p>}
       {form && <p className="px-2 text-center text-sm leading-6 text-amber-100/55">取法：{form.title}・不使用時辰或舊評分</p>}
     </div>
   </main>;

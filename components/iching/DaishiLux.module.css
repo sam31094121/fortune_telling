@@ -84,7 +84,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.72rem !important;
+  font-size: 0.875rem !important; /* 2026-12-23：小標至少 14px */
   letter-spacing: 0.22em !important;
   color: #c9b483 !important;
 }
