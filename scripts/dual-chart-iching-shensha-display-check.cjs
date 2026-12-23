@@ -75,10 +75,24 @@ function inspectShenShaScreenStyles(css) {
 
 function buildDualChart() {
   const tsc = require.resolve('typescript/bin/tsc', { paths: [root] });
-  execFileSync(process.execPath, [tsc, 'lib/dual-chart.ts', '--outDir', OUT_DIR, '--rootDir', '.',
+  // 單檔 tsc 不載入專案 paths。只沿用別名，保留原本的編譯選項和檢查入口。
+  const { paths } = require('../tsconfig.json').compilerOptions;
+  const config = path.join(OUT_DIR, 'tsconfig.json');
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(config, JSON.stringify({
+    compilerOptions: { baseUrl: root, paths, jsx: 'react-jsx', types: ['node', 'next'] },
+    files: [path.join(root, 'lib/dual-chart.ts')],
+  }));
+  execFileSync(process.execPath, [tsc, '--project', config, '--outDir', OUT_DIR, '--rootDir', '.',
     '--module', 'commonjs', '--target', 'es2022', '--moduleResolution', 'node', '--resolveJsonModule',
-    '--esModuleInterop', '--types', 'node', '--skipLibCheck'], { cwd: root, stdio: 'pipe', windowsHide: true });
-  return require(path.join(OUT_DIR, 'lib', 'dual-chart.js'));
+    '--esModuleInterop', '--skipLibCheck'], { cwd: root, stdio: 'pipe', windowsHide: true });
+  // CommonJS 仍保留 @/，限定在載入本次編譯產物時解析。
+  const unregister = require('tsconfig-paths').register({ baseUrl: OUT_DIR, paths });
+  try {
+    return require(path.join(OUT_DIR, 'lib', 'dual-chart.js'));
+  } finally {
+    unregister();
+  }
 }
 
 function loadPillarGrid() {

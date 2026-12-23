@@ -86,24 +86,27 @@ export default function InstallDesktopShortcut() {
     const ua = navigator.userAgent;
     const mobile = /iPhone|iPod/i.test(ua) || (/Android/i.test(ua) && /\bMobile\b/i.test(ua));
     const platform = detectGuide();
+    const inApp = platform === 'line' || !!detectInAppBrowser(ua) || /MicroMessenger|TikTok|BytedanceWebview|FBMessenger|ThreadsApp|;\s*wv\b/i.test(ua);
     setPhone(mobile);
     setGuide(platform);
     if (mobile) {
       const { search, href } = window.location;
-      setEmbedded(platform !== 'line' && (!!detectInAppBrowser(ua) || /MicroMessenger|TikTok|BytedanceWebview|FBMessenger|ThreadsApp|;\s*wv\b/i.test(ua)));
+      setEmbedded(platform !== 'line' && inApp);
       triedExternal.current = platform === 'line' && (externalOpenFailed(search, 'line') || wantsInstallSheet(search));
       if (triedExternal.current || (platform === 'ios' && wantsInstallSheet(search))) setOpen(true);
       if (platform !== 'line' && wantsInstallSheet(search)) {
         window.history.replaceState(window.history.state, '', stripInstallParams(href));
       }
     }
-    setMode(isStandalone() ? 'standalone' : 'ready');
+    // 全站與獨立盾牌共用 scope，視窗模式無法識別桌面圖示。內建瀏覽器仍須能轉出。
+    setMode(isStandalone() && !(mobile && inApp) ? 'standalone' : 'ready');
     const onPrompt = (event: Event) => {
       event.preventDefault();
       promptRef.current = event as InstallPromptEvent;
       setMode(current => current === 'checking' ? 'ready' : current);
     };
     const onInstalled = () => {
+      if (mobile && platform === 'line') return;
       promptRef.current = null;
       setOpen(false);
       setNote('');
@@ -158,12 +161,12 @@ export default function InstallDesktopShortcut() {
     setOpen(value => phone || !value);
   };
 
-  if (mode === 'standalone' || mode === 'installed') {
+  if ((!phone && mode === 'standalone') || mode === 'installed') {
     return (
       <section className={styles.wrap} lang="zh-Hant" data-install-shortcut data-install-state={mode} data-phone={phone}>
         <p className={styles.done} role="status">
           <img className={styles.doneShield} src="/pwa/shensha-0800-192.png" alt="" aria-hidden="true" width={36} height={36} draggable={false} />
-          <span>{mode === 'standalone' ? '已從桌面捷徑開啟' : '已加到桌面，之後點 0800 盾牌就能直接打開'}</span>
+          <span>{phone ? '瀏覽器已確認安裝' : mode === 'standalone' ? '已從桌面捷徑開啟' : '已加到桌面，之後點 0800 盾牌就能直接打開'}</span>
         </p>
       </section>
     );
@@ -182,7 +185,7 @@ export default function InstallDesktopShortcut() {
       >
         <img className={styles.shield} src="/pwa/shensha-0800-192.png" alt="" aria-hidden="true" width={40} height={40} draggable={false} />
         <span className={styles.label}>
-          <span className={styles.main}>{phone ? '安裝到桌面' : '加到桌面捷徑'}</span>
+          <span className={styles.main}>{!phone ? '加到桌面捷徑' : mode === 'standalone' ? '找不到桌面圖示？' : '安裝到桌面'}</span>
           {!phone && <span className={styles.sub}>下次點桌面的 0800 盾牌，就能直接打開</span>}
         </span>
         {!phone && <span className={styles.plus} aria-hidden="true">＋</span>}
