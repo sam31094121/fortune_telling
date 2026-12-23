@@ -11,6 +11,8 @@
  * 人設只講他自己的過去；不對客人說死、不威脅客人、不提供任何法術或物品。
  */
 
+import { ASURA_ALL_17_CARD_IDS, ASURA_AMBIGUOUS_HEDGE_WORDS, ASURA_SPEECH_RULES, buildAsuraMasterSystemPrompt } from './asura-classical-knowledge';
+
 export interface GhostTrial { stage: '逆天' | '天罰' | '贖罪' | '涅槃'; text: string }
 
 export const GHOST_TEACHER_PERSONA = {
@@ -30,4 +32,12 @@ export const GHOST_TEACHER_PERSONA = {
   voice: '我逆過天。萬劫不復，一筆一筆還。如今每破一道，都是贖罪。',
   /** 座右銘：他的底氣，收壇時回扣。 */
   motto: '心不死，道不生',
+  /** 全站十七張卡片可查證正統古籍與西方公認原典貫通範圍（單一可信來源）。 */
+  classicalKnowledgeScope: ASURA_ALL_17_CARD_IDS,
+  /** 有來源就敢直講、無來源絕不亂編三大話術鐵律。 */
+  speechPrinciples: ASURA_SPEECH_RULES,
+  /** 嚴禁使用之模稜兩可含糊詞彙。 */
+  forbiddenHedgeWords: ASURA_AMBIGUOUS_HEDGE_WORDS,
+  /** 取得全站十七卡貫通話術總綱。 */
+  buildMasterDirective: buildAsuraMasterSystemPrompt,
 } as const;

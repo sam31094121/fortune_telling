@@ -18,6 +18,15 @@ import { authoritySummary } from '@/lib/ziwei/wording-authority';
 import type { LifeTeacherResult, NarrativeTeacherResult, PalaceAnalysisContext, PalaceId, StructureTeacherResult, TeacherId } from './types';
 import { INSUFFICIENT_DATA } from './types';
 import { selectGhostAsuraLines } from './ghost-asura-lines';
+import { ASURA_AMBIGUOUS_HEDGE_WORDS, ASURA_SPEECH_RULES, buildAsuraMasterSystemPrompt } from '@/lib/asura-classical-knowledge';
+
+/** 全站十七卡正統典籍貫通話術總綱（供鬼魅老師與阿修羅話術共用，無外部 AI 亂編）。 */
+export const ASURA_CLASSICAL_SPEECH_DIRECTIVE = {
+  rules: ASURA_SPEECH_RULES,
+  forbiddenHedgeWords: ASURA_AMBIGUOUS_HEDGE_WORDS,
+  masterPrompt: buildAsuraMasterSystemPrompt('insight'),
+  fullSitePrompt: buildAsuraMasterSystemPrompt(),
+} as const;
 
 /**
  * TeacherModelRouter（Phase 1 精簡版，規格「十九」）：老師角色不綁死模型品牌——

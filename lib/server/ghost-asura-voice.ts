@@ -27,6 +27,7 @@
  */
 
 import 'server-only';
+import { ASURA_AMBIGUOUS_HEDGE_REGEX } from '@/lib/asura-classical-knowledge';
 
 export interface AsuraVoiceEntry {
   declaration?: string;
@@ -403,7 +404,7 @@ export function lintAsuraVoice(text: string): string[] {
   if (/[!！]/.test(text)) problems.push('不用驚嘆號');
   if (/(嗎|吧|呢|請|希望|拜託|好不好)/.test(text)) problems.push('不求認同');
   if (/(因為|所以|之所以)/.test(text)) problems.push('不解釋原因');
-  if (/(可能|也許|或許|大概)/.test(text)) problems.push('言出必中，不含糊');
+  if (ASURA_AMBIGUOUS_HEDGE_REGEX.test(text)) problems.push('言出必中，不含糊');
   if (/(笨|蠢|廢物|可憐|活該|弱者|沒用)/.test(text)) problems.push('不羞辱客人');
   if (/(委屈|無奈|可惜|沒人懂我|誤會我)/.test(text)) problems.push('不自憐');
   if (/(你會|你將|明年|下個月|一定會發生)/.test(text)) problems.push('不做具體預言');

@@ -107,6 +107,18 @@ export default function AsuraConversation({ birthInput }: { birthInput: Complete
             </p>
             <p className={styles.question}>{turn.question}</p>
             <p className={styles.answer} data-asura-conversation-answer>{turn.result.answer}</p>
+            {turn.result.classicalSources && turn.result.classicalSources.length > 0 && (
+              <details className={styles.note} data-asura-conversation-sources>
+                <summary>查看本段可查證古籍出處（{turn.result.classicalSources.length} 筆）</summary>
+                <ul>
+                  {turn.result.classicalSources.map((src, srcIdx) => (
+                    <li key={srcIdx}>
+                      <a href={src.url} target="_blank" rel="noreferrer">《{src.title}》{src.chapter}</a>（{src.eraAuthor}）
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             {turn.result.scopeNote && <p className={styles.note} data-asura-conversation-scope>{turn.result.scopeNote}</p>}
           </li>
         ))}

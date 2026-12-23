@@ -2,6 +2,7 @@ import 'server-only';
 import { calculateDualChart } from '@/lib/dual-chart';
 import { computeGhostAsuraDisplay, normalizeAsuraInput } from './ghost-asura-display';
 import { buildAsuraThreeCoreVoice } from './asura-three-core-voice';
+import { formatAsuraCardCitationBrief } from '@/lib/asura-classical-knowledge';
 import type { AsuraThreeCoreVoice } from './asura-three-core-voice';
 import type { AsuraDisplay, AsuraDisplaySection } from '@/lib/ghost-asura-display-contract';
 import type { AsuraConversationIntent, AsuraConversationResponse, AsuraConversationTopic } from '@/lib/ghost-asura-conversation-contract';
@@ -55,7 +56,7 @@ export function conversationFromDisplay(display: AsuraDisplay, topic: AsuraConve
   return {
     status: pieces.length ? 'READY' : 'UNAVAILABLE', topic, intent, step,
     answer: pieces.length ? pieces.join('\n\n') : intent === 'why' ? '這段解說目前沒有可對應的印記依據，不補作判斷。' : '這份解說目前沒有對應內容。', options,
-    ...(intent === 'why' ? { basis } : {}),
+    ...(intent === 'why' ? { basis, classicalSources: (() => { const seen = new Set<string>(); return [...formatAsuraCardCitationBrief('ghost-asura'), ...formatAsuraCardCitationBrief('dual-chart')].filter((s) => { const k = s.title + '|' + s.chapter; if (seen.has(k)) return false; seen.add(k); return true; }); })() } : {}),
     scopeNote: nonempty([
       scopeNote,
       intent === 'why' ? '這裡列出本段實際引用的印記，來源核定範圍仍以原解說為準。' : null,
