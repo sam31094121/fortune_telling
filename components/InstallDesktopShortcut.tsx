@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { detectInAppBrowser, externalOpenFailed, stripInstallParams, wantsInstallSheet, withOpenExternalBrowser } from '../lib/install-shield';
 import styles from './InstallDesktopShortcut.module.css';
 
 /**
@@ -51,6 +52,7 @@ const GUIDES: Record<Guide, { title: string; steps: string[] }> = {
 };
 
 const PHONE_GUIDES = {
+  embedded: '點選單 → 用外部瀏覽器開啟',
   line: 'LINE ⋯ → 以預設瀏覽器開啟',
   ios: 'Safari 分享 → 加入主畫面 → 新增',
   android: 'Chrome ⋮ → 加到主畫面或安裝',
@@ -72,6 +74,8 @@ function isStandalone() {
 
 export default function InstallDesktopShortcut() {
   const [phone, setPhone] = useState(false);
+  const [embedded, setEmbedded] = useState(false);
+  const triedExternal = useRef(false);
   const [mode, setMode] = useState<Mode>('checking');
   const [open, setOpen] = useState(false);
   const [guide, setGuide] = useState<Guide>('desktop');
@@ -80,8 +84,19 @@ export default function InstallDesktopShortcut() {
 
   useEffect(() => {
     const ua = navigator.userAgent;
-    setPhone(/iPhone|iPod/i.test(ua) || (/Android/i.test(ua) && /\bMobile\b/i.test(ua)));
-    setGuide(detectGuide());
+    const mobile = /iPhone|iPod/i.test(ua) || (/Android/i.test(ua) && /\bMobile\b/i.test(ua));
+    const platform = detectGuide();
+    setPhone(mobile);
+    setGuide(platform);
+    if (mobile) {
+      const { search, href } = window.location;
+      setEmbedded(platform !== 'line' && (!!detectInAppBrowser(ua) || /MicroMessenger|TikTok|BytedanceWebview|FBMessenger|ThreadsApp|;\s*wv\b/i.test(ua)));
+      triedExternal.current = platform === 'line' && (externalOpenFailed(search, 'line') || wantsInstallSheet(search));
+      if (triedExternal.current || (platform === 'ios' && wantsInstallSheet(search))) setOpen(true);
+      if (platform !== 'line' && wantsInstallSheet(search)) {
+        window.history.replaceState(window.history.state, '', stripInstallParams(href));
+      }
+    }
     setMode(isStandalone() ? 'standalone' : 'ready');
     const onPrompt = (event: Event) => {
       event.preventDefault();
@@ -103,6 +118,18 @@ export default function InstallDesktopShortcut() {
   }, []);
 
   const onClick = async () => {
+    if (phone && guide === 'line') {
+      setOpen(true);
+      if (!triedExternal.current) {
+        triedExternal.current = true;
+        try {
+          window.location.assign(withOpenExternalBrowser(window.location.href));
+        } catch {
+          // LINE 拒絕導覽時保留同一行手動操作。
+        }
+      }
+      return;
+    }
     const pending = promptRef.current;
     if (pending) {
       promptRef.current = null;
@@ -163,7 +190,7 @@ export default function InstallDesktopShortcut() {
 
       {open && phone && guide !== 'desktop' ? (
         <div id="zbs-install-guide" className={styles.guide} data-install-guide={guide} role="status">
-          {note || PHONE_GUIDES[guide]}
+          {note || PHONE_GUIDES[embedded ? 'embedded' : guide]}
         </div>
       ) : open && (
         <div id="zbs-install-guide" className={styles.guide} data-install-guide={guide}>
