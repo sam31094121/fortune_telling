@@ -3,7 +3,7 @@
   "short_name": "紫微八字",
   "id": "/ziwei-bazi-shensha",
   "start_url": "/ziwei-bazi-shensha",
-  "scope": "/",
+  "scope": "/ziwei-bazi-shensha",
   "display": "standalone",
   "background_color": "#080c20",
   "theme_color": "#080c20",

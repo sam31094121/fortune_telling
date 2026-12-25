@@ -162,3 +162,10 @@
   .wrap[data-css-standalone="on"] .doneCss { display: flex; }
   .wrap[data-css-standalone="on"] .installUi { display: none; }
 }
+
+/* 友善步驟說明：一句話說明＋大號碼步驟 */
+.lead { margin: -4px 0 10px; font-size: 15px; font-weight: 600; line-height: 1.55; color: #e6e0fa; }
+.steps { text-align: left; }
+.stepNo { width: 30px; height: 30px; font-size: 16px; }
+.guide .copy { margin-top: 4px; margin-bottom: 12px; min-height: 48px; }
+.steps + .copy { margin-top: 12px; margin-bottom: 0; }

@@ -43,11 +43,6 @@ export const metadata: Metadata = {
 };
 
 export default function ZiweiBaziShenshaLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      {/* 全站 app/manifest.ts 會輸出 /manifest.webmanifest，瀏覽器只認第一個 manifest，所以在這裡先放這一頁專屬的 0800 盾牌 manifest。 */}
-      <link rel="manifest" href="/manifest-ziwei-bazi-shensha.webmanifest" />
-      {children}
-    </>
-  );
+  // 桌面捷徑設定只由 page.tsx 的 metadata.manifest 輸出一份，這裡不再手動加 <link>，避免同一頁出現兩份。
+  return children;
 }
