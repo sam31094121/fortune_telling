@@ -23,7 +23,9 @@ function buildShareUrl() {
   const host = window.location.hostname;
   const origin = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' ? 'https://heaven-earth-humanity-pair.vercel.app' : window.location.origin;
   // 版本號 4：讓 LINE 重新抓取最新預覽圖。
-  return withShareVersion(origin + SHARE_PATH).replace(/([?&])v=[^&#]*/, '$1v=4');
+  // 專屬網址上，首頁 / 就是紫微八字神煞頁，分享時直接給專屬網址首頁。
+  const path = host.toLowerCase() === 'ziwei-0800.vercel.app' ? '/' : SHARE_PATH;
+  return withShareVersion(origin + path).replace(/([?&])v=[^&#]*/, '$1v=4');
 }
 function buildShareMessage() {
   return SHARE_INVITE + '\n' + buildShareUrl();

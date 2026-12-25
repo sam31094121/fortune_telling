@@ -110,6 +110,12 @@ function isStandalone(): boolean {
 export default function InstallShield080() {
   const pathname = usePathname();
   // 安裝入口集中在首頁；離開首頁即卸載，連同說明面板與手機掛載容器一起清理。
+  // 紫微八字神煞專屬網址的首頁 / 其實是紫微八字神煞頁，那裡只放它自己的 0800 盾牌安裝按鈕，不放首頁的 080 金盾牌。
+  const [dedicatedZiwei, setDedicatedZiwei] = useState(false);
+  useEffect(() => {
+    setDedicatedZiwei((window.location.hostname || '').toLowerCase() === 'ziwei-0800.vercel.app');
+  }, []);
+  if (dedicatedZiwei) return null;
   return pathname === '/' ? <HomeInstallShield080 /> : null;
 }
 

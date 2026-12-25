@@ -24,6 +24,14 @@ type Step = { text: string; hint?: string };
 /** 系統安裝視窗通常在開頁後很快送出；等這麼久還沒來，才判定「這次不能自動安裝」。 */
 export const AUTO_PROMPT_WAIT_MS = 2500;
 
+/** 紫微八字神煞的專屬獨立網址：在這裡安卓 Chrome 會把它當成全新的 App，一鍵就能跳出安裝視窗。 */
+export const DEDICATED_INSTALL_HOST = 'ziwei-0800.vercel.app';
+export const DEDICATED_INSTALL_URL = 'https://ziwei-0800.vercel.app/?install=1';
+
+export function isDedicatedInstallHost(host: string) {
+  return (host || '').split(':')[0].trim().toLowerCase() === DEDICATED_INSTALL_HOST;
+}
+
 export const GUIDES: Record<Guide, { title: string; steps: Step[] }> = {
   line: {
     title: '先換到手機瀏覽器',
@@ -112,8 +120,8 @@ function detectGuide(): Guide {
 }
 
 export type InstallView = {
-  /** native＝系統安裝視窗可用；manual＝要照步驟；wait＝還在等系統安裝視窗 */
-  path: 'native' | 'manual' | 'wait';
+  /** native＝系統安裝視窗可用；manual＝要照步驟；wait＝還在等系統安裝視窗；jump＝舊網址上的安卓 Chrome 一鍵前往專屬網址安裝 */
+  path: 'native' | 'manual' | 'wait' | 'jump';
   button: string;
   line: string;
   /** 安卓 Chrome 不能自動安裝：主站裝過也能再放一個盾牌 */
@@ -121,11 +129,13 @@ export type InstallView = {
 };
 
 /** 依瀏覽器與「系統安裝視窗有沒有來」決定按鈕文字與那一句短話。 */
-export function chooseInstallView(guide: Guide, canAuto: boolean, settled: boolean, phone: boolean): InstallView {
+export function chooseInstallView(guide: Guide, canAuto: boolean, settled: boolean, phone: boolean, dedicatedHost = false): InstallView {
   const inApp = guide === 'line' || guide === 'inapp';
   if (canAuto && !inApp) return { path: 'native', button: '一鍵裝上 0800 盾牌', line: '點一下，把 0800 盾牌放上桌面', dual: false };
   if (guide === 'android') {
     if (!settled) return { path: 'wait', button: '安裝到桌面', line: '點一下，把 0800 盾牌放上桌面', dual: false };
+    // 舊網址：手機已裝過主站時系統不給安裝視窗，改成一鍵帶去專屬網址，到那裡再點一下就能跳出安裝視窗。
+    if (!dedicatedHost) return { path: 'jump', button: '前往專屬頁一鍵裝 0800 盾牌', line: '點一下，到專屬頁就能一鍵裝上', dual: true };
     return { path: 'manual', button: '按這裡多放一個 0800 盾牌', line: '主站裝過了也能裝，兩個圖示都能留', dual: true };
   }
   if (guide === 'samsung') return { path: 'manual', button: '按這裡放上 0800 盾牌', line: '跟著三步，盾牌就上桌面', dual: false };
@@ -160,6 +170,8 @@ export default function InstallDesktopShortcut() {
   const [awaitingInstall, setAwaitingInstall] = useState(false);
   // 從桌面 App 模式打開時，伺服器先畫出的是安裝按鈕；交給 CSS 依 display-mode 直接顯示「已安裝在桌面」，畫面就不會先閃按鈕再跳掉（避免跳動）。
   const [cssStandaloneSafe, setCssStandaloneSafe] = useState(true);
+  // 是否正在專屬獨立網址上（開頁後才判斷，伺服器與第一次畫面保持一致）。
+  const [dedicatedHost, setDedicatedHost] = useState(false);
   const promptRef = useRef<InstallPromptEvent | null>(null);
 
   useEffect(() => {
@@ -167,6 +179,7 @@ export default function InstallDesktopShortcut() {
     const mobile = /iPhone|iPod/i.test(ua) || (/Android/i.test(ua) && /\bMobile\b/i.test(ua));
     const platform = detectGuide();
     const inApp = platform === 'line' || platform === 'inapp';
+    setDedicatedHost(isDedicatedInstallHost(window.location.hostname));
     setCssStandaloneSafe(!(mobile && inApp));
     setPhone(mobile);
     setGuide(platform);
@@ -354,12 +367,27 @@ export default function InstallDesktopShortcut() {
   const current = GUIDES[guide];
   const inAppGuide = guide === 'line' || guide === 'inapp';
   const showRetry = canAuto && !inAppGuide;
-  const view = chooseInstallView(guide, canAuto || awaitingInstall || prompting, settled, phone);
+  const view = chooseInstallView(guide, canAuto || awaitingInstall || prompting, settled, phone, dedicatedHost);
   const showCopy = (inAppGuide || view.dual) && !awaitingInstall;
   return (
     <section className={styles.wrap} lang="zh-Hant" data-install-shortcut data-install-state={mode} data-phone={phone} data-css-standalone={cssStandaloneSafe ? 'on' : 'off'} data-install-auto={canAuto ? 'ready' : 'wait'} data-install-path={view.path}>{earlyPhoneOrder}
       {cssStandaloneSafe && doneBox('✓ 已安裝在桌面，歡迎回來', true)}
       <div className={styles.installUi}>
+      {view.path === 'jump' ? (
+        <a
+          className={styles.button}
+          href={DEDICATED_INSTALL_URL}
+          style={{ textDecoration: 'none', boxSizing: 'border-box' }}
+          data-install-button
+          data-install-jump
+        >
+          <img className={styles.shield} src="/pwa/shensha-0800-192.png" alt="" aria-hidden="true" width={40} height={40} draggable={false} />
+          <span className={styles.label}>
+            <span className={styles.main}>{view.button}</span>
+          </span>
+          {!phone && <span className={styles.plus} aria-hidden="true">＋</span>}
+        </a>
+      ) : (
       <button
         type="button"
         className={styles.button}
@@ -376,7 +404,20 @@ export default function InstallDesktopShortcut() {
         </span>
         {!phone && <span className={styles.plus} aria-hidden="true">＋</span>}
       </button>
+      )}
       <p style={lineStyle} data-install-line>{view.line}</p>
+      {view.path === 'jump' && !open && (
+        <button
+          type="button"
+          data-install-fallback
+          aria-expanded={open}
+          aria-controls="zbs-install-guide"
+          onClick={() => setOpen(true)}
+          style={{ alignSelf: 'center', minHeight: 44, padding: '4px 12px', border: 'none', background: 'transparent', color: '#fff3b0', fontSize: 15, fontWeight: 700, textDecoration: 'underline', cursor: 'pointer' }}
+        >
+          也可以照步驟自己加
+        </button>
+      )}
 
       {open && (
         <div id="zbs-install-guide" className={styles.guide} data-install-guide={guide} data-install-dual={view.dual ? 'yes' : undefined}>

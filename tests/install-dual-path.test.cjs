@@ -57,7 +57,7 @@ test('Android Chrome without prompt (main site already installed) -> dual-icon s
   const waiting = M.chooseInstallView('android', false, false, true);
   assert.equal(waiting.path, 'wait');
   assert.equal(waiting.dual, false);
-  const v = M.chooseInstallView('android', false, true, true);
+  const v = M.chooseInstallView('android', false, true, true, true);
   assert.equal(v.path, 'manual');
   assert.equal(v.dual, true);
   assert.equal(v.button, '按這裡多放一個 0800 盾牌');
@@ -100,4 +100,41 @@ test('elder-friendly: every visible guide line is short and has no technical wor
   const src = fs.readFileSync('components/InstallDesktopShortcut.tsx', 'utf8');
   assert.doesNotMatch(src, /PWA|Service Worker|Manifest/);
   for (const s of ['重新嘗試一鍵安裝', '一鍵複製網址', '複製本頁網址', '已複製！', '已安裝在桌面']) assert.ok(src.includes(s), s);
+});
+
+test('old site on Android Chrome without prompt -> one tap to the dedicated install page', () => {
+  const v = M.chooseInstallView('android', false, true, true);
+  assert.equal(v.path, 'jump');
+  assert.equal(v.button, '前往專屬頁一鍵裝 0800 盾牌');
+  assert.equal(v.line, '點一下，到專屬頁就能一鍵裝上');
+  assert.equal(M.DEDICATED_INSTALL_URL, 'https://ziwei-0800.vercel.app/?install=1');
+  assert.equal(M.isDedicatedInstallHost('ziwei-0800.vercel.app'), true);
+  assert.equal(M.isDedicatedInstallHost('ZIWEI-0800.vercel.app:443'), true);
+  assert.equal(M.isDedicatedInstallHost('heaven-earth-humanity-pair.vercel.app'), false);
+  const src = fs.readFileSync('components/InstallDesktopShortcut.tsx', 'utf8');
+  assert.match(src, /data-install-jump/);
+  assert.match(src, /也可以照步驟自己加/);
+});
+
+test('dedicated site on Android Chrome without prompt keeps the shortcut guide, no loop back', () => {
+  const v = M.chooseInstallView('android', false, true, true, true);
+  assert.equal(v.path, 'manual');
+  assert.equal(v.button, '按這裡多放一個 0800 盾牌');
+});
+
+test('dedicated host routing: root shows the shensha page and its own root-scoped manifest', () => {
+  const mw = fs.readFileSync('middleware.ts', 'utf8');
+  assert.match(mw, /ziwei-0800\.vercel\.app/);
+  assert.match(mw, /manifest-ziwei-0800-origin\.webmanifest/);
+  assert.match(mw, /\/ziwei-bazi-shensha/);
+  const man = JSON.parse(fs.readFileSync('public/manifest-ziwei-0800-origin.webmanifest', 'utf8'));
+  assert.equal(man.start_url, '/');
+  assert.equal(man.scope, '/');
+  assert.equal(man.id, '/');
+  assert.equal(man.short_name, '紫微八字');
+  assert.equal(man.display, 'standalone');
+  assert.equal(man.icons.length, 3);
+  for (const icon of man.icons) assert.ok(fs.existsSync('public' + icon.src), icon.src);
+  const old = JSON.parse(fs.readFileSync('public/manifest-ziwei-bazi-shensha.webmanifest', 'utf8'));
+  assert.equal(old.start_url, '/ziwei-bazi-shensha');
 });

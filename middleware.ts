@@ -8,7 +8,38 @@ import { NextRequest, NextResponse } from 'next/server';
  */
 const ADMIN_COOKIE_NAME = 'admin_master_key';
 
+/**
+ * 紫微八字神煞的專屬獨立網址。在這個網址上：
+ * 首頁 / 直接顯示 /ziwei-bazi-shensha，桌面捷徑設定改用「整個網址都是它的」那一份（起點與範圍都是 /），
+ * 讓安卓 Chrome 把它當成一個全新的獨立 App，就算手機已裝過主站「太極命理」也能跳出一鍵安裝視窗。
+ * 其他網址（主站、本機）完全不受影響。
+ */
+export const ZIWEI_DEDICATED_HOST = 'ziwei-0800.vercel.app';
+
+function hostOf(request: NextRequest) {
+  const raw = request.headers.get('host') || request.nextUrl.host || '';
+  return raw.split(',')[0].trim().split(':')[0].toLowerCase();
+}
+
 export function middleware(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+  if (hostOf(request) === ZIWEI_DEDICATED_HOST) {
+    if (path === '/') {
+      const url = request.nextUrl.clone();
+      url.pathname = '/ziwei-bazi-shensha';
+      return NextResponse.rewrite(url);
+    }
+    if (path === '/manifest-ziwei-bazi-shensha.webmanifest') {
+      const url = request.nextUrl.clone();
+      url.pathname = '/manifest-ziwei-0800-origin.webmanifest';
+      return NextResponse.rewrite(url);
+    }
+    // 其餘路徑（含後台鎖）照原本規則處理。
+  }
+  const adminPath = path === '/platform-center' || path.startsWith('/platform-center/')
+    || path === '/platform-control-center' || path.startsWith('/platform-control-center/')
+    || path.startsWith('/api/platform-center') || path.startsWith('/api/platform-control-center');
+  if (!adminPath) return NextResponse.next();
   if (process.env.NODE_ENV !== 'production') return NextResponse.next();
   if (request.cookies.get(ADMIN_COOKIE_NAME)?.value) return NextResponse.next();
   return new NextResponse('Not Found', {
@@ -19,6 +50,8 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/',
+    '/manifest-ziwei-bazi-shensha.webmanifest',
     '/platform-center/:path*',
     '/platform-control-center/:path*',
     '/api/platform-center/:path*',

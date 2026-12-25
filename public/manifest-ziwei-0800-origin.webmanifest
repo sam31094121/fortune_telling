@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "紫微八字・0800 命運情報局",
+  "short_name": "紫微八字",
+  "description": "一鍵打開紫微八字神煞，免費看個人命盤與流年運勢。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    { "src": "/pwa/shensha-0800-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/shensha-0800-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/shensha-0800-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
