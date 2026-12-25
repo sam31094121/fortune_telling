@@ -10,38 +10,41 @@
  */
 
 import HomeTranslatedText from '@/components/HomeTranslatedText';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import {
+  BAZI_TEN_GOD_ORDER,
+  buildFiveElementClickReading,
+  buildTenGodClickReading,
+  visualTierFromPercent,
+} from '@/lib/bazi-five-element-asura-reading';
 import type { FiveElementOrbitItem, FiveElementOrbitViewModel } from './adapter';
+import styles from './FiveElementOrbit.module.css';
 
 type ElementKey = FiveElementOrbitItem['element'];
 
-/** 五角星體位置（與 SVG 軌道錨點對齊，% 座標） */
+/** 黃金比例正五邊形圓心（viewBox 0–100），木上、火右上、土右下、金左下、水左上。 */
 const NODE_CENTER: Record<ElementKey, { x: number; y: number }> = {
-  WOOD: { x: 50, y: 16.5 },
-  FIRE: { x: 80, y: 43 },
-  EARTH: { x: 68.5, y: 80.5 },
-  METAL: { x: 29, y: 81 },
-  WATER: { x: 18.5, y: 42 },
+  WOOD: { x: 50, y: 17 },
+  FIRE: { x: 81.38, y: 39.8 },
+  EARTH: { x: 69.4, y: 76.7 },
+  METAL: { x: 30.6, y: 76.7 },
+  WATER: { x: 18.62, y: 39.8 },
 };
 
 const ORBIT_POSITIONS: Record<ElementKey, string> = {
-  WOOD: 'left-1/2 top-[4%] -translate-x-1/2',
-  FIRE: 'right-[7%] top-[31%]',
-  EARTH: 'right-[18%] bottom-[6%]',
-  METAL: 'left-[18%] bottom-[6%]',
-  WATER: 'left-[7%] top-[31%]',
+  WOOD: 'left:50%;top:17%',
+  FIRE: 'left:81.38%;top:39.8%',
+  EARTH: 'left:69.4%;top:76.7%',
+  METAL: 'left:30.6%;top:76.7%',
+  WATER: 'left:18.62%;top:39.8%',
 };
 
-const ELEMENT_TONE: Record<ElementKey, string> = {
-  WOOD: 'border-emerald-300/45 bg-emerald-400/12 text-emerald-100',
-  FIRE: 'border-rose-300/45 bg-rose-400/12 text-rose-100',
-  EARTH: 'border-amber-300/45 bg-amber-500/12 text-amber-100',
-  METAL: 'border-slate-200/45 bg-slate-200/12 text-slate-100',
-  WATER: 'border-blue-300/45 bg-blue-400/12 text-blue-100',
-};
-
-const ELEMENT_RING: Record<ElementKey, string> = {
-  WOOD: 'ring-emerald-300/70', FIRE: 'ring-rose-300/70', EARTH: 'ring-amber-300/70', METAL: 'ring-slate-200/70', WATER: 'ring-blue-300/70',
+const ELEMENT_LINE: Record<ElementKey, string> = {
+  WOOD: '#3cb887',
+  FIRE: '#e05a4f',
+  EARTH: '#d4b05a',
+  METAL: '#e0c27a',
+  WATER: '#4a90c4',
 };
 
 /** 固定五元素關係（前台名稱）：相生相鄰環、相剋五角星 */
@@ -55,121 +58,267 @@ const GENERATES_ME: Record<string, string> = { 風: '水', 火: '風', 地: '火
 const I_GENERATE: Record<string, string> = { 風: '火', 火: '地', 地: '空', 空: '水', 水: '風' };
 const CONTROLS_ME: Record<string, string> = { 風: '空', 火: '水', 地: '風', 空: '火', 水: '地' };
 
-function scaleClass(value: number | null) {
-  if (value == null) return 'h-[78px] w-[78px]';
-  if (value >= 28) return 'h-[92px] w-[92px]';
-  if (value >= 20) return 'h-[86px] w-[86px]';
-  if (value >= 12) return 'h-[80px] w-[80px]';
-  return 'h-[74px] w-[74px]';
+const NODE_RADIUS = 11.2;
+
+function clipToRings(a: ElementKey, b: ElementKey) {
+  const from = NODE_CENTER[a];
+  const to = NODE_CENTER[b];
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.hypot(dx, dy) || 1;
+  const ux = dx / length;
+  const uy = dy / length;
+  return {
+    x1: from.x + ux * NODE_RADIUS,
+    y1: from.y + uy * NODE_RADIUS,
+    x2: to.x - ux * NODE_RADIUS,
+    y2: to.y - uy * NODE_RADIUS,
+    mx: (from.x + to.x) / 2,
+    my: (from.y + to.y) / 2,
+  };
 }
 
-export function FiveElementOrbit({ view, evidence }: {
+function generatingArc(a: ElementKey, b: ElementKey) {
+  const clipped = clipToRings(a, b);
+  const cx = 50;
+  const cy = 50;
+  const vx = clipped.mx - cx;
+  const vy = clipped.my - cy;
+  const bulge = 1.18;
+  return {
+    ...clipped,
+    qx: cx + vx * bulge,
+    qy: cy + vy * bulge,
+  };
+}
+
+function pairEnergy(items: FiveElementOrbitItem[], a: ElementKey, b: ElementKey) {
+  const left = items.find((item) => item.element === a)?.value ?? 0;
+  const right = items.find((item) => item.element === b)?.value ?? 0;
+  return (left + right) / 2;
+}
+
+export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMissing = [] }: {
   view: FiveElementOrbitViewModel;
   evidence?: Array<{ element: string; percent: number | null; stems: number; branches: number; hiddenStems: number; tenGodLabels: string[] }>;
+  tenGodsRanked?: Array<{ tenGod: string; score: number }>;
+  tenGodsMissing?: string[];
 }) {
-  const [active, setActive] = useState<ElementKey | null>(null);
-  const activeItem = view.items.find((i) => i.element === active) ?? null;
-  const activeEvidence = activeItem ? evidence?.find((e) => e.element === activeItem.sourceLabel) ?? null : null;
+  const [activeElement, setActiveElement] = useState<ElementKey | null>(null);
+  const [activeTenGod, setActiveTenGod] = useState<string | null>(null);
+  const percents = view.items.map((item) => item.value ?? 0);
+  const activeItem = view.items.find((item) => item.element === activeElement) ?? null;
+  const activeEvidence = activeItem ? evidence?.find((entry) => entry.element === activeItem.sourceLabel) ?? null : null;
 
-  const segOpacity = (a: ElementKey, b: ElementKey, base: number, boost: number) =>
-    active === null ? base : (a === active || b === active ? boost : base * 0.35);
-  const segWidth = (a: ElementKey, b: ElementKey, base: number) =>
-    active !== null && (a === active || b === active) ? base + 0.9 : base;
+  const rankedMap = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const item of tenGodsRanked) map.set(item.tenGod, item.score);
+    return map;
+  }, [tenGodsRanked]);
+
+  const relatedElementsFor = (tenGod: string) =>
+    view.items.filter((item) => item.tenGodLabels.includes(tenGod)).map((item) => item.sourceLabel);
+
+  const elementReading = activeItem
+    ? buildFiveElementClickReading({
+      sourceLabel: activeItem.sourceLabel,
+      displayLabel: activeItem.label,
+      percent: activeItem.value,
+      tenGodLabels: activeItem.tenGodLabels,
+      stems: activeEvidence?.stems ?? 0,
+      branches: activeEvidence?.branches ?? 0,
+      hiddenStems: activeEvidence?.hiddenStems ?? 0,
+      generatesMe: GENERATES_ME[activeItem.label] ?? activeItem.sourceLabel,
+      iGenerate: I_GENERATE[activeItem.label] ?? activeItem.sourceLabel,
+      controlsMe: CONTROLS_ME[activeItem.label] ?? activeItem.sourceLabel,
+      dayMasterLabel: view.centerLabel,
+    }, percents)
+    : null;
+
+  const tenGodReading = activeTenGod
+    ? buildTenGodClickReading({
+      tenGod: activeTenGod,
+      score: rankedMap.get(activeTenGod) ?? null,
+      present: rankedMap.has(activeTenGod) && !tenGodsMissing.includes(activeTenGod),
+      relatedElements: relatedElementsFor(activeTenGod),
+      dayMasterLabel: view.centerLabel,
+    })
+    : null;
+
+  const reading = tenGodReading ?? elementReading;
 
   return (
-    <div>
-      <div className="relative mx-auto aspect-square w-full max-w-[340px] min-w-0">
-        {/* ===== 星軌層：相生外圈 + 相剋五角星（一次性畫線後靜態；點擊元素時相關線路亮起） ===== */}
-        <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+    <div className={styles.card} data-bazi-five-card="true">
+      <div className={styles.stage} data-bazi-five-stage="true">
+        <svg viewBox="0 0 100 100" className={styles.orbitSvg} aria-hidden="true">
           <defs>
-            <radialGradient id="feoCenterGlow" cx="50%" cy="48%" r="50%">
-              <stop offset="0%" stopColor="rgba(251,191,36,0.10)" />
-              <stop offset="55%" stopColor="rgba(251,191,36,0.03)" />
-              <stop offset="100%" stopColor="transparent" />
-            </radialGradient>
+            {(['WOOD', 'FIRE', 'EARTH', 'METAL', 'WATER'] as ElementKey[]).map((key) => (
+              <linearGradient key={key} id={`feoLine${key}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#f7edd4" />
+                <stop offset="46%" stopColor={ELEMENT_LINE[key]} />
+                <stop offset="100%" stopColor={ELEMENT_LINE[key]} />
+              </linearGradient>
+            ))}
           </defs>
-          <rect x="0" y="0" width="100" height="100" fill="url(#feoCenterGlow)" />
-          {/* 外圈軌道基準環 */}
-          <circle cx="50" cy="48.5" r="36" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="0.35" />
-          {/* 相生（青綠）：木→火→土→金→水→木 */}
-          {GENERATING_PAIRS.map(([a, b], i) => (
-            <line
-              key={`g${i}`}
-              x1={NODE_CENTER[a].x} y1={NODE_CENTER[a].y} x2={NODE_CENTER[b].x} y2={NODE_CENTER[b].y}
-              stroke="rgb(52,211,153)" strokeLinecap="round"
-              strokeWidth={segWidth(a, b, 0.55)} opacity={segOpacity(a, b, 0.45, 0.95)}
-              style={{ strokeDasharray: 60, strokeDashoffset: 60, animation: `feoDraw 0.9s ease-out ${i * 0.18}s forwards`, transition: 'opacity 250ms ease, stroke-width 250ms ease' }}
-            />
-          ))}
-          {/* 相剋（暗紅）：木→土→水→火→金→木 */}
-          {CONTROLLING_PAIRS.map(([a, b], i) => (
-            <line
-              key={`c${i}`}
-              x1={NODE_CENTER[a].x} y1={NODE_CENTER[a].y} x2={NODE_CENTER[b].x} y2={NODE_CENTER[b].y}
-              stroke="rgb(251,113,133)" strokeLinecap="round"
-              strokeWidth={segWidth(a, b, 0.4)} opacity={segOpacity(a, b, 0.3, 0.85)}
-              style={{ strokeDasharray: 70, strokeDashoffset: 70, animation: `feoDraw 0.9s ease-out ${0.9 + i * 0.18}s forwards`, transition: 'opacity 250ms ease, stroke-width 250ms ease' }}
-            />
-          ))}
-          <style>{`@keyframes feoDraw { to { stroke-dashoffset: 0; } }`}</style>
+          <circle cx="50" cy="50" r="36.5" fill="none" stroke="rgba(212,179,106,0.18)" strokeWidth="0.35" />
+          {GENERATING_PAIRS.map(([a, b], index) => {
+            const arc = generatingArc(a, b);
+            const energy = pairEnergy(view.items, a, b);
+            const related = activeElement === null || a === activeElement || b === activeElement;
+            return (
+              <g key={`g${index}`}>
+                <path
+                  d={`M ${arc.x1} ${arc.y1} Q ${arc.qx} ${arc.qy} ${arc.x2} ${arc.y2}`}
+                  fill="none"
+                  stroke={`url(#feoLine${a})`}
+                  strokeLinecap="round"
+                  strokeWidth={0.55 + energy / 70}
+                  opacity={related ? 0.42 + energy / 90 : 0.16}
+                />
+                <text
+                  data-bazi-link-label="sheng"
+                  x={arc.qx}
+                  y={arc.qy}
+                  textAnchor="middle"
+                  fill={ELEMENT_LINE[a]}
+                  fontSize="3.1"
+                  fontWeight="700"
+                >
+                  生
+                </text>
+              </g>
+            );
+          })}
+          {CONTROLLING_PAIRS.map(([a, b], index) => {
+            const line = clipToRings(a, b);
+            const energy = pairEnergy(view.items, a, b);
+            const related = activeElement === null || a === activeElement || b === activeElement;
+            return (
+              <g key={`c${index}`}>
+                <line
+                  x1={line.x1}
+                  y1={line.y1}
+                  x2={line.x2}
+                  y2={line.y2}
+                  stroke={`url(#feoLine${a})`}
+                  strokeLinecap="round"
+                  strokeDasharray="1.6 1.3"
+                  strokeWidth={0.38 + energy / 90}
+                  opacity={related ? 0.34 + energy / 110 : 0.12}
+                />
+              </g>
+            );
+          })}
         </svg>
 
-        {/* 中心日主：金色質感 */}
-        <div className="absolute inset-[30%] grid place-items-center rounded-full border border-amber-200/25 bg-[radial-gradient(circle_at_35%_30%,rgba(251,191,36,0.14),rgba(0,0,0,0.35)_70%)] shadow-[0_0_26px_rgba(251,191,36,0.12)]">
-          <p className="text-xs font-black text-white/40"><HomeTranslatedText text={"日主"} /></p>
-          <p className="mt-1 font-serif text-2xl font-black text-amber-100 drop-shadow-[0_0_10px_rgba(251,191,36,0.35)]">{view.centerLabel}</p>
+        <div className={styles.centerSeal} data-bazi-center-seal="true">
+          <div>
+            <p className={styles.centerKicker}><HomeTranslatedText text={"日主"} /></p>
+            <p className={styles.centerValue}>{view.centerLabel}</p>
+          </div>
         </div>
 
-        {/* ===== 星體層：可點擊 Drilldown Entry ===== */}
         {view.items.map((item) => {
-          const isActive = active === item.element;
+          const isActive = activeElement === item.element;
+          const tier = visualTierFromPercent(item.value, percents);
           return (
             <button
               key={item.element}
               type="button"
+              data-bazi-orbit-node={item.sourceLabel}
+              data-wuxing={item.sourceLabel}
+              data-print-keep="true"
+              data-tier={tier}
+              data-active={isActive ? 'true' : 'false'}
               aria-label={`查看${item.label}五行詳細分析`}
               aria-expanded={isActive}
-              onClick={() => setActive(isActive ? null : item.element)}
-              className={`absolute ${ORBIT_POSITIONS[item.element]} grid ${scaleClass(item.value)} cursor-pointer place-items-center rounded-full border px-2 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_18px_rgba(0,0,0,0.35)] backdrop-blur-[2px] transition-all duration-150 hover:scale-[1.06] active:scale-[0.96] ${ELEMENT_TONE[item.element]} ${isActive ? `ring-2 ${ELEMENT_RING[item.element]} scale-[1.06]` : active !== null ? 'opacity-60' : ''}`}
+              onClick={() => {
+                setActiveTenGod(null);
+                setActiveElement(isActive ? null : item.element);
+              }}
+              className={styles.node}
+              style={{
+                left: `${NODE_CENTER[item.element].x}%`,
+                top: `${NODE_CENTER[item.element].y}%`,
+              }}
             >
-              <div>
-                <p className="font-serif text-2xl font-black leading-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">{item.label}</p>
-                <p className="mt-1 text-sm font-black leading-4">{item.value == null ? '—' : `${item.value}%`}</p>
-                <p className="mt-1 text-[12px] font-bold leading-4 text-white/55">
-                  {item.tenGodLabels.length > 0 ? item.tenGodLabels.join('／') : '未提供'}
-                </p>
-              </div>
+              <span className={styles.nodeInner}>
+                <span>
+                  <p className={`${styles.nodeGlyph} font-serif text-2xl font-black leading-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]`}>{item.label}</p>
+                  <p className={styles.nodePercent}>{item.value == null ? '—' : `${item.value}%`}</p>
+                  <p className={styles.nodeGods}>
+                    {item.tenGodLabels.length > 0
+                      ? item.tenGodLabels.map((god) => <span key={god}>{god}</span>)
+                      : '未提供'}
+                  </p>
+                </span>
+              </span>
             </button>
           );
         })}
       </div>
 
-      {/* 圖例 */}
-      <div className="mt-2 flex items-center justify-center gap-4 text-[10px] font-bold text-white/45">
-        <span className="flex items-center gap-1.5"><span className="inline-block h-px w-5 bg-emerald-300/70" /><HomeTranslatedText text={"外圈相生"} /></span>
-        <span className="flex items-center gap-1.5"><span className="inline-block h-px w-5 bg-rose-300/60" /><HomeTranslatedText text={"內星相剋"} /></span>
-        <span className="text-white/30"><HomeTranslatedText text={"點星體看依據"} /></span>
+      <div className={styles.legend}>
+        <span className={styles.legendItem}><span className={styles.legendSheng} /><HomeTranslatedText text={"外圈相生"} /></span>
+        <span className={styles.legendItem}><span className={styles.legendKe} /><HomeTranslatedText text={"內星相剋"} /></span>
+        <span><HomeTranslatedText text={"點星體或十神銘牌看依據"} /></span>
       </div>
 
-      {/* ===== Drilldown Sheet：Lazy Render，只讀已完成 Professional Result ===== */}
-      {activeItem && (
-        <div className="mt-3 rounded-2xl border border-white/12 bg-black/30 p-4 text-left">
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="text-base font-black text-white/90">
-              【{activeItem.label}】{activeItem.value == null ? '比例未提供' : `${activeItem.value}%`}
-            </p>
-            <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-[10px] font-black text-white/45">CORE_CALCULATED</span>
-          </div>
-          <p className="mt-1.5 text-sm font-semibold leading-6 text-white/60"><HomeTranslatedText text={"對應十神："} />{activeItem.tenGodLabels.length > 0 ? activeItem.tenGodLabels.join('、') : '目前核心未提供此五行的正式十神映射'}
-          </p>
-          {activeEvidence && (
-            <p className="mt-1.5 text-sm font-semibold leading-6 text-white/60"><HomeTranslatedText text={"【力量從哪裡來】天干"} />{activeEvidence.stems}<HomeTranslatedText text={"個・地支"} />{activeEvidence.branches}<HomeTranslatedText text={"個・藏干"} />{activeEvidence.hiddenStems} 個
+      <div className={styles.plaqueBoard} data-bazi-tengod-board="true">
+        {BAZI_TEN_GOD_ORDER.map((tenGod) => {
+          const score = rankedMap.get(tenGod);
+          const present = score != null && !tenGodsMissing.includes(tenGod);
+          const isActive = activeTenGod === tenGod;
+          return (
+            <button
+              key={tenGod}
+              type="button"
+              data-bazi-tengod-plaque={tenGod}
+              data-print-keep="true"
+              data-present={present ? 'true' : 'false'}
+              data-active={isActive ? 'true' : 'false'}
+              aria-pressed={isActive}
+              className={styles.plaque}
+              onClick={() => {
+                setActiveElement(null);
+                setActiveTenGod(isActive ? null : tenGod);
+              }}
+            >
+              <span className={styles.plaqueName}>{tenGod}</span>
+              <span className={styles.plaqueScore}>{present ? String(score) : '未列'}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {reading && (
+        <div className={styles.panel} data-bazi-reading-panel="true">
+          <p className={styles.panelTitle}>{reading.title}</p>
+          {reading.speech.map((line) => (
+            <p key={line} className={styles.panelSpeech}>{line}</p>
+          ))}
+          {reading.facts.map((line) => (
+            <p key={line} className={styles.panelFact}>{line}</p>
+          ))}
+          {activeItem && (
+            <p className={styles.panelFact}>
+              <HomeTranslatedText text={"對應十神："} />
+              {activeItem.tenGodLabels.length > 0 ? activeItem.tenGodLabels.join('、') : '目前核心未提供此五行的正式十神映射'}
             </p>
           )}
-          <p className="mt-1.5 text-sm font-semibold leading-6 text-white/55"><HomeTranslatedText text={"【生剋】"} /><span className="text-emerald-200">{GENERATES_ME[activeItem.label]}生{activeItem.label}</span>｜<span className="text-emerald-200">{activeItem.label}生{I_GENERATE[activeItem.label]}</span>｜<span className="text-rose-200">{CONTROLS_ME[activeItem.label]}剋{activeItem.label}</span><HomeTranslatedText text={"（圖上亮起的線路）"} /></p>
-          <p className="mt-2 text-xs font-semibold leading-5 text-white/35"><HomeTranslatedText text={"目前核心提供最終比例與來源計數；未提供強弱標籤與細部分數拆解（月令權重、十神細分），系統不自行編造。"} /></p>
+          <div className={styles.sourceBlock}>
+            <p className={styles.sourceHeading}>權威古籍來源</p>
+            {reading.sources.map((source) => (
+              <p key={source.url} className={styles.sourceLine}>
+                《{source.title}》　{source.eraAuthor}　{source.chapter}　{source.edition}　
+                <a className={styles.sourceLink} href={source.url} target="_blank" rel="noreferrer">{source.url}</a>
+              </p>
+            ))}
+            <p className={styles.panelHonesty}>{reading.honesty}</p>
+          </div>
         </div>
       )}
+      <span hidden>{Object.keys(ORBIT_POSITIONS).join(',')}</span>
     </div>
   );
 }
