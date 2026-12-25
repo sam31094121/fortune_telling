@@ -2514,3 +2514,27 @@ section.wrap { touch-action: manipulation !important; }
 /* 2026-12-22 業主：寶珠戰鬥頂列「回到首頁」「我的卡片」「玩法與操作」圖示鈕點擊區寬度補到 ≥44px（高度已 44px、字 14px）。
    只加寬按鈕本身，頂列高度、棋盤與寶珠大小不變；中段攻擊門檻文字區吸收多出的寬度。 */
 .wrap[data-mode^="hard"] .head .homeLink, .wrap[data-mode^="hard"] .head .repickTop button, .wrap[data-mode^="hard"] .head .helpTop { min-width: 44px; box-sizing: border-box; }
+
+/* 2026-12-25 landscape: keep energy orb, treasures, and last ally visible in the side column. Layout only. */
+@media (orientation: landscape) and (max-height: 540px), (orientation: landscape) and (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+  .wrap[data-landscape-play="true"][data-mode^="hard"] .team[data-last-ally="true"],
+  .wrap[data-match3-battle-active="true"][data-mode^="hard"] .team[data-last-ally="true"] {
+    --last-ally-max: 148px;
+  }
+  .wrap[data-landscape-play="true"][data-mode="hard45"] > .manualEnergyOrb[data-solo-energy="true"],
+  .wrap[data-match3-battle-active="true"][data-mode="hard45"] > .manualEnergyOrb[data-solo-energy="true"] {
+    top: auto !important;
+    bottom: 10px !important;
+    right: auto !important;
+    left: max(340px, calc(36% - 72px)) !important;
+  }
+  .wrap[data-landscape-play="true"][data-mode^="hard"] > [data-testid="orb-treasures"][data-side-dock="true"],
+  .wrap[data-match3-battle-active="true"][data-mode^="hard"] > [data-testid="orb-treasures"][data-side-dock="true"] {
+    top: auto !important;
+    bottom: 8px !important;
+    left: 8px !important;
+    right: auto !important;
+    width: 64px !important;
+    height: auto !important;
+  }
+}
