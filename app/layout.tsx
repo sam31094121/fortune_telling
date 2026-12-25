@@ -12,6 +12,7 @@ import ViewportZoomReset from '@/components/ViewportZoomReset';
 import ForcePhoneLayout from '@/components/ForcePhoneLayout';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import { TEXT_SIZE_INIT_SCRIPT } from '@/lib/text-size';
+import { INSTALL_PROMPT_CAPTURE_SCRIPT } from '@/lib/install-prompt-capture';
 import { FORCE_PHONE_LAYOUT_INIT_SCRIPT } from '@/lib/force-phone-layout';
 import { HOME_LCP_PRELOAD_SCRIPT, SITE_AUDIO_BOOT_SCRIPT } from '@/lib/site-audio-boot';
 import { TAROT_CARD_BACK_CSS_IMAGE } from '@/features/tarot/constants/cardBack';
@@ -102,6 +103,8 @@ export default function RootLayout({
       <head>
         {/* 首頁 LCP 圖盡早 preload，避免被其他腳本／字體搶先。僅在路徑為 / 時寫入。 */}
         <script dangerouslySetInnerHTML={{ __html: HOME_LCP_PRELOAD_SCRIPT }} />
+        {/* 「安裝到桌面」：瀏覽器的系統安裝事件若在 React 水合前就送出，先在這裡接住存起來，安裝按鈕才不會漏接。 */}
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_PROMPT_CAPTURE_SCRIPT }} />
         {/* 客戶自選的手機字體大小：頁面畫出來之前就套用，不會先閃一下標準大小。設定見 lib/text-size.ts */}
         <script dangerouslySetInnerHTML={{ __html: TEXT_SIZE_INIT_SCRIPT }} />
         {/* 手機加到主畫面後 Chrome 有時用電腦版 viewport（約 980px）；畫出來前先鎖回手機寬。 */}

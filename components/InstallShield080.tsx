@@ -44,16 +44,58 @@ const INSTALL_INLINE_CSS = `
                 .taiji-install-inline .big{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:48px;margin:0 auto 14px;padding:14px 12px;border-radius:18px;border:1px solid #fcea86;background:linear-gradient(135deg,rgba(252,234,134,.18),rgba(196,138,41,.12));box-shadow:0 0 22px rgba(248,199,88,.35);color:#fcea86;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;}
                 .taiji-install-inline .big img{width:${BIG_SHIELD_PX}px;height:${BIG_SHIELD_PX}px;}
                 .taiji-install-inline .big .go{font-size:18px;font-weight:800;}
-                .taiji-install-inline .big .sub{font-size:13px;color:#d9cfb4;}
+                .taiji-install-inline .big .sub{font-size:14px;color:#d9cfb4;}
                 .taiji-install-inline ol.steps{margin:0;padding:0;list-style:none;text-align:left;counter-reset:s;}
                 .taiji-install-inline ol.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;padding:10px 12px;border-radius:12px;background:rgba(248,199,88,.07);font-size:16px;line-height:1.5;}
                 .taiji-install-inline ol.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#f8c758;color:#1a1205;font-weight:800;font-size:15px;line-height:26px;text-align:center;}
                 .taiji-install-inline ol.steps.nudge li{animation:taijiInstallFlash .6s ease 3;}
                 @keyframes taijiInstallFlash{50%{background:rgba(248,199,88,.4);}}
-                .taiji-install-inline .hint{margin:8px 0 0;font-size:13px;color:#bfb497;text-align:left;}
+                .taiji-install-inline .hint{margin:8px 0 0;font-size:14px;color:#bfb497;text-align:left;}
+                .taiji-install-inline .copy,.taiji-install-inline .fold{display:block;width:100%;min-height:48px;margin:12px auto 0;padding:10px 14px;border-radius:14px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+                .taiji-install-inline .copy{border:1px solid #fcea86;background:linear-gradient(135deg,#fcea86,#f8c758 55%,#c48a29);color:#1a1205;}
+                .taiji-install-inline .fold{border:1px solid rgba(248,199,88,.6);background:transparent;color:#fcea86;}
+                .taiji-install-inline .copy:focus-visible,.taiji-install-inline .fold:focus-visible{outline:3px solid #ffffff;outline-offset:3px;}
+                .taiji-install-inline .copied{margin:8px 0 0;font-size:15px;font-weight:700;color:#d9ffe8;}
                 @media (prefers-reduced-motion:reduce){.taiji-install-inline ol.steps.nudge li{animation:none;background:rgba(248,199,88,.3);}}
               `;
 
+// 「安裝到桌面」早期捕捉與複製網址的小工具。直接寫在本檔內，既有的盾牌單元測試（只替換 @/ 匯入）才不會因為多一個匯入而失效。
+type CapturedWindow = Window & { __tdhInstallPrompt?: BeforeInstallPromptEvent | null };
+/** 取出 app/layout.tsx 早期腳本在水合前接住、尚未使用的系統安裝事件。 */
+function takeCapturedInstallPrompt(): BeforeInstallPromptEvent | null {
+  if (typeof window === 'undefined') return null;
+  return (window as CapturedWindow).__tdhInstallPrompt ?? null;
+}
+/** 系統安裝事件只能用一次：用過或安裝完成後清掉。 */
+function clearCapturedInstallPrompt(): void {
+  if (typeof window === 'undefined') return;
+  (window as CapturedWindow).__tdhInstallPrompt = null;
+}
+/** 一鍵複製本頁網址（給 LINE／臉書／IG 內建瀏覽器的人貼到 Chrome 或 Safari）。 */
+async function copyCurrentLink(): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(window.location.href);
+      return true;
+    }
+  } catch {
+    /* 改用備援 */
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = window.location.href;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
@@ -97,6 +139,9 @@ function HomeInstallShield080() {
   const [installed, setInstalled] = useState(false);
   const [installNotice, setInstallNotice] = useState('');
   const [nudge, setNudge] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'ok' | 'fail'>('idle');
+  // 系統安裝視窗開著、等客戶選「安裝」或「取消」的期間。
+  const [prompting, setPrompting] = useState(false);
   const pathname = usePathname();
   const hostRef = useRef<HTMLElement | null>(null);
   // 首頁工具卡片（HomeToolsCard）留給盾牌的兩個位置：按鈕、安裝說明。有就搬進去，沒有就維持原本位置。
@@ -163,16 +208,27 @@ function HomeInstallShield080() {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
     };
+    // 水合前就送出的系統安裝事件：早期腳本已存起來，這裡直接拿來用，不會漏接。
+    const early = takeCapturedInstallPrompt() as BeforeInstallPromptEvent | null;
+    if (early) setDeferred(early);
     const onInstalled = () => {
+      clearCapturedInstallPrompt();
       setInstalled(true);
       setReady(true);
       setDeferred(null);
       setSheet(null);
     };
     window.addEventListener('beforeinstallprompt', onPrompt);
+    // 早期腳本接住事件時會另外通知；這時從存起來的地方拿真正的安裝事件。
+    const onEarlyPrompt = () => {
+      const captured = takeCapturedInstallPrompt() as BeforeInstallPromptEvent | null;
+      if (captured) setDeferred(captured);
+    };
+    window.addEventListener('tdh:installprompt', onEarlyPrompt);
     window.addEventListener('appinstalled', onInstalled);
     return () => {
       window.removeEventListener('beforeinstallprompt', onPrompt);
+      window.removeEventListener('tdh:installprompt', onEarlyPrompt);
       window.removeEventListener('appinstalled', onInstalled);
       host?.remove();
     };
@@ -252,9 +308,12 @@ function HomeInstallShield080() {
   const runPrompt = useCallback(async () => {
     const ev = deferred;
     if (!ev) return false;
+    clearCapturedInstallPrompt();
+    setPrompting(true);
     try {
       await ev.prompt();
       const choice = await ev.userChoice.catch(() => null);
+      setPrompting(false);
       setDeferred(null);
       setInstallNotice(choice?.outcome === 'accepted'
         ? '已送出安裝要求，請等候瀏覽器完成。完成後，請回到桌面／主畫面點金盾牌開啟。'
@@ -264,6 +323,7 @@ function HomeInstallShield080() {
       return true;
     } catch {
       // 事件過期或已用過：一律退回說明
+      setPrompting(false);
       setDeferred(null);
       return false;
     }
@@ -388,6 +448,10 @@ function HomeInstallShield080() {
   }, [installed, inlineOpen, guide, deferred, runPrompt]);
 
   // 第二次按大盾牌：能一鍵安裝就直接跳系統安裝視窗；不能就把下面的步驟閃一下提醒客戶照著做。
+  const onCopyLink = useCallback(async () => {
+    setCopyState((await copyCurrentLink()) ? 'ok' : 'fail');
+  }, []);
+
   const onBigShieldTap = useCallback(async () => {
     if (guide === 'inapp' && canAutoOpenBrowser) {
       openInBrowser();
@@ -406,7 +470,7 @@ function HomeInstallShield080() {
   if (installed) {
     const done = <div className="taiji-install-inline" role="status" data-install-complete="080">
       <style>{INSTALL_INLINE_CSS}</style>
-      <strong>✓ 已存到桌面</strong>
+      <strong>✓ 已安裝在桌面</strong>
       <p className="hint">{isStandalone() ? '歡迎回來！您正在使用桌面／主畫面的入口。' : '儲存完成！請回到桌面／主畫面，點金盾牌就能開啟本站。'}</p>
     </div>;
     const destination = slots?.tap ?? deskSlot ?? phoneHost;
@@ -431,9 +495,9 @@ function HomeInstallShield080() {
       <style>{INSTALL_INLINE_CSS}</style>
     );
     const tapButton = (
-      <button type="button" className="tap" onClick={onInlineTap} aria-expanded={inlineOpen} aria-label={installed ? '已存到桌面' : '儲存本站到主畫面'}>
+      <button type="button" className="tap" onClick={onInlineTap} aria-expanded={inlineOpen} aria-label={installed ? '已安裝在桌面' : '儲存本站到主畫面'}>
                 <img src="/pwa/save-shield-080.png" alt="080 金盾牌" width={INLINE_SHIELD_PX} height={INLINE_SHIELD_PX} />
-                <span className="t">{installed ? '已存到桌面' : '存到桌面'}</span>
+                <span className="t">{installed ? '已安裝在桌面' : prompting ? '安裝中…' : '存到桌面'}</span>
               </button>
     );
     const panelEl = (
@@ -456,12 +520,21 @@ function HomeInstallShield080() {
                       </span>
                       <span className="sub">{deferred ? '請在瀏覽器視窗確認安裝' : '依照下方步驟，完成後回主畫面查看'}</span>
                     </button>
+                    {guide === 'inapp' ? (
+                      <>
+                        <button type="button" className="copy" onClick={onCopyLink} data-install-copy>一鍵複製本頁網址</button>
+                        {copyState !== 'idle' ? (
+                          <p className="copied" role="status">{copyState === 'ok' ? '已複製！請打開 Chrome 或 Safari，在網址列貼上後前往。' : '這個瀏覽器不讓自動複製，請直接複製網址列上的網址。'}</p>
+                        ) : null}
+                      </>
+                    ) : null}
                     <ol className={`steps${nudge ? ' nudge' : ''}`}>{steps.map((t) => <li key={t}>{t}</li>)}</ol>
                     <p className="hint">如果已經儲存，請回主畫面找金盾牌並點開。{guide === 'ios' ? '若分享面板沒有「加入主畫面」，請改用 Safari 瀏覽器本身的分享選單。' : ''}</p>
                     <button type="button" className="big" onClick={() => setInstallNotice('謝謝確認！請回到主畫面點金盾牌開啟；從該入口進站後，我們就能確認您正在使用主畫面版本。')}>我已經在主畫面看到金盾牌</button>
                     {guide === 'samsung' || guide === 'chrome-android' ? (
                       <p className="hint">三星手機加不上去時：到「設定 → 主畫面」關掉「鎖定主畫面版面配置」。</p>
                     ) : null}
+                    <button type="button" className="fold" onClick={() => setInlineOpen(false)} data-install-fold>收起來</button>
                   </div>
                 ) : null}
       </>
@@ -499,7 +572,7 @@ function HomeInstallShield080() {
         .taiji-install-shield{transition:transform .22s ease,opacity .22s ease;position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(96px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:2px;}
         .taiji-install-shield button.main{display:flex;flex-direction:column;align-items:center;gap:2px;width:auto;min-width:0;min-height:0;height:auto;margin:0;padding:4px 5px 4px;border-radius:14px;border:1px solid rgba(248,199,88,.55);background:rgba(7,11,31,.9);box-shadow:0 4px 14px rgba(0,0,0,.55);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none!important;user-select:none;-webkit-user-select:none;}
         .taiji-install-shield button.main img{width:${SHIELD_SIZE_PX}px;height:${SHIELD_SIZE_PX}px;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));}
-        .taiji-install-shield .label{font-size:11px;line-height:1.1;color:#fcea86;text-shadow:0 1px 2px #000;letter-spacing:.05em;}
+        .taiji-install-shield .label{font-size:14px;line-height:1.1;color:#fcea86;text-shadow:0 1px 2px #000;letter-spacing:.05em;}
         .taiji-install-sheet-bg{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;}
         .taiji-install-sheet{width:100%;background:#0b0d1f;color:#f3ead2;border-top:1px solid #c9a227;border-radius:18px 18px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));font-size:15px;line-height:1.6;}
         .taiji-install-sheet h2{margin:0 0 10px;font-size:17px;color:#f5d27a;}
@@ -596,6 +669,12 @@ function HomeInstallShield080() {
                   <p style={{ margin: '0 0 12px' }}>
                     <button type="button" className="taiji-install-now" onClick={openInBrowser}>用瀏覽器開啟</button>
                   </p>
+                ) : null}
+                <p style={{ margin: '0 0 12px' }}>
+                  <button type="button" className="taiji-install-now" onClick={onCopyLink} data-install-copy>一鍵複製本頁網址</button>
+                </p>
+                {copyState !== 'idle' ? (
+                  <p role="status" style={{ margin: '0 0 12px', color: '#d9ffe8', fontWeight: 700 }}>{copyState === 'ok' ? '已複製！請打開 Chrome 或 Safari，在網址列貼上後前往。' : '這個瀏覽器不讓自動複製，請直接複製網址列上的網址。'}</p>
                 ) : null}
               </>
             ) : sheet === 'desktop' ? (

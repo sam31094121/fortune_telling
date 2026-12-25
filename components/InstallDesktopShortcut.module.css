@@ -109,6 +109,23 @@
   touch-action: manipulation;
 }
 .close:focus-visible { outline: 2px solid #fcea86; outline-offset: 3px; }
+.copy {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: 1px solid #fcea86;
+  background: linear-gradient(135deg, #fcea86, #f8c758 55%, #c48a29);
+  color: #1a1203;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.copy:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.copy + .note { margin-top: 8px; }
 
 .done {
   display: flex;
@@ -137,4 +154,11 @@
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }
   .button:hover, .button:active { transform: none; }
+}
+
+/* 從桌面／主畫面 App 模式打開：第一張畫面就直接顯示「已安裝在桌面」，不等 JavaScript，畫面不跳動。 */
+.doneCss { display: none; }
+@media (display-mode: standalone), (display-mode: window-controls-overlay) {
+  .wrap[data-css-standalone="on"] .doneCss { display: flex; }
+  .wrap[data-css-standalone="on"] .installUi { display: none; }
 }
