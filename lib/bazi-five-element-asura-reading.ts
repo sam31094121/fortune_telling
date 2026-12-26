@@ -13,6 +13,11 @@ import { CLASSICAL_PAGE_CITATIONS } from './classical-page-citations';
 
 export type FiveElementVisualTier = 'wang' | 'strong' | 'even' | 'weak' | 'missing';
 
+export type FiveElementTenGodScore = {
+  tenGod: string;
+  score: number;
+};
+
 export type FiveElementReadingInput = {
   sourceLabel: string;
   displayLabel: string;
@@ -25,6 +30,16 @@ export type FiveElementReadingInput = {
   iGenerate: string;
   controlsMe: string;
   dayMasterLabel: string;
+  tenGodsRanked?: FiveElementTenGodScore[];
+  tenGodsMissing?: string[];
+};
+
+export type FiveElementTenGodDetail = {
+  name: string;
+  heading: string;
+  speech: string;
+  scoreLabel: string;
+  shareLabel: string;
 };
 
 export type TenGodReadingInput = {
@@ -63,6 +78,7 @@ export type AsuraClickReading = {
   title: string;
   speech: string[];
   facts: string[];
+  tenGodDetails: FiveElementTenGodDetail[];
   sources: Array<{
     title: string;
     eraAuthor: string;
@@ -144,12 +160,36 @@ function assertSpeechClean(lines: string[]) {
   }
 }
 
+export function buildFiveElementTenGodDetails(input: {
+  tenGodLabels: string[];
+  tenGodsRanked?: FiveElementTenGodScore[];
+  tenGodsMissing?: string[];
+}): FiveElementTenGodDetail[] {
+  const ranked = input.tenGodsRanked ?? [];
+  const missing = input.tenGodsMissing ?? [];
+  const total = tenGodScoreTotal(ranked, missing);
+  return input.tenGodLabels.map((name) => {
+    const rankedItem = ranked.find((item) => item.tenGod === name);
+    const present = rankedItem != null && Number.isFinite(rankedItem.score) && rankedItem.score > 0 && !missing.includes(name);
+    const scoreLabel = present ? `本盤分數 ${rankedItem.score}` : '本盤分數暫時無法取得';
+    const shareLabel = present ? `佔比 ${formatTenGodShare(rankedItem.score, total)}` : '佔比暫時無法取得';
+    const heading = `${name}｜${scoreLabel}｜${shareLabel}`;
+    const speech = tenGodPlain(name);
+    return { name, heading, speech, scoreLabel, shareLabel };
+  });
+}
+
 export function buildFiveElementClickReading(input: FiveElementReadingInput, allPercents: number[]): AsuraClickReading {
   const tier = visualTierFromPercent(input.percent, allPercents);
   const tierLabel = visualTierLabel(tier);
   const percentText = input.percent == null ? '比例未提供' : `${input.percent}%`;
   const tenGods = input.tenGodLabels.length > 0 ? input.tenGodLabels.join('、') : '本盤此行未列出對應十神';
   const plain = ELEMENT_PLAIN[input.sourceLabel] ?? '這段沒有古籍原典記載，我不亂編。';
+  const tenGodDetails = buildFiveElementTenGodDetails({
+    tenGodLabels: input.tenGodLabels,
+    tenGodsRanked: input.tenGodsRanked,
+    tenGodsMissing: input.tenGodsMissing,
+  });
 
   const speech = [
     `我直接講：你這張盤上，「${input.displayLabel}」對應正統五行「${input.sourceLabel}」，本盤顯示比例是 ${percentText}，畫面標為「${tierLabel}」。`,
@@ -167,12 +207,13 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
     `生剋：${input.generatesMe}生${input.sourceLabel}｜${input.sourceLabel}生${input.iGenerate}｜${input.controlsMe}剋${input.sourceLabel}`,
   ];
 
-  assertSpeechClean([...speech, ...facts]);
+  assertSpeechClean([...speech, ...facts, ...tenGodDetails.map((detail) => detail.speech)]);
 
   return {
     title: `【${input.displayLabel}】五行點閱`,
     speech,
     facts,
+    tenGodDetails,
     sources: sourceCards(BAZI_SOURCES),
     honesty: `${ASURA_CARD_KNOWLEDGE_REGISTRY.bazi.honestyBoundary} ${BAZI_PAGE.heading}頁尾古籍來源與本卡同一套登記。`,
   };
@@ -182,7 +223,7 @@ export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickRe
   const plain = tenGodPlain(input.tenGod);
   const presence = input.present
     ? `本盤十神分布列出「${input.tenGod}」，分數 ${input.score ?? '未提供'}。`
-    : `本盤十神分布未把「${input.tenGod}」列為出現項，畫面仍保留銘牌，方便你對照十神全表。`;
+    : `本盤十神分布未把「${input.tenGod}」列為出現項。`;
   const related = input.relatedElements.length > 0
     ? `本盤五行對應裡，「${input.tenGod}」出現在：${input.relatedElements.join('、')}。`
     : `本盤五行對應表沒有把「${input.tenGod}」掛到任何一行。`;
@@ -207,6 +248,7 @@ export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickRe
     title: `【${input.tenGod}】十神點閱`,
     speech,
     facts,
+    tenGodDetails: [],
     sources: sourceCards(BAZI_SOURCES),
     honesty: ASURA_CARD_KNOWLEDGE_REGISTRY.bazi.honestyBoundary,
   };
@@ -301,6 +343,11 @@ export function collectBaziFiveElementReadingTexts(): string[] {
     iGenerate: '火',
     controlsMe: '金',
     dayMasterLabel: '甲木',
+    tenGodsRanked: [
+      { tenGod: '比肩', score: 1.2 },
+      { tenGod: '劫財', score: 2.4 },
+    ],
+    tenGodsMissing: ['傷官', '偏財', '正財', '七殺', '正官', '偏印', '正印', '食神'],
   }, percents);
   const god = buildTenGodClickReading({
     tenGod: '正官',
@@ -323,6 +370,7 @@ export function collectBaziFiveElementReadingTexts(): string[] {
     ...element.speech,
     ...element.facts,
     element.honesty,
+    ...element.tenGodDetails.flatMap((detail) => [detail.heading, detail.speech]),
     ...god.speech,
     ...god.facts,
     god.honesty,

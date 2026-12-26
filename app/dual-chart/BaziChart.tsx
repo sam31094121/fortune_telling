@@ -496,8 +496,7 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
       <section className={styles.baziMain}>
         <PillarGrid result={result} language={language} shenshaCards />
         <LuckGrid result={result} />
-        {seasonalElements}
-        <DualChartTenGodGuide chart={pc} printSurface={colorPrint || monochrome} />
+        {(colorPrint || monochrome) ? seasonalElements : <DualChartTenGodGuide chart={pc} />}
         {sourceNotes}
       </section>
     </div>

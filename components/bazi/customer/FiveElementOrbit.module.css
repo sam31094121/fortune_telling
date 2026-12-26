@@ -2,9 +2,10 @@
   --feo-gold: #d4b36a;
   --feo-gold-soft: rgba(212, 179, 106, 0.55);
   --feo-ink: #f6efe0;
-  --feo-stage: min(100%, 348px);
+  --feo-stage: min(100%, 468px);
   width: 100%;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .stage {
@@ -56,7 +57,7 @@
 .centerValue {
   margin: 2px 0 0;
   font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", "Kaiti TC", serif;
-  font-size: clamp(16px, 4.6vw, 22px);
+  font-size: clamp(18px, 5.6cqi, 28px);
   font-weight: 400;
   font-synthesis: none;
   -webkit-text-stroke: 0.45px currentColor;
@@ -70,8 +71,8 @@
   z-index: 5;
   width: 22.4%;
   height: 22.4%;
-  min-width: 58px;
-  min-height: 58px;
+  min-width: 62px;
+  min-height: 62px;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
@@ -188,7 +189,7 @@
 .nodeGlyph {
   margin: 0;
   font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", "Kaiti TC", serif !important;
-  font-size: clamp(18px, 5.2vw, 24px);
+  font-size: clamp(22px, 7.4cqi, 36px);
   font-weight: 400;
   font-synthesis: none;
   -webkit-text-stroke: 0.7px currentColor;
@@ -199,7 +200,7 @@
 
 .nodePercent {
   margin: 3px 0 0;
-  font-size: 12px;
+  font-size: clamp(13px, 3.8cqi, 17px);
   font-weight: 800;
   line-height: 1.1;
 }
@@ -211,7 +212,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0;
-  font-size: 8px;
+  font-size: clamp(10px, 2.9cqi, 13px);
   font-weight: 700;
   line-height: 1.15;
   color: inherit;
@@ -250,58 +251,21 @@
   border-top-color: rgba(196, 154, 112, 0.7);
 }
 
-.plaqueBoard {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+.tenGodDetailBlock {
   margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(212, 179, 106, 0.22);
 }
 
-.plaque {
-  min-width: 0;
-  min-height: 52px;
-  padding: 7px 4px 6px;
-  border-radius: 10px;
-  border: 1px solid rgba(196, 168, 112, 0.38);
-  background:
-    linear-gradient(180deg, rgba(255, 236, 190, 0.08), transparent 42%),
-    linear-gradient(165deg, #171924, #0c0e16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 244, 214, 0.12),
-    0 6px 12px rgba(0, 0, 0, 0.28);
-  color: #f3ead6;
-  cursor: pointer;
+.tenGodDetail {
+  margin-top: 8px;
 }
 
-.plaque[data-present='true'] {
-  border-color: rgba(212, 179, 106, 0.72);
-  background:
-    linear-gradient(180deg, rgba(255, 236, 190, 0.16), transparent 46%),
-    linear-gradient(165deg, #222433, #10121b);
-}
-
-.plaque[data-active='true'] {
-  outline: 2px solid rgba(232, 204, 138, 0.8);
-  outline-offset: 1px;
-}
-
-.plaqueName {
-  display: block;
-  font-size: 13px;
+.tenGodDetailHeading {
+  margin: 0;
+  font-size: 14px;
   font-weight: 900;
-  line-height: 1.2;
-}
-
-.plaqueScore {
-  display: block;
-  margin-top: 3px;
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(246, 239, 224, 0.58);
-}
-
-.plaqueShare {
-  display: none;
+  color: #f6e7c2;
 }
 
 .panel {
@@ -383,44 +347,21 @@
   text-underline-offset: 2px;
 }
 
-.card[data-print-surface='true'] .plaqueShare {
-  display: block;
-  margin-top: 2px;
-  font-size: 11px;
-  font-weight: 800;
-  color: #1c1812;
-}
-
 .card[data-print-surface='true'] .panel,
 .card[data-print-surface='true'] .legendHint {
   display: none;
 }
 
-.card[data-print-surface='true'] .plaque {
-  background: #ffffff;
-  color: #1c1812;
-  box-shadow: none;
-  border-color: #8a6a32;
-}
-
-.card[data-print-surface='true'] .plaqueName,
-.card[data-print-surface='true'] .plaqueScore,
-.card[data-print-surface='true'] .plaqueShare {
-  color: #1c1812;
+@media (max-width: 430px) {
+  .card {
+    --feo-stage: 100%;
+  }
 }
 
 @media (max-width: 390px) {
-  .plaqueBoard {
-    gap: 6px;
-  }
-
-  .plaqueName {
-    font-size: 12px;
-  }
-
   .node {
-    min-width: 54px;
-    min-height: 54px;
+    min-width: 58px;
+    min-height: 58px;
   }
 }
 
@@ -428,7 +369,6 @@
   .card,
   .stage,
   .panel,
-  .plaque,
   .centerSeal {
     background: #fff !important;
     color: #1c1812 !important;
@@ -438,10 +378,10 @@
 
   .card {
     break-inside: auto;
+    --feo-stage: min(100%, 420px);
   }
 
-  .stage,
-  .plaqueBoard {
+  .stage {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -517,19 +457,17 @@
   .centerKicker,
   .centerValue,
   .legend,
-  .plaqueName,
-  .plaqueScore,
   .panelTitle,
   .panelSpeech,
   .panelFact,
   .panelHonesty,
   .sourceLine,
-  .sourceHeading {
+  .sourceHeading,
+  .tenGodDetailHeading {
     color: #1c1812 !important;
     text-shadow: none !important;
   }
 
-  .plaque,
   .panel,
   .centerSeal {
     border-color: #8a6a32 !important;
@@ -545,8 +483,7 @@
     visibility: visible !important;
   }
 
-  .node[data-print-keep],
-  .plaque[data-print-keep] {
+  .node[data-print-keep] {
     display: grid !important;
     visibility: visible !important;
   }
@@ -556,25 +493,11 @@
   }
 
   .stage {
-    width: min(100%, 312px);
+    width: min(100%, 420px);
   }
 
   .legendHint,
   .panel {
     display: none !important;
-  }
-
-  .plaque {
-    min-height: 58px;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .plaqueShare {
-    display: block !important;
-    margin-top: 2px;
-    font-size: 11px;
-    font-weight: 800;
-    color: #1c1812 !important;
   }
 }
