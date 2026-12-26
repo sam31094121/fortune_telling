@@ -17,18 +17,21 @@ assert.match(css, /\.nodeGlyph \{[\s\S]*Ma Shan Zheng/, '五行圈內須改用�
 assert.match(css, /-webkit-text-stroke:\s*0\.[4-8]px/, '毛筆字須加圓厚描邊，避免細瘦');
 assert.match(orbit, /ORBIT_POSITIONS/, 'fieldRegistry 需要 ORBIT_POSITIONS');
 assert.match(orbit, /tenGodLabels/, '十神標籤仍須顯示後端結果');
-assert.match(orbit, /data-print-keep/, '列印時五行圈與十神銘牌須保留可見');
+assert.match(orbit, /data-print-keep/, '列印時五行圈須保留可見');
+assert.doesNotMatch(orbit, /data-bazi-tengod-plaque/, '畫面與列印都不得再拉出十神銘牌格子');
+assert.doesNotMatch(orbit, /plaqueBoard/, '不得再渲染下方兩排十神銘牌');
 assert.doesNotMatch(orbit, /backdrop-filter|backdrop-blur|blur\(/, '禁止重度模糊');
 assert.doesNotMatch(css, /backdrop-filter|blur\(|animation:\s*[^;]*infinite/, '模組 CSS 禁止重度模糊與無限循環動畫');
+assert.doesNotMatch(css, /\.plaqueBoard/, '模組 CSS 不得再保留十神銘牌列');
 assert.match(css, /@media print/, '必須有列印規則');
 assert.match(css, /#1c1812/, '列印須白底深墨');
 assert.doesNotMatch(orbit, /data-bazi-tengod-print-guide/, '列印不得再帶出長篇十神白話導讀');
-assert.match(orbit, /formatTenGodShare/, '列印比例須由顯示層依既有分數換算');
-assert.match(orbit, /data-bazi-tengod-share/, '列印銘牌須標出十神比例');
-assert.match(css, /\.plaqueShare \{\s*display:\s*none;/, '螢幕平常不顯示列印比例');
-assert.match(css, /@media print[\s\S]*\.plaqueShare \{[\s\S]*display:\s*block !important/, '列印才顯示十神比例');
+assert.match(readingSrc, /formatTenGodShare/, '十神比例須由顯示層依既有分數換算');
+assert.match(orbit, /data-bazi-element-tengods/, '點開五行圓球須列出所屬十神明細');
+assert.match(css, /--feo-stage:\s*min\(100%,\s*468px\)/, '拿掉銘牌後五行五圓須一比一放大');
+assert.match(css, /aspect-ratio:\s*1\s*\/\s*1/, '五行五圓須維持正圓等比例');
 assert.match(css, /@media print[\s\S]*\.panel \{[\s\S]*display:\s*none !important/, '列印不印出點閱長篇解說');
-assert.match(css, /break-inside:\s*avoid/, '列印十神格不得跨頁切斷');
+assert.match(css, /break-inside:\s*avoid/, '列印五行五圓不得跨頁切斷');
 assert.match(css, /data-wuxing='木'/, '木圈須保留綠色本色');
 assert.match(css, /data-wuxing='火'/, '火圈須保留紅色本色');
 assert.match(css, /data-wuxing='土'/, '土圈須保留黃色本色');
@@ -131,9 +134,16 @@ const sample = reading.buildFiveElementClickReading({
   iGenerate: '地',
   controlsMe: '水',
   dayMasterLabel: '甲木',
+  tenGodsRanked: [{ tenGod: '食神', score: 0.8 }, { tenGod: '劫財', score: 2.4 }],
+  tenGodsMissing: ['比肩', '傷官', '偏財', '正財', '七殺', '正官', '偏印', '正印'],
 }, [20, 18, 22, 25, 15]);
 assert.equal(sample.sources.length >= 3, true, '須列出八字頁既有三部古籍');
 assert.equal(sample.sources.every((source) => source.url.startsWith('https://zh.wikisource.org/')), true);
+assert.equal(sample.tenGodDetails.length, 1, '點開火圈須列出所屬十神');
+assert.equal(sample.tenGodDetails[0].name, '食神');
+assert.match(sample.tenGodDetails[0].heading, /本盤分數 0\.8/);
+assert.match(sample.tenGodDetails[0].heading, /佔比 /);
+assert.equal(sample.tenGodDetails[0].speech, reading.TEN_GOD_PLAIN['食神']);
 
 const rankedSample = [
   { tenGod: '劫財', score: 2.4 },
@@ -152,22 +162,12 @@ for (const name of reading.BAZI_TEN_GOD_ORDER) {
   assert.equal(role, reading.TEN_GOD_PLAIN[name], `${name} 須讀同一份白話定義`);
   assert.equal(role.includes('可能') || role.includes('也許') || role.includes('大概') || role.includes('或許'), false, `${name} 白話不得含糊`);
   assert.equal(role.includes('我不亂編'), false, `${name} 須有既有角色白話`);
-  const click = reading.buildTenGodClickReading({
-    tenGod: name,
-    score: 1.2,
-    present: true,
-    relatedElements: ['金'],
-    dayMasterLabel: '庚金',
-  });
-  assert.equal(click.speech.includes(role), true, `${name} 螢幕點閱須印出同一句白話`);
-  assert.equal(click.sources.length >= 3, true, `${name} 點閱須列出古籍來源`);
-  assert.equal(click.sources.some((source) => source.title.includes('三命通會')), true, `${name} 點閱須含《三命通會》`);
 }
 const dualGuide = read('components/bazi/customer/DualChartTenGodGuide.tsx');
 const baziChart = read('app/dual-chart/BaziChart.tsx');
-assert.match(dualGuide, /FiveElementOrbit/, '雙盤頁須沿用同一套十神銘牌');
-assert.match(dualGuide, /plaquesOnly/, '雙盤頁只加十神銘牌，不另造五行公式');
-assert.match(baziChart, /DualChartTenGodGuide/, '雙盤八字卡須掛上十神點閱銘牌');
+assert.match(dualGuide, /FiveElementOrbit/, '雙盤頁須沿用同一套五行五圓');
+assert.doesNotMatch(dualGuide, /plaquesOnly/, '雙盤頁不得再只掛十神銘牌');
+assert.match(baziChart, /DualChartTenGodGuide/, '雙盤八字卡須掛上同一套五行五圓點閱');
 assert.match(baziChart, /電話：0800-000-000/, '列印頁尾公司電話不得改動');
 
 console.log('bazi-five-elements-luxury: 全部通過');

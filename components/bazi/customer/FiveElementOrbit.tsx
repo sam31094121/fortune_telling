@@ -10,13 +10,9 @@
  */
 
 import HomeTranslatedText from '@/components/HomeTranslatedText';
-import { useMemo, useState } from 'react';
+import { useId, useState } from 'react';
 import {
-  BAZI_TEN_GOD_ORDER,
   buildFiveElementClickReading,
-  buildTenGodClickReading,
-  formatTenGodShare,
-  tenGodScoreTotal,
   visualTierFromPercent,
 } from '@/lib/bazi-five-element-asura-reading';
 import type { FiveElementOrbitItem, FiveElementOrbitViewModel } from './adapter';
@@ -100,35 +96,20 @@ function pairEnergy(items: FiveElementOrbitItem[], a: ElementKey, b: ElementKey)
   return (left + right) / 2;
 }
 
-export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMissing = [], plaquesOnly = false, printSurface = false }: {
+export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMissing = [], printSurface = false }: {
   view: FiveElementOrbitViewModel;
   evidence?: Array<{ element: string; percent: number | null; stems: number; branches: number; hiddenStems: number; tenGodLabels: string[] }>;
   tenGodsRanked?: Array<{ tenGod: string; score: number }>;
   tenGodsMissing?: string[];
-  plaquesOnly?: boolean;
   printSurface?: boolean;
 }) {
+  const gradientPrefix = useId().replace(/:/g, '');
   const [activeElement, setActiveElement] = useState<ElementKey | null>(null);
-  const [activeTenGod, setActiveTenGod] = useState<string | null>(null);
   const percents = view.items.map((item) => item.value ?? 0);
   const activeItem = view.items.find((item) => item.element === activeElement) ?? null;
   const activeEvidence = activeItem ? evidence?.find((entry) => entry.element === activeItem.sourceLabel) ?? null : null;
 
-  const rankedMap = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const item of tenGodsRanked) map.set(item.tenGod, item.score);
-    return map;
-  }, [tenGodsRanked]);
-
-  const relatedElementsFor = (tenGod: string) =>
-    view.items.filter((item) => item.tenGodLabels.includes(tenGod)).map((item) => item.sourceLabel);
-
-  const tenGodTotal = useMemo(
-    () => tenGodScoreTotal(tenGodsRanked, tenGodsMissing),
-    [tenGodsMissing, tenGodsRanked],
-  );
-
-  const elementReading = activeItem
+  const reading = activeItem
     ? buildFiveElementClickReading({
       sourceLabel: activeItem.sourceLabel,
       displayLabel: activeItem.label,
@@ -141,28 +122,18 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
       iGenerate: I_GENERATE[activeItem.label] ?? activeItem.sourceLabel,
       controlsMe: CONTROLS_ME[activeItem.label] ?? activeItem.sourceLabel,
       dayMasterLabel: view.centerLabel,
+      tenGodsRanked,
+      tenGodsMissing,
     }, percents)
     : null;
 
-  const tenGodReading = activeTenGod
-    ? buildTenGodClickReading({
-      tenGod: activeTenGod,
-      score: rankedMap.get(activeTenGod) ?? null,
-      present: rankedMap.has(activeTenGod) && !tenGodsMissing.includes(activeTenGod),
-      relatedElements: relatedElementsFor(activeTenGod),
-      dayMasterLabel: view.centerLabel,
-    })
-    : null;
-
-  const reading = tenGodReading ?? elementReading;
-
   return (
-    <div className={styles.card} data-bazi-five-card={plaquesOnly ? 'plaques' : 'true'} data-print-surface={printSurface ? 'true' : 'false'}>
-      {!plaquesOnly && <div className={styles.stage} data-bazi-five-stage="true">
+    <div className={styles.card} data-bazi-five-card="true" data-print-surface={printSurface ? 'true' : 'false'}>
+      <div className={styles.stage} data-bazi-five-stage="true">
         <svg viewBox="0 0 100 100" className={styles.orbitSvg} aria-hidden="true">
           <defs>
             {(['WOOD', 'FIRE', 'EARTH', 'METAL', 'WATER'] as ElementKey[]).map((key) => (
-              <linearGradient key={key} id={`feoLine${key}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient key={key} id={`${gradientPrefix}feoLine${key}`} x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#f7edd4" />
                 <stop offset="46%" stopColor={ELEMENT_LINE[key]} />
                 <stop offset="100%" stopColor={ELEMENT_LINE[key]} />
@@ -179,7 +150,7 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
                 <path
                   d={`M ${arc.x1} ${arc.y1} Q ${arc.qx} ${arc.qy} ${arc.x2} ${arc.y2}`}
                   fill="none"
-                  stroke={`url(#feoLine${a})`}
+                  stroke={`url(#${gradientPrefix}feoLine${a})`}
                   strokeLinecap="round"
                   strokeWidth={0.55 + energy / 70}
                   opacity={related ? 0.42 + energy / 90 : 0.16}
@@ -209,7 +180,7 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
                   y1={line.y1}
                   x2={line.x2}
                   y2={line.y2}
-                  stroke={`url(#feoLine${a})`}
+                  stroke={`url(#${gradientPrefix}feoLine${a})`}
                   strokeLinecap="round"
                   strokeDasharray="1.6 1.3"
                   strokeWidth={0.38 + energy / 90}
@@ -242,7 +213,6 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
               aria-label={`查看${item.label}五行詳細分析`}
               aria-expanded={isActive}
               onClick={() => {
-                setActiveTenGod(null);
                 setActiveElement(isActive ? null : item.element);
               }}
               className={styles.node}
@@ -265,48 +235,16 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             </button>
           );
         })}
-      </div>}
+      </div>
 
-      {!plaquesOnly && <div className={styles.legend}>
+      <div className={styles.legend}>
         <span className={styles.legendItem}><span className={styles.legendSheng} /><HomeTranslatedText text={"外圈相生"} /></span>
         <span className={styles.legendItem}><span className={styles.legendKe} /><HomeTranslatedText text={"內星相剋"} /></span>
-        <span className={styles.legendHint}><HomeTranslatedText text={"點星體或十神銘牌看依據"} /></span>
-      </div>}
-
-      <div className={styles.plaqueBoard} data-bazi-tengod-board="true">
-        {BAZI_TEN_GOD_ORDER.map((tenGod) => {
-          const score = rankedMap.get(tenGod);
-          const present = score != null && !tenGodsMissing.includes(tenGod);
-          const isActive = activeTenGod === tenGod;
-          return (
-            <button
-              key={tenGod}
-              type="button"
-              data-bazi-tengod-plaque={tenGod}
-              data-print-keep="true"
-              data-present={present ? 'true' : 'false'}
-              data-active={isActive ? 'true' : 'false'}
-              aria-pressed={isActive}
-              className={styles.plaque}
-              onClick={() => {
-                setActiveElement(null);
-                setActiveTenGod(isActive ? null : tenGod);
-              }}
-            >
-              <span className={styles.plaqueName}>{tenGod}</span>
-              <span className={styles.plaqueScore}>{present ? String(score) : '未列'}</span>
-              {present && (
-                <span className={styles.plaqueShare} data-bazi-tengod-share={tenGod}>
-                  {formatTenGodShare(score ?? 0, tenGodTotal)}
-                </span>
-              )}
-            </button>
-          );
-        })}
+        <span className={styles.legendHint}><HomeTranslatedText text={"點五行圓球看依據"} /></span>
       </div>
 
       {reading && (
-        <div className={styles.panel} data-bazi-reading-panel="true" data-bazi-tengod-plain={activeTenGod ?? ''}>
+        <div className={styles.panel} data-bazi-reading-panel="true" data-bazi-element-plain={activeItem?.sourceLabel ?? ''}>
           <div className={styles.panelHead}>
             <p className={styles.panelTitle}>{reading.title}</p>
             <button
@@ -315,7 +253,6 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
               data-bazi-reading-close="true"
               onClick={() => {
                 setActiveElement(null);
-                setActiveTenGod(null);
               }}
             >
               <HomeTranslatedText text={"收合"} />
@@ -327,12 +264,17 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
           {reading.facts.map((line) => (
             <p key={line} className={styles.panelFact}>{line}</p>
           ))}
-          {activeItem && (
-            <p className={styles.panelFact}>
-              <HomeTranslatedText text={"對應十神："} />
-              {activeItem.tenGodLabels.length > 0 ? activeItem.tenGodLabels.join('、') : '目前核心未提供此五行的正式十神映射'}
-            </p>
-          )}
+          <div className={styles.tenGodDetailBlock} data-bazi-element-tengods="true">
+            <p className={styles.sourceHeading}>此五行所屬十神</p>
+            {reading.tenGodDetails.length > 0 ? reading.tenGodDetails.map((detail) => (
+              <div key={detail.name} className={styles.tenGodDetail} data-bazi-element-tengod={detail.name}>
+                <p className={styles.tenGodDetailHeading}>{detail.heading}</p>
+                <p className={styles.panelSpeech}>{detail.speech}</p>
+              </div>
+            )) : (
+              <p className={styles.panelFact}>本盤此行未列出對應十神</p>
+            )}
+          </div>
           <div className={styles.sourceBlock}>
             <p className={styles.sourceHeading}>權威古籍來源</p>
             {reading.sources.map((source) => (
