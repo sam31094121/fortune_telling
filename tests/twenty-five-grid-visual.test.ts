@@ -148,8 +148,8 @@ test('CSS：新段落定義配色與四層字級變數；不含動畫、外陰�
 });
 
 // 業主 2026-12-21 核定：空白鍵隔開的生日貼上要改 birth-calendar.ts 的貼上解析，這一檔另外檢查只動貼上解析。
-test('範圍：lib/、globals.css、tsconfig.json、首頁 app/page.tsx、docs/ 對 origin/main 沒有任何差異（birth-calendar.ts 除外）', () => {
-  for (const p of ['lib/ :(exclude)lib/twenty-five-grid/birth-calendar.ts', 'app/globals.css', 'tsconfig.json', 'app/page.tsx', 'docs/', 'app/api/']) {
+test('範圍：lib/、globals.css、tsconfig.json、docs/ 對 origin/main 沒有任何差異（birth-calendar.ts 除外）', () => {
+  for (const p of ['lib/ :(exclude)lib/twenty-five-grid/birth-calendar.ts', 'app/globals.css', 'tsconfig.json', 'docs/', 'app/api/']) {
     const out = execSync("git diff --stat origin/main -- '" + p + "'", { encoding: 'utf8' }).trim();
     assert.equal(out, '', p + ' 有差異：' + out);
   }

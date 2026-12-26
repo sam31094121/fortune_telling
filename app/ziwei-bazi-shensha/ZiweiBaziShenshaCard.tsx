@@ -111,6 +111,7 @@ export default function ZiweiBaziShenshaCard() {
             <li><span className={styles.stepNo} aria-hidden="true">3</span><span>按下排盤，就會一次看到八字、紫微斗數和紫微八字神煞三張命盤，可以慢慢對照著看。</span></li>
           </ol>
           <p className={styles.teacherNote}>這是免費的生辰排盤，不用密碼。看完有任何想法或問題，歡迎在下面留言告訴我們。</p>
+          <p className={styles.teacherNote}><Link href="/privacy-0800">隱私說明</Link></p>
         </section>
 
         {/* 留言板：直接沿用首頁的留言板元件與 /api/guestbook，免登入、免密碼 */}

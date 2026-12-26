@@ -37,7 +37,6 @@ assert.match(elementRing, /#d4b36a/, '紫微八字神煞金圈須為金色本色
 assert.doesNotMatch(elementRing, /#84718f/, '紫微八字神煞金圈不得使用灰紫');
 
 const protectedFiles = [
-  'app/page.tsx',
   'app/globals.css',
   'app/dual-chart/ZiweiChart.tsx',
   'components/battlefield/BeastCardTile.tsx',

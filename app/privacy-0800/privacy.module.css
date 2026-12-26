@@ -1,0 +1,76 @@
+.page {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+  color: #f6edd8;
+  background:
+    radial-gradient(70% 40% at 50% 0%, rgba(248, 199, 88, 0.12), transparent 70%),
+    #0b0a12;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: #f0d48a;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin: 0 0 14px;
+  color: #fff4cc;
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.lead,
+.card p,
+.card li {
+  margin: 0;
+  color: #f3ead2;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.card {
+  margin-top: 16px;
+  padding: 16px 16px 18px;
+  border: 1px solid rgba(232, 196, 112, 0.38);
+  border-radius: 16px;
+  background: rgba(22, 18, 32, 0.92);
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  color: #f6d98a;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.card ul {
+  margin: 0 0 10px;
+  padding-left: 1.2em;
+}
+
+.card li + li {
+  margin-top: 4px;
+}
+
+.card p + p,
+.card ul + p {
+  margin-top: 10px;
+}
+
+.link {
+  color: #ffe7a3;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.back {
+  margin: 22px 0 0;
+}

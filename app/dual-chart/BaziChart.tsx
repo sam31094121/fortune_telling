@@ -501,7 +501,6 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
     </div>
     <footer className={styles.reportFooter}>
       <span>節氣：{core.calendar.solarTerm} {core.calendar.solarTermTime}<br />台灣標準時間 UTC+8 · 年以立春、月以節氣為界 · 晚子時日柱不換日 · 未做真太陽時校正</span>
-      <span className={styles.printPhone}>電話：0800-000-000</span>
     </footer>
   </div>{!monochrome && !hideShenShaCard && <ShenShaCard result={result} hidePillarCards />}
   {/* 🔒 舊卡片已隱藏：2026-09-30 準備用新版本替換 */}
