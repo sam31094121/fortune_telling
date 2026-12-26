@@ -2036,3 +2036,31 @@ details[open] > summary .moreHint::after {
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='火'] { color: #b91c1c !important; -webkit-text-fill-color: #b91c1c; }
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='土'],
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='土'] { color: #8a6400 !important; -webkit-text-fill-color: #8a6400; }
+
+/* 流年命宮醒目標示：與本命命宮紫底、身宮綠底分開，手機／桌面／列印都用邊框與徽章辨識。 */
+.flowYearLifeSummary,.flowYearLifeCenter{margin:0;padding:8px 10px;border:2px solid #f0c14b;border-radius:10px;background:#4a220c;color:#ffe7a3;font-size:14px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.flowYearLifeCenter{font-size:12px;padding:6px 8px}
+.flowYearLife{background:#4a1c12!important;box-shadow:inset 0 0 0 3px #f0c14b,inset 0 0 0 6px #c43b2a;z-index:1}
+.life.flowYearLife{background:#4a1c12!important}
+.body.flowYearLife{background:#4a1c12!important}
+.flowYearLifeBadge{display:inline-block;max-width:100%;padding:2px 7px;border-radius:999px;background:#c43b2a;color:#fff7d6;font-size:11px;font-weight:900;line-height:1.35;letter-spacing:.01em;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:767px){
+ .flowYearLifeSummary{font-size:13px;padding:8px}
+ .flowYearLifeBadge{font-size:10px;padding:2px 5px}
+ .ziweiScroll .flowYearLifeBadge{font-size:10px}
+}
+.printPreview .flowYearLifeSummary,.printPreview .flowYearLifeCenter{background:#fff4d6!important;color:#6b1d16!important;border:2px solid #9b2f2a!important}
+.printPreview .flowYearLife{background:#fff4d6!important;border:3px solid #9b2f2a!important;box-shadow:none!important}
+.printPreview .life.flowYearLife,.printPreview .body.flowYearLife{background:#fff4d6!important;border:3px solid #9b2f2a!important}
+.printPreview .flowYearLifeBadge{background:#9b2f2a!important;color:#fff!important;border:1px solid #7a221e}
+.printPreview.monochrome .flowYearLifeSummary,.printPreview.monochrome .flowYearLifeCenter{background:#fff!important;color:#000!important;border:3px solid #000!important}
+.printPreview.monochrome .flowYearLife,.printPreview.monochrome .life.flowYearLife,.printPreview.monochrome .body.flowYearLife{background:#fff!important;border:3px solid #000!important}
+.printPreview.monochrome .flowYearLifeBadge{background:#000!important;color:#fff!important;border:2px solid #000!important}
+@media print{
+ .flowYearLifeSummary,.flowYearLifeCenter{background:#fff4d6!important;color:#6b1d16!important;border:2px solid #9b2f2a!important;box-shadow:none!important}
+ .flowYearLife,.life.flowYearLife,.body.flowYearLife{background:#fff4d6!important;border:3px solid #9b2f2a!important;box-shadow:none!important}
+ .flowYearLifeBadge{background:#9b2f2a!important;color:#fff!important;border:1px solid #7a221e!important}
+ .printPreview.monochrome .flowYearLifeSummary,.printPreview.monochrome .flowYearLifeCenter{background:#fff!important;color:#000!important;border:3px solid #000!important}
+ .printPreview.monochrome .flowYearLife,.printPreview.monochrome .life.flowYearLife,.printPreview.monochrome .body.flowYearLife{background:#fff!important;border:3px solid #000!important}
+ .printPreview.monochrome .flowYearLifeBadge{background:#000!important;color:#fff!important;border:2px solid #000!important}
+}
