@@ -1930,6 +1930,8 @@ details[open] > summary .moreHint::after {
   -webkit-text-stroke: .18px currentColor;
 }
 .printPreview .ziweiPrintSheet .cellTitle > * { -webkit-text-stroke: 0; }
+.printPhone { display: block; white-space: nowrap; }
+.printPreview .fusedChart .printPhone { display: block; white-space: nowrap; color: #443c40; font-size: 9pt; }
 .printPreview .fusedChart .printNotes {
   display: flex;
   align-items: center;
