@@ -13,6 +13,8 @@ const readingSrc = read('lib/bazi-five-element-asura-reading.ts');
 const skill = read('.codex/skills/home-beast-entry-blending/SKILL.md');
 
 assert.match(orbit, /font-serif text-2xl font-black leading-none/, '五行圈內原字體 class 必須保留');
+assert.match(css, /\.nodeGlyph \{[\s\S]*Ma Shan Zheng/, '五行圈內須改用圓厚毛筆字 Ma Shan Zheng');
+assert.match(css, /-webkit-text-stroke:\s*0\.[4-8]px/, '毛筆字須加圓厚描邊，避免細瘦');
 assert.match(orbit, /ORBIT_POSITIONS/, 'fieldRegistry 需要 ORBIT_POSITIONS');
 assert.match(orbit, /tenGodLabels/, '十神標籤仍須顯示後端結果');
 assert.match(orbit, /data-print-keep/, '列印時五行圈與十神銘牌須保留可見');
@@ -20,12 +22,25 @@ assert.doesNotMatch(orbit, /backdrop-filter|backdrop-blur|blur\(/, '禁止重度
 assert.doesNotMatch(css, /backdrop-filter|blur\(|animation:\s*[^;]*infinite/, '模組 CSS 禁止重度模糊與無限循環動畫');
 assert.match(css, /@media print/, '必須有列印規則');
 assert.match(css, /#1c1812/, '列印須白底深墨');
+assert.doesNotMatch(orbit, /data-bazi-tengod-print-guide/, '列印不得再帶出長篇十神白話導讀');
+assert.match(orbit, /formatTenGodShare/, '列印比例須由顯示層依既有分數換算');
+assert.match(orbit, /data-bazi-tengod-share/, '列印銘牌須標出十神比例');
+assert.match(css, /\.plaqueShare \{\s*display:\s*none;/, '螢幕平常不顯示列印比例');
+assert.match(css, /@media print[\s\S]*\.plaqueShare \{[\s\S]*display:\s*block !important/, '列印才顯示十神比例');
+assert.match(css, /@media print[\s\S]*\.panel \{[\s\S]*display:\s*none !important/, '列印不印出點閱長篇解說');
+assert.match(css, /break-inside:\s*avoid/, '列印十神格不得跨頁切斷');
 assert.match(css, /data-wuxing='木'/, '木圈須保留綠色本色');
 assert.match(css, /data-wuxing='火'/, '火圈須保留紅色本色');
 assert.match(css, /data-wuxing='土'/, '土圈須保留黃色本色');
 assert.match(css, /data-wuxing='金'/, '金圈須保留金色本色');
 assert.match(css, /data-wuxing='水'/, '水圈須保留藍色本色');
 assert.match(css, /--el-print:/, '列印仍須保留五行本色');
+assert.match(css, /@media print[\s\S]*data-wuxing='金'[\s\S]*--el-print:\s*#fffdf6/, '列印金圈須為清亮香檳亮金');
+assert.match(css, /@media print[\s\S]*data-wuxing='土'[\s\S]*--el-print:\s*#8a4e1c/, '列印土圈須為沉穩大地暖土褐');
+assert.match(css, /data-wuxing='金'[\s\S]*--el:\s*#f3e2ae/, '螢幕金圈須為明亮香檳金');
+assert.match(css, /data-wuxing='土'[\s\S]*--el:\s*#8a4e1c/, '螢幕土圈須為厚實暖土褐');
+assert.notEqual('#fffdf6', '#8a4e1c', '列印金土底色不得相同');
+assert.match(orbit, /data-bazi-reading-close/, '點開解說須能按收合');
 assert.doesNotMatch(css, /#8d86a3/, '金圈不得再使用非金色的灰紫');
 assert.match(orbit, /data-wuxing=\{item\.sourceLabel\}/, '五行圈須標示正統五行本色');
 assert.doesNotMatch(orbit, /data-bazi-link-label="ke"/, '五芒星內側不得再放剋字');
@@ -119,5 +134,40 @@ const sample = reading.buildFiveElementClickReading({
 }, [20, 18, 22, 25, 15]);
 assert.equal(sample.sources.length >= 3, true, '須列出八字頁既有三部古籍');
 assert.equal(sample.sources.every((source) => source.url.startsWith('https://zh.wikisource.org/')), true);
+
+const rankedSample = [
+  { tenGod: '劫財', score: 2.4 },
+  { tenGod: '日主', score: 1.2 },
+  { tenGod: '正官', score: 1.2 },
+  { tenGod: '食神', score: 0.8 },
+];
+const missingSample = ['比肩', '傷官', '偏財', '正財', '七殺', '偏印', '正印'];
+const shareTotal = reading.tenGodScoreTotal(rankedSample, missingSample);
+assert.equal(shareTotal, 4.4, '比例總分只加總十神，不含日主');
+assert.equal(reading.formatTenGodShare(2.4, shareTotal), '54.5%');
+assert.equal(reading.formatTenGodShare(1.2, shareTotal), '27.3%');
+assert.equal(reading.formatTenGodShare(0.8, shareTotal), '18.2%');
+for (const name of reading.BAZI_TEN_GOD_ORDER) {
+  const role = reading.tenGodPlain(name);
+  assert.equal(role, reading.TEN_GOD_PLAIN[name], `${name} 須讀同一份白話定義`);
+  assert.equal(role.includes('可能') || role.includes('也許') || role.includes('大概') || role.includes('或許'), false, `${name} 白話不得含糊`);
+  assert.equal(role.includes('我不亂編'), false, `${name} 須有既有角色白話`);
+  const click = reading.buildTenGodClickReading({
+    tenGod: name,
+    score: 1.2,
+    present: true,
+    relatedElements: ['金'],
+    dayMasterLabel: '庚金',
+  });
+  assert.equal(click.speech.includes(role), true, `${name} 螢幕點閱須印出同一句白話`);
+  assert.equal(click.sources.length >= 3, true, `${name} 點閱須列出古籍來源`);
+  assert.equal(click.sources.some((source) => source.title.includes('三命通會')), true, `${name} 點閱須含《三命通會》`);
+}
+const dualGuide = read('components/bazi/customer/DualChartTenGodGuide.tsx');
+const baziChart = read('app/dual-chart/BaziChart.tsx');
+assert.match(dualGuide, /FiveElementOrbit/, '雙盤頁須沿用同一套十神銘牌');
+assert.match(dualGuide, /plaquesOnly/, '雙盤頁只加十神銘牌，不另造五行公式');
+assert.match(baziChart, /DualChartTenGodGuide/, '雙盤八字卡須掛上十神點閱銘牌');
+assert.match(baziChart, /電話：0800-000-000/, '列印頁尾公司電話不得改動');
 
 console.log('bazi-five-elements-luxury: 全部通過');

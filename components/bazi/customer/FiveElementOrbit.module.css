@@ -2,7 +2,7 @@
   --feo-gold: #d4b36a;
   --feo-gold-soft: rgba(212, 179, 106, 0.55);
   --feo-ink: #f6efe0;
-  --feo-stage: min(100%, 360px);
+  --feo-stage: min(100%, 348px);
   width: 100%;
   min-width: 0;
 }
@@ -55,9 +55,12 @@
 
 .centerValue {
   margin: 2px 0 0;
-  font-family: "STXingkai", "華文行楷", "华文行楷", "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", serif;
+  font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", "Kaiti TC", serif;
   font-size: clamp(16px, 4.6vw, 22px);
   font-weight: 400;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.45px currentColor;
+  paint-order: stroke fill;
   color: #f3e0b0;
   line-height: 1;
 }
@@ -110,12 +113,12 @@
   --el-ink: #fff6f4;
 }
 .node[data-wuxing='土'] {
-  --el-hi: #f0d48a;
-  --el: #c9a24a;
-  --el-mid: #8a6a28;
-  --el-deep: #4e3a12;
-  --el-print: #f3e4bc;
-  --el-print-edge: #a7842e;
+  --el-hi: #c4843a;
+  --el: #8a4e1c;
+  --el-mid: #6a3a14;
+  --el-deep: #3d200b;
+  --el-print: #8a4e1c;
+  --el-print-edge: #4a280c;
   --el-ink: #f6e7c2;
 }
 
@@ -126,12 +129,12 @@
   text-shadow: 0 1px 2px rgba(42, 28, 8, 0.55);
 }
 .node[data-wuxing='金'] {
-  --el-hi: #f7ebc8;
-  --el: #d4b36a;
-  --el-mid: #a88845;
-  --el-deep: #5c4a22;
-  --el-print: #f6ebc8;
-  --el-print-edge: #b8943f;
+  --el-hi: #fff8e6;
+  --el: #f3e2ae;
+  --el-mid: #e4cc86;
+  --el-deep: #c4a85a;
+  --el-print: #fffdf6;
+  --el-print-edge: #d4b45a;
   --el-ink: #2a210c;
 }
 .node[data-wuxing='水'] {
@@ -184,9 +187,12 @@
 
 .nodeGlyph {
   margin: 0;
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", "Kaiti TC", serif !important;
   font-size: clamp(18px, 5.2vw, 24px);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.7px currentColor;
+  paint-order: stroke fill;
   line-height: 1;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
@@ -219,7 +225,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px 16px;
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: 11px;
   font-weight: 700;
   color: rgba(246, 239, 224, 0.5);
@@ -248,7 +254,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .plaque {
@@ -294,6 +300,10 @@
   color: rgba(246, 239, 224, 0.58);
 }
 
+.plaqueShare {
+  display: none;
+}
+
 .panel {
   margin-top: 12px;
   padding: 14px 14px 12px;
@@ -304,11 +314,32 @@
   text-align: left;
 }
 
+.panelHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .panelTitle {
   margin: 0;
   font-size: 16px;
   font-weight: 900;
   color: #f6e7c2;
+}
+
+.panelClose {
+  flex: 0 0 auto;
+  min-width: 52px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 179, 106, 0.45);
+  background: rgba(255, 236, 190, 0.08);
+  color: #f6e7c2;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
 .panelSpeech,
@@ -352,6 +383,32 @@
   text-underline-offset: 2px;
 }
 
+.card[data-print-surface='true'] .plaqueShare {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1c1812;
+}
+
+.card[data-print-surface='true'] .panel,
+.card[data-print-surface='true'] .legendHint {
+  display: none;
+}
+
+.card[data-print-surface='true'] .plaque {
+  background: #ffffff;
+  color: #1c1812;
+  box-shadow: none;
+  border-color: #8a6a32;
+}
+
+.card[data-print-surface='true'] .plaqueName,
+.card[data-print-surface='true'] .plaqueScore,
+.card[data-print-surface='true'] .plaqueShare {
+  color: #1c1812;
+}
+
 @media (max-width: 390px) {
   .plaqueBoard {
     gap: 6px;
@@ -380,7 +437,23 @@
   }
 
   .card {
+    break-inside: auto;
+  }
+
+  .stage,
+  .plaqueBoard {
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .node[data-wuxing='金'] {
+    --el-print: #fffdf6;
+    --el-print-edge: #d4b45a;
+  }
+
+  .node[data-wuxing='土'] {
+    --el-print: #8a4e1c;
+    --el-print-edge: #4a280c;
   }
 
   .nodeInner,
@@ -391,11 +464,54 @@
     box-shadow: inset 0 0 0 1.6px var(--el-print-edge), inset 0 0 0 3.6px #c4a46a !important;
   }
 
+  .node[data-wuxing='金'] .nodeInner,
+  .node[data-wuxing='金'][data-tier] .nodeInner,
+  .node[data-wuxing='金'][data-active='true'] .nodeInner {
+    background: #fffdf6 !important;
+    box-shadow: inset 0 0 0 2px #d4b45a, inset 0 0 0 4.2px #fff8e8 !important;
+  }
+
+  .node[data-wuxing='土'] .nodeInner,
+  .node[data-wuxing='土'][data-tier] .nodeInner,
+  .node[data-wuxing='土'][data-active='true'] .nodeInner {
+    background: #8a4e1c !important;
+    box-shadow: inset 0 0 0 2.6px #4a280c, inset 0 0 0 5.2px #6a3a14 !important;
+  }
+
+  .node[data-wuxing='土'] .nodeGlyph,
+  .node[data-wuxing='土'] .nodePercent,
+  .node[data-wuxing='土'] .nodeGods {
+    color: #fff6e8 !important;
+    text-shadow: none !important;
+  }
+
   .nodeGlyph,
   .nodePercent,
   .nodeGods {
     color: #1c1812 !important;
     text-shadow: none !important;
+  }
+
+  .node[data-wuxing='土'] .nodeGlyph,
+  .node[data-wuxing='土'] .nodePercent,
+  .node[data-wuxing='土'] .nodeGods {
+    color: #fff6e8 !important;
+    text-shadow: none !important;
+  }
+
+  .nodeGlyph {
+    font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", serif !important;
+    -webkit-text-stroke: 0.75px #1c1812;
+    paint-order: stroke fill;
+  }
+
+  .node[data-wuxing='土'] .nodeGlyph {
+    -webkit-text-stroke: 0.7px #fff6e8;
+  }
+
+  .centerValue {
+    font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", serif !important;
+    -webkit-text-stroke: 0.5px #1c1812;
   }
 
   .centerKicker,
@@ -437,5 +553,28 @@
 
   .orbitSvg circle {
     stroke: #6d5424 !important;
+  }
+
+  .stage {
+    width: min(100%, 312px);
+  }
+
+  .legendHint,
+  .panel {
+    display: none !important;
+  }
+
+  .plaque {
+    min-height: 58px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .plaqueShare {
+    display: block !important;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #1c1812 !important;
   }
 }

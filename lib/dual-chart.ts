@@ -203,6 +203,7 @@ import { buildAnnualPattern } from './bazi-annual-pattern';
 import { buildShenShaFlow } from './iching-shensha-flow-year';
 import { buildShenShaShare } from './iching-shensha-share';
 import { buildShenShaVisibility } from './dual-chart-shensha-visibility';
+import { buildZiweiFlowYearLifePalace } from './ziwei-flow-year-life-palace';
 
 /** revealSealedGhost 只給測試核對後端話術用；對外 API 一律不帶，鬼魅老師封印中只送卡頭。 */
 export function calculateDualChart(body: unknown, options: { revealSealedGhost?: boolean } = {}) {
@@ -322,6 +323,7 @@ export function calculateDualChart(body: unknown, options: { revealSealedGhost?:
       // 流年格局名稱：與補充判格同一套取名，後端逐年算出；前端只顯示。
       annualPattern: buildAnnualPattern({ dayStem: bazi.dayMaster.stem, dayYinYang: STEM_YINYANG[bazi.dayMaster.stem as Stem] as '陽' | '陰', monthBranch, monthHidden: professional.professionalChart.pillars.month.hiddenStems.map(h => ({ stem: h.stem, tenGod: h.tenGod })), natalExposedStems: [...exposed], flowStem: a.ganzhi.slice(0, 1), meetingLabels: evaluateSupplementaryMeetings({ dayStem: bazi.dayMaster.stem, monthBranch, branches: natalBranches, exposed: [...exposed, a.ganzhi.slice(0, 1)], complete: supplementaryPatternReady }).filter(rule => rule.status === 'CONDITION_MATCHED').map(rule => rule.label), ready: supplementaryPatternReady, rules: { ordinary: classification.ordinary, zaqi: classification.zaqi, lu: classification.lu as Record<string, string>, yangren: patternMethod.table as Record<string, string>, yangrenTitle: patternMethod.title, pendingText: classification.display.pending, cardinalBase: baziSkill.supplementaryFourCardinalBase.table as Record<string, string> } }) })),
     ziwei: ziweiWithPeriods,
+    ziweiFlowYearLifePalace: buildZiweiFlowYearLifePalace(ziweiWithPeriods.palaces),
     seasonalElements: buildSeasonalElementDisplay(monthBranch, bazi.dayMaster.stem as Stem, [bazi.pillars.year, bazi.pillars.month, bazi.pillars.day, bazi.pillars.hour]),
     elementComparison: buildElementComparison(professional.professionalChart.elementStatistics?.percentages as Record<string, number> | undefined, String(raw.fiveElementsClass ?? "")),
     periods,

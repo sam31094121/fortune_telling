@@ -10,6 +10,7 @@ import { useCurrentTaipeiYear } from '@/components/current-year/useCurrentTaipei
 import { currentYearElementOf } from '@/lib/current-year-highlight';
 import { SharedElementSealPaper } from '@/components/bazi/customer/SharedElementSealPaper';
 import ElementRing from './ElementRing';
+import { DualChartTenGodGuide } from '@/components/bazi/customer/DualChartTenGodGuide';
 import BaziElementReading from './BaziElementReading';
 import ShenShaSourceEvidence, { ShenShaComparisonSummary, ShenShaEvidenceLinks } from '@/components/bazi/customer/ShenShaSourceEvidence';
 import { shenShaDisplayCopy, shenShaDisplayNames } from '@/lib/iching-shensha-display-copy'; // imported correctly
@@ -496,6 +497,7 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
         <PillarGrid result={result} language={language} shenshaCards />
         <LuckGrid result={result} />
         {seasonalElements}
+        <DualChartTenGodGuide chart={pc} printSurface={colorPrint || monochrome} />
         {sourceNotes}
       </section>
     </div>

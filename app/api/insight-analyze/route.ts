@@ -5,6 +5,7 @@ import { isValidBirthday } from '@/lib/validation';
 import { createRequestId, friendlyErrorResponse, hashedCacheKey } from '@/lib/api-stability';
 import { runThreeInOne } from '@/lib/three-in-one';
 import { buildZiweiCustomerReadings } from '@/lib/ziwei-teacher-synthesis';
+import { buildZiweiFlowYearLifePalace, defaultZiweiFlowYear } from '@/lib/ziwei-flow-year-life-palace';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // 設定最大執行時間 60 秒
@@ -45,6 +46,7 @@ function getCacheKey(body: InsightRequest): string {
     timezoneKey,
     correctionKey,
     'insight-v4-backend-customer-readings',
+    String(defaultZiweiFlowYear()),
   ]);
 }
 
@@ -190,6 +192,13 @@ export async function POST(request: Request) {
         destinyCard: analysis.destinyCard,
         birthDate: body.birthDate,
       }),
+      flowYearLifePalace: buildZiweiFlowYearLifePalace(
+        (analysis.ziweiSanFang?.allPalaces?.length ? analysis.ziweiSanFang.allPalaces : analysis.ziweiSanFang?.palaces)?.map((palace) => ({
+          key: palace.key,
+          name: palace.name,
+          earthlyBranch: palace.branch,
+        })),
+      ),
     };
 
     // 儲存到快取
