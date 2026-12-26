@@ -1898,9 +1898,11 @@ details[open] > summary .moreHint::after {
 .baziReport .pillarElement[data-element],
 .printPreview .ziweiPrintSheet .cellTitle,
 .printPreview .ziweiPrintSheet .cellStars > span {
-  font-family: "STXingkai", "華文行楷", "华文行楷", "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", serif;
+  font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", serif;
   font-weight: 400;
   font-synthesis: none;
+  -webkit-text-stroke: 0.55px currentColor;
+  paint-order: stroke fill;
 }
 
 .printNotes { display: flex; align-items: center; gap: .4em; margin-top: .6em; font-weight: 600; }

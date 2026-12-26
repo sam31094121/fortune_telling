@@ -35,6 +35,30 @@ export type TenGodReadingInput = {
   dayMasterLabel: string;
 };
 
+export type TenGodPrintGuideInput = {
+  dayMasterLabel: string;
+  tenGodsRanked: Array<{ tenGod: string; score: number }>;
+  tenGodsMissing: string[];
+  elementByTenGod: Record<string, string>;
+};
+
+export type TenGodPrintGuideItem = {
+  tenGod: string;
+  score: number;
+  elementLabel: string;
+  heading: string;
+  role: string;
+};
+
+export type TenGodPrintGuide = {
+  title: string;
+  lead: string;
+  items: TenGodPrintGuideItem[];
+  missingLine: string;
+  sourceLine: string;
+  emptyStatus: string;
+};
+
 export type AsuraClickReading = {
   title: string;
   speech: string[];
@@ -63,17 +87,21 @@ const ELEMENT_PLAIN: Record<string, string> = {
   水: '水主流動、思考與涵容，事情要能轉、能沉、能接住變化。',
 };
 
-const TEN_GOD_PLAIN: Record<string, string> = {
-  比肩: '比肩是與日主同類、同氣的同伴力量，講的是自立、並肩與守住自己的位置。',
-  劫財: '劫財是與日主同類而氣勢更爭的力量，講的是競爭、分奪與把資源抓回手中。',
-  食神: '食神是日主所生、氣勢較緩的輸出，講的是才藝、口福與把本事穩穩做出來。',
-  傷官: '傷官是日主所生、氣勢較銳的輸出，講的是表達、突破與不甘照舊章走。',
-  偏財: '偏財是日主所剋、來得較活的財星，講的是機會財、流動資源與出手時機。',
-  正財: '正財是日主所剋、來得較穩的財星，講的是本業收入、節用與把成果守成。',
-  七殺: '七殺是剋制日主、氣勢較厲的官殺，講的是壓力、挑戰與把關口扛下來。',
-  正官: '正官是剋制日主、氣勢較正的官星，講的是規矩、名分與把責任扛在肩上。',
-  偏印: '偏印是生日主、氣勢較偏的印星，講的是獨門思路、吸收與另闢蹊徑。',
-  正印: '正印是生日主、氣勢較正的印星，講的是庇蔭、學養與把根基養厚。',
+/**
+ * 十神白話唯一來源：螢幕點閱與紙本導讀共用。
+ * 角色對齊《三命通會》《淵海子平》《滴天髓》通行十神分工，寫成客人一看就懂的日常說法。
+ */
+export const TEN_GOD_PLAIN: Record<string, string> = {
+  比肩: '同輩夥伴與自我主見。跟你站在同一邊的人，也代表你自己拿主意、守住位置。',
+  劫財: '行動衝勁與人際競爭。出手快、敢搶先，也容易跟人一起分資源、比高低。',
+  食神: '福氣才華與溫和表達。把本事穩穩做出來，待人較柔，也講享受與口福。',
+  傷官: '創意突破與直率表現。想法新、嘴巴直，不甘照舊規矩走。',
+  偏財: '靈活財路與人脈機會。錢來得活，靠機會、流動資源與出手時機。',
+  正財: '穩定收入與務實累積。本業進帳、按部就班，把成果守住、慢慢存厚。',
+  七殺: '魄力考驗與破局壓力。關口來得急，逼你扛下來、拿出決斷。',
+  正官: '規矩責任與名聲地位。講名分、講責任，把該扛的事扛在肩上。',
+  偏印: '直覺靈感與獨特眼光。思路跟別人不一樣，靠吸收與另闢蹊徑。',
+  正印: '貴人護佑與穩健學習。有人罩、有學養，把根基養厚再往前走。',
 };
 
 const TEN_GODS = ['比肩', '劫財', '食神', '傷官', '偏財', '正財', '七殺', '正官', '偏印', '正印'] as const;
@@ -151,7 +179,7 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
 }
 
 export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickReading {
-  const plain = TEN_GOD_PLAIN[input.tenGod] ?? '這段沒有古籍原典記載，我不亂編。';
+  const plain = tenGodPlain(input.tenGod);
   const presence = input.present
     ? `本盤十神分布列出「${input.tenGod}」，分數 ${input.score ?? '未提供'}。`
     : `本盤十神分布未把「${input.tenGod}」列為出現項，畫面仍保留銘牌，方便你對照十神全表。`;
@@ -184,6 +212,81 @@ export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickRe
   };
 }
 
+function formatPrintScore(score: number): string {
+  return Number.isInteger(score) ? String(score) : String(score);
+}
+
+function tenGodOrderIndex(name: string): number {
+  const index = (BAZI_TEN_GOD_ORDER as readonly string[]).indexOf(name);
+  return index < 0 ? BAZI_TEN_GOD_ORDER.length : index;
+}
+
+export function tenGodPlain(tenGod: string): string {
+  return TEN_GOD_PLAIN[tenGod] ?? '這段沒有古籍原典記載，我不亂編。';
+}
+
+/** 顯示層比例：只把後端已排出的十神分數換成佔比，不重算四柱或十神。 */
+export function tenGodScoreTotal(ranked: Array<{ tenGod: string; score: number }>, missing: string[] = []): number {
+  return BAZI_TEN_GOD_ORDER.reduce((sum, name) => {
+    if (missing.includes(name)) return sum;
+    const score = ranked.find((item) => item.tenGod === name)?.score ?? 0;
+    return sum + (score > 0 ? score : 0);
+  }, 0);
+}
+
+export function formatTenGodShare(score: number, total: number): string {
+  if (!(score > 0) || !(total > 0)) return '0%';
+  const percent = Math.round((score / total) * 1000) / 10;
+  return `${Number.isInteger(percent) ? String(percent) : percent.toFixed(1)}%`;
+}
+
+export function tenGodPrintPlain(tenGod: string): string {
+  return tenGodPlain(tenGod);
+}
+
+export function buildTenGodPrintGuide(input: TenGodPrintGuideInput): TenGodPrintGuide {
+  const dayMaster = input.dayMasterLabel.trim();
+  const ranked = [...input.tenGodsRanked]
+    .filter((item) => (BAZI_TEN_GOD_ORDER as readonly string[]).includes(item.tenGod) && Number.isFinite(item.score) && item.score > 0 && !input.tenGodsMissing.includes(item.tenGod))
+    .sort((a, b) => b.score - a.score || tenGodOrderIndex(a.tenGod) - tenGodOrderIndex(b.tenGod));
+
+  const items = ranked.map((item) => {
+    const element = input.elementByTenGod[item.tenGod];
+    const elementLabel = element ? `屬${element}` : '對應五行暫時無法取得';
+    const role = tenGodPlain(item.tenGod);
+    return {
+      tenGod: item.tenGod,
+      score: item.score,
+      elementLabel,
+      heading: `${item.tenGod} ｜ ${formatPrintScore(item.score)} 分 ｜ ${elementLabel}`,
+      role,
+    };
+  });
+
+  const missing = BAZI_TEN_GOD_ORDER.filter((name) => input.tenGodsMissing.includes(name) || !ranked.some((item) => item.tenGod === name));
+  const missingLine = missing.length > 0
+    ? `本盤未列十神：${missing.join('、')}（原局未見，遇大運或流年引動時才會出現）`
+    : '本盤十神十項都有列出。';
+
+  const lead = dayMaster
+    ? `本盤日主：${dayMaster}。十神是以你（日主）為中心的角色分工：誰幫你、誰照顧你、誰管你、誰是你的才華與財路。`
+    : '本盤日主暫時無法取得。十神是以你（日主）為中心的角色分工：誰幫你、誰照顧你、誰管你、誰是你的才華與財路。';
+
+  const sourceLine = '十神角色對讀《三命通會》《淵海子平》《滴天髓》通行公開錄文。';
+  const emptyStatus = items.length > 0 ? '' : '暫時無法取得';
+  const texts = [lead, missingLine, sourceLine, emptyStatus, ...items.map((item) => `${item.heading}${item.role}`)].filter(Boolean);
+  assertSpeechClean(texts);
+
+  return {
+    title: '十神白話導讀',
+    lead,
+    items,
+    missingLine,
+    sourceLine,
+    emptyStatus,
+  };
+}
+
 export function collectBaziFiveElementReadingTexts(): string[] {
   const percents = [32, 22, 18, 16, 12];
   const element = buildFiveElementClickReading({
@@ -206,5 +309,35 @@ export function collectBaziFiveElementReadingTexts(): string[] {
     relatedElements: ['金'],
     dayMasterLabel: '甲木',
   });
-  return [...element.speech, ...element.facts, element.honesty, ...god.speech, ...god.facts, god.honesty];
+  const printGuide = buildTenGodPrintGuide({
+    dayMasterLabel: '甲木',
+    tenGodsRanked: [
+      { tenGod: '正官', score: 2.4 },
+      { tenGod: '比肩', score: 1.2 },
+      { tenGod: '食神', score: 0.8 },
+    ],
+    tenGodsMissing: ['劫財', '傷官', '偏財', '正財', '七殺', '偏印', '正印'],
+    elementByTenGod: { 正官: '金', 比肩: '木', 食神: '火' },
+  });
+  return [
+    ...element.speech,
+    ...element.facts,
+    element.honesty,
+    ...god.speech,
+    ...god.facts,
+    god.honesty,
+    printGuide.title,
+    printGuide.lead,
+    printGuide.missingLine,
+    printGuide.sourceLine,
+    ...printGuide.items.map((item) => `${item.heading} ${item.role}`),
+    ...BAZI_TEN_GOD_ORDER.map((name) => tenGodPlain(name)),
+    ...BAZI_TEN_GOD_ORDER.flatMap((name) => buildTenGodClickReading({
+      tenGod: name,
+      score: 1.2,
+      present: true,
+      relatedElements: ['金'],
+      dayMasterLabel: '甲木',
+    }).speech),
+  ];
 }

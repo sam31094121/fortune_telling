@@ -15,6 +15,8 @@ import {
   BAZI_TEN_GOD_ORDER,
   buildFiveElementClickReading,
   buildTenGodClickReading,
+  formatTenGodShare,
+  tenGodScoreTotal,
   visualTierFromPercent,
 } from '@/lib/bazi-five-element-asura-reading';
 import type { FiveElementOrbitItem, FiveElementOrbitViewModel } from './adapter';
@@ -98,11 +100,13 @@ function pairEnergy(items: FiveElementOrbitItem[], a: ElementKey, b: ElementKey)
   return (left + right) / 2;
 }
 
-export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMissing = [] }: {
+export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMissing = [], plaquesOnly = false, printSurface = false }: {
   view: FiveElementOrbitViewModel;
   evidence?: Array<{ element: string; percent: number | null; stems: number; branches: number; hiddenStems: number; tenGodLabels: string[] }>;
   tenGodsRanked?: Array<{ tenGod: string; score: number }>;
   tenGodsMissing?: string[];
+  plaquesOnly?: boolean;
+  printSurface?: boolean;
 }) {
   const [activeElement, setActiveElement] = useState<ElementKey | null>(null);
   const [activeTenGod, setActiveTenGod] = useState<string | null>(null);
@@ -118,6 +122,11 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
 
   const relatedElementsFor = (tenGod: string) =>
     view.items.filter((item) => item.tenGodLabels.includes(tenGod)).map((item) => item.sourceLabel);
+
+  const tenGodTotal = useMemo(
+    () => tenGodScoreTotal(tenGodsRanked, tenGodsMissing),
+    [tenGodsMissing, tenGodsRanked],
+  );
 
   const elementReading = activeItem
     ? buildFiveElementClickReading({
@@ -148,8 +157,8 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
   const reading = tenGodReading ?? elementReading;
 
   return (
-    <div className={styles.card} data-bazi-five-card="true">
-      <div className={styles.stage} data-bazi-five-stage="true">
+    <div className={styles.card} data-bazi-five-card={plaquesOnly ? 'plaques' : 'true'} data-print-surface={printSurface ? 'true' : 'false'}>
+      {!plaquesOnly && <div className={styles.stage} data-bazi-five-stage="true">
         <svg viewBox="0 0 100 100" className={styles.orbitSvg} aria-hidden="true">
           <defs>
             {(['WOOD', 'FIRE', 'EARTH', 'METAL', 'WATER'] as ElementKey[]).map((key) => (
@@ -256,13 +265,13 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             </button>
           );
         })}
-      </div>
+      </div>}
 
-      <div className={styles.legend}>
+      {!plaquesOnly && <div className={styles.legend}>
         <span className={styles.legendItem}><span className={styles.legendSheng} /><HomeTranslatedText text={"外圈相生"} /></span>
         <span className={styles.legendItem}><span className={styles.legendKe} /><HomeTranslatedText text={"內星相剋"} /></span>
-        <span><HomeTranslatedText text={"點星體或十神銘牌看依據"} /></span>
-      </div>
+        <span className={styles.legendHint}><HomeTranslatedText text={"點星體或十神銘牌看依據"} /></span>
+      </div>}
 
       <div className={styles.plaqueBoard} data-bazi-tengod-board="true">
         {BAZI_TEN_GOD_ORDER.map((tenGod) => {
@@ -286,14 +295,32 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             >
               <span className={styles.plaqueName}>{tenGod}</span>
               <span className={styles.plaqueScore}>{present ? String(score) : '未列'}</span>
+              {present && (
+                <span className={styles.plaqueShare} data-bazi-tengod-share={tenGod}>
+                  {formatTenGodShare(score ?? 0, tenGodTotal)}
+                </span>
+              )}
             </button>
           );
         })}
       </div>
 
       {reading && (
-        <div className={styles.panel} data-bazi-reading-panel="true">
-          <p className={styles.panelTitle}>{reading.title}</p>
+        <div className={styles.panel} data-bazi-reading-panel="true" data-bazi-tengod-plain={activeTenGod ?? ''}>
+          <div className={styles.panelHead}>
+            <p className={styles.panelTitle}>{reading.title}</p>
+            <button
+              type="button"
+              className={styles.panelClose}
+              data-bazi-reading-close="true"
+              onClick={() => {
+                setActiveElement(null);
+                setActiveTenGod(null);
+              }}
+            >
+              <HomeTranslatedText text={"收合"} />
+            </button>
+          </div>
           {reading.speech.map((line) => (
             <p key={line} className={styles.panelSpeech}>{line}</p>
           ))}
