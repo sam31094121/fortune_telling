@@ -52,7 +52,6 @@ assert.match(elementRing, /#d4b36a/, '紫微八字神煞金圈須為金色本色
 assert.doesNotMatch(elementRing, /#84718f/, '紫微八字神煞金圈不得使用灰紫');
 
 const protectedFiles = [
-  'app/page.tsx',
   'app/globals.css',
   'app/dual-chart/ZiweiChart.tsx',
   'components/battlefield/BeastCardTile.tsx',
@@ -77,6 +76,16 @@ const changed = execSync('git diff --name-only origin/main...HEAD; git diff --na
 for (const file of protectedFiles) {
   assert.equal(changed.includes(file), false, `受保護檔被改動：${file}`);
 }
+const mainHome = execSync('git show origin/main:app/page.tsx', { cwd: root, encoding: 'utf8' });
+const currentHome = read('app/page.tsx');
+const homepageWithout0800Entry = currentHome
+  .replace("import HomeShensha0800Entry from '@/components/HomeShensha0800Entry';\n", '')
+  .replace('        <HomeShensha0800Entry />\n', '');
+assert.equal(homepageWithout0800Entry, mainHome, '首頁除了 0800 盾牌入口外，必須與 origin/main 相同');
+assert.equal((currentHome.match(/home-feature-launch/g) ?? []).length, (mainHome.match(/home-feature-launch/g) ?? []).length, '首頁功能卡數量不得改變');
+assert.ok(currentHome.includes('href="/dual-chart"'), '首頁紫微八字神煞入口必須保留');
+assert.ok(currentHome.includes('href="/bazi"'), '首頁八字入口必須保留');
+assert.ok(currentHome.includes('<GhostAsuraHomeEntryLazy />'), '首頁阿修羅入口必須保留');
 assert.equal(changed.some((file) => file.startsWith('public/audio/classical/')), false, '古典音樂檔不得改動');
 assert.equal(changed.some((file) => file.startsWith('components/audio/')), false, '音樂元件不得改動');
 assert.equal(changed.some((file) => file.startsWith('.codex/skills/music-frequency-soundtrack/')), false, '音樂技能檔不得改動');

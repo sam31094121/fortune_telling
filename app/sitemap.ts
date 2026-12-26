@@ -14,6 +14,7 @@ const routes = [
   { path: '/tarot', priority: 0.8, changeFrequency: 'weekly' as const },
   { path: '/zodiac', priority: 0.7, changeFrequency: 'weekly' as const },
   { path: '/ziwei-bazi-shensha', priority: 0.8, changeFrequency: 'weekly' as const },
+  { path: '/privacy-0800', priority: 0.4, changeFrequency: 'monthly' as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

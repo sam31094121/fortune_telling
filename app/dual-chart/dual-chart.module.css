@@ -2064,3 +2064,107 @@ details[open] > summary .moreHint::after {
  .printPreview.monochrome .flowYearLife,.printPreview.monochrome .life.flowYearLife,.printPreview.monochrome .body.flowYearLife{background:#fff!important;border:3px solid #000!important}
  .printPreview.monochrome .flowYearLifeBadge{background:#000!important;color:#fff!important;border:2px solid #000!important}
 }
+
+/* 手機窄屏：排盤結果表格收進畫面寬度，避免右側裁切與整頁橫向捲動。列印 A4 不受影響。 */
+@media screen and (max-width: 640px) {
+  .page:not(.printPreview) {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  .page:not(.printPreview) .panel,
+  .page:not(.printPreview) .results,
+  .page:not(.printPreview) .reportScroll,
+  .page:not(.printPreview) .ziweiScroll,
+  .page:not(.printPreview) .baziReport,
+  .page:not(.printPreview) .baziColumns,
+  .page:not(.printPreview) .baziSidebar,
+  .page:not(.printPreview) .baziMain {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .page:not(.printPreview) .baziReport {
+    width: 100%;
+    min-width: 0;
+  }
+  .page:not(.printPreview) .baziColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page:not(.printPreview) .reportScroll,
+  .page:not(.printPreview) .ziweiScroll {
+    overflow-x: hidden;
+  }
+  .page:not(.printPreview) .chart {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .page:not(.printPreview) .ziweiScroll .chart {
+    min-width: 0;
+    width: 100%;
+    grid-template-rows: repeat(4, minmax(92px, auto));
+  }
+  .page:not(.printPreview) .ziweiScroll .cell {
+    padding: 5px 3px;
+    gap: 3px;
+  }
+  .page:not(.printPreview) .ziweiScroll .cellStars,
+  .page:not(.printPreview) .ziweiScroll .cellTitle,
+  .page:not(.printPreview) .ziweiScroll .printStars {
+    font-size: calc(12px * var(--ts, 1));
+  }
+  .page:not(.printPreview) .ziweiScroll .center {
+    padding: 6px;
+    font-size: calc(12px * var(--ts, 1));
+  }
+  .page:not(.printPreview) .pillarGrid th,
+  .page:not(.printPreview) .pillarGrid td,
+  .page:not(.printPreview) .luckGrid th,
+  .page:not(.printPreview) .luckGrid td,
+  .page:not(.printPreview) .annualGrid th,
+  .page:not(.printPreview) .annualGrid td {
+    padding: 4px 1px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .page:not(.printPreview) .luckGrid th,
+  .page:not(.printPreview) .pillarGrid th:last-child {
+    width: 2.1em;
+  }
+  .page:not(.printPreview) .shenshaRow .stack,
+  .page:not(.printPreview) .shenshaPillars li[data-shensha-method=reference] {
+    white-space: normal;
+  }
+  .page:not(.printPreview) .largeGlyph td {
+    font-size: calc(20px * var(--ts, 1));
+    padding: 8px 1px;
+  }
+  .page:not(.printPreview) .birthBand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page:not(.printPreview) .summaryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page:not(.printPreview) .summaryGrid > div:nth-child(2n+1) {
+    border-right: 0;
+  }
+  .page:not(.printPreview) .relations[data-density='compact'] {
+    max-width: 100%;
+  }
+  .page:not(.printPreview) .elementComparisonTable,
+  .page:not(.printPreview) .mappingTable {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  .page:not(.printPreview) .elementComparisonTable tbody th,
+  .page:not(.printPreview) .elementComparisonTable thead th,
+  .page:not(.printPreview) .elementComparisonTable tbody td {
+    min-width: 0;
+    white-space: normal;
+  }
+  .page:not(.printPreview) .elementComparisonTable .elementGodShare {
+    white-space: normal;
+    max-width: 100%;
+  }
+}

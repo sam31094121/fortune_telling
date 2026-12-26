@@ -95,10 +95,10 @@ test('elder-friendly: every visible guide line is short and has no technical wor
   const all = [...Object.values(M.GUIDES).flatMap(g => [g.title, ...g.steps.flatMap(s => [s.text, s.hint || ''])]), ...M.STANDALONE_EXTRA_STEPS.map(s => s.text)];
   for (const s of all) {
     assert.ok(s.length <= 22, s);
-    assert.doesNotMatch(s, /PWA|WebAPK|manifest|scope|beforeinstallprompt|API/i, s);
+    assert.doesNotMatch(s, /PWA|WebAPK|manifest|scope|beforeinstallprompt|API|Origin|URL|Standalone/i, s);
   }
   const src = fs.readFileSync('components/InstallDesktopShortcut.tsx', 'utf8');
-  assert.doesNotMatch(src, /PWA|Service Worker|Manifest/);
+  assert.doesNotMatch(src, /PWA|Service Worker|Manifest|WebAPK/);
   for (const s of ['重新嘗試一鍵安裝', '一鍵複製網址', '複製本頁網址', '已複製！', '已安裝在桌面']) assert.ok(src.includes(s), s);
 });
 
