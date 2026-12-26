@@ -55,9 +55,12 @@
 
 .centerValue {
   margin: 2px 0 0;
-  font-family: "STXingkai", "華文行楷", "华文行楷", "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", serif;
+  font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", "Kaiti TC", serif;
   font-size: clamp(16px, 4.6vw, 22px);
   font-weight: 400;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.45px currentColor;
+  paint-order: stroke fill;
   color: #f3e0b0;
   line-height: 1;
 }
@@ -184,9 +187,12 @@
 
 .nodeGlyph {
   margin: 0;
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", "Kaiti TC", serif !important;
   font-size: clamp(18px, 5.2vw, 24px);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.7px currentColor;
+  paint-order: stroke fill;
   line-height: 1;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
@@ -352,6 +358,92 @@
   text-underline-offset: 2px;
 }
 
+.printGuide {
+  display: none;
+}
+
+.card[data-print-surface='true'] .printGuide,
+.printGuide[data-print-surface='true'] {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 10px 8px;
+  border: 1px solid #b7b1a6;
+  background: #ffffff;
+  color: #1c1812;
+}
+
+.card[data-print-surface='true'] .printGuideTitle,
+.printGuide[data-print-surface='true'] .printGuideTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: #1c1812;
+}
+
+.card[data-print-surface='true'] .printGuideLead,
+.card[data-print-surface='true'] .printGuideMissing,
+.card[data-print-surface='true'] .printGuideSource,
+.card[data-print-surface='true'] .printGuideEmpty,
+.card[data-print-surface='true'] .printGuideRole,
+.printGuide[data-print-surface='true'] .printGuideLead,
+.printGuide[data-print-surface='true'] .printGuideMissing,
+.printGuide[data-print-surface='true'] .printGuideSource,
+.printGuide[data-print-surface='true'] .printGuideEmpty,
+.printGuide[data-print-surface='true'] .printGuideRole {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: #1c1812;
+}
+
+.card[data-print-surface='true'] .printGuideGrid,
+.printGuide[data-print-surface='true'] .printGuideGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.card[data-print-surface='true'] .printGuideItem,
+.printGuide[data-print-surface='true'] .printGuideItem {
+  min-width: 0;
+  padding: 7px 8px 6px;
+  border: 1px solid #c8c2b6;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.card[data-print-surface='true'] .printGuideHead,
+.printGuide[data-print-surface='true'] .printGuideHead {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: #1c1812;
+}
+
+.card[data-print-surface='true'] .plaque,
+.card[data-print-surface='true'] .panel {
+  background: #ffffff;
+  color: #1c1812;
+  box-shadow: none;
+  border-color: #8a6a32;
+}
+
+.card[data-print-surface='true'] .plaqueName,
+.card[data-print-surface='true'] .plaqueScore,
+.card[data-print-surface='true'] .panelTitle,
+.card[data-print-surface='true'] .panelSpeech,
+.card[data-print-surface='true'] .panelFact,
+.card[data-print-surface='true'] .panelHonesty,
+.card[data-print-surface='true'] .sourceLine,
+.card[data-print-surface='true'] .sourceHeading {
+  color: #1c1812;
+}
+
 @media (max-width: 390px) {
   .plaqueBoard {
     gap: 6px;
@@ -380,7 +472,23 @@
   }
 
   .card {
+    break-inside: auto;
+  }
+
+  .stage,
+  .plaqueBoard {
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .node[data-wuxing='金'] {
+    --el-print: #fff8e4;
+    --el-print-edge: #e0c15a;
+  }
+
+  .node[data-wuxing='土'] {
+    --el-print: #b07a3c;
+    --el-print-edge: #5a3412;
   }
 
   .nodeInner,
@@ -391,11 +499,43 @@
     box-shadow: inset 0 0 0 1.6px var(--el-print-edge), inset 0 0 0 3.6px #c4a46a !important;
   }
 
+  .node[data-wuxing='金'] .nodeInner,
+  .node[data-wuxing='金'][data-tier] .nodeInner,
+  .node[data-wuxing='金'][data-active='true'] .nodeInner {
+    background: #fff8e4 !important;
+    box-shadow: inset 0 0 0 2px #e8cc6a, inset 0 0 0 4.2px #fff4cc !important;
+  }
+
+  .node[data-wuxing='土'] .nodeInner,
+  .node[data-wuxing='土'][data-tier] .nodeInner,
+  .node[data-wuxing='土'][data-active='true'] .nodeInner {
+    background: #b07a3c !important;
+    box-shadow: inset 0 0 0 2.6px #5a3412, inset 0 0 0 5.2px #8a5424 !important;
+  }
+
+  .node[data-wuxing='土'] .nodeGlyph,
+  .node[data-wuxing='土'] .nodePercent,
+  .node[data-wuxing='土'] .nodeGods {
+    color: #1c1812 !important;
+    text-shadow: none !important;
+  }
+
   .nodeGlyph,
   .nodePercent,
   .nodeGods {
     color: #1c1812 !important;
     text-shadow: none !important;
+  }
+
+  .nodeGlyph {
+    font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", serif !important;
+    -webkit-text-stroke: 0.75px #1c1812;
+    paint-order: stroke fill;
+  }
+
+  .centerValue {
+    font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", serif !important;
+    -webkit-text-stroke: 0.5px #1c1812;
   }
 
   .centerKicker,
@@ -437,5 +577,74 @@
 
   .orbitSvg circle {
     stroke: #6d5424 !important;
+  }
+
+  .printGuide {
+    display: block !important;
+    margin-top: 12px;
+    padding: 10px 10px 8px;
+    border: 1px solid #b7b1a6 !important;
+    background: #ffffff !important;
+    color: #1c1812 !important;
+    break-inside: auto;
+  }
+
+  .printGuideTitle {
+    margin: 0;
+    font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", serif;
+    font-size: 16px;
+    font-weight: 400;
+    font-synthesis: none;
+    -webkit-text-stroke: 0.4px currentColor;
+    paint-order: stroke fill;
+    line-height: 1.35;
+    color: #1c1812 !important;
+  }
+
+  .printGuideLead,
+  .printGuideMissing,
+  .printGuideSource,
+  .printGuideEmpty,
+  .printGuideRole {
+    margin: 6px 0 0;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.45;
+    color: #1c1812 !important;
+  }
+
+  .printGuideGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .printGuideItem {
+    min-width: 0;
+    padding: 7px 8px 6px;
+    border: 1px solid #c8c2b6 !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .printGuideHead {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 900;
+    line-height: 1.35;
+    color: #1c1812 !important;
+  }
+
+  .printGuideRole {
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 650;
+  }
+
+  .printGuideMissing,
+  .printGuideSource {
+    font-size: 11.5px;
   }
 }
