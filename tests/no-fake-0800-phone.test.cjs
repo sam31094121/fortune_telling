@@ -27,7 +27,11 @@ for (const word of ['PWA', 'WebAPK', 'Manifest', 'Standalone', 'Origin']) {
   assert.equal(privacy.includes(word), false, '隱私頁不可出現技術名詞 ' + word);
 }
 assert.equal(/\bURL\b/.test(privacy), false, '隱私頁不可出現 URL');
-assert.ok(privacy.includes('不蒐集'), '隱私頁要寫明不蒐集');
+assert.equal(privacy.includes('不上傳'), false, '隱私頁不可再寫不上傳');
+assert.equal(privacy.includes('只留在手機不送出'), false, '隱私頁不可再寫只留在手機不送出');
+assert.ok(privacy.includes('加密連線送到我們的伺服器即時計算'), '隱私頁要誠實寫明即時計算');
+assert.ok(privacy.includes('不存進資料庫'), '隱私頁要寫明不存進資料庫');
+assert.ok(privacy.includes('不保留你的生辰與連線位址紀錄'), '隱私頁要寫明不保留生辰與連線位址');
 assert.equal(privacy.includes(fakePhone), false, '隱私頁不可寫假電話');
 
 console.log('PASS: 假電話已清除，首頁入口與隱私頁檢查通過');

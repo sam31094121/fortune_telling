@@ -148,11 +148,27 @@ test('CSS：新段落定義配色與四層字級變數；不含動畫、外陰�
 });
 
 // 業主 2026-12-21 核定：空白鍵隔開的生日貼上要改 birth-calendar.ts 的貼上解析，這一檔另外檢查只動貼上解析。
-test('範圍：lib/、globals.css、tsconfig.json、docs/ 對 origin/main 沒有任何差異（birth-calendar.ts 除外）', () => {
-  for (const p of ['lib/ :(exclude)lib/twenty-five-grid/birth-calendar.ts', 'app/globals.css', 'tsconfig.json', 'docs/', 'app/api/']) {
+// 2026-12-26：首頁只允許新增 0800 盾牌入口；原有 17 張功能卡與主線結構必須與 origin/main 完全相同。
+// 排盤 API 只允許拿掉個資紀錄，其餘 app/api 仍不得改。
+function homepageWithout0800Entry(src: string) {
+  return src
+    .replace("import HomeShensha0800Entry from '@/components/HomeShensha0800Entry';\n", '')
+    .replace('        <HomeShensha0800Entry />\n', '');
+}
+
+test('範圍：lib/、globals.css、tsconfig.json、首頁 app/page.tsx、docs/ 對 origin/main 沒有任何差異（birth-calendar.ts 除外）', () => {
+  for (const p of ['lib/ :(exclude)lib/twenty-five-grid/birth-calendar.ts :(exclude)lib/dual-chart-admin-logger.ts :(exclude)lib/dual-chart-auth.ts', 'app/globals.css', 'tsconfig.json', 'docs/', 'app/api/ :(exclude)app/api/dual-chart/route.ts :(exclude)app/api/admin/dual-chart-logs/route.ts']) {
     const out = execSync("git diff --stat origin/main -- '" + p + "'", { encoding: 'utf8' }).trim();
     assert.equal(out, '', p + ' 有差異：' + out);
   }
+  const mainHome = execSync('git show origin/main:app/page.tsx', { encoding: 'utf8' });
+  const currentHome = readFileSync('app/page.tsx', 'utf8');
+  assert.equal(homepageWithout0800Entry(currentHome), mainHome, '首頁除了 0800 盾牌入口外，必須與 origin/main 相同');
+  assert.equal((currentHome.match(/home-feature-launch/g) ?? []).length, (mainHome.match(/home-feature-launch/g) ?? []).length, '首頁功能卡數量不得改變');
+  assert.ok(currentHome.includes('<HomeShensha0800Entry />'), '首頁要保留 0800 盾牌入口');
+  const dualChartApi = readFileSync('app/api/dual-chart/route.ts', 'utf8');
+  assert.equal(dualChartApi.includes('recordDualChartAudit'), false, '排盤 API 不得再寫個資紀錄');
+  assert.match(dualChartApi, /return reply\(\{ data: result \}, 200, rateLimitHeaders\);/);
   const cal = execSync('git diff --unified=0 origin/main -- lib/twenty-five-grid/birth-calendar.ts', { encoding: 'utf8' });
   const changed = cal.split('\n').filter(l => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
   for (const l of changed) assert.ok(l.startsWith('+') && /空白鍵|const sp = |if \(sp\) return/.test(l), 'birth-calendar.ts 只能新增空白鍵貼上解析：' + l);

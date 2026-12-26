@@ -112,7 +112,7 @@ export function checkAPIRateLimit(request: Request): { allowed: boolean; remaini
   if (isDevelopmentLoopback(request)) {
     return { allowed: true, remaining: API_RATE_LIMIT.MAX_REQUESTS, resetSeconds: Math.ceil(API_RATE_LIMIT.WINDOW_MS / 1000) };
   }
-  const ip = getClientIP(request);
+  const ip = createHash('sha256').update(getClientIP(request)).digest('hex');
   const now = Date.now();
 
   if (!rateLimitState.apiRateLimits) {

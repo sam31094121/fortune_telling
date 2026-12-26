@@ -4,7 +4,7 @@ import styles from './privacy.module.css';
 
 export const metadata: Metadata = {
   title: '隱私說明｜0800 盾牌｜紫微八字神煞',
-  description: '0800 盾牌｜紫微八字神煞的隱私說明：免費排盤、免註冊、不蒐集個人身分資料。',
+  description: '0800 盾牌｜紫微八字神煞的隱私說明：免費排盤、免註冊，生辰只用來即時算出命盤。',
   robots: { index: true, follow: true },
 };
 
@@ -14,7 +14,7 @@ export default function Privacy0800Page() {
       <p className={styles.kicker}>0800 盾牌｜紫微八字神煞</p>
       <h1 className={styles.title}>隱私說明</h1>
       <p className={styles.lead}>
-        這份說明寫給使用「0800 盾牌｜紫微八字神煞」的人。我們用白話講清楚：這個工具做什麼、不做什麼，以及你填的資料放在哪裡。
+        這份說明寫給使用「0800 盾牌｜紫微八字神煞」的人。我們用白話講清楚：這個工具做什麼、你填的資料會去哪裡，以及哪些設定只留在你自己的手機。
       </p>
 
       <section className={styles.card}>
@@ -32,31 +32,30 @@ export default function Privacy0800Page() {
       </section>
 
       <section className={styles.card}>
-        <h2>我們不蒐集個人身分資料</h2>
-        <ul>
-          <li>不蒐集你的個人身分資料。</li>
-          <li>不上傳你的個人身分資料。</li>
-          <li>不販售你的個人身分資料。</li>
-        </ul>
+        <h2>為了幫你即時算出命盤</h2>
         <p>
-          我們不會向你要電話、住址、證件號碼，也不會把你當成可出售的名單。
+          你輸入的出生日期、時間與性別，會透過加密連線送到我們的伺服器即時計算，算完就回傳給你看。
         </p>
+        <ul>
+          <li>不存進資料庫。</li>
+          <li>不保留你的生辰與連線位址紀錄。</li>
+          <li>不用於廣告。</li>
+          <li>不賣資料。</li>
+          <li>不分享給第三方。</li>
+        </ul>
       </section>
 
       <section className={styles.card}>
-        <h2>出生日期與偏好只留在你自己的手機</h2>
+        <h2>本機方便設定</h2>
         <p>
-          你輸入的出生日期、時辰、性別與使用偏好，只保存在你自己這支手機或這台裝置上，方便下次少填一次。這些資料不會拿去建立會員檔案。
-        </p>
-        <p>
-          若不想再保留，可隨時在瀏覽器或系統設定中清除網站資料。清除後，下次使用時再重新填寫即可。
+          你在手機上選擇的「我自己」常用資料、字體大小或語言設定，只保存在你自己的手機裡。若不想再保留，隨時可以在手機瀏覽器設定中清除。
         </p>
       </section>
 
       <section className={styles.card}>
         <h2>有問題可以留言</h2>
         <p>
-          若對排盤結果或使用方式有疑問，請到「0800 盾牌｜紫微八字神煞」頁面下方留言。留言不用登入，也請不要在留言裡留下電話或其他個人資料。
+          若對排盤結果或使用方式有疑問，請到「0800 盾牌｜紫微八字神煞」頁面下方留言。只有你自己主動送出的留言內容才會顯示在留言區。留言不用登入，也請不要在留言裡留下電話或其他個人資料。
         </p>
         <p>
           <Link className={styles.link} href="/ziwei-bazi-shensha">前往紫微八字神煞頁留言</Link>

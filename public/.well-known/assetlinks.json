@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.taiji0800.ziweibazi",
+      "sha256_cert_fingerprints": [
+        "A7:6E:7C:59:78:15:98:F4:8F:BD:68:7D:AA:C2:68:6D:B4:D2:D8:52:62:AF:FC:51:E0:85:3F:7D:57:02:31:FC"
+      ]
+    }
+  }
+]
