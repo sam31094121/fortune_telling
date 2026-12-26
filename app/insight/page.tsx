@@ -262,6 +262,18 @@ interface InsightResult {
     ziweiBirthInput?: ZiweiBirthInput;
   };
   destinyCard?: ZiweiDestinyCardModel | null;
+  /** 後端算好的流年命宮標示（/api/insight-analyze）。 */
+  flowYearLifePalace?: {
+    status: 'READY' | 'UNAVAILABLE';
+    year: number;
+    ganZhi: string;
+    earthlyBranch: string;
+    palaceKey: string | null;
+    natalPalaceName: string | null;
+    badgeText: string;
+    summaryText: string;
+    unavailableText: string;
+  };
   /** 後端算好的十二宮老師合盤（/api/insight-analyze）。 */
   teacherSynthesisByPalace?: Record<string, ZiweiTeacherSynthesis>;
   destinyTarot?: DestinyTarotMatch | null;
@@ -3563,6 +3575,7 @@ function ZiweiTwelvePalaceCards({
   subjectName,
   subjectAge,
   teacherSynthesisByPalace,
+  flowYearLifePalace,
 }: {
   analysis?: InsightResult['ziweiSanFang'];
   annual?: InsightResult['annualFortune'];
@@ -3573,6 +3586,7 @@ function ZiweiTwelvePalaceCards({
   subjectName?: string;
   subjectAge?: number | null;
   teacherSynthesisByPalace?: Record<string, ZiweiTeacherSynthesis>;
+  flowYearLifePalace?: InsightResult['flowYearLifePalace'];
 }) {
   const [teacherPalaceKey, setTeacherPalaceKey] = useState<string | null>(null);
   useEffect(() => {
@@ -3755,6 +3769,9 @@ function ZiweiTwelvePalaceCards({
           <p className="text-sm font-black text-cyan-50">請點選任一宮位，查看本宮完整星曜資料</p>
           <p className="mt-1 text-xs font-semibold leading-5 text-cyan-100/70">想調整出生資料，請使用報告下方的「重新分析」。</p>
         </div>
+        <p className="mt-3 rounded-2xl border-2 border-amber-300/70 bg-amber-400/15 px-4 py-3 text-sm font-black leading-6 text-amber-50" data-flow-year-life-summary role="status">
+          {flowYearLifePalace?.status === 'READY' ? flowYearLifePalace.summaryText : (flowYearLifePalace?.unavailableText ?? '暫時無法取得')}
+        </p>
         <div className="hidden mt-4 flex flex-wrap gap-2" aria-hidden="true">
           {[
             ['入廟', 'border-amber-200/35 bg-amber-300/15 text-amber-100'],
@@ -3787,8 +3804,9 @@ function ZiweiTwelvePalaceCards({
               if (label === '弱陷') return 'border-rose-200/35 bg-rose-300/10 text-rose-100';
               return 'border-slate-200/25 bg-slate-300/10 text-slate-100';
             };
+            const isFlowYearLife = flowYearLifePalace?.status === 'READY' && palace.key === flowYearLifePalace.palaceKey;
             return (
-              <details key={palace.key} data-palace={palace.key} className={`group relative overflow-hidden rounded-[24px] border p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_34px_rgba(2,6,23,0.22)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_42px_rgba(2,6,23,0.4)] ${visual.tone}`}>
+              <details key={palace.key} data-palace={palace.key} data-flow-year-life={isFlowYearLife ? 'true' : undefined} className={`group relative overflow-hidden rounded-[24px] border p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_34px_rgba(2,6,23,0.22)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_42px_rgba(2,6,23,0.4)] ${visual.tone}${isFlowYearLife ? ' border-amber-300 ring-2 ring-amber-300/80 bg-amber-950/40' : ''}`}>
                 <span className={`pointer-events-none absolute -right-2 -top-8 font-serif text-[118px] font-black leading-none opacity-[0.08] ${visual.accent}`}>{visual.glyph}</span>
                 <span className="pointer-events-none absolute bottom-5 right-5 h-2 w-2 rounded-full bg-white/60 shadow-[0_0_18px_rgba(255,255,255,0.95)]" />
                 <summary className="relative flex min-h-[132px] cursor-pointer touch-manipulation select-none list-none flex-col items-stretch gap-3 rounded-2xl px-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 [-webkit-tap-highlight-color:transparent] [&::-webkit-details-marker]:hidden">
@@ -3798,6 +3816,7 @@ function ZiweiTwelvePalaceCards({
                     主星、亮度、四化這些資料本來就在 palace 裡，收合時先給一行摘要。
                   */}
                   <div className="min-w-0">
+                    {isFlowYearLife && flowYearLifePalace?.status === 'READY' && <span className="mb-2 inline-block max-w-full rounded-full border border-amber-200 bg-rose-700 px-2.5 py-1 text-[11px] font-black leading-4 text-amber-50">{flowYearLifePalace.badgeText}</span>}
                     <h4 className="whitespace-nowrap font-serif text-[2.25rem] font-black leading-none tracking-[0.06em] text-white drop-shadow-[0_4px_18px_rgba(255,255,255,0.16)] sm:text-5xl">{palaceName}</h4>
                     <p className={`mt-2.5 text-sm font-black leading-6 ${visual.accent} group-open:hidden`}>
                       {palace.majorStars.length ? palace.majorStars.join('・') : '無主星・借對宮判讀'}
@@ -5413,6 +5432,7 @@ export default function InsightPage() {
               subjectName={input.name}
               subjectAge={result?.subjectAge}
               teacherSynthesisByPalace={result?.teacherSynthesisByPalace}
+              flowYearLifePalace={result?.flowYearLifePalace}
             />
 
             <FiveElementPriorityCard result={result?.fiveElement} />
