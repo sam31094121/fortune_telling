@@ -115,7 +115,7 @@ async function measure(page, label) {
     if (!metal || !earth) throw new Error(`${label} 列印金土底色讀不到`);
     const metalLuma = luma(metal);
     const earthLuma = luma(earth);
-    if (!(metalLuma - earthLuma >= 0.22)) {
+    if (!(metalLuma - earthLuma >= 0.35)) {
       throw new Error(`${label} 列印金土明度太接近：金 ${metalLuma.toFixed(3)} 土 ${earthLuma.toFixed(3)} rgb金=${metal} rgb土=${earth}`);
     }
     if (!(metal[0] > 240 && metal[1] > 230 && earth[0] > earth[2] + 40 && earth[1] < metal[1] - 40)) {
@@ -149,66 +149,73 @@ async function measure(page, label) {
   if (!label.includes('-print') && extra.earthColor !== 'rgb(246, 231, 194)') {
     throw new Error(`${label} 地圈文字色不是淺象牙金：${extra.earthColor}`);
   }
-  const printGuide = await page.evaluate(() => {
+  if (!label.includes('-print')) {
+    const parseRgb = (value) => {
+      const match = String(value).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      return match ? match.slice(1).map(Number) : null;
+    };
+    const luma = (rgb) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+    const screenTone = await page.evaluate(() => {
+      const read = (name) => {
+        const node = document.querySelector(`[data-bazi-orbit-node="${name}"]`);
+        return node ? getComputedStyle(node).getPropertyValue('--el').trim() : '';
+      };
+      return { metal: read('金'), earth: read('土') };
+    });
+    const hexRgb = (value) => {
+      const hex = value.replace('#', '');
+      if (hex.length !== 6) return null;
+      return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    };
+    const metal = hexRgb(screenTone.metal) || parseRgb(report.colors.find((item) => item.id === '金')?.rgb);
+    const earth = hexRgb(screenTone.earth) || parseRgb(report.colors.find((item) => item.id === '土')?.rgb);
+    if (!metal || !earth) throw new Error(`${label} 螢幕金土底色讀不到：${JSON.stringify(screenTone)}`);
+    if (!(luma(metal) - luma(earth) >= 0.28)) {
+      throw new Error(`${label} 螢幕金土明度太接近：金 ${luma(metal).toFixed(3)} 土 ${luma(earth).toFixed(3)}`);
+    }
+  }
+  const printState = await page.evaluate(() => {
     const guide = document.querySelector('[data-bazi-tengod-print-guide="true"]');
-    if (!guide) return { missing: true };
-    const style = getComputedStyle(guide);
-    const box = guide.getBoundingClientRect();
-    const items = [...document.querySelectorAll('[data-bazi-tengod-print-item]')].map((el) => {
-      const r = el.getBoundingClientRect();
+    const longCopy = (document.body.innerText || '').includes('十神白話導讀');
+    const shares = [...document.querySelectorAll('[data-bazi-tengod-share]')].map((el) => {
+      const style = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
       return {
-        id: el.getAttribute('data-bazi-tengod-print-item'),
+        id: el.getAttribute('data-bazi-tengod-share'),
         text: (el.textContent || '').trim(),
-        left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height,
+        display: style.display,
+        height: box.height,
       };
     });
-    const presentPlaques = [...document.querySelectorAll('[data-bazi-tengod-plaque][data-present="true"]')]
-      .map((el) => el.getAttribute('data-bazi-tengod-plaque'));
+    const present = [...document.querySelectorAll('[data-bazi-tengod-plaque][data-present="true"]')].map((el) => ({
+      id: el.getAttribute('data-bazi-tengod-plaque'),
+      text: (el.textContent || '').trim(),
+    }));
+    const panel = document.querySelector('[data-bazi-reading-panel="true"]');
     return {
-      missing: false,
-      display: style.display,
-      width: box.width,
-      height: box.height,
-      lead: (guide.querySelector('p')?.nextElementSibling?.textContent || '').trim(),
-      items,
-      presentPlaques,
+      hasGuide: Boolean(guide),
+      longCopy,
+      shares,
+      present,
+      panelDisplay: panel ? getComputedStyle(panel).display : 'none',
     };
   });
-  if (printGuide.missing) throw new Error(`${label} 找不到十神白話導讀區塊`);
+  if (printState.hasGuide || printState.longCopy) {
+    throw new Error(`${label} 不得再出現長篇十神白話導讀`);
+  }
   if (!label.includes('-print')) {
-    if (printGuide.display !== 'none' || printGuide.height > 0) {
-      throw new Error(`${label} 螢幕不得顯示列印導讀 display=${printGuide.display} height=${printGuide.height}`);
+    if (printState.shares.some((item) => item.display !== 'none' && item.height > 0)) {
+      throw new Error(`${label} 螢幕不得顯示列印比例`);
     }
   } else {
-    if (printGuide.display === 'none' || printGuide.height < 40) {
-      throw new Error(`${label} 列印未顯示十神白話導讀`);
-    }
-    if (!printGuide.lead.includes('本盤日主：') || !printGuide.lead.includes('十神是以你（日主）為中心')) {
-      throw new Error(`${label} 列印導讀缺少日主白話說明：${printGuide.lead}`);
-    }
-    for (const item of printGuide.items) {
-      if (!['比肩', '劫財', '食神', '傷官', '偏財', '正財', '七殺', '正官', '偏印', '正印'].includes(item.id)) {
-        throw new Error(`${label} 列印導讀出現非十神項目 ${item.id}`);
+    if (printState.panelDisplay !== 'none') throw new Error(`${label} 列印不得印出點閱長篇解說`);
+    for (const plaque of printState.present) {
+      const share = printState.shares.find((item) => item.id === plaque.id);
+      if (!share || share.display === 'none' || !/%$/.test(share.text)) {
+        throw new Error(`${label} 列印 ${plaque.id} 缺少清楚比例：${JSON.stringify(share)}`);
       }
+      if (!/\d/.test(plaque.text)) throw new Error(`${label} 列印 ${plaque.id} 缺少分數`);
     }
-    for (const name of printGuide.presentPlaques) {
-      const item = printGuide.items.find((entry) => entry.id === name);
-      if (!item) throw new Error(`${label} 列印導讀缺少本盤十神 ${name}`);
-      if (!item.text.includes(name) || !item.text.includes('分') || item.text.length < 12) {
-        throw new Error(`${label} 列印導讀 ${name} 白話不足：${item.text}`);
-      }
-    }
-    const collisions = [];
-    for (let i = 0; i < printGuide.items.length; i += 1) {
-      for (let j = i + 1; j < printGuide.items.length; j += 1) {
-        const a = printGuide.items[i];
-        const b = printGuide.items[j];
-        const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
-        const y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-        if (x > 1 && y > 1) collisions.push(`${a.id}×${b.id}`);
-      }
-    }
-    if (collisions.length) throw new Error(`${label} 列印導讀重疊：${collisions.join('、')}`);
   }
   return report;
 }
@@ -232,24 +239,27 @@ async function runViewport(browser, viewport, shotName, { print = false, click =
       if (!panel.includes(name) || panel.length < 20) {
         throw new Error(`/bazi 點閱 ${name} 沒有展開白話解說`);
       }
+      if (!panel.includes('三命通會') || !panel.includes('淵海子平') || !panel.includes('滴天髓')) {
+        throw new Error(`/bazi 點閱 ${name} 缺少古籍來源`);
+      }
       clickTexts[name] = panel;
     }
-    await page.locator('[data-bazi-tengod-plaque="正印"]').click();
+    await page.locator('[data-bazi-reading-close="true"]').click();
+    if (await page.locator('[data-bazi-reading-panel="true"]').count()) {
+      throw new Error('/bazi 按收合後解說仍展開');
+    }
+    if (click && !print) {
+      await page.locator('[data-bazi-tengod-plaque="正官"]').click();
+      await page.locator('[data-bazi-reading-panel="true"]').waitFor();
+    }
   }
   if (print) await page.emulateMedia({ media: 'print' });
   const card = page.locator('[data-bazi-five-card="true"]');
   await card.scrollIntoViewIfNeeded();
   const report = await measure(page, `${viewport.width}x${viewport.height}${print ? '-print' : ''}${click ? '-click' : ''}`);
   if (print) {
-    for (const name of names) {
-      const item = page.locator(`[data-bazi-tengod-print-item="${name}"]`);
-      if (await item.count() === 0) continue;
-      const roleText = await item.innerText();
-      const roleSentence = roleText.split('\n').map((line) => line.trim()).filter(Boolean).slice(1).join('');
-      if (!clickTexts[name] || !roleSentence || !clickTexts[name].includes(roleSentence)) {
-        throw new Error(`/bazi ${name} 點閱與列印白話不一致：${roleSentence}`);
-      }
-    }
+    const leftover = await page.locator('[data-bazi-tengod-print-guide="true"]').count();
+    if (leftover) throw new Error('/bazi 列印仍出現長篇十神白話導讀');
   }
   if (shotName) {
     await card.screenshot({ path: path.join(ARTIFACT_DIR, shotName) });
@@ -374,36 +384,42 @@ try {
       await page.locator('[data-bazi-reading-panel="true"]').waitFor();
       const panel = await page.locator('[data-bazi-reading-panel="true"]').innerText();
       if (!panel.includes(name) || panel.length < 20) throw new Error(`/dual-chart 點閱 ${name} 沒有展開白話解說`);
+      if (!panel.includes('三命通會') || !panel.includes('淵海子平') || !panel.includes('滴天髓')) {
+        throw new Error(`/dual-chart 點閱 ${name} 缺少古籍來源`);
+      }
       clickTexts[name] = panel;
     }
+    await page.locator('[data-bazi-tengod-plaque="正印"]').click();
     await page.emulateMedia({ media: 'print' });
-    const printGuide = await page.evaluate(() => {
-      const guide = document.querySelector('[data-bazi-tengod-print-guide="true"]');
-      if (!guide) return { missing: true };
-      const style = getComputedStyle(guide);
+    const printState = await page.evaluate(() => {
+      const shares = [...document.querySelectorAll('[data-bazi-tengod-share]')].map((el) => ({
+        id: el.getAttribute('data-bazi-tengod-share'),
+        text: (el.textContent || '').trim(),
+        display: getComputedStyle(el).display,
+      }));
+      const present = [...document.querySelectorAll('[data-bazi-tengod-plaque][data-present="true"]')]
+        .map((el) => el.getAttribute('data-bazi-tengod-plaque'));
       return {
-        missing: false,
-        display: style.display,
-        height: guide.getBoundingClientRect().height,
-        items: [...document.querySelectorAll('[data-bazi-tengod-print-item]')].map((el) => ({
-          id: el.getAttribute('data-bazi-tengod-print-item'),
-          text: (el.textContent || '').trim(),
-        })),
+        hasGuide: Boolean(document.querySelector('[data-bazi-tengod-print-guide="true"]')),
+        longCopy: (document.body.innerText || '').includes('十神白話導讀'),
+        shares,
+        present,
+        panelHidden: !document.querySelector('[data-bazi-reading-panel="true"]')
+          || getComputedStyle(document.querySelector('[data-bazi-reading-panel="true"]')).display === 'none',
       };
     });
-    if (printGuide.missing || printGuide.display === 'none' || printGuide.height < 40) {
-      throw new Error(`/dual-chart ${viewport.width} 列印未顯示十神白話導讀`);
+    if (printState.hasGuide || printState.longCopy) {
+      throw new Error(`/dual-chart ${viewport.width} 列印仍出現長篇十神白話導讀`);
     }
-    for (const item of printGuide.items) {
-      if (!names.includes(item.id)) throw new Error(`/dual-chart 列印導讀出現非十神項目 ${item.id}`);
-      const roleText = await page.locator(`[data-bazi-tengod-print-item="${item.id}"]`).innerText();
-      const roleSentence = roleText.split('\n').map((line) => line.trim()).filter(Boolean).slice(1).join('');
-      if (!clickTexts[item.id] || !roleSentence || !clickTexts[item.id].includes(roleSentence)) {
-        throw new Error(`/dual-chart ${item.id} 點閱與列印白話不一致：${roleSentence}`);
+    if (!printState.panelHidden) throw new Error(`/dual-chart ${viewport.width} 列印不得印出點閱長篇解說`);
+    for (const name of printState.present) {
+      const share = printState.shares.find((item) => item.id === name);
+      if (!share || share.display === 'none' || !/%$/.test(share.text)) {
+        throw new Error(`/dual-chart ${viewport.width} 列印 ${name} 缺少清楚比例`);
       }
     }
     report.tenGodClicks = names.length;
-    report.printGuideItems = printGuide.items.length;
+    report.printShares = printState.shares.length;
     const unexpected = errors.filter((item) => !/guestbook|503/.test(item));
     if (unexpected.length) throw new Error(`/dual-chart Console 錯誤：${unexpected.join(' | ')}`);
     await context.close();

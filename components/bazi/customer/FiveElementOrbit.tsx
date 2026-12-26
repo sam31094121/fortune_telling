@@ -15,7 +15,8 @@ import {
   BAZI_TEN_GOD_ORDER,
   buildFiveElementClickReading,
   buildTenGodClickReading,
-  buildTenGodPrintGuide,
+  formatTenGodShare,
+  tenGodScoreTotal,
   visualTierFromPercent,
 } from '@/lib/bazi-five-element-asura-reading';
 import type { FiveElementOrbitItem, FiveElementOrbitViewModel } from './adapter';
@@ -122,20 +123,10 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
   const relatedElementsFor = (tenGod: string) =>
     view.items.filter((item) => item.tenGodLabels.includes(tenGod)).map((item) => item.sourceLabel);
 
-  const printGuide = useMemo(() => {
-    const elementByTenGod: Record<string, string> = {};
-    for (const item of view.items) {
-      for (const tenGod of item.tenGodLabels) {
-        if (!elementByTenGod[tenGod]) elementByTenGod[tenGod] = item.sourceLabel;
-      }
-    }
-    return buildTenGodPrintGuide({
-      dayMasterLabel: view.centerLabel,
-      tenGodsRanked,
-      tenGodsMissing,
-      elementByTenGod,
-    });
-  }, [tenGodsMissing, tenGodsRanked, view.centerLabel, view.items]);
+  const tenGodTotal = useMemo(
+    () => tenGodScoreTotal(tenGodsRanked, tenGodsMissing),
+    [tenGodsMissing, tenGodsRanked],
+  );
 
   const elementReading = activeItem
     ? buildFiveElementClickReading({
@@ -279,7 +270,7 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
       {!plaquesOnly && <div className={styles.legend}>
         <span className={styles.legendItem}><span className={styles.legendSheng} /><HomeTranslatedText text={"外圈相生"} /></span>
         <span className={styles.legendItem}><span className={styles.legendKe} /><HomeTranslatedText text={"內星相剋"} /></span>
-        <span><HomeTranslatedText text={"點星體或十神銘牌看依據"} /></span>
+        <span className={styles.legendHint}><HomeTranslatedText text={"點星體或十神銘牌看依據"} /></span>
       </div>}
 
       <div className={styles.plaqueBoard} data-bazi-tengod-board="true">
@@ -304,37 +295,32 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             >
               <span className={styles.plaqueName}>{tenGod}</span>
               <span className={styles.plaqueScore}>{present ? String(score) : '未列'}</span>
+              {present && (
+                <span className={styles.plaqueShare} data-bazi-tengod-share={tenGod}>
+                  {formatTenGodShare(score ?? 0, tenGodTotal)}
+                </span>
+              )}
             </button>
           );
         })}
       </div>
 
-      <div className={styles.printGuide} data-bazi-tengod-print-guide="true" data-print-surface={printSurface ? 'true' : 'false'}>
-        <p className={styles.printGuideTitle}>{printGuide.title}</p>
-        <p className={styles.printGuideLead}>{printGuide.lead}</p>
-        {printGuide.items.length > 0 ? (
-          <div className={styles.printGuideGrid}>
-            {printGuide.items.map((item) => (
-              <div
-                key={item.tenGod}
-                className={styles.printGuideItem}
-                data-bazi-tengod-print-item={item.tenGod}
-              >
-                <p className={styles.printGuideHead}>{item.heading}</p>
-                <p className={styles.printGuideRole}>{item.role}</p>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className={styles.printGuideEmpty}>{printGuide.emptyStatus}</p>
-        )}
-        <p className={styles.printGuideMissing}>{printGuide.missingLine}</p>
-        <p className={styles.printGuideSource}>{printGuide.sourceLine}</p>
-      </div>
-
       {reading && (
         <div className={styles.panel} data-bazi-reading-panel="true" data-bazi-tengod-plain={activeTenGod ?? ''}>
-          <p className={styles.panelTitle}>{reading.title}</p>
+          <div className={styles.panelHead}>
+            <p className={styles.panelTitle}>{reading.title}</p>
+            <button
+              type="button"
+              className={styles.panelClose}
+              data-bazi-reading-close="true"
+              onClick={() => {
+                setActiveElement(null);
+                setActiveTenGod(null);
+              }}
+            >
+              <HomeTranslatedText text={"收合"} />
+            </button>
+          </div>
           {reading.speech.map((line) => (
             <p key={line} className={styles.panelSpeech}>{line}</p>
           ))}

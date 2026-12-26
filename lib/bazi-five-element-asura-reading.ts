@@ -225,6 +225,21 @@ export function tenGodPlain(tenGod: string): string {
   return TEN_GOD_PLAIN[tenGod] ?? '這段沒有古籍原典記載，我不亂編。';
 }
 
+/** 顯示層比例：只把後端已排出的十神分數換成佔比，不重算四柱或十神。 */
+export function tenGodScoreTotal(ranked: Array<{ tenGod: string; score: number }>, missing: string[] = []): number {
+  return BAZI_TEN_GOD_ORDER.reduce((sum, name) => {
+    if (missing.includes(name)) return sum;
+    const score = ranked.find((item) => item.tenGod === name)?.score ?? 0;
+    return sum + (score > 0 ? score : 0);
+  }, 0);
+}
+
+export function formatTenGodShare(score: number, total: number): string {
+  if (!(score > 0) || !(total > 0)) return '0%';
+  const percent = Math.round((score / total) * 1000) / 10;
+  return `${Number.isInteger(percent) ? String(percent) : percent.toFixed(1)}%`;
+}
+
 export function tenGodPrintPlain(tenGod: string): string {
   return tenGodPlain(tenGod);
 }
