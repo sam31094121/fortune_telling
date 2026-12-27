@@ -82,10 +82,8 @@ for (const file of protectedFiles) {
 }
 const mainHome = execSync('git show origin/main:app/page.tsx', { cwd: root, encoding: 'utf8' });
 const currentHome = read('app/page.tsx');
-const homepageWithout0800Entry = currentHome
-  .replace("import HomeShensha0800Entry from '@/components/HomeShensha0800Entry';\n", '')
-  .replace('        <HomeShensha0800Entry />\n', '');
-assert.equal(homepageWithout0800Entry, mainHome, '首頁除了 0800 盾牌入口外，必須與 origin/main 相同');
+assert.equal(currentHome, mainHome, '合進正式線後，首頁必須與 origin/main 相同');
+assert.ok(currentHome.includes('HomeShensha0800Entry'), '正式線 0800 盾牌入口必須保留');
 assert.equal((currentHome.match(/home-feature-launch/g) ?? []).length, (mainHome.match(/home-feature-launch/g) ?? []).length, '首頁功能卡數量不得改變');
 assert.ok(currentHome.includes('href="/dual-chart"'), '首頁紫微八字神煞入口必須保留');
 assert.ok(currentHome.includes('href="/bazi"'), '首頁八字入口必須保留');
