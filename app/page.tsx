@@ -55,6 +55,7 @@ import HomeInstallCard from '@/components/HomeInstallCard';
 import HomeGuestbook from '@/components/HomeGuestbook';
 import StarBeastHomeCard from '@/components/StarBeastHomeCard';
 import GhostAsuraHomeEntryLazy from '@/components/GhostAsuraHomeEntryLazy';
+import HomeShensha0800Entry from '@/components/HomeShensha0800Entry';
 import { markPendingRoute, recoverFromChunkError } from '@/lib/chunk-recovery';
 import { useFloatingAvoid } from '@/lib/use-floating-avoid';
 import { safeJsonFetch } from '@/lib/safe-fetch';
@@ -2770,6 +2771,7 @@ export default function HomePage() {
       )}
 
       <main ref={mainRef} className="relative z-10 mx-auto max-w-5xl px-4 pt-4 pb-10 sm:px-6 sm:pt-6 lg:pt-8 lg:pb-14">
+        <HomeShensha0800Entry />
         <div className="hidden mb-8 items-center gap-4">
           <span className="text-xs tracking-widest text-rose-300">// 易經靈魂配對</span>
           <span className="text-[color:var(--text-muted)]">·</span>

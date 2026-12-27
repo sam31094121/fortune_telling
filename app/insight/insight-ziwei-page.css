@@ -1449,3 +1449,17 @@
   .insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='火'] { color: #b91c1c !important; -webkit-text-fill-color: #b91c1c; }
   .insight-ziwei-page [data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label][data-element-label='土'] { color: #8a6400 !important; -webkit-text-fill-color: #8a6400; }
 }
+@media print {
+  .insight-ziwei-page [data-flow-year-life-summary] {
+    background: #fff4d6 !important;
+    color: #6b1d16 !important;
+    border: 2px solid #9b2f2a !important;
+    box-shadow: none !important;
+  }
+  .insight-ziwei-page [data-flow-year-life='true'] {
+    background: #fff4d6 !important;
+    border: 3px solid #9b2f2a !important;
+    box-shadow: none !important;
+    color: #1a1a1a !important;
+  }
+}

@@ -2,9 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { lockedCardGuard, sameOrigin, checkAPIRateLimit } from '@/lib/dual-chart-auth';
 import { calculateDualChart } from '@/lib/dual-chart';
 import { DUAL_CHART_PASSWORD_REQUIRED } from '@/lib/dual-chart-password-toggle';
-import { recordDualChartAudit } from '@/lib/dual-chart-admin-logger';
-import { createHash } from 'node:crypto';
-
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const reply = (body: unknown, status = 200, headers: Record<string, string> = {}) => NextResponse.json(body, {
@@ -14,15 +11,6 @@ const reply = (body: unknown, status = 200, headers: Record<string, string> = {}
     ...headers,
   }
 });
-
-/**
- * 從响應生成 SHA256 雜湊（用於完整性驗證和審計追蹤）
- */
-function hashResponse(data: unknown): string {
-  return createHash('sha256')
-    .update(JSON.stringify(data))
-    .digest('hex');
-}
 
 export async function POST(request: NextRequest) {
   // ========== 安全防護第一層：速率限制 ==========
@@ -85,41 +73,6 @@ export async function POST(request: NextRequest) {
 
     const result = calculateDualChart(input);
 
-    // ========== 後端審計日誌（客戶不看得見） ==========
-    // 記錄完整的製作過程、來源、著作權信息
-    // 用於法律追蹤和內部審計
-    if (input.name || input.birthDate) {
-      const responseHash = hashResponse(result);
-      const clientIP = request.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
-                       request.headers.get('x-real-ip') ||
-                       request.headers.get('cf-connecting-ip') ||
-                       'unknown';
-
-      try {
-        recordDualChartAudit(
-          `chart_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
-          typeof input.name === 'string' ? input.name : '',
-          input.gender === 'male' ? 'male' : 'female',
-          input.birthDate as string,
-          input.birthTime as string,
-          {
-            year: typeof result.core.pillars.year === 'object' ? result.core.pillars.year.ganZhi : '',
-            month: typeof result.core.pillars.month === 'object' ? result.core.pillars.month.ganZhi : '',
-            day: typeof result.core.pillars.day === 'object' ? result.core.pillars.day.ganZhi : '',
-            hour: typeof result.core.pillars.hour === 'object' ? result.core.pillars.hour.ganZhi : '',
-          },
-          {
-            ipAddress: clientIP,
-            userAgent: request.headers.get('user-agent') || 'unknown',
-            responseHash,
-          }
-        );
-      } catch (err) {
-        // 審計日誌失敗不應中斷客戶請求
-        console.error('Failed to record audit log:', err);
-      }
-    }
-
     // ========== 客戶響應（隱藏技術細節） ==========
     // 只返回最終命盤結果，不返回：
     // - 製作過程
@@ -132,7 +85,7 @@ export async function POST(request: NextRequest) {
     // 其他（程式或套件丟出的英文例外）屬系統問題 → 500，不把技術字串給客人。
     const message = typeof (error as { message?: unknown })?.message === 'string' ? (error as { message: string }).message : '';
     if (message && /[\u3400-\u9fff]/.test(message)) return reply({ error: message }, 400, rateLimitHeaders);
-    console.error('[dual-chart] calculation failed', message || String(error));
+    console.error('[dual-chart] calculation failed');
     return reply({ error: '命盤暫時沒有排出來，請稍後再試一次。' }, 500, rateLimitHeaders);
   }
 }
