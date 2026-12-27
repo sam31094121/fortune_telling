@@ -85,13 +85,13 @@ check('預設計算跳過 2026 午宮，且不改紫微十二宮地支', () => {
   assert.deepEqual(after.palaces.map((palace) => `${palace.key}:${palace.earthlyBranch}:${palace.name}`), before.palaces.map((palace) => `${palace.key}:${palace.earthlyBranch}:${palace.name}`));
 });
 
-check('前端只照印後端流年命宮欄位，不寫死本命宮名', () => {
+check('雙命盤不顯示流年框，保留命身宮及其他入口', () => {
   const ziweiChart = readFileSync('app/dual-chart/ZiweiChart.tsx', 'utf8');
   const insight = readFileSync('app/insight/page.tsx', 'utf8');
   const helper = readFileSync('lib/ziwei-flow-year-life-palace.ts', 'utf8');
-  assert.match(ziweiChart, /result\.ziweiFlowYearLifePalace/);
-  assert.match(ziweiChart, /flowYearLife\.badgeText/);
-  assert.match(ziweiChart, /flowYearSummary/);
+  assert.doesNotMatch(ziweiChart, /ziweiFlowYearLifePalace|flowYearLife|flowYearSummary|data-flow-year-life|流年命宮/);
+  assert.match(ziweiChart, /p\.key === 'MING' \? styles\.life/);
+  assert.match(ziweiChart, /p\.isBodyPalace \? styles\.body/);
   assert.doesNotMatch(ziweiChart, /yearPillarOf|defaultZiweiFlowYear|2027丁未/);
   assert.match(insight, /flowYearLifePalace/);
   assert.match(insight, /flowYearLifePalace\.badgeText/);
