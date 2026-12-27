@@ -152,6 +152,24 @@ async function measure(page, label) {
   if (!label.includes('-print') && extra.earthColor !== 'rgb(246, 231, 194)') {
     throw new Error(`${label} 地圈文字色不是淺象牙金：${extra.earthColor}`);
   }
+  if (label.includes('-print')) {
+    const earthPrint = await page.evaluate(() => {
+      const glyph = document.querySelector('[data-wuxing="土"] .nodeGlyph, [data-wuxing="土"] p');
+      const gods = document.querySelector('[data-wuxing="土"] p:last-child');
+      const metalGods = document.querySelector('[data-wuxing="金"] p:last-child');
+      return {
+        glyph: glyph ? getComputedStyle(glyph).color : '',
+        gods: gods ? getComputedStyle(gods).color : '',
+        metalGods: metalGods ? getComputedStyle(metalGods).color : '',
+      };
+    });
+    if (earthPrint.gods !== 'rgb(255, 255, 255)') {
+      throw new Error(`${label} 列印地圓十神小字不是白字：${earthPrint.gods}`);
+    }
+    if (earthPrint.metalGods === 'rgb(255, 255, 255)') {
+      throw new Error(`${label} 不應改動金圓十神小字色`);
+    }
+  }
   if (!label.includes('-print')) {
     const parseRgb = (value) => {
       const match = String(value).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);

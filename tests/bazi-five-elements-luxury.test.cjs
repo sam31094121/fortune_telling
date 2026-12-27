@@ -40,6 +40,7 @@ assert.match(css, /data-wuxing='水'/, '水圈須保留藍色本色');
 assert.match(css, /--el-print:/, '列印仍須保留五行本色');
 assert.match(css, /@media print[\s\S]*data-wuxing='金'[\s\S]*--el-print:\s*#fffdf6/, '列印金圈須為清亮香檳亮金');
 assert.match(css, /@media print[\s\S]*data-wuxing='土'[\s\S]*--el-print:\s*#8a4e1c/, '列印土圈須為沉穩大地暖土褐');
+assert.match(css, /@media print[\s\S]*data-wuxing='土'[\s\S]*\.nodeGods[\s\S]*color:\s*#ffffff !important/, '列印地圓十神小字須為白字');
 assert.match(css, /data-wuxing='金'[\s\S]*--el:\s*#f3e2ae/, '螢幕金圈須為明亮香檳金');
 assert.match(css, /data-wuxing='土'[\s\S]*--el:\s*#8a4e1c/, '螢幕土圈須為厚實暖土褐');
 assert.notEqual('#fffdf6', '#8a4e1c', '列印金土底色不得相同');

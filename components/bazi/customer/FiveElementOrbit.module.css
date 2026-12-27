@@ -419,8 +419,7 @@
   }
 
   .node[data-wuxing='土'] .nodeGlyph,
-  .node[data-wuxing='土'] .nodePercent,
-  .node[data-wuxing='土'] .nodeGods {
+  .node[data-wuxing='土'] .nodePercent {
     color: #fff6e8 !important;
     text-shadow: none !important;
   }
@@ -433,9 +432,15 @@
   }
 
   .node[data-wuxing='土'] .nodeGlyph,
-  .node[data-wuxing='土'] .nodePercent,
-  .node[data-wuxing='土'] .nodeGods {
+  .node[data-wuxing='土'] .nodePercent {
     color: #fff6e8 !important;
+    text-shadow: none !important;
+  }
+
+  .node[data-wuxing='土'] .nodeGods,
+  .node[data-wuxing='土'] .nodeGods span {
+    color: #ffffff !important;
+    opacity: 1 !important;
     text-shadow: none !important;
   }
 
