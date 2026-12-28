@@ -74,7 +74,9 @@ function setupWorld({ wallet, collection, campaign }) {
     assert.ok(self.get(selfKey));
     assert.notEqual(self.get(selfKey), null);
     assert.equal(JSON.parse(campaignBefore).wins, 3);
-    assert.ok([...self.keys()].some(k => String(k).includes('backup') || k === 'tdh_local_backups_v1') || true);
+    const backups = JSON.parse(self.get('tdh_local_backups_v1') || '[]');
+    assert.ok(Array.isArray(backups) && backups.length > 0, 'cloud fallback must write a local backup list');
+    assert.ok(backups.some(item => item && item.kind === 'orb-campaign-self' && item.raw === campaignBefore), 'backup keeps the original self campaign raw');
   }
 
   // 2) 有標記未選主角：仍可本機選角／存隊

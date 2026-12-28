@@ -10,10 +10,15 @@ const pickerCss = fs.readFileSync('components/battlefield/Match3TeamPicker.modul
 assert.match(board, /MATCH3_COUNTER_HOLD_MS = 280/);
 assert.match(board, /MATCH3_IMPACT_BUFFER_MS = 40/);
 assert.match(board, /earlyStrikeAt/);
+assert.match(board, /counterPreviewAt/);
+assert.match(board, /previewHardCounter/);
 assert.match(board, /showStrike\(prepared\.actualHits/);
 assert.match(board, /later\(applyCounter, Math\.max\(0, impactWait - already\)\)/);
+assert.match(board, /window\.scrollTo\(0, 0\)/);
 assert.doesNotMatch(board, /RIG_IMPACT_MS \+ 100/);
 assert.doesNotMatch(board, /cp\.hits\.length \? 420/);
+assert.match(pickerCss, /\.resumeNotice \{[^}]*top: max\(54px/);
+assert.doesNotMatch(pickerCss, /\.resumeNotice \{[^}]*top: 79vh/);
 
 assert.match(board, /data-testid="orb-init-error"/);
 assert.match(board, /<p className=\{styles\.initErrorText\}>\{holdBlocked/);

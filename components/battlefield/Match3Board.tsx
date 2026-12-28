@@ -348,6 +348,12 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
       setInitError(null);setRecovery(n=>n+1);
     }catch(e){showError(e instanceof Error?e.message:'暫時無法離開原戰鬥，請重試。', { pendingBattle: initError?.pendingBattle, pendingBattleHref: initError?.pendingBattleHref });}
   };
+  useLayoutEffect(() => {
+    if (!initError) return;
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [initError]);
   if (initError) {
     const holdBlocked = initError.message.includes('請先接續或離開原戰鬥') || initError.message.includes('原戰局模式不同');
     return <section className={styles.wrap} role="alert" data-testid="orb-init-error">
@@ -397,6 +403,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const impact = useCallback(() => cue('impact'), [cue]);
   const hadRig = useRef(false);
   const earlyStrikeAt = useRef(0);
+  const counterPreviewAt = useRef(0);
   const root = useRef<HTMLElement>(null);
   // 18:14：戰鬥區內不允許開始選字（避免 Android／Samsung「輕點即可查詢」觸控搜尋）；輸入框不受影響。
   useEffect(() => { const el = root.current; if (!el) return; const stop = (e: Event) => { const t = e.target as HTMLElement | null; if (!t?.closest?.('input,textarea,select')) e.preventDefault(); }; el.addEventListener('selectstart', stop); return () => el.removeEventListener('selectstart', stop); });
@@ -1292,46 +1299,87 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     setSkillVisuals(events); later(() => { if (skillVisualKey.current === key) setSkillVisuals([]); }, 900);
   };
   useEffect(() => { if (rigEnabled) showSkillEvents(init.playerSkillEvents ?? []); }, [init]);
+  /** 補珠還在播時，咬合命中後先把後端已判定的反擊秀出來；解鎖仍等盤面落定。 */
+  const previewHardCounter = (prepared: ReturnType<typeof resolveOrbTurn>, shieldGuard = false) => {
+    if (!rigEnabled || counterPreviewAt.current) return;
+    const t = prepared.beforeCounter.team;
+    const f = prepared.beforeCounter.foes;
+    const cp = prepared.counter;
+    const counterHits = cp.hits.filter(h => !h.blocked);
+    showSkillEvents(cp.skillEvents);
+    setGuardActive(shieldGuard && counterHits.length > 0);
+    if (counterHits.length) {
+      setAttackCaption({ side: 'enemy', text: counterHits.map(h => `${cp.foes.find(foe => foe.id === h.enemyId)?.name ?? '暫時無法取得'} → ${t.find(u => u.id === h.targetId)?.name ?? '暫時無法取得'} −${h.actualDamage}｜生命 ${h.hpBefore} → ${h.hpAfter}`).join('；') });
+      if (root.current) requestAnimationFrame(() => {
+        const host = root.current; if (!host) return;
+        const bounds = host.getBoundingClientRect();
+        const enemies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]'));
+        const allies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]'));
+        setCounterVisuals(counterHits.flatMap(h => {
+          const source = cp.foes.find(foe => foe.id === h.enemyId);
+          const from = enemies.find(e => e.dataset.id === h.enemyId)?.getBoundingClientRect();
+          const to = allies.find(a => a.dataset.id === h.targetId)?.getBoundingClientRect();
+          return source && from && to ? [{ ...h, element: source.element, x1: from.left + from.width / 2 - bounds.left, y1: from.top + from.height / 2 - bounds.top, x2: to.left + to.width / 2 - bounds.left, y2: to.top + to.height / 2 - bounds.top }] : [];
+        }));
+      });
+      setCounterFoes(new Set(counterHits.map(h => h.enemy)));
+      setHitTeam(new Set(counterHits.map(h => h.targetId)));
+      showBanner(shieldGuard ? `${prepared.shield?.name ?? '防禦合體'}：本輪防護生效` : '敵方反擊', 'counter');
+      cue(shieldGuard ? 'guard' : 'counter');
+      later(() => { setCounterFoes(new Set()); setHitTeam(new Set()); setGuardActive(false); setCounterVisuals([]); }, MATCH3_COUNTER_HOLD_MS);
+    }
+    queueKnockouts(f, cp.foes, battleId.current + ':counter:' + moves, 'server-counter', 0);
+    if (prepared.comebackText) setSupportText(text => text.includes(prepared.comebackText) ? text : [text, prepared.comebackText].filter(Boolean).join('；'));
+    setTeam(cp.team); setFoes(cp.foes); setConfirmedOutcome(prepared.outcome);
+    counterPreviewAt.current = performance.now();
+  };
   const endStep = (inputTeam: Unit[], f: Foe[], msg: string, attack = true, forceCounter = false, shieldGuard = false, validAction = true, prepared?: ReturnType<typeof resolveOrbTurn>) => {
     const ended = !prepared && rigEnabled && validAction ? runPlayerTurnSkills(inputTeam, f, 'ON_TURN_END', stage.wins + 1, `${init.seed}:${moves}:end`, availableFoeTarget(f, ti, stage.wins + 1)) : null;
     if (ended) { f = ended.foes; showSkillEvents(ended.skillEvents); if (ended.actualDamage > 0) setTotalDmg(s => s === null ? null : s + ended.actualDamage); }
     const t = prepared ? prepared.beforeCounter.team : rigEnabled && validAction ? endPlayerSkillTurn(ended?.team ?? inputTeam) : inputTeam;
     const cp = prepared?.counter ?? (rigEnabled && !attack && !forceCounter ? { team: t, foes: f, hits: [], skillEvents: [] } : counterPhase(t, f, cfg.counterEvery, rigEnabled && !stage.simultaneous ? moves : undefined, rigEnabled && shieldGuard, rigEnabled ? stage.wins + 1 : undefined, rigEnabled ? { turnId: `${init.seed}:${moves}` } : undefined));
     const applyCounter = () => {
+      const previewed = counterPreviewAt.current > 0;
       const counterHits = cp.hits.filter(h => !h.blocked);
-      showSkillEvents(cp.skillEvents);
-      setGuardActive(shieldGuard && counterHits.length > 0);
-      if (counterHits.length) {
-        setAttackCaption({ side: 'enemy', text: counterHits.map(h => `${cp.foes.find(f => f.id === h.enemyId)?.name ?? '暫時無法取得'} → ${t.find(u => u.id === h.targetId)?.name ?? '暫時無法取得'} −${h.actualDamage}｜生命 ${h.hpBefore} → ${h.hpAfter}`).join('；') });
-        // 版面讀取排到下一幀開頭（版面已乾淨），不在狀態更新中途強制同步重排。
-        if (rigEnabled && root.current) requestAnimationFrame(() => {
-          const host = root.current; if (!host) return;
-          const bounds = host.getBoundingClientRect();
-          const enemies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]'));
-          const allies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]'));
-          setCounterVisuals(counterHits.flatMap(h => {
-            const source = cp.foes.find(f => f.id === h.enemyId);
-            const from = enemies.find(e => e.dataset.id === h.enemyId)?.getBoundingClientRect();
-            const to = allies.find(a => a.dataset.id === h.targetId)?.getBoundingClientRect();
-            return source && from && to ? [{ ...h, element: source.element, x1: from.left + from.width / 2 - bounds.left, y1: from.top + from.height / 2 - bounds.top, x2: to.left + to.width / 2 - bounds.left, y2: to.top + to.height / 2 - bounds.top }] : [];
-          }));
-        });
-        setCounterFoes(new Set(counterHits.map(h => h.enemy)));
-        setHitTeam(new Set(counterHits.map(h => h.targetId)));
-        showBanner(shieldGuard ? `${prepared?.shield?.name ?? '防禦合體'}：本輪防護生效` : '敵方反擊', 'counter');
-        if (rigEnabled) cue(shieldGuard ? 'guard' : 'counter'); else sound(160);
-        later(() => { setCounterFoes(new Set()); setHitTeam(new Set()); setGuardActive(false); setCounterVisuals([]); }, MATCH3_COUNTER_HOLD_MS);
+      if (!previewed) {
+        showSkillEvents(cp.skillEvents);
+        setGuardActive(shieldGuard && counterHits.length > 0);
+        if (counterHits.length) {
+          setAttackCaption({ side: 'enemy', text: counterHits.map(h => `${cp.foes.find(f => f.id === h.enemyId)?.name ?? '暫時無法取得'} → ${t.find(u => u.id === h.targetId)?.name ?? '暫時無法取得'} −${h.actualDamage}｜生命 ${h.hpBefore} → ${h.hpAfter}`).join('；') });
+          // 版面讀取排到下一幀開頭（版面已乾淨），不在狀態更新中途強制同步重排。
+          if (rigEnabled && root.current) requestAnimationFrame(() => {
+            const host = root.current; if (!host) return;
+            const bounds = host.getBoundingClientRect();
+            const enemies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]'));
+            const allies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]'));
+            setCounterVisuals(counterHits.flatMap(h => {
+              const source = cp.foes.find(f => f.id === h.enemyId);
+              const from = enemies.find(e => e.dataset.id === h.enemyId)?.getBoundingClientRect();
+              const to = allies.find(a => a.dataset.id === h.targetId)?.getBoundingClientRect();
+              return source && from && to ? [{ ...h, element: source.element, x1: from.left + from.width / 2 - bounds.left, y1: from.top + from.height / 2 - bounds.top, x2: to.left + to.width / 2 - bounds.left, y2: to.top + to.height / 2 - bounds.top }] : [];
+            }));
+          });
+          setCounterFoes(new Set(counterHits.map(h => h.enemy)));
+          setHitTeam(new Set(counterHits.map(h => h.targetId)));
+          showBanner(shieldGuard ? `${prepared?.shield?.name ?? '防禦合體'}：本輪防護生效` : '敵方反擊', 'counter');
+          if (rigEnabled) cue(shieldGuard ? 'guard' : 'counter'); else sound(160);
+          later(() => { setCounterFoes(new Set()); setHitTeam(new Set()); setGuardActive(false); setCounterVisuals([]); }, MATCH3_COUNTER_HOLD_MS);
+        }
+        // 伺服端反擊階段（prepared.counter）若造成敵方倒下（例如反傷），同樣排入擊倒事件；瀏覽器自算的 counterPhase 不排。
+        if (prepared) queueKnockouts(f, cp.foes, battleId.current + ':counter:' + moves, 'server-counter', 0);
+        if (prepared?.comebackText) setSupportText(text => text.includes(prepared.comebackText) ? text : [text, prepared.comebackText].filter(Boolean).join("；"));
       }
-      // 伺服端反擊階段（prepared.counter）若造成敵方倒下（例如反傷），同樣排入擊倒事件；瀏覽器自算的 counterPhase 不排。
-      if (prepared) queueKnockouts(f, cp.foes, battleId.current + ':counter:' + moves, 'server-counter', 0);
-      if (prepared?.comebackText) setSupportText(text => text.includes(prepared.comebackText) ? text : [text, prepared.comebackText].filter(Boolean).join("；"));
       setTeam(cp.team); setFoes(cp.foes); if (prepared) setConfirmedOutcome(prepared.outcome); setLog(msg);
-      if (rigEnabled) later(() => setBusy(false), cp.hits.length ? MATCH3_COUNTER_HOLD_MS : 0);
+      if (rigEnabled) {
+        const held = previewed ? performance.now() - counterPreviewAt.current : 0;
+        const remain = cp.hits.length ? Math.max(0, MATCH3_COUNTER_HOLD_MS - held) : 0;
+        later(() => { setBusy(false); counterPreviewAt.current = 0; }, remain);
+      }
     };
     if (rigEnabled) {
-      setBusy(true); setTeam(t); setFoes(f);
+      setBusy(true); if (!counterPreviewAt.current) { setTeam(t); setFoes(f); }
       // 敵方反擊從「咬合命中」之後馬上接，不必等整段撲殺演完。
-      // 若補珠期間已先起手，只補等到命中可見，再交還操作；勝負與傷害仍只看後端。
+      // 若補珠期間已先起手／已預告反擊，只補足可讀停留，再交還操作；勝負與傷害仍只看後端。
       const impactWait = attack ? (hadRig.current ? RIG_IMPACT_MS + MATCH3_IMPACT_BUFFER_MS : prepared ? MATCH3_PLAIN_ATTACK_HOLD_MS : 240) : 0;
       const already = earlyStrikeAt.current ? performance.now() - earlyStrikeAt.current : 0;
       later(applyCounter, Math.max(0, impactWait - already));
@@ -1467,7 +1515,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const release = async (path: Cell[]) => {
     // 業主 2026-11-30 18:13：單指輕點一顆珠（路徑只有 1 顆）不是連線，靜默忽略：不送回合、不換敵方反擊、不跳任何提示或結果訊息。
     if (busy || turnRequest.current || over || ti < 0 || path.length < 2) return;
-    const controller = new AbortController(); turnRequest.current = controller; boardTurn.current = true; setBusy(true); setLastHealing([]); earlyStrikeAt.current = 0;
+    const controller = new AbortController(); turnRequest.current = controller; boardTurn.current = true; setBusy(true); setLastHealing([]); earlyStrikeAt.current = 0; counterPreviewAt.current = 0;
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     setSubmittedPath(path); setAwaitingTurn(true);
     let prediction: ReturnType<typeof predictOrbBoard> | undefined;
@@ -1573,7 +1621,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       const ruling = (prepared as { referee?: RefereeRuling }).referee;
       predictionAccepted = !!prediction && !!predictedPlayback && ruling?.verdict === 'PASS' && !predictionController?.signal.aborted;
       if (!predictionAccepted) predictionController?.abort();
-      // 伺服器一確認就先播攻擊，與補珠重疊；結算仍等補珠與掉珠結束，傷害數字仍在 settle 才套用。
+      // 伺服器一確認就先播攻擊，與補珠重疊；咬合後先套用後端反擊結果。盤面落定才交還操作。
       if (rigEnabled && prepared.res.valid) {
         const actionTarget = prepared.target < 0 ? ti : prepared.target;
         const foe = foes[actionTarget];
@@ -1582,6 +1630,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           showStrike(prepared.actualHits, foe, prepared.beforeCounter.foes[actionTarget], false, actualDealt, prepared.summon);
           earlyStrikeAt.current = performance.now();
         }
+        const impactWait = actualDealt > 0 ? (hadRig.current ? RIG_IMPACT_MS + MATCH3_IMPACT_BUFFER_MS : MATCH3_PLAIN_ATTACK_HOLD_MS) : 0;
+        later(() => { if (!controller.signal.aborted) previewHardCounter(prepared, prepared.guardScale < 1); }, impactWait);
       }
       try { await predictedPlayback; } catch { predictionAccepted = false; }
       if (controller.signal.aborted) return;
@@ -1679,11 +1729,11 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       { const fusedText = noteGuardianFusion(actualHits, nextTeam, true); if (fusedText) msg += `；${fusedText}`; }
       endStep(nextTeam, nf, msg, actualDealt > 0, rigEnabled, prepared.guardScale < 1, true, prepared);
     };
-    // #S（業主 2026-11-30）：正確連線一拿到伺服器結果就立刻開始掉珠，和盤面補珠同時播放，不再等補珠播完；兩者都結束才結算。
+    // #S：掉珠與補珠同時播放。結算與交還操作等盤面補珠落定；掉珠是附加回饋，不另鎖操作。
     const hasDrops = dropGate.started;
-    let refillDone = false, dropsDone = !hasDrops || dropGate.done, settled = false;
-    const trySettle = () => { if (refillDone && dropsDone && !settled) { settled = true; settle(); } };
-    dropGate.onDone = () => { dropsDone = true; trySettle(); };
+    let refillDone = false, settled = false;
+    const trySettle = () => { if (refillDone && !settled) { settled = true; settle(); } };
+    dropGate.onDone = () => { trySettle(); };
     // #I 一線清：伺服器判定整排／整欄 7 顆同色直線，沿線掃光一次（純畫面）。
     if (prepared.lineClear) { setLineSweep({ ...prepared.lineClear, key: Date.now() }); later(() => setLineSweep(null), 700); }
     const settleWithDrops = () => {
