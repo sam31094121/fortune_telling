@@ -1872,8 +1872,10 @@ details[open] > summary .moreHint::after {
   print-color-adjust: exact !important;
   -webkit-print-color-adjust: exact !important;
 }
-.printPreview:not(.monochrome) .seasonStar svg line[stroke="#88cfb6"] { stroke: #1f7a4d !important; }
-.printPreview:not(.monochrome) .seasonStar svg line[stroke="#d59aaa"] { stroke: #b4233a !important; }
+.printPreview:not(.monochrome) .seasonStar svg line[stroke="#88cfb6"],
+.printPreview:not(.monochrome) .seasonStar svg line[stroke="#3d8a62"] { stroke: #2f7a52 !important; }
+.printPreview:not(.monochrome) .seasonStar svg line[stroke="#d59aaa"],
+.printPreview:not(.monochrome) .seasonStar svg line[stroke="#c98990"] { stroke: #c98990 !important; }
 @media print {
   .printPreview .seasonStar > svg { display: block !important; }
   .printPreview.monochrome .seasonStar > svg { filter: none !important; }
@@ -3416,7 +3418,294 @@ details[open] > summary .moreHint::after {
   text-align: center;
 }
 .printPreview.monochrome .printNotes img {
-  filter: grayscale(1);
+  filter: grayscale(1) contrast(1.08) !important;
+  -webkit-filter: grayscale(1) contrast(1.08) !important;
+}
+
+/* 2026-12-28 驗收退回：黑白列印盾牌灰階，以及列印頁六處外框圓角。
+   全站 @media print 的 body * { filter: none !important } 會清掉螢幕灰階，
+   這裡用較高權重把備註盾牌濾鏡加回來。四柱與大運表改 separate，四角才能真正倒圓。 */
+@media print {
+  :global(body) .printPreview.monochrome .printNotes img,
+  .printPreview.monochrome .printNotes img {
+    filter: grayscale(1) contrast(1.08) !important;
+    -webkit-filter: grayscale(1) contrast(1.08) !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+}
+
+.printPreview .baziReport .birthBand,
+.printPreview .baziReport .relations,
+.printPreview .baziReport .summaryGrid.elementReading {
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+.printPreview .baziReport .birthBand > .ownerNameField {
+  border-radius: 4px !important;
+}
+.printPreview .baziReport .summaryGrid.elementReading > div[data-mobile-order='0'] {
+  border-top-left-radius: 5px;
+}
+.printPreview .baziReport .summaryGrid.elementReading > div[data-mobile-order='3'] {
+  border-top-right-radius: 5px;
+}
+.printPreview .baziReport .summaryGrid.elementReading > div[data-mobile-order='12'] {
+  border-bottom-left-radius: 5px;
+}
+.printPreview .baziReport .summaryGrid.elementReading > div[data-mobile-order='13'] {
+  border-bottom-right-radius: 5px;
+}
+
+.printPreview .baziReport .pillarGrid,
+.printPreview .baziReport .luckGrid {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  outline: none !important;
+}
+.printPreview:not(.monochrome) .baziReport .pillarGrid,
+.printPreview:not(.monochrome) .baziReport .luckGrid {
+  border: 1px solid #8a7048 !important;
+}
+.printPreview.monochrome .baziReport .pillarGrid,
+.printPreview.monochrome .baziReport .luckGrid {
+  border: 1px solid #555 !important;
+}
+.printPreview .baziReport .pillarGrid :is(th, td),
+.printPreview .baziReport .luckGrid :is(th, td) {
+  border-style: solid !important;
+  border-width: 0 1px 1px 0 !important;
+}
+.printPreview .baziReport .pillarGrid tr > :last-child,
+.printPreview .baziReport .luckGrid tr > :last-child {
+  border-right-width: 0 !important;
+}
+.printPreview .baziReport .pillarGrid tr:last-child > :is(th, td),
+.printPreview .baziReport .luckGrid tr:last-child > :is(th, td) {
+  border-bottom-width: 0 !important;
+}
+.printPreview:not(.monochrome) .baziReport .pillarGrid th,
+.printPreview:not(.monochrome) .baziReport .luckGrid th {
+  border-color: #54426b !important;
+}
+.printPreview:not(.monochrome) .baziReport .pillarGrid td,
+.printPreview:not(.monochrome) .baziReport .luckGrid td {
+  border-color: #ddd2b8 !important;
+}
+.printPreview.monochrome .baziReport .pillarGrid th,
+.printPreview.monochrome .baziReport .luckGrid th {
+  border-color: #555 !important;
+}
+.printPreview.monochrome .baziReport .pillarGrid td,
+.printPreview.monochrome .baziReport .luckGrid td {
+  border-color: #ccc !important;
+}
+.printPreview .baziReport .pillarGrid thead tr:first-child th:first-child,
+.printPreview .baziReport .luckGrid tbody tr:first-child > :first-child {
+  border-top-left-radius: 5px !important;
+}
+.printPreview .baziReport .pillarGrid thead tr:first-child th:last-child,
+.printPreview .baziReport .luckGrid tbody tr:first-child > :last-child {
+  border-top-right-radius: 5px !important;
+}
+.printPreview .baziReport .pillarGrid tbody tr:last-child > :first-child,
+.printPreview .baziReport .luckGrid tbody tr:last-child > :first-child {
+  border-bottom-left-radius: 5px !important;
+}
+.printPreview .baziReport .pillarGrid tbody tr:last-child > :last-child,
+.printPreview .baziReport .luckGrid tbody tr:last-child > :last-child {
+  border-bottom-right-radius: 5px !important;
+}
+
+.printPreview .baziReport .reportFooter {
+  position: relative;
+  border-top: 0 !important;
+  border-top-width: 0 !important;
+  padding-top: 7px !important;
+}
+.printPreview .baziReport .reportFooter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #a98836;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview.monochrome .baziReport .reportFooter::before {
+  background: #444;
+}
+
+@media print {
+  .printPreview .baziReport .birthBand,
+  .printPreview .baziReport .relations,
+  .printPreview .baziReport .summaryGrid.elementReading,
+  .printPreview .baziReport .pillarGrid,
+  .printPreview .baziReport .luckGrid {
+    border-radius: 6px !important;
+    overflow: hidden !important;
+  }
+  .printPreview .baziReport .reportFooter {
+    border-top: 0 !important;
+    border-top-width: 0 !important;
+  }
+  .printPreview .baziReport .reportFooter::before {
+    border-radius: 999px !important;
+    height: 3px !important;
+  }
+}
+
+/* 2026-12-28 業主核准：列印頁精修。只動列印顯示，不改排盤。 */
+.printPreview .baziReport .relationFlow {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 6px;
+  align-items: stretch;
+}
+.printPreview .baziReport .relationChip {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-content: center;
+  flex-wrap: wrap;
+  white-space: normal;
+  text-align: center;
+  padding: 2px 4px;
+  overflow: hidden;
+}
+.printPreview .baziReport .relationChip b,
+.printPreview .baziReport .relationChip small {
+  white-space: normal;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.printPreview .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars > div {
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 2px 1px 3px !important;
+}
+.printPreview .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
+.printPreview .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
+  font-size: 14px !important;
+  line-height: 1.62 !important;
+  font-family: var(--print-brush-font) !important;
+}
+
+.printPreview .baziMain > .elementSummary .seasonStar,
+.printPreview .fusedChart .baziMain > .elementSummary .seasonStar {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 1mm 0 0 !important;
+}
+.printPreview .baziMain > .elementSummary .seasonStar svg {
+  width: 100%;
+  height: auto;
+}
+
+.printPreview .fusedChart .printNotes {
+  flex-wrap: wrap;
+  padding-bottom: 2mm !important;
+}
+.printPreview .printNoteLines {
+  flex: 1 0 100%;
+  display: grid;
+  gap: 3.4mm;
+  margin: 2.2mm 0 0;
+  padding: 0 1mm 6mm;
+}
+.printPreview .printNoteLines span {
+  display: block;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #d0d0d0;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview:not(.monochrome) .printNoteLines span {
+  background: #e2d3b0;
+}
+.printPreview.monochrome .printNoteLines span {
+  background: #cfcfcf;
+}
+
+.printPreview .baziReport .reportFooter::before {
+  height: 3px;
+}
+
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid td[data-current-year] {
+  background: #f8efe4 !important;
+  background-color: #f8efe4 !important;
+  background-image: none !important;
+  color: #6b2418 !important;
+  -webkit-text-fill-color: #6b2418;
+  box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a !important;
+  outline: none !important;
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid th[data-current-year] {
+  box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a, inset 0 2.4px 0 #6b2a1a !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td[data-current-year][data-annual-row="shensha"] {
+  box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a, inset 0 -2.4px 0 #6b2a1a !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #6b2418 !important;
+  -webkit-text-fill-color: #6b2418;
+}
+
+@media print {
+  .printPreview .baziReport .relationFlow {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .printPreview .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars > div {
+    border: 0 !important;
+    background: transparent !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid td[data-current-year] {
+    background: #f8efe4 !important;
+    box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid th[data-current-year] {
+    box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a, inset 0 2.4px 0 #6b2a1a !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td[data-current-year][data-annual-row="shensha"] {
+    box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a, inset 0 -2.4px 0 #6b2a1a !important;
+  }
+  .printPreview .printNoteLines {
+    display: grid !important;
+  }
+  .printPreview .printNoteLines span,
+  .printPreview.monochrome .printNoteLines span {
+    background: #cfcfcf !important;
+    background-color: #cfcfcf !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .printNoteLines span {
+    background: #e2d3b0 !important;
+    background-color: #e2d3b0 !important;
+  }
 }
 .printPreview .seasonStar svg text[data-ten-god-label] {
   font-family: "Ma Shan Zheng", "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", serif !important;

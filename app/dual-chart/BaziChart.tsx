@@ -21,6 +21,18 @@ const order = ['hour', 'day', 'month', 'year'] as const;
 const labels = { hour: '時', day: '日', month: '月', year: '年' };
 const shenShaLabels = shenShaDisplayNames.zh;
 
+/** 列印頁尾只做字形顯示：後端節氣若是簡體，改印正體繁體。不改排盤結果。 */
+const PRINT_SOLAR_TERM_TRADITIONAL: Record<string, string> = {
+  立春: '立春', 雨水: '雨水', 惊蛰: '驚蟄', 驚蟄: '驚蟄', 春分: '春分', 清明: '清明', 谷雨: '穀雨', 穀雨: '穀雨',
+  立夏: '立夏', 小满: '小滿', 小滿: '小滿', 芒种: '芒種', 芒種: '芒種', 夏至: '夏至', 小暑: '小暑', 大暑: '大暑',
+  立秋: '立秋', 处暑: '處暑', 處暑: '處暑', 白露: '白露', 秋分: '秋分', 寒露: '寒露', 霜降: '霜降',
+  立冬: '立冬', 小雪: '小雪', 大雪: '大雪', 冬至: '冬至', 小寒: '小寒', 大寒: '大寒',
+};
+
+function printSolarTermLabel(name: string) {
+  return PRINT_SOLAR_TERM_TRADITIONAL[name] ?? name;
+}
+
 export function ShenShaRestrictions({ result, language = 'zh' }: { result: DualChartResult; language?: string }) {
   const { conflicts, pending } = result.shenShaVisibility;
   const locale = language === 'en' ? 'en' : 'zh';
@@ -497,7 +509,7 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
           })}
           <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>
         </div>
-        <div className={styles.printNotes}><img src="/scroll-top-080-shield.png" width="34" height="34" alt="" /><span>備註：</span></div>
+        <div className={styles.printNotes}><img src="/scroll-top-080-shield.png" width="34" height="34" alt="" /><span>備註：</span>{(colorPrint || monochrome) && <div className={styles.printNoteLines} aria-hidden="true"><span /><span /><span /></div>}</div>
       </aside>
       <section className={styles.baziMain}>
         <PillarGrid result={result} language={language} shenshaCards />
@@ -507,7 +519,7 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
       </section>
     </div>
     <footer className={styles.reportFooter}>
-      <span>節氣：{core.calendar.solarTerm} {core.calendar.solarTermTime}<br />台灣標準時間 UTC+8 · 年以立春、月以節氣為界 · 晚子時日柱不換日 · 未做真太陽時校正</span>
+      <span>節氣：{(colorPrint || monochrome) ? printSolarTermLabel(core.calendar.solarTerm) : core.calendar.solarTerm} {core.calendar.solarTermTime}<br />台灣標準時間 UTC+8 · 年以立春、月以節氣為界 · 晚子時日柱不換日 · 未做真太陽時校正</span>
       <span className={styles.printPhone}>電話：0800-000-000</span>
     </footer>
   </div>{!monochrome && !hideShenShaCard && <ShenShaCard result={result} hidePillarCards />}

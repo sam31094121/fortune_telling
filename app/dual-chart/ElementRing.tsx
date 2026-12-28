@@ -19,20 +19,20 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
   const printMode = colorPrint || monochrome;
   // 黑白影印用固定灰階：金偏淺銀灰、土偏深岩灰，拿掉整圖 grayscale 濾鏡以免毛筆字與百分比發毛。
   const gemColors = monochrome
-    ? ['#6f6f6f', '#4a4a4a', '#333333', '#d4d4d4', '#565656']
-    : colorPrint ? ['#1f8a4c', '#d1332c', '#c56a12', '#e0b000', '#1d6fad'] : colors;
+    ? ['#6a6a6a', '#454545', '#1c1c1c', '#ececec', '#525252']
+    : colorPrint ? ['#187a42', '#c42c28', '#c05610', '#d4a400', '#1768a8'] : colors;
   const paperLights = monochrome
-    ? ['#b5b5b5', '#7a7a7a', '#5c5c5c', '#f3f3f3', '#8c8c8c']
-    : colorPrint ? ['#b7e0c4', '#f6c2b4', '#f0c48a', '#ffe58a', '#b7d7ef'] : ['#d3e1c1', '#f8d6bb', '#ecd3b5', '#fff0be', '#d6e7e8'];
+    ? ['#c4c4c4', '#868686', '#4a4a4a', '#fafafa', '#9a9a9a']
+    : colorPrint ? ['#d4f0dc', '#ffd4c8', '#ffd7a4', '#fff1a8', '#d4ecfb'] : ['#d3e1c1', '#f8d6bb', '#ecd3b5', '#fff0be', '#d6e7e8'];
   const paperEdges = monochrome
-    ? ['#2f2f2f', '#1c1c1c', '#121212', '#8a8a8a', '#242424']
-    : colorPrint ? ['#0f5a30', '#8e1d1a', '#8a3d08', '#8a6a00', '#0e4a78'] : ['#355e47', '#9d4d3b', '#945d45', '#9c702a', '#416f83'];
+    ? ['#262626', '#161616', '#050505', '#9a9a9a', '#1c1c1c']
+    : colorPrint ? ['#0b4a28', '#7a1614', '#7a3406', '#7a5c00', '#0c3f6c'] : ['#355e47', '#9d4d3b', '#945d45', '#9c702a', '#416f83'];
   const glyphInk = monochrome ? '#f7f7f7' : colorPrint ? '#201d19' : '#fffdf4';
   const metalInk = monochrome ? '#111111' : glyphInk;
   const labelPaper = monochrome ? '#ffffff' : colorPrint ? '#fbf6ea' : 'none';
   const labelInk = printMode ? '#111111' : '#f2e8d5';
-  const generateStroke = monochrome ? '#3a3a3a' : '#88cfb6';
-  const controlStroke = monochrome ? '#5a5a5a' : '#d59aaa';
+  const generateStroke = monochrome ? '#3a3a3a' : colorPrint ? '#3d8a62' : '#88cfb6';
+  const controlStroke = monochrome ? '#8a8a8a' : colorPrint ? '#c98990' : '#d59aaa';
   const id = useId().replace(/:/g, '');
   // 五行直列表依業主確認採金木水火土；各列數值直接顯示後端值。
   if (hideCircle) {
@@ -71,7 +71,9 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             const [tx,ty] = starPoints[(i+step)%5];
             const length = Math.hypot(tx-x,ty-y);
             const dx = (tx-x)/length, dy = (ty-y)/length;
-            return <line key={i+'-'+step} x1={x+dx*51} y1={y+dy*51} x2={tx-dx*53} y2={ty-dy*53}
+            const gap = printMode ? 58 : 51;
+            const gapEnd = printMode ? 60 : 53;
+            return <line key={i+'-'+step} x1={x+dx*gap} y1={y+dy*gap} x2={tx-dx*gapEnd} y2={ty-dy*gapEnd}
               stroke={step===1?generateStroke:controlStroke} strokeWidth="1.8" strokeDasharray={step===2?'4 5':undefined} markerEnd={'url(#'+id+'arrow'+(step-1)+')'} />;
           }))}
           {elements.map((el,i) => {
@@ -80,7 +82,7 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             const pctInk = monochrome && el === '金' ? metalInk : (colorPrint ? glyphInk : monochrome ? '#f7f7f7' : '#fff5da');
             const shares = seasonal?.elements.find(item => item.element === el)?.tenGodShares ?? [];
             return <g key={el} transform={'translate('+starPoints[i].join(' ')+')'} textAnchor="middle">
-            <g transform="scale(1.3)">
+            <g transform={printMode ? 'scale(1.46)' : 'scale(1.3)'}>
             <circle cy="1.5" r="39" fill={monochrome ? '#1a1a1a' : '#27202b'}/>
             <circle r="38.5" fill={'url(#'+id+'bezel)'}/>
             <circle r="35.5" fill={'url(#'+id+'gem'+i+')'} stroke={monochrome ? '#1f1f1f' : '#302e35'} strokeWidth="1.4"/>
@@ -88,15 +90,15 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             <path d="M-17 28 Q4 39 23 23" fill="none" stroke={gemColors[i]} strokeWidth="2" strokeLinecap="round"/>
             {colorPrint
               ? <path d={orbBrushPaths[el]} fill={glyphInk} aria-label={el}/>
-              : <text className={styles.seasonBrush} x="-10" y="6" fill={ink} fontSize="34">{el}</text>}
-            <text className={styles.seasonBrush} x="17" y="3" fill={seasonInk} fontSize="22">{seasonal?.elements.find(item=>item.element===el)?.text}</text>
-            <text y="24" fill={pctInk} fontSize="15" fontWeight="600">{percentages[el]}%</text>
+              : <text className={styles.seasonBrush} x="-10" y="6" fill={ink} fontSize={printMode ? 38 : 34}>{el}</text>}
+            <text className={styles.seasonBrush} x="17" y="3" fill={seasonInk} fontSize={printMode ? 25 : 22}>{seasonal?.elements.find(item=>item.element===el)?.text}</text>
+            <text y="24" fill={pctInk} fontSize={printMode ? 17 : 15} fontWeight="600">{percentages[el]}%</text>
             </g>
             {shares.map((god, row) => {
-              const y = (printMode ? 74 : 69) + row * 20;
+              const y = (printMode ? 76 : 69) + row * (printMode ? 21 : 20);
               return <g key={god.name}>
-                {printMode && <rect data-ten-god-plate="" x="-48" y={y - 14.5} width="96" height="18.5" rx="2.5" fill={labelPaper} />}
-                <text data-ten-god-label="" y={y} fill={labelInk} fontSize="16"
+                {printMode && <rect data-ten-god-plate="" x="-58" y={y - 16} width="116" height="20.5" rx="3" fill={labelPaper} />}
+                <text data-ten-god-label="" y={y} fill={labelInk} fontSize={printMode ? 18 : 16}
                   fontFamily={printMode ? 'Ma Shan Zheng, DFKai-SB, BiauKai, Kaiti TC, KaiTi, serif' : undefined}
                   stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name} {god.percentage}%</text>
               </g>;
