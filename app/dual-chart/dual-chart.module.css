@@ -2168,3 +2168,35 @@ details[open] > summary .moreHint::after {
     max-width: 100%;
   }
 }
+
+/* 2026-12-28：四柱大卡移到命格與沖剋刑害下面；十四格改一排三格。只搬位置與收緊，不改內容。 */
+@media screen {
+  .page:not(.printPreview) .baziReport .baziColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .page:not(.printPreview) .baziReport .summaryGrid.elementReading {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .page:not(.printPreview) .baziReport .summaryGrid.elementReading > div,
+  .page:not(.printPreview) .baziReport .summaryGrid.elementReading > div:nth-child(2n+1) {
+    min-width: 0;
+    padding: 6px 5px;
+    gap: 2px;
+    border-right: 1px solid rgba(166, 151, 173, 0.28);
+  }
+  .page:not(.printPreview) .baziReport .summaryGrid.elementReading > div:nth-child(3n) {
+    border-right: 0;
+  }
+}
+@media screen and (max-width: 390px) {
+  .page:not(.printPreview) .baziReport .summaryGrid.elementReading > div {
+    padding: 5px 3px;
+  }
+  .page:not(.printPreview) .baziReport .summaryGrid.elementReading dt {
+    font-size: calc(11px * var(--ts, 1));
+  }
+  .page:not(.printPreview) .baziReport .summaryGrid.elementReading dd {
+    font-size: calc(13px * var(--ts, 1));
+  }
+}

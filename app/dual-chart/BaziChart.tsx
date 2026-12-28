@@ -483,6 +483,10 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
       <aside className={styles.baziSidebar}>
         {relations}
         <BaziElementReading chart={pc} core={core} tianYun={result.tianYun} zodiac={result.zodiac} supplementaryPattern={result.supplementaryPattern} />
+      </aside>
+      <section className={styles.baziMain}>
+        <PillarGrid result={result} language={language} shenshaCards />
+        <LuckGrid result={result} />
         {[0, 5, 10].map(start => <table key={start} className={styles.annualGrid} aria-label={`流年 ${annual[start === 0 ? 1 : start].year} 年起`}><tbody>
           <tr>{annual.slice(start, start + 5).reverse().map(a => a === annual[0]
             ? <th key="range" rowSpan={3} className={styles.annualRange} aria-label={`流年 ${annual[1].year} 至 ${annual.at(-1)?.year}`}><span>流年</span><span>{annual[1].year}</span><span className={styles.annualRangeDivider} aria-hidden="true">～</span><span>{annual.at(-1)?.year}</span></th>
@@ -491,13 +495,9 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
           <tr>{annual.slice(start, start + 5).reverse().filter(a => a !== annual[0]).map(a => { const cur = currentCol(a, 'colBottom'); return <td key={a.year} {...cur} className={cur.className ? styles.annualShensha + ' ' + cur.className : styles.annualShensha} title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>; })}</tr>
         </tbody></table>)}
         <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>
-        <div className={styles.printNotes}><img src="/scroll-top-080-shield.png" width="34" height="34" alt="" /><span>備註：</span></div>
-      </aside>
-      <section className={styles.baziMain}>
-        <PillarGrid result={result} language={language} shenshaCards />
-        <LuckGrid result={result} />
         {(colorPrint || monochrome) ? seasonalElements : <DualChartTenGodGuide chart={pc} />}
         {sourceNotes}
+        <div className={styles.printNotes}><img src="/scroll-top-080-shield.png" width="34" height="34" alt="" /><span>備註：</span></div>
       </section>
     </div>
     <footer className={styles.reportFooter}>
