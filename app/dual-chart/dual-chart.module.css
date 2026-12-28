@@ -2262,3 +2262,52 @@ details[open] > summary .moreHint::after {
     text-align: center;
   }
 }
+
+/* 2026-12-28：畫面版紫微十二宮格加強分隔。只改邊框、格線色與微幅間距，
+   讓上四格、下四格與左右宮位各自成格。不改文字、字級、命盤資料與運算。
+   列印／影印（.printPreview、@media print、彩色與黑白）維持原樣。 */
+@media screen {
+  .page:not(.printPreview) .chart,
+  .page:not(.printPreview) .ziweiScroll .chart {
+    box-sizing: border-box;
+    gap: 3px;
+    background: #c9a961;
+    border: 2px solid #e0c57a;
+    box-shadow:
+      0 12px 28px rgba(18, 8, 10, 0.45),
+      inset 0 0 0 1px rgba(246, 227, 184, 0.35);
+  }
+  .page:not(.printPreview) .cell {
+    box-shadow:
+      inset 0 0 0 1px rgba(232, 213, 160, 0.78),
+      inset 0 1px 0 rgba(243, 230, 196, 0.36),
+      inset 1px 0 0 rgba(212, 181, 106, 0.1),
+      inset 0 -12px 16px rgba(8, 3, 4, 0.38);
+  }
+  .page:not(.printPreview) .center {
+    box-shadow:
+      inset 0 0 0 1px #d4b56a,
+      inset 0 1px 0 rgba(243, 230, 196, 0.28);
+  }
+  .page:not(.printPreview) .cell.life,
+  .page:not(.printPreview) .cell.life.body {
+    box-shadow:
+      inset 0 0 0 1px #e8d5a0,
+      inset 0 1px 0 rgba(246, 227, 184, 0.52),
+      inset 1px 0 0 rgba(243, 230, 196, 0.16),
+      inset 0 -12px 16px rgba(8, 3, 4, 0.42);
+  }
+  .page:not(.printPreview) .cell.body:not(.life) {
+    box-shadow:
+      inset 0 0 0 1px rgba(212, 181, 106, 0.9),
+      inset 0 1px 0 rgba(243, 230, 196, 0.32),
+      inset -1px 0 0 rgba(148, 164, 196, 0.28),
+      inset 0 -12px 16px rgba(8, 3, 4, 0.38);
+  }
+}
+@media screen and (max-width: 767px) {
+  .page:not(.printPreview) .chart,
+  .page:not(.printPreview) .ziweiScroll .chart {
+    gap: 2px;
+  }
+}
