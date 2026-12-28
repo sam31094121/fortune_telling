@@ -68,6 +68,12 @@ import { fusedRimVars, fusedRimState, fusedShieldVars, FUSED_HIDE_READY_ORB } fr
 
 /** 決戰神獸框：依各獸透明底邊補 --pad，並鎖定圖框寬高比 --ar（動效助手 v4 量測）。鍵用名稱，不寫死卡片 ID。 */
 const ElementTreasureOrb = memo(SharedEnergyOrb);
+/** 命中後仍保留反擊可讀時間，但比舊的 420ms 更快交還操作。 */
+const MATCH3_COUNTER_HOLD_MS = 280;
+/** 咬合命中後的短緩衝；舊值 +100。 */
+const MATCH3_IMPACT_BUFFER_MS = 40;
+/** 無骨骼演出時，伺服端已確認攻擊後的可讀停留。 */
+const MATCH3_PLAIN_ATTACK_HOLD_MS = 520;
 const DUEL_ART_TRIM: Record<string, { pad: number; ar: number }> = {
   '白虎': { pad: 0.0041, ar: 1.4257 },
   '青龍': { pad: 0.0041, ar: 1.3234 },
@@ -83,7 +89,7 @@ import { readMatch3Progress, saveMatch3Progress, type Match3ProgressOwner } from
 import { readCampaign, settleWin, transactTreasures, saveGuestOrbProfile, saveSelfLocalOrbProfile, type CampaignSettlement } from '@/lib/beast-game/match3/hard-campaign-store';
 import { postOrbTurn, orbTurnNeedsResync } from '@/lib/beast-game/match3/orb-request';
 import { useOrbDiagnostics } from './useOrbDiagnostics';
-import { sharedRequest, sharedWalletHeaders, selfSharedLibraryReady } from '@/lib/beast-cultivation-client';
+import { sharedRequest, sharedWalletHeaders, selfSharedLibraryReady, isSharedLibraryUnavailable } from '@/lib/beast-cultivation-client';
 import { validateCampaignTeam, campaignAttack, campaignCardAttack, type HardCampaign } from '@/lib/beast-game/match3/hard-campaign';
 import EnhanceAura, { type EnhanceInfo } from './EnhanceAura';
 import { createMatch3Sound, type Match3SoundCue } from './match3Sound';
@@ -258,7 +264,7 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
       if (campaignEnabled && (!campaign?.ok || !campaign.profile)) { showError(campaign?.error ?? '請先選擇主角及夥伴'); return; }
       if (!resumeId.current && campaign?.profile && !validateCampaignTeam(campaign.profile, teamIds ?? [])) { showError('請先選擇主角，可另選最多四張已解鎖夥伴'); return; }
       let shared: {guestBattleToken?:string;guestBattleId?:string;guestVersion?:number;token?:string;battleId?:string;version?:number;outcome?:OrbOutcome;totalDamage?:number;lastDamage?:number;initial?:import('@/lib/beast-game/match3/resolve-turn').TurnInput} = {};
-      const selfShared = owner === 'self' && selfSharedLibraryReady();
+      let selfShared = owner === 'self' && selfSharedLibraryReady();
       if(owner==='self' && selfShared && campaign?.profile){
         sharedStart.current??=crypto.randomUUID();
         const requestKey = [key,cfg.id,recovery,resumeId.current ?? sharedStart.current].join(':');
@@ -278,13 +284,21 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
             throw Object.assign(new Error(message), { pendingBattle: pending ?? null, pendingBattleHref: view?.pendingBattleHref ?? (typeof pending === 'string' && pending.startsWith('card:') ? '/beast-game/battlefield' : null) });
           }
         };
-        if(opening.current?.key!==requestKey)opening.current={key:requestKey,promise:openShared()};
-        const opened=await opening.current.promise;
-        if(opened.battleId) resumeId.current = opened.battleId as string;
-        if(opened.initial?.mode!==cfg.id)throw Object.assign(new Error('原戰局模式不同，請返回原遊戲接續。'), { pendingBattle: opened.battleId, pendingBattleHref: opened.initial?.mode === 'hard45b' ? '/beast-game/match3-hard2' : '/beast-game/match3-hard' });
-        if(recoveryVersion.current!==opened.version)recoveryAttempts.current=0;
-        recoveryVersion.current=opened.version;
-        if(opened.profile)campaign.profile=opened.profile;shared=opened;
+        try {
+          if(opening.current?.key!==requestKey)opening.current={key:requestKey,promise:openShared()};
+          const opened=await opening.current.promise;
+          if(opened.battleId) resumeId.current = opened.battleId as string;
+          if(opened.initial?.mode!==cfg.id)throw Object.assign(new Error('原戰局模式不同，請返回原遊戲接續。'), { pendingBattle: opened.battleId, pendingBattleHref: opened.initial?.mode === 'hard45b' ? '/beast-game/match3-hard2' : '/beast-game/match3-hard' });
+          if(recoveryVersion.current!==opened.version)recoveryAttempts.current=0;
+          recoveryVersion.current=opened.version;
+          if(opened.profile)campaign.profile=opened.profile;shared=opened;
+        } catch (error) {
+          const message = error instanceof Error ? error.message : '';
+          // 舊手機只要留著 sharedCultivation 標記，雲端開戰失敗也要改走本機備援，不得卡在錯誤畫面。
+          if (!isSharedLibraryUnavailable(message)) throw error;
+          selfShared = false;
+          opening.current = null;
+        }
       }
       if((owner==='guest' || (owner==='self' && !selfShared)) && cfg.id==='hard45' && campaign?.profile){
         // Let an immediately disposed mount cancel before issuing a guest ticket.
@@ -337,7 +351,7 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
   if (initError) {
     const holdBlocked = initError.message.includes('請先接續或離開原戰鬥') || initError.message.includes('原戰局模式不同');
     return <section className={styles.wrap} role="alert" data-testid="orb-init-error">
-      <p className={styles.initErrorText}><span className={styles.srOnly}>{holdBlocked ? (initError.message.includes('原戰局模式不同') ? '上一場寶珠戰還在進行，而且模式不同。請先回到原遊戲接續，或離開原戰鬥再開始這一場。' : '還有一場戰鬥沒結束，進度都還在。請接續原戰鬥，或先離開再開始這一場。') : initError.message}</span></p>
+      <p className={styles.initErrorText}>{holdBlocked ? (initError.message.includes('原戰局模式不同') ? '上一場寶珠戰還在進行，而且模式不同。請先回到原遊戲接續，或離開原戰鬥再開始這一場。' : '還有一場戰鬥沒結束，進度都還在。請接續原戰鬥，或先離開再開始這一場。') : initError.message}</p>
       <div className={styles.initErrorActions}>
         {holdBlocked && (initError.pendingBattle || initError.pendingBattleHref) && <button type="button" className={styles.again} data-testid="orb-continue-pending" onClick={continuePending} aria-label="接續原戰鬥"><BattleHudIcon name="reconnect" /></button>}
         {holdBlocked && initError.pendingBattle && <button type="button" className={styles.again} data-testid="orb-leave-pending" onClick={()=>void leavePending()} aria-label="離開原戰鬥"><BattleHudIcon name="leave" /></button>}
@@ -382,6 +396,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const cue = useCallback((name: Match3SoundCue) => { if (!document.hidden) audio.current?.play(name); }, []);
   const impact = useCallback(() => cue('impact'), [cue]);
   const hadRig = useRef(false);
+  const earlyStrikeAt = useRef(0);
   const root = useRef<HTMLElement>(null);
   // 18:14：戰鬥區內不允許開始選字（避免 Android／Samsung「輕點即可查詢」觸控搜尋）；輸入框不受影響。
   useEffect(() => { const el = root.current; if (!el) return; const stop = (e: Event) => { const t = e.target as HTMLElement | null; if (!t?.closest?.('input,textarea,select')) e.preventDefault(); }; el.addEventListener('selectstart', stop); return () => el.removeEventListener('selectstart', stop); });
@@ -1305,19 +1320,21 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         setHitTeam(new Set(counterHits.map(h => h.targetId)));
         showBanner(shieldGuard ? `${prepared?.shield?.name ?? '防禦合體'}：本輪防護生效` : '敵方反擊', 'counter');
         if (rigEnabled) cue(shieldGuard ? 'guard' : 'counter'); else sound(160);
-        later(() => { setCounterFoes(new Set()); setHitTeam(new Set()); setGuardActive(false); setCounterVisuals([]); }, 420);
+        later(() => { setCounterFoes(new Set()); setHitTeam(new Set()); setGuardActive(false); setCounterVisuals([]); }, MATCH3_COUNTER_HOLD_MS);
       }
       // 伺服端反擊階段（prepared.counter）若造成敵方倒下（例如反傷），同樣排入擊倒事件；瀏覽器自算的 counterPhase 不排。
       if (prepared) queueKnockouts(f, cp.foes, battleId.current + ':counter:' + moves, 'server-counter', 0);
       if (prepared?.comebackText) setSupportText(text => text.includes(prepared.comebackText) ? text : [text, prepared.comebackText].filter(Boolean).join("；"));
       setTeam(cp.team); setFoes(cp.foes); if (prepared) setConfirmedOutcome(prepared.outcome); setLog(msg);
-      if (rigEnabled) later(() => setBusy(false), cp.hits.length ? 420 : 0);
+      if (rigEnabled) later(() => setBusy(false), cp.hits.length ? MATCH3_COUNTER_HOLD_MS : 0);
     };
     if (rigEnabled) {
       setBusy(true); setTeam(t); setFoes(f);
-      // 敵方反擊從「咬合命中」之後馬上接（RIG_IMPACT_MS 1120ms＋一點緩衝），不必等四象整段撲殺（1500ms）演完——
-      // 神獸收尾淡出與反擊重疊，每手少等約 0.3 秒；演出順序、勝負、傷害一概不變（反擊的結果早已由後端算好）。
-      later(applyCounter, attack ? (hadRig.current ? RIG_IMPACT_MS + 100 : prepared ? 900 : 240) : 0);
+      // 敵方反擊從「咬合命中」之後馬上接，不必等整段撲殺演完。
+      // 若補珠期間已先起手，只補等到命中可見，再交還操作；勝負與傷害仍只看後端。
+      const impactWait = attack ? (hadRig.current ? RIG_IMPACT_MS + MATCH3_IMPACT_BUFFER_MS : prepared ? MATCH3_PLAIN_ATTACK_HOLD_MS : 240) : 0;
+      const already = earlyStrikeAt.current ? performance.now() - earlyStrikeAt.current : 0;
+      later(applyCounter, Math.max(0, impactWait - already));
     } else applyCounter();
   };
 
@@ -1450,7 +1467,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const release = async (path: Cell[]) => {
     // 業主 2026-11-30 18:13：單指輕點一顆珠（路徑只有 1 顆）不是連線，靜默忽略：不送回合、不換敵方反擊、不跳任何提示或結果訊息。
     if (busy || turnRequest.current || over || ti < 0 || path.length < 2) return;
-    const controller = new AbortController(); turnRequest.current = controller; boardTurn.current = true; setBusy(true); setLastHealing([]);
+    const controller = new AbortController(); turnRequest.current = controller; boardTurn.current = true; setBusy(true); setLastHealing([]); earlyStrikeAt.current = 0;
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     setSubmittedPath(path); setAwaitingTurn(true);
     let prediction: ReturnType<typeof predictOrbBoard> | undefined;
@@ -1556,6 +1573,16 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       const ruling = (prepared as { referee?: RefereeRuling }).referee;
       predictionAccepted = !!prediction && !!predictedPlayback && ruling?.verdict === 'PASS' && !predictionController?.signal.aborted;
       if (!predictionAccepted) predictionController?.abort();
+      // 伺服器一確認就先播攻擊，與補珠重疊；結算仍等補珠與掉珠結束，傷害數字仍在 settle 才套用。
+      if (rigEnabled && prepared.res.valid) {
+        const actionTarget = prepared.target < 0 ? ti : prepared.target;
+        const foe = foes[actionTarget];
+        const actualDealt = prepared.damage + prepared.startDamage + prepared.endDamage;
+        if (foe && actualDealt > 0) {
+          showStrike(prepared.actualHits, foe, prepared.beforeCounter.foes[actionTarget], false, actualDealt, prepared.summon);
+          earlyStrikeAt.current = performance.now();
+        }
+      }
       try { await predictedPlayback; } catch { predictionAccepted = false; }
       if (controller.signal.aborted) return;
       if (refillRun.current === predictionController) refillRun.current = null;
@@ -1630,7 +1657,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       setLastHealing(prepared.healingSummary);
       const enemyHealing = prepared.enemyHealingSummary.map(h => `${h.name} +${h.actual}`).join('、');
       setSupportText([prepared.comebackText, prepared.shield?.name, healing && `我方回復：${healing}`, enemyHealing && `敵方相生回復：${enemyHealing}`].filter(Boolean).join('；'));
-      showStrike(rigEnabled ? actualHits : hits, foe, nf[actionTarget], false, rigEnabled ? actualDealt : undefined, prepared.summon);
+      if (!earlyStrikeAt.current) showStrike(rigEnabled ? actualHits : hits, foe, nf[actionTarget], false, rigEnabled ? actualDealt : undefined, prepared.summon);
       // 伺服端回合已確認的擊倒；rig 攻擊時等咬合命中（RIG_IMPACT_MS）後才開播。連鎖在 settle（整段播放完）才結算，因此必在擊倒那段之後。
       queueKnockouts(actionFoes, nf, battleId.current + ':turn:' + moves, 'server-turn', hadRig.current ? RIG_IMPACT_MS : 0);
       if (prepared.summon) showBanner(`${prepared.summon.name}應召突襲！`, 'skill');
@@ -1895,7 +1922,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       </div>
   );
 
-  if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert" aria-label="暫時無法確認本局勝負，尚未發放獎勵。"><button type="button" onClick={onRepick} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button></section>;
+  if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert" data-testid="orb-outcome-error"><p className={styles.initErrorText}>暫時無法確認本局勝負，尚未發放獎勵。</p><button type="button" className={styles.again} onClick={onRepick} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button></section>;
   return (
     <section ref={root} className={styles.wrap} onContextMenu={e => e.preventDefault()} data-revive-critical={revivePlay?.phase === 'down' ? 'true' : undefined} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={board.length}>
       {rigEnabled && <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute', pointerEvents: 'none' }}>

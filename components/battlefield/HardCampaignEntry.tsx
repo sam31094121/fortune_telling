@@ -25,6 +25,24 @@ import picker from './Match3TeamPicker.module.css';
 import EnhanceAura from './EnhanceAura';
 import aura from './EnhanceAura.module.css';
 
+/** 選角卡圖預載：四象與已解鎖夥伴先抓縮圖／480，避免 lazy 正面未到時先看到模糊底。 */
+function preloadPickerArt(ids: readonly string[]) {
+  if (typeof window === 'undefined' || typeof window.Image !== 'function') return;
+  const pool = playableCards();
+  for (const id of ids) {
+    const card = pool.find(item => item.id === id);
+    const thumb = card?.art.thumbnail;
+    if (!thumb) continue;
+    const urls = [thumb, thumb.replace('.v2.webp', '.v2-480.webp')];
+    if (id.startsWith('beast_g_')) urls.push(thumb.replace('/thumb/', '/front/'));
+    for (const src of urls) {
+      const img = new window.Image();
+      img.decoding = 'async';
+      img.src = src;
+    }
+  }
+}
+
 type Owner = 'self' | 'guest';
 /** 同一分頁重新整理後自動接回上次的玩家身分（只存在 sessionStorage，關閉分頁即清除）。 */
 const LAST_OWNER_KEY = 'm3-campaign-last-owner';
@@ -92,6 +110,13 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
   const [entryReady, setEntryReady] = useState(false);
   useEffect(() => { setEntryReady(true); }, []);
   useEffect(() => { setLegacyAvailable(readLegacyCampaignStatus().canImport); }, [owner]);
+  useEffect(() => {
+    preloadPickerArt(pool.filter(card => card.id.startsWith('beast_g_') || card.form === 'YOUNG').map(card => card.id));
+  }, [pool]);
+  useEffect(() => {
+    if (!profile) return;
+    preloadPickerArt([profile.heroId, ...campaignAvailableIds(profile)].filter((id): id is string => !!id));
+  }, [profile]);
   // 沒有免費試用的卡，預設自動選這種神獸「最強的一張」收藏副本，客戶不用自己挑（想換再點副本圖示）。
   useEffect(() => {
     const cards = profile?.shared?.cards; if (!cards || !selected.length) return;
@@ -138,7 +163,7 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
           result=await refreshSharedCampaign();
         } catch (syncError) {
           const syncMessage=syncError instanceof Error?syncError.message:'暫時無法讀取共同卡庫。';
-          // 共同卡庫暫時寫不進去時，保留本機原存檔並讓「我自己」繼續選角，不覆寫、不清空。
+          // 共同卡庫暫時寫不進去、識別無效或錢包遺失時，保留本機原存檔並讓「我自己」繼續進場，不覆寫、不清空。
           if(!isSharedLibraryUnavailable(syncMessage))throw syncError;
           result=readCampaign('self');
           if(result.ok&&result.profile)result={...result,notice:syncMessage};
@@ -204,7 +229,7 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
       setSaving(true); const result = await importLegacyCampaign(); setSaving(false);
       if (!result.ok) { setError(result.error || '舊進度尚未儲存，請重試。'); return; }
       await load('self');
-    }}>確認這是我的舊進度，接續闖關</button>}{error && error!==SLOW_MESSAGE && error!==WALLET_LOST_MESSAGE && <p role="alert" data-testid="campaign-choice-error" data-interrupted={interrupted ? 'true' : undefined}>{unreadable ? `這個瀏覽器裡的寶珠存檔讀不懂（${error}）。這不是你操作錯誤，原檔還在，沒有被刪除。` : error}</p>}
+    }}>確認這是我的舊進度，接續闖關</button>}{error && error!==SLOW_MESSAGE && error!==WALLET_LOST_MESSAGE && <p role="alert" className={picker.choiceError} data-testid="campaign-choice-error" data-interrupted={interrupted ? 'true' : undefined}>{unreadable ? `這個瀏覽器裡的寶珠存檔讀不懂（${error}）。這不是你操作錯誤，原檔還在，沒有被刪除。` : error}</p>}
     {unreadable && <div className={picker.recovery} data-testid="campaign-unreadable" role="group" aria-label="修復寶珠存檔">
       <p className={styles.hint}>修復不會刪除存檔：會先把原檔另存備份（{UNREADABLE_BACKUP_SUFFIX.slice(1)}＋時間戳記備份），再保留還讀得懂的部分（關卡、主角、獎卡、寶器）。{unreadable === 'self' ? '已接通共同卡庫時，勝場與獎卡仍以共同卡庫的紀錄為準。' : '親友進度只存在這個分頁。'}</p>
       <button type="button" className={styles.again} data-testid="download-unreadable" disabled={saving} onClick={() => downloadUnreadable(unreadable)}>先下載原存檔</button>
@@ -222,7 +247,7 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
   if (phase === 'battle') return <>
     <Match3Board key={revision} seed={seed} mode={mode} progressOwner={owner} campaignEnabled teamIds={profile.teamIds} resumeBattleId={resumeBattleId} onCampaignContinue={() => { setResumeNotice(''); void load(owner); }} onRepick={() => { setResumeNotice(''); void load(owner, true); }} />
     {resumeNotice && <p role="status" className={picker.resumeNotice} data-testid="resume-notice" onAnimationEnd={() => setResumeNotice('')}>{resumeNotice}</p>}
-    {error && <div ref={loadAlert} role="alert" tabIndex={-1} className={picker.enhancement} data-testid="campaign-load-error"><p>{error}</p><button type="button" data-testid="retry-campaign-load" disabled={saving} onClick={() => {
+    {error && <div ref={loadAlert} role="alert" tabIndex={-1} className={`${picker.enhancement} ${picker.choiceError}`} data-testid="campaign-load-error"><p>{error}</p><button type="button" data-testid="retry-campaign-load" disabled={saving} onClick={() => {
       const retry = loadRetry.current; if (retry) void load(retry.who, retry.repick, retry.reset);
     }}>重試讀取我的進度</button></div>}
   </>;
@@ -233,7 +258,7 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
     <div className={picker.cardGrid}>{pool.filter(c => c.id.startsWith('beast_g_')).map(c => <button type="button" className={picker.cardChoice} key={c.id} data-testid="pick-hero" data-id={c.id} aria-pressed={candidate === c.id} onClick={() => setCandidate(c.id)}>
       {face(c.id)}<span className={picker.choiceState}>{candidate === c.id ? `已選 ${c.name}・請按下方確認` : profile.heroId === c.id ? '保留原主角' : `點選 ${c.name}`}</span>
     </button>)}</div>
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert" className={picker.choiceError}>{error}</p>}
     <div className={`${styles.pickBar} ${picker.stickyStart}`}><button ref={confirmHeroButton} type="button" className={`${styles.again} ${candidate ? picker.readyStart : ''}`} data-testid="confirm-hero" disabled={!candidate || saving} onClick={async () => {
       if (!candidate) return;
       setSaving(true); const result = await selectCampaignHero(owner, candidate); setSaving(false);
@@ -272,7 +297,7 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
     <div className={picker.cardGrid}>{shown.filter(c => collection.youngIds.includes(c.id)).map(c => <button type="button" className={picker.cardChoice} key={c.id} data-testid="pick-card" data-id={c.id} data-el={c.element} aria-label={`${c.name}，攻擊 ${CARD_FACE_STATS[c.id].attack}`} aria-pressed={selected.includes(c.id)} onClick={() => toggle(c.id)}>
       {face(c.id)}<span className={picker.choiceState} data-guardian-kin={kin(c.id) ? heroGuardian?.key : undefined}>{kin(c.id)}{selected.includes(c.id) ? '已選夥伴' : '點選出戰'}</span>
     </button>)}</div>
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert" className={picker.choiceError}>{error}</p>}
     {validateCampaignTeam(profile, selected) && <p className={picker.readyHint} role="status" data-testid="team-ready-hint" aria-label="隊伍已就緒" style={{ fontSize: 32 }}>✓</p>}
     <div className={`${styles.pickBar} ${picker.stickyStart}`} data-testid="start-bar"><button ref={startButton} type="button" className={`${styles.again} ${validateCampaignTeam(profile, selected) ? picker.readyStart : ''}`} data-testid="start-battle" disabled={!validateCampaignTeam(profile, selected) || saving} onClick={async () => {
       setSaving(true); const result = await saveCampaignTeam(owner, selected,ownedEntries); setSaving(false);

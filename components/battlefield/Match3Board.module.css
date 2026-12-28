@@ -86,8 +86,8 @@
 .result > :first-child { margin-top: auto; }
 .result > :last-child { margin-bottom: auto; }
 .again { margin-top: 8px; padding: 10px 24px; min-height: 44px; border-radius: 10px; background: var(--leather); color: var(--bone); border: 1px solid var(--seal); font-size: 16px; }
-/* 開戰失敗擋板：按鈕必須看得見、可點，不能跟說明文字連成一行。 */
-.initErrorText { margin: 8px 0 16px; font-size: 18px; font-weight: 700; line-height: 1.6; color: var(--bone); }
+/* 開戰失敗擋板：錯誤原因必須一眼可讀，按鈕可點，不能跟說明文字連成一行。 */
+.initErrorText { margin: 16px 0; padding: 14px 16px; font-size: 20px; font-weight: 800; line-height: 1.55; color: #fff7ea; background: #6a1f28; border: 2px solid #f3b7ab; border-radius: 12px; box-shadow: 0 0 0 1px #3a1014, 0 8px 20px #0008; }
 .initErrorActions { display: flex; flex-direction: column; gap: 10px; }
 .initErrorActions .again { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 0; min-height: 48px; }
 @media (min-width: 768px) { .wrap { padding-top: 24px; } .enemyCard { width: 96px; } .allyMeta { font-size: 12px; } }
@@ -717,7 +717,9 @@ button.ally { font: inherit; color: inherit; border: 1px solid transparent; bord
 
 .campaignRewardCard { width: min(160px, 42vw); margin: 10px auto; }
 /* 困難寶珠：恢復依螢幕寬度的7×8觸控尺寸；高度改變不縮珠，短屏可主動捲動。 */
-.wrap[data-mode^="hard"] { box-sizing: border-box; min-height: 0; overflow-anchor: none; padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+.wrap[data-mode^="hard"] { box-sizing: border-box; min-height: 0; overflow-anchor: none; overflow-x: clip; padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+.wrap[data-mode^="hard"] .head { width: 100%; max-width: 100%; box-sizing: border-box; }
+.wrap[data-mode^="hard"] .head .helpTop { margin-inline-end: 0; flex: 0 0 auto; }
 .wrap[data-mode^="hard"] .board { width: 100%; max-width: 100%; box-sizing: border-box; margin: 8px auto; }
 .wrap[data-mode^="hard"] .orb { min-width: 0; min-height: 0; }
 .wrap[data-mode^="hard"] .foes, .wrap[data-mode^="hard"] .team { gap: 4px; }

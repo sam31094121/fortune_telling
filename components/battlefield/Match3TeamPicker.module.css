@@ -2,6 +2,9 @@
 .cardGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .cardChoice, .selectedCard { position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0; margin: 0; padding: 3px; border: 1px solid #776044; border-radius: 12px; background: #171b24; color: #f7ecd6; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .face { display: block; width: 100%; min-width: 0; pointer-events: none; }
+/* 選角正面未到前不露出模糊底圖；預載完成後正面直接清楚顯示。 */
+.face :global(img[class*="fv1Back"]) { opacity: 0; }
+.choiceError { margin: 12px 0; padding: 14px 16px; font-size: 18px; font-weight: 800; line-height: 1.55; color: #fff7ea; background: #6a1f28; border: 2px solid #f3b7ab; border-radius: 12px; }
 .cardChoice[aria-pressed='true'] { border-color: #f4d28c; box-shadow: 0 0 0 2px #f4d28c, 0 4px 16px #080b1266; background: #40351f; }
 .cardChoice:focus-visible, .selectedCard:focus-visible { outline: 3px solid #bcf0ff; outline-offset: 3px; }
 .choiceState { display: grid; place-items: center; min-height: 34px; font-size: 14px; font-weight: 700; line-height: 1.2; }
