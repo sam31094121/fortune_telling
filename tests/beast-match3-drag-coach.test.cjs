@@ -14,6 +14,11 @@ assert.doesNotMatch(board, /不跳任何提示或結果訊息/);
 assert.match(css, /\.dragCoach \{[^}]*pointer-events: none/);
 assert.match(css, /\.dragCoachSettled \{[^}]*opacity: 0\.42/);
 assert.match(css, /\.dragCoachNudge/);
+assert.match(board, /COACH_LANE_PX = 24/);
+assert.match(board, /coachBelowBoardBox/);
+assert.match(board, /visibility: 'visible'/);
+assert.match(board, /if \(!portrait && round && help\)/);
+assert.match(board, /if \(!next\) return prev;/);
 
 const ui = [board.match(/DRAG_COACH_GUIDE = '([^']+)'/)[1], board.match(/DRAG_COACH_NUDGE = '([^']+)'/)[1], board.match(/DRAG_COACH_SETTLED = '([^']+)'/)[1]].join('');
 assert.doesNotMatch(ui, /[A-Za-z]/);

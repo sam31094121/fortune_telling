@@ -178,7 +178,29 @@ function coachHitsForbidden(box: CoachBox, nodes: Iterable<Element>) {
   }
   return false;
 }
-/** 把提示放進寶珠、按鈕、頂列以外的空帶；找不到就不硬塞。 */
+const COACH_LANE_PX = 24;
+function coachPortraitPlay() {
+  return window.innerWidth <= 900 && window.innerHeight >= window.innerWidth;
+}
+function coachBelowBoardBox(wrap: HTMLElement): CoachBox | null {
+  const board = wrap.querySelector<HTMLElement>('[data-testid="match3-board"]');
+  const wrapBox = wrap.getBoundingClientRect();
+  if (!board) return null;
+  const boardBox = board.getBoundingClientRect();
+  const allyTop = Math.min(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]')).map(el => el.getBoundingClientRect().top), Number.POSITIVE_INFINITY);
+  const energyTop = Math.min(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-ready-energy-orb"]')).map(el => el.getBoundingClientRect().top), Number.POSITIVE_INFINITY);
+  const belowBoardLimit = Math.min(allyTop, energyTop);
+  const inset = 8;
+  const slotH = Math.min(26, Math.max(0, belowBoardLimit - boardBox.bottom - 4));
+  if (slotH < 16 || !Number.isFinite(belowBoardLimit)) return null;
+  return {
+    top: boardBox.bottom + 2,
+    left: wrapBox.left + inset,
+    width: wrapBox.width - inset * 2,
+    height: slotH,
+  };
+}
+/** 把提示放進寶珠、按鈕、頂列以外的空帶；直向優先留在盤面下方，能量珠出現也不改跳頂列。 */
 function placeDragCoach(wrap: HTMLElement): CoachBox | null {
   const wrapBox = wrap.getBoundingClientRect();
   const board = wrap.querySelector<HTMLElement>('[data-testid="match3-board"]');
@@ -189,21 +211,12 @@ function placeDragCoach(wrap: HTMLElement): CoachBox | null {
   const forbidden = wrap.querySelectorAll('[data-testid="match3-board"] [data-r], button, a, [data-testid="match3-help"], [data-testid="match3-home"], [data-testid="match3-attack-threshold"], [data-testid="match3-ally"], [data-testid="match3-enemy"], [data-testid="orb-treasures"] button, [data-testid="match3-ready-energy-orb"], [data-testid="match3-forfeit"], [data-testid="open-picker"]');
   const boardBox = board.getBoundingClientRect();
   const headerBox = header.getBoundingClientRect();
-  const allyTop = Math.min(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]')).map(el => el.getBoundingClientRect().top), Number.POSITIVE_INFINITY);
-  const energyTop = Math.min(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-ready-energy-orb"]')).map(el => el.getBoundingClientRect().top), Number.POSITIVE_INFINITY);
-  const belowBoardLimit = Math.min(allyTop, energyTop);
   const inset = 8;
   const candidates: CoachBox[] = [];
-  const portraitSlotH = Math.min(26, Math.max(0, belowBoardLimit - boardBox.bottom - 8));
-  if (portraitSlotH >= 16) {
-    candidates.push({
-      top: boardBox.bottom + 3,
-      left: wrapBox.left + inset,
-      width: wrapBox.width - inset * 2,
-      height: portraitSlotH,
-    });
-  }
-  if (round && help) {
+  const below = coachBelowBoardBox(wrap);
+  if (below) candidates.push(below);
+  const portrait = coachPortraitPlay();
+  if (!portrait && round && help) {
     const roundBox = round.getBoundingClientRect();
     const helpBox = help.getBoundingClientRect();
     const left = roundBox.right + 4;
@@ -214,7 +227,7 @@ function placeDragCoach(wrap: HTMLElement): CoachBox | null {
   }
   const foeBottom = Math.max(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]')).map(el => el.getBoundingClientRect().bottom), headerBox.bottom);
   const aboveBoard = boardBox.top - foeBottom;
-  if (aboveBoard >= 18) {
+  if (!portrait && aboveBoard >= 18) {
     candidates.push({
       top: foeBottom + 1,
       left: wrapBox.left + inset,
@@ -222,12 +235,14 @@ function placeDragCoach(wrap: HTMLElement): CoachBox | null {
       height: Math.min(24, aboveBoard - 2),
     });
   }
-  candidates.push({
-    top: headerBox.bottom + 2,
-    left: wrapBox.left + inset,
-    width: wrapBox.width - inset * 2,
-    height: 24,
-  });
+  if (!portrait) {
+    candidates.push({
+      top: headerBox.bottom + 2,
+      left: wrapBox.left + inset,
+      width: wrapBox.width - inset * 2,
+      height: 24,
+    });
+  }
   const toWrap = (box: CoachBox): CoachBox => ({ top: box.top - wrapBox.top, left: box.left - wrapBox.left, width: box.width, height: box.height });
   for (const box of candidates) {
     if (box.width < 80 || box.height < 16) continue;
@@ -645,6 +660,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const [coachNudge, setCoachNudge] = useState(false);
   const coachNudgeTimer = useRef<number | null>(null);
   const coachRef = useRef<HTMLDivElement | null>(null);
+  const coachBoxRef = useRef<CoachBox | null>(null);
   const [coachBox, setCoachBox] = useState<CoachBox | null>(null);
   const showCoachNudge = () => {
     if (!rigEnabled) return;
@@ -1040,7 +1056,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
             // GB-13 空間比例：原本固定預留「44＋26＋3＋8」給能量列與寶器列，比實際多約 29px。改成實際的能量列（26）與寶器格高，
             // 棋盤只受寬度上限約束時就撐到外殼內寬（手機 360／390 單珠變大，棋盤底仍貼我方能量列）。
             // 用固定的 CSS 尺寸（能量列 26、寶器格 手機 34／≥641 為 44），不讀即時高度：最後一隻／決戰放大時預算不變，棋盤不跳。
-            const reserveBelow = cfg.id === 'hard45' ? 26 + (window.innerWidth <= 640 ? 34 : 44) + 4 + number(style.marginBottom) : 44 + 26 + 3 + 8 + number(style.marginBottom);
+            const coachLane = cfg.id === 'hard45' && window.innerWidth <= 900 && window.innerHeight >= window.innerWidth ? COACH_LANE_PX : 0;
+            const reserveBelow = cfg.id === 'hard45' ? 26 + (window.innerWidth <= 640 ? 34 : 44) + 4 + number(style.marginBottom) + coachLane : 44 + 26 + 3 + 8 + number(style.marginBottom);
             chrome = (header?.getBoundingClientRect().height || 32) + foeHeight + baselineCard + reserveBelow + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + 4 * number(wrapStyle.rowGap);
           }
         }
@@ -2057,14 +2074,28 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
   useOrbDiagnostics(over ? 'ended' : falling.size ? 'fall' : flash.size ? 'clear' : matchFrame ? 'match' : awaitingTurn ? 'request' : busy ? 'battle' : 'idle', busy);
   useLayoutEffect(() => {
-    if (!rigEnabled || help || over) { setCoachBox(null); return; }
+    if (!rigEnabled || help || over) { coachBoxRef.current = null; setCoachBox(null); return; }
     const wrap = root.current; const coach = coachRef.current;
     if (!wrap || !coach) return;
     const place = () => {
-      const next = placeDragCoach(wrap);
+      let next = placeDragCoach(wrap);
+      if (!next) remeasure.current?.();
+      next = placeDragCoach(wrap) ?? next;
+      if (!next && coachBoxRef.current && coachPortraitPlay()) {
+        const prev = coachBoxRef.current;
+        const wrapBox = wrap.getBoundingClientRect();
+        const boardBox = wrap.querySelector('[data-testid="match3-board"]')?.getBoundingClientRect();
+        const headerBox = wrap.querySelector('header')?.getBoundingClientRect();
+        const viewportPrev = { top: prev.top + wrapBox.top, left: prev.left + wrapBox.left, width: prev.width, height: prev.height };
+        const forbidden = wrap.querySelectorAll('[data-testid="match3-board"] [data-r], button, a, [data-testid="match3-help"], [data-testid="match3-home"], [data-testid="match3-attack-threshold"], [data-testid="match3-ally"], [data-testid="match3-enemy"], [data-testid="orb-treasures"] button, [data-testid="match3-ready-energy-orb"], [data-testid="match3-forfeit"], [data-testid="open-picker"]');
+        const belowBoard = !!boardBox && viewportPrev.top >= boardBox.bottom - 1;
+        const notHeader = !headerBox || viewportPrev.top >= headerBox.bottom - 1;
+        if (belowBoard && notHeader && !coachHitsForbidden(viewportPrev, forbidden)) next = prev;
+      }
+      if (next) coachBoxRef.current = next;
       setCoachBox(prev => {
-        if (!next && !prev) return prev;
-        if (next && prev && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height) return prev;
+        if (!next) return prev;
+        if (prev && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height) return prev;
         return next;
       });
     };
@@ -2075,8 +2106,10 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     if (boardEl) observer.observe(boardEl);
     const teamEl = wrap.querySelector('[data-testid="match3-ally"]')?.parentElement;
     if (teamEl) observer.observe(teamEl);
+    const mutations = new MutationObserver(place);
+    mutations.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-energy', 'data-energy-ready'] });
     window.addEventListener('resize', place);
-    return () => { observer.disconnect(); window.removeEventListener('resize', place); };
+    return () => { observer.disconnect(); mutations.disconnect(); window.removeEventListener('resize', place); };
   }, [rigEnabled, help, over, coachSettled, coachNudge, board, team, foes]);
   const actions = (
 <div className={styles.actionBar} role="toolbar" aria-label="連線攻擊" data-testid="match3-actionbar">
@@ -2088,7 +2121,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
   if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert" data-testid="orb-outcome-error"><p className={styles.initErrorText}>暫時無法確認本局勝負，尚未發放獎勵。</p><button type="button" className={styles.again} onClick={onRepick} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button></section>;
   return (
-    <section ref={root} className={styles.wrap} onContextMenu={e => e.preventDefault()} data-revive-critical={revivePlay?.phase === 'down' ? 'true' : undefined} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={board.length}>
+    <section ref={root} className={styles.wrap} onContextMenu={e => e.preventDefault()} data-revive-critical={revivePlay?.phase === 'down' ? 'true' : undefined} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} data-drag-coach={rigEnabled && !help && !over ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={board.length}>
       {rigEnabled && <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute', pointerEvents: 'none' }}>
         <defs>
           <clipPath id="match3-soft-space" clipPathUnits="objectBoundingBox"><path d="M .42 .1 Q .5 .02 .58 .1 L .9 .42 Q .98 .5 .9 .58 L .58 .9 Q .5 .98 .42 .9 L .1 .58 Q .02 .5 .1 .42 Z" /></clipPath>
@@ -2161,7 +2194,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         ))}
       </div>
       <DragHintLine store={drag.store} board={board} magic={magic} rigEnabled={rigEnabled} minChain={rigEnabled ? stage.minChain : 3} fallback={shortMsg || (cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊')} />
-      {rigEnabled && !help && !over && <div ref={coachRef} className={`${styles.dragCoach} ${coachNudge ? styles.dragCoachNudge : ''} ${coachSettled && !coachNudge ? styles.dragCoachSettled : ''} ${coachBox && coachBox.width < 230 ? styles.dragCoachWrap : ''}`} data-testid="match3-drag-coach" data-coach-state={coachNudge ? 'nudge' : coachSettled ? 'settled' : 'guide'} role="status" aria-live="polite" style={coachBox ? { top: coachBox.top, left: coachBox.left, width: coachBox.width, height: coachBox.height } : { visibility: 'hidden' }}>{coachNudge ? DRAG_COACH_NUDGE : coachSettled ? DRAG_COACH_SETTLED : DRAG_COACH_GUIDE}</div>}
+      {rigEnabled && !help && !over && <div ref={coachRef} className={`${styles.dragCoach} ${coachNudge ? styles.dragCoachNudge : ''} ${coachSettled && !coachNudge ? styles.dragCoachSettled : ''} ${coachBox && coachBox.width < 230 ? styles.dragCoachWrap : ''}`} data-testid="match3-drag-coach" data-coach-state={coachNudge ? 'nudge' : coachSettled ? 'settled' : 'guide'} role="status" aria-live="polite" style={coachBox ? { top: coachBox.top, left: coachBox.left, width: coachBox.width, height: coachBox.height, visibility: 'visible' } : { visibility: 'hidden' }}>{coachNudge ? DRAG_COACH_NUDGE : coachSettled ? DRAG_COACH_SETTLED : DRAG_COACH_GUIDE}</div>}
       {!rigEnabled && <button type="button" className={styles.helpBtn} aria-expanded={help} aria-label="玩法說明" onClick={() => setHelp(!help)}><BattleHudIcon name="help" /></button>}
       {help && (rigEnabled ? <div className={styles.help}>
         <p>拖過相鄰同色珠，至少3格；本關合計 {stage.minChain} 顆可攻擊。可斜連，不可跳格或重疊。</p>

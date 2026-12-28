@@ -111,6 +111,7 @@ async function enter(vp) {
   }
   await wait(`document.querySelector('[data-testid="match3-board"] [data-r]')`, 25000);
   await wait(`document.querySelector('[data-testid="match3-drag-coach"]')`);
+  await wait(`(() => { const el = document.querySelector('[data-testid="match3-drag-coach"]'); if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.visibility === 'visible' && r.width > 8 && r.height > 8; })()`);
   await sleep(700);
 }
 
@@ -133,15 +134,28 @@ function overlapExpr() {
     check('[data-testid="match3-board"] [data-r]', 'orb');
     check('header button, header a, [data-testid="match3-help"], [data-testid="match3-home"], [data-testid="open-picker"], [data-testid="match3-forfeit"]', 'header');
     check('[data-testid="match3-ally"], [data-testid="match3-ready-energy-orb"], [data-testid="orb-treasures"] button', 'control');
+    const board = document.querySelector('[data-testid="match3-board"]')?.getBoundingClientRect();
+    const header = document.querySelector('header')?.getBoundingClientRect();
+    const energy = [...document.querySelectorAll('[data-testid="match3-ready-energy-orb"]')].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { t: +r.top.toFixed(1), b: +r.bottom.toFixed(1) };
+    });
+    const clipped = coach.scrollWidth > coach.clientWidth + 1 || coach.scrollHeight > coach.clientHeight + 1;
     return {
       text: coach.textContent.trim(),
       state: coach.getAttribute('data-coach-state'),
-      visible: cs.visibility !== 'hidden' && cs.display !== 'none' && cr.width > 8 && cr.height > 8 && Number(cs.opacity) > 0.2,
+      visibility: cs.visibility,
+      visible: cs.visibility === 'visible' && cs.display !== 'none' && cr.width > 8 && cr.height > 8 && Number(cs.opacity) > 0.2,
       opacity: Number(cs.opacity),
       box: { t: +cr.top.toFixed(1), l: +cr.left.toFixed(1), r: +cr.right.toFixed(1), b: +cr.bottom.toFixed(1), w: +cr.width.toFixed(1), h: +cr.height.toFixed(1) },
+      boardBottom: board ? +board.bottom.toFixed(1) : null,
+      headerBottom: header ? +header.bottom.toFixed(1) : null,
+      energyCount: energy.length,
       hits,
+      clipped,
       scrollW: document.documentElement.scrollWidth,
       innerW: window.innerWidth,
+      innerH: window.innerHeight,
       round: document.querySelector('[data-testid="match3-round"]')?.textContent || '',
       helpOpen: document.querySelector('[data-testid="match3-help"]')?.getAttribute('aria-expanded') === 'true',
     };
@@ -171,8 +185,13 @@ async function dragThree() {
       }
       return null;
     };
-    for (const c of cells) { const found = search([c]); if (found) return found; }
-    return null;
+    let best = null;
+    for (const c of cells) {
+      const found = search([c]);
+      if (found && (!best || found.length > best.length)) best = found;
+      if (best && best.length >= 5) return best;
+    }
+    return best;
   })()`);
   assert.ok(chain && chain.length >= 3, 'need a 3-orb chain');
   const points = [];
@@ -224,10 +243,39 @@ try {
 
     await dragThree();
     await wait(`document.querySelector('[data-testid="match3-drag-coach"][data-coach-state="settled"]')`, 8000);
-    await sleep(500);
+    await wait(`(() => { const el = document.querySelector('[data-testid="match3-drag-coach"]'); if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.visibility === 'visible' && r.height > 8; })()`, 8000);
+    if (vp.mobile) {
+      for (let i = 0; i < 10; i++) {
+        await wait(`document.querySelector('[data-testid="match3-board"]')?.getAttribute('aria-busy') !== 'true'`, 20000);
+        const energy = await js(`document.querySelectorAll('[data-testid="match3-ready-energy-orb"]').length`);
+        if (energy > 0) break;
+        const roundNow = await js(`document.querySelector('[data-testid="match3-round"]')?.textContent || ''`);
+        await dragThree();
+        await wait(`(document.querySelector('[data-testid="match3-round"]')?.textContent || '') !== ${JSON.stringify(roundNow)} || document.querySelectorAll('[data-testid="match3-ready-energy-orb"]').length > 0`, 15000);
+      }
+      await wait(`document.querySelectorAll('[data-testid="match3-ready-energy-orb"]').length > 0`, 8000);
+      await wait(`document.querySelector('[data-testid="match3-board"]')?.getAttribute('aria-busy') !== 'true'`, 15000);
+    }
+    await sleep(700);
     const settled = await js(overlapExpr());
     assert.equal(settled.state, 'settled');
-    assert.ok(settled.opacity <= 0.5 || settled.visible === false, vp.name + ' settled hint should fade or collapse, got ' + JSON.stringify(settled));
+    if (vp.width <= 390) {
+      assert.equal(settled.visibility, 'visible', vp.name + ' settled visibility must stay visible, got ' + JSON.stringify(settled));
+      assert.equal(settled.visible, true, vp.name + ' settled hint must remain visible');
+      assert.ok(Math.abs(settled.opacity - 0.42) < 0.03, vp.name + ' settled opacity should stay faded at 0.42, got ' + settled.opacity);
+      assert.ok(settled.box.t >= settled.boardBottom - 1, vp.name + ' settled hint must stay below the board, got ' + JSON.stringify(settled));
+      assert.ok(settled.box.t > settled.headerBottom + 8, vp.name + ' settled hint must not jump to the header, got ' + JSON.stringify(settled));
+      assert.equal(settled.hits.length, 0, vp.name + ' settled overlaps ' + JSON.stringify(settled.hits));
+      assert.equal(settled.clipped, false, vp.name + ' settled text clipped ' + JSON.stringify(settled));
+      assert.ok(settled.energyCount > 0, vp.name + ' settled check requires energy orbs, got ' + JSON.stringify(settled));
+      assert.ok(settled.scrollW <= settled.innerW + 1, vp.name + ' settled horizontal overflow ' + settled.scrollW);
+    } else {
+      assert.equal(settled.visibility, 'visible', vp.name + ' settled visibility must stay visible, got ' + JSON.stringify(settled));
+      assert.ok(Math.abs(settled.opacity - 0.42) < 0.03, vp.name + ' settled opacity should stay faded at 0.42, got ' + settled.opacity);
+      assert.equal(settled.hits.length, 0, vp.name + ' settled overlaps ' + JSON.stringify(settled.hits));
+      assert.equal(settled.clipped, false, vp.name + ' settled text clipped');
+      assert.ok(settled.scrollW <= settled.innerW + 1, vp.name + ' settled horizontal overflow ' + settled.scrollW);
+    }
     const settledShot = await shot(`${vp.name}-settled`);
     const vpErrors = errors.slice(beforeErrors);
     assert.equal(vpErrors.length, 0, vp.name + ' errors: ' + vpErrors.join(' | '));

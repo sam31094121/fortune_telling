@@ -2517,7 +2517,7 @@ section.wrap { touch-action: manipulation !important; }
    只加寬按鈕本身，頂列高度、棋盤與寶珠大小不變；中段攻擊門檻文字區吸收多出的寬度。 */
 .wrap[data-mode^="hard"] .head .homeLink, .wrap[data-mode^="hard"] .head .repickTop button, .wrap[data-mode^="hard"] .head .helpTop { min-width: 44px; box-sizing: border-box; }
 
-/* 盤面拖曳教學：浮在空帶，不佔流、不擋珠、不擋鈕。 */
+/* 盤面拖曳教學：浮在空帶，不佔流、不擋珠、不擋鈕。直向戰鬥由腳本預留盤下空帶，能量珠出現後仍停在盤面下方。 */
 .dragCoach {
   position: absolute;
   z-index: 11;
