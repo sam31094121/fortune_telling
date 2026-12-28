@@ -2348,3 +2348,76 @@ details[open] > summary .moreHint::after {
       inset 0 0 12px rgba(0, 0, 0, 0.52);
   }
 }
+
+/* 2026-12-28：畫面版三方四正同色系明度遞減。
+   依實際排出的命宮、遷移宮、官祿宮、財帛宮套用，不寫死格子位置。
+   命宮最亮香檳金，遷移宮次亮暖古金，官祿宮與財帛宮溫潤古銅金。
+   其餘八宮維持深漆與既有分隔。只改畫面樣式，不改文字、運算與列印。
+   左上香檳高光、右下古銅陰影；不加整圈光暈、不加 filter。 */
+@media screen {
+  .page:not(.printPreview) .cell[data-sanfang-role="ming"],
+  .page:not(.printPreview) .cell.life,
+  .page:not(.printPreview) .cell.life.body {
+    background:
+      linear-gradient(135deg, rgba(255, 244, 214, 0.48) 0%, rgba(232, 196, 118, 0.22) 20%, transparent 52%),
+      linear-gradient(180deg, #6a4a28 0%, #52361c 30%, #3a2614 64%, #24180e 100%);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 248, 226, 0.96),
+      inset 2px 2px 0 rgba(244, 214, 140, 0.5),
+      inset -1px -1px 0 rgba(52, 28, 10, 0.96),
+      inset -2px -2px 1px rgba(118, 68, 24, 0.58),
+      inset 0 0 0 1px #f6e2aa,
+      inset 0 0 0 2px #8f5824,
+      inset 0 0 0 3px rgba(255, 238, 198, 0.74),
+      inset 0 -10px 14px rgba(18, 10, 4, 0.36);
+  }
+  .page:not(.printPreview) .cell[data-sanfang-role="qianyi"],
+  .page:not(.printPreview) .cell.body[data-sanfang-role="qianyi"] {
+    background:
+      linear-gradient(135deg, rgba(240, 214, 154, 0.32) 0%, rgba(196, 154, 82, 0.14) 20%, transparent 48%),
+      linear-gradient(180deg, #4e3820 0%, #3c2a18 32%, #2c1e12 66%, #1c140e 100%);
+    box-shadow:
+      inset 1px 1px 0 rgba(248, 228, 180, 0.86),
+      inset 2px 2px 0 rgba(206, 164, 88, 0.34),
+      inset -1px -1px 0 rgba(30, 16, 8, 0.96),
+      inset -2px -2px 1px rgba(84, 50, 18, 0.52),
+      inset 0 0 0 1px #debc74,
+      inset 0 0 0 2px #5e3a18,
+      inset 0 0 0 3px rgba(226, 194, 124, 0.56),
+      inset 0 -10px 14px rgba(12, 8, 4, 0.34);
+  }
+  .page:not(.printPreview) .cell[data-sanfang-role="guanlu"],
+  .page:not(.printPreview) .cell[data-sanfang-role="caibo"],
+  .page:not(.printPreview) .cell.body[data-sanfang-role="guanlu"],
+  .page:not(.printPreview) .cell.body[data-sanfang-role="caibo"] {
+    background:
+      linear-gradient(135deg, rgba(214, 176, 110, 0.22) 0%, rgba(154, 112, 58, 0.1) 18%, transparent 46%),
+      linear-gradient(180deg, #3e2c1a 0%, #302216 34%, #241810 68%, #18100c 100%);
+    box-shadow:
+      inset 1px 1px 0 rgba(230, 198, 134, 0.74),
+      inset 2px 2px 0 rgba(172, 126, 62, 0.26),
+      inset -1px -1px 0 rgba(22, 12, 6, 0.96),
+      inset -2px -2px 1px rgba(66, 40, 16, 0.5),
+      inset 0 0 0 1px #c89c54,
+      inset 0 0 0 2px #4c3216,
+      inset 0 0 0 3px rgba(198, 156, 84, 0.46),
+      inset 0 -10px 14px rgba(10, 6, 4, 0.32);
+  }
+  .page:not(.printPreview) .cell.body[data-sanfang-role="qianyi"]:not([aria-pressed="true"]),
+  .page:not(.printPreview) .cell.body[data-sanfang-role="guanlu"]:not([aria-pressed="true"]),
+  .page:not(.printPreview) .cell.body[data-sanfang-role="caibo"]:not([aria-pressed="true"]) {
+    outline: 1px dashed rgba(232, 204, 140, 0.72);
+    outline-offset: -3px;
+  }
+  .page:not(.printPreview) .cell[data-sanfang-role="ming"] .cellTitle,
+  .page:not(.printPreview) .cell.life .cellTitle {
+    color: #f6e4b4;
+  }
+  .page:not(.printPreview) .cell[data-sanfang-role="qianyi"] .cellTitle {
+    color: #efd7a0;
+  }
+  .page:not(.printPreview) .cell[data-sanfang-role="guanlu"] .cellTitle,
+  .page:not(.printPreview) .cell[data-sanfang-role="caibo"] .cellTitle {
+    color: #e4c98a;
+  }
+}
