@@ -2422,14 +2422,15 @@ details[open] > summary .moreHint::after {
   }
 }
 
-/* 流年列標籤預設隱藏：手機畫面、列印預覽與實際列印都維持原本年份區間欄。 */
+/* 流年列標籤預設隱藏：列印預覽與實際列印都維持原本年份區間欄。 */
 .annualRowLabel { display: none; }
 
-/* 2026-12-28：電腦版八字流年表改為「流年／干支／神煞」列標籤，並把每一格獨立隔開。
+/* 2026-12-28：畫面版八字流年表改為「流年／干支／神煞」列標籤，並把每一格獨立隔開。
+   電腦與手機（含 390px）同一套標籤、雙線隔框與三色分層。
    只改畫面樣式與標籤呈現；不改流年、干支、神煞資料與既有 title 規則提示。
    古籍出處沒有新欄位，維持原狀，不另編書名或卷數。
-   限 @media screen 且排除 .printPreview；手機窄屏不套用。 */
-@media screen and (min-width: 641px) {
+   限 @media screen 且排除 .printPreview；列印／影印仍顯示「流年 2020～2033」。 */
+@media screen {
   .page:not(.printPreview) .baziAnnualBlock .annualGrid {
     border-collapse: separate;
     border-spacing: 5px;
@@ -2571,5 +2572,82 @@ details[open] > summary .moreHint::after {
       inset 0 0 0 2px #6a3848,
       inset 0 0 0 3px rgba(232, 186, 198, 0.7),
       inset 0 -8px 12px rgba(72, 36, 28, 0.28) !important;
+  }
+}
+
+/* 2026-12-28：手機窄屏（含 390×844）沿用同一套列標籤與三色隔框，只收內距、字級、標籤欄寬與格距。
+   五個年份欄加右側標籤須完整落在螢幕內，不折行、不裁切、不水平溢出。列印預覽不套用。 */
+@media screen and (max-width: 640px) {
+  .page:not(.printPreview) .baziAnnualBlock {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    border-spacing: 3px;
+    margin-top: 6px;
+    padding: 4px 3px 5px;
+    border-width: 2px;
+    box-shadow:
+      0 8px 18px rgba(8, 3, 4, 0.46),
+      0 0 0 1px #2a1b10,
+      0 0 0 3px #b8924a,
+      0 0 0 4px #3a2612,
+      inset 0 1px 0 rgba(246, 227, 184, 0.5),
+      inset 1px 0 0 rgba(216, 188, 120, 0.28),
+      inset 0 -2px 0 rgba(18, 10, 6, 0.92),
+      inset -2px 0 0 rgba(18, 10, 6, 0.7),
+      inset 0 0 12px rgba(0, 0, 0, 0.5);
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid + .annualGrid {
+    margin-top: 8px;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid th:not(.annualRowLabel):not(.annualRange),
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid td {
+    padding: 5px 1px;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    line-height: 1.25;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid th:not(.annualRowLabel):not(.annualRange) {
+    font-size: calc(13px * var(--ts, 1));
+    letter-spacing: 0;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid th small {
+    white-space: nowrap;
+    font-size: calc(13px * var(--ts, 1)) !important;
+    letter-spacing: 0;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid td b {
+    font-size: calc(15px * var(--ts, 1));
+    letter-spacing: 0.04em;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid td span {
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid td.annualShensha {
+    font-size: calc(13px * var(--ts, 1));
+    padding: 6px 1px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualRowLabel {
+    width: 2.55em;
+    min-width: 2.55em;
+    max-width: 2.7em;
+    padding: 6px 2px;
+    font-size: calc(13px * var(--ts, 1));
+    letter-spacing: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: visible;
+    overflow-wrap: normal;
+    word-break: keep-all;
   }
 }
