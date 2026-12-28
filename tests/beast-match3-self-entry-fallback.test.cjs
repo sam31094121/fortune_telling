@@ -26,7 +26,8 @@ const client = require('../lib/beast-cultivation-client.ts');
 assert.equal(client.isSharedLibraryUnavailable('共同卡庫尚未保存，請保留原存檔。'), true);
 assert.equal(client.isSharedLibraryUnavailable('共同卡庫暫時無法讀取，未扣材料。'), true);
 assert.equal(client.isSharedLibraryUnavailable('共同卡庫服務尚未就緒，未扣材料。'), true);
-assert.equal(client.isSharedLibraryUnavailable('找不到這支手機的卡庫識別碼（可能被清除了）。請到「存檔備份」輸入識別碼還原；沒有識別碼才選「改用全新卡庫」。'), false);
+assert.equal(client.isSharedLibraryUnavailable('找不到這支手機的卡庫識別碼（可能被清除了）。請到「存檔備份」輸入識別碼還原；沒有識別碼才選「改用全新卡庫」。'), true);
+assert.equal(client.isSharedLibraryUnavailable('共同卡庫識別無效，請保留原存檔。'), true);
 assert.equal(client.isSharedLibraryUnavailable('神獸卡片戰鬥還有一場沒結算，卡片暫時保留在那一場。請先按下方按鈕回去完成結算，再回來寶珠戰。'), false);
 
 const values = new Map();

@@ -21,7 +21,7 @@ export function selfSharedLibraryReady():boolean {
 }
 /** 共同卡庫暫時讀寫失敗：不可清掉或覆蓋原存檔，寶珠戰「我自己」改走本機進度。 */
 export function isSharedLibraryUnavailable(message:string):boolean {
-  return /共同卡庫尚未保存|共同卡庫暫時無法讀取|共同卡庫服務尚未就緒|共同卡庫暫時無法取得|連線或保存尚未確認|卡庫保存尚未完成|暫時無法讀取共同卡庫/.test(message);
+  return /共同卡庫尚未保存|共同卡庫暫時無法讀取|共同卡庫服務尚未就緒|共同卡庫暫時無法取得|共同卡庫識別無效|共同卡庫回應不完整|找不到這支手機的卡庫識別碼|連線或保存尚未確認|卡庫保存尚未完成|暫時無法讀取共同卡庫|卡庫識別尚未保存/.test(message);
 }
 /** 先從 localStorage、cookie、IndexedDB 找回識別碼；三處都沒有、而且這個瀏覽器本來就接過共同卡庫，就停下來請客戶還原，不偷偷建一個空卡庫。 */
 async function capability() {

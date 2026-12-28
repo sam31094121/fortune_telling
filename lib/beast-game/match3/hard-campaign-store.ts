@@ -1,5 +1,5 @@
 import { emptyTreasureBook, validateTreasureBook, type TreasureBook } from './treasures';
-import { sharedRequest, refreshSharedCultivation, selfSharedLibraryReady } from '../../beast-cultivation-client';
+import { sharedRequest, refreshSharedCultivation, selfSharedLibraryReady, isSharedLibraryUnavailable } from '../../beast-cultivation-client';
 import { campaignWin, chooseCampaignHero, enhanceCampaignProfile, newCampaign, parseCampaign, validateCampaignTeam, type HardCampaign, type CampaignReward, type EnhancementReceipt } from './hard-campaign';
 import { readMatch3Progress } from './progress-store';
 import { decodeCampaignBackup, encodeCampaignBackup } from './campaign-backup';
@@ -45,6 +45,14 @@ function writeFromServer(owner: CampaignOwner, p: HardCampaign): CampaignResult 
   catch (e) { return failed(e); }
   return write(owner, p);
 }
+/** 雲端失敗改寫本機前先備份原檔；備份失敗就不覆蓋。 */
+function backupSelfBeforeLocalWrite(): void {
+  const old = storage('self').getItem(keys.self);
+  if (old !== null) backupLocal('orb-campaign-self', old);
+}
+function selfCloudFailed(error: unknown): boolean {
+  return isSharedLibraryUnavailable(error instanceof Error ? error.message : '');
+}
 function selectCampaignHeroUnlocked(owner: CampaignOwner, heroId: string): CampaignResult {
   const result = readCampaign(owner); if (!result.ok || !result.profile) return result;
   try { return write(owner, chooseCampaignHero(result.profile, heroId)); } catch (e) { return failed(e); }
@@ -77,12 +85,28 @@ async function transaction<T extends CampaignResult>(owner: CampaignOwner, actio
 }
 export const selectCampaignHero = (owner: CampaignOwner, heroId: string): Promise<CampaignResult> => transaction(owner, () => selectCampaignHeroUnlocked(owner, heroId), failed);
 export const saveCampaignTeam = (owner: CampaignOwner, ids: readonly string[],ownedEntries?:Record<string,string>): Promise<CampaignResult> => transaction(owner, async () => {
-  if(owner==='self'&&selfSharedLibraryReady()){const current=readCampaign(owner);if(!current.profile)return current;const reply=await sharedRequest({type:'ORB_PROFILE',profile:{...current.profile,teamIds:[...ids],ownedEntries:ownedEntries??current.profile.ownedEntries??{}}});if(!validateCampaignTeam(reply.profile,ids))throw new Error('請親選主角，可另選最多四位可出戰夥伴。');return writeFromServer(owner,reply.profile);}
+  if(owner==='self'&&selfSharedLibraryReady()){
+    try {
+      const current=readCampaign(owner);if(!current.profile)return current;const reply=await sharedRequest({type:'ORB_PROFILE',profile:{...current.profile,teamIds:[...ids],ownedEntries:ownedEntries??current.profile.ownedEntries??{}}});if(!validateCampaignTeam(reply.profile,ids))throw new Error('請親選主角，可另選最多四位可出戰夥伴。');return writeFromServer(owner,reply.profile);
+    } catch (error) {
+      if (!selfCloudFailed(error)) throw error;
+      backupSelfBeforeLocalWrite();
+      return saveCampaignTeamUnlocked(owner, ids);
+    }
+  }
   return saveCampaignTeamUnlocked(owner,ids);
 }, failed);
 export const resetGuestCampaign = (): Promise<CampaignResult> => transaction('guest', resetGuestCampaignUnlocked, failed);
 export const settleWin = (owner: CampaignOwner, matchId: string, winsAtStart: number): Promise<CampaignSettlement> => transaction(owner, async () => {
-  if(owner==='self'&&selfSharedLibraryReady()){const current=readCampaign(owner);if(!current.profile)return {...current,saved:false};const reply=await sharedRequest({type:'ORB_PROFILE',profile:current.profile});const reward=reply.profile.receipts.find((r:CampaignReward)=>r.matchId===matchId);if(!reward)throw new Error('本場勝利尚未確認入庫，請重試。');const saved=writeFromServer(owner,reply.profile);if(!saved.ok)return {...saved,saved:false};await refreshSharedCultivation();return {...saved,saved:true,reward,nextWins:reply.profile.wins,duplicate:current.profile.receipts.some(r=>r.matchId===matchId)};}
+  if(owner==='self'&&selfSharedLibraryReady()){
+    try {
+      const current=readCampaign(owner);if(!current.profile)return {...current,saved:false};const reply=await sharedRequest({type:'ORB_PROFILE',profile:current.profile});const reward=reply.profile.receipts.find((r:CampaignReward)=>r.matchId===matchId);if(!reward)throw new Error('本場勝利尚未確認入庫，請重試。');const saved=writeFromServer(owner,reply.profile);if(!saved.ok)return {...saved,saved:false};await refreshSharedCultivation();return {...saved,saved:true,reward,nextWins:reply.profile.wins,duplicate:current.profile.receipts.some(r=>r.matchId===matchId)};
+    } catch (error) {
+      if (!selfCloudFailed(error)) throw error;
+      backupSelfBeforeLocalWrite();
+      return settleWinUnlocked(owner, matchId, winsAtStart);
+    }
+  }
   return settleWinUnlocked(owner,matchId,winsAtStart);
 }, e => ({ ...failed(e), saved: false }));
 
