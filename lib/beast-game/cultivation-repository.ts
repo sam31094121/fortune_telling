@@ -9,7 +9,10 @@ export class SupabaseCultivationRepository implements CultivationRepository {
 
   async read(owner: string): Promise<CultivationSnapshot> {
     const { data, error } = await this.client.from('beast_cultivation_accounts').select('revision,snapshot').eq('owner_hash', owner).single();
-    if (error || !data || data.revision !== data.snapshot?.revision) throw new Error('共同卡庫暫時無法讀取，未扣材料。');
+    if (error || !data || data.revision !== data.snapshot?.revision) {
+      console.error('[beast-cultivation] read failed', { code: error?.code ?? null, message: error?.message ?? null, hint: error?.hint ?? null });
+      throw new Error('共同卡庫暫時無法讀取，未扣材料。');
+    }
     validateCultivationState(data.snapshot.state);
     return data.snapshot as CultivationSnapshot;
   }
@@ -19,7 +22,10 @@ export class SupabaseCultivationRepository implements CultivationRepository {
     if (initial.revision !== '0' || initial.receipts.length || initial.pendingBattle !== null) throw new Error('共同卡庫初始化資料無效。');
     const { error } = await this.client.from('beast_cultivation_accounts').insert({ owner_hash: owner, revision: '0', snapshot: initial });
     // A concurrent bootstrap must read the winner, never overwrite its account.
-    if (error && error.code !== '23505') throw new Error('共同卡庫尚未保存，請保留原存檔。');
+    if (error && error.code !== '23505') {
+      console.error('[beast-cultivation] create failed', { code: error.code ?? null, message: error.message ?? null, hint: error.hint ?? null, details: error.details ?? null });
+      throw new Error('共同卡庫尚未保存，請保留原存檔。');
+    }
     return this.read(owner);
   }
 
