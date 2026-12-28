@@ -2923,3 +2923,303 @@ details[open] > summary .moreHint::after {
     border: 4px double #000 !important;
   }
 }
+
+/* 2026-12-28：影印／列印版八字命格摘要改為手機已定案的 4+4+4+2，
+   每格獨立淺底雙線隔框、3px 格距，並依喜忌格局／命身胎息／空亡天運三組分色。
+   只套 .printPreview 與 @media print；不改畫面版電腦／手機十四格，不改流年表、資料、運算與頁尾電話。 */
+.printPreview .summaryGrid.elementReading,
+.printPreview .baziSidebar .summaryGrid.elementReading,
+.printPreview .fusedChart .baziSidebar .summaryGrid.elementReading {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  margin: 4px 0 0;
+  padding: 3px;
+  border: 1.5px solid #a98836;
+  border-radius: 0;
+  overflow: visible;
+  background: #faf6ec !important;
+  box-shadow: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview .summaryGrid.elementReading > div,
+.printPreview .baziSidebar .summaryGrid.elementReading > div,
+.printPreview .elementReading > div,
+.printPreview .baziSidebar .elementReading > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 2px 2px 3px;
+  text-align: center;
+  line-height: 1.2;
+  border-right: 0;
+  border-bottom: 0;
+  background-clip: padding-box;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview .summaryGrid.elementReading > div:nth-child(3n),
+.printPreview .baziSidebar .elementReading > div:nth-child(3n),
+.printPreview .elementReading > div:nth-child(3n) {
+  border-right: 0;
+}
+.printPreview .summaryGrid.elementReading > div:last-child:nth-child(3n+1),
+.printPreview .summaryGrid.elementReading > div:last-child:nth-child(3n+2),
+.printPreview .baziSidebar .elementReading > div:last-child:nth-child(3n+1),
+.printPreview .baziSidebar .elementReading > div:last-child:nth-child(3n+2),
+.printPreview .elementReading > div:last-child:nth-child(odd) {
+  grid-column: auto;
+  border-right: 0;
+}
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='0'] { order: 0; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='1'] { order: 1; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='2'] { order: 2; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='3'] { order: 3; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='4'] { order: 4; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='5'] { order: 5; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='6'] { order: 6; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='7'] { order: 7; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='8'] { order: 8; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='9'] { order: 9; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='10'] { order: 10; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='11'] { order: 11; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='12'] { order: 12; }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='13'] { order: 13; }
+.printPreview .summaryGrid.elementReading > div[data-wide-summary='true'] {
+  grid-column: span 2;
+}
+.printPreview .summaryGrid.elementReading dt,
+.printPreview .baziSidebar .summaryGrid.elementReading dt,
+.printPreview .elementReading dt,
+.printPreview .baziSidebar .elementReading dt {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 1px 1px 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: 8.5pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview .summaryGrid.elementReading dd,
+.printPreview .baziSidebar .summaryGrid.elementReading dd,
+.printPreview .elementReading dd,
+.printPreview .baziSidebar .elementReading dd,
+.printPreview .elementReading > div[data-reading] dd,
+.printPreview .summaryGrid.elementReading > div[data-reading] dd {
+  margin: 0;
+  padding-top: 1px;
+  font-size: 11pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='core'],
+.printPreview:not(.monochrome) .baziSidebar .summaryGrid.elementReading > div[data-summary-group='core'] {
+  color: #2c1d0a !important;
+  -webkit-text-fill-color: #2c1d0a;
+  background: #f7efd8 !important;
+  background-color: #f7efd8 !important;
+  background-image: none !important;
+  border: 3px double #6b4e22 !important;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='palace'],
+.printPreview:not(.monochrome) .baziSidebar .summaryGrid.elementReading > div[data-summary-group='palace'] {
+  color: #112833 !important;
+  -webkit-text-fill-color: #112833;
+  background: #e8f2f5 !important;
+  background-color: #e8f2f5 !important;
+  background-image: none !important;
+  border: 3px double #1e3f48 !important;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='sky'],
+.printPreview:not(.monochrome) .baziSidebar .summaryGrid.elementReading > div[data-summary-group='sky'] {
+  color: #3b162d !important;
+  -webkit-text-fill-color: #3b162d;
+  background: #f4e8f0 !important;
+  background-color: #f4e8f0 !important;
+  background-image: none !important;
+  border: 3px double #6a2f48 !important;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='core'] dt {
+  color: #2c1d0a !important;
+  -webkit-text-fill-color: #2c1d0a;
+  border-bottom-color: #8a6a32;
+  background: #f3e6c4;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='palace'] dt {
+  color: #112833 !important;
+  -webkit-text-fill-color: #112833;
+  border-bottom-color: #3d6670;
+  background: #dcebef;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='sky'] dt {
+  color: #3b162d !important;
+  -webkit-text-fill-color: #3b162d;
+  border-bottom-color: #8a4a68;
+  background: #eddce7;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='core'] dd {
+  color: #2a2114 !important;
+  -webkit-text-fill-color: #2a2114;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='palace'] dd {
+  color: #1a2c30 !important;
+  -webkit-text-fill-color: #1a2c30;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='sky'] dd {
+  color: #2a1c24 !important;
+  -webkit-text-fill-color: #2a1c24;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='喜用神'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='忌神'] {
+  border: 4px double #8a3a12 !important;
+  box-shadow: inset 0 3px 0 #c9a227;
+  background: #f8f1dc !important;
+  background-color: #f8f1dc !important;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='喜用神'] dt,
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='忌神'] dt {
+  background: #f0e0b0;
+  color: #3a2208 !important;
+  -webkit-text-fill-color: #3a2208;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='金'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='金'] {
+  color: #6a4a08 !important;
+  -webkit-text-fill-color: #6a4a08;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='木'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='木'] {
+  color: #145c32 !important;
+  -webkit-text-fill-color: #145c32;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='水'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='水'] {
+  color: #0f4a96 !important;
+  -webkit-text-fill-color: #0f4a96;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='火'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='火'] {
+  color: #a31818 !important;
+  -webkit-text-fill-color: #a31818;
+}
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='土'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='土'] {
+  color: #8d4a10 !important;
+  -webkit-text-fill-color: #8d4a10;
+}
+.printPreview.monochrome .summaryGrid.elementReading,
+.printPreview.monochrome .baziSidebar .summaryGrid.elementReading {
+  background: #fff !important;
+  border-color: #222;
+  box-shadow: none;
+}
+.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='core'] {
+  background: #f4f1ea !important;
+  background-color: #f4f1ea !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  border: 3px double #333 !important;
+}
+.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='palace'] {
+  background: #ececec !important;
+  background-color: #ececec !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  border: 3px double #222 !important;
+}
+.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='sky'] {
+  background: #f7f7f7 !important;
+  background-color: #f7f7f7 !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  border: 3px double #111 !important;
+}
+.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-label='喜用神'],
+.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-label='忌神'] {
+  background: #fff !important;
+  border: 4px double #000 !important;
+  box-shadow: none;
+}
+.printPreview.monochrome .summaryGrid.elementReading dt,
+.printPreview.monochrome .summaryGrid.elementReading dd,
+.printPreview.monochrome .summaryGrid.elementReading > div[data-reading] dd,
+.printPreview.monochrome .summaryGrid.elementReading [data-element-label] {
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+}
+.printPreview.monochrome .summaryGrid.elementReading dt {
+  background: transparent;
+  border-bottom-color: #333;
+}
+@media print {
+  .printPreview .summaryGrid.elementReading,
+  .printPreview .summaryGrid.elementReading > div,
+  .printPreview .summaryGrid.elementReading dt,
+  .printPreview .summaryGrid.elementReading dd {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .summaryGrid.elementReading {
+    background: #faf6ec !important;
+    border-color: #a98836 !important;
+    box-shadow: none !important;
+  }
+  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='core'] {
+    color: #2c1d0a !important;
+    background: #f7efd8 !important;
+    background-color: #f7efd8 !important;
+    background-image: none !important;
+    border: 3px double #6b4e22 !important;
+  }
+  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='palace'] {
+    color: #112833 !important;
+    background: #e8f2f5 !important;
+    background-color: #e8f2f5 !important;
+    background-image: none !important;
+    border: 3px double #1e3f48 !important;
+  }
+  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='sky'] {
+    color: #3b162d !important;
+    background: #f4e8f0 !important;
+    background-color: #f4e8f0 !important;
+    background-image: none !important;
+    border: 3px double #6a2f48 !important;
+  }
+  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='喜用神'],
+  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='忌神'] {
+    border: 4px double #8a3a12 !important;
+    background: #f8f1dc !important;
+    background-color: #f8f1dc !important;
+  }
+  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] {
+    background-image: none !important;
+  }
+  .printPreview.monochrome .summaryGrid.elementReading {
+    background: #fff !important;
+  }
+  .printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='core'] {
+    background: #f4f1ea !important;
+    border: 3px double #333 !important;
+  }
+  .printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='palace'] {
+    background: #ececec !important;
+    border: 3px double #222 !important;
+  }
+  .printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='sky'] {
+    background: #f7f7f7 !important;
+    border: 3px double #111 !important;
+  }
+}
