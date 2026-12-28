@@ -158,6 +158,84 @@ const ORB_CLASS: Record<BeastElement, string> = { AIR: styles.air, SPACE: styles
 const k = (r: number, c: number) => r * 1000 + c;
 /** 可斜連模式（config diagonal:true）的提示字。 */
 const DIAG_TIP = '相鄰同色珠三顆起可消除（可斜連）；攻擊須達本關門檻';
+/** 盤面拖曳教學：新手一眼就能看到，不必先點說明鈕。 */
+const DRAG_COACH_GUIDE = '按住拖過 3 顆以上相鄰同色珠（可斜連）';
+const DRAG_COACH_NUDGE = '請按住手指拖曳相鄰 3 顆同色珠，不是單點喔！';
+const DRAG_COACH_SETTLED = '按住拖曳相鄰同色珠';
+const DRAG_COACH_NUDGE_MS = 2800;
+
+type CoachBox = { top: number; left: number; width: number; height: number };
+function coachOverlap(a: CoachBox, b: DOMRectReadOnly, pad = 1) {
+  const x = Math.max(0, Math.min(a.left + a.width, b.right) - Math.max(a.left, b.left));
+  const y = Math.max(0, Math.min(a.top + a.height, b.bottom) - Math.max(a.top, b.top));
+  return x > pad && y > pad;
+}
+function coachHitsForbidden(box: CoachBox, nodes: Iterable<Element>) {
+  for (const node of nodes) {
+    const r = (node as HTMLElement).getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    if (coachOverlap(box, r)) return true;
+  }
+  return false;
+}
+/** 把提示放進寶珠、按鈕、頂列以外的空帶；找不到就不硬塞。 */
+function placeDragCoach(wrap: HTMLElement): CoachBox | null {
+  const wrapBox = wrap.getBoundingClientRect();
+  const board = wrap.querySelector<HTMLElement>('[data-testid="match3-board"]');
+  const header = wrap.querySelector<HTMLElement>('header');
+  const help = wrap.querySelector<HTMLElement>('[data-testid="match3-help"]');
+  const round = wrap.querySelector<HTMLElement>('[data-testid="match3-attack-threshold"]');
+  if (!board || !header) return null;
+  const forbidden = wrap.querySelectorAll('[data-testid="match3-board"] [data-r], button, a, [data-testid="match3-help"], [data-testid="match3-home"], [data-testid="match3-attack-threshold"], [data-testid="match3-ally"], [data-testid="match3-enemy"], [data-testid="orb-treasures"] button, [data-testid="match3-ready-energy-orb"], [data-testid="match3-forfeit"], [data-testid="open-picker"]');
+  const boardBox = board.getBoundingClientRect();
+  const headerBox = header.getBoundingClientRect();
+  const allyTop = Math.min(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]')).map(el => el.getBoundingClientRect().top), Number.POSITIVE_INFINITY);
+  const energyTop = Math.min(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-ready-energy-orb"]')).map(el => el.getBoundingClientRect().top), Number.POSITIVE_INFINITY);
+  const belowBoardLimit = Math.min(allyTop, energyTop);
+  const inset = 8;
+  const candidates: CoachBox[] = [];
+  const portraitSlotH = Math.min(26, Math.max(0, belowBoardLimit - boardBox.bottom - 8));
+  if (portraitSlotH >= 16) {
+    candidates.push({
+      top: boardBox.bottom + 3,
+      left: wrapBox.left + inset,
+      width: wrapBox.width - inset * 2,
+      height: portraitSlotH,
+    });
+  }
+  if (round && help) {
+    const roundBox = round.getBoundingClientRect();
+    const helpBox = help.getBoundingClientRect();
+    const left = roundBox.right + 4;
+    const width = helpBox.left - 4 - left;
+    if (width >= 96) {
+      candidates.push({ top: headerBox.top, left, width, height: Math.min(44, headerBox.height) });
+    }
+  }
+  const foeBottom = Math.max(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]')).map(el => el.getBoundingClientRect().bottom), headerBox.bottom);
+  const aboveBoard = boardBox.top - foeBottom;
+  if (aboveBoard >= 18) {
+    candidates.push({
+      top: foeBottom + 1,
+      left: wrapBox.left + inset,
+      width: wrapBox.width - inset * 2,
+      height: Math.min(24, aboveBoard - 2),
+    });
+  }
+  candidates.push({
+    top: headerBox.bottom + 2,
+    left: wrapBox.left + inset,
+    width: wrapBox.width - inset * 2,
+    height: 24,
+  });
+  const toWrap = (box: CoachBox): CoachBox => ({ top: box.top - wrapBox.top, left: box.left - wrapBox.left, width: box.width, height: box.height });
+  for (const box of candidates) {
+    if (box.width < 80 || box.height < 16) continue;
+    if (box.left < 0 || box.left + box.width > window.innerWidth + 1) continue;
+    if (!coachHitsForbidden(box, forbidden)) return toWrap(box);
+  }
+  return null;
+}
 /** 所有寬度都不掛載底部「連線模式／清除連線／發動連線攻擊」列；改自動連線、點滿能量卡發能量技、點空白或再點已選卡清除。 */
 
 const OrbCell = memo(function OrbCell({ r, c, e, mp, store, submitted, flash, shake, drop, shield, fall, empty, reward }: { r: number; c: number; e: BeastElement; mp: number; shield: boolean; store: DragStore; submitted?: boolean; flash: boolean; shake: boolean; drop: boolean; fall?: RefillMotion; empty?: boolean; reward?: boolean }) {
@@ -563,6 +641,18 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   }, [rigEnabled]);
   useEffect(() => { audio.current?.setMuted(muted); }, [muted]);
   const [help, setHelp] = useState(false);
+  const [coachSettled, setCoachSettled] = useState(false);
+  const [coachNudge, setCoachNudge] = useState(false);
+  const coachNudgeTimer = useRef<number | null>(null);
+  const coachRef = useRef<HTMLDivElement | null>(null);
+  const [coachBox, setCoachBox] = useState<CoachBox | null>(null);
+  const showCoachNudge = () => {
+    if (!rigEnabled) return;
+    setCoachNudge(true);
+    if (coachNudgeTimer.current) window.clearTimeout(coachNudgeTimer.current);
+    coachNudgeTimer.current = window.setTimeout(() => { setCoachNudge(false); coachNudgeTimer.current = null; }, DRAG_COACH_NUDGE_MS);
+  };
+  useEffect(() => () => { if (coachNudgeTimer.current) window.clearTimeout(coachNudgeTimer.current); }, []);
   const [shieldBurst, setShieldBurst] = useState<BeastElement | null>(null);
   const [fusionBurst, setFusionBurst] = useState<BeastElement[] | null>(null);
   const [orbDrops, setOrbDrops] = useState<ReturnType<typeof resolveOrbTurn>['treasure'] | null>(null);
@@ -1289,7 +1379,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     const rng = rngRef.current; const nextWins = rigEnabled ? nextProgressionWins(wins, over === 'win') : 0; setWins(nextWins); const n = pickLineup(rng, teamIds, cfg, nextWins); const b = generateDragBoard(rng, cfg.rows, cfg.cols, cfg.diagonal, rigEnabled ? progressionStage(nextWins).minChain : 3);
     showSkillEvents(n.playerSkillEvents ?? []);
     setTeam(n.team); setFoes(n.enemies); setTarget(0); setBoard(b); setMagic(emptyMagic(b)); setMoves(0); setTotalDmg(0); setLastDmg(0); setBanner(null);
-    setTreasureGuard(1); battleId.current = ''; setAttackBoost(1); setSupportText(''); setShieldGoals([]); setLink([]); setLinkMode(false); setLog('新的一局。' + (cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊'));
+    setTreasureGuard(1); battleId.current = ''; setAttackBoost(1); setSupportText(''); setShieldGoals([]); setLink([]); setLinkMode(false); setCoachSettled(false); setCoachNudge(false); setLog('新的一局。' + (cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊'));
   }, [teamIds, cfg, wins, over, rigEnabled, campaignEnabled, campaignAwaiting, onCampaignContinue]);
 
   /** 困難版先完成我方攻擊，再由一張存活敵卡輪替反擊。 */
@@ -1513,8 +1603,10 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   };
 
   const release = async (path: Cell[]) => {
-    // 業主 2026-11-30 18:13：單指輕點一顆珠（路徑只有 1 顆）不是連線，靜默忽略：不送回合、不換敵方反擊、不跳任何提示或結果訊息。
-    if (busy || turnRequest.current || over || ti < 0 || path.length < 2) return;
+    // 單指輕點一顆珠不是連線：不送回合、不換敵方反擊；改跳出拖曳說明，避免新手以為盤面不能玩。
+    if (busy || turnRequest.current || over || ti < 0) return;
+    if (path.length < 2) { if (rigEnabled && path.length === 1) showCoachNudge(); return; }
+    if (rigEnabled && path.length >= 3) setCoachSettled(true);
     const controller = new AbortController(); turnRequest.current = controller; boardTurn.current = true; setBusy(true); setLastHealing([]); earlyStrikeAt.current = 0; counterPreviewAt.current = 0;
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     setSubmittedPath(path); setAwaitingTurn(true);
@@ -1964,6 +2056,28 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const pct = (a: number, b: number) => `${Math.max(0, Math.min(100, Math.round((a / b) * 100)))}%`;
 
   useOrbDiagnostics(over ? 'ended' : falling.size ? 'fall' : flash.size ? 'clear' : matchFrame ? 'match' : awaitingTurn ? 'request' : busy ? 'battle' : 'idle', busy);
+  useLayoutEffect(() => {
+    if (!rigEnabled || help || over) { setCoachBox(null); return; }
+    const wrap = root.current; const coach = coachRef.current;
+    if (!wrap || !coach) return;
+    const place = () => {
+      const next = placeDragCoach(wrap);
+      setCoachBox(prev => {
+        if (!next && !prev) return prev;
+        if (next && prev && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height) return prev;
+        return next;
+      });
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(wrap);
+    const boardEl = wrap.querySelector('[data-testid="match3-board"]');
+    if (boardEl) observer.observe(boardEl);
+    const teamEl = wrap.querySelector('[data-testid="match3-ally"]')?.parentElement;
+    if (teamEl) observer.observe(teamEl);
+    window.addEventListener('resize', place);
+    return () => { observer.disconnect(); window.removeEventListener('resize', place); };
+  }, [rigEnabled, help, over, coachSettled, coachNudge, board, team, foes]);
   const actions = (
 <div className={styles.actionBar} role="toolbar" aria-label="連線攻擊" data-testid="match3-actionbar">
         <button type="button" className={`${linkMode ? styles.on : ''} ${pulse ? styles.pulse : ''}`} data-testid="match3-link-mode" aria-pressed={linkMode} aria-label={linkMode ? '連線模式：開' : '連線模式'} onClick={() => { setLinkMode(!linkMode); if (linkMode) setLink([]); }}><BattleHudIcon name="cards" /><span className={styles.srOnly}>{linkMode ? '連線模式：開' : '連線模式'}</span>{rigEnabled && <small className={styles.srOnly} data-testid="match3-link-mode-hint">{linkMode ? '點卡＝加入連線' : '點滿能量卡＝能量技'}</small>}</button>
@@ -2047,6 +2161,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         ))}
       </div>
       <DragHintLine store={drag.store} board={board} magic={magic} rigEnabled={rigEnabled} minChain={rigEnabled ? stage.minChain : 3} fallback={shortMsg || (cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊')} />
+      {rigEnabled && !help && !over && <div ref={coachRef} className={`${styles.dragCoach} ${coachNudge ? styles.dragCoachNudge : ''} ${coachSettled && !coachNudge ? styles.dragCoachSettled : ''} ${coachBox && coachBox.width < 230 ? styles.dragCoachWrap : ''}`} data-testid="match3-drag-coach" data-coach-state={coachNudge ? 'nudge' : coachSettled ? 'settled' : 'guide'} role="status" aria-live="polite" style={coachBox ? { top: coachBox.top, left: coachBox.left, width: coachBox.width, height: coachBox.height } : { visibility: 'hidden' }}>{coachNudge ? DRAG_COACH_NUDGE : coachSettled ? DRAG_COACH_SETTLED : DRAG_COACH_GUIDE}</div>}
       {!rigEnabled && <button type="button" className={styles.helpBtn} aria-expanded={help} aria-label="玩法說明" onClick={() => setHelp(!help)}><BattleHudIcon name="help" /></button>}
       {help && (rigEnabled ? <div className={styles.help}>
         <p>拖過相鄰同色珠，至少3格；本關合計 {stage.minChain} 顆可攻擊。可斜連，不可跳格或重疊。</p>
