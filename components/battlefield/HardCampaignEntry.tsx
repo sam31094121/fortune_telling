@@ -17,7 +17,7 @@ import CampaignEnhancement from './CampaignEnhancement';
 import FourBeastsEntryCard from '@/components/beast-enhance/FourBeastsEntryCard';
 import CardStarBar, { type CardStarInfo } from './CardStarBar';
 import { feedTargetCardId } from '@/lib/beast-food-chain-client';
-import { syncSharedCultivation, sharedRequest, startFreshWallet, WALLET_LOST_MESSAGE } from '@/lib/beast-cultivation-client';
+import { syncSharedCultivation, sharedRequest, startFreshWallet, WALLET_LOST_MESSAGE, isSharedLibraryUnavailable } from '@/lib/beast-cultivation-client';
 import { refreshSharedCampaign, inspectCampaignSave, repairUnreadableCampaign, UNREADABLE_BACKUP_SUFFIX, adoptServerCampaign, rawCampaignSave, type CampaignMismatch } from '@/lib/beast-game/match3/hard-campaign-store';
 import OwnedCopyPicker from './OwnedCopyPicker';
 import styles from './Match3Board.module.css';
@@ -129,12 +129,20 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
     let result:Awaited<ReturnType<typeof refreshSharedCampaign>>;
     try {
       if(who==='self'){
-        const shared=await syncSharedCultivation();
-        if(shared.pendingBattle){
-          if(shared.pendingBattle.startsWith('orb:'))resumeId=shared.pendingBattle;
-          else {setPreviousOrb(null);setCardPending(true);throw new Error('神獸卡片戰鬥還有一場沒結算，卡片暫時保留在那一場。請先按下方按鈕回去完成結算，再回來寶珠戰。');}
+        try {
+          const shared=await syncSharedCultivation();
+          if(shared.pendingBattle){
+            if(shared.pendingBattle.startsWith('orb:'))resumeId=shared.pendingBattle;
+            else {setPreviousOrb(null);setCardPending(true);throw new Error('神獸卡片戰鬥還有一場沒結算，卡片暫時保留在那一場。請先按下方按鈕回去完成結算，再回來寶珠戰。');}
+          }
+          result=await refreshSharedCampaign();
+        } catch (syncError) {
+          const syncMessage=syncError instanceof Error?syncError.message:'暫時無法讀取共同卡庫。';
+          // 共同卡庫暫時寫不進去時，保留本機原存檔並讓「我自己」繼續選角，不覆寫、不清空。
+          if(!isSharedLibraryUnavailable(syncMessage))throw syncError;
+          result=readCampaign('self');
+          if(result.ok&&result.profile)result={...result,notice:syncMessage};
         }
-        result=await refreshSharedCampaign();
       }else result=reset?await resetGuestCampaign():readCampaign(who);
     }catch(e){
       const message=e instanceof Error?e.message:'暫時無法讀取共同卡庫。';

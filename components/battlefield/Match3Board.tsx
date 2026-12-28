@@ -80,10 +80,10 @@ function duelArtVars(name: string): Record<string, string> {
 }
 
 import { readMatch3Progress, saveMatch3Progress, type Match3ProgressOwner } from '@/lib/beast-game/match3/progress-store';
-import { readCampaign, settleWin, transactTreasures, saveGuestOrbProfile, type CampaignSettlement } from '@/lib/beast-game/match3/hard-campaign-store';
+import { readCampaign, settleWin, transactTreasures, saveGuestOrbProfile, saveSelfLocalOrbProfile, type CampaignSettlement } from '@/lib/beast-game/match3/hard-campaign-store';
 import { postOrbTurn, orbTurnNeedsResync } from '@/lib/beast-game/match3/orb-request';
 import { useOrbDiagnostics } from './useOrbDiagnostics';
-import { sharedRequest, sharedWalletHeaders } from '@/lib/beast-cultivation-client';
+import { sharedRequest, sharedWalletHeaders, selfSharedLibraryReady } from '@/lib/beast-cultivation-client';
 import { validateCampaignTeam, campaignAttack, campaignCardAttack, type HardCampaign } from '@/lib/beast-game/match3/hard-campaign';
 import EnhanceAura, { type EnhanceInfo } from './EnhanceAura';
 import { createMatch3Sound, type Match3SoundCue } from './match3Sound';
@@ -258,7 +258,8 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
       if (campaignEnabled && (!campaign?.ok || !campaign.profile)) { showError(campaign?.error ?? '請先選擇主角及夥伴'); return; }
       if (!resumeId.current && campaign?.profile && !validateCampaignTeam(campaign.profile, teamIds ?? [])) { showError('請先選擇主角，可另選最多四張已解鎖夥伴'); return; }
       let shared: {guestBattleToken?:string;guestBattleId?:string;guestVersion?:number;token?:string;battleId?:string;version?:number;outcome?:OrbOutcome;totalDamage?:number;lastDamage?:number;initial?:import('@/lib/beast-game/match3/resolve-turn').TurnInput} = {};
-      if(owner==='self' && campaign?.profile){
+      const selfShared = owner === 'self' && selfSharedLibraryReady();
+      if(owner==='self' && selfShared && campaign?.profile){
         sharedStart.current??=crypto.randomUUID();
         const requestKey = [key,cfg.id,recovery,resumeId.current ?? sharedStart.current].join(':');
         const openShared = async () => {
@@ -285,7 +286,7 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
         recoveryVersion.current=opened.version;
         if(opened.profile)campaign.profile=opened.profile;shared=opened;
       }
-      if(owner==='guest' && cfg.id==='hard45' && campaign?.profile){
+      if((owner==='guest' || (owner==='self' && !selfShared)) && cfg.id==='hard45' && campaign?.profile){
         // Let an immediately disposed mount cancel before issuing a guest ticket.
         await Promise.resolve();
         if (!active) return;
@@ -293,7 +294,8 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
         const opened=await response.json();
         if(!response.ok)throw new Error(opened.error ?? '暫時無法開戰。');
         if(!active)return;
-        saveGuestOrbProfile(opened.profile);campaign.profile=opened.profile;shared=opened;
+        if(owner==='guest')saveGuestOrbProfile(opened.profile);else saveSelfLocalOrbProfile(opened.profile);
+        campaign.profile=opened.profile;shared=opened;
       }
       if(!active)return;
       if(treasurePractice?.start)shared=treasurePractice.start;
@@ -365,7 +367,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     if(!init.guestBattleToken)return;
     const result=value as {guestBattleToken?:string;guestVersion?:number;guestProfile?:HardCampaign};
     if(!result.guestBattleToken || result.guestVersion!==guestState.current.version+1 || !result.guestProfile)throw new Error('暫時無法確認訪客戰局。');
-    if(!treasurePractice)saveGuestOrbProfile(result.guestProfile);
+    if(!treasurePractice){ if(init.owner==='self')saveSelfLocalOrbProfile(result.guestProfile); else saveGuestOrbProfile(result.guestProfile); }
     guestState.current={token:result.guestBattleToken,version:result.guestVersion};
   };
   const rigEnabled = cfg.id === 'hard45' || cfg.id === 'hard45b';
@@ -579,7 +581,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     if (treasurePractice && practiceBook.current) { const next = await run(practiceBook.current); practiceBook.current = next.book; return next.result; }
     if (!init.owner) throw new Error('尚未選擇玩家');
     if(init.guestBattleToken){
-      const profile=readCampaign('guest').profile;
+      const profile=readCampaign(init.owner==='self'?'self':'guest').profile;
       if(!profile?.treasures)throw new Error('暫時無法取得寶器。');
       return (await run(profile.treasures)).result;
     }
