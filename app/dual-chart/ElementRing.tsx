@@ -76,6 +76,16 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             return <line key={i+'-'+step} x1={x+dx*gap} y1={y+dy*gap} x2={tx-dx*gapEnd} y2={ty-dy*gapEnd}
               stroke={step===1?generateStroke:controlStroke} strokeWidth="1.8" strokeDasharray={step===2?'4 5':undefined} markerEnd={'url(#'+id+'arrow'+(step-1)+')'} />;
           }))}
+          {printMode && elements.flatMap((el, i) => {
+            const shares = seasonal?.elements.find(item => item.element === el)?.tenGodShares ?? [];
+            const [cx, cy] = starPoints[i];
+            return shares.map((god, row) => {
+              const y = 76 + row * 21;
+              const plateH = el === '水' ? 18 : 20.5;
+              const plateY = el === '水' ? y - 15.5 : y - 16;
+              return <rect key={el+'-'+god.name} data-ten-god-plate="" x={cx - 58} y={cy + plateY} width="116" height={plateH} rx="3" fill={labelPaper} />;
+            });
+          })}
           {elements.map((el,i) => {
             const ink = monochrome && el === '金' ? metalInk : (printMode ? (monochrome ? glyphInk : '#201d19') : glyphInk);
             const seasonInk = monochrome && el === '金' ? metalInk : (colorPrint ? glyphInk : monochrome ? '#f4f4f4' : '#fff0c7');
@@ -97,7 +107,6 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             {shares.map((god, row) => {
               const y = (printMode ? 76 : 69) + row * (printMode ? 21 : 20);
               return <g key={god.name}>
-                {printMode && <rect data-ten-god-plate="" x="-58" y={y - 16} width="116" height="20.5" rx="3" fill={labelPaper} />}
                 <text data-ten-god-label="" y={y} fill={labelInk} fontSize={printMode ? 18 : 16}
                   fontFamily={printMode ? 'Ma Shan Zheng, DFKai-SB, BiauKai, Kaiti TC, KaiTi, serif' : undefined}
                   stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name} {god.percentage}%</text>
