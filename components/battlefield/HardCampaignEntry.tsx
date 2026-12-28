@@ -245,7 +245,7 @@ export default function HardCampaignEntry({ seed, mode }: { seed?: number; mode?
     {saving && !error && <TaijiCeremony label="讀取中" testId="campaign-loading" />}
   </section>;
   if (phase === 'battle') return <>
-    <Match3Board key={revision} seed={seed} mode={mode} progressOwner={owner} campaignEnabled teamIds={profile.teamIds} resumeBattleId={resumeBattleId} onCampaignContinue={() => { setResumeNotice(''); void load(owner); }} onRepick={() => { setResumeNotice(''); void load(owner, true); }} />
+    <Match3Board key={revision} seed={seed} mode={mode} progressOwner={owner} campaignEnabled teamIds={profile.teamIds} resumeBattleId={resumeBattleId} onInitError={() => setResumeNotice('')} onCampaignContinue={() => { setResumeNotice(''); void load(owner); }} onRepick={() => { setResumeNotice(''); void load(owner, true); }} />
     {resumeNotice && <p role="status" className={picker.resumeNotice} data-testid="resume-notice" onAnimationEnd={() => setResumeNotice('')}>{resumeNotice}</p>}
     {error && <div ref={loadAlert} role="alert" tabIndex={-1} className={`${picker.enhancement} ${picker.choiceError}`} data-testid="campaign-load-error"><p>{error}</p><button type="button" data-testid="retry-campaign-load" disabled={saving} onClick={() => {
       const retry = loadRetry.current; if (retry) void load(retry.who, retry.repick, retry.reset);

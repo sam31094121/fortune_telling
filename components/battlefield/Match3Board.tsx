@@ -318,7 +318,7 @@ function beep(freq: number) {
 }
 
 export interface TreasurePractice { start?: {initial:import('@/lib/beast-game/match3/resolve-turn').TurnInput;guestBattleToken:string;guestBattleId:string;guestVersion:number}; scenario?: string; /** 試玩頁自訂標題（不在預設選單內的情境）。 */ scenarioLabel?: string; board: Board; magic: MagicGrid; book: TreasureBook; catalog: ReturnType<typeof treasureCatalog> }
-export interface Match3BoardProps { resumeBattleId?: string; treasurePractice?: TreasurePractice; seed?: number; teamIds?: readonly string[] | null; sameElementRule?: SameElementRule; onRepick?: () => void; mode?: Match3ModeId; progressOwner?: Match3ProgressOwner; campaignEnabled?: boolean; onCampaignContinue?: () => void; /** 覆寫用；未給＝第 8 關起殿後的四大神獸（reservedGuardianBossRule，與 foeAvailable 同源）。 */ isFinalBoss?: FinalBossRule }
+export interface Match3BoardProps { resumeBattleId?: string; treasurePractice?: TreasurePractice; seed?: number; teamIds?: readonly string[] | null; sameElementRule?: SameElementRule; onRepick?: () => void; mode?: Match3ModeId; progressOwner?: Match3ProgressOwner; campaignEnabled?: boolean; onCampaignContinue?: () => void; onInitError?: () => void; onInitReady?: () => void; /** 覆寫用；未給＝第 8 關起殿後的四大神獸（reservedGuardianBossRule，與 foeAvailable 同源）。 */ isFinalBoss?: FinalBossRule }
 /** 畫面專用：只顯示既有克制表結果，不改傷害或選目標。 */
 // 前端不運算：只查克制表＋共用常數（同 ElementAffinityTint），顯示的倍率與伺服器的克制倍率一致。
 function edgeMult(attacker?: BeastElement, defender?: BeastElement): number {
@@ -329,7 +329,7 @@ function hitEdge(attacker?: BeastElement, defender?: BeastElement): { mult: numb
   return { mult, edge: mult > 1 ? 'up' : mult < 1 ? 'down' : 'even' };
 }
 
-export default function Match3Board({ resumeBattleId, treasurePractice, seed, teamIds, sameElementRule = DEFAULT_SAME_ELEMENT_RULE, onRepick, mode, progressOwner = null, campaignEnabled = false, onCampaignContinue, isFinalBoss }: Match3BoardProps) {
+export default function Match3Board({ resumeBattleId, treasurePractice, seed, teamIds, sameElementRule = DEFAULT_SAME_ELEMENT_RULE, onRepick, mode, progressOwner = null, campaignEnabled = false, onCampaignContinue, onInitError, onInitReady, isFinalBoss }: Match3BoardProps) {
   const cfg = match3Mode(mode);
   const [init, setInit] = useState<{ rng: Rng; seed: number; wins: number; team: Unit[]; enemies: Foe[]; playerSkillEvents?: OrbSkillEvent[]; board: Board; owner: Match3ProgressOwner; guestBattleToken?:string;guestBattleId?:string;guestVersion?:number;sharedBattleToken?:string; sharedBattleId?:string; sharedVersion?:number;outcome?:OrbOutcome;totalDamage?:number;lastDamage?:number; resumeInput?: import('@/lib/beast-game/match3/resolve-turn').TurnInput; revision: number; enhance?: Readonly<Record<string, EnhanceInfo>> } | null>(null);
   const revision = useRef(0);
@@ -339,8 +339,9 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
   const resumeId = useRef(resumeBattleId);
   const opening = useRef<{ key:string; promise:ReturnType<typeof sharedRequest> } | null>(null);
   const recoveryAttempts=useRef(0),recoveryVersion=useRef<number | undefined>(undefined);
+  const initRetry=useRef(0);
   useEffect(() => { if (resumeBattleId) resumeId.current = resumeBattleId; }, [resumeBattleId]);
-  const showError = (message: string, extra?: { pendingBattle?: string | null; pendingBattleHref?: string | null }) => setInitError({ message, ...extra });
+  const showError = (message: string, extra?: { pendingBattle?: string | null; pendingBattleHref?: string | null }) => { setInitError({ message, ...extra }); onInitError?.(); };
   const recover = () => {
     resumeId.current = init?.sharedBattleId ?? resumeId.current;
     if(++recoveryAttempts.current>2){showError('戰局尚未恢復，請重新連線接續。');return;}
@@ -414,6 +415,8 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
       const enhance: Record<string, EnhanceInfo> = {};
       if (profile) for (const u of team) { const a = campaignCardAttack(profile, u.id); const bonus = Number(a.bonus); if (bonus > 0) enhance[u.id] = { bonus, baseAttack: Number(a.baseAttack) }; }
       setInit({ rng, seed: s, wins, owner, guestBattleToken:shared.guestBattleToken,guestBattleId:shared.guestBattleId,guestVersion:shared.guestVersion,sharedBattleToken:shared.token, sharedBattleId:shared.battleId, sharedVersion:shared.version, outcome:shared.outcome, revision: ++revision.current, ...lineup, enhance, board: generateDragBoard(rng, cfg.rows, cfg.cols, cfg.diagonal, cfg.id === 'medium' ? 3 : progressionStage(wins).minChain), ...(shared.initial?{seed:shared.initial.seed,wins:shared.initial.wins,team:shared.initial.team,enemies:shared.initial.foes,board:shared.initial.board,resumeInput:shared.initial,totalDamage:shared.totalDamage,lastDamage:shared.lastDamage}:{}) });
+      initRetry.current = 0;
+      onInitReady?.();
     };
     void initialize().catch(e=>{
       if(!active)return;
@@ -452,10 +455,13 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
     return <section className={styles.wrap} role="alert" data-testid="orb-init-error">
       <p className={styles.initErrorText}>{holdBlocked ? (initError.message.includes('原戰局模式不同') ? '上一場寶珠戰還在進行，而且模式不同。請先回到原遊戲接續，或離開原戰鬥再開始這一場。' : '還有一場戰鬥沒結束，進度都還在。請接續原戰鬥，或先離開再開始這一場。') : initError.message}</p>
       <div className={styles.initErrorActions}>
-        {holdBlocked && (initError.pendingBattle || initError.pendingBattleHref) && <button type="button" className={styles.again} data-testid="orb-continue-pending" onClick={continuePending} aria-label="接續原戰鬥"><BattleHudIcon name="reconnect" /></button>}
-        {holdBlocked && initError.pendingBattle && <button type="button" className={styles.again} data-testid="orb-leave-pending" onClick={()=>void leavePending()} aria-label="離開原戰鬥"><BattleHudIcon name="leave" /></button>}
-        <button type="button" className={styles.again} data-testid="orb-reconnect" onClick={()=>{recoveryAttempts.current=0;recover();}} aria-label="重新連線"><BattleHudIcon name="reconnect" /></button>
-        <button type="button" className={styles.again} data-testid="orb-return-cards" onClick={()=>void leave(onRepick)} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button>
+        {holdBlocked && (initError.pendingBattle || initError.pendingBattleHref) && <button type="button" className={styles.again} data-testid="orb-continue-pending" onClick={continuePending} aria-label="接續原戰鬥"><BattleHudIcon name="reconnect" /><span>接續原戰鬥</span></button>}
+        {holdBlocked && initError.pendingBattle && <button type="button" className={styles.again} data-testid="orb-leave-pending" onClick={()=>void leavePending()} aria-label="離開原戰鬥"><BattleHudIcon name="leave" /><span>離開原戰鬥</span></button>}
+        <button type="button" className={styles.again} data-testid="orb-reconnect" onClick={()=>{
+          if (initRetry.current >= 2) { initRetry.current = 0; void leave(onRepick); return; }
+          initRetry.current += 1; recoveryAttempts.current = 0; recover();
+        }} aria-label="重新開戰"><BattleHudIcon name="reconnect" /><span>重新開戰</span></button>
+        <button type="button" className={styles.again} data-testid="orb-return-cards" onClick={()=>void leave(onRepick)} aria-label="返回選卡"><BattleHudIcon name="cards" /><span>返回選卡</span></button>
       </div>
     </section>;
   }

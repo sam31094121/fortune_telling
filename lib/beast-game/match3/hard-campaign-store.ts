@@ -35,7 +35,11 @@ export function saveSelfLocalOrbProfile(profile:HardCampaign):void {
   if(!current.ok||!current.profile)throw new Error(current.error??'暫時無法讀取寶珠進度');
   const incomingEmpty=!profile.treasures||(Object.values(profile.treasures.counts).every(n=>n===0)&&!(profile.treasures.receipts??[]).length);
   const next:HardCampaign={...profile,treasures:incomingEmpty&&current.profile.treasures?current.profile.treasures:(profile.treasures??current.profile.treasures)};
-  delete next.guestProof;delete next.shared;
+  // 簽章回傳會剝掉 shared；若不補回，重新整理後成獸隊伍會被本機讀檔／orb-guest 判無效。
+  if(current.profile.teamIds?.length)next.teamIds=[...current.profile.teamIds];
+  if(current.profile.shared)next.shared=current.profile.shared;
+  if(current.profile.ownedEntries)next.ownedEntries=current.profile.ownedEntries;
+  delete next.guestProof;
   if(campaignAhead(current.profile,next))return;
   const result=writeFromServer('self',next);if(!result.ok)throw new Error(result.error);
 }
