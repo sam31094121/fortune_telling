@@ -2263,51 +2263,88 @@ details[open] > summary .moreHint::after {
   }
 }
 
-/* 2026-12-28：畫面版紫微十二宮格加強分隔。只改邊框、格線色與微幅間距，
-   讓上四格、下四格與左右宮位各自成格。不改文字、字級、命盤資料與運算。
+/* 2026-12-28 v2：畫面版紫微十二宮格依修圖技能檔案做立體鎏金分隔。
+   溝縫用深漆凹槽，宮位用雙線倒角金屬框（左上香檳高光、右下古銅陰影）。
+   只改畫面樣式，不改文字、字級、命盤資料與運算；不加 filter、不加整圈光暈。
    列印／影印（.printPreview、@media print、彩色與黑白）維持原樣。 */
 @media screen {
   .page:not(.printPreview) .chart,
   .page:not(.printPreview) .ziweiScroll .chart {
     box-sizing: border-box;
-    gap: 3px;
-    background: #c9a961;
-    border: 2px solid #e0c57a;
+    gap: 4px;
+    padding: 5px;
+    background:
+      linear-gradient(145deg, #1c1210 0%, #10090a 46%, #080506 100%);
+    border-style: solid;
+    border-width: 3px;
+    border-color: #d8bc78 #6a4a22 #3a2612 #8a6430;
     box-shadow:
-      0 12px 28px rgba(18, 8, 10, 0.45),
-      inset 0 0 0 1px rgba(246, 227, 184, 0.35);
+      0 16px 34px rgba(8, 3, 4, 0.56),
+      0 0 0 1px #2a1b10,
+      0 0 0 4px #b8924a,
+      0 0 0 5px #3a2612,
+      inset 0 1px 0 rgba(246, 227, 184, 0.55),
+      inset 1px 0 0 rgba(216, 188, 120, 0.32),
+      inset 0 -2px 0 rgba(18, 10, 6, 0.94),
+      inset -2px 0 0 rgba(18, 10, 6, 0.72),
+      inset 0 0 20px rgba(0, 0, 0, 0.58);
   }
   .page:not(.printPreview) .cell {
     box-shadow:
-      inset 0 0 0 1px rgba(232, 213, 160, 0.78),
-      inset 0 1px 0 rgba(243, 230, 196, 0.36),
-      inset 1px 0 0 rgba(212, 181, 106, 0.1),
-      inset 0 -12px 16px rgba(8, 3, 4, 0.38);
+      inset 1px 1px 0 rgba(255, 238, 200, 0.78),
+      inset 2px 2px 0 rgba(196, 154, 82, 0.22),
+      inset -1px -1px 0 rgba(22, 12, 6, 0.96),
+      inset -2px -2px 1px rgba(62, 38, 16, 0.5),
+      inset 0 0 0 1px #d0ae68,
+      inset 0 0 0 2px #4a3016,
+      inset 0 0 0 3px rgba(236, 216, 164, 0.5),
+      inset 0 -10px 14px rgba(8, 3, 4, 0.32);
   }
   .page:not(.printPreview) .center {
     box-shadow:
+      inset 1px 1px 0 rgba(255, 238, 200, 0.66),
+      inset -1px -1px 0 rgba(22, 12, 6, 0.92),
       inset 0 0 0 1px #d4b56a,
-      inset 0 1px 0 rgba(243, 230, 196, 0.28);
+      inset 0 0 0 2px #4a3016,
+      inset 0 0 0 3px rgba(236, 216, 164, 0.4),
+      inset 0 0 26px rgba(184, 146, 74, 0.05);
   }
   .page:not(.printPreview) .cell.life,
   .page:not(.printPreview) .cell.life.body {
     box-shadow:
-      inset 0 0 0 1px #e8d5a0,
-      inset 0 1px 0 rgba(246, 227, 184, 0.52),
-      inset 1px 0 0 rgba(243, 230, 196, 0.16),
-      inset 0 -12px 16px rgba(8, 3, 4, 0.42);
+      inset 1px 1px 0 rgba(255, 242, 210, 0.86),
+      inset 2px 2px 0 rgba(220, 176, 96, 0.28),
+      inset -1px -1px 0 rgba(36, 10, 10, 0.96),
+      inset -2px -2px 1px rgba(96, 44, 22, 0.48),
+      inset 0 0 0 1px #e6cc86,
+      inset 0 0 0 2px #6a3e1c,
+      inset 0 0 0 3px rgba(246, 227, 184, 0.52),
+      inset 0 -10px 14px rgba(8, 3, 4, 0.38);
   }
   .page:not(.printPreview) .cell.body:not(.life) {
     box-shadow:
-      inset 0 0 0 1px rgba(212, 181, 106, 0.9),
-      inset 0 1px 0 rgba(243, 230, 196, 0.32),
-      inset -1px 0 0 rgba(148, 164, 196, 0.28),
-      inset 0 -12px 16px rgba(8, 3, 4, 0.38);
+      inset 1px 1px 0 rgba(255, 238, 200, 0.68),
+      inset -1px -1px 0 rgba(22, 12, 6, 0.94),
+      inset 0 0 0 1px #d0ae68,
+      inset 0 0 0 2px #4a3016,
+      inset 0 0 0 3px rgba(236, 216, 164, 0.42),
+      inset -1px 0 0 rgba(148, 164, 196, 0.24),
+      inset 0 -10px 14px rgba(8, 3, 4, 0.32);
   }
 }
 @media screen and (max-width: 767px) {
   .page:not(.printPreview) .chart,
   .page:not(.printPreview) .ziweiScroll .chart {
-    gap: 2px;
+    gap: 3px;
+    padding: 3px;
+    border-width: 2px;
+    box-shadow:
+      0 12px 26px rgba(8, 3, 4, 0.52),
+      0 0 0 1px #2a1b10,
+      0 0 0 3px #b8924a,
+      0 0 0 4px #3a2612,
+      inset 0 1px 0 rgba(246, 227, 184, 0.5),
+      inset 0 -1px 0 rgba(18, 10, 6, 0.92),
+      inset 0 0 12px rgba(0, 0, 0, 0.52);
   }
 }
