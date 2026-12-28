@@ -16,10 +16,23 @@ function sectorPath(start: number, share: number) {
 }
 
 export default function ElementRing({ percentages, colorPrint = false, seasonal, monochrome = false, hideCircle = false, showStar = false }: { colorPrint?: boolean; percentages: Record<typeof elements[number], number>; seasonal?: { title: string; note: string; elements: { element: string; text: string; tenGodText: string; tenGodShares: { name: string; percentage: number }[] }[] }; monochrome?: boolean; hideCircle?: boolean; showStar?: boolean }) {
-  const gemColors = colorPrint ? ['#1f8a4c', '#d1332c', '#c56a12', '#e0b000', '#1d6fad'] : colors;
-  const paperLights = colorPrint ? ['#b7e0c4', '#f6c2b4', '#f0c48a', '#ffe58a', '#b7d7ef'] : ['#d3e1c1', '#f8d6bb', '#ecd3b5', '#fff0be', '#d6e7e8'];
-  const paperEdges = colorPrint ? ['#0f5a30', '#8e1d1a', '#8a3d08', '#8a6a00', '#0e4a78'] : ['#355e47', '#9d4d3b', '#945d45', '#9c702a', '#416f83'];
-  const glyphInk = colorPrint ? '#201d19' : '#fffdf4';
+  const printMode = colorPrint || monochrome;
+  // 黑白影印用固定灰階：金偏淺銀灰、土偏深岩灰，拿掉整圖 grayscale 濾鏡以免毛筆字與百分比發毛。
+  const gemColors = monochrome
+    ? ['#6f6f6f', '#4a4a4a', '#333333', '#d4d4d4', '#565656']
+    : colorPrint ? ['#1f8a4c', '#d1332c', '#c56a12', '#e0b000', '#1d6fad'] : colors;
+  const paperLights = monochrome
+    ? ['#b5b5b5', '#7a7a7a', '#5c5c5c', '#f3f3f3', '#8c8c8c']
+    : colorPrint ? ['#b7e0c4', '#f6c2b4', '#f0c48a', '#ffe58a', '#b7d7ef'] : ['#d3e1c1', '#f8d6bb', '#ecd3b5', '#fff0be', '#d6e7e8'];
+  const paperEdges = monochrome
+    ? ['#2f2f2f', '#1c1c1c', '#121212', '#8a8a8a', '#242424']
+    : colorPrint ? ['#0f5a30', '#8e1d1a', '#8a3d08', '#8a6a00', '#0e4a78'] : ['#355e47', '#9d4d3b', '#945d45', '#9c702a', '#416f83'];
+  const glyphInk = monochrome ? '#f7f7f7' : colorPrint ? '#201d19' : '#fffdf4';
+  const metalInk = monochrome ? '#111111' : glyphInk;
+  const labelPaper = monochrome ? '#ffffff' : colorPrint ? '#fbf6ea' : 'none';
+  const labelInk = printMode ? '#111111' : '#f2e8d5';
+  const generateStroke = monochrome ? '#3a3a3a' : '#88cfb6';
+  const controlStroke = monochrome ? '#5a5a5a' : '#d59aaa';
   const id = useId().replace(/:/g, '');
   // 五行直列表依業主確認採金木水火土；各列數值直接顯示後端值。
   if (hideCircle) {
@@ -41,44 +54,55 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
           ).join('；')}</desc>
           <defs>
             <linearGradient id={id+'bezel'} x2=".72" y2="1" gradientUnits="objectBoundingBox">
-              <stop stopColor="#807566"/><stop offset=".22" stopColor="#fff1ca"/>
-              <stop offset=".48" stopColor="#bca681"/><stop offset=".69" stopColor="#544c44"/>
-              <stop offset=".89" stopColor="#dfcba2"/><stop offset="1" stopColor="#756858"/>
+              {monochrome
+                ? <><stop stopColor="#5a5a5a"/><stop offset=".22" stopColor="#f2f2f2"/><stop offset=".48" stopColor="#9a9a9a"/><stop offset=".69" stopColor="#2c2c2c"/><stop offset=".89" stopColor="#d8d8d8"/><stop offset="1" stopColor="#4a4a4a"/></>
+                : <><stop stopColor="#807566"/><stop offset=".22" stopColor="#fff1ca"/><stop offset=".48" stopColor="#bca681"/><stop offset=".69" stopColor="#544c44"/><stop offset=".89" stopColor="#dfcba2"/><stop offset="1" stopColor="#756858"/></>}
             </linearGradient>
             {gemColors.map((color, i) => <radialGradient key={color} id={id+'gem'+i} cx="30%" cy="20%" r="85%">
-              <stop stopColor={colorPrint ? paperLights[i] : '#d5d5bd'} />
-              <stop offset={colorPrint ? '.55' : '.27'} stopColor={color} />
-              {!colorPrint && <stop offset=".64" stopColor={color} />}
-              <stop offset="1" stopColor={colorPrint ? paperEdges[i] : '#121522'} />
+              <stop stopColor={printMode ? paperLights[i] : '#d5d5bd'} />
+              <stop offset={printMode ? '.55' : '.27'} stopColor={color} />
+              {!printMode && <stop offset=".64" stopColor={color} />}
+              <stop offset="1" stopColor={printMode ? paperEdges[i] : '#121522'} />
             </radialGradient>)}
-            {['#88cfb6','#d59aaa'].map((color,i) => <marker key={color} id={id+'arrow'+i} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill={color}/></marker>)}
+            {[generateStroke, controlStroke].map((color,i) => <marker key={color} id={id+'arrow'+i} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill={color}/></marker>)}
           </defs>
-          <circle cx="200" cy="177" r="145" fill="none" stroke="#b69c68" strokeOpacity=".22"/>
+          <circle cx="200" cy="177" r="145" fill="none" stroke={monochrome ? '#8a8a8a' : '#b69c68'} strokeOpacity={monochrome ? '.35' : '.22'}/>
           {starPoints.flatMap(([x,y], i) => [1,2].map(step => {
             const [tx,ty] = starPoints[(i+step)%5];
             const length = Math.hypot(tx-x,ty-y);
             const dx = (tx-x)/length, dy = (ty-y)/length;
             return <line key={i+'-'+step} x1={x+dx*51} y1={y+dy*51} x2={tx-dx*53} y2={ty-dy*53}
-              stroke={step===1?'#88cfb6':'#d59aaa'} strokeWidth="1.8" strokeDasharray={step===2?'4 5':undefined} markerEnd={'url(#'+id+'arrow'+(step-1)+')'} />;
+              stroke={step===1?generateStroke:controlStroke} strokeWidth="1.8" strokeDasharray={step===2?'4 5':undefined} markerEnd={'url(#'+id+'arrow'+(step-1)+')'} />;
           }))}
-          {elements.map((el,i) => <g key={el} transform={'translate('+starPoints[i].join(' ')+')'} textAnchor="middle">
+          {elements.map((el,i) => {
+            const ink = monochrome && el === '金' ? metalInk : (printMode ? (monochrome ? glyphInk : '#201d19') : glyphInk);
+            const seasonInk = monochrome && el === '金' ? metalInk : (colorPrint ? glyphInk : monochrome ? '#f4f4f4' : '#fff0c7');
+            const pctInk = monochrome && el === '金' ? metalInk : (colorPrint ? glyphInk : monochrome ? '#f7f7f7' : '#fff5da');
+            const shares = seasonal?.elements.find(item => item.element === el)?.tenGodShares ?? [];
+            return <g key={el} transform={'translate('+starPoints[i].join(' ')+')'} textAnchor="middle">
             <g transform="scale(1.3)">
-            <circle cy="1.5" r="39" fill="#27202b"/>
+            <circle cy="1.5" r="39" fill={monochrome ? '#1a1a1a' : '#27202b'}/>
             <circle r="38.5" fill={'url(#'+id+'bezel)'}/>
-            <circle r="35.5" fill={'url(#'+id+'gem'+i+')'} stroke="#302e35" strokeWidth="1.4"/>
-            <path d={colorPrint && el === '金' ? 'M-23 -22 Q-13 -33 1 -32 Q-11 -30 -23 -22Z' : 'M-28 -12 Q-23 -31 -4 -32 Q6 -32 12 -28 Q-10 -29 -27 -10Z'} fill="#fff8e8" opacity=".65"/>
+            <circle r="35.5" fill={'url(#'+id+'gem'+i+')'} stroke={monochrome ? '#1f1f1f' : '#302e35'} strokeWidth="1.4"/>
+            <path d={colorPrint && el === '金' ? 'M-23 -22 Q-13 -33 1 -32 Q-11 -30 -23 -22Z' : 'M-28 -12 Q-23 -31 -4 -32 Q6 -32 12 -28 Q-10 -29 -27 -10Z'} fill={monochrome ? '#ffffff' : '#fff8e8'} opacity={monochrome ? '.42' : '.65'}/>
             <path d="M-17 28 Q4 39 23 23" fill="none" stroke={gemColors[i]} strokeWidth="2" strokeLinecap="round"/>
             {colorPrint
               ? <path d={orbBrushPaths[el]} fill={glyphInk} aria-label={el}/>
-              : <text className={styles.seasonBrush} x="-10" y="6" fill={glyphInk} fontSize="34">{el}</text>}
-            <text className={styles.seasonBrush} x="17" y="3" fill={colorPrint ? glyphInk : '#fff0c7'} fontSize="22">{seasonal?.elements.find(item=>item.element===el)?.text}</text>
-            <text y="24" fill={colorPrint ? glyphInk : '#fff5da'} fontSize="15" fontWeight="600">{percentages[el]}%</text>
+              : <text className={styles.seasonBrush} x="-10" y="6" fill={ink} fontSize="34">{el}</text>}
+            <text className={styles.seasonBrush} x="17" y="3" fill={seasonInk} fontSize="22">{seasonal?.elements.find(item=>item.element===el)?.text}</text>
+            <text y="24" fill={pctInk} fontSize="15" fontWeight="600">{percentages[el]}%</text>
             </g>
-            {seasonal?.elements.find(item => item.element === el)?.tenGodShares.map((god, row) =>
-              <text key={god.name} y={69 + row * 20} fill={colorPrint ? '#29262c' : '#f2e8d5'} fontSize="16"
-                stroke={colorPrint ? 'none' : '#191723'} strokeWidth={colorPrint ? 0 : 4} paintOrder="stroke">{god.name} {god.percentage}%</text>
-            )}
-          </g>)}
+            {shares.map((god, row) => {
+              const y = (printMode ? 74 : 69) + row * 20;
+              return <g key={god.name}>
+                {printMode && <rect data-ten-god-plate="" x="-48" y={y - 14.5} width="96" height="18.5" rx="2.5" fill={labelPaper} />}
+                <text data-ten-god-label="" y={y} fill={labelInk} fontSize="16"
+                  fontFamily={printMode ? 'Ma Shan Zheng, DFKai-SB, BiauKai, Kaiti TC, KaiTi, serif' : undefined}
+                  stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name} {god.percentage}%</text>
+              </g>;
+            })}
+          </g>;
+          })}
         </svg>
       </figure> :
       <table aria-label="五行季節旺衰與現有加權統計對照" className={styles.elementComparisonTable}>

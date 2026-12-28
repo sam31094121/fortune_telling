@@ -407,7 +407,29 @@
 .printPreview .largeGlyph td{padding:8px 3px;line-height:1.5}.printPreview .shenshaRow td{height:105px}.printPreview .relations{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;font-size:12px;line-height:1.5}.printPreview .relations h3{grid-column:1/-1;margin:0}.printPreview .relations p{margin:0}
 .printPreview .compactGrid{line-height:1.3}.printPreview .compactGrid td,.printPreview .compactGrid th{padding:2px}.printPreview .compactGrid .largeGlyph td{padding:2px;line-height:1.3}
 .selectionPanel{display:flex;gap:16px;align-items:center;padding:8px 0;border-bottom:1px solid #ccc;margin-bottom:8px}.selectionPanel label{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;font-size:13px}.selectionPanel input[type="checkbox"]{cursor:pointer}.outputChoice{display:flex;gap:6px}.outputChoice button[aria-pressed=true]{background:#35283f;color:#fff;border-color:#35283f}
-.printPreview.monochrome .results *{color:#0a0a0a!important;border-color:#555!important}
+.printPreview.monochrome .results *{color:#000!important;border-color:#555!important}
+.printPreview.monochrome .baziReport,
+.printPreview.monochrome .baziReport * {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.printPreview.monochrome .baziMain > .pillarGrid th,
+.printPreview.monochrome .baziMain > .pillarGrid td,
+.printPreview.monochrome .luckGrid th,
+.printPreview.monochrome .luckGrid td {
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+}
+.printPreview.monochrome .baziMain > .pillarGrid th,
+.printPreview.monochrome .luckGrid th {
+  font-weight: 700 !important;
+}
+.printPreview.monochrome .summaryGrid.elementReading dt {
+  font-weight: 700 !important;
+}
+.printPreview.monochrome .summaryGrid.elementReading dd {
+  font-weight: 700 !important;
+}
 .printPreview.monochrome .results>.panel,.printPreview.monochrome .cell{background:#fafafa!important}
 .printPreview.monochrome .results>.panel{background:#fff!important}
 .printPreview.monochrome .center{background:#f0f0f0!important;color:#1a1a1a!important}
@@ -1854,11 +1876,15 @@ details[open] > summary .moreHint::after {
 .printPreview:not(.monochrome) .seasonStar svg line[stroke="#d59aaa"] { stroke: #b4233a !important; }
 @media print {
   .printPreview .seasonStar > svg { display: block !important; }
-  .printPreview.monochrome .seasonStar > svg { filter: grayscale(1) !important; }
+  .printPreview.monochrome .seasonStar > svg { filter: none !important; }
 }
-.printPreview .seasonStar svg > g > text:nth-last-child(-n+2) {
-  fill: #302737;
-  stroke: #fff;
+.printPreview .seasonStar svg > g > text[data-ten-god-label] {
+  fill: #1a1a1a;
+  stroke: none;
+  font-weight: 600;
+}
+.printPreview .seasonStar svg rect[data-ten-god-plate] {
+  pointer-events: none;
 }
 .printPreview .seasonStar figcaption { font-size: 8pt; gap: 4mm; }
 .printPreview .seasonStar figcaption span { color: #322d31; }
@@ -1866,7 +1892,9 @@ details[open] > summary .moreHint::after {
   background: #fff;
   border-color: #222;
 }
-.printPreview.monochrome .seasonStar svg { filter: grayscale(1) contrast(1.12); }
+.printPreview.monochrome .seasonStar svg { filter: none; }
+.printPreview.monochrome .seasonStar svg rect[data-ten-god-plate] { fill: #fff; }
+.printPreview.monochrome .seasonStar svg text[data-ten-god-label] { fill: #000; stroke: none; }
 
 .seasonStar figcaption span { display: inline-flex; align-items: center; gap: .45em; }
 .seasonStar figcaption span::before { content: ""; width: 1.5em; border-top: 2px solid currentColor; }
@@ -2715,8 +2743,20 @@ details[open] > summary .moreHint::after {
   border-right: 1px solid #d3c4a4 !important;
   border-bottom: 1px solid #d3c4a4 !important;
   background-clip: padding-box;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
+}
+.printPreview .baziAnnualBlock .annualGrid th small {
+  display: block;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  font-size: 10.5px !important;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.22 !important;
 }
 .printPreview .baziAnnualBlock .annualGrid tr:last-child th,
 .printPreview .baziAnnualBlock .annualGrid tr:last-child td {
@@ -2845,18 +2885,57 @@ details[open] > summary .moreHint::after {
 }
 .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year],
 .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid th[data-current-year],
-.printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid td[data-current-year],
-.printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div),
-.printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div) {
-  background: #fff !important;
-  background-color: #fff !important;
+.printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid td[data-current-year] {
+  background: #f3f3f3 !important;
+  background-color: #f3f3f3 !important;
   background-image: none !important;
   color: #000 !important;
   -webkit-text-fill-color: #000;
-  box-shadow: inset 0 0 0 2px #000 !important;
+  box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111 !important;
   outline: none !important;
-  font-weight: 900;
+  font-weight: 700;
   text-shadow: none !important;
+  padding: 6px 5px !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid th[data-current-year] {
+  box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111, inset 0 2.4px 0 #111 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid td[data-current-year][data-annual-row="shensha"] {
+  box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111, inset 0 -2.4px 0 #111 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]),
+.printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  box-shadow: none !important;
+  outline: none !important;
+  border: 0 !important;
+  font-weight: inherit;
+  text-shadow: none !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] b {
+  font-weight: 800 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] [data-current-year-badge] {
+  display: block;
+  width: fit-content;
+  margin: 5px auto 2px !important;
+  padding: 1px 8px !important;
+  border: 1.15px solid #222 !important;
+  border-radius: 999px;
+  background: #fff !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  font-weight: 400 !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.08em;
 }
 @media print {
   .printPreview .baziAnnualBlock .annualRange { display: none !important; }
@@ -2945,15 +3024,35 @@ details[open] > summary .moreHint::after {
   }
   .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year],
   .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid th[data-current-year],
-  .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid td[data-current-year],
-  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div),
-  .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div) {
-    background: #fff !important;
-    background-color: #fff !important;
+  .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid td[data-current-year] {
+    background: #f3f3f3 !important;
+    background-color: #f3f3f3 !important;
     background-image: none !important;
     color: #000 !important;
     -webkit-text-fill-color: #000;
-    box-shadow: inset 0 0 0 2px #000 !important;
+    box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid th[data-current-year] {
+    box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111, inset 0 2.4px 0 #111 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid td[data-current-year][data-annual-row="shensha"] {
+    box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111, inset 0 -2.4px 0 #111 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]),
+  .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] [data-current-year-badge] {
+    background: #fff !important;
+    background-color: #fff !important;
+    border: 1.15px solid #222 !important;
+    box-shadow: none !important;
   }
 }
 
@@ -3174,4 +3273,78 @@ details[open] > summary .moreHint::after {
   .printPreview.monochrome .summaryGrid.elementReading > div {
     background: #fff !important;
   }
+}
+
+/* 2026-12-28 21:08：影印版重點漢字改用本頁五行圖已載入的圓厚毛筆 Ma Shan Zheng。
+   彩色／黑白一致；數字、虛歲、百分比與頁尾小標維持清晰黑體，避免黏字。 */
+.printPreview .baziReport {
+  --print-brush-font: "Ma Shan Zheng", "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", "Noto Serif TC", serif;
+}
+.printPreview .baziReport :is(
+  .summaryGrid.elementReading dt,
+  .summaryGrid.elementReading dd,
+  .pillarGrid th,
+  .pillarGrid td,
+  .luckGrid b,
+  .luckGrid th,
+  .annualRowLabel,
+  .relations h3,
+  .relationChip,
+  .birthIdentity,
+  .ownerNameText
+),
+.printPreview .baziAnnualBlock .annualGrid td b,
+.printPreview .baziAnnualBlock .annualGrid td span,
+.printPreview .baziAnnualBlock .annualGrid td.annualShensha,
+.printPreview .baziAnnualBlock .annualGrid [data-current-year-badge] {
+  font-family: var(--print-brush-font) !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.42px currentColor;
+  paint-order: stroke fill;
+  letter-spacing: 0.05em;
+}
+.printPreview .summaryGrid.elementReading dt {
+  font-size: 9.5pt !important;
+  line-height: 1.35 !important;
+}
+.printPreview .summaryGrid.elementReading dd {
+  font-size: 12.5pt !important;
+  line-height: 1.32 !important;
+}
+.printPreview .pillarGrid th {
+  white-space: nowrap !important;
+}
+.printPreview .pillarGrid td .stack,
+.printPreview .pillarGrid td {
+  line-height: 1.38;
+}
+.printPreview .baziMain > .pillarGrid .largeGlyph td {
+  font-family: var(--print-brush-font) !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0.55px currentColor;
+  letter-spacing: 0.06em;
+}
+.printPreview .baziAnnualBlock .annualGrid th:not(.annualRowLabel),
+.printPreview .baziAnnualBlock .annualGrid th small,
+.printPreview .luckGrid td,
+.printPreview .pillarGrid td span[data-pillar-life-stage],
+.printPreview .reportFooter,
+.printPreview .printPhone {
+  font-family: Arial, "Microsoft JhengHei", "PingFang TC", sans-serif !important;
+  -webkit-text-stroke: 0;
+  letter-spacing: 0;
+}
+.printPreview .baziAnnualBlock .annualGrid th.annualRowLabel {
+  font-family: var(--print-brush-font) !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0.38px currentColor;
+}
+.printPreview .baziAnnualBlock .annualGrid th {
+  font-weight: 700 !important;
+}
+.printPreview .seasonStar svg text[data-ten-god-label] {
+  font-family: "Ma Shan Zheng", "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", serif !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0.28px currentColor;
 }
