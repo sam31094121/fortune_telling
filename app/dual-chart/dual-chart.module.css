@@ -2989,8 +2989,19 @@ details[open] > summary .moreHint::after {
 .printPreview .summaryGrid.elementReading > div[data-mobile-order='11'] { order: 11; }
 .printPreview .summaryGrid.elementReading > div[data-mobile-order='12'] { order: 12; }
 .printPreview .summaryGrid.elementReading > div[data-mobile-order='13'] { order: 13; }
-.printPreview .summaryGrid.elementReading > div[data-wide-summary='true'] {
-  grid-column: span 2;
+.printPreview .summaryGrid.elementReading > div[data-wide-summary='true'],
+.printPreview .baziSidebar .summaryGrid.elementReading > div[data-wide-summary='true'],
+.printPreview .fusedChart .baziSidebar .summaryGrid.elementReading > div[data-wide-summary='true'] {
+  grid-column: span 2 !important;
+}
+/* 視覺最底兩格一律各占兩欄，避免最後一格被舊的 last-child 規則縮回 1 欄、右下留空。 */
+.printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='13']) > div[data-mobile-order='12'],
+.printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='13']) > div[data-mobile-order='13'],
+.printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='12']):not(:has(> div[data-mobile-order='13'])) > div[data-mobile-order='11'],
+.printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='12']):not(:has(> div[data-mobile-order='13'])) > div[data-mobile-order='12'],
+.printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='11']):not(:has(> div[data-mobile-order='12'])) > div[data-mobile-order='10'],
+.printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='11']):not(:has(> div[data-mobile-order='12'])) > div[data-mobile-order='11'] {
+  grid-column: span 2 !important;
 }
 .printPreview .summaryGrid.elementReading dt,
 .printPreview .baziSidebar .summaryGrid.elementReading dt,
