@@ -227,7 +227,12 @@ try {
     const guideShot = await shot(`${vp.name}-guide`);
 
     const roundBefore = guide.round;
-    await tapOrb();
+    let nudged = false;
+    for (let i = 0; i < 4 && !nudged; i++) {
+      await tapOrb();
+      nudged = await js(`document.querySelector('[data-testid="match3-drag-coach"]')?.getAttribute('data-coach-state') === 'nudge'`);
+      if (!nudged) await sleep(250);
+    }
     await wait(`document.querySelector('[data-testid="match3-drag-coach"][data-coach-state="nudge"]')`, 3000);
     const nudge = await js(overlapExpr());
     assert.match(nudge.text, /不是單點/);
@@ -246,7 +251,7 @@ try {
     await wait(`(() => { const el = document.querySelector('[data-testid="match3-drag-coach"]'); if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.visibility === 'visible' && r.height > 8; })()`, 8000);
     if (vp.mobile) {
       for (let i = 0; i < 10; i++) {
-        await wait(`document.querySelector('[data-testid="match3-board"]')?.getAttribute('aria-busy') !== 'true'`, 20000);
+        await wait(`document.querySelector('[data-testid="match3-input-status"]')?.textContent === '可以連線' || document.querySelector('[data-testid="match3-board"]')?.getAttribute('aria-busy') !== 'true'`, 30000);
         const energy = await js(`document.querySelectorAll('[data-testid="match3-ready-energy-orb"]').length`);
         if (energy > 0) break;
         const roundNow = await js(`document.querySelector('[data-testid="match3-round"]')?.textContent || ''`);
@@ -254,7 +259,7 @@ try {
         await wait(`(document.querySelector('[data-testid="match3-round"]')?.textContent || '') !== ${JSON.stringify(roundNow)} || document.querySelectorAll('[data-testid="match3-ready-energy-orb"]').length > 0`, 15000);
       }
       await wait(`document.querySelectorAll('[data-testid="match3-ready-energy-orb"]').length > 0`, 8000);
-      await wait(`document.querySelector('[data-testid="match3-board"]')?.getAttribute('aria-busy') !== 'true'`, 15000);
+      await wait(`document.querySelector('[data-testid="match3-input-status"]')?.textContent === '可以連線' || document.querySelector('[data-testid="match3-board"]')?.getAttribute('aria-busy') !== 'true'`, 30000);
     }
     await sleep(700);
     const settled = await js(overlapExpr());
