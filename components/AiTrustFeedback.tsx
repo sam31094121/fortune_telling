@@ -1,7 +1,13 @@
 'use client';
+import { useState } from 'react';
+import FeedbackForm from '@/app/components/home-trust/FeedbackForm';
 import { useHomeVote } from './useHomeTrust';
+
 export default function AiTrustFeedback({ className = '' }: { className?: string }) {
-  const { counts, message, busy, vote } = useHomeVote();
+  const { counts, message, busy, vote, lastVote } = useHomeVote();
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const feedbackVote = lastVote === 'disagree' ? 'DISAGREE' : 'AGREE';
+
   return (
     <section className={`${className} home-ai-feedback-card home-ai-feedback-card--feedback`}>
       <div className="flex min-w-0 items-center justify-between gap-2">
@@ -21,10 +27,25 @@ export default function AiTrustFeedback({ className = '' }: { className?: string
         </div>
       </div>
       <div className="mt-2 grid min-w-0 grid-cols-2 gap-1 sm:gap-1.5">
-        <button type="button" disabled={busy || !counts} onClick={() => void vote('agree')} aria-label="我認同" className="home-ai-feedback-action home-ai-feedback-action--like"><span aria-hidden="true">👍</span><span>我認同</span></button>
-        <button type="button" disabled={busy || !counts} onClick={() => void vote('disagree')} aria-label="我不認同" className="home-ai-feedback-action home-ai-feedback-action--disagree"><span aria-hidden="true">👎</span><span>我不認同</span></button>
+        <button type="button" disabled={busy || !counts} onClick={() => void vote('agree')} aria-label="我認同" className={`home-ai-feedback-action home-ai-feedback-action--like${lastVote === 'agree' ? ' home-ai-feedback-action--selected' : ''}`}><span aria-hidden="true">👍</span><span>我認同</span></button>
+        <button type="button" disabled={busy || !counts} onClick={() => void vote('disagree')} aria-label="我不認同" className={`home-ai-feedback-action home-ai-feedback-action--disagree${lastVote === 'disagree' ? ' home-ai-feedback-action--selected' : ''}`}><span aria-hidden="true">👎</span><span>我不認同</span></button>
       </div>
+      <button
+        type="button"
+        onClick={() => setFeedbackOpen(true)}
+        aria-label="意見回饋"
+        className="mt-2 w-full rounded-full border border-amber-200/25 bg-white/5 px-2 py-1.5 text-[10px] font-bold leading-none text-amber-50/90 sm:text-xs"
+      >
+        意見回饋
+      </button>
       {message && <p role="status" className="mt-2 text-xs">{message}</p>}
+      {feedbackOpen && (
+        <FeedbackForm
+          vote={feedbackVote}
+          onSubmit={() => setFeedbackOpen(false)}
+          onClose={() => setFeedbackOpen(false)}
+        />
+      )}
     </section>
   );
 }
