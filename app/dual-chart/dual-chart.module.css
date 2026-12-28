@@ -2422,14 +2422,14 @@ details[open] > summary .moreHint::after {
   }
 }
 
-/* 流年列標籤預設隱藏：列印預覽與實際列印都維持原本年份區間欄。 */
+/* 流年列標籤預設隱藏；畫面版與影印／列印版各自開啟。 */
 .annualRowLabel { display: none; }
 
 /* 2026-12-28：畫面版八字流年表改為「流年／干支／神煞」列標籤，並把每一格獨立隔開。
    電腦與手機（含 390px）同一套標籤、雙線隔框與三色分層。
    只改畫面樣式與標籤呈現；不改流年、干支、神煞資料與既有 title 規則提示。
    古籍出處沒有新欄位，維持原狀，不另編書名或卷數。
-   限 @media screen 且排除 .printPreview；列印／影印仍顯示「流年 2020～2033」。 */
+   限 @media screen 且排除 .printPreview。影印／列印另用淺底紙本樣式。 */
 @media screen {
   .page:not(.printPreview) .baziAnnualBlock .annualGrid {
     border-collapse: separate;
@@ -2649,5 +2649,240 @@ details[open] > summary .moreHint::after {
     overflow: visible;
     overflow-wrap: normal;
     word-break: keep-all;
+  }
+}
+
+/* 2026-12-28：影印／列印版八字流年表同步「流年／干支／神煞」列標籤。
+   紙本用淺底高對比＋深色雙線框，避免把畫面深黑底搬上紙；格距 3px，方便彩色列印與黑白影印。
+   只套 .printPreview 與 @media print；不改畫面版電腦／手機流年表，不改資料、運算與頁尾電話。 */
+.printPreview .baziAnnualBlock .annualRange {
+  display: none !important;
+}
+.printPreview .baziAnnualBlock .annualRowLabel {
+  display: table-cell !important;
+  width: 2.7em;
+  min-width: 2.7em;
+  max-width: 2.9em;
+  padding: 3px 2px !important;
+  vertical-align: middle;
+  font-family: "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview .baziAnnualBlock .annualGrid {
+  border-collapse: separate !important;
+  border-spacing: 3px !important;
+  margin-top: 2px !important;
+  margin-bottom: 0 !important;
+  padding: 1px;
+  background: #faf6ec !important;
+  border: 1.5px solid #a98836;
+  line-height: 1.15 !important;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview .baziAnnualBlock .annualGrid + .annualGrid {
+  margin-top: 3px !important;
+}
+.printPreview .baziAnnualBlock .annualGrid th,
+.printPreview .baziAnnualBlock .annualGrid td {
+  padding: 1px 1px !important;
+  line-height: 1.15 !important;
+  background-clip: padding-box;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview .baziAnnualBlock .annualGrid small,
+.printPreview .baziAnnualBlock .annualGrid span {
+  line-height: 1.15 !important;
+}
+.printPreview .baziAnnualBlock .annualGrid td.annualShensha {
+  padding: 1px 1px !important;
+  line-height: 1.15 !important;
+}
+.printPreview .baziAnnualBlock .annualGrid [data-current-year] [class*="badge"] {
+  margin-top: 0 !important;
+  padding: 0 4px !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="liunian"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="liunian"] {
+  color: #2a2114 !important;
+  -webkit-text-fill-color: #2a2114;
+  background: #f6edd4 !important;
+  border: 3px double #6b4e22 !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
+  color: #1a2c30 !important;
+  -webkit-text-fill-color: #1a2c30;
+  background: #eef5f6 !important;
+  border: 3px double #1e3f48 !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] b {
+  color: #11181a !important;
+  -webkit-text-fill-color: #11181a;
+  font-weight: 800;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] span {
+  color: #243338 !important;
+  -webkit-text-fill-color: #243338;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="shensha"],
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td.annualShensha {
+  color: #2a1c24 !important;
+  -webkit-text-fill-color: #2a1c24;
+  background: #f6eef3 !important;
+  border: 3px double #6a2f48 !important;
+  font-weight: 700;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="liunian"] {
+  color: #5a3d16 !important;
+  -webkit-text-fill-color: #5a3d16;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="ganzhi"] {
+  color: #1a3a42 !important;
+  -webkit-text-fill-color: #1a3a42;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="shensha"] {
+  color: #5c2840 !important;
+  -webkit-text-fill-color: #5c2840;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid td[data-current-year] {
+  background: #f6e3a0 !important;
+  background-color: #f6e3a0 !important;
+  background-image: none !important;
+  color: #8f1414 !important;
+  -webkit-text-fill-color: #8f1414;
+  border: 4px double #8a3a12 !important;
+  font-weight: 800;
+  box-shadow: none !important;
+  outline: none !important;
+  text-shadow: none !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div),
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div) {
+  color: #8f1414 !important;
+  -webkit-text-fill-color: #8f1414;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid {
+  background: #fff !important;
+  border-color: #222;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="liunian"] {
+  background: #f4f1ea !important;
+  color: #000 !important;
+  border: 3px double #333 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
+  background: #ececec !important;
+  color: #000 !important;
+  border: 3px double #222 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="shensha"] {
+  background: #f7f7f7 !important;
+  color: #000 !important;
+  border: 3px double #111 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year],
+.printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid th[data-current-year],
+.printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid td[data-current-year] {
+  background: #fff !important;
+  background-image: none !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  border: 4px double #000 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-weight: 900;
+}
+@media print {
+  .printPreview .baziAnnualBlock .annualRange { display: none !important; }
+  .printPreview .baziAnnualBlock .annualRowLabel { display: table-cell !important; }
+  .printPreview .baziAnnualBlock .annualGrid,
+  .printPreview .baziAnnualBlock .annualGrid th,
+  .printPreview .baziAnnualBlock .annualGrid td,
+  .printPreview .baziAnnualBlock .annualRowLabel {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .baziAnnualBlock .annualGrid {
+    background: #faf6ec !important;
+    border-color: #a98836 !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="liunian"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="liunian"] {
+    color: #2a2114 !important;
+    background: #f6edd4 !important;
+    background-color: #f6edd4 !important;
+    border: 3px double #6b4e22 !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
+    color: #1a2c30 !important;
+    background: #eef5f6 !important;
+    background-color: #eef5f6 !important;
+    border: 3px double #1e3f48 !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] b {
+    color: #11181a !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] span {
+    color: #243338 !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="shensha"],
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td.annualShensha {
+    color: #2a1c24 !important;
+    background: #f6eef3 !important;
+    background-color: #f6eef3 !important;
+    border: 3px double #6a2f48 !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid td[data-current-year] {
+    background: #f6e3a0 !important;
+    background-color: #f6e3a0 !important;
+    background-image: none !important;
+    color: #8f1414 !important;
+    border: 4px double #8a3a12 !important;
+    box-shadow: none !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div),
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div) {
+    color: #8f1414 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="liunian"] {
+    background: #f4f1ea !important;
+    background-color: #f4f1ea !important;
+    color: #000 !important;
+    border: 3px double #333 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
+    background: #ececec !important;
+    background-color: #ececec !important;
+    color: #000 !important;
+    border: 3px double #222 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="shensha"] {
+    background: #f7f7f7 !important;
+    background-color: #f7f7f7 !important;
+    color: #000 !important;
+    border: 3px double #111 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year],
+  .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid th[data-current-year],
+  .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid td[data-current-year] {
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 4px double #000 !important;
   }
 }
