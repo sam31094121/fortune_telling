@@ -2169,12 +2169,21 @@ details[open] > summary .moreHint::after {
   }
 }
 
-/* 2026-12-28：四柱大卡移到命格與沖剋刑害下面；十四格改一排三格。只搬位置與收緊，不改內容。 */
+/* 2026-12-28：手機把四柱大卡移到命格與沖剋刑害下面；十四格改一排三格。列印仍維持左欄流年、右欄四柱。 */
 @media screen {
   .page:not(.printPreview) .baziReport .baziColumns {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 10px;
   }
+  .page:not(.printPreview) .baziReport .baziSidebar {
+    display: contents;
+  }
+  .page:not(.printPreview) .baziReport .relations { order: 1; }
+  .page:not(.printPreview) .baziReport .summaryGrid.elementReading { order: 2; }
+  .page:not(.printPreview) .baziReport .baziMain { order: 3; }
+  .page:not(.printPreview) .baziReport .baziAnnualBlock { order: 4; }
+  .page:not(.printPreview) .baziReport .printNotes { order: 5; }
   .page:not(.printPreview) .baziReport .summaryGrid.elementReading {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
