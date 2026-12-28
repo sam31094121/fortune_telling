@@ -2718,12 +2718,15 @@ details[open] > summary .moreHint::after {
   color: #2a2114 !important;
   -webkit-text-fill-color: #2a2114;
   background: #f6edd4 !important;
+  background-color: #f6edd4 !important;
   border: 3px double #6b4e22 !important;
 }
-.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="ganzhi"] {
   color: #1a2c30 !important;
   -webkit-text-fill-color: #1a2c30;
   background: #eef5f6 !important;
+  background-color: #eef5f6 !important;
   border: 3px double #1e3f48 !important;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] b {
@@ -2736,24 +2739,38 @@ details[open] > summary .moreHint::after {
   -webkit-text-fill-color: #243338;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="shensha"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="shensha"],
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td.annualShensha {
   color: #2a1c24 !important;
   -webkit-text-fill-color: #2a1c24;
   background: #f6eef3 !important;
+  background-color: #f6eef3 !important;
   border: 3px double #6a2f48 !important;
   font-weight: 700;
 }
-.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="liunian"] {
-  color: #5a3d16 !important;
-  -webkit-text-fill-color: #5a3d16;
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="liunian"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="liunian"] {
+  color: #2c1d0a !important;
+  -webkit-text-fill-color: #2c1d0a;
+  background: #f7efd8 !important;
+  background-color: #f7efd8 !important;
+  font-weight: 800;
 }
-.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="ganzhi"] {
-  color: #1a3a42 !important;
-  -webkit-text-fill-color: #1a3a42;
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="ganzhi"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="ganzhi"] {
+  color: #112833 !important;
+  -webkit-text-fill-color: #112833;
+  background: #e8f2f5 !important;
+  background-color: #e8f2f5 !important;
+  font-weight: 800;
 }
-.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="shensha"] {
-  color: #5c2840 !important;
-  -webkit-text-fill-color: #5c2840;
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="shensha"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="shensha"] {
+  color: #3b162d !important;
+  -webkit-text-fill-color: #3b162d;
+  background: #f4e8f0 !important;
+  background-color: #f4e8f0 !important;
+  font-weight: 800;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
@@ -2826,7 +2843,8 @@ details[open] > summary .moreHint::after {
     background-color: #f6edd4 !important;
     border: 3px double #6b4e22 !important;
   }
-  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="ganzhi"] {
     color: #1a2c30 !important;
     background: #eef5f6 !important;
     background-color: #eef5f6 !important;
@@ -2839,11 +2857,30 @@ details[open] > summary .moreHint::after {
     color: #243338 !important;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="shensha"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="shensha"],
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td.annualShensha {
     color: #2a1c24 !important;
     background: #f6eef3 !important;
     background-color: #f6eef3 !important;
     border: 3px double #6a2f48 !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="liunian"] {
+    color: #2c1d0a !important;
+    background: #f7efd8 !important;
+    background-color: #f7efd8 !important;
+    font-weight: 800;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="ganzhi"] {
+    color: #112833 !important;
+    background: #e8f2f5 !important;
+    background-color: #e8f2f5 !important;
+    font-weight: 800;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="shensha"] {
+    color: #3b162d !important;
+    background: #f4e8f0 !important;
+    background-color: #f4e8f0 !important;
+    font-weight: 800;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
