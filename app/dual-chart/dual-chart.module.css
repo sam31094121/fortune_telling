@@ -2421,3 +2421,155 @@ details[open] > summary .moreHint::after {
     color: #e4c98a;
   }
 }
+
+/* 流年列標籤預設隱藏：手機畫面、列印預覽與實際列印都維持原本年份區間欄。 */
+.annualRowLabel { display: none; }
+
+/* 2026-12-28：電腦版八字流年表改為「流年／干支／神煞」列標籤，並把每一格獨立隔開。
+   只改畫面樣式與標籤呈現；不改流年、干支、神煞資料與既有 title 規則提示。
+   古籍出處沒有新欄位，維持原狀，不另編書名或卷數。
+   限 @media screen 且排除 .printPreview；手機窄屏不套用。 */
+@media screen and (min-width: 641px) {
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid {
+    border-collapse: separate;
+    border-spacing: 5px;
+    margin-top: 8px;
+    padding: 6px 5px 7px;
+    background:
+      linear-gradient(145deg, #1c1210 0%, #10090a 46%, #080506 100%);
+    border-style: solid;
+    border-width: 3px;
+    border-color: #d8bc78 #6a4a22 #3a2612 #8a6430;
+    box-shadow:
+      0 12px 26px rgba(8, 3, 4, 0.5),
+      0 0 0 1px #2a1b10,
+      0 0 0 4px #b8924a,
+      0 0 0 5px #3a2612,
+      inset 0 1px 0 rgba(246, 227, 184, 0.5),
+      inset 1px 0 0 rgba(216, 188, 120, 0.28),
+      inset 0 -2px 0 rgba(18, 10, 6, 0.92),
+      inset -2px 0 0 rgba(18, 10, 6, 0.7),
+      inset 0 0 16px rgba(0, 0, 0, 0.5);
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid + .annualGrid {
+    margin-top: 10px;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualRange {
+    display: none;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualRowLabel {
+    display: table-cell;
+    width: 3.4em;
+    min-width: 3.4em;
+    padding: 8px 4px;
+    vertical-align: middle;
+    font-family: 'DFKai-SB', 'KaiTi', serif;
+    font-size: calc(15px * var(--ts, 1));
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid th:not(.annualRowLabel):not(.annualRange),
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid td,
+  .page:not(.printPreview) .baziAnnualBlock .annualRowLabel {
+    border-color: transparent;
+  }
+  /* 流年：沉穩鎏金。干支：墨青黛藍。神煞：溫潤絳紫。色差清楚，但不刺眼。 */
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid [data-annual-row="liunian"] {
+    color: #f3e2b4;
+    background:
+      linear-gradient(135deg, rgba(255, 236, 186, 0.2) 0%, rgba(214, 168, 78, 0.1) 24%, transparent 56%),
+      linear-gradient(180deg, #4a3720 0%, #342616 46%, #22180e 100%);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 238, 200, 0.82),
+      inset 2px 2px 0 rgba(214, 168, 78, 0.28),
+      inset -1px -1px 0 rgba(28, 16, 6, 0.96),
+      inset -2px -2px 1px rgba(92, 58, 18, 0.52),
+      inset 0 0 0 1px #d4b06a,
+      inset 0 0 0 2px #5a3a16,
+      inset 0 0 0 3px rgba(236, 210, 146, 0.52),
+      inset 0 -8px 12px rgba(18, 10, 4, 0.32);
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
+    color: #d5e6ea;
+    background:
+      linear-gradient(135deg, rgba(186, 220, 226, 0.16) 0%, rgba(86, 138, 148, 0.1) 24%, transparent 56%),
+      linear-gradient(180deg, #24343c 0%, #1a2830 46%, #121c22 100%);
+    box-shadow:
+      inset 1px 1px 0 rgba(214, 236, 240, 0.72),
+      inset 2px 2px 0 rgba(110, 164, 172, 0.24),
+      inset -1px -1px 0 rgba(8, 14, 16, 0.96),
+      inset -2px -2px 1px rgba(28, 52, 58, 0.52),
+      inset 0 0 0 1px #7eabb2,
+      inset 0 0 0 2px #2a454c,
+      inset 0 0 0 3px rgba(168, 206, 210, 0.42),
+      inset 0 -8px 12px rgba(6, 10, 12, 0.34);
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] b {
+    color: #e7f3f5;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] span {
+    color: #b7cdd2;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid [data-annual-row="shensha"] {
+    color: #f0d0d8;
+    background:
+      linear-gradient(135deg, rgba(232, 186, 198, 0.16) 0%, rgba(148, 78, 98, 0.1) 24%, transparent 56%),
+      linear-gradient(180deg, #3c2430 0%, #2c1a24 46%, #1c1016 100%);
+    box-shadow:
+      inset 1px 1px 0 rgba(246, 214, 222, 0.7),
+      inset 2px 2px 0 rgba(176, 104, 124, 0.24),
+      inset -1px -1px 0 rgba(16, 8, 10, 0.96),
+      inset -2px -2px 1px rgba(72, 32, 44, 0.52),
+      inset 0 0 0 1px #c48a9a,
+      inset 0 0 0 2px #5a3040,
+      inset 0 0 0 3px rgba(214, 160, 174, 0.42),
+      inset 0 -8px 12px rgba(10, 4, 8, 0.34);
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid td.annualShensha {
+    color: #f3d5dc;
+    font-weight: 700;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualRowLabel[data-annual-row="liunian"] {
+    color: #f6e4b0;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualRowLabel[data-annual-row="ganzhi"] {
+    color: #d7eef1;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualRowLabel[data-annual-row="shensha"] {
+    color: #f4d4dc;
+  }
+  /* 今年欄維持既有金底紅字，外框改跟該列專屬色，避免三格又混成同一色。 */
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid [data-current-year][data-annual-row="liunian"] {
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 248, 226, 0.96),
+      inset 2px 2px 0 rgba(244, 214, 140, 0.5),
+      inset -1px -1px 0 rgba(92, 52, 8, 0.9),
+      inset -2px -2px 1px rgba(138, 98, 8, 0.55),
+      inset 0 0 0 1px #f0d27a,
+      inset 0 0 0 2px #8a6208,
+      inset 0 0 0 3px rgba(255, 244, 200, 0.78),
+      inset 0 -8px 12px rgba(122, 84, 6, 0.28) !important;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid [data-current-year][data-annual-row="ganzhi"] {
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 248, 226, 0.9),
+      inset 2px 2px 0 rgba(168, 206, 210, 0.42),
+      inset -1px -1px 0 rgba(28, 52, 58, 0.88),
+      inset -2px -2px 1px rgba(42, 78, 84, 0.5),
+      inset 0 0 0 1px #8eb8be,
+      inset 0 0 0 2px #2f555c,
+      inset 0 0 0 3px rgba(186, 220, 224, 0.7),
+      inset 0 -8px 12px rgba(42, 62, 58, 0.28) !important;
+  }
+  .page:not(.printPreview) .baziAnnualBlock .annualGrid [data-current-year][data-annual-row="shensha"] {
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 248, 226, 0.9),
+      inset 2px 2px 0 rgba(214, 160, 174, 0.42),
+      inset -1px -1px 0 rgba(72, 32, 44, 0.88),
+      inset -2px -2px 1px rgba(110, 52, 68, 0.5),
+      inset 0 0 0 1px #d09aaa,
+      inset 0 0 0 2px #6a3848,
+      inset 0 0 0 3px rgba(232, 186, 198, 0.7),
+      inset 0 -8px 12px rgba(72, 36, 28, 0.28) !important;
+  }
+}
