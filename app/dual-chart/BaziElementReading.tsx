@@ -8,14 +8,6 @@ function summaryValue(input: string) {
     : input;
 }
 
-/** Print-only visual grouping; does not change labels, values, or calculation. */
-function summaryGroup(label: string) {
-  if (['忌神', '強弱', '格局', '喜用神', '日主', '補充判格'].includes(label)) return 'core';
-  if (['命宮', '身宮', '胎元', '胎息'].includes(label)) return 'palace';
-  if (['年空', '日空', '天運五行', '星座'].includes(label)) return 'sky';
-  return undefined;
-}
-
 /** Owner-authorized local-method reference display; source status and shared gates stay unchanged. */
 export default function BaziElementReading({ chart, core, tianYun, zodiac, supplementaryPattern }: { chart: DualChartResult['bazi']['professionalChart']; core: DualChartResult['core']; tianYun?: DualChartResult['tianYun']; zodiac?: string; supplementaryPattern?: DualChartResult['supplementaryPattern'] }) {
   const ready = chart.traditionalInterpretationGate?.coreReady === true;
@@ -50,6 +42,6 @@ export default function BaziElementReading({ chart, core, tianYun, zodiac, suppl
   cells.forEach((_, index) => { if (!wide.has(index)) mobileOrder.set(index, nextOrder++); });
   cells.forEach((_, index) => { if (wide.has(index)) mobileOrder.set(index, nextOrder++); });
   return <dl className={`${styles.summaryGrid} ${styles.elementReading}`} aria-label="五行與命盤摘要">
-    {cells.map((cell, index) => <div key={cell.label} data-reading={cell.reading} data-wide-summary={wide.has(index) ? 'true' : undefined} data-wide-end={wide.has(index) && mobileOrder.get(index) === cells.length - 1 ? 'true' : undefined} data-mobile-order={mobileOrder.get(index)} data-summary-group={summaryGroup(cell.label)} data-summary-label={cell.label}><dt>{cell.label}</dt><dd data-element-label={/^[金木水火土]$/.test(cell.input.trim()) ? cell.input.trim() : undefined}>{summaryValue(cell.input)}</dd></div>)}
+    {cells.map((cell, index) => <div key={cell.label} data-reading={cell.reading} data-wide-summary={wide.has(index) ? 'true' : undefined} data-wide-end={wide.has(index) && mobileOrder.get(index) === cells.length - 1 ? 'true' : undefined} data-mobile-order={mobileOrder.get(index)} data-summary-label={cell.label}><dt>{cell.label}</dt><dd data-element-label={/^[金木水火土]$/.test(cell.input.trim()) ? cell.input.trim() : undefined}>{summaryValue(cell.input)}</dd></div>)}
   </dl>;
 }

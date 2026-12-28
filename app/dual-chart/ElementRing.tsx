@@ -16,9 +16,9 @@ function sectorPath(start: number, share: number) {
 }
 
 export default function ElementRing({ percentages, colorPrint = false, seasonal, monochrome = false, hideCircle = false, showStar = false }: { colorPrint?: boolean; percentages: Record<typeof elements[number], number>; seasonal?: { title: string; note: string; elements: { element: string; text: string; tenGodText: string; tenGodShares: { name: string; percentage: number }[] }[] }; monochrome?: boolean; hideCircle?: boolean; showStar?: boolean }) {
-  const gemColors = colorPrint ? ['#74a982', '#dc8b71', '#ce9474', '#eac05d', '#81b4c6'] : colors;
-  const paperLights = ['#d3e1c1', '#f8d6bb', '#ecd3b5', '#fff0be', '#d6e7e8'];
-  const paperEdges = ['#355e47', '#9d4d3b', '#945d45', '#9c702a', '#416f83'];
+  const gemColors = colorPrint ? ['#1f8a4c', '#d1332c', '#c56a12', '#e0b000', '#1d6fad'] : colors;
+  const paperLights = colorPrint ? ['#b7e0c4', '#f6c2b4', '#f0c48a', '#ffe58a', '#b7d7ef'] : ['#d3e1c1', '#f8d6bb', '#ecd3b5', '#fff0be', '#d6e7e8'];
+  const paperEdges = colorPrint ? ['#0f5a30', '#8e1d1a', '#8a3d08', '#8a6a00', '#0e4a78'] : ['#355e47', '#9d4d3b', '#945d45', '#9c702a', '#416f83'];
   const glyphInk = colorPrint ? '#201d19' : '#fffdf4';
   const id = useId().replace(/:/g, '');
   // 五行直列表依業主確認採金木水火土；各列數值直接顯示後端值。
