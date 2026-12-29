@@ -2082,16 +2082,16 @@ details[open] > summary .moreHint::after {
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='土'] { color: #8b3f12 !important; -webkit-text-fill-color: #8b3f12; }
 
 /* 流年命宮醒目標示：與本命命宮紫底、身宮綠底分開，手機／桌面／列印都用邊框與徽章辨識。 */
-.flowYearLifeSummary,.flowYearLifeCenter{margin:0;padding:8px 10px;border:2px solid #f0c14b;border-radius:10px;background:#4a220c;color:#ffe7a3;font-size:14px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
-.flowYearLifeCenter{font-size:12px;padding:6px 8px}
+.flowYearLifeSummary,.flowYearLifeCenter{margin:0;padding:8px 10px;border:2px solid #f0c14b;border-radius:10px;background:#4a220c;color:#ffe7a3;font-size:calc(14px * var(--ts, 1));font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.flowYearLifeCenter{font-size:calc(12px * var(--ts, 1));padding:6px 8px}
 .flowYearLife{background:#4a1c12!important;box-shadow:inset 0 0 0 3px #f0c14b,inset 0 0 0 6px #c43b2a;z-index:1}
 .life.flowYearLife{background:#4a1c12!important}
 .body.flowYearLife{background:#4a1c12!important}
-.flowYearLifeBadge{display:inline-block;max-width:100%;padding:2px 7px;border-radius:999px;background:#c43b2a;color:#fff7d6;font-size:11px;font-weight:900;line-height:1.35;letter-spacing:.01em;overflow-wrap:anywhere;white-space:normal}
+.flowYearLifeBadge{display:inline-block;max-width:100%;padding:2px 7px;border-radius:999px;background:#c43b2a;color:#fff7d6;font-size:calc(11px * var(--ts, 1));font-weight:900;line-height:1.35;letter-spacing:.01em;overflow-wrap:anywhere;white-space:normal}
 @media(max-width:767px){
- .flowYearLifeSummary{font-size:13px;padding:8px}
- .flowYearLifeBadge{font-size:10px;padding:2px 5px}
- .ziweiScroll .flowYearLifeBadge{font-size:10px}
+ .flowYearLifeSummary{font-size:calc(13px * var(--ts, 1));padding:8px}
+ .flowYearLifeBadge{font-size:calc(10px * var(--ts, 1));padding:2px 5px}
+ .ziweiScroll .flowYearLifeBadge{font-size:calc(10px * var(--ts, 1))}
 }
 .printPreview .flowYearLifeSummary,.printPreview .flowYearLifeCenter{background:#fff4d6!important;color:#6b1d16!important;border:2px solid #9b2f2a!important}
 .printPreview .flowYearLife{background:#fff4d6!important;border:3px solid #9b2f2a!important;box-shadow:none!important}
@@ -3829,10 +3829,10 @@ details[open] > summary .moreHint::after {
   flex-direction: column;
   justify-content: space-evenly;
   align-items: center;
-  padding: 2.2mm 0;
+  padding: 1.8mm 0;
   box-sizing: border-box;
   font-family: var(--print-brush-font) !important;
-  font-size: 15.5pt;
+  font-size: 27.5pt;
   letter-spacing: 0;
   line-height: 1;
 }
@@ -4100,5 +4100,69 @@ details[open] > summary .moreHint::after {
     background-color: #3a2c1c !important;
     color: #f6e2a8 !important;
     -webkit-text-fill-color: #f6e2a8;
+  }
+}
+
+/* 2026-12-29 列印特星神煞：各柱由上往下、同行高；彩色客戶版吉金凶紅。
+   不改格高、不改網頁版、黑白日常版仍黑字。 */
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow td {
+  vertical-align: top;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars > div,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars ul {
+  height: 100%;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
+  font-size: 17px !important;
+  line-height: 1.42 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"],
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"] a {
+  color: #75580a !important;
+  -webkit-text-fill-color: #75580a !important;
+  -webkit-text-stroke: 0.28px #5c4508;
+  paint-order: stroke fill;
+}
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"],
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"] a {
+  color: #a52a2a !important;
+  -webkit-text-fill-color: #a52a2a !important;
+  -webkit-text-stroke: 0.28px #7a1f1f;
+  paint-order: stroke fill;
+}
+.printPreview.monochrome .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
+.printPreview.monochrome .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+@media print {
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"],
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"] a {
+    color: #75580a !important;
+    -webkit-text-fill-color: #75580a !important;
+    -webkit-text-stroke: 0.28px #5c4508;
+    paint-order: stroke fill;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"],
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"] a {
+    color: #a52a2a !important;
+    -webkit-text-fill-color: #a52a2a !important;
+    -webkit-text-stroke: 0.28px #7a1f1f;
+    paint-order: stroke fill;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
   }
 }

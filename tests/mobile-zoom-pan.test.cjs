@@ -73,8 +73,16 @@ const switchSource = read('components/HomeToolsCard.tsx');
 yes(switchSource.includes('aria-pressed') && switchSource.includes('saveTextSize'), '開關要標示目前選擇並記住');
 // 頁面自己寫死像素的手機字級也要隨倍率
 for (const f of ['app/ghost-asura/ghost-asura.module.css', 'app/dual-chart/dual-chart.module.css']) {
-  const tail = read(f).slice(read(f).lastIndexOf('手機字體再加大一階'));
-  yes(!/font-size:\s*\d+px/.test(tail), f + ' 的手機字級要隨倍率（calc … var(--ts)）');
+  const css = read(f);
+  const start = css.lastIndexOf('手機字體再加大一階');
+  yes(start >= 0, f + ' 必須有手機字級區段');
+  require('postcss').parse(css).walkDecls('font-size', decl => {
+    if (decl.source.start.offset < start || !/^\d+(?:\.\d+)?px\b/.test(decl.value)) return;
+    // 固定紙張預覽維持原尺寸，混合選擇器仍要檢查每個非列印分支。
+    const previewOnly = decl.parent.type === 'rule' &&
+      decl.parent.selectors.every(selector => /^\.printPreview(?:\s|\.|:not\(|$)/.test(selector));
+    yes(previewOnly, f + ':' + decl.source.start.line + ' 的手機字級要隨倍率（calc … var(--ts)）');
+  });
 }
 
 // 7. 首頁工具列：盾牌與字體大小是同一個整體（盾牌認領工具列的兩個位置，其他頁維持原位）
