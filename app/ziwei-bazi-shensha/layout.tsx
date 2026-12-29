@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   // 專屬桌面捷徑：親友可把這一頁加到電腦或手機桌面，圖示是 0800 盾牌。
   manifest: '/manifest-ziwei-bazi-shensha.webmanifest',
-  icons: { icon: '/pwa/shensha-0800-192.png', apple: '/pwa/shensha-0800-192.png' },
+  icons: { icon: '/pwa/shensha-0800-192.png', apple: '/pwa/shensha-0800-apple-180.png' },
   appleWebApp: { capable: true, title: '紫微八字', statusBarStyle: 'black-translucent' },
   openGraph: {
     title: shareTitle,
