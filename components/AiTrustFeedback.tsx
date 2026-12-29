@@ -2,10 +2,10 @@
 import { useState } from 'react';
 import FeedbackForm from '@/app/components/home-trust/FeedbackForm';
 import { useHomeVote } from './useHomeTrust';
-import { HOME_TRUST_OFFLINE_NOTE } from '@/lib/home-trust-sync';
+import { HOME_TRUST_STATUS_SLOT_STYLE } from '@/lib/home-trust-sync';
 
 export default function AiTrustFeedback({ className = '' }: { className?: string }) {
-  const { counts, message, busy, vote, lastVote, offline } = useHomeVote();
+  const { counts, message, busy, vote, lastVote, statusNote } = useHomeVote();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const feedbackVote = lastVote === 'disagree' ? 'DISAGREE' : 'AGREE';
   const countsReady = Boolean(counts);
@@ -21,11 +21,11 @@ export default function AiTrustFeedback({ className = '' }: { className?: string
       <div className="mt-2 grid min-w-0 grid-cols-2 gap-1 sm:gap-1.5">
         <div className="home-ai-feedback-stat home-ai-feedback-stat--like">
           <p className="text-[9px] font-bold leading-none text-amber-100/80">認同</p>
-          <p className="top-feedback-count relative mt-1 text-sm font-bold leading-tight text-amber-100">{countsReady ? counts!.agreeCount : message ? '暫時無法取得' : '載入中'}</p>
+          <p className="top-feedback-count relative mt-1 text-sm font-bold leading-tight text-amber-100" style={{ minHeight: '1.25em', width: '100%', textAlign: 'center' }}>{countsReady ? counts!.agreeCount : message ? '暫時無法取得' : '載入中'}</p>
         </div>
         <div className="home-ai-feedback-stat home-ai-feedback-stat--disagree">
           <p className="text-[9px] font-bold leading-none text-cyan-100/80">不認同</p>
-          <p className="top-feedback-count relative mt-1 text-sm font-bold leading-tight text-cyan-100">{countsReady ? counts!.disagreeCount : message ? '暫時無法取得' : '載入中'}</p>
+          <p className="top-feedback-count relative mt-1 text-sm font-bold leading-tight text-cyan-100" style={{ minHeight: '1.25em', width: '100%', textAlign: 'center' }}>{countsReady ? counts!.disagreeCount : message ? '暫時無法取得' : '載入中'}</p>
         </div>
       </div>
       <div className="mt-2 grid min-w-0 grid-cols-2 gap-1 sm:gap-1.5">
@@ -40,7 +40,7 @@ export default function AiTrustFeedback({ className = '' }: { className?: string
       >
         意見回饋
       </button>
-      {offline && <p data-home-trust-offline className="mt-2 max-w-full break-words text-[10px] leading-tight text-[color:var(--text-sub)] sm:text-[11px]">{HOME_TRUST_OFFLINE_NOTE}</p>}
+      <p data-home-trust-status data-home-trust-offline={statusNote.trim() ? 'yes' : 'no'} style={HOME_TRUST_STATUS_SLOT_STYLE}>{statusNote}</p>
       {message && <p role="status" className="mt-2 text-xs">{message}</p>}
       {feedbackOpen && (
         <FeedbackForm
