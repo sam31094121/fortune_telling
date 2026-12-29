@@ -136,6 +136,24 @@
   "rule": "八字沿用《易經》來源治理（docs/技能戰鬥檔案/易經/來源治理.md）：交叉比對的來源、權威性的檔案、大數據的來源；狀態由 lib/iching-source-gate.ts 計算，不得手填 VERIFIED。",
   "sources": [
     {
+      "source_id": "S-BAZI-ASURA-CARD-INDEX",
+      "author": "專案維護者",
+      "locator": "lib/asura-classical-knowledge.ts 的 bazi、nameology-bazi → lib/classical-page-citations.ts",
+      "tracked_path": "lib/asura-classical-knowledge.ts",
+      "data_type": "典籍定位索引",
+      "kind": "專案內部資料",
+      "can_cite": "待查核",
+      "can_reproduce": "待查核",
+      "bulk_extraction": "待查核",
+      "automated_crawl": "待查核",
+      "training_use": "待查核",
+      "license_terms": "僅供追溯，轉用條款待查核",
+      "accessed_at": "2026-12-29",
+      "edition": "專案 52fe860",
+      "trust": "C",
+      "note": "維基文庫《三命通會》四庫全書本提要著錄十二卷，《淵海子平》錄文有〈看命入式〉，《滴天髓》錄文有〈通天論〉。保留署名及傳本差異，索引不作獨立交叉證據。"
+    },
+    {
       "source_id": "S-NDL-CINII-XINGXUE-CATALOG",
       "author": "日本國立國會圖書館 NDL Search；資料提供者 CiNii Books／國立情報學研究所",
       "locator": "https://ndlsearch.ndl.go.jp/books/R100000136-I1971430859862965700",
@@ -970,6 +988,54 @@
     }
   ],
   "claims": [
+    {
+      "claim_id": "C-BAZI-ASURA-ELEMENT-READING",
+      "title": "五元素與十神點閱解說",
+      "domain": "八字阿修羅資料適用範圍",
+      "files": [
+        "lib/bazi-five-element-asura-reading.ts"
+      ],
+      "authority_files": [
+        "S-BAZI-ASURA-CARD-INDEX"
+      ],
+      "big_data_sources": [],
+      "cross_references": [],
+      "conflicts": [],
+      "status": "PENDING_POOL",
+      "note": "引用 bazi.sources，天干、地支與藏干計數取自傳入資料。白話及數值組合屬專案轉譯，未逐句核定為原典。"
+    },
+    {
+      "claim_id": "C-BAZI-ASURA-CARD-03",
+      "title": "八字命盤典籍索引",
+      "domain": "八字阿修羅資料適用範圍",
+      "files": [
+        "docs/技能戰鬥檔案/鬼魅阿修羅/全站十七卡話術技能/03-bazi.md"
+      ],
+      "authority_files": [
+        "S-BAZI-ASURA-CARD-INDEX"
+      ],
+      "big_data_sources": [],
+      "cross_references": [],
+      "conflicts": [],
+      "status": "PENDING_POOL",
+      "note": "僅核對三書及篇章定位，未據此核定個別命盤、旺衰取法或口語斷句。"
+    },
+    {
+      "claim_id": "C-BAZI-ASURA-CARD-10",
+      "title": "八字姓名學典籍索引",
+      "domain": "八字阿修羅資料適用範圍",
+      "files": [
+        "docs/技能戰鬥檔案/鬼魅阿修羅/全站十七卡話術技能/10-nameology-bazi.md"
+      ],
+      "authority_files": [
+        "S-BAZI-ASURA-CARD-INDEX"
+      ],
+      "big_data_sources": [],
+      "cross_references": [],
+      "conflicts": [],
+      "status": "PENDING_POOL",
+      "note": "三書只供八字部分對讀。姓名筆畫五格屬現代技法，不能以三書核定姓名配分或補洩效果。"
+    },
     {
       "claim_id": "C-BAZI-ANNUAL-PATTERN-NAME",
       "title": "流年格局名稱｜沿用補充判格月令分類逐年取名",

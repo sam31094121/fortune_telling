@@ -19,6 +19,24 @@
   "rule": "紫微斗數沿用《易經》來源治理（docs/技能戰鬥檔案/易經/來源治理.md）：交叉比對的來源、權威性的檔案、大數據的來源；狀態由 lib/iching-source-gate.ts 計算，不得手填 VERIFIED。",
   "sources": [
     {
+      "source_id": "S-ZWDS-FLOW-YEAR-PROJECT",
+      "author": "專案維護者",
+      "locator": "lib/ziwei-flow-year-life-palace.ts 的 defaultZiweiFlowYear、resolveZiweiFlowYearLifePalace",
+      "tracked_path": "lib/ziwei-flow-year-life-palace.ts",
+      "data_type": "年界與宮位對照實作",
+      "kind": "專案內部資料",
+      "can_cite": "待查核",
+      "can_reproduce": "待查核",
+      "bulk_extraction": "待查核",
+      "automated_crawl": "待查核",
+      "training_use": "待查核",
+      "license_terms": "僅供追溯，轉用條款待查核",
+      "accessed_at": "2026-12-29",
+      "edition": "專案 52fe860",
+      "trust": "C",
+      "note": "2026-12-26 程式註記只證明專案設定，不作古籍證據。"
+    },
+    {
       "source_id": "S-ZIWEI-JSON",
       "author": "本站",
       "locator": "docs/技能戰鬥檔案/紫微斗數/紫微斗數.json",
@@ -497,6 +515,22 @@
     }
   ],
   "claims": [
+    {
+      "claim_id": "C-ZWDS-FLOW-YEAR-PROJECT",
+      "title": "流年命宮年度選取及同支宮位對應",
+      "domain": "紫微年度標示的專案規則",
+      "files": [
+        "lib/ziwei-flow-year-life-palace.ts"
+      ],
+      "authority_files": [
+        "S-ZWDS-FLOW-YEAR-PROJECT"
+      ],
+      "big_data_sources": [],
+      "cross_references": [],
+      "conflicts": [],
+      "status": "PENDING_POOL",
+      "note": "臺北公曆年下限 2027 為專案設定，依 yearPillarOf 的年支比對既有宮位。《紫微斗數全書》卷二斗君相關文字不足以核定此年界或同支宮位即流年命宮。取法待核，不恢復年度框。"
+    },
     {
       "claim_id": "C-ZIWEI-CHART",
       "title": "紫微斗數排盤正確性（命宮、十二宮、十四主星、三方四正、真太陽時）",

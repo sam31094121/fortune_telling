@@ -59,14 +59,24 @@ try {
     assert.ok(display.columns.some((column) => column.heading === item.columnLabel && column.seals.some((seal) => seal.name === item.name)));
     assert.ok(basis.answer.includes(item.name));
   }
-  const withoutReferences = structuredClone(display);
+  const withoutReferences = { ...display, sections: display.sections.map(item => ({ ...item })) };
   for (const item of withoutReferences.sections) delete item.guidance;
+  // A missing reference affects evidence, not an independently computed conclusion.
+  assert.deepEqual(conversationFromDisplay(withoutReferences, 'present', 'summary', voice), first);
+  assert.ok(section.narrative?.trim());
+  const revised = { ...display, sections: display.sections.map(item => item === section
+    ? { ...item, narrative: null, blocks: [], lead: '' } : item) };
+  assert.equal(conversationFromDisplay(revised, 'present', 'summary', voice).status, 'UNAVAILABLE');
+  assert.deepEqual(conversationFromDisplay(revised, 'present', 'why', voice), basis);
+  const past = conversationFromDisplay(revised, 'past', 'summary', voice);
+  assert.equal(past.answer, conversationFromDisplay(display, 'past', 'summary', voice).answer);
+  assert.ok(!past.options.some(option => option.id === 'topic:present'));
   const noBasis = conversationFromDisplay(withoutReferences, 'present', 'why', voice);
   assert.equal(noBasis.status, 'UNAVAILABLE');
   assert.deepEqual(noBasis.basis, []);
   assert.ok(noBasis.answer.includes('沒有可對應'));
   assert.ok(noBasis.options.some((option) => option.id === 'intent:action'));
-  const mismatchedReferences = structuredClone(display);
+  const mismatchedReferences = { ...display, sections: display.sections.map(item => ({ ...item })) };
   const badSection = mismatchedReferences.sections.find((item) => item.key === 'pillars');
   badSection.guidance = { related: [{ id: 'not-a-real-id', columnKey: 'year', name: display.columns[0].seals[0]?.name || '同名印記', ageText: '' }] };
   assert.deepEqual(conversationBasis(mismatchedReferences, badSection), [], 'same display name does not prove a stable ID');
@@ -76,7 +86,7 @@ try {
     const linked = conversationBasis(display, linkedSection);
     assert.equal(linked.length, 1);
     assert.equal(linked[0].name, sample.seal.name, 'actual current card label wins over stale reference label');
-    const removed = structuredClone(display);
+    const removed = { ...display, columns: display.columns.map(column => ({ ...column })) };
     removed.columns.find((column) => column.key === sample.column.key).seals = [];
     assert.deepEqual(conversationBasis(removed, linkedSection), [], 'removed target cannot cite a different card');
   }
