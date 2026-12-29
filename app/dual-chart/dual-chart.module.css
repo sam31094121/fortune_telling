@@ -3723,7 +3723,7 @@ details[open] > summary .moreHint::after {
   max-height: 297mm;
   margin-left: auto;
   margin-right: auto;
-  padding: 3.5mm 2mm 3mm;
+  padding: 1.6mm 2mm 0.8mm;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -3736,21 +3736,24 @@ details[open] > summary .moreHint::after {
 .printPreview .fusedChart .baziMain {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  align-content: stretch;
   min-height: 0;
 }
 .printPreview .fusedChart .baziMain > .pillarGrid { font-size: 14.5pt; }
 .printPreview .fusedChart .baziMain > .pillarGrid .largeGlyph td {
   font-size: 26pt;
-  padding-block: 5px;
+  padding-block: 1px;
+  line-height: 1;
 }
 .printPreview .fusedChart .baziMain > .pillarGrid td .stack,
 .printPreview .fusedChart .baziMain > .pillarGrid td {
-  line-height: 1.28;
+  line-height: 1.08;
 }
 .printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
 .printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
   font-size: 15.5px !important;
-  line-height: 1.38 !important;
+  line-height: 1.08 !important;
 }
 .printPreview .fusedChart .baziSidebar .summaryGrid.elementReading dt {
   font-size: 10.5pt !important;
@@ -3774,9 +3777,12 @@ details[open] > summary .moreHint::after {
   font-size: 12.5px;
 }
 .printPreview .fusedChart .relations h3 { font-size: 14px; }
-.printPreview .fusedChart .baziMain > .luckGrid { font-size: 13px; }
+.printPreview .fusedChart .baziMain > .luckGrid { font-size: 13px; margin-top: 0.6mm; }
 .printPreview .fusedChart .baziMain > .luckGrid b { font-size: 19.5px; }
-.printPreview .fusedChart .birthBand > .ownerNameField { min-height: 13mm; }
+.printPreview .fusedChart .baziMain > .luckGrid th,
+.printPreview .fusedChart .baziMain > .luckGrid td { padding-block: 2px; }
+.printPreview .fusedChart .birthBand > .ownerNameField { min-height: 11mm; }
+.printPreview .fusedChart .birthBand { padding-block: 1mm; }
 .printPreview .fusedChart .ownerNameText { font-size: 20pt; }
 .printPreview .fusedChart .printLunarBirth { font-size: 14.5pt; }
 .printPreview .fusedChart .baziMain > .elementSummary {
@@ -3789,6 +3795,10 @@ details[open] > summary .moreHint::after {
   position: relative;
   z-index: 2;
   background: inherit;
+  margin-top: 0;
+  padding-top: 2px !important;
+  font-size: 11px;
+  line-height: 1.15;
 }
 .printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
 .printPreview .fusedChart .seasonStar {
@@ -3886,8 +3896,8 @@ details[open] > summary .moreHint::after {
   paint-order: stroke fill;
 }
 .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='金'] {
-  color: #6f4e08 !important;
-  -webkit-text-fill-color: #6f4e08;
+  color: #d4a017 !important;
+  -webkit-text-fill-color: #d4a017;
 }
 .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='木'] {
   color: #0d542c !important;
@@ -3902,8 +3912,8 @@ details[open] > summary .moreHint::after {
   -webkit-text-fill-color: #8f1616;
 }
 .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='土'] {
-  color: #7a3a0c !important;
-  -webkit-text-fill-color: #7a3a0c;
+  color: #8d4b0c !important;
+  -webkit-text-fill-color: #8d4b0c;
 }
 @media print {
   .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid,
@@ -3935,5 +3945,124 @@ details[open] > summary .moreHint::after {
     background-color: #efe4d0 !important;
     color: #1c1610 !important;
     -webkit-text-fill-color: #1c1610;
+  }
+}
+
+/* 2026-12-29 複審：五行圖外框與四柱／大運同寬，左欄對齊，藏干不折行，彩色大運再升級。 */
+.printPreview .fusedChart .baziColumns {
+  padding-top: 0;
+  align-items: stretch;
+}
+.printPreview .fusedChart h2 { margin-bottom: 0.6mm; }
+.printPreview .fusedChart .baziPrintTitle { height: 7mm; }
+.printPreview .fusedChart .birthBand { margin-bottom: 1.2mm; margin-top: 0; }
+.printPreview .fusedChart .baziColumns { padding-top: 0; }
+.printPreview .fusedChart .baziSidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 1.2mm;
+}
+.printPreview .fusedChart .baziSidebar > .relations { margin-top: 0; }
+.printPreview .fusedChart .baziSidebar > .summaryGrid,
+.printPreview .fusedChart .baziSidebar > .baziAnnualBlock {
+  flex: 1 1 auto;
+}
+.printPreview .fusedChart .baziSidebar > .baziAnnualBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.printPreview .fusedChart .printNotes {
+  margin-top: 0;
+  padding-bottom: 0 !important;
+  flex: 0 0 auto;
+}
+.printPreview .fusedChart .printNoteLines {
+  margin-top: 1.4mm;
+  padding-bottom: 1.2mm;
+  gap: 2.6mm;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(4) td {
+  white-space: nowrap !important;
+  letter-spacing: -0.06em;
+  font-size: 12.5pt;
+}
+.printPreview .fusedChart .baziMain > .elementSummary {
+  flex: 1 1 auto;
+  width: 100%;
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+.printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
+.printPreview .fusedChart .seasonStar {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0.4mm 0 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.printPreview .fusedChart .seasonStar svg {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: 400 / 412;
+  flex: 0 0 auto;
+  align-self: center;
+}
+.printPreview .fusedChart .seasonStar svg text[data-ten-god-label] {
+  font-size: 26px !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid {
+  border-color: #a7843e !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th:not(.annualRange) {
+  background: #3a2c1c !important;
+  background-color: #3a2c1c !important;
+  color: #f6e2a8 !important;
+  -webkit-text-fill-color: #f6e2a8;
+  border-color: #c4a15a !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(1) td {
+  background: #fbf6ec !important;
+  background-color: #fbf6ec !important;
+  color: #3d3428 !important;
+  -webkit-text-fill-color: #3d3428;
+  box-shadow: inset 0 -1px 0 #e4d3a8;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(2) td {
+  background-color: #fffaf0 !important;
+  background-image: linear-gradient(180deg, #fffdf8 0%, #f6e7c4 100%) !important;
+  border-color: #c9a45a !important;
+  box-shadow: inset 0 1px 0 #f0dca8, inset 0 -1px 0 #dcc48a;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(3) td {
+  background: #efe0c4 !important;
+  background-color: #efe0c4 !important;
+  color: #2c241c !important;
+  -webkit-text-fill-color: #2c241c;
+  box-shadow: inset 0 1px 0 #dcc89a;
+}
+@media print {
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(2) td {
+    background-color: #fffaf0 !important;
+    background-image: linear-gradient(180deg, #fffdf8 0%, #f6e7c4 100%) !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th:not(.annualRange) {
+    background: #3a2c1c !important;
+    background-color: #3a2c1c !important;
+    color: #f6e2a8 !important;
+    -webkit-text-fill-color: #f6e2a8;
   }
 }
