@@ -15,7 +15,7 @@ import { DualChartTenGodGuide } from '@/components/bazi/customer/DualChartTenGod
 import BaziElementReading from './BaziElementReading';
 import ShenShaSourceEvidence, { ShenShaComparisonSummary, ShenShaEvidenceLinks } from '@/components/bazi/customer/ShenShaSourceEvidence';
 import { shenShaDisplayCopy, shenShaDisplayNames } from '@/lib/iching-shensha-display-copy'; // imported correctly
-import { printShenShaInk } from '@/lib/print-shensha-ink';
+import { printAnnualShenShaInk, printLifeStageAgeInk, printShenShaInk, printTenGodInk, printTwelveStageInk } from '@/lib/print-shensha-ink';
 import { buildGhostAsuraReading } from '@/features/ghost-asura';
 import { GhostAsuraCard } from '@/features/ghost-asura/components/GhostAsuraCard';
 
@@ -53,12 +53,12 @@ export function PillarGrid({ result, compact = false, language = 'zh', shenshaCa
     {!compact && shenshaCards && result.specialStars?.card?.unavailableNotice && <caption className={result.specialStars.unavailableRules?.length === 1 && result.specialStars.unavailableRules[0].id === 'xueren' ? styles.bloodbladeUnavailableNotice : undefined} style={{ captionSide: 'bottom', textAlign: 'left', padding: '6px 0', fontSize: '12px', lineHeight: 1.5 }}>{result.specialStars.card.unavailableNotice}</caption>}
     <thead><tr>{order.map(key => <th key={key} scope="col">{labels[key]}柱</th>)}<th>項目</th></tr></thead>
     <tbody>
-      {row('主星', key => pc.pillarDetails[key].stemTenGod)}
+      {row('主星', key => { const name = pc.pillarDetails[key].stemTenGod; const ink = printTenGodInk(name); return ink ? <span data-print-ink={ink}>{name}</span> : name; })}
       {row('天干', key => <>{compact ? <BaziInk element={pc.pillarDetails[key].stemElement}>{pc.pillarDetails[key].ganzhi[0]}</BaziInk> : pc.pillarDetails[key].ganzhi[0]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement} data-element={core.pillars[key].element}>{core.pillars[key].element}</small>}</>, styles.largeGlyph)}
       {row('地支', key => <>{compact ? <BaziInk element={pc.pillarDetails[key].branchElement}>{pc.pillarDetails[key].ganzhi[1]}</BaziInk> : pc.pillarDetails[key].ganzhi[1]}{shenshaCards && core.pillars[key] !== 'UNKNOWN' && <small className={styles.pillarElement} data-element={core.pillars[key].branchElement}>{core.pillars[key].branchElement}</small>}</>, styles.largeGlyph)}
       {row('藏干', key => pc.hiddenStemStructure[key].map(h => h.stem).join('　'))}
-      {row('副星', key => pc.hiddenStemStructure[key].map(h => <span className={styles.stack} key={h.stem}>{h.tenGod}</span>))}
-      {row('十二運', key => <>{core.twelveStages[key]}{!compact && shenshaCards && result.pillarLifeStages && <span className={styles.stack} data-pillar-life-stage={key} title={result.pillarLifeStages.basis}>{result.pillarLifeStages.byPillar[key]}</span>}</>)}
+      {row('副星', key => pc.hiddenStemStructure[key].map(h => { const ink = printTenGodInk(h.tenGod); return <span className={styles.stack} key={h.stem} data-print-ink={ink ?? undefined}>{h.tenGod}</span>; }))}
+      {row('十二運', key => { const stage = String(core.twelveStages[key]); const ink = printTwelveStageInk(stage); return <>{ink ? <span data-print-ink={ink}>{stage}</span> : stage}{!compact && shenshaCards && result.pillarLifeStages && <span className={styles.stack} data-pillar-life-stage={key} data-print-age-ink={printLifeStageAgeInk()} title={result.pillarLifeStages.basis}>{result.pillarLifeStages.byPillar[key]}</span>}</>; })}
       {!compact && (shenshaCards && result.specialStars?.card?.columns.length ? <tr id="shensha-grid" className={`${styles.shenshaRow} ${styles.embeddedShenShaRow}`}>
         {order.map(key => <td key={key} data-shensha-pillar={key}><div className={styles.shenshaPillars}>
           {result.specialStars.card.columns.filter(col => col.pillar === key).map(col => <ShenShaPillarCard key={col.pillar} column={col} showHeading={false} />)}
@@ -510,8 +510,8 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
             <tr>{slice.map(a => a === annual[0]
               ? <th key="range" rowSpan={3} className={styles.annualRange} aria-label={`流年 ${annual[1].year} 至 ${annual.at(-1)?.year}`}><span>流年</span><span>{annual[1].year}</span><span className={styles.annualRangeDivider} aria-hidden="true">～</span><span>{annual.at(-1)?.year}</span></th>
               : <th key={a.year} {...currentCol(a, 'colTop')} data-annual-row="liunian">{a.year}<small>{a.age}虛歲</small>{a.year === currentTaipeiYear && <CurrentYearBadge block />}</th>)}<th className={styles.annualRowLabel} scope="row" data-annual-row="liunian">流年</th></tr>
-            <tr>{yearCells.map(a => <td key={a.year} {...currentCol(a, 'colMid')} data-annual-row="ganzhi"><b>{a.ganzhi}</b><span>{a.stemGod}</span><span>{a.branchGod}</span></td>)}<th className={styles.annualRowLabel} scope="row" data-annual-row="ganzhi">干支</th></tr>
-            <tr>{yearCells.map(a => { const cur = currentCol(a, 'colBottom'); return <td key={a.year} {...cur} className={cur.className ? styles.annualShensha + ' ' + cur.className : styles.annualShensha} data-annual-row="shensha" title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>; })}<th className={styles.annualRowLabel} scope="row" data-annual-row="shensha">神煞</th></tr>
+            <tr>{yearCells.map(a => <td key={a.year} {...currentCol(a, 'colMid')} data-annual-row="ganzhi"><b>{a.ganzhi}</b><span data-print-ink={printTenGodInk(a.stemGod) ?? undefined}>{a.stemGod}</span><span data-print-ink={printTenGodInk(a.branchGod) ?? undefined}>{a.branchGod}</span></td>)}<th className={styles.annualRowLabel} scope="row" data-annual-row="ganzhi">干支</th></tr>
+            <tr>{yearCells.map(a => { const cur = currentCol(a, 'colBottom'); const ink = a.annualShenSha?.name ? printAnnualShenShaInk(a.annualShenSha.name) : undefined; return <td key={a.year} {...cur} className={cur.className ? styles.annualShensha + ' ' + cur.className : styles.annualShensha} data-annual-row="shensha" data-print-ink={ink} title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>; })}<th className={styles.annualRowLabel} scope="row" data-annual-row="shensha">神煞</th></tr>
           </tbody></table>;
           })}
           <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>
