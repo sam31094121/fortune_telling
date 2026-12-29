@@ -3805,9 +3805,11 @@ details[open] > summary .moreHint::after {
   z-index: 2;
   background: inherit;
   margin-top: 0;
-  padding-top: 2px !important;
-  font-size: 11px;
-  line-height: 1.15;
+  /* 2026-12-29：頁尾字距分隔線至少 1mm，兩行不重疊。只加必要行高，避免其他區塊被擠縮。 */
+  padding-top: 1.95mm !important;
+  padding-bottom: 0;
+  font-size: 10px;
+  line-height: 1.32;
 }
 .printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
 .printPreview .fusedChart .seasonStar {
