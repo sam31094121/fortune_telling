@@ -79,4 +79,10 @@ test('trust card source keeps shared reading, slow visible refresh, and honest o
   assert.equal(sync.HOME_TRUST_FEEDBACK_LOCAL_NOTE, '目前暫時無法送出，已先存在此裝置，恢復後會自動補送');
   assert.equal(sync.homeTrustStatusNote(true, false), '確認中・此裝置紀錄');
   assert.equal(sync.homeTrustStatusNote(false, true), '暫時離線，僅顯示此裝置紀錄');
+  assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.fontSize, 14);
+  assert.ok(sync.HOME_TRUST_STATUS_SLOT_STYLE.fontWeight >= 600);
+  assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.whiteSpace, 'nowrap');
+  assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.height, sync.HOME_TRUST_STATUS_SLOT_STYLE.minHeight);
+  assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.minHeight, sync.HOME_TRUST_STATUS_SLOT_STYLE.maxHeight);
+  assert.equal(sync.HOME_TRUST_RATE_LIMIT_NOTE, '操作太頻繁，請稍後再試。');
 });

@@ -1,16 +1,16 @@
 /*
   2026-10-17 vote guard：首頁「認同／不認同」投票的伺服器端節流（純邏輯、無外部相依，方便單元測試）。
 
-  - 同一個 IP：兩次投票至少間隔 VOTE_MIN_INTERVAL_MS；每 VOTE_WINDOW_MS 最多 VOTE_WINDOW_MAX 票。
+  - 同一個 IP：每 VOTE_WINDOW_MS 最多 VOTE_WINDOW_MAX 票。一般訪客按一次、連按幾次、或重新整理後再按，都不會被擋。
   - 同一個事件編號（eventId）重送：不佔額度。已確認寫入的事件直接判定為重複，不再 +1；
     還在處理中的重送照常交給資料庫（資料庫本身也以事件編號去重）。
   - 全部存在記憶體 Map：有筆數上限，並在每次呼叫時順手清掉過期資料，不開計時器、不會洩漏。
   - 這是「擋灌票」的輕量防線，不是安全邊界：多台伺服器各自計數；同一 IP 後面的多位真人（公司網路、電信 NAT）共用額度。
 */
 
-export const VOTE_MIN_INTERVAL_MS = 1_500;
-export const VOTE_WINDOW_MS = 10 * 60_000;
-export const VOTE_WINDOW_MAX = 30;
+export const VOTE_MIN_INTERVAL_MS = 0;
+export const VOTE_WINDOW_MS = 60_000;
+export const VOTE_WINDOW_MAX = 40;
 export const VOTE_LIMITER_MAX_KEYS = 5_000;
 export const VOTE_EVENT_TTL_MS = 10 * 60_000;
 export const VOTE_EVENT_MAX = 10_000;
@@ -66,7 +66,7 @@ export function checkVoteRateLimit(ip: string, eventId: string | null, now: numb
 
   const bucket = voteBuckets.get(ip);
   if (bucket) {
-    if (now - bucket.last < VOTE_MIN_INTERVAL_MS) return 'limited';
+    if (VOTE_MIN_INTERVAL_MS > 0 && now - bucket.last < VOTE_MIN_INTERVAL_MS) return 'limited';
     if (now - bucket.windowStart >= VOTE_WINDOW_MS) {
       bucket.windowStart = now;
       bucket.count = 0;

@@ -17,6 +17,7 @@ import {
   HOME_TRUST_READ_INTERVAL_MS,
   HOME_TRUST_VISIBLE_COOLDOWN_MS,
   createSharedHomeTrustRead,
+  HOME_TRUST_RATE_LIMIT_NOTE,
   homeTrustStatusNote,
   newHomeTrustEventId,
   shouldRefreshHomeTrust,
@@ -102,6 +103,19 @@ function acceptFallback(value: HomeTrustSnapshot) {
   });
 }
 
+class HomeTrustRateLimitError extends Error {
+  readonly rateLimited = true;
+  readonly userMessage: string;
+  constructor(message: string) {
+    super('rate-limited');
+    this.userMessage = message;
+  }
+}
+
+function isHomeTrustRateLimitError(error: unknown): error is HomeTrustRateLimitError {
+  return Boolean(error && typeof error === 'object' && (error as HomeTrustRateLimitError).rateLimited);
+}
+
 async function postHomeTrustKind(kind: HomeTrustKind, eventId: string) {
   const response = await fetch(`/api/home-trust/${kind}`, {
     method: 'POST',
@@ -110,6 +124,12 @@ async function postHomeTrustKind(kind: HomeTrustKind, eventId: string) {
     signal: AbortSignal.timeout(8000),
   });
   const data = await readJson(response);
+  if (response.status === 429) {
+    const message = typeof data?.message === 'string' && data.message.trim()
+      ? data.message.trim()
+      : HOME_TRUST_RATE_LIMIT_NOTE;
+    throw new HomeTrustRateLimitError(message);
+  }
   if (!response.ok || !data?.ok || !isHomeTrustSnapshot(data)) throw new Error('unavailable');
   return data as HomeTrustSnapshot;
 }
@@ -124,7 +144,13 @@ async function flushPendingHomeTrust() {
         clearHomeTrustPendingVote(storage, pending.eventId);
         acceptCloud(data);
         window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: { ...data, force: true } }));
-      } catch {
+      } catch (error) {
+        if (isHomeTrustRateLimitError(error)) {
+          setSharedState({
+            ...sharedState,
+            message: error.userMessage,
+          });
+        }
         return;
       }
     }
@@ -266,7 +292,14 @@ export function useHomeTrust() {
       window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: recovering ? { ...data, force: true } : data }));
       if (recovering) await flushPendingHomeTrust();
       return true;
-    } catch {
+    } catch (error) {
+      if (isHomeTrustRateLimitError(error)) {
+        setSharedState({
+          ...sharedState,
+          message: error.userMessage,
+        });
+        return false;
+      }
       const snapshot = applyHomeTrustLocalIncrement(browserStorage(), kind, eventId);
       acceptFallback(snapshot);
       window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: snapshot }));

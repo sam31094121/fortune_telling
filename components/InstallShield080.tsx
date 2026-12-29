@@ -173,6 +173,8 @@ function HomeInstallShield080() {
       // 掛在 body 最後面（頁面內容之後），是一般排版元素，不是 fixed。
       host = document.createElement('div');
       host.setAttribute('data-install-shield-inline-host', '080');
+      // 先藏起來，等工具列位置就緒再顯示，避免首頁頂端閃出「存到桌面」把整頁往下推。
+      host.style.display = 'none';
       document.body.appendChild(host);
       hostRef.current = host;
       setPhoneHost(host);
@@ -254,13 +256,27 @@ function HomeInstallShield080() {
         return;
       }
       setSlots(null);
+      if (pathname === '/') {
+        const homeSlot = document.querySelector('[data-install-shield-slot]');
+        // 首頁工具列還在水合或已在畫面上：先藏著等認領，不要插到頁首造成版面跳動。
+        if (homeSlot || document.readyState !== 'complete') {
+          host.style.display = 'none';
+          return;
+        }
+      }
       host.style.display = '';
       if (pathname === '/') document.body.insertBefore(host, document.body.firstChild);
       else document.body.appendChild(host);
     };
     claim();
+    const retry = window.requestAnimationFrame(() => claim());
     window.addEventListener('tdh:install-slots', claim);
-    return () => window.removeEventListener('tdh:install-slots', claim);
+    window.addEventListener('load', claim);
+    return () => {
+      window.cancelAnimationFrame(retry);
+      window.removeEventListener('tdh:install-slots', claim);
+      window.removeEventListener('load', claim);
+    };
   }, [pathname, phoneHost]);
 
   const dismiss = useCallback(() => {
