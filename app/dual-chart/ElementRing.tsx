@@ -48,7 +48,7 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
       {!showStar && <p className={styles.micro}><strong>{seasonal?.title}</strong></p>}
 
       {showStar ? <figure className={styles.seasonStar}>
-        <svg viewBox={printMode ? '0 -12 400 412' : '0 -16 400 414'} role="img" aria-label="五行相生相剋、季節旺衰與加權比例" aria-describedby={id+'description'}>
+        <svg viewBox={printMode ? '0 -16 400 436' : '0 -16 400 414'} role="img" aria-label="五行相生相剋、季節旺衰與加權比例" aria-describedby={id+'description'}>
           <desc id={id+'description'}>{seasonal?.elements.map(item =>
             [item.element, item.text, percentages[item.element as keyof typeof percentages]+'%', ...item.tenGodShares.map(god => god.name+' '+god.percentage+'%')].join(' ')
           ).join('；')}</desc>
@@ -71,8 +71,8 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             const [tx,ty] = starPoints[(i+step)%5];
             const length = Math.hypot(tx-x,ty-y);
             const dx = (tx-x)/length, dy = (ty-y)/length;
-            const gap = printMode ? 58 : 51;
-            const gapEnd = printMode ? 60 : 53;
+            const gap = printMode ? 48 : 51;
+            const gapEnd = printMode ? 50 : 53;
             return <line key={i+'-'+step} x1={x+dx*gap} y1={y+dy*gap} x2={tx-dx*gapEnd} y2={ty-dy*gapEnd}
               stroke={step===1?generateStroke:controlStroke} strokeWidth="1.8" strokeDasharray={step===2?'4 5':undefined} markerEnd={'url(#'+id+'arrow'+(step-1)+')'} />;
           }))}
@@ -80,10 +80,11 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             const shares = seasonal?.elements.find(item => item.element === el)?.tenGodShares ?? [];
             return <g key={el + '-plates'} transform={'translate(' + starPoints[i].join(' ') + ')'}>
               {shares.map((god, row) => {
-                const y = 76 + row * 21;
-                // 「水」下方十神白底略收 3，避免蓋住左下「金」球 11–12 點外框。
-                const plateHeight = el === '水' ? 17.5 : 20.5;
-                return <rect key={god.name} data-ten-god-plate="" x="-58" y={y - 16} width="116" height={plateHeight} rx="3" fill={labelPaper} />;
+                const tight = el === '水' || el === '火';
+                const y = (tight ? 78 : 84) + row * (tight ? 24 : 28);
+                // 「水」「火」下方十神白底停在金球、土球上緣之上，避免再切到球的外框。
+                const plateHeight = tight ? 21 : 23;
+                return <rect key={god.name} data-ten-god-plate="" x="-64" y={y - 18} width="128" height={plateHeight} rx="3" fill={labelPaper} />;
               })}
             </g>;
           })}
@@ -92,7 +93,7 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             const seasonInk = monochrome && el === '金' ? metalInk : (colorPrint ? glyphInk : monochrome ? '#f4f4f4' : '#fff0c7');
             const pctInk = monochrome && el === '金' ? metalInk : (colorPrint ? glyphInk : monochrome ? '#f7f7f7' : '#fff5da');
             return <g key={el} transform={'translate(' + starPoints[i].join(' ') + ')'} textAnchor="middle">
-            <g transform={printMode ? 'scale(1.46)' : 'scale(1.3)'}>
+            <g transform={printMode ? 'scale(1.16)' : 'scale(1.3)'}>
             <circle cy="1.5" r="39" fill={monochrome ? '#1a1a1a' : '#27202b'}/>
             <circle r="38.5" fill={'url(#'+id+'bezel)'}/>
             <circle r="35.5" fill={'url(#'+id+'gem'+i+')'} stroke={monochrome ? '#1f1f1f' : '#302e35'} strokeWidth="1.4"/>
@@ -110,8 +111,9 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             const shares = seasonal?.elements.find(item => item.element === el)?.tenGodShares ?? [];
             return <g key={el + '-labels'} transform={'translate(' + starPoints[i].join(' ') + ')'} textAnchor="middle">
               {shares.map((god, row) => {
-                const y = (printMode ? 76 : 69) + row * (printMode ? 21 : 20);
-                return <g key={god.name}><text data-ten-god-label="" y={y} fill={labelInk} fontSize={printMode ? 18 : 16}
+                const tight = printMode && (el === '水' || el === '火');
+                const y = (printMode ? (tight ? 78 : 84) : 69) + row * (printMode ? (tight ? 24 : 28) : 20);
+                return <g key={god.name}><text data-ten-god-label="" y={y} fill={labelInk} fontSize={printMode ? (tight ? 16 : 18) : 16}
                   fontFamily={printMode ? 'Ma Shan Zheng, DFKai-SB, BiauKai, Kaiti TC, KaiTi, serif' : undefined}
                   stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name} {god.percentage}%</text></g>;
               })}
