@@ -10,7 +10,8 @@
   flex-direction: column;
   gap: 12px;
   background: #1c1724;
-  color: #f4ead4;
+  color: #f7edd6;
+  font-weight: 600;
   border: 1px solid #8a7344;
   border-radius: 12px;
   overflow-wrap: anywhere;
@@ -41,7 +42,8 @@
 .honesty {
   font-size: 1rem;
   line-height: 1.7;
-  color: #ead9b4;
+  font-weight: 600;
+  color: #f7edd6;
 }
 
 .blocked {
@@ -146,7 +148,7 @@
   font-size: 0.95rem;
   line-height: 1.7;
   font-weight: 600;
-  color: #ead9b4;
+  color: #f7edd6;
 }
 
 .quote {
@@ -181,9 +183,14 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.7;
-  color: #ead9b4;
+  font-weight: 600;
+  color: #f7edd6;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.element {
+  font-weight: 600;
 }
 
 .element[data-element-label='金'] { color: #f2d27a; }
@@ -226,6 +233,7 @@
 
   .firstLine,
   .honesty,
+  .bodyLine,
   .blocked,
   .sourceTitle,
   .sourceHeading,
@@ -239,10 +247,13 @@
   }
 
   .sourceLine,
-  .quote,
-  .bodyLine {
-    color: #222;
+  .quote {
+    color: #1a1a1a;
     background: #fff;
+  }
+
+  .bodyLine {
+    background: transparent;
   }
 
   .sources::before,

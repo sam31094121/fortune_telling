@@ -247,4 +247,111 @@ function blockedClassic(view: ReturnType<typeof buildAsuraExplainCard>, label: s
   }
 }
 
-console.log(`asura-explain-card tests passed: ${checks}`);
+function hexLuminance(hex: string): number {
+  const raw = hex.replace('#', '');
+  const n = raw.length === 3 ? raw.split('').map((ch) => ch + ch).join('') : raw;
+  const rgb = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255);
+  const lin = rgb.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+async function assertComputedFontWeights(): Promise<void> {
+  const css = fs.readFileSync(path.join(root, 'components/asura-explain/AsuraExplainCard.module.css'), 'utf8');
+  const playwrightPath = path.join(root, 'scripts/card-preview/node_modules/playwright');
+  ok(fs.existsSync(playwrightPath), '字重實測需要既有 playwright');
+  const { chromium } = require(playwrightPath) as {
+    chromium: {
+      launch: (options: { executablePath?: string; args: string[] }) => Promise<{
+        newPage: (options: { viewport: { width: number; height: number } }) => Promise<{
+          setContent: (html: string, options: { waitUntil: 'load' }) => Promise<void>;
+          evaluate: <T>(fn: () => T) => Promise<T>;
+        }>;
+        close: () => Promise<void>;
+      }>;
+    };
+  };
+  const html = `<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8" /><style>
+html,body{margin:0;background:#120e16}
+${css.replace(/^\./gm, '.')}
+</style></head><body>
+<article class="card" data-asura-explain="ready">
+  <p class="firstLine"><span>我直接講：</span><span>東方，</span><span class="element" data-element-label="木">木</span></p>
+  <p class="bodyLine"><span>正文</span></p>
+  <p class="honesty"><span>現代技法說明</span></p>
+  <section class="sources">
+    <div class="sourceHead">
+      <h2 class="sourceHeading">權威古籍來源</h2>
+      <button type="button" class="toggle">展開來源</button>
+    </div>
+    <div class="sourceBody sourceBodyOpen">
+      <article class="sourceItem" data-tradition="western-classic">
+        <p class="westernLabel">西方經典</p>
+        <p class="sourceTitle">書名</p>
+        <p class="sourceLine">卷篇</p>
+        <blockquote class="quote"><span>原文</span></blockquote>
+        <p class="sourceLine">版本</p>
+        <a class="sourceLink" href="https://example.com">https://example.com</a>
+      </article>
+    </div>
+  </section>
+</article>
+<article class="card" data-asura-explain="blocked">
+  <p class="blocked">暫時無法取得</p>
+</article>
+</body></html>`;
+
+  const browser = await chromium.launch({
+    executablePath: fs.existsSync('/usr/local/bin/google-chrome') ? '/usr/local/bin/google-chrome' : undefined,
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.setContent(html, { waitUntil: 'load' });
+    const report = await page.evaluate(() => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const fails: Array<{ text: string; weight: string }> = [];
+      let count = 0;
+      let node = walker.nextNode();
+      while (node) {
+        const text = (node.textContent ?? '').trim();
+        const parent = node.parentElement;
+        if (text && parent) {
+          count += 1;
+          const weight = getComputedStyle(parent).fontWeight;
+          const numeric = weight === 'bold' ? 700 : Number(weight);
+          if (!Number.isFinite(numeric) || numeric < 600) {
+            fails.push({ text, weight });
+          }
+        }
+        node = walker.nextNode();
+      }
+      const first = document.querySelector('.firstLine');
+      const body = document.querySelector('.bodyLine');
+      const honesty = document.querySelector('.honesty');
+      return {
+        count,
+        fails,
+        firstColor: first ? getComputedStyle(first).color : '',
+        bodyColor: body ? getComputedStyle(body).color : '',
+        honestyColor: honesty ? getComputedStyle(honesty).color : '',
+      };
+    });
+    ok(report.count > 0, '必須量到文字節點');
+    eq(report.fails, [], `每個文字節點的 computed font-weight 都必須 ≥ 600：${JSON.stringify(report.fails)}`);
+    eq(report.bodyColor, report.firstColor, '正文顏色不得比第一行更淺');
+    eq(report.honestyColor, report.firstColor, 'honesty 顏色不得比第一行更淺');
+    ok(hexLuminance('#f7edd6') >= hexLuminance('#ead9b4'), '第一行基準色必須不淺於舊正文色');
+  } finally {
+    await browser.close();
+  }
+}
+
+assertComputedFontWeights()
+  .then(() => {
+    console.log(`asura-explain-card tests passed: ${checks}`);
+  })
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
