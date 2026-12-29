@@ -12,7 +12,7 @@ const COMPONENT = path.join(ROOT, 'components/asura-explain/AsuraExplainCard.tsx
 const CSS = path.join(ROOT, 'components/asura-explain/AsuraExplainCard.module.css');
 const BANNED = ['可能', '也許', '或許', '大概', '僅供參考', '看個人', '見仁見智', '模稜兩可', '模擬兩可', '因人而異', '說不定', '差不多'];
 const ALLOW = ['不可能', '可能性'];
-const REQUIRED = ['權威古籍來源', '我直接講', '西方經典', '這段沒有古籍原典記載，我不亂編。', '暫時無法取得'];
+const REQUIRED = ['權威古籍來源', '我直接講：', '西方經典', '這段沒有古籍原典記載，我不亂編。', '暫時無法取得'];
 
 function stripAllow(text) {
   let next = text;

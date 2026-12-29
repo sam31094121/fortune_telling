@@ -19,6 +19,7 @@
 
 .firstLine,
 .honesty,
+.bodyLine,
 .blocked,
 .sourceTitle,
 .sourceLine,
@@ -54,8 +55,19 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-top: 1px solid #6f5a32;
-  padding-top: 12px;
+  padding-top: 16px;
+  position: relative;
+}
+
+.sources::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: #c4a45a;
 }
 
 .sourceHead {
@@ -82,6 +94,7 @@
   color: #f7edd6;
   font-size: 1rem;
   line-height: 1.4;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -132,13 +145,25 @@
 .quote {
   font-size: 0.95rem;
   line-height: 1.7;
+  font-weight: 600;
   color: #ead9b4;
 }
 
 .quote {
-  padding: 8px 10px;
-  border-left: 3px solid #c4a45a;
+  position: relative;
+  padding: 8px 10px 8px 14px;
   background: #1c1724;
+}
+
+.quote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 999px;
+  background: #c4a45a;
 }
 
 .sourceLink {
@@ -146,7 +171,17 @@
   align-items: center;
   min-height: 44px;
   color: #9fd0ff;
+  font-weight: 700;
   text-decoration: underline;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.bodyLine {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #ead9b4;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -204,9 +239,15 @@
   }
 
   .sourceLine,
-  .quote {
+  .quote,
+  .bodyLine {
     color: #222;
     background: #fff;
+  }
+
+  .sources::before,
+  .quote::before {
+    background: #8a6c42;
   }
 
   .westernLabel {
