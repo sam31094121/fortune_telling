@@ -431,22 +431,27 @@ export default function TarotOriginalFortuneTeller({
                   key={position.id}
                   type="button"
                   className={`reveal__three-cards reveal__${position.id} ${isDealt ? 'reveal__three-cards--dealt' : ''} ${isRevealed ? 'reveal__three-cards--open' : ''} ${isActive ? 'reveal__three-cards--active' : ''}`}
+                  data-orientation={drawnCard.deckCard.orientation}
+                  data-print-keep=""
                   onClick={() => {
                     if (isActive) revealCard(position.id);
                   }}
                 >
                   <span className="reveal__position">{position.label}</span>
                   <span className="reveal__card-stage">
-                    <span className="reveal__card-back" style={{ backgroundImage: `url(${TAROT_CARD_BACK_URL})` }} />
+                    <span className="reveal__card-back">
+                      <img src={TAROT_CARD_BACK_URL} alt="" />
+                    </span>
                     <span
                     className="reveal__card-front"
                     style={{
-                      backgroundImage: `url(${drawnCard.card.imageUrl})`,
                       transform: drawnCard.deckCard.orientation === 'reversed'
                         ? (isRevealed ? 'rotateY(0deg) rotate(180deg)' : 'rotateY(180deg) rotate(180deg)')
                         : undefined,
                     }}
-                  />
+                  >
+                      <img src={drawnCard.card.imageUrl} alt="" />
+                    </span>
                   </span>
                   <span className="reveal__card-name">{isRevealed ? drawnCard.card.nameZh : '尚未翻開'}</span>
                 </button>

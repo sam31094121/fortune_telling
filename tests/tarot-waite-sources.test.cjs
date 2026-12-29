@@ -106,8 +106,15 @@ for (const card of imageSources.cards) {
   const local = path.join(ROOT, 'public', card.localPath.replace(/^\//, ''));
   assert.equal(fs.existsSync(local), true, `${card.id} 牌面檔不存在：${card.localPath}`);
   assert.equal(cardsSource.includes("'/tarot/rws-1909'"), true, 'cards.ts 未改用 1909 牌面路徑');
-  assert.equal(card.webpWidth >= 720 && card.webpHeight >= 1280, true, `${card.id} 尺寸未達 HD：${card.webpWidth}x${card.webpHeight}`);
-  assert.equal(card.webpBytes <= 500 * 1024, true, `${card.id} 超過 500KB`);
+  const longEdge = Math.max(card.webpWidth, card.webpHeight);
+  const shortEdge = Math.min(card.webpWidth, card.webpHeight);
+  assert.equal(longEdge >= 640 && shortEdge >= 360, true, `${card.id} 網站縮圖未達素材閘：${card.webpWidth}x${card.webpHeight}`);
+  assert.equal(card.webpBytes <= 100 * 1024, true, `${card.id} 網站縮圖超過 100KB`);
+  assert.equal(card.webpQuality >= 78 && card.webpQuality <= 90, true, `${card.id} 網站縮圖品質超出範圍：${card.webpQuality}`);
+  const hd = path.join(ROOT, card.hdBackupPath);
+  assert.equal(fs.existsSync(hd), true, `${card.id} HD 母檔不存在：${card.hdBackupPath}`);
+  assert.equal(card.hdWidth >= 720 && card.hdHeight >= 1280, true, `${card.id} HD 母檔未達 HD：${card.hdWidth}x${card.hdHeight}`);
+  assert.equal(fs.statSync(local).size, card.webpBytes, `${card.id} 網站檔大小與清單不符`);
 }
 
 const hedgeWords = ['可能', '也許', '或許', '大概'];

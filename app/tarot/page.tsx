@@ -26,6 +26,7 @@ export default function TarotPage() {
           defaultCategory="relaxation"
           cardLabel="古老塔羅牌"
           compact
+          audioPreload="none"
         />
       ) : null}
     </>
