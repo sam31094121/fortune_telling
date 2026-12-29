@@ -4166,3 +4166,57 @@ details[open] > summary .moreHint::after {
     -webkit-print-color-adjust: exact !important;
   }
 }
+
+/* 2026-12-29 業主：彩色客戶版四柱主星／副星／十二運名稱、流年十神與神煞列，吉金其餘紅。
+   歲數一律金色。日主、藏干、天干地支大字、五行小字、五行圓圖維持原色。
+   黑白日常版仍黑字。不改字級、位置與運算。 */
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid [data-print-ink="gold"],
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid [data-print-age-ink="gold"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-print-ink="gold"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year][data-print-ink="gold"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year] [data-print-ink="gold"] {
+  color: #75580a !important;
+  -webkit-text-fill-color: #75580a !important;
+  -webkit-text-stroke: 0.28px #5c4508;
+  paint-order: stroke fill;
+}
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid [data-print-ink="red"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-print-ink="red"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year][data-print-ink="red"],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year] [data-print-ink="red"] {
+  color: #a52a2a !important;
+  -webkit-text-fill-color: #a52a2a !important;
+  -webkit-text-stroke: 0.28px #7a1f1f;
+  paint-order: stroke fill;
+}
+.printPreview.monochrome .fusedChart .baziMain > .pillarGrid [data-print-ink],
+.printPreview.monochrome .fusedChart .baziMain > .pillarGrid [data-print-age-ink],
+.printPreview.monochrome .fusedChart .baziAnnualBlock [data-print-ink] {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+@media print {
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid [data-print-ink="gold"],
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid [data-print-age-ink="gold"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-print-ink="gold"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year][data-print-ink="gold"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year] [data-print-ink="gold"] {
+    color: #75580a !important;
+    -webkit-text-fill-color: #75580a !important;
+    -webkit-text-stroke: 0.28px #5c4508;
+    paint-order: stroke fill;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid [data-print-ink="red"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-print-ink="red"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year][data-print-ink="red"],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year] [data-print-ink="red"] {
+    color: #a52a2a !important;
+    -webkit-text-fill-color: #a52a2a !important;
+    -webkit-text-stroke: 0.28px #7a1f1f;
+    paint-order: stroke fill;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+}
