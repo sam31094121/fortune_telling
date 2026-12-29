@@ -27,30 +27,6 @@ const TAROT_DECK_INTEGRITY = {
   major: TAROT_CARDS.filter((card) => card.arcana === 'major').length,
   minor: TAROT_CARDS.filter((card) => card.arcana === 'minor').length,
 };
-// 範例問題卡片開關：依需求隱藏整張卡片，之後要恢復把這裡改回 true 即可
-const SHOW_QUESTION_EXAMPLES = false;
-
-const TAROT_QUESTION_EXAMPLES = [
-  {
-    number: '01',
-    label: '我怕的不是失去他，是承認他從沒真正選過我',
-    cue: '你留在原地，究竟是在等愛，還是在等一個不會來的交代？',
-    text: '我捨不得的是這個人，還是承認自己一直沒有被珍惜？我還要把最後一次機會交出去嗎？',
-  },
-  {
-    number: '02',
-    label: '我不是怕離開，是怕承認這幾年可能走錯了',
-    cue: '你不甘心的，是現在的工作，還是已經投進去的時間？',
-    text: '我繼續留著是在替未來鋪路，還是只是不敢面對沉沒的成本？現在該承擔哪一種痛？',
-  },
-  {
-    number: '03',
-    label: '我把自己塞得很忙，因為安靜下來就得承認我不快樂',
-    cue: '你真正害怕的那件事，並沒有因為拖延而消失',
-    text: '我一直用忙碌躲開的是哪一個決定？如果今天不再替自己找藉口，我必須面對什麼？',
-  },
-] as const;
-
 export default function TarotPageClient() {
   const [step, setStep] = useState<TarotPageStep>('ready_to_draw');
   const [deck, setDeck] = useState<TarotDeckCard[]>([]);
@@ -220,27 +196,6 @@ export default function TarotPageClient() {
                   <i />
                   <span />
                 </div>
-                {/* 78/12/3 統計卡已隱藏（2026-08-10）：客戶沒必要看 */}
-                <div className="mt-6 hidden gap-3 sm:grid-cols-3">
-                  <div className="tarot-experience-stat">
-                    <span>78</span>
-                    <p>完整牌庫</p>
-                  </div>
-                  <div className="tarot-experience-stat">
-                    <span>12</span>
-                    <p>展牌選擇</p>
-                  </div>
-                  <div className="tarot-experience-stat">
-                    <span>3</span>
-                    <p>親手抽牌</p>
-                  </div>
-                </div>
-
-                {/* 資料分流說明卡已隱藏（2026-08-11）：內部機制說明，客戶不用看 */}
-                <div className="mt-4 hidden rounded-2xl border border-amber-200/20 bg-amber-300/10 px-4 py-3 text-sm font-black leading-7 text-amber-100">
-                  易經卜卦判定：塔羅牌已接入資料分流。選「我自己」會保留給個人成長中心累積；選「親朋好友」只完成本次單次抽牌，不寫入會員成長資料。
-                </div>
-
                 <form className="tarot-question-entry mt-4" onSubmit={(event) => { event.preventDefault(); void beginShuffle(); }}>
                   <div className="tarot-question-entry__label-row">
                     <label htmlFor="tarot-question-entry">
@@ -263,40 +218,9 @@ export default function TarotPageClient() {
                   <p className={`tarot-question-entry__field-hint ${questionReady ? 'tarot-question-entry__field-hint--ready' : ''}`}>
                     {questionReady
                       ? '問題已建立，可以開始洗牌。'
-                      : SHOW_QUESTION_EXAMPLES
-                        ? '請輸入至少 4 個字，或直接點選下方範例。'
-                        : '請輸入至少 4 個字。'}
+                      : '請輸入至少 4 個字。'}
                   </p>
                   <IdentitySplitSelector compact className="mt-3" nextStepLabel="接著開始洗牌" />
-                  {/* 範例問題卡片依需求隱藏；SHOW_QUESTION_EXAMPLES 改回 true 即可恢復 */}
-                  {SHOW_QUESTION_EXAMPLES && (
-                    <div className="tarot-question-entry__examples">
-                      <div className="tarot-question-entry__example-head">
-                        <strong>最讓你刺痛的那一句，往往就是你真正該問的事</strong>
-                        <span>不要挑最好回答的。選你最想跳過的那一句，牌才會照見你真正不敢面對的地方。</span>
-                      </div>
-                      <div className="tarot-question-entry__example-list flex flex-wrap gap-2" aria-label="塔羅問題範例">
-                        {TAROT_QUESTION_EXAMPLES.map((example) => (
-                          <button
-                            key={example.text}
-                            type="button"
-                            onClick={() => {
-                              setTarotQuestion(example.text);
-                              setError('');
-                            }}
-                            className="tarot-question-entry__example"
-                          >
-                            <span className="tarot-question-entry__example-badge">{example.number}</span>
-                            <span className="tarot-question-entry__example-copy">
-                              <strong>{example.label}</strong>
-                              <small>{example.cue}</small>
-                              <span>{example.text}</span>
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                   {error && (
                     <p role="alert" className="mt-4 rounded-2xl border border-rose-300/30 bg-rose-950/25 px-4 py-3 text-sm font-bold leading-7 text-rose-100">
                       {error}
@@ -332,7 +256,7 @@ export default function TarotPageClient() {
         )}
 
         <footer className="tarot-license-footer">
-          <p>牌面與音效：Elmar Chavez（CodingWithJiro/freecodecamp-js-fortune-teller），MIT 授權。</p>
+          <p>牌面：1909 年 Pamela Colman Smith 繪製之 Rider-Waite-Smith 原版掃描，取自 Wikimedia Commons，公有領域。</p>
           <p>牌義原文：偉特相關文獻之公有領域本，Project Gutenberg #43548《The Illustrated Key to the Tarot》。</p>
           <p>
             <Link href="/tarot-license">查看授權與出處</Link>

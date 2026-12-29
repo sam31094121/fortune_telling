@@ -1,3 +1,5 @@
+import { TAROT_CARDS } from '@/features/tarot/data/cards';
+import { buildClassicalAsuraView, buildTarotCardAsuraView } from '@/features/tarot/services/asura-presentation';
 import {
   type TarotClassicalPassageView,
   type TarotInterpretationCardInput,
@@ -32,7 +34,6 @@ function getDrawnCards(input: TarotInterpretationInput): TarotInterpretationCard
     orientation: input.orientation,
     keywords: input.keywords,
     baseMeaning: input.baseMeaning,
-    reflectionPrompt: input.reflectionPrompt,
     symbolism: input.symbolism,
     elementWeights: input.elementWeights,
   }];
@@ -87,6 +88,25 @@ export function generateTarotInterpretation(input: TarotInterpretationInput): Ta
         classical.classicalHexagramName ? `本卦：${classical.classicalHexagramName}` : '',
         ...(classical.classicalPassages ?? []).flatMap((passage) => [passage.title, passage.text, passage.citation]),
       ].filter(Boolean);
+  const asuraCards = drawnCards.map((card) => {
+    const sourceCard = TAROT_CARDS.find((item) => item.nameZh === card.cardName);
+    if (!sourceCard) throw new Error(`找不到塔羅牌原典資料：${card.cardName}`);
+    return buildTarotCardAsuraView({
+      cardName: card.cardName,
+      orientation: card.orientation,
+      meaningZh: sourcedMeaningText(card),
+      meaningEn: card.orientation === 'reversed' ? sourceCard.reversedMeaningEn : sourceCard.uprightMeaningEn,
+      source: sourceCard.source,
+      chapter: card.orientation === 'reversed' ? sourceCard.reversedSourceChapter : sourceCard.source.chapter,
+      positionLabel: card.positionLabel,
+    });
+  });
+  const classicalAsuraCards = classical.classicalHexagramName && classical.classicalPassages
+    ? classical.classicalPassages.map((passage) => buildClassicalAsuraView({
+      hexagramName: classical.classicalHexagramName as string,
+      passage,
+    }))
+    : [];
 
   return {
     summary: question,
@@ -100,6 +120,8 @@ export function generateTarotInterpretation(input: TarotInterpretationInput): Ta
     cardDetails,
     analysisMatrix: classicalLines,
     questionTitle: question,
+    asuraCards,
+    classicalAsuraCards,
     ...classical,
   };
 }

@@ -113,7 +113,8 @@ export type TarotCard = {
   reversedMissing: boolean;
   source: TarotMeaningSource;
   reversedSourceChapter?: string;
-  reflectionPrompt: string;
+  asuraUpright: TarotAsuraCardView;
+  asuraReversed: TarotAsuraCardView;
   symbolism: string;
   elementWeights: TarotElementWeights;
   visualKnowledge: TarotVisualKnowledge;
@@ -144,7 +145,8 @@ export type TarotCardResource = {
   reversedMissing: boolean;
   source: TarotMeaningSource;
   reversedSourceChapter?: string;
-  reflectionPrompt: string;
+  asuraUpright: TarotAsuraCardView;
+  asuraReversed: TarotAsuraCardView;
   symbolism: string;
   elementWeights: TarotElementWeights;
   visualKnowledge: TarotVisualKnowledge;
@@ -253,7 +255,6 @@ export type TarotInterpretationCardInput = {
   orientation: TarotOrientation;
   keywords: string[];
   baseMeaning: string;
-  reflectionPrompt: string;
   symbolism: string;
   elementWeights: TarotElementWeights;
 };
@@ -265,7 +266,6 @@ export type TarotInterpretationInput = {
   orientation: TarotOrientation;
   keywords: string[];
   baseMeaning: string;
-  reflectionPrompt: string;
   symbolism: string;
   elementWeights: TarotElementWeights;
   spreadType?: TarotSpreadType;
@@ -291,6 +291,19 @@ export type TarotClassicalPassageView = {
   url: string;
 };
 
+export type TarotAsuraCardView = {
+  id: string;
+  title: string;
+  speech: string;
+  sourceHeading: '權威古籍來源';
+  sourceBook: string;
+  sourceChapter: string;
+  sourceEnglish: string;
+  sourceCitation: string;
+  sourceUrl?: string;
+  sourceOriginal?: string;
+};
+
 export type TarotInterpretationOutput = {
   summary: string;
   questionConnection: string;
@@ -309,6 +322,8 @@ export type TarotInterpretationOutput = {
   classicalHexagramName?: string;
   classicalPassages?: TarotClassicalPassageView[];
   classicalUnavailable?: string;
+  asuraCards?: TarotAsuraCardView[];
+  classicalAsuraCards?: TarotAsuraCardView[];
 };
 
 export type TarotReadinessItem = {

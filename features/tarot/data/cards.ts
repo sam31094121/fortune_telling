@@ -1,7 +1,8 @@
 import type { TarotAiElement, TarotCard, TarotElementWeights, TarotMeaningSource, TarotSuit, TarotVisualKnowledge } from '@/features/tarot/types';
+import { buildTarotCardAsuraView } from '@/features/tarot/services/asura-presentation';
 import waiteMeanings from '@/features/tarot/data/waite-meanings.json';
 
-type TarotCardSeed = Omit<TarotCard, 'imageUrl' | 'symbolism' | 'elementWeights' | 'visualKnowledge' | 'uprightKeywords' | 'reversedKeywords' | 'uprightMeaning' | 'reversedMeaning' | 'uprightMeaningEn' | 'reversedMeaningEn' | 'reversedMissing' | 'source' | 'reversedSourceChapter' | 'reflectionPrompt'> & Partial<Pick<TarotCard, 'symbolism' | 'elementWeights' | 'visualKnowledge'>>;
+type TarotCardSeed = Omit<TarotCard, 'imageUrl' | 'symbolism' | 'elementWeights' | 'visualKnowledge' | 'uprightKeywords' | 'reversedKeywords' | 'uprightMeaning' | 'reversedMeaning' | 'uprightMeaningEn' | 'reversedMeaningEn' | 'reversedMissing' | 'source' | 'reversedSourceChapter' | 'asuraUpright' | 'asuraReversed'> & Partial<Pick<TarotCard, 'symbolism' | 'elementWeights' | 'visualKnowledge'>>;
 
 const WAITE_CITATION = waiteMeanings.citationLabel;
 const WAITE_MISSING = waiteMeanings.missingLabel;
@@ -62,7 +63,7 @@ const SUIT_EN: Record<TarotSuit, string> = {
   pentacles: 'Pentacles',
 };
 
-const TAROT_OPEN_SOURCE_ASSET_BASE = '/tarot/freecodecamp-js-fortune-teller/assets/img/cards';
+const TAROT_OPEN_SOURCE_ASSET_BASE = '/tarot/rws-1909';
 const MAJOR_ASSET_NAMES: Record<string, string> = {
   'major-fool': 'fool',
   'major-magician': 'magician',
@@ -380,7 +381,22 @@ function withImage(card: TarotCardSeed): TarotCard {
     reversedSourceChapter: 'reversedSourceChapter' in record ? record.reversedSourceChapter : record.source.chapter,
     uprightKeywords: keywordsFromZh(uprightMeaning),
     reversedKeywords: keywordsFromZh(reversedMeaning),
-    reflectionPrompt: WAITE_MISSING,
+    asuraUpright: buildTarotCardAsuraView({
+      cardName: card.nameZh,
+      orientation: 'upright',
+      meaningZh: uprightMeaning,
+      meaningEn: record.upright.en,
+      source: record.source as TarotMeaningSource,
+      chapter: record.source.chapter,
+    }),
+    asuraReversed: buildTarotCardAsuraView({
+      cardName: card.nameZh,
+      orientation: 'reversed',
+      meaningZh: reversedMeaning,
+      meaningEn: record.reversed.en,
+      source: record.source as TarotMeaningSource,
+      chapter: 'reversedSourceChapter' in record ? String(record.reversedSourceChapter) : record.source.chapter,
+    }),
   };
   const symbolism = getDefaultSymbolism(card);
   const elementWeights = getDefaultElementWeights(card);

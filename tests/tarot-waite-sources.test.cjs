@@ -76,4 +76,49 @@ for (const id of cardIds) {
   }
 }
 
-console.log('tarot-waite-sources: 78 cards sourced from Gutenberg #43548');
+const imageSources = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tarot/rws-1909-image-sources.json'), 'utf8'));
+assert.equal(imageSources.cardCount, 78, '牌面來源清單必須有 78 張');
+assert.equal(imageSources.cards.length, 78, '牌面來源清單必須有 78 張');
+assert.equal(imageSources.license, 'Public domain');
+
+const bannedSiteRefs = [];
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (['node_modules', '.git', '.next', '.next-production', 'assets-backup', 'reports'].includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (/\.(ts|tsx|js|cjs|mjs|css|json|txt|md)$/.test(entry.name)) {
+      const text = fs.readFileSync(full, 'utf8');
+      if (path.relative(ROOT, full) === 'tests/tarot-waite-sources.test.cjs') continue;
+      if (text.includes('freecodecamp-js-fortune-teller')) bannedSiteRefs.push(path.relative(ROOT, full));
+    }
+  }
+}
+walk(ROOT);
+assert.deepEqual(bannedSiteRefs, [], `網站仍引用第三方塔羅資料夾：${bannedSiteRefs.join(', ')}`);
+assert.equal(fs.existsSync(path.join(ROOT, 'public/tarot/freecodecamp-js-fortune-teller')), false, '第三方塔羅資料夾不得留在 public');
+
+for (const card of imageSources.cards) {
+  assert.equal(card.LicenseShortName, 'Public domain', `${card.id} 不是 Public domain`);
+  assert.equal(String(card.Copyrighted), 'False', `${card.id} Copyrighted 不是 False`);
+  assert.equal(card.Artist, 'Pamela Colman Smith', `${card.id} 作者不是 Pamela Colman Smith`);
+  assert.ok(card.sourcePage.startsWith('https://commons.wikimedia.org/wiki/File:'), `${card.id} 缺少 Commons 來源頁`);
+  const local = path.join(ROOT, 'public', card.localPath.replace(/^\//, ''));
+  assert.equal(fs.existsSync(local), true, `${card.id} 牌面檔不存在：${card.localPath}`);
+  assert.equal(cardsSource.includes("'/tarot/rws-1909'"), true, 'cards.ts 未改用 1909 牌面路徑');
+  assert.equal(card.webpWidth >= 720 && card.webpHeight >= 1280, true, `${card.id} 尺寸未達 HD：${card.webpWidth}x${card.webpHeight}`);
+  assert.equal(card.webpBytes <= 500 * 1024, true, `${card.id} 超過 500KB`);
+}
+
+const hedgeWords = ['可能', '也許', '或許', '大概'];
+for (const id of cardIds) {
+  const card = meanings.cards[id];
+  for (const side of ['upright', 'reversed']) {
+    const zh = card[side].zh || '';
+    for (const word of hedgeWords) {
+      assert.equal(zh.includes(word), false, `${id} ${side} 中文翻譯仍含「${word}」`);
+    }
+  }
+}
+
+console.log('tarot-waite-sources: 78 cards sourced from Gutenberg #43548 and 1909 public-domain scans');

@@ -156,7 +156,7 @@ description: 全站音樂與影片自動配樂技能檔。以「赫茲共鳴概�
 | 分類 | 曲名 | 本地相對路徑 | 作曲家 | 演奏者 | 來源 | 錄音授權 | 取用段落 | 規格 | 實測響度 | 實測真峰值 | 聽感描述 | 層次 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 放鬆類 | 德布西《月光》（Clair de lune，貝加馬斯克組曲第三曲） | `library/relaxation/debussy-clair-de-lune.m4a` | 克洛德・德布西（Claude Debussy） | 美國空軍飛行樂隊・萊特銅管五重奏（United States Air Force Band of Flight, Wright Brass） | [來源頁](https://commons.wikimedia.org/wiki/File:Clair_de_Lune_-_Wright_Brass_-_United_States_Air_Force_Band_of_Flight.mp3) | Public Domain（美國聯邦政府作品，PD US Air Force） | 原曲 0.5–60.5 秒（開頭主題段，已略過前導空白） | 60.0 秒／1424.9 KB／48000 Hz 立體聲 AAC 193 kbps | -19.4 LUFS | -4.0 dBTP | 銅管五重奏吹出的《月光》，音色圓潤溫暖、像柔和的晚風，旋律緩緩流動，沒有尖銳高音，適合靜靜聆聽。 | 單層溫柔 |
-| 放鬆類 | 薩提《吉諾佩第第 1 號》（Gymnopédie No. 1） | `library/relaxation/satie-gymnopedie-no1.m4a` | 艾瑞克・薩提（Erik Satie） | Robin Alciatore（鋼琴，Musopen 提供） | [來源頁](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg) | Public Domain（Musopen 公領域錄音，演奏者釋出；Musopen 僅禮貌性請求商業使用時註明出處） | 原曲 1.6–61.6 秒（開頭主題段，已略過前導空白） | 60.0 秒／1421.0 KB／48000 Hz 立體聲 AAC 192 kbps | -19.6 LUFS | -2.5 dBTP | 慢板鋼琴，左手輕輕的和弦像搖籃一樣擺動，右手旋律單純柔軟，速度舒緩、起伏很小，久聽不累。 | 單層溫柔 |
+| 放鬆類 | 薩提《吉姆諾佩第 1 號》（Gymnopédie No. 1） | `library/relaxation/satie-gymnopedie-no1.m4a` | 艾瑞克・薩提（Erik Satie） | Robin Alciatore（鋼琴，Musopen 提供） | [來源頁](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg) | Public Domain（Musopen 公領域錄音，演奏者釋出；Musopen 僅禮貌性請求商業使用時註明出處） | 原曲 1.6–61.6 秒（開頭主題段，已略過前導空白） | 60.0 秒／1421.0 KB／48000 Hz 立體聲 AAC 192 kbps | -19.6 LUFS | -2.5 dBTP | 慢板鋼琴，左手輕輕的和弦像搖籃一樣擺動，右手旋律單純柔軟，速度舒緩、起伏很小，久聽不累。 | 單層溫柔 |
 | 放鬆類 | 巴赫《G 弦之歌》（第三號管弦樂組曲 BWV 1068 第二樂章 Air） | `library/relaxation/bach-air-on-the-g-string.m4a` | 約翰・瑟巴斯提安・巴赫（Johann Sebastian Bach） | 美國空軍樂隊・空軍弦樂團（United States Air Force Band, Air Force Strings） | [來源頁](https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3) | Public Domain（美國聯邦政府作品，PD US Air Force） | 原曲 3.8–63.8 秒（開頭主題段，已略過前導空白） | 60.0 秒／1427.6 KB／48000 Hz 立體聲 AAC 193 kbps | -19.8 LUFS | -5.7 dBTP | 弦樂團齊奏，低音弦樂鋪出厚實溫暖的底，高音弦樂在上面唱出寬廣悠長的旋律，穩重又柔和，有安定感。 | 雙層疊合 |
 | 放鬆類 | 巴赫《郭德堡變奏曲・詠嘆調》（Goldberg Variations, BWV 988, Aria） | `library/relaxation/bach-goldberg-aria.m4a` | 約翰・瑟巴斯提安・巴赫（Johann Sebastian Bach） | Shelley Katz（鋼琴，Musopen 委託錄製） | [來源頁](https://commons.wikimedia.org/wiki/File:Bach,_Goldberg_Variations,_Aria_(Musopen_version).ogg) | CC0（Musopen 委託錄音，公眾領域貢獻） | 原曲 0–60 秒（詠嘆調主題段） | 60.0 秒／1422.9 KB／48000 Hz 立體聲 AAC 193 kbps | -19.5 LUFS | -3.6 dBTP | 鋼琴獨奏，音色清澈乾淨、觸鍵柔和，旋律典雅平穩，帶著安定沉靜的氣質，不會有突兀的強音。 | 單層溫柔 |
 | 震撼類 | 貝多芬《第五號交響曲「命運」第一樂章》（Symphony No. 5, Op. 67, I. Allegro con brio） | `library/epic/beethoven-symphony-no5-mvt1.m4a` | 路德維希・范・貝多芬（Ludwig van Beethoven） | Skidmore College Orchestra（Musopen 提供） | [來源頁](https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg) | Public Domain（Musopen 公領域錄音，PD-author） | 原曲 0.3–52.3 秒（開頭「短短短長」命運動機呈示段） | 52.0 秒／1231.8 KB／48000 Hz 立體聲 AAC 192 kbps | -19.4 LUFS | -2.5 dBTP | 著名的命運動機，弦樂與樂團有力地推進，強弱對比明顯、節奏有前進感；已柔化高頻，氣勢足但不刮耳。 | 雙層疊合 |
@@ -170,7 +170,7 @@ description: 全站音樂與影片自動配樂技能檔。以「赫茲共鳴概�
 | 放鬆類（水行專屬） | 德布西《神聖之舞》（Danse sacrée，選自《豎琴與弦樂團雙舞曲》L. 103） | `library/relaxation/debussy-danse-sacree.m4a` | 克洛德・德布西（Claude Debussy） | 美國海軍陸戰隊室內樂團（United States Marine Chamber Orchestra），指揮 Major Jason K. Fettig，豎琴獨奏 MSgt Karen Grimsey | [來源頁](https://commons.wikimedia.org/wiki/File:Danse_Sacr%C3%A9e.ogg) | Public Domain（美國聯邦政府作品，PD US Marines） | 原曲 56.0–116.0 秒（豎琴主題完整展開的中段，避開開頭與 120 秒附近的弱奏空檔） | 60.0 秒／1422.9 KB／48000 Hz 立體聲 AAC 194 kbps | -19.5 LUFS | -3.2 dBTP | 豎琴如水波般流動的分解和弦，弦樂團在下方以柔和低音輕輕托住，空靈沉靜、像溪水緩緩流過，適合靜心。 | 雙層疊合 |
 
 **適用情境速查**
-- 放鬆類（命盤靜心閱讀、靜心、柔和轉場）：薩提《吉諾佩第第 1 號》、德布西《月光》、巴赫《G 弦之歌》、巴赫《郭德堡變奏曲・詠嘆調》，以及 2026-12-23 新增的五行專屬曲：蕭邦《大提琴奏鳴曲・廣板》（木）、阿爾比諾尼《雙簧管協奏曲・柔板》（火）、帕海貝爾《D 大調卡農》（土）、蕭邦《降 E 大調夜曲》（金）、德布西《神聖之舞》（水）。
+- 放鬆類（命盤靜心閱讀、靜心、柔和轉場）：薩提《吉姆諾佩第 1 號》、德布西《月光》、巴赫《G 弦之歌》、巴赫《郭德堡變奏曲・詠嘆調》，以及 2026-12-23 新增的五行專屬曲：蕭邦《大提琴奏鳴曲・廣板》（木）、阿爾比諾尼《雙簧管協奏曲・柔板》（火）、帕海貝爾《D 大調卡農》（土）、蕭邦《降 E 大調夜曲》（金）、德布西《神聖之舞》（水）。
 - 震撼類（氣勢開場、神獸展示、莊嚴段落）：貝多芬《命運》第一樂章、霍爾斯特《火星》、華格納《女武神騎行》、德弗札克《新世界》第四樂章。
 - 華格納《女武神騎行》是本庫中最明亮的一首（錄音授權為 EFF Open Audio License v1，自由開放授權），長輩或需要特別柔和時不優先選它。
 
@@ -259,7 +259,7 @@ node library/select_track.mjs --selftest
 | 項目 | 標準 | 實測值 | 判定 |
 | --- | --- | --- | --- |
 | 德布西《月光》（Clair de lune，貝加馬斯克組曲第三曲） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.4 LUFS、-4.0 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
-| 薩提《吉諾佩第第 1 號》（Gymnopédie No. 1） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.6 LUFS、-2.5 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
+| 薩提《吉姆諾佩第 1 號》（Gymnopédie No. 1） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.6 LUFS、-2.5 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
 | 巴赫《G 弦之歌》（第三號管弦樂組曲 BWV 1068 第二樂章 Air） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.8 LUFS、-5.7 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
 | 巴赫《郭德堡變奏曲・詠嘆調》（Goldberg Variations, BWV 988, Aria） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.5 LUFS、-3.6 dBTP、60.0 秒、解碼正常、無工具簽名 | PASS |
 | 貝多芬《第五號交響曲「命運」第一樂章》（Symphony No. 5, Op. 67, I. Allegro con brio） | ≤ −18 LUFS、≤ −1.5 dBTP、可完整解碼、無中繼資料 | -19.4 LUFS、-2.5 dBTP、52.0 秒、解碼正常、無工具簽名 | PASS |

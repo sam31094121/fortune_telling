@@ -12,7 +12,7 @@ export default function TarotLicensePage() {
       </p>
       <h1 className="mt-4 font-serif text-3xl font-black">塔羅牌授權與出處</h1>
       <p className="mt-3 text-sm leading-7 text-[color:var(--text-sub)]">
-        牌面與音效採 MIT 授權。偉特牌義原文採公有領域來源。下列為正式授權全文與出處。
+        牌面採 1909 年 Pamela Colman Smith 原版 Rider-Waite-Smith 公有領域掃描。偉特牌義原文採公有領域來源。下列為正式出處。
       </p>
       <pre className="mt-6 whitespace-pre-wrap break-words rounded-2xl border border-white/10 bg-black/30 p-4 text-sm leading-7">
         {notice}

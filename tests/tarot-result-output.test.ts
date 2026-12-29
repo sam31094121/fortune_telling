@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { generateTarotInterpretation } from '../features/tarot/services/interpretation';
 import { TAROT_CARDS } from '../features/tarot/data/cards';
 
@@ -14,7 +15,6 @@ const output = generateTarotInterpretation({
   orientation: 'upright',
   keywords: justice.uprightKeywords,
   baseMeaning: justice.uprightMeaning,
-  reflectionPrompt: justice.reflectionPrompt,
   symbolism: justice.symbolism,
   elementWeights: justice.elementWeights,
   spreadType: 'three_card',
@@ -25,7 +25,6 @@ const output = generateTarotInterpretation({
       orientation: 'reversed',
       keywords: death.reversedKeywords,
       baseMeaning: death.reversedMeaning,
-      reflectionPrompt: death.reflectionPrompt,
       symbolism: death.symbolism,
       elementWeights: death.elementWeights,
     },
@@ -35,7 +34,6 @@ const output = generateTarotInterpretation({
       orientation: 'upright',
       keywords: moon.uprightKeywords,
       baseMeaning: moon.uprightMeaning,
-      reflectionPrompt: moon.reflectionPrompt,
       symbolism: moon.symbolism,
       elementWeights: moon.elementWeights,
     },
@@ -45,7 +43,6 @@ const output = generateTarotInterpretation({
       orientation: 'upright',
       keywords: justice.uprightKeywords,
       baseMeaning: justice.uprightMeaning,
-      reflectionPrompt: justice.reflectionPrompt,
       symbolism: justice.symbolism,
       elementWeights: justice.elementWeights,
     },
@@ -75,10 +72,13 @@ const guestText = JSON.stringify({
     citation: passage.citation,
   })),
   classicalUnavailable: output.classicalUnavailable,
+  asuraCards: output.asuraCards,
+  classicalAsuraCards: output.classicalAsuraCards,
 });
 
+const guestTextWithoutUrls = guestText.replace(/https?:\/\/[^"\\]+/g, '');
 for (const banned of ['%', '機率', '直答', '五元素權重', '最終達成', '原典未載']) {
-  assert.equal(guestText.includes(banned), false, `結果輸出仍含「${banned}」`);
+  assert.equal(guestTextWithoutUrls.includes(banned), false, `結果輸出仍含「${banned}」`);
 }
 
 assert.equal(output.questionTitle, '我今天的任務能完成嗎？');
@@ -93,5 +93,33 @@ if (output.classicalPassages?.length) {
     assert.ok(passage.url.startsWith('http'), '古籍出處連結不可空白');
   }
 }
+
+for (const banned of ['可能', '也許', '或許', '大概']) {
+  assert.equal(guestTextWithoutUrls.includes(banned), false, `結果輸出仍含「${banned}」`);
+}
+
+assert.equal(output.asuraCards?.length, 3, '三張牌都要有阿修羅卡');
+for (const card of output.asuraCards ?? []) {
+  assert.match(card.title, /^【(過去|現在|未來)・.+・(正位|逆位)】$/);
+  assert.equal(card.speech.startsWith('我直接講：'), true, `${card.title} 必須以我直接講開頭`);
+  assert.equal(card.sourceHeading, '權威古籍來源');
+  assert.ok(card.sourceBook.includes('塔羅牌圖解之鑰'), `${card.title} 缺少偉特書名`);
+  assert.ok(card.sourceChapter, `${card.title} 缺少章節`);
+  assert.ok(card.sourceEnglish, `${card.title} 缺少英文原文`);
+}
+
+if (output.classicalAsuraCards?.length) {
+  for (const card of output.classicalAsuraCards) {
+    assert.equal(card.title.startsWith('【') && card.title.endsWith('】'), true);
+    assert.equal(card.speech.startsWith('我直接講：'), true);
+    assert.equal(card.sourceHeading, '權威古籍來源');
+    assert.ok(card.sourceOriginal, `${card.title} 缺少周易注疏原文`);
+    assert.ok(card.sourceCitation.includes('周易注疏'), `${card.title} 缺少周易注疏出處`);
+  }
+}
+
+const resultUi = readFileSync(new URL('../features/tarot/components/TarotAsuraCard.tsx', import.meta.url), 'utf8');
+assert.equal(resultUi.includes('權威古籍來源') || resultUi.includes('sourceHeading'), true);
+assert.equal(resultUi.includes('data-tarot-asura-source'), true);
 
 console.log('tarot-result-output: guest result has no probability, verdict, or element scores');

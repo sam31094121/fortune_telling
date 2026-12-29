@@ -1,38 +1,30 @@
-THIRD PARTY NOTICES
-===================
+THIRD PARTY AND PUBLIC DOMAIN NOTICES
+=====================================
 
-1) Tarot card faces and sound effects
--------------------------------------
-Project: Veil and Visions / freecodecamp-js-fortune-teller
-Repository: https://github.com/CodingWithJiro/freecodecamp-js-fortune-teller
-Author: Elmar Chavez
-License: MIT
+1) Rider-Waite-Smith tarot card faces (1909)
+-------------------------------------------
+Work: Rider-Waite-Smith tarot deck, original Pamela Colman Smith illustrations
+Artist: Pamela Colman Smith
+Date recorded by Wikimedia Commons: 1910
+Status: Public domain
+Source: Wikimedia Commons
+Representative pages:
+- https://commons.wikimedia.org/wiki/File:RWS_Tarot_00_Fool.jpg
+- https://commons.wikimedia.org/wiki/File:Cups01.jpg
+- https://commons.wikimedia.org/wiki/File:Wands01.jpg
+- https://commons.wikimedia.org/wiki/File:Swords01.jpg
+- https://commons.wikimedia.org/wiki/File:Pents01.jpg
+Full per-card catalog: data/tarot/rws-1909-image-sources.json
 
-MIT License
+Each of the 78 card faces used by this site was checked through the Wikimedia
+Commons API imageinfo extmetadata fields LicenseShortName, Copyrighted, Artist,
+and DateTimeOriginal. Every file is marked LicenseShortName = Public domain,
+Copyrighted = False, and Artist = Pamela Colman Smith. The site delivers
+300-pixel-wide WebP copies under public/tarot/rws-1909/. These files are scans
+of the original public-domain deck, not modern redraws or recolors.
 
-Copyright (c) 2025 Elmar Chavez
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-The card PNG originals used by this site were converted to WebP for delivery.
-The MIT notice above still applies to those derived image files and to the
-sound-effect files kept under public/tarot/freecodecamp-js-fortune-teller/.
+The previous third-party MIT card faces, card back, and sound effects are no
+longer used by the site.
 
 
 2) Waite tarot divinatory text
@@ -49,3 +41,13 @@ title The Illustrated Key to the Tarot, and lists Waite as author. Card
 meanings on the tarot page are excerpted from that public-domain text
 (Part III divinatory sections) and translated into Traditional Chinese
 without added interpretation.
+
+
+3) Site card back and result music
+----------------------------------
+Card back: /tarot/card-back-luxe.webp is a site asset, not part of the removed
+third-party tarot folder.
+Result music: /audio/classical/relaxation/satie-gymnopedie-no1.m4a is the site
+classical library recording of Satie, documented as public domain in
+public/audio/classical/tracks-manifest.json. Third-party tarot sound effects
+are not used.
