@@ -17,6 +17,7 @@ import {
   HOME_TRUST_READ_INTERVAL_MS,
   HOME_TRUST_VISIBLE_COOLDOWN_MS,
   createSharedHomeTrustRead,
+  homeTrustStatusNote,
   newHomeTrustEventId,
   shouldRefreshHomeTrust,
 } from '@/lib/home-trust-sync';
@@ -31,10 +32,11 @@ type SharedHomeTrustState = {
   counts: HomeTrustSnapshot | null;
   lastVote: HomeTrustVoteChoice | null;
   offline: boolean;
+  checking: boolean;
   message: string;
 };
 
-const SERVER_STATE: SharedHomeTrustState = { counts: null, lastVote: null, offline: false, message: '' };
+const SERVER_STATE: SharedHomeTrustState = { counts: null, lastVote: null, offline: false, checking: false, message: '' };
 
 let sharedState: SharedHomeTrustState = { ...SERVER_STATE };
 let cloudLive = false;
@@ -83,6 +85,7 @@ function acceptCloud(value: HomeTrustSnapshot) {
     counts,
     lastVote: readHomeTrustLastVote(browserStorage()),
     offline: false,
+    checking: false,
     message: '',
   });
   return recovering;
@@ -94,6 +97,7 @@ function acceptFallback(value: HomeTrustSnapshot) {
     counts: keepHigherCounts(sharedState.counts, value),
     lastVote: readHomeTrustLastVote(browserStorage()),
     offline: true,
+    checking: false,
     message: '',
   });
 }
@@ -217,6 +221,7 @@ function hydrateLocalCacheIfNeeded() {
     counts: ready,
     lastVote: readHomeTrustLastVote(browserStorage()),
     offline: false,
+    checking: true,
     message: '',
   };
 }
@@ -243,6 +248,8 @@ export function useHomeTrust() {
           ...sharedState,
           counts: detail.force ? detail : keepHigherCounts(sharedState.counts, detail),
           lastVote: readHomeTrustLastVote(browserStorage()),
+          checking: detail.force ? false : sharedState.checking,
+          offline: detail.force ? false : sharedState.offline,
         });
       }
       setTick(value => value + 1);
@@ -267,7 +274,15 @@ export function useHomeTrust() {
     }
   }, []);
 
-  return { counts: state.counts, message: state.message, submit, lastVote: state.lastVote, offline: state.offline };
+  return {
+    counts: state.counts,
+    message: state.message,
+    submit,
+    lastVote: state.lastVote,
+    offline: state.offline,
+    checking: state.checking,
+    statusNote: homeTrustStatusNote(state.checking, state.offline),
+  };
 }
 
 export function useHomeVote() {

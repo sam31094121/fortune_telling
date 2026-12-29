@@ -3,7 +3,26 @@ export const HOME_TRUST_VISIBLE_COOLDOWN_MS = 8_000;
 export const HOME_TRUST_VIEW_RETRY_DELAYS_MS = [15_000, 30_000, 60_000] as const;
 export const HOME_TRUST_VIEW_RETRY_MAX = 3;
 export const HOME_TRUST_OFFLINE_NOTE = '暫時離線，僅顯示此裝置紀錄';
+export const HOME_TRUST_CHECKING_NOTE = '確認中・此裝置紀錄';
 export const HOME_TRUST_FEEDBACK_LOCAL_NOTE = '目前暫時無法送出，已先存在此裝置，恢復後會自動補送';
+export const HOME_TRUST_STATUS_SLOT_STYLE = {
+  display: 'block',
+  minHeight: '2.6em',
+  maxHeight: '2.6em',
+  marginTop: 6,
+  maxWidth: '100%',
+  overflow: 'hidden',
+  overflowWrap: 'anywhere',
+  fontSize: 10,
+  lineHeight: 1.3,
+  color: 'var(--text-sub)',
+} as const;
+
+export function homeTrustStatusNote(checking: boolean, offline: boolean) {
+  if (checking) return HOME_TRUST_CHECKING_NOTE;
+  if (offline) return HOME_TRUST_OFFLINE_NOTE;
+  return '\u00a0';
+}
 
 export function shouldRefreshHomeTrust(visibilityState: string | undefined) {
   return visibilityState === 'visible';
