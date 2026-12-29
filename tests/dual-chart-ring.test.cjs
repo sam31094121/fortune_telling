@@ -33,7 +33,8 @@ for (const percentages of [{ 木: 20.8, 火: 27.5, 土: 22, 金: 29.7, 水: 0 },
   assert.ok(!/NaN|Infinity/.test(html));
   for (const [element, value] of Object.entries(percentages)) {
     assert.equal(html.includes(`data-element="${element}"`), value > 0);
-    assert.ok(html.includes(`${element} ${value}%`));
+    assert.ok(html.includes(element));
+    assert.equal(html.includes(`${element} ${value}%`), false);
   }
   for (const texture of ['斜線', '點紋', '方格', '橫線', '直線']) assert.ok(html.includes(texture));
   const mono = renderToStaticMarkup(React.createElement(Ring, { percentages, monochrome: true }));

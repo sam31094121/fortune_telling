@@ -55,7 +55,7 @@ const fs = require('fs');
  for (const mono of [false,true]) {
    const color=mono?'黑白':'彩色';
    await page.getByRole('button',{name:mono?'黑白日常版':'彩色客戶版',exact:true}).click();
-   const star=page.locator('svg[aria-label="五行相生相剋、季節旺衰與加權比例"]');
+   const star=page.locator('svg[aria-label="五行相生相剋與季節旺衰"]');
    await page.emulateMedia({media:'print'});
    assert.deepEqual(await rows.allInnerTexts(),screenRows);
    const lunarBirth=page.getByText('農曆 民國六十三年五月初九 時辰：酉時',{exact:true});
@@ -89,7 +89,7 @@ const fs = require('fs');
      const glyph=await node.locator('path[aria-label]').count();
      assert.equal(glyph,mono?0:1);
      assert.match(texts[mono?1:0],/^[旺相休囚死]$/);
-     assert.match(texts[mono?2:1],/%$/);
+     assert.equal(texts.some(text => /%|分數/.test(text)), false);
    }
    const writingRoom=await page.locator('[class*=printNotes] span').evaluate(label=>{
      const footer=label.closest('[class*=baziReport]').querySelector('footer');

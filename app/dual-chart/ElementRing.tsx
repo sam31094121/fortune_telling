@@ -57,9 +57,9 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
       {!showStar && <p className={styles.micro}><strong>{seasonal?.title}</strong></p>}
 
       {showStar ? <figure className={styles.seasonStar}>
-        <svg viewBox={printMode ? '0 0 560 400' : '0 -16 400 414'} role="img" aria-label="五行相生相剋、季節旺衰與加權比例" aria-describedby={id+'description'}>
+        <svg viewBox={printMode ? '0 0 560 400' : '0 -16 400 414'} role="img" aria-label="五行相生相剋與季節旺衰" aria-describedby={id+'description'}>
           <desc id={id+'description'}>{seasonal?.elements.map(item =>
-            [item.element, item.text, percentages[item.element as keyof typeof percentages]+'%', ...item.tenGodShares.map(god => god.name+' '+god.percentage+'%')].join(' ')
+            [item.element, item.text, ...item.tenGodShares.map(god => god.name)].join(' ')
           ).join('；')}</desc>
           <defs>
             <linearGradient id={id+'bezel'} x2=".72" y2="1" gradientUnits="objectBoundingBox">
@@ -99,7 +99,6 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
           {elements.map((el, i) => {
             const ink = monochrome && el === '金' ? metalInk : (printMode ? (monochrome ? glyphInk : '#201d19') : glyphInk);
             const seasonInk = monochrome && el === '金' ? metalInk : (colorPrint ? glyphInk : monochrome ? '#f4f4f4' : '#fff0c7');
-            const pctInk = monochrome && el === '金' ? metalInk : (colorPrint ? glyphInk : monochrome ? '#f7f7f7' : '#fff5da');
             return <g key={el} transform={'translate(' + (printMode ? printStarPoints[i] : starPoints[i]).join(' ') + ')'} textAnchor="middle">
             <g transform={printMode ? 'scale(1.30)' : 'scale(1.3)'}>
             <circle cy="1.5" r="39" fill={monochrome ? '#1a1a1a' : '#27202b'}/>
@@ -110,8 +109,7 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             {colorPrint
               ? <path d={orbBrushPaths[el]} fill={glyphInk} aria-label={el}/>
               : <text className={styles.seasonBrush} x="-10" y="6" fill={ink} fontSize={printMode ? 38 : 34}>{el}</text>}
-            <text className={styles.seasonBrush} x="17" y="3" fill={seasonInk} fontSize={printMode ? 25 : 22}>{seasonal?.elements.find(item=>item.element===el)?.text}</text>
-            <text y="24" fill={pctInk} fontSize={printMode ? 17 : 15} fontWeight="600">{percentages[el]}%</text>
+            <text className={styles.seasonBrush} x="17" y="12" fill={seasonInk} fontSize={printMode ? 25 : 22}>{seasonal?.elements.find(item=>item.element===el)?.text}</text>
             </g>
           </g>;
           })}
@@ -123,18 +121,18 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
                 const y = printMode ? row * 24 : 69 + row * 20;
                 return <g key={god.name}><text data-ten-god-label="" y={y} fill={labelInk} fontSize={printMode ? 20 : 16}
                   fontFamily={printMode ? 'Ma Shan Zheng, DFKai-SB, BiauKai, Kaiti TC, KaiTi, serif' : undefined}
-                  stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name} {god.percentage}%</text></g>;
+                  stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name}</text></g>;
               })}
             </g>;
           })}
         </svg>
       </figure> :
       <table aria-label="五行季節旺衰與現有加權統計對照" className={styles.elementComparisonTable}>
-        <thead><tr><th>五行</th><th>季節旺衰</th><th>加權比例</th></tr></thead>
+        <thead><tr><th>五行</th><th>季節旺衰</th><th>十神</th></tr></thead>
         <tbody>{points.map(p => <tr key={p.element} data-element={p.element}>
-          <th scope="row"><span className={styles.elementRowOrb}>{!monochrome && <ElementTreasureOrb element={orbElement[p.element]} released animated={false} preview visualScale={.7} />}<span className={styles.elementRowName}>{p.element}</span></span><small style={{ display: 'block', fontWeight: 400, fontSize: 12 }}>{seasonal?.elements.find(item => item.element === p.element)?.tenGodShares.map(god => <span key={god.name} className={styles.elementGodShare}><span>{god.name}</span><span>{god.percentage}%</span></span>)}</small></th>
+          <th scope="row"><span className={styles.elementRowOrb}>{!monochrome && <ElementTreasureOrb element={orbElement[p.element]} released animated={false} preview visualScale={.7} />}<span className={styles.elementRowName}>{p.element}</span></span><small style={{ display: 'block', fontWeight: 400, fontSize: 12 }}>{seasonal?.elements.find(item => item.element === p.element)?.tenGodShares.map(god => <span key={god.name} className={styles.elementGodShare}><span>{god.name}</span></span>)}</small></th>
           <td>{seasonal?.elements.find(item => item.element === p.element)?.text}</td>
-          <td>{percentages[p.element]}%</td>
+          <td>{seasonal?.elements.find(item => item.element === p.element)?.tenGodShares.map(god => god.name).join('、') || '暫時無法取得'}</td>
         </tr>)}</tbody>
       </table>}
     </section>;
@@ -148,7 +146,7 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
     return { element, index, share, start, pattern: `url(#${id}-texture-${index})` };
   });
   return <section className={styles.elementSummary} aria-label="五行加權比例">
-    <svg className={hideCircle ? undefined : styles.elementRingSvg} style={hideCircle ? { position: 'absolute', width: 0, height: 0, overflow: 'hidden' } : undefined} aria-hidden={hideCircle || undefined} viewBox="0 0 160 160" role={hideCircle ? undefined : 'img'} aria-label={hideCircle ? undefined : elements.map(el => `${el} ${percentages[el]}%`).join('、')}>
+    <svg className={hideCircle ? undefined : styles.elementRingSvg} style={hideCircle ? { position: 'absolute', width: 0, height: 0, overflow: 'hidden' } : undefined} aria-hidden={hideCircle || undefined} viewBox="0 0 160 160" role={hideCircle ? undefined : 'img'} aria-label={hideCircle ? undefined : elements.map(el => el).join('、')}>
       <defs>{elements.map((el, index) => <pattern key={el} id={`${id}-texture-${index}`} patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="white" />
         {index === 0 && <path d="M-1 1L1-1M0 6L6 0M5 7L7 5" stroke="#222" strokeWidth="1" />}
         {index === 1 && <circle cx="3" cy="3" r="1.15" fill="#222" />}
@@ -159,9 +157,9 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
       {sectors.filter(s => s.share > 0).map(s => <path key={s.element} data-element={s.element} data-percentage={percentages[s.element]} className={styles.ringSector} d={sectorPath(s.start, s.share)} fill={monochrome ? s.pattern : colors[s.index]} />)}
       {sectors.filter(s => s.share > 0).map(s => { const angle = s.start * Math.PI * 2 - Math.PI / 2; return <line key={s.element} x1={80 + 50 * Math.cos(angle)} y1={80 + 50 * Math.sin(angle)} x2={80 + 74 * Math.cos(angle)} y2={80 + 74 * Math.sin(angle)} stroke="#333" strokeWidth=".8" />; })}
       <circle cx="80" cy="80" r="74" fill="none" stroke="#444" strokeWidth=".8" /><circle cx="80" cy="80" r="50" fill="none" stroke="#444" strokeWidth=".8" />
-      <text x="80" y="79" textAnchor="middle" fontSize="24" fontWeight="700" fill="currentColor">五行</text><text x="80" y="99" textAnchor="middle" fontSize="11" fill="currentColor">加權比例</text>
+      <text x="80" y="79" textAnchor="middle" fontSize="24" fontWeight="700" fill="currentColor">五行</text><text x="80" y="99" textAnchor="middle" fontSize="11" fill="currentColor">分布</text>
     </svg>
-    <div className={styles.elementLegend}>{sectors.map(s => <span key={s.element}><svg viewBox="0 0 14 14" aria-hidden="true"><rect x=".5" y=".5" width="13" height="13" stroke="#555" strokeWidth="1" fill={monochrome ? s.pattern : colors[s.index]} className={styles.ringSwatch} /></svg>{s.element} {percentages[s.element]}%<small> {textures[s.index]}</small></span>)}</div>
+    <div className={styles.elementLegend}>{sectors.map(s => <span key={s.element}><svg viewBox="0 0 14 14" aria-hidden="true"><rect x=".5" y=".5" width="13" height="13" stroke="#555" strokeWidth="1" fill={monochrome ? s.pattern : colors[s.index]} className={styles.ringSwatch} /></svg>{s.element}<small> {textures[s.index]}</small></span>)}</div>
     <p className={styles.micro}>含天干、地支、藏干與月令權重</p>
   </section>;
 }
