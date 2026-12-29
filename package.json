@@ -148,6 +148,7 @@
     "test:beast-weapons": "node scripts/beast-build.mjs && node tests/beast-weapons.test.mjs",
     "test:no-fake-counters": "node --test tests/counter-retirement.test.cjs tests/home-trust-zero-start.test.cjs",
     "test:home-trust-mobile": "node --test tests/counter-retirement.test.cjs tests/home-trust-zero-start.test.cjs",
+    "test:home-feedback-supabase": "node --test tests/home-feedback-supabase.test.cjs tests/home-trust-local-fallback.test.cjs tests/home-trust-traffic.test.cjs tests/home-trust-api-v2.test.cjs",
     "test:beast-reward": "node scripts/beast-build.mjs && node tests/beast-reward-claim.test.mjs",
     "test:beast-element-concept": "node scripts/beast-build.mjs && node tests/beast-element-concept.test.mjs",
     "test:beast-guardians": "node scripts/beast-build.mjs && node tests/beast-guardians.test.mjs",
