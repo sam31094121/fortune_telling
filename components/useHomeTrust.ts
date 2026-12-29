@@ -7,6 +7,7 @@ import {
   clearHomeTrustPendingVote,
   readHomeTrustFallbackSnapshot,
   readHomeTrustLastVote,
+  readHomeTrustReadyLocalSnapshot,
   readHomeTrustLocalFeedback,
   readHomeTrustPendingVotes,
   removeHomeTrustLocalFeedback,
@@ -208,7 +209,20 @@ function subscribeHomeTrust(listener: () => void) {
   };
 }
 
+function hydrateLocalCacheIfNeeded() {
+  if (typeof window === 'undefined' || sharedState.counts) return;
+  const ready = readHomeTrustReadyLocalSnapshot(browserStorage());
+  if (!ready) return;
+  sharedState = {
+    counts: ready,
+    lastVote: readHomeTrustLastVote(browserStorage()),
+    offline: false,
+    message: '',
+  };
+}
+
 function getHomeTrustSnapshot() {
+  hydrateLocalCacheIfNeeded();
   return sharedState;
 }
 

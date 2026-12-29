@@ -33,7 +33,34 @@ async function openHome(page) {
   return strip;
 }
 
+async function readCountText(locator) {
+  return ((await locator.textContent()) || '').trim();
+}
+
+async function waitForCountsReady(strip) {
+  const agree = strip.locator('.home-ai-feedback-stat--like .top-feedback-count');
+  const disagree = strip.locator('.home-ai-feedback-stat--disagree .top-feedback-count');
+  const view = strip.locator('[data-visitor-counter-count]');
+  const button = strip.getByRole('button', { name: '我認同', exact: true });
+  for (let i = 0; i < 200; i++) {
+    const agreeText = await readCountText(agree);
+    const disagreeText = await readCountText(disagree);
+    const viewText = await readCountText(view);
+    if (/^\d+$/.test(agreeText) && /^\d+$/.test(disagreeText) && /^\d+$/.test(viewText) && await button.isEnabled()) {
+      return {
+        agree: Number(agreeText),
+        disagree: Number(disagreeText),
+        view: Number(viewText),
+        button,
+      };
+    }
+    await strip.page().waitForTimeout(50);
+  }
+  throw new Error('信任數字尚未就緒：' + await strip.innerText());
+}
+
 async function waitForEnabled(strip, label) {
+  await waitForCountsReady(strip);
   const button = strip.getByRole('button', { name: label, exact: true });
   for (let i = 0; i < 200; i++) {
     if (await button.isEnabled()) return button;
@@ -98,8 +125,8 @@ function isIgnorableConsole(text) {
         });
 
         const strip = await openHome(page);
-        const agree = await waitForEnabled(strip, '我認同');
-        await strip.getByText('累計瀏覽次數').waitFor({ timeout: 5000 });
+        const ready = await waitForCountsReady(strip);
+        const agree = ready.button;
         await agree.click();
         await page.waitForTimeout(200);
         const afterCloudAgree = await strip.innerText();
@@ -115,32 +142,34 @@ function isIgnorableConsole(text) {
         const readsBeforeReload = readCalls.length;
         await page.reload({ waitUntil: 'domcontentloaded' });
         const downStrip = await openHome(page);
-        await waitForEnabled(downStrip, '我認同');
+        await waitForCountsReady(downStrip);
         await downStrip.getByText('暫時離線，僅顯示此裝置紀錄').first().waitFor({ timeout: 5000 });
         const downText = await downStrip.innerText();
         assert.doesNotMatch(downText, /暫時無法取得|503|Supabase|API|localStorage|env/i);
         assert.match(downText, /暫時離線，僅顯示此裝置紀錄/);
         assert.equal(readCalls.length - readsBeforeReload, 1, viewport.name + ' 重新載入後讀取次數應共用為一次，實際 ' + (readCalls.length - readsBeforeReload));
-        const downAgree = await waitForEnabled(downStrip, '我認同');
-        const beforeAgree = Number((await downStrip.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim());
+        const downReady = await waitForCountsReady(downStrip);
+        const downAgree = downReady.button;
+        const beforeAgree = downReady.agree;
         await downAgree.click();
         await page.waitForTimeout(200);
-        const afterAgree = Number((await downStrip.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim());
+        const afterAgreeReady = await waitForCountsReady(downStrip);
+        const afterAgree = afterAgreeReady.agree;
         assert.equal(afterAgree, beforeAgree + 1);
 
         const downDisagree = await waitForEnabled(downStrip, '我不認同');
-        const beforeDisagree = Number((await downStrip.locator('.home-ai-feedback-stat--disagree .top-feedback-count').innerText()).trim());
+        const beforeDisagree = (await waitForCountsReady(downStrip)).disagree;
         await downDisagree.click();
         await page.waitForTimeout(200);
-        const afterDisagree = Number((await downStrip.locator('.home-ai-feedback-stat--disagree .top-feedback-count').innerText()).trim());
+        const afterDisagree = (await waitForCountsReady(downStrip)).disagree;
         assert.equal(afterDisagree, beforeDisagree + 1);
 
         await page.reload({ waitUntil: 'domcontentloaded' });
         const reloadStrip = await openHome(page);
-        await waitForEnabled(reloadStrip, '我認同');
-        assert.equal(Number((await reloadStrip.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim()), afterAgree);
-        assert.equal(Number((await reloadStrip.locator('.home-ai-feedback-stat--disagree .top-feedback-count').innerText()).trim()), afterDisagree);
-        const viewCount = Number((await reloadStrip.locator('[data-visitor-counter-count]').innerText()).trim());
+        const reloaded = await waitForCountsReady(reloadStrip);
+        assert.equal(reloaded.agree, afterAgree);
+        assert.equal(reloaded.disagree, afterDisagree);
+        const viewCount = reloaded.view;
         assert.ok(viewCount >= 1, '備援瀏覽次數應可顯示');
 
         await reloadStrip.getByRole('button', { name: '意見回饋', exact: true }).click();
@@ -165,17 +194,18 @@ function isIgnorableConsole(text) {
         });
         await page.reload({ waitUntil: 'domcontentloaded' });
         const recovered = await openHome(page);
-        await waitForEnabled(recovered, '我認同');
+        await waitForCountsReady(recovered);
         for (let i = 0; i < 40; i++) {
           const leftoverNow = JSON.parse(await page.evaluate(() => window.localStorage.getItem('home-trust-fallback-v1') || '{}'));
           if ((leftoverNow.pendingFeedback || []).length === 0 && (leftoverNow.pendingVotes || []).length === 0) break;
           await page.waitForTimeout(100);
         }
+        const recoveredReady = await waitForCountsReady(recovered);
         const recoveredText = await recovered.innerText();
         assert.doesNotMatch(recoveredText, /暫時離線，僅顯示此裝置紀錄/);
-        assert.equal(Number((await recovered.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim()), counts.agreeCount);
-        assert.equal(Number((await recovered.locator('.home-ai-feedback-stat--disagree .top-feedback-count').innerText()).trim()), counts.disagreeCount);
-        const recoveredView = Number((await recovered.locator('[data-visitor-counter-count]').innerText()).trim());
+        assert.equal(recoveredReady.agree, counts.agreeCount);
+        assert.equal(recoveredReady.disagree, counts.disagreeCount);
+        const recoveredView = recoveredReady.view;
         assert.equal(recoveredView, counts.viewCount, '恢復後應回到伺服器瀏覽次數');
         assert.ok(counts.agreeCount >= 30 && counts.disagreeCount >= 6 && counts.viewCount >= 80, '恢復後數字不可低於伺服器累計');
         const leftover = JSON.parse(await page.evaluate(() => window.localStorage.getItem('home-trust-fallback-v1') || '{}'));
@@ -197,14 +227,19 @@ function isIgnorableConsole(text) {
         body: JSON.stringify({ ok: false, message: '暫時無法取得，請稍後重試。' }),
       }));
       const strip = await openHome(page);
-      await waitForEnabled(strip, '我認同');
+      await waitForCountsReady(strip);
       await strip.getByText('暫時離線，僅顯示此裝置紀錄').first().waitFor({ timeout: 5000 });
+      let cleanReady = await waitForCountsReady(strip);
+      for (let i = 0; i < 40 && cleanReady.view < 1; i++) {
+        await page.waitForTimeout(50);
+        cleanReady = await waitForCountsReady(strip);
+      }
       const text = await strip.innerText();
       assert.doesNotMatch(text, /暫時無法取得|載入中/);
       assert.match(text, /暫時離線，僅顯示此裝置紀錄/);
-      assert.equal(Number((await strip.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim()), 0);
-      assert.equal(Number((await strip.locator('.home-ai-feedback-stat--disagree .top-feedback-count').innerText()).trim()), 0);
-      const viewCount = Number((await strip.locator('[data-visitor-counter-count]').innerText()).trim());
+      assert.equal(cleanReady.agree, 0);
+      assert.equal(cleanReady.disagree, 0);
+      const viewCount = cleanReady.view;
       assert.equal(viewCount, 1);
       await assertNoOverflow(page);
       const realErrors = errors.filter(text => !isIgnorableConsole(text));

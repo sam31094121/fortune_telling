@@ -173,6 +173,12 @@ export function readHomeTrustFallbackSnapshot(storage: StorageLike | null | unde
   return snapshotFromFallbackState(readState(storage));
 }
 
+export function readHomeTrustReadyLocalSnapshot(storage: StorageLike | null | undefined): HomeTrustSnapshot | null {
+  const state = readState(storage);
+  if (!state.cachedServer && state.localAgree === 0 && state.localDisagree === 0 && state.localView === 0) return null;
+  return snapshotFromFallbackState(state);
+}
+
 export function readHomeTrustLastVote(storage: StorageLike | null | undefined): HomeTrustVoteChoice | null {
   return readState(storage).lastVote;
 }

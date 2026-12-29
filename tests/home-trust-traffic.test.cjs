@@ -58,6 +58,8 @@ test('trust card source keeps shared reading, slow visible refresh, and honest o
   const voteCard = fs.readFileSync('components/AiTrustFeedback.tsx', 'utf8');
   const form = fs.readFileSync('app/components/home-trust/FeedbackForm.tsx', 'utf8');
   assert.match(hook, /createSharedHomeTrustRead/);
+  assert.match(hook, /readHomeTrustReadyLocalSnapshot/);
+  assert.match(hook, /hydrateLocalCacheIfNeeded/);
   assert.match(hook, /HOME_TRUST_READ_INTERVAL_MS/);
   assert.match(hook, /visibilityState/);
   assert.doesNotMatch(hook, /setInterval\([^)]*30000/);

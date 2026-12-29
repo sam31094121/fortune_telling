@@ -127,6 +127,18 @@ test('failed votes keep the same pending event id until the cloud confirms them'
   assert.equal(fallback.readHomeTrustPendingVotes(storage).length, 0);
 });
 
+test('ready local snapshot stays empty until a real cache or local action exists', () => {
+  fallback.resetHomeTrustFallbackMemoryForTests();
+  const storage = memoryStorage();
+  assert.equal(fallback.readHomeTrustReadyLocalSnapshot(storage), null);
+  fallback.cacheHomeTrustCloudSnapshot(storage, {
+    epoch, agreeCount: 6, disagreeCount: 2, viewCount: 11, revision: 19,
+  });
+  assert.equal(JSON.stringify(fallback.readHomeTrustReadyLocalSnapshot(storage)), JSON.stringify({
+    epoch, agreeCount: 6, disagreeCount: 2, viewCount: 11, revision: 19,
+  }));
+});
+
 test('blocked storage still keeps a session fallback instead of crashing', () => {
   fallback.resetHomeTrustFallbackMemoryForTests();
   const blocked = {
