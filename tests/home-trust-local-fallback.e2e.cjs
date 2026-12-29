@@ -73,9 +73,11 @@ function isIgnorableConsole(text) {
       await withPage(browser, viewport, async (page, errors) => {
         let mode = 'cloud';
         const counts = { agreeCount: 4, disagreeCount: 1, viewCount: 10, revision: 15 };
+        const readCalls = [];
         await page.route(/\/api\/home-trust(?:\/[^?]*)?(?:\?.*)?$/, async route => {
           const request = route.request();
           const path = new URL(request.url()).pathname;
+          if (request.method() === 'GET' && path === '/api/home-trust') readCalls.push(Date.now());
           if (mode === 'down') {
             return route.fulfill({
               status: 503,
@@ -97,20 +99,28 @@ function isIgnorableConsole(text) {
 
         const strip = await openHome(page);
         const agree = await waitForEnabled(strip, '我認同');
+        await strip.getByText('累計瀏覽次數').waitFor({ timeout: 5000 });
         await agree.click();
         await page.waitForTimeout(200);
         const afterCloudAgree = await strip.innerText();
         assert.match(afterCloudAgree, /認同/);
+        assert.doesNotMatch(afterCloudAgree, /暫時離線，僅顯示此裝置紀錄/);
         const cached = await page.evaluate(() => window.localStorage.getItem('home-trust-fallback-v1'));
         assert.ok(cached, '雲端成功後應寫入快取');
         const cachedJson = JSON.parse(cached);
         assert.equal(cachedJson.cachedServer.agreeCount, counts.agreeCount);
+        assert.equal(readCalls.length, 1, viewport.name + ' 首次載入應只讀一次全站累計，實際 ' + readCalls.length);
 
         mode = 'down';
+        const readsBeforeReload = readCalls.length;
         await page.reload({ waitUntil: 'domcontentloaded' });
         const downStrip = await openHome(page);
+        await waitForEnabled(downStrip, '我認同');
+        await downStrip.getByText('暫時離線，僅顯示此裝置紀錄').first().waitFor({ timeout: 5000 });
         const downText = await downStrip.innerText();
         assert.doesNotMatch(downText, /暫時無法取得|503|Supabase|API|localStorage|env/i);
+        assert.match(downText, /暫時離線，僅顯示此裝置紀錄/);
+        assert.equal(readCalls.length - readsBeforeReload, 1, viewport.name + ' 重新載入後讀取次數應共用為一次，實際 ' + (readCalls.length - readsBeforeReload));
         const downAgree = await waitForEnabled(downStrip, '我認同');
         const beforeAgree = Number((await downStrip.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim());
         await downAgree.click();
@@ -136,23 +146,42 @@ function isIgnorableConsole(text) {
         await reloadStrip.getByRole('button', { name: '意見回饋', exact: true }).click();
         await page.getByPlaceholder('想告訴我們哪裡可以更好嗎？可以直接寫。').fill('畫面清楚，謝謝');
         await page.getByRole('button', { name: '送出', exact: true }).click();
-        await page.getByText('收到，謝謝你願意留下意見。').waitFor({ timeout: 5000 });
+        await page.getByText('目前暫時無法送出，已先存在此裝置，恢復後會自動補送').waitFor({ timeout: 5000 });
+        assert.equal(await page.getByText('收到，謝謝你願意留下意見。').count(), 0);
         const storedFeedback = await page.evaluate(() => window.localStorage.getItem('home-trust-fallback-v1'));
         assert.match(storedFeedback, /畫面清楚，謝謝/);
+        assert.match(storedFeedback, /clientId/);
+        await page.getByRole('button', { name: '關閉', exact: true }).click();
 
         mode = 'cloud';
         counts.agreeCount = 30;
         counts.disagreeCount = 6;
         counts.viewCount = 80;
         counts.revision = 116;
+        const flushed = [];
+        await page.route(/\/api\/home-trust\/feedback(?:\?.*)?$/, async route => {
+          flushed.push(route.request().postDataJSON());
+          return route.fulfill({ json: { success: true, message: '回饋已收到，感謝你的意見。' } });
+        });
         await page.reload({ waitUntil: 'domcontentloaded' });
         const recovered = await openHome(page);
         await waitForEnabled(recovered, '我認同');
-        await page.waitForTimeout(300);
-        assert.equal(Number((await recovered.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim()), 30);
-        assert.equal(Number((await recovered.locator('.home-ai-feedback-stat--disagree .top-feedback-count').innerText()).trim()), 6);
+        for (let i = 0; i < 40; i++) {
+          const leftoverNow = JSON.parse(await page.evaluate(() => window.localStorage.getItem('home-trust-fallback-v1') || '{}'));
+          if ((leftoverNow.pendingFeedback || []).length === 0 && (leftoverNow.pendingVotes || []).length === 0) break;
+          await page.waitForTimeout(100);
+        }
+        const recoveredText = await recovered.innerText();
+        assert.doesNotMatch(recoveredText, /暫時離線，僅顯示此裝置紀錄/);
+        assert.equal(Number((await recovered.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim()), counts.agreeCount);
+        assert.equal(Number((await recovered.locator('.home-ai-feedback-stat--disagree .top-feedback-count').innerText()).trim()), counts.disagreeCount);
         const recoveredView = Number((await recovered.locator('[data-visitor-counter-count]').innerText()).trim());
-        assert.ok(recoveredView === 80 || recoveredView === 81, '恢復後應回到伺服器瀏覽次數，允許本次瀏覽加一');
+        assert.equal(recoveredView, counts.viewCount, '恢復後應回到伺服器瀏覽次數');
+        assert.ok(counts.agreeCount >= 30 && counts.disagreeCount >= 6 && counts.viewCount >= 80, '恢復後數字不可低於伺服器累計');
+        const leftover = JSON.parse(await page.evaluate(() => window.localStorage.getItem('home-trust-fallback-v1') || '{}'));
+        assert.equal((leftover.pendingFeedback || []).length, 0, '恢復後應自動補送並清掉本機意見');
+        assert.ok(flushed.length >= 1, '恢復後應補送先前留下的意見');
+        assert.ok(flushed[0].clientId, '補送應帶固定客戶端編號');
 
         await assertNoOverflow(page);
         const realErrors = errors.filter(text => !isIgnorableConsole(text));
@@ -169,8 +198,10 @@ function isIgnorableConsole(text) {
       }));
       const strip = await openHome(page);
       await waitForEnabled(strip, '我認同');
+      await strip.getByText('暫時離線，僅顯示此裝置紀錄').first().waitFor({ timeout: 5000 });
       const text = await strip.innerText();
       assert.doesNotMatch(text, /暫時無法取得|載入中/);
+      assert.match(text, /暫時離線，僅顯示此裝置紀錄/);
       assert.equal(Number((await strip.locator('.home-ai-feedback-stat--like .top-feedback-count').innerText()).trim()), 0);
       assert.equal(Number((await strip.locator('.home-ai-feedback-stat--disagree .top-feedback-count').innerText()).trim()), 0);
       const viewCount = Number((await strip.locator('[data-visitor-counter-count]').innerText()).trim());

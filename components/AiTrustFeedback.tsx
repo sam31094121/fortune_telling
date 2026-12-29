@@ -2,9 +2,10 @@
 import { useState } from 'react';
 import FeedbackForm from '@/app/components/home-trust/FeedbackForm';
 import { useHomeVote } from './useHomeTrust';
+import { HOME_TRUST_OFFLINE_NOTE } from '@/lib/home-trust-sync';
 
 export default function AiTrustFeedback({ className = '' }: { className?: string }) {
-  const { counts, message, busy, vote, lastVote } = useHomeVote();
+  const { counts, message, busy, vote, lastVote, offline } = useHomeVote();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const feedbackVote = lastVote === 'disagree' ? 'DISAGREE' : 'AGREE';
 
@@ -38,6 +39,7 @@ export default function AiTrustFeedback({ className = '' }: { className?: string
       >
         意見回饋
       </button>
+      {offline && <p data-home-trust-offline className="mt-2 max-w-full break-words text-[10px] leading-tight text-[color:var(--text-sub)] sm:text-[11px]">{HOME_TRUST_OFFLINE_NOTE}</p>}
       {message && <p role="status" className="mt-2 text-xs">{message}</p>}
       {feedbackOpen && (
         <FeedbackForm

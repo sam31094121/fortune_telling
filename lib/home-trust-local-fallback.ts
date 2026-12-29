@@ -5,10 +5,16 @@ export const HOME_TRUST_FALLBACK_KEY = 'home-trust-fallback-v1';
 export type HomeTrustVoteChoice = 'agree' | 'disagree';
 
 export type HomeTrustLocalFeedback = {
+  clientId: string;
   vote: 'AGREE' | 'DISAGREE';
   message: string;
   category: string | null;
   savedAt: string;
+};
+
+export type HomeTrustPendingVote = {
+  kind: HomeTrustKind;
+  eventId: string;
 };
 
 type FallbackState = {
@@ -18,6 +24,7 @@ type FallbackState = {
   localView: number;
   lastVote: HomeTrustVoteChoice | null;
   appliedEventIds: string[];
+  pendingVotes: HomeTrustPendingVote[];
   pendingFeedback: HomeTrustLocalFeedback[];
 };
 
@@ -33,10 +40,15 @@ const EMPTY_STATE: FallbackState = {
   localView: 0,
   lastVote: null,
   appliedEventIds: [],
+  pendingVotes: [],
   pendingFeedback: [],
 };
 
-let memoryState: FallbackState = { ...EMPTY_STATE, appliedEventIds: [], pendingFeedback: [] };
+let memoryState: FallbackState = cloneEmpty();
+
+function cloneEmpty(): FallbackState {
+  return { ...EMPTY_STATE, appliedEventIds: [], pendingVotes: [], pendingFeedback: [] };
+}
 
 function cloneState(state: FallbackState): FallbackState {
   return {
@@ -46,12 +58,45 @@ function cloneState(state: FallbackState): FallbackState {
     localView: state.localView,
     lastVote: state.lastVote,
     appliedEventIds: [...state.appliedEventIds],
+    pendingVotes: state.pendingVotes.map(item => ({ ...item })),
     pendingFeedback: state.pendingFeedback.map(item => ({ ...item })),
   };
 }
 
 function isCount(value: unknown): value is number {
   return Number.isSafeInteger(value) && Number(value) >= 0;
+}
+
+function isKind(value: unknown): value is HomeTrustKind {
+  return value === 'agree' || value === 'disagree' || value === 'view';
+}
+
+function fallbackClientId() {
+  return `local-${Date.now().toString(16)}-${Math.random().toString(16).slice(2, 10)}`;
+}
+
+function parsePendingVotes(value: unknown): HomeTrustPendingVote[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is HomeTrustPendingVote => {
+    if (!item || typeof item !== 'object') return false;
+    const row = item as HomeTrustPendingVote;
+    return isKind(row.kind) && typeof row.eventId === 'string' && row.eventId.length > 0;
+  }).slice(-40);
+}
+
+function parsePendingFeedback(value: unknown): HomeTrustLocalFeedback[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is HomeTrustLocalFeedback => {
+    if (!item || typeof item !== 'object') return false;
+    const row = item as HomeTrustLocalFeedback;
+    return (row.vote === 'AGREE' || row.vote === 'DISAGREE') && typeof row.message === 'string' && typeof row.savedAt === 'string';
+  }).map(item => ({
+    clientId: typeof item.clientId === 'string' && item.clientId ? item.clientId : fallbackClientId(),
+    vote: item.vote,
+    message: item.message,
+    category: item.category ?? null,
+    savedAt: item.savedAt,
+  })).slice(-40);
 }
 
 function parseState(raw: string | null): FallbackState | null {
@@ -66,13 +111,6 @@ function parseState(raw: string | null): FallbackState | null {
     const appliedEventIds = Array.isArray(value.appliedEventIds)
       ? value.appliedEventIds.filter((id): id is string => typeof id === 'string').slice(-80)
       : [];
-    const pendingFeedback = Array.isArray(value.pendingFeedback)
-      ? value.pendingFeedback.filter((item): item is HomeTrustLocalFeedback => {
-        if (!item || typeof item !== 'object') return false;
-        const row = item as HomeTrustLocalFeedback;
-        return (row.vote === 'AGREE' || row.vote === 'DISAGREE') && typeof row.message === 'string' && typeof row.savedAt === 'string';
-      }).slice(-40)
-      : [];
     return {
       cachedServer: cached,
       localAgree: value.localAgree,
@@ -80,7 +118,8 @@ function parseState(raw: string | null): FallbackState | null {
       localView: value.localView,
       lastVote,
       appliedEventIds,
-      pendingFeedback,
+      pendingVotes: parsePendingVotes(value.pendingVotes),
+      pendingFeedback: parsePendingFeedback(value.pendingFeedback),
     };
   } catch {
     return null;
@@ -151,6 +190,30 @@ export function cacheHomeTrustCloudSnapshot(storage: StorageLike | null | undefi
   });
 }
 
+export function rememberHomeTrustPendingVote(
+  storage: StorageLike | null | undefined,
+  kind: HomeTrustKind,
+  eventId: string,
+) {
+  if (!isKind(kind) || typeof eventId !== 'string' || !eventId) return;
+  const state = readState(storage);
+  if (state.pendingVotes.some(item => item.eventId === eventId)) return;
+  state.pendingVotes = [...state.pendingVotes, { kind, eventId }].slice(-40);
+  writeState(storage, state);
+}
+
+export function clearHomeTrustPendingVote(storage: StorageLike | null | undefined, eventId: string) {
+  const state = readState(storage);
+  const next = state.pendingVotes.filter(item => item.eventId !== eventId);
+  if (next.length === state.pendingVotes.length) return;
+  state.pendingVotes = next;
+  writeState(storage, state);
+}
+
+export function readHomeTrustPendingVotes(storage: StorageLike | null | undefined): HomeTrustPendingVote[] {
+  return readState(storage).pendingVotes;
+}
+
 export function applyHomeTrustLocalIncrement(
   storage: StorageLike | null | undefined,
   kind: HomeTrustKind,
@@ -158,7 +221,8 @@ export function applyHomeTrustLocalIncrement(
 ): HomeTrustSnapshot {
   const state = readState(storage);
   if (typeof eventId === 'string' && eventId && state.appliedEventIds.includes(eventId)) {
-    return snapshotFromFallbackState(state);
+    rememberHomeTrustPendingVote(storage, kind, eventId);
+    return snapshotFromFallbackState(readState(storage));
   }
   if (kind === 'agree') {
     state.localAgree += 1;
@@ -171,6 +235,9 @@ export function applyHomeTrustLocalIncrement(
   }
   if (typeof eventId === 'string' && eventId) {
     state.appliedEventIds = [...state.appliedEventIds, eventId].slice(-80);
+    if (!state.pendingVotes.some(item => item.eventId === eventId)) {
+      state.pendingVotes = [...state.pendingVotes, { kind, eventId }].slice(-40);
+    }
   }
   writeState(storage, state);
   return snapshotFromFallbackState(state);
@@ -178,12 +245,15 @@ export function applyHomeTrustLocalIncrement(
 
 export function saveHomeTrustLocalFeedback(
   storage: StorageLike | null | undefined,
-  feedback: Omit<HomeTrustLocalFeedback, 'savedAt'> & { savedAt?: string },
+  feedback: Omit<HomeTrustLocalFeedback, 'savedAt' | 'clientId'> & { savedAt?: string; clientId?: string },
 ) {
   const state = readState(storage);
+  const clientId = typeof feedback.clientId === 'string' && feedback.clientId ? feedback.clientId : fallbackClientId();
+  if (state.pendingFeedback.some(item => item.clientId === clientId)) return clientId;
   state.pendingFeedback = [
     ...state.pendingFeedback,
     {
+      clientId,
       vote: feedback.vote,
       message: feedback.message,
       category: feedback.category ?? null,
@@ -191,12 +261,21 @@ export function saveHomeTrustLocalFeedback(
     },
   ].slice(-40);
   writeState(storage, state);
+  return clientId;
 }
 
 export function readHomeTrustLocalFeedback(storage: StorageLike | null | undefined): HomeTrustLocalFeedback[] {
   return readState(storage).pendingFeedback;
 }
 
+export function removeHomeTrustLocalFeedback(storage: StorageLike | null | undefined, clientId: string) {
+  const state = readState(storage);
+  const next = state.pendingFeedback.filter(item => item.clientId !== clientId);
+  if (next.length === state.pendingFeedback.length) return;
+  state.pendingFeedback = next;
+  writeState(storage, state);
+}
+
 export function resetHomeTrustFallbackMemoryForTests() {
-  memoryState = { ...EMPTY_STATE, appliedEventIds: [], pendingFeedback: [] };
+  memoryState = cloneEmpty();
 }

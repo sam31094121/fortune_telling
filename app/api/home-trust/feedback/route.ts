@@ -32,6 +32,7 @@ export async function POST(request: NextRequest) {
       category: body.category,
       deviceType: body.deviceType,
       allowContact: body.allowContact,
+      clientId: typeof body.clientId === 'string' ? body.clientId : undefined,
     };
 
     const result = await submitFeedback(feedbackRequest);

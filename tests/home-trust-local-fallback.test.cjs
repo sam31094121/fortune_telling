@@ -90,6 +90,14 @@ test('feedback is stored locally without inventing public totals', () => {
   fallback.resetHomeTrustFallbackMemoryForTests();
   const storage = memoryStorage();
   fallback.saveHomeTrustLocalFeedback(storage, {
+    clientId: 'feedback-1',
+    vote: 'DISAGREE',
+    message: '希望手機更好按',
+    category: '操作不好用',
+    savedAt: '2026-12-28T00:00:00.000Z',
+  });
+  fallback.saveHomeTrustLocalFeedback(storage, {
+    clientId: 'feedback-1',
     vote: 'DISAGREE',
     message: '希望手機更好按',
     category: '操作不好用',
@@ -97,7 +105,26 @@ test('feedback is stored locally without inventing public totals', () => {
   });
   assert.equal(fallback.readHomeTrustLocalFeedback(storage).length, 1);
   assert.equal(fallback.readHomeTrustLocalFeedback(storage)[0].message, '希望手機更好按');
+  assert.equal(fallback.readHomeTrustLocalFeedback(storage)[0].clientId, 'feedback-1');
+  fallback.removeHomeTrustLocalFeedback(storage, 'feedback-1');
+  assert.equal(fallback.readHomeTrustLocalFeedback(storage).length, 0);
   assert.equal(fallback.readHomeTrustFallbackSnapshot(storage).agreeCount, 0);
+});
+
+test('failed votes keep the same pending event id until the cloud confirms them', () => {
+  fallback.resetHomeTrustFallbackMemoryForTests();
+  const storage = memoryStorage();
+  fallback.applyHomeTrustLocalIncrement(storage, 'disagree', 'vote-keep');
+  fallback.applyHomeTrustLocalIncrement(storage, 'disagree', 'vote-keep');
+  assert.equal(JSON.stringify(fallback.readHomeTrustPendingVotes(storage)), JSON.stringify([
+    { kind: 'disagree', eventId: 'vote-keep' },
+  ]));
+  fallback.cacheHomeTrustCloudSnapshot(storage, {
+    epoch, agreeCount: 2, disagreeCount: 4, viewCount: 9, revision: 15,
+  });
+  assert.equal(fallback.readHomeTrustPendingVotes(storage)[0].eventId, 'vote-keep');
+  fallback.clearHomeTrustPendingVote(storage, 'vote-keep');
+  assert.equal(fallback.readHomeTrustPendingVotes(storage).length, 0);
 });
 
 test('blocked storage still keeps a session fallback instead of crashing', () => {

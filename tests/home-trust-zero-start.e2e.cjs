@@ -4,6 +4,9 @@ const assert = require('node:assert/strict');
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const consoleErrors = [];
+    page.on('pageerror', error => consoleErrors.push(String(error)));
+    page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
     const counts = { epoch: 'home-20261108-v2', agreeCount: 0, disagreeCount: 0, viewCount: 0, revision: 0 };
     const events = new Set(), calls = [];
     let dropDisagree = true;
@@ -43,6 +46,8 @@ const assert = require('node:assert/strict');
     const before=await strip.innerText();
     await page.evaluate(()=>window.dispatchEvent(new CustomEvent('home-trust-v2-confirmed',{ detail:{ epoch:'home-20261108-v2',agreeCount:0,disagreeCount:0,viewCount:0,revision:0 } })));
     assert.equal(await strip.innerText(),before);
-    console.log(JSON.stringify({ passed:true,counts,lostReplyRetrySameId:true,staleResponseIgnored:true,realDatabaseWrites:0 }));
+    const leftoverErrors = consoleErrors.filter(text => !/Failed to load resource|net::ERR_|503 \(Service Unavailable\)|Download the React DevTools/i.test(text));
+    assert.deepEqual(leftoverErrors, []);
+    console.log(JSON.stringify({ passed:true,counts,lostReplyRetrySameId:true,staleResponseIgnored:true,consoleErrors,realDatabaseWrites:0 }));
   } finally { await browser.close(); }
 })().catch(error=>{ console.error(error);process.exitCode=1; });

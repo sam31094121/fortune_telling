@@ -15,6 +15,7 @@ import { createPortal } from 'react-dom';
 import { FEEDBACK_MESSAGES } from '@/lib/home-trust/feedback/feedback.types';
 import type { FeedbackVote } from '@/lib/home-trust/feedback/feedback.types';
 import { saveHomeTrustLocalFeedback } from '@/lib/home-trust-local-fallback';
+import { newHomeTrustEventId } from '@/lib/home-trust-sync';
 
 interface FeedbackFormProps {
   vote: FeedbackVote;
@@ -53,6 +54,7 @@ export default function FeedbackForm({
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [savedLocally, setSavedLocally] = useState(false);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
   const isDisagree = vote === 'DISAGREE';
@@ -70,15 +72,18 @@ export default function FeedbackForm({
 
     setLoading(true);
 
+    const clientId = newHomeTrustEventId();
     const payload = {
       vote,
       message: message.trim(),
       category: selectedOption,
       deviceType: getDeviceType(),
+      clientId,
     };
 
     const finishOk = () => {
       setSubmitted(true);
+      setSavedLocally(false);
       setTimeout(() => {
         onSubmit();
         onClose();
@@ -88,18 +93,21 @@ export default function FeedbackForm({
     const keepLocally = () => {
       try {
         saveHomeTrustLocalFeedback(window.localStorage, {
+          clientId,
           vote,
           message: payload.message,
           category: selectedOption,
         });
       } catch {
         saveHomeTrustLocalFeedback(null, {
+          clientId,
           vote,
           message: payload.message,
           category: selectedOption,
         });
       }
-      finishOk();
+      setSavedLocally(true);
+      setSubmitted(false);
     };
 
     try {
@@ -141,6 +149,35 @@ export default function FeedbackForm({
           <div className="success-message" style={{ fontSize: 14, lineHeight: 1.6, color: '#333', whiteSpace: 'pre-line' }}>
             {FEEDBACK_MESSAGES.SUCCESS}
           </div>
+        </div>
+      </div>,
+      document.body,
+    );
+  }
+
+  if (savedLocally) {
+    return createPortal(
+      <div className="feedback-overlay" style={overlayStyle} onClick={onClose}>
+        <div className="feedback-dialog" style={{ ...dialogStyle, padding: '32px 24px', textAlign: 'center' }} onClick={e => e.stopPropagation()}>
+          <div className="local-save-message" style={{ fontSize: 14, lineHeight: 1.7, color: '#333' }}>
+            {FEEDBACK_MESSAGES.SAVED_LOCALLY}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            style={{
+              marginTop: 20,
+              padding: '10px 18px',
+              borderRadius: 6,
+              border: '1px solid #ddd',
+              background: '#f5f5f5',
+              color: '#333',
+              cursor: 'pointer',
+              fontSize: 14,
+            }}
+          >
+            關閉
+          </button>
         </div>
       </div>,
       document.body,
