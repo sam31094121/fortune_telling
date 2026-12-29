@@ -36,6 +36,7 @@ const SCAN_FN = () => {
     if (!el || el.nodeType !== 1) return true;
     if (el.tagName === 'TITLE' && el.closest('svg')) return true;
     if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'NOSCRIPT') return true;
+    if (el.closest('[data-testid="match3-drag-coach"]')) return true;
     const st = getComputedStyle(el);
     if (st.display === 'none' || st.visibility === 'hidden') return true;
     const clip = st.clipPath || st.webkitClipPath || '';

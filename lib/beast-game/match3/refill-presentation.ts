@@ -26,6 +26,8 @@ export function fusionDischarge(elements: readonly BeastElement[], board: readon
  * 同300組盤面平均3357→2817ms；不代表網路或真機延遲保證。
  *
  * 2026-11-19：普通配對60/110ms、清除70ms、空格尾停40ms；300組同盤面平均2300→2175ms。
+ * 2026-12-28：手機回合仍被連鎖補珠拖住。只縮可讀停留：後續配對 110→48、清除 70→40、空格尾停 40→8。
+ *   落程仍「落越遠越久」，一格維持 90ms 下限；長落程不再拖到 160ms 以上。舊珠先落定、獎勵 260ms、盾牌合體與勝負判定都不改。
  * 不變的規則（業主核定，測試守著）：
  * - 清除 → 舊珠全部落定 → 新珠依序補入；不得整盤先消失再重落、不得突然補滿。
  * - 每段保持自然時長：不因連鎖數整串壓縮、不用手動動畫時鐘（歷史上會跳落）。
@@ -33,14 +35,14 @@ export function fusionDischarge(elements: readonly BeastElement[], board: readon
  */
 export const REFILL_TIMING = {
   /** 清除（一般／減少動態）。 */
-  clearMs: 70, reducedClearMs: 60,
+  clearMs: 40, reducedClearMs: 60,
   /** 配對停留：第一段是玩家剛拖的線，客戶已經知道，短；之後每段連鎖要看得出配到什麼。 */
-  matchFirstMs: 60, matchNextMs: 110,
+  matchFirstMs: 60, matchNextMs: 48,
   /** 單顆落程＝基礎＋係數×√落差（重力：落越遠越久，但不是整段共用最遠那顆）。 */
-  fallBaseMs: 44, fallPerRootCellMs: 46,
+  fallBaseMs: 78, fallPerRootCellMs: 12,
   /** 起點錯開的單位：同欄由下往上依序、欄與欄只差 1 單位，每顆起點唯一。 */
   rippleUnitMs: 2,
-  rewardHoldMs: 260, emptyHoldMs: 40,
+  rewardHoldMs: 260, emptyHoldMs: 8,
 } as const;
 /** 單顆實際要落幾格決定它的落程；落地時間由這裡唯一決定（準）。 */
 export const fallDurationMs = (cells: number) => Math.round(REFILL_TIMING.fallBaseMs + REFILL_TIMING.fallPerRootCellMs * Math.sqrt(Math.max(1, cells)));

@@ -33,27 +33,50 @@ function open(token:unknown):GuestOrbTicket|{kind:'profile';profile:HardCampaign
 }
 function clean(p:HardCampaign):HardCampaign {const {guestProof,shared,ownedEntries,...rest}=p;return rest;}
 function signedProfile(p:HardCampaign):HardCampaign {const profile=clean(p);return {...profile,guestProof:sealGuestOrb({kind:'profile',profile})};}
+/** 共同卡庫備援會把 shared.availableIds 留在本機存檔；只拿來核對隊伍，不採信客戶端戰力。 */
+function usableShared(shared:HardCampaign['shared']):shared is NonNullable<HardCampaign['shared']> {
+  return !!shared&&Array.isArray(shared.availableIds)&&shared.availableIds.length<=200&&shared.availableIds.every(id=>typeof id==='string'&&id.length>0&&id.length<80);
+}
+function withClientTeam(p:HardCampaign,raw:HardCampaign):HardCampaign {
+  const teamIds=Array.isArray(raw?.teamIds)?raw.teamIds.filter(id=>typeof id==='string'):[];
+  const next:HardCampaign={...p,teamIds};
+  if(usableShared(raw?.shared))next.shared=raw.shared;
+  if(raw?.ownedEntries&&typeof raw.ownedEntries==='object'&&!Array.isArray(raw.ownedEntries))next.ownedEntries=raw.ownedEntries;
+  return next;
+}
+function parseUnsignedCampaign(raw:HardCampaign):HardCampaign {
+  // 先清空隊伍再 parse：parseCampaign 會用「剝掉 shared 後的名單」驗隊，老玩家成獸隊伍會被誤判無效。
+  const parsed=parseCampaign(JSON.stringify({...clean(raw),teamIds:[]}));
+  delete parsed.comebackRecord; // Legacy unsigned data cannot claim losses for new rescue grants.
+  return withClientTeam(parsed,raw);
+}
 export function beginGuestOrb(raw:HardCampaign,seed:number,tweakInitial?:(initial:TurnInput)=>TurnInput) {
   if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw new Error('戰局種子無效。');
   let p:HardCampaign;
   if(raw?.guestProof){
-    const proof=open(raw.guestProof);if(proof.kind!=='profile')throw new Error('親友進度憑據無效。');
-    p=proof.profile;
-    if(raw.heroId!==p.heroId)p=chooseCampaignHero(p,raw.heroId!);
-    p={...p,teamIds:raw.teamIds};
+    let proof:ReturnType<typeof open>|null=null;
+    try{proof=open(raw.guestProof);}catch{proof=null;}
+    if(proof&&proof.kind==='profile'){
+      p=proof.profile;
+      if(raw.heroId!==p.heroId)p=chooseCampaignHero(p,raw.heroId!);
+      p=withClientTeam(p,raw);
+    }else{
+      // 密鑰輪替或殘留壞憑據：改走未簽章存檔核對（勝場／獎卡仍須收據一致），讓重整後能重開本關。
+      p=parseUnsignedCampaign(raw);
+    }
   }else{
     // Preserve existing tab-only legacy progress; validate its original receipt format.
     // Historical unsigned progress cannot be retroactively authenticated.
-    p=parseCampaign(JSON.stringify(clean(raw)));
-    delete p.comebackRecord; // Legacy unsigned data cannot claim losses for new rescue grants.
+    p=parseUnsignedCampaign(raw);
   }
   if(!validateCampaignTeam(p,p.teamIds))throw new Error('請選定主角，可另選最多四位夥伴。');
-  const stats=Object.fromEntries(playableCards().map(c=>[c.id,campaignCardAttack(p,c.id)]));
-  const built=initialSharedOrb({...p,shared:{availableIds:p.teamIds,cards:[],stats,selectedEntries:[]}},seed,'hard45',tweakInitial ? undefined : 1);
+  const trusted=clean(p);
+  const stats=Object.fromEntries(playableCards().map(c=>[c.id,campaignCardAttack(trusted,c.id)]));
+  const built=initialSharedOrb({...trusted,teamIds:p.teamIds,shared:{availableIds:p.teamIds,cards:[],stats,selectedEntries:[]}},seed,'hard45',tweakInitial ? undefined : 1);
   const initial=tweakInitial?tweakInitial(built):built; // 只有開發環境捷徑會傳入
-  p={...p,treasures:initial.treasures};
-  const ticket:GuestOrbTicket={kind:'battle',id:randomUUID(),version:0,seed,input:initial,profile:clean(p)};
-  return {initial,profile:signedProfile(p),guestBattleId:ticket.id,guestBattleToken:sealGuestOrb(ticket),guestVersion:0,outcome:orbOutcome(initial.team,initial.foes)};
+  const saved={...trusted,teamIds:p.teamIds,treasures:initial.treasures};
+  const ticket:GuestOrbTicket={kind:'battle',id:randomUUID(),version:0,seed,input:initial,profile:clean(saved)};
+  return {initial,profile:signedProfile(saved),guestBattleId:ticket.id,guestBattleToken:sealGuestOrb(ticket),guestVersion:0,outcome:orbOutcome(initial.team,initial.foes)};
 }
 export function openGuestOrb(token:unknown):GuestOrbTicket {
   const ticket=open(token);if(ticket.kind!=='battle'||ticket.input.mode!=='hard45')throw new Error('親友戰局憑據無效。');return ticket;

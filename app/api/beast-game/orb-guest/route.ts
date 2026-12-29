@@ -9,5 +9,8 @@ export async function POST(request:Request) {
     // 開發捷徑：只在開發環境、且明確帶 devChain=17 才換盤面；正式環境一律忽略。
     const tweak=process.env.NODE_ENV==='development'&&devChain===17?withDevChain17:undefined;
     return NextResponse.json(beginGuestOrb(profile,seed,tweak),{headers:{'Cache-Control':'no-store'}});
-  }catch{return NextResponse.json({error:'暫時無法確認親友戰局，請返回選卡重試。'},{status:400,headers:{'Cache-Control':'no-store'}})}
+  }catch(error){
+    console.error('[orb-guest]',error instanceof Error?error.message:error);
+    return NextResponse.json({error:'暫時無法確認親友戰局，請返回選卡重試。'},{status:400,headers:{'Cache-Control':'no-store'}});
+  }
 }

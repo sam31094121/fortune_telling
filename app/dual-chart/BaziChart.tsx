@@ -1,4 +1,5 @@
 import { printLunarBirth } from '@/lib/dual-chart-print-label';
+import { BRANCH_ELEMENT, STEM_ELEMENT, type Branch, type Stem } from '@/lib/bazi/engine';
 import BaziInk from '@/components/bazi/BaziInk';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DualChartResult } from '@/lib/dual-chart';
@@ -20,6 +21,18 @@ import { GhostAsuraCard } from '@/features/ghost-asura/components/GhostAsuraCard
 const order = ['hour', 'day', 'month', 'year'] as const;
 const labels = { hour: '時', day: '日', month: '月', year: '年' };
 const shenShaLabels = shenShaDisplayNames.zh;
+
+/** 列印頁尾只做字形顯示：後端節氣若是簡體，改印正體繁體。不改排盤結果。 */
+const PRINT_SOLAR_TERM_TRADITIONAL: Record<string, string> = {
+  立春: '立春', 雨水: '雨水', 惊蛰: '驚蟄', 驚蟄: '驚蟄', 春分: '春分', 清明: '清明', 谷雨: '穀雨', 穀雨: '穀雨',
+  立夏: '立夏', 小满: '小滿', 小滿: '小滿', 芒种: '芒種', 芒種: '芒種', 夏至: '夏至', 小暑: '小暑', 大暑: '大暑',
+  立秋: '立秋', 处暑: '處暑', 處暑: '處暑', 白露: '白露', 秋分: '秋分', 寒露: '寒露', 霜降: '霜降',
+  立冬: '立冬', 小雪: '小雪', 大雪: '大雪', 冬至: '冬至', 小寒: '小寒', 大寒: '大寒',
+};
+
+function printSolarTermLabel(name: string) {
+  return PRINT_SOLAR_TERM_TRADITIONAL[name] ?? name;
+}
 
 export function ShenShaRestrictions({ result, language = 'zh' }: { result: DualChartResult; language?: string }) {
   const { conflicts, pending } = result.shenShaVisibility;
@@ -437,7 +450,11 @@ export function LuckGrid({ result, compact = false }: { result: DualChartResult;
   const cycles = Array.isArray(result.core.daYun) ? [...result.core.daYun].reverse() : [];
   return <table className={`${styles.luckGrid} ${compact ? styles.compactGrid : ''}`} aria-label="大運年齡干支表"><tbody>
     <tr>{cycles.map(c => <td key={c.index}>{compact ? c.startAge : `${c.startAge}–${c.endAge}`}</td>)}<th scope="row">歲</th></tr>
-    <tr>{cycles.map(c => <td key={c.index}><b>{c.ganZhi}</b></td>)}<th scope="row">大運</th></tr>
+    <tr>{cycles.map(c => {
+      const stem = c.ganZhi[0] as Stem;
+      const branch = c.ganZhi[1] as Branch;
+      return <td key={c.index}><b><span data-luck-glyph="" data-element={STEM_ELEMENT[stem]}>{stem}</span><span data-luck-glyph="" data-element={BRANCH_ELEMENT[branch]}>{branch}</span></b></td>;
+    })}<th scope="row">大運</th></tr>
     {!compact && <tr>{cycles.map(c => <td key={c.index}>{c.startYear}</td>)}<th scope="row">年起</th></tr>}
   </tbody></table>;
 }
@@ -460,7 +477,7 @@ export function BaziSourceNotes({result, language = 'zh'}: {result: DualChartRes
     <ShenShaSourceEvidence rules={comparisonRules} language={language} className={styles.shenshaEvidence} /></>;
 }
 
-export default function BaziChart({ result, colorPrint = false, monochrome = false, language = 'zh', hideShenShaCard = false }: { result: DualChartResult; colorPrint?: boolean; monochrome?: boolean; language?: string; hideShenShaCard?: boolean }) {
+export default function BaziChart({ result, colorPrint = false, monochrome = false, language = 'zh', hideShenShaCard = false, printWho }: { result: DualChartResult; colorPrint?: boolean; monochrome?: boolean; language?: string; hideShenShaCard?: boolean; printWho?: 'self' | 'family' }) {
   const currentTaipeiYear = useCurrentTaipeiYear();
   const currentCol = (a: { year: number; ganzhi?: string }, part: 'colTop' | 'colMid' | 'colBottom') => a.year === currentTaipeiYear ? { className: cy[part], 'data-current-year': part, 'data-current-year-element': currentYearElementOf({ ganzhi: a.ganzhi }) } : {};
   const { core, bazi, annual } = result;
@@ -468,10 +485,11 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
   const sourceNotes = <BaziSourceNotes result={result} language={language} />;
   const seasonalElements = <ElementRing colorPrint={colorPrint} seasonal={result.seasonalElements} percentages={pc.elementStatistics.percentages} monochrome={monochrome} showStar hideCircle />;
   const relations = <section className={styles.relations} data-density={core.interactions.length > 6 ? 'dense' : core.interactions.length > 4 ? 'compact' : 'regular'}><h3>命局合沖刑害破</h3>{core.interactions.length ? <div className={styles.relationFlow}>{core.interactions.map((r, index) => <span key={index} className={styles.relationChip} title={r.participants.join('、')}><b>{r.interactionType}</b><small>{r.affectedPillars.map(key => ({ YEAR: '年', MONTH: '月', DAY: '日', HOUR: '時' })[key] ?? key).join('・')}</small></span>)}</div> : <p>本系統規則未命中</p>}</section>;
+  const printedName = bazi.input.name?.trim() || (printWho === 'family' ? '親朋好友' : printWho === 'self' ? '我自己' : '');
   return <><div className={styles.reportScroll}><div className={styles.baziReport}>
     <div className={styles.birthBand}>
       <b className={styles.ownerNameField}>
-        {bazi.input.name?.trim() && <span className={styles.ownerNameText}>{bazi.input.name.trim()}</span>}
+        {printedName && <span className={styles.ownerNameText}>{printedName}</span>}
       </b>
       <span className={styles.birthIdentity}>{core.pillars.year.yinYang}{bazi.input.gender === 'male' ? '男' : '女'}</span>
       <div className={styles.birthDates}>
@@ -497,7 +515,7 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
           })}
           <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>
         </div>
-        <div className={styles.printNotes}><img src="/scroll-top-080-shield.png" width="34" height="34" alt="" /><span>備註：</span></div>
+        <div className={styles.printNotes}><img src="/scroll-top-080-shield.png" width="34" height="34" alt="" /><span>備註：</span>{(colorPrint || monochrome) && <div className={styles.printNoteLines} aria-hidden="true"><span /><span /><span /></div>}</div>
       </aside>
       <section className={styles.baziMain}>
         <PillarGrid result={result} language={language} shenshaCards />
@@ -507,7 +525,7 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
       </section>
     </div>
     <footer className={styles.reportFooter}>
-      <span>節氣：{core.calendar.solarTerm} {core.calendar.solarTermTime}<br />台灣標準時間 UTC+8 · 年以立春、月以節氣為界 · 晚子時日柱不換日 · 未做真太陽時校正</span>
+      <span>節氣：{(colorPrint || monochrome) ? printSolarTermLabel(core.calendar.solarTerm) : core.calendar.solarTerm} {core.calendar.solarTermTime}<br />台灣標準時間 UTC+8 · 年以立春、月以節氣為界 · 晚子時日柱不換日 · 未做真太陽時校正</span>
       <span className={styles.printPhone}>電話：0800-000-000</span>
     </footer>
   </div>{!monochrome && !hideShenShaCard && <ShenShaCard result={result} hidePillarCards />}

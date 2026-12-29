@@ -407,7 +407,29 @@
 .printPreview .largeGlyph td{padding:8px 3px;line-height:1.5}.printPreview .shenshaRow td{height:105px}.printPreview .relations{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;font-size:12px;line-height:1.5}.printPreview .relations h3{grid-column:1/-1;margin:0}.printPreview .relations p{margin:0}
 .printPreview .compactGrid{line-height:1.3}.printPreview .compactGrid td,.printPreview .compactGrid th{padding:2px}.printPreview .compactGrid .largeGlyph td{padding:2px;line-height:1.3}
 .selectionPanel{display:flex;gap:16px;align-items:center;padding:8px 0;border-bottom:1px solid #ccc;margin-bottom:8px}.selectionPanel label{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;font-size:13px}.selectionPanel input[type="checkbox"]{cursor:pointer}.outputChoice{display:flex;gap:6px}.outputChoice button[aria-pressed=true]{background:#35283f;color:#fff;border-color:#35283f}
-.printPreview.monochrome .results *{color:#0a0a0a!important;border-color:#555!important}
+.printPreview.monochrome .results *{color:#000!important;border-color:#555!important}
+.printPreview.monochrome .baziReport,
+.printPreview.monochrome .baziReport * {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.printPreview.monochrome .baziMain > .pillarGrid th,
+.printPreview.monochrome .baziMain > .pillarGrid td,
+.printPreview.monochrome .luckGrid th,
+.printPreview.monochrome .luckGrid td {
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+}
+.printPreview.monochrome .baziMain > .pillarGrid th,
+.printPreview.monochrome .luckGrid th {
+  font-weight: 700 !important;
+}
+.printPreview.monochrome .summaryGrid.elementReading dt {
+  font-weight: 700 !important;
+}
+.printPreview.monochrome .summaryGrid.elementReading dd {
+  font-weight: 700 !important;
+}
 .printPreview.monochrome .results>.panel,.printPreview.monochrome .cell{background:#fafafa!important}
 .printPreview.monochrome .results>.panel{background:#fff!important}
 .printPreview.monochrome .center{background:#f0f0f0!important;color:#1a1a1a!important}
@@ -1835,24 +1857,46 @@ details[open] > summary .moreHint::after {
 
 .printPreview .seasonStar {
   max-width: 80mm;
-  margin: 5mm auto 1mm;
+  margin: 4mm auto 0;
   padding: 0;
-  background: white;
+  background: #fbf6ea;
+  border: 1.25px solid #8a7048;
+  border-radius: 6px;
   break-inside: avoid;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
+.printPreview .seasonStar,
+.printPreview .seasonStar svg,
+.printPreview .elementSummary {
+  print-color-adjust: exact !important;
+  -webkit-print-color-adjust: exact !important;
+}
+.printPreview:not(.monochrome) .seasonStar svg line[stroke="#88cfb6"],
+.printPreview:not(.monochrome) .seasonStar svg line[stroke="#3d8a62"] { stroke: #2f7a52 !important; }
+.printPreview:not(.monochrome) .seasonStar svg line[stroke="#d59aaa"],
+.printPreview:not(.monochrome) .seasonStar svg line[stroke="#c98990"] { stroke: #c98990 !important; }
 @media print {
   .printPreview .seasonStar > svg { display: block !important; }
-  .printPreview.monochrome .seasonStar > svg { filter: grayscale(1) !important; }
+  .printPreview.monochrome .seasonStar > svg { filter: none !important; }
 }
-.printPreview .seasonStar svg > g > text:nth-last-child(-n+2) {
-  fill: #302737;
-  stroke: #fff;
+.printPreview .seasonStar svg > g > text[data-ten-god-label] {
+  fill: #1a1a1a;
+  stroke: none;
+  font-weight: 600;
+}
+.printPreview .seasonStar svg rect[data-ten-god-plate] {
+  pointer-events: none;
 }
 .printPreview .seasonStar figcaption { font-size: 8pt; gap: 4mm; }
 .printPreview .seasonStar figcaption span { color: #322d31; }
-.printPreview.monochrome .seasonStar svg { filter: grayscale(1); }
+.printPreview.monochrome .seasonStar {
+  background: #fff;
+  border-color: #222;
+}
+.printPreview.monochrome .seasonStar svg { filter: none; }
+.printPreview.monochrome .seasonStar svg rect[data-ten-god-plate] { fill: #fff; }
+.printPreview.monochrome .seasonStar svg text[data-ten-god-label] { fill: #000; stroke: none; }
 
 .seasonStar figcaption span { display: inline-flex; align-items: center; gap: .45em; }
 .seasonStar figcaption span::before { content: ""; width: 1.5em; border-top: 2px solid currentColor; }
@@ -2013,29 +2057,29 @@ details[open] > summary .moreHint::after {
 .page:not(.printPreview) [data-element-label='土'] { color: #f5cf4a !important; -webkit-text-fill-color: #f5cf4a; }
 /* 列印／影印淺色底：深色五行本色 */
 .printPreview:not(.monochrome) .pillarElement[data-element='金'],
-.printPreview:not(.monochrome) [data-element-label='金'] { color: #8a6410 !important; -webkit-text-fill-color: #8a6410; }
+.printPreview:not(.monochrome) [data-element-label='金'] { color: #a67c00 !important; -webkit-text-fill-color: #a67c00; }
 .printPreview:not(.monochrome) .pillarElement[data-element='木'],
-.printPreview:not(.monochrome) [data-element-label='木'] { color: #176e3a !important; -webkit-text-fill-color: #176e3a; }
+.printPreview:not(.monochrome) [data-element-label='木'] { color: #0f6b34 !important; -webkit-text-fill-color: #0f6b34; }
 .printPreview:not(.monochrome) .pillarElement[data-element='水'],
-.printPreview:not(.monochrome) [data-element-label='水'] { color: #1453a8 !important; -webkit-text-fill-color: #1453a8; }
+.printPreview:not(.monochrome) [data-element-label='水'] { color: #0d4ea3 !important; -webkit-text-fill-color: #0d4ea3; }
 .printPreview:not(.monochrome) .pillarElement[data-element='火'],
-.printPreview:not(.monochrome) [data-element-label='火'] { color: #b91c1c !important; -webkit-text-fill-color: #b91c1c; }
+.printPreview:not(.monochrome) [data-element-label='火'] { color: #c01616 !important; -webkit-text-fill-color: #c01616; }
 .printPreview:not(.monochrome) .pillarElement[data-element='土'],
-.printPreview:not(.monochrome) [data-element-label='土'] { color: #8a6400 !important; -webkit-text-fill-color: #8a6400; }
+.printPreview:not(.monochrome) [data-element-label='土'] { color: #8b3f12 !important; -webkit-text-fill-color: #8b3f12; }
 .printPreview.monochrome .pillarElement[data-element],
 .printPreview.monochrome [data-element-label] { color: #000 !important; -webkit-text-fill-color: #000; }
 
 /* 列印淺色底：五行摘要 dd 的棕色規則權重較高，這裡提高權重，讓摘要裡的五行字仍是各自本色 */
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='金'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='金'] { color: #8a6410 !important; -webkit-text-fill-color: #8a6410; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='金'] { color: #a67c00 !important; -webkit-text-fill-color: #a67c00; }
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='木'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='木'] { color: #176e3a !important; -webkit-text-fill-color: #176e3a; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='木'] { color: #0f6b34 !important; -webkit-text-fill-color: #0f6b34; }
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='水'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='水'] { color: #1453a8 !important; -webkit-text-fill-color: #1453a8; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='水'] { color: #0d4ea3 !important; -webkit-text-fill-color: #0d4ea3; }
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='火'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='火'] { color: #b91c1c !important; -webkit-text-fill-color: #b91c1c; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='火'] { color: #c01616 !important; -webkit-text-fill-color: #c01616; }
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='土'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='土'] { color: #8a6400 !important; -webkit-text-fill-color: #8a6400; }
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='土'] { color: #8b3f12 !important; -webkit-text-fill-color: #8b3f12; }
 
 /* 流年命宮醒目標示：與本命命宮紫底、身宮綠底分開，手機／桌面／列印都用邊框與徽章辨識。 */
 .flowYearLifeSummary,.flowYearLifeCenter{margin:0;padding:8px 10px;border:2px solid #f0c14b;border-radius:10px;background:#4a220c;color:#ffe7a3;font-size:14px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
@@ -2652,24 +2696,24 @@ details[open] > summary .moreHint::after {
   }
 }
 
-/* 2026-12-28：影印／列印版八字流年表同步「流年／干支／神煞」列標籤。
-   紙本用淺底高對比＋深色雙線框，避免把畫面深黑底搬上紙；格距 3px，方便彩色列印與黑白影印。
-   只套 .printPreview 與 @media print；不改畫面版電腦／手機流年表，不改資料、運算與頁尾電話。 */
+/* 2026-12-28 20:25：影印／列印版八字流年表改為整排貫通、單線分隔、圓滑外框。
+   取消 3px 格距與雙重厚框，把寬高還給年份、干支、副星、神煞與右側標籤。
+   流年／干支／神煞各自整排一色；只套 .printPreview 與 @media print。 */
 .printPreview .baziAnnualBlock .annualRange {
   display: none !important;
 }
 .printPreview .baziAnnualBlock .annualRowLabel {
   display: table-cell !important;
-  width: 2.7em;
-  min-width: 2.7em;
-  max-width: 2.9em;
-  padding: 3px 2px !important;
+  width: 3.45em;
+  min-width: 3.45em;
+  max-width: 3.7em;
+  padding: 4px 8px !important;
   vertical-align: middle;
   font-family: "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", serif;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
   white-space: nowrap !important;
   overflow-wrap: normal !important;
   word-break: keep-all !important;
@@ -2678,149 +2722,224 @@ details[open] > summary .moreHint::after {
 }
 .printPreview .baziAnnualBlock .annualGrid {
   border-collapse: separate !important;
-  border-spacing: 3px !important;
-  margin-top: 2px !important;
+  border-spacing: 0 !important;
+  margin-top: 3px !important;
   margin-bottom: 0 !important;
-  padding: 1px;
-  background: #faf6ec !important;
-  border: 1.5px solid #a98836;
-  line-height: 1.15 !important;
+  padding: 0;
+  background: #fbf7ef !important;
+  border: 1.25px solid #8a7048;
+  border-radius: 6px;
+  overflow: hidden;
+  line-height: 1.28 !important;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 .printPreview .baziAnnualBlock .annualGrid + .annualGrid {
-  margin-top: 3px !important;
+  margin-top: 5px !important;
 }
 .printPreview .baziAnnualBlock .annualGrid th,
 .printPreview .baziAnnualBlock .annualGrid td {
-  padding: 1px 1px !important;
-  line-height: 1.15 !important;
+  padding: 4px 3px !important;
+  line-height: 1.28 !important;
+  border: 0 !important;
+  border-right: 1px solid #d3c4a4 !important;
+  border-bottom: 1px solid #d3c4a4 !important;
   background-clip: padding-box;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
+.printPreview .baziAnnualBlock .annualGrid th small {
+  display: block;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  font-size: 10.5px !important;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.22 !important;
+}
+.printPreview .baziAnnualBlock .annualGrid tr:last-child th,
+.printPreview .baziAnnualBlock .annualGrid tr:last-child td {
+  border-bottom: 0 !important;
+}
+.printPreview .baziAnnualBlock .annualGrid th:last-child,
+.printPreview .baziAnnualBlock .annualGrid td:last-child {
+  border-right: 0 !important;
+}
+.printPreview .baziAnnualBlock .annualGrid th.annualRowLabel {
+  padding: 5px 8px !important;
+}
 .printPreview .baziAnnualBlock .annualGrid small,
 .printPreview .baziAnnualBlock .annualGrid span {
-  line-height: 1.15 !important;
+  line-height: 1.28 !important;
 }
 .printPreview .baziAnnualBlock .annualGrid td.annualShensha {
-  padding: 1px 1px !important;
-  line-height: 1.15 !important;
+  padding: 4px 3px !important;
+  line-height: 1.28 !important;
+  font-size: 12.5px;
 }
 .printPreview .baziAnnualBlock .annualGrid [data-current-year] [class*="badge"] {
-  margin-top: 0 !important;
-  padding: 0 4px !important;
+  margin-top: 1px !important;
+  padding: 0 5px !important;
   font-size: 10px !important;
-  line-height: 1.2 !important;
+  line-height: 1.25 !important;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="liunian"],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="liunian"] {
-  color: #2a2114 !important;
-  -webkit-text-fill-color: #2a2114;
-  background: #f6edd4 !important;
-  background-color: #f6edd4 !important;
-  border: 3px double #6b4e22 !important;
+  color: #2c2418 !important;
+  -webkit-text-fill-color: #2c2418;
+  background: #f3e4bc !important;
+  background-color: #f3e4bc !important;
+  border-color: #c4b07a !important;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="ganzhi"] {
-  color: #1a2c30 !important;
-  -webkit-text-fill-color: #1a2c30;
-  background: #eef5f6 !important;
-  background-color: #eef5f6 !important;
-  border: 3px double #1e3f48 !important;
+  color: #1c2a2c !important;
+  -webkit-text-fill-color: #1c2a2c;
+  background: #d7e8e3 !important;
+  background-color: #d7e8e3 !important;
+  border-color: #9bb8b0 !important;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] b {
-  color: #11181a !important;
-  -webkit-text-fill-color: #11181a;
+  color: #142022 !important;
+  -webkit-text-fill-color: #142022;
   font-weight: 800;
+  font-size: 15.5px;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] span {
-  color: #243338 !important;
-  -webkit-text-fill-color: #243338;
+  color: #2a3a3c !important;
+  -webkit-text-fill-color: #2a3a3c;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="shensha"],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="shensha"],
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td.annualShensha {
-  color: #2a1c24 !important;
-  -webkit-text-fill-color: #2a1c24;
-  background: #f6eef3 !important;
-  background-color: #f6eef3 !important;
-  border: 3px double #6a2f48 !important;
+  color: #2a1e24 !important;
+  -webkit-text-fill-color: #2a1e24;
+  background: #ead6de !important;
+  background-color: #ead6de !important;
+  border-color: #c4a3b0 !important;
   font-weight: 700;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="liunian"],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="liunian"] {
-  color: #2c1d0a !important;
-  -webkit-text-fill-color: #2c1d0a;
-  background: #f7efd8 !important;
-  background-color: #f7efd8 !important;
+  color: #3a2a12 !important;
+  -webkit-text-fill-color: #3a2a12;
+  background: #f3e4bc !important;
+  background-color: #f3e4bc !important;
   font-weight: 800;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="ganzhi"],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="ganzhi"] {
-  color: #112833 !important;
-  -webkit-text-fill-color: #112833;
-  background: #e8f2f5 !important;
-  background-color: #e8f2f5 !important;
+  color: #163036 !important;
+  -webkit-text-fill-color: #163036;
+  background: #d7e8e3 !important;
+  background-color: #d7e8e3 !important;
   font-weight: 800;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualRowLabel[data-annual-row="shensha"],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="shensha"] {
-  color: #3b162d !important;
-  -webkit-text-fill-color: #3b162d;
-  background: #f4e8f0 !important;
-  background-color: #f4e8f0 !important;
+  color: #3a1c2a !important;
+  -webkit-text-fill-color: #3a1c2a;
+  background: #ead6de !important;
+  background-color: #ead6de !important;
   font-weight: 800;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid td[data-current-year] {
-  background: #f6e3a0 !important;
-  background-color: #f6e3a0 !important;
+  background: #f3e3a8 !important;
+  background-color: #f3e3a8 !important;
   background-image: none !important;
-  color: #8f1414 !important;
-  -webkit-text-fill-color: #8f1414;
-  border: 4px double #8a3a12 !important;
-  font-weight: 800;
-  box-shadow: none !important;
+  color: #8a1818 !important;
+  -webkit-text-fill-color: #8a1818;
+  box-shadow: inset 0 0 0 1.5px #8a4a18 !important;
   outline: none !important;
   text-shadow: none !important;
+  font-weight: 800;
 }
 .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div),
 .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div) {
-  color: #8f1414 !important;
-  -webkit-text-fill-color: #8f1414;
+  color: #8a1818 !important;
+  -webkit-text-fill-color: #8a1818;
 }
 .printPreview.monochrome .baziAnnualBlock .annualGrid {
   background: #fff !important;
   border-color: #222;
 }
+.printPreview.monochrome .baziAnnualBlock .annualGrid th,
+.printPreview.monochrome .baziAnnualBlock .annualGrid td {
+  border-right-color: #444 !important;
+  border-bottom-color: #444 !important;
+}
 .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="liunian"] {
-  background: #f4f1ea !important;
+  background: #f2efe6 !important;
   color: #000 !important;
-  border: 3px double #333 !important;
 }
 .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
-  background: #ececec !important;
+  background: #d4d4d4 !important;
   color: #000 !important;
-  border: 3px double #222 !important;
 }
 .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="shensha"] {
-  background: #f7f7f7 !important;
+  background: #fafafa !important;
   color: #000 !important;
-  border: 3px double #111 !important;
 }
 .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year],
 .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid th[data-current-year],
 .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid td[data-current-year] {
-  background: #fff !important;
+  background: #f3f3f3 !important;
+  background-color: #f3f3f3 !important;
   background-image: none !important;
   color: #000 !important;
   -webkit-text-fill-color: #000;
-  border: 4px double #000 !important;
+  box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111 !important;
+  outline: none !important;
+  font-weight: 700;
+  text-shadow: none !important;
+  padding: 6px 5px !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid th[data-current-year] {
+  box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111, inset 0 2.4px 0 #111 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid td[data-current-year][data-annual-row="shensha"] {
+  box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111, inset 0 -2.4px 0 #111 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]),
+.printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
   box-shadow: none !important;
   outline: none !important;
-  font-weight: 900;
+  border: 0 !important;
+  font-weight: inherit;
+  text-shadow: none !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] b {
+  font-weight: 800 !important;
+}
+.printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] [data-current-year-badge] {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 6px);
+  margin: 5px auto 2px !important;
+  padding: 0 4px !important;
+  border: 1.15px solid #222 !important;
+  border-radius: 999px;
+  background: #fff !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  font-weight: 400 !important;
+  font-size: 9.5px !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.02em !important;
 }
 @media print {
   .printPreview .baziAnnualBlock .annualRange { display: none !important; }
@@ -2833,112 +2952,128 @@ details[open] > summary .moreHint::after {
     -webkit-print-color-adjust: exact !important;
   }
   .printPreview:not(.monochrome) .baziAnnualBlock .annualGrid {
-    background: #faf6ec !important;
-    border-color: #a98836 !important;
+    background: #fbf7ef !important;
+    border-color: #8a7048 !important;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="liunian"],
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="liunian"] {
-    color: #2a2114 !important;
-    background: #f6edd4 !important;
-    background-color: #f6edd4 !important;
-    border: 3px double #6b4e22 !important;
+    color: #2c2418 !important;
+    background: #f3e4bc !important;
+    background-color: #f3e4bc !important;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"],
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="ganzhi"] {
-    color: #1a2c30 !important;
-    background: #eef5f6 !important;
-    background-color: #eef5f6 !important;
-    border: 3px double #1e3f48 !important;
+    color: #1c2a2c !important;
+    background: #d7e8e3 !important;
+    background-color: #d7e8e3 !important;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] b {
-    color: #11181a !important;
+    color: #142022 !important;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] span {
-    color: #243338 !important;
+    color: #2a3a3c !important;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-annual-row="shensha"],
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-annual-row="shensha"],
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td.annualShensha {
-    color: #2a1c24 !important;
-    background: #f6eef3 !important;
-    background-color: #f6eef3 !important;
-    border: 3px double #6a2f48 !important;
+    color: #2a1e24 !important;
+    background: #ead6de !important;
+    background-color: #ead6de !important;
   }
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="liunian"] {
-    color: #2c1d0a !important;
-    background: #f7efd8 !important;
-    background-color: #f7efd8 !important;
+    color: #3a2a12 !important;
+    background: #f3e4bc !important;
+    background-color: #f3e4bc !important;
     font-weight: 800;
   }
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="ganzhi"] {
-    color: #112833 !important;
-    background: #e8f2f5 !important;
-    background-color: #e8f2f5 !important;
+    color: #163036 !important;
+    background: #d7e8e3 !important;
+    background-color: #d7e8e3 !important;
     font-weight: 800;
   }
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th.annualRowLabel[data-annual-row="shensha"] {
-    color: #3b162d !important;
-    background: #f4e8f0 !important;
-    background-color: #f4e8f0 !important;
+    color: #3a1c2a !important;
+    background: #ead6de !important;
+    background-color: #ead6de !important;
     font-weight: 800;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid td[data-current-year] {
-    background: #f6e3a0 !important;
-    background-color: #f6e3a0 !important;
+    background: #f3e3a8 !important;
+    background-color: #f3e3a8 !important;
     background-image: none !important;
-    color: #8f1414 !important;
-    border: 4px double #8a3a12 !important;
-    box-shadow: none !important;
+    color: #8a1818 !important;
+    box-shadow: inset 0 0 0 1.5px #8a4a18 !important;
   }
   .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div),
   .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div) {
-    color: #8f1414 !important;
+    color: #8a1818 !important;
   }
   .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="liunian"] {
-    background: #f4f1ea !important;
-    background-color: #f4f1ea !important;
+    background: #f2efe6 !important;
+    background-color: #f2efe6 !important;
     color: #000 !important;
-    border: 3px double #333 !important;
   }
   .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="ganzhi"] {
-    background: #ececec !important;
-    background-color: #ececec !important;
+    background: #d4d4d4 !important;
+    background-color: #d4d4d4 !important;
     color: #000 !important;
-    border: 3px double #222 !important;
   }
   .printPreview.monochrome .baziAnnualBlock .annualGrid [data-annual-row="shensha"] {
-    background: #f7f7f7 !important;
-    background-color: #f7f7f7 !important;
+    background: #fafafa !important;
+    background-color: #fafafa !important;
     color: #000 !important;
-    border: 3px double #111 !important;
   }
   .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year],
   .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid th[data-current-year],
   .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid td[data-current-year] {
+    background: #f3f3f3 !important;
+    background-color: #f3f3f3 !important;
+    background-image: none !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000;
+    box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid th[data-current-year] {
+    box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111, inset 0 2.4px 0 #111 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid td[data-current-year][data-annual-row="shensha"] {
+    box-shadow: inset 2.4px 0 0 #111, inset -2.4px 0 0 #111, inset 0 -2.4px 0 #111 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]),
+  .printPreview.monochrome .fusedChart .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  .printPreview.monochrome .baziAnnualBlock .annualGrid [data-current-year] [data-current-year-badge] {
     background: #fff !important;
     background-color: #fff !important;
-    color: #000 !important;
-    border: 4px double #000 !important;
+    border: 1.15px solid #222 !important;
+    box-shadow: none !important;
   }
 }
 
-/* 2026-12-28：影印／列印版八字命格摘要改為手機已定案的 4+4+4+2，
-   每格獨立淺底雙線隔框、3px 格距，並依喜忌格局／命身胎息／空亡天運三組分色。
-   只套 .printPreview 與 @media print；不改畫面版電腦／手機十四格，不改流年表、資料、運算與頁尾電話。 */
+/* 2026-12-28 20:25：影印／列印版命格摘要維持 4+4+4+2，改為統一淡雅紙張底、
+   圓滑外框與內部單線分隔。取消跨排跳色、3px 格距與雙重厚框，把空間還給字。 */
 .printPreview .summaryGrid.elementReading,
 .printPreview .baziSidebar .summaryGrid.elementReading,
 .printPreview .fusedChart .baziSidebar .summaryGrid.elementReading {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3px;
+  gap: 0;
   margin: 4px 0 0;
-  padding: 3px;
-  border: 1.5px solid #a98836;
-  border-radius: 0;
-  overflow: visible;
-  background: #faf6ec !important;
+  padding: 0;
+  border: 1.25px solid #8a7048;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fbf7ef !important;
   box-shadow: none;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
@@ -2951,21 +3086,26 @@ details[open] > summary .moreHint::after {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: center;
-  gap: 1px;
+  gap: 2px;
   min-width: 0;
-  padding: 2px 2px 3px;
+  padding: 5px 4px 6px;
   text-align: center;
-  line-height: 1.2;
-  border-right: 0;
-  border-bottom: 0;
+  line-height: 1.28;
+  border: 0;
+  border-right: 1px solid #d3c4a4;
+  border-bottom: 1px solid #d3c4a4;
+  background: #fbf7ef !important;
+  background-color: #fbf7ef !important;
+  background-image: none !important;
   background-clip: padding-box;
+  box-shadow: none;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 .printPreview .summaryGrid.elementReading > div:nth-child(3n),
 .printPreview .baziSidebar .elementReading > div:nth-child(3n),
 .printPreview .elementReading > div:nth-child(3n) {
-  border-right: 0;
+  border-right: 1px solid #d3c4a4;
 }
 .printPreview .summaryGrid.elementReading > div:last-child:nth-child(3n+1),
 .printPreview .summaryGrid.elementReading > div:last-child:nth-child(3n+2),
@@ -2973,7 +3113,7 @@ details[open] > summary .moreHint::after {
 .printPreview .baziSidebar .elementReading > div:last-child:nth-child(3n+2),
 .printPreview .elementReading > div:last-child:nth-child(odd) {
   grid-column: auto;
-  border-right: 0;
+  border-right: 1px solid #d3c4a4;
 }
 .printPreview .summaryGrid.elementReading > div[data-mobile-order='0'] { order: 0; }
 .printPreview .summaryGrid.elementReading > div[data-mobile-order='1'] { order: 1; }
@@ -2994,7 +3134,6 @@ details[open] > summary .moreHint::after {
 .printPreview .fusedChart .baziSidebar .summaryGrid.elementReading > div[data-wide-summary='true'] {
   grid-column: span 2 !important;
 }
-/* 視覺最底兩格一律各占兩欄，避免最後一格被舊的 last-child 規則縮回 1 欄、右下留空。 */
 .printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='13']) > div[data-mobile-order='12'],
 .printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='13']) > div[data-mobile-order='13'],
 .printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='12']):not(:has(> div[data-mobile-order='13'])) > div[data-mobile-order='11'],
@@ -3003,6 +3142,16 @@ details[open] > summary .moreHint::after {
 .printPreview .summaryGrid.elementReading:has(> div[data-mobile-order='11']):not(:has(> div[data-mobile-order='12'])) > div[data-mobile-order='11'] {
   grid-column: span 2 !important;
 }
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='3'],
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='7'],
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='11'],
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='13'] {
+  border-right: 0;
+}
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='12'],
+.printPreview .summaryGrid.elementReading > div[data-mobile-order='13'] {
+  border-bottom: 0;
+}
 .printPreview .summaryGrid.elementReading dt,
 .printPreview .baziSidebar .summaryGrid.elementReading dt,
 .printPreview .elementReading dt,
@@ -3010,12 +3159,15 @@ details[open] > summary .moreHint::after {
   display: block;
   width: 100%;
   margin: 0;
-  padding: 1px 1px 2px;
-  border-bottom: 1px solid currentColor;
-  font-size: 8.5pt;
+  padding: 0 2px 3px;
+  border-bottom: 1px solid #cbb892;
+  background: transparent;
+  color: #5a4630 !important;
+  -webkit-text-fill-color: #5a4630;
+  font-size: 9pt;
   font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
+  letter-spacing: 0.04em;
+  line-height: 1.28;
   white-space: nowrap;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
@@ -3027,109 +3179,51 @@ details[open] > summary .moreHint::after {
 .printPreview .elementReading > div[data-reading] dd,
 .printPreview .summaryGrid.elementReading > div[data-reading] dd {
   margin: 0;
-  padding-top: 1px;
-  font-size: 11pt;
+  padding-top: 2px;
+  color: #241c14 !important;
+  -webkit-text-fill-color: #241c14;
+  font-size: 12pt;
   font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
+  letter-spacing: 0.03em;
+  line-height: 1.28;
   overflow-wrap: anywhere;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='core'],
-.printPreview:not(.monochrome) .baziSidebar .summaryGrid.elementReading > div[data-summary-group='core'] {
-  color: #2c1d0a !important;
-  -webkit-text-fill-color: #2c1d0a;
-  background: #f7efd8 !important;
-  background-color: #f7efd8 !important;
-  background-image: none !important;
-  border: 3px double #6b4e22 !important;
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd[data-element-label='金'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd [data-element-label='金'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='金'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='金'] {
+  color: #a67c00 !important;
+  -webkit-text-fill-color: #a67c00;
 }
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='palace'],
-.printPreview:not(.monochrome) .baziSidebar .summaryGrid.elementReading > div[data-summary-group='palace'] {
-  color: #112833 !important;
-  -webkit-text-fill-color: #112833;
-  background: #e8f2f5 !important;
-  background-color: #e8f2f5 !important;
-  background-image: none !important;
-  border: 3px double #1e3f48 !important;
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd[data-element-label='木'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd [data-element-label='木'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='木'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='木'] {
+  color: #0f6b34 !important;
+  -webkit-text-fill-color: #0f6b34;
 }
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='sky'],
-.printPreview:not(.monochrome) .baziSidebar .summaryGrid.elementReading > div[data-summary-group='sky'] {
-  color: #3b162d !important;
-  -webkit-text-fill-color: #3b162d;
-  background: #f4e8f0 !important;
-  background-color: #f4e8f0 !important;
-  background-image: none !important;
-  border: 3px double #6a2f48 !important;
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd[data-element-label='水'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd [data-element-label='水'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='水'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='水'] {
+  color: #0d4ea3 !important;
+  -webkit-text-fill-color: #0d4ea3;
 }
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='core'] dt {
-  color: #2c1d0a !important;
-  -webkit-text-fill-color: #2c1d0a;
-  border-bottom-color: #8a6a32;
-  background: #f3e6c4;
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd[data-element-label='火'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd [data-element-label='火'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='火'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='火'] {
+  color: #c01616 !important;
+  -webkit-text-fill-color: #c01616;
 }
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='palace'] dt {
-  color: #112833 !important;
-  -webkit-text-fill-color: #112833;
-  border-bottom-color: #3d6670;
-  background: #dcebef;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='sky'] dt {
-  color: #3b162d !important;
-  -webkit-text-fill-color: #3b162d;
-  border-bottom-color: #8a4a68;
-  background: #eddce7;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='core'] dd {
-  color: #2a2114 !important;
-  -webkit-text-fill-color: #2a2114;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='palace'] dd {
-  color: #1a2c30 !important;
-  -webkit-text-fill-color: #1a2c30;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='sky'] dd {
-  color: #2a1c24 !important;
-  -webkit-text-fill-color: #2a1c24;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='喜用神'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='忌神'] {
-  border: 4px double #8a3a12 !important;
-  box-shadow: inset 0 3px 0 #c9a227;
-  background: #f8f1dc !important;
-  background-color: #f8f1dc !important;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='喜用神'] dt,
-.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='忌神'] dt {
-  background: #f0e0b0;
-  color: #3a2208 !important;
-  -webkit-text-fill-color: #3a2208;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='金'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='金'] {
-  color: #6a4a08 !important;
-  -webkit-text-fill-color: #6a4a08;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='木'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='木'] {
-  color: #145c32 !important;
-  -webkit-text-fill-color: #145c32;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='水'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='水'] {
-  color: #0f4a96 !important;
-  -webkit-text-fill-color: #0f4a96;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='火'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='火'] {
-  color: #a31818 !important;
-  -webkit-text-fill-color: #a31818;
-}
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd[data-element-label='土'],
-.printPreview:not(.monochrome) .summaryGrid.elementReading dd [data-element-label='土'] {
-  color: #8d4a10 !important;
-  -webkit-text-fill-color: #8d4a10;
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd[data-element-label='土'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div dd [data-element-label='土'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd[data-element-label='土'],
+.printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='土'] {
+  color: #8b3f12 !important;
+  -webkit-text-fill-color: #8b3f12;
 }
 .printPreview.monochrome .summaryGrid.elementReading,
 .printPreview.monochrome .baziSidebar .summaryGrid.elementReading {
@@ -3137,31 +3231,13 @@ details[open] > summary .moreHint::after {
   border-color: #222;
   box-shadow: none;
 }
-.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='core'] {
-  background: #f4f1ea !important;
-  background-color: #f4f1ea !important;
-  color: #000 !important;
-  -webkit-text-fill-color: #000;
-  border: 3px double #333 !important;
-}
-.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='palace'] {
-  background: #ececec !important;
-  background-color: #ececec !important;
-  color: #000 !important;
-  -webkit-text-fill-color: #000;
-  border: 3px double #222 !important;
-}
-.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='sky'] {
-  background: #f7f7f7 !important;
-  background-color: #f7f7f7 !important;
-  color: #000 !important;
-  -webkit-text-fill-color: #000;
-  border: 3px double #111 !important;
-}
-.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-label='喜用神'],
-.printPreview.monochrome .summaryGrid.elementReading > div[data-summary-label='忌神'] {
+.printPreview.monochrome .summaryGrid.elementReading > div {
   background: #fff !important;
-  border: 4px double #000 !important;
+  background-color: #fff !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+  border-right-color: #444;
+  border-bottom-color: #444;
   box-shadow: none;
 }
 .printPreview.monochrome .summaryGrid.elementReading dt,
@@ -3184,53 +3260,845 @@ details[open] > summary .moreHint::after {
     -webkit-print-color-adjust: exact !important;
   }
   .printPreview:not(.monochrome) .summaryGrid.elementReading {
-    background: #faf6ec !important;
-    border-color: #a98836 !important;
+    background: #fbf7ef !important;
+    border-color: #8a7048 !important;
     box-shadow: none !important;
   }
-  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='core'] {
-    color: #2c1d0a !important;
-    background: #f7efd8 !important;
-    background-color: #f7efd8 !important;
+  .printPreview:not(.monochrome) .summaryGrid.elementReading > div {
+    background: #fbf7ef !important;
+    background-color: #fbf7ef !important;
     background-image: none !important;
-    border: 3px double #6b4e22 !important;
-  }
-  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='palace'] {
-    color: #112833 !important;
-    background: #e8f2f5 !important;
-    background-color: #e8f2f5 !important;
-    background-image: none !important;
-    border: 3px double #1e3f48 !important;
-  }
-  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-group='sky'] {
-    color: #3b162d !important;
-    background: #f4e8f0 !important;
-    background-color: #f4e8f0 !important;
-    background-image: none !important;
-    border: 3px double #6a2f48 !important;
-  }
-  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='喜用神'],
-  .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-summary-label='忌神'] {
-    border: 4px double #8a3a12 !important;
-    background: #f8f1dc !important;
-    background-color: #f8f1dc !important;
+    box-shadow: none !important;
   }
   .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] {
     background-image: none !important;
   }
-  .printPreview.monochrome .summaryGrid.elementReading {
+  .printPreview.monochrome .summaryGrid.elementReading,
+  .printPreview.monochrome .summaryGrid.elementReading > div {
     background: #fff !important;
   }
-  .printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='core'] {
-    background: #f4f1ea !important;
-    border: 3px double #333 !important;
+}
+
+/* 2026-12-28 21:08：影印版重點漢字改用本頁五行圖已載入的圓厚毛筆 Ma Shan Zheng。
+   彩色／黑白一致；數字、虛歲、百分比與頁尾小標維持清晰黑體，避免黏字。 */
+.printPreview .baziReport {
+  --print-brush-font: "Ma Shan Zheng", "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", "Noto Serif TC", serif;
+}
+.printPreview .baziReport :is(
+  .summaryGrid.elementReading dt,
+  .summaryGrid.elementReading dd,
+  .pillarGrid th,
+  .pillarGrid td,
+  .luckGrid b,
+  .luckGrid th,
+  .annualRowLabel,
+  .relations h3,
+  .relationChip,
+  .birthIdentity,
+  .ownerNameText
+),
+.printPreview .baziAnnualBlock .annualGrid td b,
+.printPreview .baziAnnualBlock .annualGrid td span,
+.printPreview .baziAnnualBlock .annualGrid td.annualShensha,
+.printPreview .baziAnnualBlock .annualGrid [data-current-year-badge] {
+  font-family: var(--print-brush-font) !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.42px currentColor;
+  paint-order: stroke fill;
+  letter-spacing: 0.05em;
+}
+.printPreview .summaryGrid.elementReading dt {
+  font-size: 9.5pt !important;
+  line-height: 1.35 !important;
+}
+.printPreview .summaryGrid.elementReading dd {
+  font-size: 12.5pt !important;
+  line-height: 1.32 !important;
+}
+.printPreview .pillarGrid th {
+  white-space: nowrap !important;
+}
+.printPreview .baziMain > .pillarGrid th:last-child,
+.printPreview .baziMain > .pillarGrid tbody th {
+  width: 3.95em;
+  min-width: 3.95em;
+  max-width: 4.3em;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.22 !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  text-align: center;
+}
+.printPreview .baziMain > .pillarGrid .shenshaRow th,
+.printPreview .baziMain > .pillarGrid .embeddedShenShaRow th {
+  position: relative;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  white-space: nowrap !important;
+}
+.printPreview .baziMain > .pillarGrid .shenshaRow th::before,
+.printPreview .baziMain > .pillarGrid .embeddedShenShaRow th::before {
+  content: "特星\A神煞";
+  white-space: pre;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--print-brush-font) !important;
+  font-weight: 400 !important;
+  font-size: 12.75pt;
+  letter-spacing: 0.02em;
+  line-height: 1.22;
+  color: #593962;
+  -webkit-text-fill-color: #593962;
+  -webkit-text-stroke: 0.42px currentColor;
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .shenshaRow th::before,
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow th::before {
+  color: var(--chart-light-gold);
+  -webkit-text-fill-color: var(--chart-light-gold);
+}
+.printPreview.monochrome .baziMain > .pillarGrid .shenshaRow th::before,
+.printPreview.monochrome .baziMain > .pillarGrid .embeddedShenShaRow th::before {
+  color: #000;
+  -webkit-text-fill-color: #000;
+}
+.printPreview .baziMain > .pillarGrid thead th:last-child {
+  white-space: nowrap !important;
+}
+.printPreview .pillarGrid td .stack,
+.printPreview .pillarGrid td {
+  line-height: 1.38;
+}
+.printPreview .baziMain > .pillarGrid .largeGlyph td {
+  font-family: var(--print-brush-font) !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0.55px currentColor;
+  letter-spacing: 0.06em;
+}
+.printPreview .baziAnnualBlock .annualGrid th:not(.annualRowLabel),
+.printPreview .baziAnnualBlock .annualGrid th small,
+.printPreview .luckGrid td,
+.printPreview .pillarGrid td span[data-pillar-life-stage],
+.printPreview .reportFooter,
+.printPreview .printPhone {
+  font-family: Arial, "Microsoft JhengHei", "PingFang TC", sans-serif !important;
+  -webkit-text-stroke: 0;
+  letter-spacing: 0;
+}
+.printPreview .baziAnnualBlock .annualGrid th.annualRowLabel {
+  font-family: var(--print-brush-font) !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0.38px currentColor;
+}
+.printPreview .baziAnnualBlock .annualGrid th {
+  font-weight: 700 !important;
+}
+.printPreview .baziAnnualBlock .annualGrid [data-current-year] [data-current-year-badge] {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  max-width: calc(100% - 6px) !important;
+  margin: 4px auto 2px !important;
+  padding: 0 4px !important;
+  font-size: 9.5px !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.02em !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-align: center;
+}
+.printPreview.monochrome .printNotes img {
+  filter: grayscale(1) contrast(1.08) !important;
+  -webkit-filter: grayscale(1) contrast(1.08) !important;
+}
+
+/* 2026-12-28 驗收退回：黑白列印盾牌灰階，以及列印頁六處外框圓角。
+   全站 @media print 的 body * { filter: none !important } 會清掉螢幕灰階，
+   這裡用較高權重把備註盾牌濾鏡加回來。四柱與大運表改 separate，四角才能真正倒圓。 */
+@media print {
+  :global(body) .printPreview.monochrome .printNotes img,
+  .printPreview.monochrome .printNotes img {
+    filter: grayscale(1) contrast(1.08) !important;
+    -webkit-filter: grayscale(1) contrast(1.08) !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
   }
-  .printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='palace'] {
-    background: #ececec !important;
-    border: 3px double #222 !important;
+}
+
+.printPreview .baziReport .birthBand,
+.printPreview .baziReport .relations,
+.printPreview .baziReport .summaryGrid.elementReading {
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+.printPreview .baziReport .birthBand > .ownerNameField {
+  border-radius: 4px !important;
+}
+.printPreview .baziReport .summaryGrid.elementReading > div[data-mobile-order='0'] {
+  border-top-left-radius: 5px;
+}
+.printPreview .baziReport .summaryGrid.elementReading > div[data-mobile-order='3'] {
+  border-top-right-radius: 5px;
+}
+.printPreview .baziReport .summaryGrid.elementReading > div[data-mobile-order='12'] {
+  border-bottom-left-radius: 5px;
+}
+.printPreview .baziReport .summaryGrid.elementReading > div[data-mobile-order='13'] {
+  border-bottom-right-radius: 5px;
+}
+
+.printPreview .baziReport .pillarGrid,
+.printPreview .baziReport .luckGrid {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  outline: none !important;
+}
+.printPreview:not(.monochrome) .baziReport .pillarGrid,
+.printPreview:not(.monochrome) .baziReport .luckGrid {
+  border: 1px solid #8a7048 !important;
+}
+.printPreview.monochrome .baziReport .pillarGrid,
+.printPreview.monochrome .baziReport .luckGrid {
+  border: 1px solid #555 !important;
+}
+.printPreview .baziReport .pillarGrid :is(th, td),
+.printPreview .baziReport .luckGrid :is(th, td) {
+  border-style: solid !important;
+  border-width: 0 1px 1px 0 !important;
+}
+.printPreview .baziReport .pillarGrid tr > :last-child,
+.printPreview .baziReport .luckGrid tr > :last-child {
+  border-right-width: 0 !important;
+}
+.printPreview .baziReport .pillarGrid tr:last-child > :is(th, td),
+.printPreview .baziReport .luckGrid tr:last-child > :is(th, td) {
+  border-bottom-width: 0 !important;
+}
+.printPreview:not(.monochrome) .baziReport .pillarGrid th,
+.printPreview:not(.monochrome) .baziReport .luckGrid th {
+  border-color: #54426b !important;
+}
+.printPreview:not(.monochrome) .baziReport .pillarGrid td,
+.printPreview:not(.monochrome) .baziReport .luckGrid td {
+  border-color: #ddd2b8 !important;
+}
+.printPreview.monochrome .baziReport .pillarGrid th,
+.printPreview.monochrome .baziReport .luckGrid th {
+  border-color: #555 !important;
+}
+.printPreview.monochrome .baziReport .pillarGrid td,
+.printPreview.monochrome .baziReport .luckGrid td {
+  border-color: #ccc !important;
+}
+.printPreview .baziReport .pillarGrid thead tr:first-child th:first-child,
+.printPreview .baziReport .luckGrid tbody tr:first-child > :first-child {
+  border-top-left-radius: 5px !important;
+}
+.printPreview .baziReport .pillarGrid thead tr:first-child th:last-child,
+.printPreview .baziReport .luckGrid tbody tr:first-child > :last-child {
+  border-top-right-radius: 5px !important;
+}
+.printPreview .baziReport .pillarGrid tbody tr:last-child > :first-child,
+.printPreview .baziReport .luckGrid tbody tr:last-child > :first-child {
+  border-bottom-left-radius: 5px !important;
+}
+.printPreview .baziReport .pillarGrid tbody tr:last-child > :last-child,
+.printPreview .baziReport .luckGrid tbody tr:last-child > :last-child {
+  border-bottom-right-radius: 5px !important;
+}
+
+.printPreview .baziReport .reportFooter {
+  position: relative;
+  border-top: 0 !important;
+  border-top-width: 0 !important;
+  padding-top: 7px !important;
+}
+.printPreview .baziReport .reportFooter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #a98836;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview.monochrome .baziReport .reportFooter::before {
+  background: #444;
+}
+
+@media print {
+  .printPreview .baziReport .birthBand,
+  .printPreview .baziReport .relations,
+  .printPreview .baziReport .summaryGrid.elementReading,
+  .printPreview .baziReport .pillarGrid,
+  .printPreview .baziReport .luckGrid {
+    border-radius: 6px !important;
+    overflow: hidden !important;
   }
-  .printPreview.monochrome .summaryGrid.elementReading > div[data-summary-group='sky'] {
-    background: #f7f7f7 !important;
-    border: 3px double #111 !important;
+  .printPreview .baziReport .reportFooter {
+    border-top: 0 !important;
+    border-top-width: 0 !important;
+  }
+  .printPreview .baziReport .reportFooter::before {
+    border-radius: 999px !important;
+    height: 3px !important;
+  }
+}
+
+/* 2026-12-28 業主核准：列印頁精修。只動列印顯示，不改排盤。 */
+.printPreview .baziReport .relationFlow {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 6px;
+  align-items: stretch;
+}
+.printPreview .baziReport .relationChip {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-content: center;
+  flex-wrap: wrap;
+  white-space: normal;
+  text-align: center;
+  padding: 2px 4px;
+  overflow: hidden;
+}
+.printPreview .baziReport .relationChip b,
+.printPreview .baziReport .relationChip small {
+  white-space: normal;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.printPreview .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars > div {
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 2px 1px 3px !important;
+}
+.printPreview .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
+.printPreview .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
+  font-size: 14px !important;
+  line-height: 1.62 !important;
+  font-family: var(--print-brush-font) !important;
+}
+
+.printPreview .baziMain > .elementSummary .seasonStar,
+.printPreview .fusedChart .baziMain > .elementSummary .seasonStar {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 1mm 0 0 !important;
+}
+.printPreview .baziMain > .elementSummary .seasonStar svg {
+  width: 100%;
+  height: auto;
+}
+
+.printPreview .fusedChart .printNotes {
+  flex-wrap: wrap;
+  padding-bottom: 2mm !important;
+}
+.printPreview .printNoteLines {
+  flex: 1 0 100%;
+  display: grid;
+  gap: 3.4mm;
+  margin: 2.2mm 0 0;
+  padding: 0 1mm 6mm;
+}
+.printPreview .printNoteLines span {
+  display: block;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #d0d0d0;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview:not(.monochrome) .printNoteLines span {
+  background: #e2d3b0;
+}
+.printPreview.monochrome .printNoteLines span {
+  background: #cfcfcf;
+}
+
+.printPreview .baziReport .reportFooter::before {
+  height: 3px;
+}
+
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid td[data-current-year] {
+  background: #f8efe4 !important;
+  background-color: #f8efe4 !important;
+  background-image: none !important;
+  color: #6b2418 !important;
+  -webkit-text-fill-color: #6b2418;
+  box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a !important;
+  outline: none !important;
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid th[data-current-year] {
+  box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a, inset 0 2.4px 0 #6b2a1a !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td[data-current-year][data-annual-row="shensha"] {
+  box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a, inset 0 -2.4px 0 #6b2a1a !important;
+}
+.printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year] :is(span, b, strong, small, em, i, div):not([data-current-year-badge]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #6b2418 !important;
+  -webkit-text-fill-color: #6b2418;
+}
+
+@media print {
+  .printPreview .baziReport .relationFlow {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .printPreview .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars > div {
+    border: 0 !important;
+    background: transparent !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid [data-current-year],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid th[data-current-year],
+  .printPreview:not(.monochrome) .fusedChart .baziReport .baziAnnualBlock .annualGrid td[data-current-year] {
+    background: #f8efe4 !important;
+    box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid th[data-current-year] {
+    box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a, inset 0 2.4px 0 #6b2a1a !important;
+  }
+  .printPreview:not(.monochrome) .baziReport .baziAnnualBlock .annualGrid td[data-current-year][data-annual-row="shensha"] {
+    box-shadow: inset 2.4px 0 0 #6b2a1a, inset -2.4px 0 0 #6b2a1a, inset 0 -2.4px 0 #6b2a1a !important;
+  }
+  .printPreview .printNoteLines {
+    display: grid !important;
+  }
+  .printPreview .printNoteLines span,
+  .printPreview.monochrome .printNoteLines span {
+    background: #cfcfcf !important;
+    background-color: #cfcfcf !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .printNoteLines span {
+    background: #e2d3b0 !important;
+    background-color: #e2d3b0 !important;
+  }
+}
+.printPreview .seasonStar svg text[data-ten-god-label] {
+  font-family: "Ma Shan Zheng", "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", serif !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0.28px currentColor;
+}
+
+/* 2026-12-29 業主：iPhone／A4 列印 1:1 吃滿可列印區。
+   只調尺寸、置中、五行圖高度與格子字級；配色、字型家族、圓角、框線、內容不動。
+   先前 fit() 把過高的八字整張 zoom 到約 0.86，縮放原點在左上，紙面右側留下空白。 */
+.printPreview .results > .fusedChart {
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.6mm 2mm 0.8mm;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.printPreview .fusedChart .baziReport,
+.printPreview .fusedChart .reportScroll,
+.printPreview .fusedChart .baziColumns {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.printPreview .fusedChart .baziMain {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-content: stretch;
+  min-height: 0;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid {
+  font-size: 16pt;
+  flex: 0 0 53%;
+  height: 53%;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .largeGlyph td {
+  font-size: 28pt;
+  padding-block: 6px;
+  line-height: 1.12;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid td .stack,
+.printPreview .fusedChart .baziMain > .pillarGrid td {
+  line-height: 1.32;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
+  font-size: 17px !important;
+  line-height: 1.42 !important;
+}
+.printPreview .fusedChart .baziSidebar .summaryGrid.elementReading dt {
+  font-size: 10.5pt !important;
+}
+.printPreview .fusedChart .baziSidebar .summaryGrid.elementReading dd {
+  font-size: 13.5pt !important;
+}
+.printPreview .fusedChart .baziAnnualBlock .annualGrid td,
+.printPreview .fusedChart .baziAnnualBlock .annualGrid th {
+  font-size: 12.5px;
+}
+.printPreview .fusedChart .baziAnnualBlock .annualGrid td b {
+  font-size: 16.5px !important;
+}
+.printPreview .fusedChart .baziAnnualBlock .annualGrid td.annualShensha {
+  font-size: 13.5px;
+}
+.printPreview .fusedChart .relations,
+.printPreview .fusedChart .relationChip b,
+.printPreview .fusedChart .relationChip small {
+  font-size: 12.5px;
+}
+.printPreview .fusedChart .relations h3 { font-size: 14px; }
+.printPreview .fusedChart .baziMain > .luckGrid {
+  font-size: 13.5px;
+  margin-top: 1mm;
+  flex: 0 0 10%;
+  height: 10%;
+}
+.printPreview .fusedChart .baziMain > .luckGrid b { font-size: 20.5px; }
+.printPreview .fusedChart .baziMain > .luckGrid th,
+.printPreview .fusedChart .baziMain > .luckGrid td { padding-block: 4px; }
+.printPreview .fusedChart .birthBand > .ownerNameField { min-height: 11mm; }
+.printPreview .fusedChart .birthBand { padding-block: 1mm; }
+.printPreview .fusedChart .ownerNameText { font-size: 20pt; }
+.printPreview .fusedChart .printLunarBirth { font-size: 14.5pt; }
+.printPreview .fusedChart .baziMain > .elementSummary {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.printPreview .fusedChart .baziReport .reportFooter {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  background: inherit;
+  margin-top: 0;
+  padding-top: 2px !important;
+  font-size: 11px;
+  line-height: 1.15;
+}
+.printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
+.printPreview .fusedChart .seasonStar {
+  width: 72mm !important;
+  max-width: 72mm !important;
+  height: 72mm;
+  margin: 1mm auto 0 !important;
+}
+.printPreview .fusedChart .seasonStar svg {
+  width: 72mm;
+  height: 72mm;
+  max-height: 72mm;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .shenshaRow th::before,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow th::before {
+  content: "特\A星\A神\A煞";
+  white-space: pre;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 2.2mm 0;
+  box-sizing: border-box;
+  font-family: var(--print-brush-font) !important;
+  font-size: 15.5pt;
+  letter-spacing: 0;
+  line-height: 1;
+}
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  :global(html):has(.printPreview),
+  :global(body):has(.printPreview) {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .printPreview,
+  .printPreview .results {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  .printPreview .results > .fusedChart {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 auto !important;
+    zoom: 1 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* 2026-12-29 彩色列印大運升級：只套彩色客戶版。
+   深色標題列、三列分層淡底、干支依五行本色；黑白版不套用。
+   不用漸層，避免列印時 background-image 被清掉。 */
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid {
+  border: 1.25px solid #8a7048 !important;
+  background: #f6eedc !important;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th:not(.annualRange) {
+  background: #2b241c !important;
+  background-color: #2b241c !important;
+  color: #f0ddb0 !important;
+  -webkit-text-fill-color: #f0ddb0;
+  border-color: #8a7048 !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(1) td {
+  background: #f7f0e2 !important;
+  background-color: #f7f0e2 !important;
+  color: #1c1610 !important;
+  -webkit-text-fill-color: #1c1610;
+  border-color: #d8c49a !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(2) td {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #d8c49a !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(3) td {
+  background: #efe4d0 !important;
+  background-color: #efe4d0 !important;
+  color: #1c1610 !important;
+  -webkit-text-fill-color: #1c1610;
+  border-color: #d8c49a !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph] {
+  -webkit-text-stroke: 0.45px currentColor;
+  paint-order: stroke fill;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='金'] {
+  color: #d4a017 !important;
+  -webkit-text-fill-color: #d4a017;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='木'] {
+  color: #0d542c !important;
+  -webkit-text-fill-color: #0d542c;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='水'] {
+  color: #083d78 !important;
+  -webkit-text-fill-color: #083d78;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='火'] {
+  color: #8f1616 !important;
+  -webkit-text-fill-color: #8f1616;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='土'] {
+  color: #8d4b0c !important;
+  -webkit-text-fill-color: #8d4b0c;
+}
+@media print {
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid td,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph] {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th:not(.annualRange) {
+    background: #2b241c !important;
+    background-color: #2b241c !important;
+    color: #f0ddb0 !important;
+    -webkit-text-fill-color: #f0ddb0;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(1) td {
+    background: #f7f0e2 !important;
+    background-color: #f7f0e2 !important;
+    color: #1c1610 !important;
+    -webkit-text-fill-color: #1c1610;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(2) td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(3) td {
+    background: #efe4d0 !important;
+    background-color: #efe4d0 !important;
+    color: #1c1610 !important;
+    -webkit-text-fill-color: #1c1610;
+  }
+}
+
+/* 2026-12-29 複審：五行圖外框與四柱／大運同寬，左欄對齊，藏干不折行，彩色大運再升級。 */
+.printPreview .fusedChart .baziColumns {
+  padding-top: 0;
+  align-items: stretch;
+}
+.printPreview .fusedChart h2 { margin-bottom: 0.6mm; }
+.printPreview .fusedChart .baziPrintTitle { height: 7mm; }
+.printPreview .fusedChart .birthBand { margin-bottom: 1.2mm; margin-top: 0; }
+.printPreview .fusedChart .baziColumns { padding-top: 0; }
+.printPreview .fusedChart .baziSidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 1.2mm;
+}
+.printPreview .fusedChart .baziSidebar > .relations { margin-top: 0; }
+.printPreview .fusedChart .baziSidebar > .summaryGrid,
+.printPreview .fusedChart .baziSidebar > .baziAnnualBlock {
+  flex: 1 1 auto;
+}
+.printPreview .fusedChart .baziSidebar > .baziAnnualBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.printPreview .fusedChart .printNotes {
+  margin-top: 0;
+  padding-bottom: 0 !important;
+  flex: 0 0 auto;
+}
+.printPreview .fusedChart .printNoteLines {
+  margin-top: 1.4mm;
+  padding-bottom: 1.2mm;
+  gap: 2.6mm;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(4) td {
+  white-space: nowrap !important;
+  letter-spacing: -0.06em;
+  font-size: 12.5pt;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  font-size: 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th::before {
+  content: "十\A二\A運";
+  white-space: pre;
+  position: absolute;
+  inset: 3px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  color: #f6e2a8;
+  -webkit-text-fill-color: #f6e2a8;
+  font-size: 13pt;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.printPreview.monochrome .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th::before {
+  color: #111;
+  -webkit-text-fill-color: #111;
+}
+.printPreview .fusedChart .baziMain > .elementSummary {
+  flex: 1 1 35%;
+  min-height: 35%;
+  width: 100%;
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
+.printPreview .fusedChart .seasonStar {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0.6mm 0 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.printPreview .fusedChart .seasonStar svg {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 560 / 400;
+  flex: 0 0 auto;
+  align-self: center;
+}
+.printPreview .fusedChart .seasonStar svg text[data-ten-god-label] {
+  paint-order: stroke fill;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid {
+  border-color: #a7843e !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th:not(.annualRange) {
+  background: #3a2c1c !important;
+  background-color: #3a2c1c !important;
+  color: #f6e2a8 !important;
+  -webkit-text-fill-color: #f6e2a8;
+  border-color: #c4a15a !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(1) td {
+  background: #fbf6ec !important;
+  background-color: #fbf6ec !important;
+  color: #3d3428 !important;
+  -webkit-text-fill-color: #3d3428;
+  box-shadow: inset 0 -1px 0 #e4d3a8;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(2) td {
+  background-color: #fffaf0 !important;
+  background-image: linear-gradient(180deg, #fffdf8 0%, #f6e7c4 100%) !important;
+  border-color: #c9a45a !important;
+  box-shadow: inset 0 1px 0 #f0dca8, inset 0 -1px 0 #dcc48a;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(3) td {
+  background: #efe0c4 !important;
+  background-color: #efe0c4 !important;
+  color: #2c241c !important;
+  -webkit-text-fill-color: #2c241c;
+  box-shadow: inset 0 1px 0 #dcc89a;
+}
+@media print {
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(2) td {
+    background-color: #fffaf0 !important;
+    background-image: linear-gradient(180deg, #fffdf8 0%, #f6e7c4 100%) !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th:not(.annualRange) {
+    background: #3a2c1c !important;
+    background-color: #3a2c1c !important;
+    color: #f6e2a8 !important;
+    -webkit-text-fill-color: #f6e2a8;
   }
 }

@@ -158,6 +158,99 @@ const ORB_CLASS: Record<BeastElement, string> = { AIR: styles.air, SPACE: styles
 const k = (r: number, c: number) => r * 1000 + c;
 /** 可斜連模式（config diagonal:true）的提示字。 */
 const DIAG_TIP = '相鄰同色珠三顆起可消除（可斜連）；攻擊須達本關門檻';
+/** 盤面拖曳教學：新手一眼就能看到，不必先點說明鈕。 */
+const DRAG_COACH_GUIDE = '按住拖過 3 顆以上相鄰同色珠（可斜連）';
+const DRAG_COACH_NUDGE = '請按住手指拖曳相鄰 3 顆同色珠，不是單點喔！';
+const DRAG_COACH_SETTLED = '按住拖曳相鄰同色珠';
+const DRAG_COACH_NUDGE_MS = 2800;
+
+type CoachBox = { top: number; left: number; width: number; height: number };
+function coachOverlap(a: CoachBox, b: DOMRectReadOnly, pad = 1) {
+  const x = Math.max(0, Math.min(a.left + a.width, b.right) - Math.max(a.left, b.left));
+  const y = Math.max(0, Math.min(a.top + a.height, b.bottom) - Math.max(a.top, b.top));
+  return x > pad && y > pad;
+}
+function coachHitsForbidden(box: CoachBox, nodes: Iterable<Element>) {
+  for (const node of nodes) {
+    const r = (node as HTMLElement).getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    if (coachOverlap(box, r)) return true;
+  }
+  return false;
+}
+const COACH_LANE_PX = 24;
+function coachPortraitPlay() {
+  return window.innerWidth <= 900 && window.innerHeight >= window.innerWidth;
+}
+function coachBelowBoardBox(wrap: HTMLElement): CoachBox | null {
+  const board = wrap.querySelector<HTMLElement>('[data-testid="match3-board"]');
+  const wrapBox = wrap.getBoundingClientRect();
+  if (!board) return null;
+  const boardBox = board.getBoundingClientRect();
+  const allyTop = Math.min(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]')).map(el => el.getBoundingClientRect().top), Number.POSITIVE_INFINITY);
+  const energyTop = Math.min(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-ready-energy-orb"]')).map(el => el.getBoundingClientRect().top), Number.POSITIVE_INFINITY);
+  const belowBoardLimit = Math.min(allyTop, energyTop);
+  const inset = 8;
+  const slotH = Math.min(26, Math.max(0, belowBoardLimit - boardBox.bottom - 4));
+  if (slotH < 16 || !Number.isFinite(belowBoardLimit)) return null;
+  return {
+    top: boardBox.bottom + 2,
+    left: wrapBox.left + inset,
+    width: wrapBox.width - inset * 2,
+    height: slotH,
+  };
+}
+/** 把提示放進寶珠、按鈕、頂列以外的空帶；直向優先留在盤面下方，能量珠出現也不改跳頂列。 */
+function placeDragCoach(wrap: HTMLElement): CoachBox | null {
+  const wrapBox = wrap.getBoundingClientRect();
+  const board = wrap.querySelector<HTMLElement>('[data-testid="match3-board"]');
+  const header = wrap.querySelector<HTMLElement>('header');
+  const help = wrap.querySelector<HTMLElement>('[data-testid="match3-help"]');
+  const round = wrap.querySelector<HTMLElement>('[data-testid="match3-attack-threshold"]');
+  if (!board || !header) return null;
+  const forbidden = wrap.querySelectorAll('[data-testid="match3-board"] [data-r], button, a, [data-testid="match3-help"], [data-testid="match3-home"], [data-testid="match3-attack-threshold"], [data-testid="match3-ally"], [data-testid="match3-enemy"], [data-testid="orb-treasures"] button, [data-testid="match3-ready-energy-orb"], [data-testid="match3-forfeit"], [data-testid="open-picker"]');
+  const boardBox = board.getBoundingClientRect();
+  const headerBox = header.getBoundingClientRect();
+  const inset = 8;
+  const candidates: CoachBox[] = [];
+  const below = coachBelowBoardBox(wrap);
+  if (below) candidates.push(below);
+  const portrait = coachPortraitPlay();
+  if (!portrait && round && help) {
+    const roundBox = round.getBoundingClientRect();
+    const helpBox = help.getBoundingClientRect();
+    const left = roundBox.right + 4;
+    const width = helpBox.left - 4 - left;
+    if (width >= 96) {
+      candidates.push({ top: headerBox.top, left, width, height: Math.min(44, headerBox.height) });
+    }
+  }
+  const foeBottom = Math.max(...Array.from(wrap.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]')).map(el => el.getBoundingClientRect().bottom), headerBox.bottom);
+  const aboveBoard = boardBox.top - foeBottom;
+  if (!portrait && aboveBoard >= 18) {
+    candidates.push({
+      top: foeBottom + 1,
+      left: wrapBox.left + inset,
+      width: wrapBox.width - inset * 2,
+      height: Math.min(24, aboveBoard - 2),
+    });
+  }
+  if (!portrait) {
+    candidates.push({
+      top: headerBox.bottom + 2,
+      left: wrapBox.left + inset,
+      width: wrapBox.width - inset * 2,
+      height: 24,
+    });
+  }
+  const toWrap = (box: CoachBox): CoachBox => ({ top: box.top - wrapBox.top, left: box.left - wrapBox.left, width: box.width, height: box.height });
+  for (const box of candidates) {
+    if (box.width < 80 || box.height < 16) continue;
+    if (box.left < 0 || box.left + box.width > window.innerWidth + 1) continue;
+    if (!coachHitsForbidden(box, forbidden)) return toWrap(box);
+  }
+  return null;
+}
 /** 所有寬度都不掛載底部「連線模式／清除連線／發動連線攻擊」列；改自動連線、點滿能量卡發能量技、點空白或再點已選卡清除。 */
 
 const OrbCell = memo(function OrbCell({ r, c, e, mp, store, submitted, flash, shake, drop, shield, fall, empty, reward }: { r: number; c: number; e: BeastElement; mp: number; shield: boolean; store: DragStore; submitted?: boolean; flash: boolean; shake: boolean; drop: boolean; fall?: RefillMotion; empty?: boolean; reward?: boolean }) {
@@ -225,7 +318,7 @@ function beep(freq: number) {
 }
 
 export interface TreasurePractice { start?: {initial:import('@/lib/beast-game/match3/resolve-turn').TurnInput;guestBattleToken:string;guestBattleId:string;guestVersion:number}; scenario?: string; /** 試玩頁自訂標題（不在預設選單內的情境）。 */ scenarioLabel?: string; board: Board; magic: MagicGrid; book: TreasureBook; catalog: ReturnType<typeof treasureCatalog> }
-export interface Match3BoardProps { resumeBattleId?: string; treasurePractice?: TreasurePractice; seed?: number; teamIds?: readonly string[] | null; sameElementRule?: SameElementRule; onRepick?: () => void; mode?: Match3ModeId; progressOwner?: Match3ProgressOwner; campaignEnabled?: boolean; onCampaignContinue?: () => void; /** 覆寫用；未給＝第 8 關起殿後的四大神獸（reservedGuardianBossRule，與 foeAvailable 同源）。 */ isFinalBoss?: FinalBossRule }
+export interface Match3BoardProps { resumeBattleId?: string; treasurePractice?: TreasurePractice; seed?: number; teamIds?: readonly string[] | null; sameElementRule?: SameElementRule; onRepick?: () => void; mode?: Match3ModeId; progressOwner?: Match3ProgressOwner; campaignEnabled?: boolean; onCampaignContinue?: () => void; onInitError?: () => void; onInitReady?: () => void; /** 覆寫用；未給＝第 8 關起殿後的四大神獸（reservedGuardianBossRule，與 foeAvailable 同源）。 */ isFinalBoss?: FinalBossRule }
 /** 畫面專用：只顯示既有克制表結果，不改傷害或選目標。 */
 // 前端不運算：只查克制表＋共用常數（同 ElementAffinityTint），顯示的倍率與伺服器的克制倍率一致。
 function edgeMult(attacker?: BeastElement, defender?: BeastElement): number {
@@ -236,7 +329,7 @@ function hitEdge(attacker?: BeastElement, defender?: BeastElement): { mult: numb
   return { mult, edge: mult > 1 ? 'up' : mult < 1 ? 'down' : 'even' };
 }
 
-export default function Match3Board({ resumeBattleId, treasurePractice, seed, teamIds, sameElementRule = DEFAULT_SAME_ELEMENT_RULE, onRepick, mode, progressOwner = null, campaignEnabled = false, onCampaignContinue, isFinalBoss }: Match3BoardProps) {
+export default function Match3Board({ resumeBattleId, treasurePractice, seed, teamIds, sameElementRule = DEFAULT_SAME_ELEMENT_RULE, onRepick, mode, progressOwner = null, campaignEnabled = false, onCampaignContinue, onInitError, onInitReady, isFinalBoss }: Match3BoardProps) {
   const cfg = match3Mode(mode);
   const [init, setInit] = useState<{ rng: Rng; seed: number; wins: number; team: Unit[]; enemies: Foe[]; playerSkillEvents?: OrbSkillEvent[]; board: Board; owner: Match3ProgressOwner; guestBattleToken?:string;guestBattleId?:string;guestVersion?:number;sharedBattleToken?:string; sharedBattleId?:string; sharedVersion?:number;outcome?:OrbOutcome;totalDamage?:number;lastDamage?:number; resumeInput?: import('@/lib/beast-game/match3/resolve-turn').TurnInput; revision: number; enhance?: Readonly<Record<string, EnhanceInfo>> } | null>(null);
   const revision = useRef(0);
@@ -246,8 +339,9 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
   const resumeId = useRef(resumeBattleId);
   const opening = useRef<{ key:string; promise:ReturnType<typeof sharedRequest> } | null>(null);
   const recoveryAttempts=useRef(0),recoveryVersion=useRef<number | undefined>(undefined);
+  const initRetry=useRef(0);
   useEffect(() => { if (resumeBattleId) resumeId.current = resumeBattleId; }, [resumeBattleId]);
-  const showError = (message: string, extra?: { pendingBattle?: string | null; pendingBattleHref?: string | null }) => setInitError({ message, ...extra });
+  const showError = (message: string, extra?: { pendingBattle?: string | null; pendingBattleHref?: string | null }) => { setInitError({ message, ...extra }); onInitError?.(); };
   const recover = () => {
     resumeId.current = init?.sharedBattleId ?? resumeId.current;
     if(++recoveryAttempts.current>2){showError('戰局尚未恢復，請重新連線接續。');return;}
@@ -321,6 +415,8 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
       const enhance: Record<string, EnhanceInfo> = {};
       if (profile) for (const u of team) { const a = campaignCardAttack(profile, u.id); const bonus = Number(a.bonus); if (bonus > 0) enhance[u.id] = { bonus, baseAttack: Number(a.baseAttack) }; }
       setInit({ rng, seed: s, wins, owner, guestBattleToken:shared.guestBattleToken,guestBattleId:shared.guestBattleId,guestVersion:shared.guestVersion,sharedBattleToken:shared.token, sharedBattleId:shared.battleId, sharedVersion:shared.version, outcome:shared.outcome, revision: ++revision.current, ...lineup, enhance, board: generateDragBoard(rng, cfg.rows, cfg.cols, cfg.diagonal, cfg.id === 'medium' ? 3 : progressionStage(wins).minChain), ...(shared.initial?{seed:shared.initial.seed,wins:shared.initial.wins,team:shared.initial.team,enemies:shared.initial.foes,board:shared.initial.board,resumeInput:shared.initial,totalDamage:shared.totalDamage,lastDamage:shared.lastDamage}:{}) });
+      initRetry.current = 0;
+      onInitReady?.();
     };
     void initialize().catch(e=>{
       if(!active)return;
@@ -348,15 +444,24 @@ export default function Match3Board({ resumeBattleId, treasurePractice, seed, te
       setInitError(null);setRecovery(n=>n+1);
     }catch(e){showError(e instanceof Error?e.message:'暫時無法離開原戰鬥，請重試。', { pendingBattle: initError?.pendingBattle, pendingBattleHref: initError?.pendingBattleHref });}
   };
+  useLayoutEffect(() => {
+    if (!initError) return;
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [initError]);
   if (initError) {
     const holdBlocked = initError.message.includes('請先接續或離開原戰鬥') || initError.message.includes('原戰局模式不同');
     return <section className={styles.wrap} role="alert" data-testid="orb-init-error">
       <p className={styles.initErrorText}>{holdBlocked ? (initError.message.includes('原戰局模式不同') ? '上一場寶珠戰還在進行，而且模式不同。請先回到原遊戲接續，或離開原戰鬥再開始這一場。' : '還有一場戰鬥沒結束，進度都還在。請接續原戰鬥，或先離開再開始這一場。') : initError.message}</p>
       <div className={styles.initErrorActions}>
-        {holdBlocked && (initError.pendingBattle || initError.pendingBattleHref) && <button type="button" className={styles.again} data-testid="orb-continue-pending" onClick={continuePending} aria-label="接續原戰鬥"><BattleHudIcon name="reconnect" /></button>}
-        {holdBlocked && initError.pendingBattle && <button type="button" className={styles.again} data-testid="orb-leave-pending" onClick={()=>void leavePending()} aria-label="離開原戰鬥"><BattleHudIcon name="leave" /></button>}
-        <button type="button" className={styles.again} data-testid="orb-reconnect" onClick={()=>{recoveryAttempts.current=0;recover();}} aria-label="重新連線"><BattleHudIcon name="reconnect" /></button>
-        <button type="button" className={styles.again} data-testid="orb-return-cards" onClick={()=>void leave(onRepick)} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button>
+        {holdBlocked && (initError.pendingBattle || initError.pendingBattleHref) && <button type="button" className={styles.again} data-testid="orb-continue-pending" onClick={continuePending} aria-label="接續原戰鬥"><BattleHudIcon name="reconnect" /><span>接續原戰鬥</span></button>}
+        {holdBlocked && initError.pendingBattle && <button type="button" className={styles.again} data-testid="orb-leave-pending" onClick={()=>void leavePending()} aria-label="離開原戰鬥"><BattleHudIcon name="leave" /><span>離開原戰鬥</span></button>}
+        <button type="button" className={styles.again} data-testid="orb-reconnect" onClick={()=>{
+          if (initRetry.current >= 2) { initRetry.current = 0; void leave(onRepick); return; }
+          initRetry.current += 1; recoveryAttempts.current = 0; recover();
+        }} aria-label="重新開戰"><BattleHudIcon name="reconnect" /><span>重新開戰</span></button>
+        <button type="button" className={styles.again} data-testid="orb-return-cards" onClick={()=>void leave(onRepick)} aria-label="返回選卡"><BattleHudIcon name="cards" /><span>返回選卡</span></button>
       </div>
     </section>;
   }
@@ -397,6 +502,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const impact = useCallback(() => cue('impact'), [cue]);
   const hadRig = useRef(false);
   const earlyStrikeAt = useRef(0);
+  const counterPreviewAt = useRef(0);
   const root = useRef<HTMLElement>(null);
   // 18:14：戰鬥區內不允許開始選字（避免 Android／Samsung「輕點即可查詢」觸控搜尋）；輸入框不受影響。
   useEffect(() => { const el = root.current; if (!el) return; const stop = (e: Event) => { const t = e.target as HTMLElement | null; if (!t?.closest?.('input,textarea,select')) e.preventDefault(); }; el.addEventListener('selectstart', stop); return () => el.removeEventListener('selectstart', stop); });
@@ -556,6 +662,19 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   }, [rigEnabled]);
   useEffect(() => { audio.current?.setMuted(muted); }, [muted]);
   const [help, setHelp] = useState(false);
+  const [coachSettled, setCoachSettled] = useState(false);
+  const [coachNudge, setCoachNudge] = useState(false);
+  const coachNudgeTimer = useRef<number | null>(null);
+  const coachRef = useRef<HTMLDivElement | null>(null);
+  const coachBoxRef = useRef<CoachBox | null>(null);
+  const [coachBox, setCoachBox] = useState<CoachBox | null>(null);
+  const showCoachNudge = () => {
+    if (!rigEnabled) return;
+    setCoachNudge(true);
+    if (coachNudgeTimer.current) window.clearTimeout(coachNudgeTimer.current);
+    coachNudgeTimer.current = window.setTimeout(() => { setCoachNudge(false); coachNudgeTimer.current = null; }, DRAG_COACH_NUDGE_MS);
+  };
+  useEffect(() => () => { if (coachNudgeTimer.current) window.clearTimeout(coachNudgeTimer.current); }, []);
   const [shieldBurst, setShieldBurst] = useState<BeastElement | null>(null);
   const [fusionBurst, setFusionBurst] = useState<BeastElement[] | null>(null);
   const [orbDrops, setOrbDrops] = useState<ReturnType<typeof resolveOrbTurn>['treasure'] | null>(null);
@@ -943,7 +1062,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
             // GB-13 空間比例：原本固定預留「44＋26＋3＋8」給能量列與寶器列，比實際多約 29px。改成實際的能量列（26）與寶器格高，
             // 棋盤只受寬度上限約束時就撐到外殼內寬（手機 360／390 單珠變大，棋盤底仍貼我方能量列）。
             // 用固定的 CSS 尺寸（能量列 26、寶器格 手機 34／≥641 為 44），不讀即時高度：最後一隻／決戰放大時預算不變，棋盤不跳。
-            const reserveBelow = cfg.id === 'hard45' ? 26 + (window.innerWidth <= 640 ? 34 : 44) + 4 + number(style.marginBottom) : 44 + 26 + 3 + 8 + number(style.marginBottom);
+            const coachLane = cfg.id === 'hard45' && window.innerWidth <= 900 && window.innerHeight >= window.innerWidth ? COACH_LANE_PX : 0;
+            const reserveBelow = cfg.id === 'hard45' ? 26 + (window.innerWidth <= 640 ? 34 : 44) + 4 + number(style.marginBottom) + coachLane : 44 + 26 + 3 + 8 + number(style.marginBottom);
             chrome = (header?.getBoundingClientRect().height || 32) + foeHeight + baselineCard + reserveBelow + number(wrapStyle.paddingTop) + number(wrapStyle.paddingBottom) + 4 * number(wrapStyle.rowGap);
           }
         }
@@ -1282,7 +1402,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     const rng = rngRef.current; const nextWins = rigEnabled ? nextProgressionWins(wins, over === 'win') : 0; setWins(nextWins); const n = pickLineup(rng, teamIds, cfg, nextWins); const b = generateDragBoard(rng, cfg.rows, cfg.cols, cfg.diagonal, rigEnabled ? progressionStage(nextWins).minChain : 3);
     showSkillEvents(n.playerSkillEvents ?? []);
     setTeam(n.team); setFoes(n.enemies); setTarget(0); setBoard(b); setMagic(emptyMagic(b)); setMoves(0); setTotalDmg(0); setLastDmg(0); setBanner(null);
-    setTreasureGuard(1); battleId.current = ''; setAttackBoost(1); setSupportText(''); setShieldGoals([]); setLink([]); setLinkMode(false); setLog('新的一局。' + (cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊'));
+    setTreasureGuard(1); battleId.current = ''; setAttackBoost(1); setSupportText(''); setShieldGoals([]); setLink([]); setLinkMode(false); setCoachSettled(false); setCoachNudge(false); setLog('新的一局。' + (cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊'));
   }, [teamIds, cfg, wins, over, rigEnabled, campaignEnabled, campaignAwaiting, onCampaignContinue]);
 
   /** 困難版先完成我方攻擊，再由一張存活敵卡輪替反擊。 */
@@ -1292,46 +1412,87 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
     setSkillVisuals(events); later(() => { if (skillVisualKey.current === key) setSkillVisuals([]); }, 900);
   };
   useEffect(() => { if (rigEnabled) showSkillEvents(init.playerSkillEvents ?? []); }, [init]);
+  /** 補珠還在播時，咬合命中後先把後端已判定的反擊秀出來；解鎖仍等盤面落定。 */
+  const previewHardCounter = (prepared: ReturnType<typeof resolveOrbTurn>, shieldGuard = false) => {
+    if (!rigEnabled || counterPreviewAt.current) return;
+    const t = prepared.beforeCounter.team;
+    const f = prepared.beforeCounter.foes;
+    const cp = prepared.counter;
+    const counterHits = cp.hits.filter(h => !h.blocked);
+    showSkillEvents(cp.skillEvents);
+    setGuardActive(shieldGuard && counterHits.length > 0);
+    if (counterHits.length) {
+      setAttackCaption({ side: 'enemy', text: counterHits.map(h => `${cp.foes.find(foe => foe.id === h.enemyId)?.name ?? '暫時無法取得'} → ${t.find(u => u.id === h.targetId)?.name ?? '暫時無法取得'} −${h.actualDamage}｜生命 ${h.hpBefore} → ${h.hpAfter}`).join('；') });
+      if (root.current) requestAnimationFrame(() => {
+        const host = root.current; if (!host) return;
+        const bounds = host.getBoundingClientRect();
+        const enemies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]'));
+        const allies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]'));
+        setCounterVisuals(counterHits.flatMap(h => {
+          const source = cp.foes.find(foe => foe.id === h.enemyId);
+          const from = enemies.find(e => e.dataset.id === h.enemyId)?.getBoundingClientRect();
+          const to = allies.find(a => a.dataset.id === h.targetId)?.getBoundingClientRect();
+          return source && from && to ? [{ ...h, element: source.element, x1: from.left + from.width / 2 - bounds.left, y1: from.top + from.height / 2 - bounds.top, x2: to.left + to.width / 2 - bounds.left, y2: to.top + to.height / 2 - bounds.top }] : [];
+        }));
+      });
+      setCounterFoes(new Set(counterHits.map(h => h.enemy)));
+      setHitTeam(new Set(counterHits.map(h => h.targetId)));
+      showBanner(shieldGuard ? `${prepared.shield?.name ?? '防禦合體'}：本輪防護生效` : '敵方反擊', 'counter');
+      cue(shieldGuard ? 'guard' : 'counter');
+      later(() => { setCounterFoes(new Set()); setHitTeam(new Set()); setGuardActive(false); setCounterVisuals([]); }, MATCH3_COUNTER_HOLD_MS);
+    }
+    queueKnockouts(f, cp.foes, battleId.current + ':counter:' + moves, 'server-counter', 0);
+    if (prepared.comebackText) setSupportText(text => text.includes(prepared.comebackText) ? text : [text, prepared.comebackText].filter(Boolean).join('；'));
+    setTeam(cp.team); setFoes(cp.foes); setConfirmedOutcome(prepared.outcome);
+    counterPreviewAt.current = performance.now();
+  };
   const endStep = (inputTeam: Unit[], f: Foe[], msg: string, attack = true, forceCounter = false, shieldGuard = false, validAction = true, prepared?: ReturnType<typeof resolveOrbTurn>) => {
     const ended = !prepared && rigEnabled && validAction ? runPlayerTurnSkills(inputTeam, f, 'ON_TURN_END', stage.wins + 1, `${init.seed}:${moves}:end`, availableFoeTarget(f, ti, stage.wins + 1)) : null;
     if (ended) { f = ended.foes; showSkillEvents(ended.skillEvents); if (ended.actualDamage > 0) setTotalDmg(s => s === null ? null : s + ended.actualDamage); }
     const t = prepared ? prepared.beforeCounter.team : rigEnabled && validAction ? endPlayerSkillTurn(ended?.team ?? inputTeam) : inputTeam;
     const cp = prepared?.counter ?? (rigEnabled && !attack && !forceCounter ? { team: t, foes: f, hits: [], skillEvents: [] } : counterPhase(t, f, cfg.counterEvery, rigEnabled && !stage.simultaneous ? moves : undefined, rigEnabled && shieldGuard, rigEnabled ? stage.wins + 1 : undefined, rigEnabled ? { turnId: `${init.seed}:${moves}` } : undefined));
     const applyCounter = () => {
+      const previewed = counterPreviewAt.current > 0;
       const counterHits = cp.hits.filter(h => !h.blocked);
-      showSkillEvents(cp.skillEvents);
-      setGuardActive(shieldGuard && counterHits.length > 0);
-      if (counterHits.length) {
-        setAttackCaption({ side: 'enemy', text: counterHits.map(h => `${cp.foes.find(f => f.id === h.enemyId)?.name ?? '暫時無法取得'} → ${t.find(u => u.id === h.targetId)?.name ?? '暫時無法取得'} −${h.actualDamage}｜生命 ${h.hpBefore} → ${h.hpAfter}`).join('；') });
-        // 版面讀取排到下一幀開頭（版面已乾淨），不在狀態更新中途強制同步重排。
-        if (rigEnabled && root.current) requestAnimationFrame(() => {
-          const host = root.current; if (!host) return;
-          const bounds = host.getBoundingClientRect();
-          const enemies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]'));
-          const allies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]'));
-          setCounterVisuals(counterHits.flatMap(h => {
-            const source = cp.foes.find(f => f.id === h.enemyId);
-            const from = enemies.find(e => e.dataset.id === h.enemyId)?.getBoundingClientRect();
-            const to = allies.find(a => a.dataset.id === h.targetId)?.getBoundingClientRect();
-            return source && from && to ? [{ ...h, element: source.element, x1: from.left + from.width / 2 - bounds.left, y1: from.top + from.height / 2 - bounds.top, x2: to.left + to.width / 2 - bounds.left, y2: to.top + to.height / 2 - bounds.top }] : [];
-          }));
-        });
-        setCounterFoes(new Set(counterHits.map(h => h.enemy)));
-        setHitTeam(new Set(counterHits.map(h => h.targetId)));
-        showBanner(shieldGuard ? `${prepared?.shield?.name ?? '防禦合體'}：本輪防護生效` : '敵方反擊', 'counter');
-        if (rigEnabled) cue(shieldGuard ? 'guard' : 'counter'); else sound(160);
-        later(() => { setCounterFoes(new Set()); setHitTeam(new Set()); setGuardActive(false); setCounterVisuals([]); }, MATCH3_COUNTER_HOLD_MS);
+      if (!previewed) {
+        showSkillEvents(cp.skillEvents);
+        setGuardActive(shieldGuard && counterHits.length > 0);
+        if (counterHits.length) {
+          setAttackCaption({ side: 'enemy', text: counterHits.map(h => `${cp.foes.find(f => f.id === h.enemyId)?.name ?? '暫時無法取得'} → ${t.find(u => u.id === h.targetId)?.name ?? '暫時無法取得'} −${h.actualDamage}｜生命 ${h.hpBefore} → ${h.hpAfter}`).join('；') });
+          // 版面讀取排到下一幀開頭（版面已乾淨），不在狀態更新中途強制同步重排。
+          if (rigEnabled && root.current) requestAnimationFrame(() => {
+            const host = root.current; if (!host) return;
+            const bounds = host.getBoundingClientRect();
+            const enemies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-enemy"]'));
+            const allies = Array.from(host.querySelectorAll<HTMLElement>('[data-testid="match3-ally"]'));
+            setCounterVisuals(counterHits.flatMap(h => {
+              const source = cp.foes.find(f => f.id === h.enemyId);
+              const from = enemies.find(e => e.dataset.id === h.enemyId)?.getBoundingClientRect();
+              const to = allies.find(a => a.dataset.id === h.targetId)?.getBoundingClientRect();
+              return source && from && to ? [{ ...h, element: source.element, x1: from.left + from.width / 2 - bounds.left, y1: from.top + from.height / 2 - bounds.top, x2: to.left + to.width / 2 - bounds.left, y2: to.top + to.height / 2 - bounds.top }] : [];
+            }));
+          });
+          setCounterFoes(new Set(counterHits.map(h => h.enemy)));
+          setHitTeam(new Set(counterHits.map(h => h.targetId)));
+          showBanner(shieldGuard ? `${prepared?.shield?.name ?? '防禦合體'}：本輪防護生效` : '敵方反擊', 'counter');
+          if (rigEnabled) cue(shieldGuard ? 'guard' : 'counter'); else sound(160);
+          later(() => { setCounterFoes(new Set()); setHitTeam(new Set()); setGuardActive(false); setCounterVisuals([]); }, MATCH3_COUNTER_HOLD_MS);
+        }
+        // 伺服端反擊階段（prepared.counter）若造成敵方倒下（例如反傷），同樣排入擊倒事件；瀏覽器自算的 counterPhase 不排。
+        if (prepared) queueKnockouts(f, cp.foes, battleId.current + ':counter:' + moves, 'server-counter', 0);
+        if (prepared?.comebackText) setSupportText(text => text.includes(prepared.comebackText) ? text : [text, prepared.comebackText].filter(Boolean).join("；"));
       }
-      // 伺服端反擊階段（prepared.counter）若造成敵方倒下（例如反傷），同樣排入擊倒事件；瀏覽器自算的 counterPhase 不排。
-      if (prepared) queueKnockouts(f, cp.foes, battleId.current + ':counter:' + moves, 'server-counter', 0);
-      if (prepared?.comebackText) setSupportText(text => text.includes(prepared.comebackText) ? text : [text, prepared.comebackText].filter(Boolean).join("；"));
       setTeam(cp.team); setFoes(cp.foes); if (prepared) setConfirmedOutcome(prepared.outcome); setLog(msg);
-      if (rigEnabled) later(() => setBusy(false), cp.hits.length ? MATCH3_COUNTER_HOLD_MS : 0);
+      if (rigEnabled) {
+        const held = previewed ? performance.now() - counterPreviewAt.current : 0;
+        const remain = cp.hits.length ? Math.max(0, MATCH3_COUNTER_HOLD_MS - held) : 0;
+        later(() => { setBusy(false); counterPreviewAt.current = 0; }, remain);
+      }
     };
     if (rigEnabled) {
-      setBusy(true); setTeam(t); setFoes(f);
+      setBusy(true); if (!counterPreviewAt.current) { setTeam(t); setFoes(f); }
       // 敵方反擊從「咬合命中」之後馬上接，不必等整段撲殺演完。
-      // 若補珠期間已先起手，只補等到命中可見，再交還操作；勝負與傷害仍只看後端。
+      // 若補珠期間已先起手／已預告反擊，只補足可讀停留，再交還操作；勝負與傷害仍只看後端。
       const impactWait = attack ? (hadRig.current ? RIG_IMPACT_MS + MATCH3_IMPACT_BUFFER_MS : prepared ? MATCH3_PLAIN_ATTACK_HOLD_MS : 240) : 0;
       const already = earlyStrikeAt.current ? performance.now() - earlyStrikeAt.current : 0;
       later(applyCounter, Math.max(0, impactWait - already));
@@ -1465,9 +1626,11 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   };
 
   const release = async (path: Cell[]) => {
-    // 業主 2026-11-30 18:13：單指輕點一顆珠（路徑只有 1 顆）不是連線，靜默忽略：不送回合、不換敵方反擊、不跳任何提示或結果訊息。
-    if (busy || turnRequest.current || over || ti < 0 || path.length < 2) return;
-    const controller = new AbortController(); turnRequest.current = controller; boardTurn.current = true; setBusy(true); setLastHealing([]); earlyStrikeAt.current = 0;
+    // 單指輕點一顆珠不是連線：不送回合、不換敵方反擊；改跳出拖曳說明，避免新手以為盤面不能玩。
+    if (busy || turnRequest.current || over || ti < 0) return;
+    if (path.length < 2) { if (rigEnabled && path.length === 1) showCoachNudge(); return; }
+    if (rigEnabled && path.length >= 3) setCoachSettled(true);
+    const controller = new AbortController(); turnRequest.current = controller; boardTurn.current = true; setBusy(true); setLastHealing([]); earlyStrikeAt.current = 0; counterPreviewAt.current = 0;
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     setSubmittedPath(path); setAwaitingTurn(true);
     let prediction: ReturnType<typeof predictOrbBoard> | undefined;
@@ -1573,7 +1736,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       const ruling = (prepared as { referee?: RefereeRuling }).referee;
       predictionAccepted = !!prediction && !!predictedPlayback && ruling?.verdict === 'PASS' && !predictionController?.signal.aborted;
       if (!predictionAccepted) predictionController?.abort();
-      // 伺服器一確認就先播攻擊，與補珠重疊；結算仍等補珠與掉珠結束，傷害數字仍在 settle 才套用。
+      // 伺服器一確認就先播攻擊，與補珠重疊；咬合後先套用後端反擊結果。盤面落定才交還操作。
       if (rigEnabled && prepared.res.valid) {
         const actionTarget = prepared.target < 0 ? ti : prepared.target;
         const foe = foes[actionTarget];
@@ -1582,6 +1745,8 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
           showStrike(prepared.actualHits, foe, prepared.beforeCounter.foes[actionTarget], false, actualDealt, prepared.summon);
           earlyStrikeAt.current = performance.now();
         }
+        const impactWait = actualDealt > 0 ? (hadRig.current ? RIG_IMPACT_MS + MATCH3_IMPACT_BUFFER_MS : MATCH3_PLAIN_ATTACK_HOLD_MS) : 0;
+        later(() => { if (!controller.signal.aborted) previewHardCounter(prepared, prepared.guardScale < 1); }, impactWait);
       }
       try { await predictedPlayback; } catch { predictionAccepted = false; }
       if (controller.signal.aborted) return;
@@ -1679,11 +1844,11 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
       { const fusedText = noteGuardianFusion(actualHits, nextTeam, true); if (fusedText) msg += `；${fusedText}`; }
       endStep(nextTeam, nf, msg, actualDealt > 0, rigEnabled, prepared.guardScale < 1, true, prepared);
     };
-    // #S（業主 2026-11-30）：正確連線一拿到伺服器結果就立刻開始掉珠，和盤面補珠同時播放，不再等補珠播完；兩者都結束才結算。
+    // #S：掉珠與補珠同時播放。結算與交還操作等盤面補珠落定；掉珠是附加回饋，不另鎖操作。
     const hasDrops = dropGate.started;
-    let refillDone = false, dropsDone = !hasDrops || dropGate.done, settled = false;
-    const trySettle = () => { if (refillDone && dropsDone && !settled) { settled = true; settle(); } };
-    dropGate.onDone = () => { dropsDone = true; trySettle(); };
+    let refillDone = false, settled = false;
+    const trySettle = () => { if (refillDone && !settled) { settled = true; settle(); } };
+    dropGate.onDone = () => { trySettle(); };
     // #I 一線清：伺服器判定整排／整欄 7 顆同色直線，沿線掃光一次（純畫面）。
     if (prepared.lineClear) { setLineSweep({ ...prepared.lineClear, key: Date.now() }); later(() => setLineSweep(null), 700); }
     const settleWithDrops = () => {
@@ -1914,6 +2079,44 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
   const pct = (a: number, b: number) => `${Math.max(0, Math.min(100, Math.round((a / b) * 100)))}%`;
 
   useOrbDiagnostics(over ? 'ended' : falling.size ? 'fall' : flash.size ? 'clear' : matchFrame ? 'match' : awaitingTurn ? 'request' : busy ? 'battle' : 'idle', busy);
+  useLayoutEffect(() => {
+    if (!rigEnabled || help || over) { coachBoxRef.current = null; setCoachBox(null); return; }
+    const wrap = root.current; const coach = coachRef.current;
+    if (!wrap || !coach) return;
+    const place = () => {
+      let next = placeDragCoach(wrap);
+      if (!next) remeasure.current?.();
+      next = placeDragCoach(wrap) ?? next;
+      if (!next && coachBoxRef.current && coachPortraitPlay()) {
+        const prev = coachBoxRef.current;
+        const wrapBox = wrap.getBoundingClientRect();
+        const boardBox = wrap.querySelector('[data-testid="match3-board"]')?.getBoundingClientRect();
+        const headerBox = wrap.querySelector('header')?.getBoundingClientRect();
+        const viewportPrev = { top: prev.top + wrapBox.top, left: prev.left + wrapBox.left, width: prev.width, height: prev.height };
+        const forbidden = wrap.querySelectorAll('[data-testid="match3-board"] [data-r], button, a, [data-testid="match3-help"], [data-testid="match3-home"], [data-testid="match3-attack-threshold"], [data-testid="match3-ally"], [data-testid="match3-enemy"], [data-testid="orb-treasures"] button, [data-testid="match3-ready-energy-orb"], [data-testid="match3-forfeit"], [data-testid="open-picker"]');
+        const belowBoard = !!boardBox && viewportPrev.top >= boardBox.bottom - 1;
+        const notHeader = !headerBox || viewportPrev.top >= headerBox.bottom - 1;
+        if (belowBoard && notHeader && !coachHitsForbidden(viewportPrev, forbidden)) next = prev;
+      }
+      if (next) coachBoxRef.current = next;
+      setCoachBox(prev => {
+        if (!next) return prev;
+        if (prev && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height) return prev;
+        return next;
+      });
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(wrap);
+    const boardEl = wrap.querySelector('[data-testid="match3-board"]');
+    if (boardEl) observer.observe(boardEl);
+    const teamEl = wrap.querySelector('[data-testid="match3-ally"]')?.parentElement;
+    if (teamEl) observer.observe(teamEl);
+    const mutations = new MutationObserver(place);
+    mutations.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-energy', 'data-energy-ready'] });
+    window.addEventListener('resize', place);
+    return () => { observer.disconnect(); mutations.disconnect(); window.removeEventListener('resize', place); };
+  }, [rigEnabled, help, over, coachSettled, coachNudge, board, team, foes]);
   const actions = (
 <div className={styles.actionBar} role="toolbar" aria-label="連線攻擊" data-testid="match3-actionbar">
         <button type="button" className={`${linkMode ? styles.on : ''} ${pulse ? styles.pulse : ''}`} data-testid="match3-link-mode" aria-pressed={linkMode} aria-label={linkMode ? '連線模式：開' : '連線模式'} onClick={() => { setLinkMode(!linkMode); if (linkMode) setLink([]); }}><BattleHudIcon name="cards" /><span className={styles.srOnly}>{linkMode ? '連線模式：開' : '連線模式'}</span>{rigEnabled && <small className={styles.srOnly} data-testid="match3-link-mode-hint">{linkMode ? '點卡＝加入連線' : '點滿能量卡＝能量技'}</small>}</button>
@@ -1924,7 +2127,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
 
   if (cfg.id === 'hard45' && (confirmedOutcome === 'unavailable' || lossMismatch)) return <section className={styles.wrap} role="alert" data-testid="orb-outcome-error"><p className={styles.initErrorText}>暫時無法確認本局勝負，尚未發放獎勵。</p><button type="button" className={styles.again} onClick={onRepick} aria-label="返回我的卡片"><BattleHudIcon name="cards" /></button></section>;
   return (
-    <section ref={root} className={styles.wrap} onContextMenu={e => e.preventDefault()} data-revive-critical={revivePlay?.phase === 'down' ? 'true' : undefined} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={board.length}>
+    <section ref={root} className={styles.wrap} onContextMenu={e => e.preventDefault()} data-revive-critical={revivePlay?.phase === 'down' ? 'true' : undefined} aria-busy={busy} data-match3-scroll-lock={scrollLocked && !help && !resultShown ? "true" : undefined} data-match3-battle-active={rigEnabled && !help && !resultShown ? "true" : undefined} data-last-ally-stage={cfg.id==='hard45'&&lastAllyBig?'true':undefined} data-hold-top={lastAllyBig && holdTopReady.current ? 'true' : undefined} data-mobile-actions={mobileActionless ? 'off' : 'on'} data-manual-link-ready={mobileActionless && readyLinkIds.length >= LINK_MIN_CARDS && !busy && !over && ti >= 0 ? 'true' : undefined} onPointerDownCapture={(e) => { audio.current?.unlock(); setIntro(false); if (mobileActionless && link.length && !(e.target instanceof Element && e.target.closest('[data-testid="match3-ally"]'))) { setLink([]); setLinkMode(false); } }} onKeyDownCapture={() => audio.current?.unlock()} style={{ ['--accent' as string]: cfg.accent, ...(revealed ? null : { visibility: 'hidden' as const }) }} data-battle-revealed={revealed ? 'true' : undefined} data-drag-coach={rigEnabled && !help && !over ? 'true' : undefined} aria-label={`${cfg.title}｜${cfg.subtitle}`} data-mode={cfg.id} data-cols={cfg.cols} data-rows={board.length}>
       {rigEnabled && <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute', pointerEvents: 'none' }}>
         <defs>
           <clipPath id="match3-soft-space" clipPathUnits="objectBoundingBox"><path d="M .42 .1 Q .5 .02 .58 .1 L .9 .42 Q .98 .5 .9 .58 L .58 .9 Q .5 .98 .42 .9 L .1 .58 Q .02 .5 .1 .42 Z" /></clipPath>
@@ -1997,6 +2200,7 @@ function Match3Game({ onRecover, onTurnAccepted, treasurePractice, init, teamIds
         ))}
       </div>
       <DragHintLine store={drag.store} board={board} magic={magic} rigEnabled={rigEnabled} minChain={rigEnabled ? stage.minChain : 3} fallback={shortMsg || (cfg.diagonal ? DIAG_TIP : '按住寶珠拖過相鄰同色珠（≥3）放開攻擊')} />
+      {rigEnabled && !help && !over && <div ref={coachRef} className={`${styles.dragCoach} ${coachNudge ? styles.dragCoachNudge : ''} ${coachSettled && !coachNudge ? styles.dragCoachSettled : ''} ${coachBox && coachBox.width < 230 ? styles.dragCoachWrap : ''}`} data-testid="match3-drag-coach" data-coach-state={coachNudge ? 'nudge' : coachSettled ? 'settled' : 'guide'} role="status" aria-live="polite" style={coachBox ? { top: coachBox.top, left: coachBox.left, width: coachBox.width, height: coachBox.height, visibility: 'visible' } : { visibility: 'hidden' }}>{coachNudge ? DRAG_COACH_NUDGE : coachSettled ? DRAG_COACH_SETTLED : DRAG_COACH_GUIDE}</div>}
       {!rigEnabled && <button type="button" className={styles.helpBtn} aria-expanded={help} aria-label="玩法說明" onClick={() => setHelp(!help)}><BattleHudIcon name="help" /></button>}
       {help && (rigEnabled ? <div className={styles.help}>
         <p>拖過相鄰同色珠，至少3格；本關合計 {stage.minChain} 顆可攻擊。可斜連，不可跳格或重疊。</p>
