@@ -14,9 +14,20 @@ import {
 } from './types';
 import {
   AsuraExplainWordingError,
+  honestyForMethod,
   lookupRegisteredExplainSource,
   validateAsuraExplainCard,
 } from './validate';
+
+const NO_CLASSIC_REASONS = new Set([
+  'missing-source',
+  'missing-quote',
+  'quote-mismatch',
+  'empty-sources',
+  'empty-conclusion',
+  'conclusion-mismatch',
+  'body-mismatch',
+]);
 
 function blocked(
   message: typeof ASURA_EXPLAIN_NO_CLASSIC | typeof ASURA_EXPLAIN_UNAVAILABLE,
@@ -30,7 +41,7 @@ export function buildAsuraExplainCard(input: AsuraExplainCardInput | null | unde
   try {
     const checked = validateAsuraExplainCard(input);
     if (!checked.ok) {
-      if (checked.reason === 'missing-source' || checked.reason === 'missing-quote' || checked.reason === 'quote-mismatch' || checked.reason === 'empty-sources') {
+      if (NO_CLASSIC_REASONS.has(checked.reason)) {
         return blocked(ASURA_EXPLAIN_NO_CLASSIC);
       }
       return blocked(ASURA_EXPLAIN_UNAVAILABLE);
@@ -64,14 +75,14 @@ export function buildAsuraExplainCard(input: AsuraExplainCardInput | null | unde
   const firstSource = resolved[0];
   const rest = resolved.slice(1);
   const method = input.method ?? 'classic';
-  const honesty = method === 'classic' ? (input.honesty?.trim() || null) : String(input.honesty ?? '').trim();
 
   return {
     status: 'ready',
     opening: ASURA_EXPLAIN_OPENING,
-    firstLine: `${ASURA_EXPLAIN_OPENING}${input.conclusion}`,
-    conclusion: input.conclusion,
-    honesty: honesty || null,
+    firstLine: `${ASURA_EXPLAIN_OPENING}${input.conclusion.text}`,
+    conclusion: input.conclusion.text,
+    body: (input.body ?? []).map((entry) => entry.text),
+    honesty: honestyForMethod(method),
     method,
     sources: [firstSource, ...rest],
     sourceHeading: ASURA_EXPLAIN_SOURCE_HEADING,
