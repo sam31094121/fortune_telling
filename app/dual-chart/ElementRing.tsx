@@ -48,7 +48,7 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
       {!showStar && <p className={styles.micro}><strong>{seasonal?.title}</strong></p>}
 
       {showStar ? <figure className={styles.seasonStar}>
-        <svg viewBox="0 -16 400 414" role="img" aria-label="五行相生相剋、季節旺衰與加權比例" aria-describedby={id+'description'}>
+        <svg viewBox={printMode ? '0 -12 400 412' : '0 -16 400 414'} role="img" aria-label="五行相生相剋、季節旺衰與加權比例" aria-describedby={id+'description'}>
           <desc id={id+'description'}>{seasonal?.elements.map(item =>
             [item.element, item.text, percentages[item.element as keyof typeof percentages]+'%', ...item.tenGodShares.map(god => god.name+' '+god.percentage+'%')].join(' ')
           ).join('；')}</desc>
