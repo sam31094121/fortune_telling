@@ -1,4 +1,5 @@
 import { printLunarBirth } from '@/lib/dual-chart-print-label';
+import { BRANCH_ELEMENT, STEM_ELEMENT, type Branch, type Stem } from '@/lib/bazi/engine';
 import BaziInk from '@/components/bazi/BaziInk';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DualChartResult } from '@/lib/dual-chart';
@@ -449,7 +450,11 @@ export function LuckGrid({ result, compact = false }: { result: DualChartResult;
   const cycles = Array.isArray(result.core.daYun) ? [...result.core.daYun].reverse() : [];
   return <table className={`${styles.luckGrid} ${compact ? styles.compactGrid : ''}`} aria-label="大運年齡干支表"><tbody>
     <tr>{cycles.map(c => <td key={c.index}>{compact ? c.startAge : `${c.startAge}–${c.endAge}`}</td>)}<th scope="row">歲</th></tr>
-    <tr>{cycles.map(c => <td key={c.index}><b>{c.ganZhi}</b></td>)}<th scope="row">大運</th></tr>
+    <tr>{cycles.map(c => {
+      const stem = c.ganZhi[0] as Stem;
+      const branch = c.ganZhi[1] as Branch;
+      return <td key={c.index}><b><span data-luck-glyph="" data-element={STEM_ELEMENT[stem]}>{stem}</span><span data-luck-glyph="" data-element={BRANCH_ELEMENT[branch]}>{branch}</span></b></td>;
+    })}<th scope="row">大運</th></tr>
     {!compact && <tr>{cycles.map(c => <td key={c.index}>{c.startYear}</td>)}<th scope="row">年起</th></tr>}
   </tbody></table>;
 }
@@ -472,7 +477,7 @@ export function BaziSourceNotes({result, language = 'zh'}: {result: DualChartRes
     <ShenShaSourceEvidence rules={comparisonRules} language={language} className={styles.shenshaEvidence} /></>;
 }
 
-export default function BaziChart({ result, colorPrint = false, monochrome = false, language = 'zh', hideShenShaCard = false }: { result: DualChartResult; colorPrint?: boolean; monochrome?: boolean; language?: string; hideShenShaCard?: boolean }) {
+export default function BaziChart({ result, colorPrint = false, monochrome = false, language = 'zh', hideShenShaCard = false, printWho }: { result: DualChartResult; colorPrint?: boolean; monochrome?: boolean; language?: string; hideShenShaCard?: boolean; printWho?: 'self' | 'family' }) {
   const currentTaipeiYear = useCurrentTaipeiYear();
   const currentCol = (a: { year: number; ganzhi?: string }, part: 'colTop' | 'colMid' | 'colBottom') => a.year === currentTaipeiYear ? { className: cy[part], 'data-current-year': part, 'data-current-year-element': currentYearElementOf({ ganzhi: a.ganzhi }) } : {};
   const { core, bazi, annual } = result;
@@ -480,10 +485,11 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
   const sourceNotes = <BaziSourceNotes result={result} language={language} />;
   const seasonalElements = <ElementRing colorPrint={colorPrint} seasonal={result.seasonalElements} percentages={pc.elementStatistics.percentages} monochrome={monochrome} showStar hideCircle />;
   const relations = <section className={styles.relations} data-density={core.interactions.length > 6 ? 'dense' : core.interactions.length > 4 ? 'compact' : 'regular'}><h3>命局合沖刑害破</h3>{core.interactions.length ? <div className={styles.relationFlow}>{core.interactions.map((r, index) => <span key={index} className={styles.relationChip} title={r.participants.join('、')}><b>{r.interactionType}</b><small>{r.affectedPillars.map(key => ({ YEAR: '年', MONTH: '月', DAY: '日', HOUR: '時' })[key] ?? key).join('・')}</small></span>)}</div> : <p>本系統規則未命中</p>}</section>;
+  const printedName = bazi.input.name?.trim() || (printWho === 'family' ? '親朋好友' : printWho === 'self' ? '我自己' : '');
   return <><div className={styles.reportScroll}><div className={styles.baziReport}>
     <div className={styles.birthBand}>
       <b className={styles.ownerNameField}>
-        {bazi.input.name?.trim() && <span className={styles.ownerNameText}>{bazi.input.name.trim()}</span>}
+        {printedName && <span className={styles.ownerNameText}>{printedName}</span>}
       </b>
       <span className={styles.birthIdentity}>{core.pillars.year.yinYang}{bazi.input.gender === 'male' ? '男' : '女'}</span>
       <div className={styles.birthDates}>

@@ -3712,3 +3712,228 @@ details[open] > summary .moreHint::after {
   font-weight: 400 !important;
   -webkit-text-stroke: 0.28px currentColor;
 }
+
+/* 2026-12-29 業主：iPhone／A4 列印 1:1 吃滿可列印區。
+   只調尺寸、置中、五行圖高度與格子字級；配色、字型家族、圓角、框線、內容不動。
+   先前 fit() 把過高的八字整張 zoom 到約 0.86，縮放原點在左上，紙面右側留下空白。 */
+.printPreview .results > .fusedChart {
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3.5mm 2mm 3mm;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.printPreview .fusedChart .baziReport,
+.printPreview .fusedChart .reportScroll,
+.printPreview .fusedChart .baziColumns {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.printPreview .fusedChart .baziMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid { font-size: 14.5pt; }
+.printPreview .fusedChart .baziMain > .pillarGrid .largeGlyph td {
+  font-size: 26pt;
+  padding-block: 5px;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid td .stack,
+.printPreview .fusedChart .baziMain > .pillarGrid td {
+  line-height: 1.28;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
+  font-size: 15.5px !important;
+  line-height: 1.38 !important;
+}
+.printPreview .fusedChart .baziSidebar .summaryGrid.elementReading dt {
+  font-size: 10.5pt !important;
+}
+.printPreview .fusedChart .baziSidebar .summaryGrid.elementReading dd {
+  font-size: 13.5pt !important;
+}
+.printPreview .fusedChart .baziAnnualBlock .annualGrid td,
+.printPreview .fusedChart .baziAnnualBlock .annualGrid th {
+  font-size: 12.5px;
+}
+.printPreview .fusedChart .baziAnnualBlock .annualGrid td b {
+  font-size: 16.5px !important;
+}
+.printPreview .fusedChart .baziAnnualBlock .annualGrid td.annualShensha {
+  font-size: 13.5px;
+}
+.printPreview .fusedChart .relations,
+.printPreview .fusedChart .relationChip b,
+.printPreview .fusedChart .relationChip small {
+  font-size: 12.5px;
+}
+.printPreview .fusedChart .relations h3 { font-size: 14px; }
+.printPreview .fusedChart .baziMain > .luckGrid { font-size: 13px; }
+.printPreview .fusedChart .baziMain > .luckGrid b { font-size: 19.5px; }
+.printPreview .fusedChart .birthBand > .ownerNameField { min-height: 13mm; }
+.printPreview .fusedChart .ownerNameText { font-size: 20pt; }
+.printPreview .fusedChart .printLunarBirth { font-size: 14.5pt; }
+.printPreview .fusedChart .baziMain > .elementSummary {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.printPreview .fusedChart .baziReport .reportFooter {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  background: inherit;
+}
+.printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
+.printPreview .fusedChart .seasonStar {
+  width: 72mm !important;
+  max-width: 72mm !important;
+  height: 72mm;
+  margin: 1mm auto 0 !important;
+}
+.printPreview .fusedChart .seasonStar svg {
+  width: 72mm;
+  height: 72mm;
+  max-height: 72mm;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .shenshaRow th::before,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow th::before {
+  content: "特\A星\A神\A煞";
+  white-space: pre;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 2.2mm 0;
+  box-sizing: border-box;
+  font-family: var(--print-brush-font) !important;
+  font-size: 15.5pt;
+  letter-spacing: 0;
+  line-height: 1;
+}
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  :global(html):has(.printPreview),
+  :global(body):has(.printPreview) {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .printPreview,
+  .printPreview .results {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  .printPreview .results > .fusedChart {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 auto !important;
+    zoom: 1 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* 2026-12-29 彩色列印大運升級：只套彩色客戶版。
+   深色標題列、三列分層淡底、干支依五行本色；黑白版不套用。
+   不用漸層，避免列印時 background-image 被清掉。 */
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid {
+  border: 1.25px solid #8a7048 !important;
+  background: #f6eedc !important;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th:not(.annualRange) {
+  background: #2b241c !important;
+  background-color: #2b241c !important;
+  color: #f0ddb0 !important;
+  -webkit-text-fill-color: #f0ddb0;
+  border-color: #8a7048 !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(1) td {
+  background: #f7f0e2 !important;
+  background-color: #f7f0e2 !important;
+  color: #1c1610 !important;
+  -webkit-text-fill-color: #1c1610;
+  border-color: #d8c49a !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(2) td {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #d8c49a !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(3) td {
+  background: #efe4d0 !important;
+  background-color: #efe4d0 !important;
+  color: #1c1610 !important;
+  -webkit-text-fill-color: #1c1610;
+  border-color: #d8c49a !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph] {
+  -webkit-text-stroke: 0.45px currentColor;
+  paint-order: stroke fill;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='金'] {
+  color: #6f4e08 !important;
+  -webkit-text-fill-color: #6f4e08;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='木'] {
+  color: #0d542c !important;
+  -webkit-text-fill-color: #0d542c;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='水'] {
+  color: #083d78 !important;
+  -webkit-text-fill-color: #083d78;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='火'] {
+  color: #8f1616 !important;
+  -webkit-text-fill-color: #8f1616;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph][data-element='土'] {
+  color: #7a3a0c !important;
+  -webkit-text-fill-color: #7a3a0c;
+}
+@media print {
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid td,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid [data-luck-glyph] {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th,
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid th:not(.annualRange) {
+    background: #2b241c !important;
+    background-color: #2b241c !important;
+    color: #f0ddb0 !important;
+    -webkit-text-fill-color: #f0ddb0;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(1) td {
+    background: #f7f0e2 !important;
+    background-color: #f7f0e2 !important;
+    color: #1c1610 !important;
+    -webkit-text-fill-color: #1c1610;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(2) td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid tbody tr:nth-child(3) td {
+    background: #efe4d0 !important;
+    background-color: #efe4d0 !important;
+    color: #1c1610 !important;
+    -webkit-text-fill-color: #1c1610;
+  }
+}
