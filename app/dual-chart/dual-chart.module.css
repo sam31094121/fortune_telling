@@ -3805,9 +3805,14 @@ details[open] > summary .moreHint::after {
   z-index: 2;
   background: inherit;
   margin-top: 0;
-  padding-top: 2px !important;
-  font-size: 11px;
-  line-height: 1.15;
+  /* 2026-12-29：頁尾字距分隔線至少 1mm，兩行不重疊。只加必要行高，避免其他區塊被擠縮。
+     複審：兩行間距 ≥ 0.8mm；字級維持 10px（7.5pt）；墨色加深，黑白影印仍清楚。 */
+  padding-top: 1.95mm !important;
+  padding-bottom: 0;
+  font-size: 10px;
+  line-height: 1.58;
+  color: #1a1612 !important;
+  -webkit-text-fill-color: #1a1612;
 }
 .printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
 .printPreview .fusedChart .seasonStar {
@@ -3999,29 +4004,38 @@ details[open] > summary .moreHint::after {
 }
 .printPreview .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th {
   color: transparent !important;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 !important;
   font-size: 0 !important;
   position: relative;
   overflow: hidden;
 }
+/* 十二運列較矮，三字直排會比副星細小。改「十二／運」兩行，字重、描邊、顏色對齊副星／藏干。 */
 .printPreview .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th::before {
-  content: "十\A二\A運";
-  white-space: pre;
+  content: "十二\A運";
+  white-space: pre !important;
   position: absolute;
-  inset: 3px 4px;
+  inset: 1px 2px;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  justify-content: center;
   align-items: center;
-  color: #f6e2a8;
-  -webkit-text-fill-color: #f6e2a8;
-  font-size: 13pt;
-  line-height: 1;
-  letter-spacing: 0;
+  font-family: var(--print-brush-font) !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  color: #f4e1af;
+  -webkit-text-fill-color: #f4e1af;
+  -webkit-text-stroke: 0.42px currentColor;
+  paint-order: stroke fill;
+  font-size: 20.5pt;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  pointer-events: none;
 }
 .printPreview.monochrome .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th::before {
-  color: #111;
-  -webkit-text-fill-color: #111;
+  color: #000;
+  -webkit-text-fill-color: #000;
+  -webkit-text-stroke: 0.42px #000;
 }
 .printPreview .fusedChart .baziMain > .elementSummary {
   flex: 1 1 35%;
@@ -4165,4 +4179,32 @@ details[open] > summary .moreHint::after {
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
   }
+}
+
+/* 2026-12-29：彩色列印把欄標改成金色 !important，蓋掉「十二運」原字隱藏；
+   原字 0.42px 描邊仍畫得出來，直排「十／二／運」就疊成亂字。只藏原字，標題仍由 ::before 顯示。 */
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziMain > .pillarGrid tbody tr:nth-child(6) th,
+.printPreview.monochrome .fusedChart .baziReport .baziMain > .pillarGrid tbody tr:nth-child(6) th {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 !important;
+  font-size: 0 !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .baziMain > .pillarGrid tbody tr:nth-child(6) th {
+  background: #26333c !important;
+  background-color: #26333c !important;
+}
+.printPreview.monochrome .fusedChart .baziReport .baziMain > .pillarGrid tbody tr:nth-child(6) th {
+  background: #d0d0d0 !important;
+  background-color: #d0d0d0 !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziReport .reportFooter,
+.printPreview:not(.monochrome) .fusedChart .baziReport .printPhone {
+  color: #1a1612 !important;
+  -webkit-text-fill-color: #1a1612;
+}
+.printPreview.monochrome .fusedChart .baziReport .reportFooter,
+.printPreview.monochrome .fusedChart .baziReport .printPhone {
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
 }
