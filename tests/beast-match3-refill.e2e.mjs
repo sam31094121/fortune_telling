@@ -20,7 +20,14 @@ let port;
 const profile = mkdtempSync(path.join(os.tmpdir(), 'match3-mobile-review-'));
 const output = process.env.MATCH3_SOUND_OUTPUT || path.join(os.tmpdir(),'match3-replay-acceptance-20261109');
 mkdirSync(output, { recursive: true });
-const browser = spawn(edgePath, ['--headless=new', '--mute-audio', '--inprivate', '--no-first-run', '--disable-default-apps', ...(process.env.MATCH3_LAYOUT_AUDIT==='1'?[]:['--hide-scrollbars']), '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore','ignore','pipe'], windowsHide: true });
+const browser = spawn(edgePath, [
+  '--headless=new', '--mute-audio', '--inprivate', '--no-first-run', '--disable-default-apps',
+  // Keep real animation frames running when the test window is occluded.
+  '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding',
+  '--disable-background-timer-throttling',
+  ...(process.env.MATCH3_LAYOUT_AUDIT==='1'?[]:['--hide-scrollbars']),
+  '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
+], { stdio: ['ignore','ignore','pipe'], windowsHide: true });
 let browserOutput='';browser.stderr.on('data',chunk=>{browserOutput=(browserOutput+chunk).slice(-12000);});
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const results = []; let ws; const errors = [];
@@ -468,4 +475,17 @@ try {
   assert.equal(errors.length,0,errors.join('\n'));writeFileSync(path.join(output,'refill-result.json'),JSON.stringify({passed:true,results,reduced:names,errors},null,2));console.log('PASS real refill, mobile/tablet/desktop, settle, unity gain, reduced motion, home: '+output);
   }
 }catch(error){writeFileSync(path.join(output,'refill-result.json'),JSON.stringify({passed:false,results,errors,error:String(error)},null,2));console.error(error);process.exitCode=1}
-finally{liveDone=true;try{ws?.close()}catch{}try{browser.kill()}catch{}if(liveServer)setTimeout(()=>liveServer.close(),300000);}
+finally {
+  liveDone = true;
+  // Edge may relaunch under a different PID. Close the isolated browser itself.
+  if (ws?.readyState === WebSocket.OPEN) {
+    await new Promise(resolve => {
+      const timer = setTimeout(resolve, 1200);
+      ws.addEventListener('close', () => { clearTimeout(timer); resolve(); }, { once: true });
+      ws.send(JSON.stringify({ id: 2147483647, method: 'Browser.close' }));
+    });
+  }
+  ws?.close();
+  if (browser.exitCode === null) browser.kill();
+  if (liveServer) setTimeout(() => liveServer.close(), 300000);
+}
