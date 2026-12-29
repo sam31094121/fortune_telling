@@ -4129,13 +4129,17 @@ details[open] > summary .moreHint::after {
 }
 .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"],
 .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"] a {
-  color: #a8800f !important;
-  -webkit-text-fill-color: #a8800f !important;
+  color: #75580a !important;
+  -webkit-text-fill-color: #75580a !important;
+  -webkit-text-stroke: 0.28px #5c4508;
+  paint-order: stroke fill;
 }
 .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"],
 .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"] a {
   color: #a52a2a !important;
   -webkit-text-fill-color: #a52a2a !important;
+  -webkit-text-stroke: 0.28px #7a1f1f;
+  paint-order: stroke fill;
 }
 .printPreview.monochrome .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
 .printPreview.monochrome .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
@@ -4145,8 +4149,10 @@ details[open] > summary .moreHint::after {
 @media print {
   .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"],
   .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"] a {
-    color: #a8800f !important;
-    -webkit-text-fill-color: #a8800f !important;
+    color: #75580a !important;
+    -webkit-text-fill-color: #75580a !important;
+    -webkit-text-stroke: 0.28px #5c4508;
+    paint-order: stroke fill;
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
   }
@@ -4154,6 +4160,8 @@ details[open] > summary .moreHint::after {
   .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"] a {
     color: #a52a2a !important;
     -webkit-text-fill-color: #a52a2a !important;
+    -webkit-text-stroke: 0.28px #7a1f1f;
+    paint-order: stroke fill;
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
   }
