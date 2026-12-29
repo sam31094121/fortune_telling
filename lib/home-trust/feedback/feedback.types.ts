@@ -77,6 +77,7 @@ export interface FeedbackSubmitRequest {
   category?: FeedbackCategory;
   deviceType?: DeviceType;
   allowContact?: boolean;
+  clientId?: string;
 }
 
 /**
@@ -126,6 +127,9 @@ export const FEEDBACK_MESSAGES = {
 
   SUCCESS:
     '收到，謝謝你願意留下意見。\n好的我們會珍惜，不好的我們會改進。',
+
+  SAVED_LOCALLY:
+    '目前暫時無法送出，已先存在此裝置，恢復後會自動補送',
 
   FAILURE:
     '留言暫時沒有送成功，可以再試一次。',

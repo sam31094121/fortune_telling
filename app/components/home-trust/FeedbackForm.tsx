@@ -11,14 +11,40 @@
 'use client';
 
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FEEDBACK_MESSAGES } from '@/lib/home-trust/feedback/feedback.types';
 import type { FeedbackVote } from '@/lib/home-trust/feedback/feedback.types';
+import { saveHomeTrustLocalFeedback } from '@/lib/home-trust-local-fallback';
+import { newHomeTrustEventId } from '@/lib/home-trust-sync';
 
 interface FeedbackFormProps {
   vote: FeedbackVote;
   onSubmit: () => void;
   onClose: () => void;
 }
+
+const overlayStyle: React.CSSProperties = {
+  position: 'fixed',
+  inset: 0,
+  background: 'rgba(0, 0, 0, 0.5)',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  zIndex: 10050,
+  padding: 16,
+};
+
+const dialogStyle: React.CSSProperties = {
+  background: 'white',
+  borderRadius: 12,
+  padding: 24,
+  maxWidth: 400,
+  width: '100%',
+  boxShadow: '0 4px 16px rgba(0, 0, 0, 0.15)',
+  maxHeight: '90vh',
+  overflowY: 'auto',
+  color: '#333',
+};
 
 export default function FeedbackForm({
   vote,
@@ -28,6 +54,7 @@ export default function FeedbackForm({
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [savedLocally, setSavedLocally] = useState(false);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
   const isDisagree = vote === 'DISAGREE';
@@ -45,32 +72,61 @@ export default function FeedbackForm({
 
     setLoading(true);
 
+    const clientId = newHomeTrustEventId();
+    const payload = {
+      vote,
+      message: message.trim(),
+      category: selectedOption,
+      deviceType: getDeviceType(),
+      clientId,
+    };
+
+    const finishOk = () => {
+      setSubmitted(true);
+      setSavedLocally(false);
+      setTimeout(() => {
+        onSubmit();
+        onClose();
+      }, 2000);
+    };
+
+    const keepLocally = () => {
+      try {
+        saveHomeTrustLocalFeedback(window.localStorage, {
+          clientId,
+          vote,
+          message: payload.message,
+          category: selectedOption,
+        });
+      } catch {
+        saveHomeTrustLocalFeedback(null, {
+          clientId,
+          vote,
+          message: payload.message,
+          category: selectedOption,
+        });
+      }
+      setSavedLocally(true);
+      setSubmitted(false);
+    };
+
     try {
       const response = await fetch('/api/home-trust/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          vote,
-          message: message.trim(),
-          category: selectedOption,
-          deviceType: getDeviceType(),
-        }),
+        body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
+      let data: { success?: boolean } | null = null;
+      try { data = await response.json(); } catch { data = null; }
 
-      if (data.success) {
-        setSubmitted(true);
-        setTimeout(() => {
-          onSubmit();
-          onClose();
-        }, 2000);
+      if (response.ok && data?.success) {
+        finishOk();
       } else {
-        alert('送出失敗，請重試');
+        keepLocally();
       }
-    } catch (error) {
-      console.error('Feedback submission failed:', error);
-      alert('暫時無法送出，請檢查網路連線');
+    } catch {
+      keepLocally();
     } finally {
       setLoading(false);
     }
@@ -83,234 +139,75 @@ export default function FeedbackForm({
     return 'desktop';
   }
 
+  if (typeof document === 'undefined') return null;
+
   if (submitted) {
-    return (
-      <div className="feedback-overlay" onClick={onClose}>
-        <div className="feedback-dialog" onClick={e => e.stopPropagation()}>
-          <style jsx>{`
-            .feedback-overlay {
-              position: fixed;
-              top: 0;
-              left: 0;
-              right: 0;
-              bottom: 0;
-              background: rgba(0, 0, 0, 0.5);
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              z-index: 1000;
-            }
-
-            .feedback-dialog {
-              background: white;
-              border-radius: 12px;
-              padding: 40px 24px;
-              max-width: 400px;
-              width: 100%;
-              text-align: center;
-              box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-              animation: slideUp 0.3s ease-out;
-            }
-
-            .success-icon {
-              font-size: 48px;
-              margin-bottom: 16px;
-            }
-
-            .success-message {
-              font-size: 14px;
-              line-height: 1.6;
-              color: #333;
-              white-space: pre-line;
-            }
-
-            @keyframes slideUp {
-              from {
-                opacity: 0;
-                transform: translateY(20px);
-              }
-              to {
-                opacity: 1;
-                transform: translateY(0);
-              }
-            }
-          `}</style>
-
-          <div className="success-icon">✅</div>
-          <div className="success-message">
+    return createPortal(
+      <div className="feedback-overlay" style={overlayStyle} onClick={onClose}>
+        <div className="feedback-dialog" style={{ ...dialogStyle, padding: '40px 24px', textAlign: 'center' }} onClick={e => e.stopPropagation()}>
+          <div className="success-icon" style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
+          <div className="success-message" style={{ fontSize: 14, lineHeight: 1.6, color: '#333', whiteSpace: 'pre-line' }}>
             {FEEDBACK_MESSAGES.SUCCESS}
           </div>
         </div>
-      </div>
+      </div>,
+      document.body,
     );
   }
 
-  return (
-    <div className="feedback-overlay" onClick={onClose}>
-      <div className="feedback-dialog" onClick={e => e.stopPropagation()}>
-        <style jsx>{`
-          .feedback-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 16px;
-          }
+  if (savedLocally) {
+    return createPortal(
+      <div className="feedback-overlay" style={overlayStyle} onClick={onClose}>
+        <div className="feedback-dialog" style={{ ...dialogStyle, padding: '32px 24px', textAlign: 'center' }} onClick={e => e.stopPropagation()}>
+          <div className="local-save-message" style={{ fontSize: 14, lineHeight: 1.7, color: '#333' }}>
+            {FEEDBACK_MESSAGES.SAVED_LOCALLY}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            style={{
+              marginTop: 20,
+              padding: '10px 18px',
+              borderRadius: 6,
+              border: '1px solid #ddd',
+              background: '#f5f5f5',
+              color: '#333',
+              cursor: 'pointer',
+              fontSize: 14,
+            }}
+          >
+            關閉
+          </button>
+        </div>
+      </div>,
+      document.body,
+    );
+  }
 
-          .feedback-dialog {
-            background: white;
-            border-radius: 12px;
-            padding: 24px;
-            max-width: 400px;
-            width: 100%;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-            animation: slideUp 0.3s ease-out;
-            max-height: 90vh;
-            overflow-y: auto;
-          }
-
-          .form-title {
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 16px;
-            color: #333;
-          }
-
-          .quick-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 16px;
-          }
-
-          .quick-option {
-            padding: 8px 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            background: white;
-            cursor: pointer;
-            font-size: 12px;
-            transition: all 0.2s;
-          }
-
-          .quick-option:hover {
-            border-color: #999;
-          }
-
-          .quick-option.selected {
-            background: #4a9eff;
-            color: white;
-            border-color: #2e7fd9;
-          }
-
-          .form-group {
-            margin-bottom: 16px;
-          }
-
-          .form-label {
-            display: block;
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 8px;
-          }
-
-          textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 14px;
-            resize: vertical;
-            min-height: 100px;
-          }
-
-          textarea:focus {
-            outline: none;
-            border-color: #4a9eff;
-            box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.1);
-          }
-
-          .form-actions {
-            display: flex;
-            gap: 12px;
-          }
-
-          button {
-            flex: 1;
-            padding: 12px;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.2s;
-          }
-
-          .submit-button {
-            background: #4a9eff;
-            color: white;
-          }
-
-          .submit-button:hover {
-            background: #2e7fd9;
-          }
-
-          .submit-button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-          }
-
-          .cancel-button {
-            background: #f5f5f5;
-            color: #333;
-            border: 1px solid #ddd;
-          }
-
-          .cancel-button:hover {
-            background: #eee;
-          }
-
-          @keyframes slideUp {
-            from {
-              opacity: 0;
-              transform: translateY(20px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-
-          @media (max-width: 480px) {
-            .feedback-dialog {
-              padding: 16px;
-            }
-
-            .form-title {
-              font-size: 14px;
-            }
-          }
-        `}</style>
-
-        <div className="form-title">
+  return createPortal(
+    <div className="feedback-overlay" style={overlayStyle} onClick={onClose}>
+      <div className="feedback-dialog" style={dialogStyle} onClick={e => e.stopPropagation()}>
+        <div className="form-title" style={{ fontSize: 16, fontWeight: 700, marginBottom: 16, color: '#333' }}>
           {isDisagree ? '你覺得哪裡可以更好？' : '謝謝你的認同'}
         </div>
 
         {isDisagree && (
-          <div className="quick-options">
+          <div className="quick-options" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
             {quickOptions.map(option => (
               <button
                 key={option}
-                className={`quick-option ${
-                  selectedOption === option ? 'selected' : ''
-                }`}
+                type="button"
+                className={`quick-option ${selectedOption === option ? 'selected' : ''}`}
                 onClick={() => setSelectedOption(option)}
+                style={{
+                  padding: '8px 12px',
+                  border: selectedOption === option ? '1px solid #2e7fd9' : '1px solid #ddd',
+                  borderRadius: 4,
+                  background: selectedOption === option ? '#4a9eff' : 'white',
+                  color: selectedOption === option ? 'white' : '#333',
+                  cursor: 'pointer',
+                  fontSize: 12,
+                }}
               >
                 {option}
               </button>
@@ -319,8 +216,8 @@ export default function FeedbackForm({
         )}
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label className="form-label">
+          <div className="form-group" style={{ marginBottom: 16 }}>
+            <label className="form-label" style={{ display: 'block', fontSize: 12, color: '#666', marginBottom: 8 }}>
               {FEEDBACK_MESSAGES.MESSAGE_PLACEHOLDER}
             </label>
             <textarea
@@ -329,14 +226,36 @@ export default function FeedbackForm({
               placeholder={FEEDBACK_MESSAGES.MESSAGE_PLACEHOLDER}
               maxLength={500}
               disabled={loading}
+              style={{
+                width: '100%',
+                padding: 12,
+                border: '1px solid #ddd',
+                borderRadius: 6,
+                fontFamily: 'inherit',
+                fontSize: 14,
+                resize: 'vertical',
+                minHeight: 100,
+                boxSizing: 'border-box',
+              }}
             />
           </div>
 
-          <div className="form-actions">
+          <div className="form-actions" style={{ display: 'flex', gap: 12 }}>
             <button
               type="submit"
               className="submit-button"
               disabled={loading || !message.trim()}
+              style={{
+                flex: 1,
+                padding: 12,
+                borderRadius: 6,
+                border: 'none',
+                cursor: loading || !message.trim() ? 'not-allowed' : 'pointer',
+                fontSize: 14,
+                background: '#4a9eff',
+                color: 'white',
+                opacity: loading || !message.trim() ? 0.6 : 1,
+              }}
             >
               {loading ? '送出中...' : '送出'}
             </button>
@@ -345,12 +264,23 @@ export default function FeedbackForm({
               className="cancel-button"
               onClick={onClose}
               disabled={loading}
+              style={{
+                flex: 1,
+                padding: 12,
+                borderRadius: 6,
+                border: '1px solid #ddd',
+                cursor: 'pointer',
+                fontSize: 14,
+                background: '#f5f5f5',
+                color: '#333',
+              }}
             >
               取消
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

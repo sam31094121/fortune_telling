@@ -26,7 +26,22 @@ export async function saveFeedback(
   request: FeedbackSubmitRequest
 ): Promise<FeedbackSubmitResult> {
   try {
-    const feedbackId = generateFeedbackId();
+    const clientId = typeof request.clientId === 'string' && /^[0-9a-zA-Z._:-]{8,80}$/.test(request.clientId)
+      ? request.clientId
+      : '';
+    if (clientId) {
+      const existing = mockFeedbackDatabase.find(item => item.id === clientId);
+      if (existing) {
+        return {
+          success: true,
+          feedbackId: existing.id,
+          timestamp: existing.createdAt,
+          message: '回饋已收到，感謝你的意見。',
+        };
+      }
+    }
+
+    const feedbackId = clientId || generateFeedbackId();
 
     // TODO: 儲存到資料庫
     // INSERT INTO home_feedback (
