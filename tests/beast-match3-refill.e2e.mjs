@@ -20,7 +20,7 @@ let port;
 const profile = mkdtempSync(path.join(os.tmpdir(), 'match3-mobile-review-'));
 const output = process.env.MATCH3_SOUND_OUTPUT || path.join(os.tmpdir(),'match3-replay-acceptance-20261109');
 mkdirSync(output, { recursive: true });
-const browser = spawn(edgePath, ['--headless=new', '--inprivate', '--no-first-run', '--disable-default-apps', ...(process.env.MATCH3_LAYOUT_AUDIT==='1'?[]:['--hide-scrollbars']), '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore','ignore','pipe'], windowsHide: true });
+const browser = spawn(edgePath, ['--headless=new', '--mute-audio', '--inprivate', '--no-first-run', '--disable-default-apps', ...(process.env.MATCH3_LAYOUT_AUDIT==='1'?[]:['--hide-scrollbars']), '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore','ignore','pipe'], windowsHide: true });
 let browserOutput='';browser.stderr.on('data',chunk=>{browserOutput=(browserOutput+chunk).slice(-12000);});
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const results = []; let ws; const errors = [];
