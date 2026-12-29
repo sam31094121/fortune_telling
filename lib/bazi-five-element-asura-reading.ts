@@ -167,13 +167,12 @@ export function buildFiveElementTenGodDetails(input: {
 }): FiveElementTenGodDetail[] {
   const ranked = input.tenGodsRanked ?? [];
   const missing = input.tenGodsMissing ?? [];
-  const total = tenGodScoreTotal(ranked, missing);
   return input.tenGodLabels.map((name) => {
     const rankedItem = ranked.find((item) => item.tenGod === name);
     const present = rankedItem != null && Number.isFinite(rankedItem.score) && rankedItem.score > 0 && !missing.includes(name);
-    const scoreLabel = present ? `本盤分數 ${rankedItem.score}` : '本盤分數暫時無法取得';
-    const shareLabel = present ? `佔比 ${formatTenGodShare(rankedItem.score, total)}` : '佔比暫時無法取得';
-    const heading = `${name}｜${scoreLabel}｜${shareLabel}`;
+    const scoreLabel = present ? '本盤已列出' : '暫時無法取得';
+    const shareLabel = present ? '本盤已列出' : '暫時無法取得';
+    const heading = name;
     const speech = tenGodPlain(name);
     return { name, heading, speech, scoreLabel, shareLabel };
   });
@@ -182,7 +181,6 @@ export function buildFiveElementTenGodDetails(input: {
 export function buildFiveElementClickReading(input: FiveElementReadingInput, allPercents: number[]): AsuraClickReading {
   const tier = visualTierFromPercent(input.percent, allPercents);
   const tierLabel = visualTierLabel(tier);
-  const percentText = input.percent == null ? '比例未提供' : `${input.percent}%`;
   const tenGods = input.tenGodLabels.length > 0 ? input.tenGodLabels.join('、') : '本盤此行未列出對應十神';
   const plain = ELEMENT_PLAIN[input.sourceLabel] ?? '這段沒有古籍原典記載，我不亂編。';
   const tenGodDetails = buildFiveElementTenGodDetails({
@@ -192,7 +190,7 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
   });
 
   const speech = [
-    `我直接講：你這張盤上，「${input.displayLabel}」對應正統五行「${input.sourceLabel}」，本盤顯示比例是 ${percentText}，畫面標為「${tierLabel}」。`,
+    `我直接講：你這張盤上，「${input.displayLabel}」對應正統五行「${input.sourceLabel}」，畫面標為「${tierLabel}」。`,
     plain,
     `相生次序是 ${GENERATING_ORDER}。本盤此行是「${input.generatesMe}生${input.sourceLabel}」、「${input.sourceLabel}生${input.iGenerate}」。`,
     `相剋次序是 ${CONTROLLING_ORDER}。本盤此行受「${input.controlsMe}」所剋。`,
@@ -202,7 +200,7 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
 
   const facts = [
     `顯示名稱：${input.displayLabel}（正統五行 ${input.sourceLabel}）`,
-    `本盤比例：${percentText}｜畫面層級：${tierLabel}`,
+    `畫面層級：${tierLabel}`,
     `對應十神：${tenGods}`,
     `生剋：${input.generatesMe}生${input.sourceLabel}｜${input.sourceLabel}生${input.iGenerate}｜${input.controlsMe}剋${input.sourceLabel}`,
   ];
@@ -222,7 +220,7 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
 export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickReading {
   const plain = tenGodPlain(input.tenGod);
   const presence = input.present
-    ? `本盤十神分布列出「${input.tenGod}」，分數 ${input.score ?? '未提供'}。`
+    ? `本盤十神分布列出「${input.tenGod}」。`
     : `本盤十神分布未把「${input.tenGod}」列為出現項。`;
   const related = input.relatedElements.length > 0
     ? `本盤五行對應裡，「${input.tenGod}」出現在：${input.relatedElements.join('、')}。`
@@ -238,7 +236,7 @@ export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickRe
 
   const facts = [
     `十神：${input.tenGod}`,
-    input.present ? `本盤分數：${input.score ?? '未提供'}` : '本盤狀態：未列出',
+    input.present ? '本盤狀態：已列出' : '本盤狀態：未列出',
     related,
   ];
 

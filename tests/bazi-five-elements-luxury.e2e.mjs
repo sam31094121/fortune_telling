@@ -249,12 +249,12 @@ async function runViewport(browser, viewport, shotName, { print = false, click =
       const details = await page.locator('[data-bazi-element-tengod]').count();
       const empty = await page.locator('[data-bazi-element-tengods="true"]').innerText();
       if (details === 0 && !empty.includes('未列出對應十神')) {
-        throw new Error(`/bazi 點閱 ${name} 缺少十神分數比例`);
+        throw new Error(`/bazi 點閱 ${name} 缺少十神明細`);
       }
       if (details > 0) {
         const detailText = await page.locator('[data-bazi-element-tengods="true"]').innerText();
-        if (!/本盤分數/.test(detailText) || !/佔比/.test(detailText)) {
-          throw new Error(`/bazi 點閱 ${name} 缺少十神分數或比例`);
+        if (/本盤分數|佔比|%/.test(detailText)) {
+          throw new Error(`/bazi 點閱 ${name} 仍顯示十神分數或比例`);
         }
       }
     }

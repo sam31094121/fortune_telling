@@ -140,8 +140,9 @@ assert.equal(sample.sources.length >= 3, true, '須列出八字頁既有三部�
 assert.equal(sample.sources.every((source) => source.url.startsWith('https://zh.wikisource.org/')), true);
 assert.equal(sample.tenGodDetails.length, 1, '點開火圈須列出所屬十神');
 assert.equal(sample.tenGodDetails[0].name, '食神');
-assert.match(sample.tenGodDetails[0].heading, /本盤分數 0\.8/);
-assert.match(sample.tenGodDetails[0].heading, /佔比 /);
+assert.equal(sample.tenGodDetails[0].heading, '食神');
+assert.equal(sample.speech.some((line) => line.includes('%') || line.includes('本盤分數') || line.includes('佔比')), false);
+assert.equal(sample.facts.some((line) => line.includes('%') || line.includes('本盤比例')), false);
 assert.equal(sample.tenGodDetails[0].speech, reading.TEN_GOD_PLAIN['食神']);
 
 const rankedSample = [

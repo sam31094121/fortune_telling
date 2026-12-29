@@ -10,11 +10,14 @@
  */
 
 import HomeTranslatedText from '@/components/HomeTranslatedText';
+import ScoreExplainCard from '@/components/ScoreExplainCard';
 import { useId, useState } from 'react';
 import {
   buildFiveElementClickReading,
   visualTierFromPercent,
+  visualTierLabel,
 } from '@/lib/bazi-five-element-asura-reading';
+import { fiveElementExplainCard } from '@/lib/asura-score-explain';
 import type { FiveElementOrbitItem, FiveElementOrbitViewModel } from './adapter';
 import styles from './FiveElementOrbit.module.css';
 
@@ -224,7 +227,7 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
               <span className={styles.nodeInner}>
                 <span>
                   <p className={`${styles.nodeGlyph} font-serif text-2xl font-black leading-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]`}>{item.label}</p>
-                  <p className={styles.nodePercent}>{item.value == null ? '—' : `${item.value}%`}</p>
+                  <p className={styles.nodePercent}>{visualTierLabel(tier)}</p>
                   <p className={styles.nodeGods}>
                     {item.tenGodLabels.length > 0
                       ? item.tenGodLabels.map((god) => <span key={god}>{god}</span>)
@@ -258,6 +261,7 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
               <HomeTranslatedText text={"收合"} />
             </button>
           </div>
+          <ScoreExplainCard view={fiveElementExplainCard(activeItem?.sourceLabel ?? '')} />
           {reading.speech.map((line) => (
             <p key={line} className={styles.panelSpeech}>{line}</p>
           ))}

@@ -1,19 +1,16 @@
 'use client';
 
+import ScoreExplainCard from '@/components/ScoreExplainCard';
 import type { DualChartResult } from '@/lib/dual-chart';
+import { noClassicExplainCard } from '@/lib/asura-score-explain';
 import styles from './dual-chart.module.css';
 
 const TEN_GODS = ['比肩', '劫財', '食神', '傷官', '偏財', '正財', '七殺', '正官', '偏印', '正印'];
 
-function ElementBar({ label, value, max }: { label: string; value: number; max: number }) {
-  const percent = max > 0 ? (value / max) * 100 : 0;
+function ElementBar({ label }: { label: string }) {
   return (
     <div className={styles.elementBar}>
       <label>{label}</label>
-      <div className={styles.barContainer}>
-        <div className={styles.barFill} style={{ width: `${percent}%` }} data-element={label}></div>
-      </div>
-      <span className={styles.barValue}>{value}%</span>
     </div>
   );
 }
@@ -24,8 +21,6 @@ function ElementComparison({ result }: { result: DualChartResult }) {
   const bazi = cmp?.bazi;
   const ziwei = cmp?.ziwei;
   const elements = cmp?.elements ?? [];
-  const max = bazi?.state === 'READY' ? Math.max(...elements.map(e => bazi.percentages[e] ?? 0), 1) : 1;
-
   return (
     <div className={styles.comparisonSection}>
       <h4>五行分佈對比</h4>
@@ -33,8 +28,9 @@ function ElementComparison({ result }: { result: DualChartResult }) {
         <div className={styles.elementColumn}>
           <h5>八字</h5>
           {bazi?.state === 'READY'
-            ? elements.map(elem => <ElementBar key={`bazi-${elem}`} label={elem} value={bazi.percentages[elem] ?? 0} max={max} />)
+            ? elements.map(elem => <ElementBar key={`bazi-${elem}`} label={elem} />)
             : <p className={styles.micro}>暫時無法取得</p>}
+          {bazi?.state === 'READY' && <ScoreExplainCard view={noClassicExplainCard()} />}
           {bazi?.state === 'READY' && <p className={styles.micro}>{bazi.basis}</p>}
         </div>
         <div className={styles.elementColumn}>

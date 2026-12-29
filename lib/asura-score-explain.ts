@@ -1,0 +1,34 @@
+/**
+ * 分數顯示改由鬼魅阿修羅解說卡承接。
+ * 只組裝共用卡已能核對的登記原文；沒有原文就走誠實句。
+ * 不改共用卡元件、不改排盤公式。
+ */
+
+import { STAR_BEASTS_CITATIONS } from '@/components/classical-citations';
+import { buildAsuraExplainCard } from '@/lib/asura-explain/build-card';
+import {
+  ASURA_EXPLAIN_OPENING,
+  type AsuraExplainCardView,
+} from '@/lib/asura-explain/types';
+
+const HUAINAN_INDEX = STAR_BEASTS_CITATIONS.findIndex((entry) => entry.book === '《淮南子》');
+const HUAINAN = HUAINAN_INDEX >= 0 ? STAR_BEASTS_CITATIONS[HUAINAN_INDEX] : null;
+const HUAINAN_ID = HUAINAN_INDEX >= 0 ? `star-beasts-${HUAINAN_INDEX + 1}` : '';
+
+const ELEMENTS_IN_HUAINAN = new Set(['木', '火', '金', '水']);
+
+export function noClassicExplainCard(): AsuraExplainCardView {
+  return buildAsuraExplainCard(null);
+}
+
+/** 木火金水可對讀已登記《淮南子》〈天文訓〉原文；土未見於該段，只顯示誠實句。 */
+export function fiveElementExplainCard(element: string): AsuraExplainCardView {
+  if (!HUAINAN || !ELEMENTS_IN_HUAINAN.has(element)) return noClassicExplainCard();
+  const quote = String(HUAINAN.quote ?? '').trim();
+  if (!quote) return noClassicExplainCard();
+  return buildAsuraExplainCard({
+    opening: ASURA_EXPLAIN_OPENING,
+    conclusion: quote,
+    sources: [{ id: HUAINAN_ID, quote }],
+  });
+}
