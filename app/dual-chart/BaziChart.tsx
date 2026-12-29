@@ -15,6 +15,7 @@ import { DualChartTenGodGuide } from '@/components/bazi/customer/DualChartTenGod
 import BaziElementReading from './BaziElementReading';
 import ShenShaSourceEvidence, { ShenShaComparisonSummary, ShenShaEvidenceLinks } from '@/components/bazi/customer/ShenShaSourceEvidence';
 import { shenShaDisplayCopy, shenShaDisplayNames } from '@/lib/iching-shensha-display-copy'; // imported correctly
+import { printShenShaInk } from '@/lib/print-shensha-ink';
 import { buildGhostAsuraReading } from '@/features/ghost-asura';
 import { GhostAsuraCard } from '@/features/ghost-asura/components/GhostAsuraCard';
 
@@ -329,7 +330,7 @@ function openShenShaItemCard(anchor: string) {
 /** Independent card. The pillar grid is always visible; the three teacher readings fold. Every word comes from the backend. */
 function ShenShaPillarCard({ column: col, showHeading = true }: { column: DualChartResult['specialStars']['card']['columns'][number]; showHeading?: boolean }) {
   return <div data-shensha-column={col.pillar} data-shensha-column-state={col.state}>{showHeading && <h4>{col.label}</h4>}
-    {col.hits.length > 0 && <ul aria-label={`${col.label}神煞`}>{col.hits.map(hit => <li key={`${hit.id}:${hit.name}`} data-shensha-result={hit.id} data-shensha-method={hit.displayOnlyName ? 'supplement' : hit.reference ? 'reference' : 'source'} data-shensha-tone={hit.tone ?? undefined} aria-label={hit.tone ? `${hit.name}（${hit.tone}）` : undefined} title={hit.displayOnlyName ? hit.name : `${hit.name}${hit.tone ? `（${hit.tone}）` : ''}｜${hit.rule}｜${hit.sourceLabel}`}>{hit.anchor ? <a href={`#${hit.anchor}`} onClick={event => { if (openShenShaItemCard(hit.anchor)) event.preventDefault(); }}>{hit.name}</a> : hit.name}</li>)}</ul>}
+    {col.hits.length > 0 && <ul aria-label={`${col.label}神煞`}>{col.hits.map(hit => <li key={`${hit.id}:${hit.name}`} data-shensha-result={hit.id} data-shensha-method={hit.displayOnlyName ? 'supplement' : hit.reference ? 'reference' : 'source'} data-shensha-tone={hit.tone ?? undefined} data-print-shensha-ink={printShenShaInk(hit.id)} aria-label={hit.tone ? `${hit.name}（${hit.tone}）` : undefined} title={hit.displayOnlyName ? hit.name : `${hit.name}${hit.tone ? `（${hit.tone}）` : ''}｜${hit.rule}｜${hit.sourceLabel}`}>{hit.anchor ? <a href={`#${hit.anchor}`} onClick={event => { if (openShenShaItemCard(hit.anchor)) event.preventDefault(); }}>{hit.name}</a> : hit.name}</li>)}</ul>}
     {col.emptyText && <span className={styles.shenshaEmpty} aria-label={col.state === 'PENDING' ? `結果尚未完整：${col.pendingNames.join('、')}` : '本次未命中本站既有規則'}>{col.emptyText}</span>}
     {col.note && <small className={styles.shenshaPillarNote}>{col.note}</small>}
   </div>;

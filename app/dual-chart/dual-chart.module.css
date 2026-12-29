@@ -3829,10 +3829,10 @@ details[open] > summary .moreHint::after {
   flex-direction: column;
   justify-content: space-evenly;
   align-items: center;
-  padding: 2.2mm 0;
+  padding: 1.8mm 0;
   box-sizing: border-box;
   font-family: var(--print-brush-font) !important;
-  font-size: 15.5pt;
+  font-size: 27.5pt;
   letter-spacing: 0;
   line-height: 1;
 }
@@ -4100,5 +4100,61 @@ details[open] > summary .moreHint::after {
     background-color: #3a2c1c !important;
     color: #f6e2a8 !important;
     -webkit-text-fill-color: #f6e2a8;
+  }
+}
+
+/* 2026-12-29 列印特星神煞：各柱由上往下、同行高；彩色客戶版吉金凶紅。
+   不改格高、不改網頁版、黑白日常版仍黑字。 */
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow td {
+  vertical-align: top;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars > div,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars ul {
+  height: 100%;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
+.printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
+  font-size: 17px !important;
+  line-height: 1.42 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"],
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"] a {
+  color: #a8800f !important;
+  -webkit-text-fill-color: #a8800f !important;
+}
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"],
+.printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"] a {
+  color: #a52a2a !important;
+  -webkit-text-fill-color: #a52a2a !important;
+}
+.printPreview.monochrome .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
+.printPreview.monochrome .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+@media print {
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"],
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="gold"] a {
+    color: #a8800f !important;
+    -webkit-text-fill-color: #a8800f !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"],
+  .printPreview:not(.monochrome) .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li[data-print-shensha-ink="red"] a {
+    color: #a52a2a !important;
+    -webkit-text-fill-color: #a52a2a !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
   }
 }
