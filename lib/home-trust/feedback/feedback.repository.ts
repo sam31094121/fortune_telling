@@ -8,6 +8,9 @@
  * - 與計數系統完全分離
  */
 
+import 'server-only';
+
+import { getVisitorSupabaseClient } from '@/lib/visitor-counter';
 import type {
   HomeFeedback,
   FeedbackSubmitRequest,
@@ -16,6 +19,86 @@ import type {
   FeedbackStatus,
   FeedbackCategory,
 } from './feedback.types';
+
+const CLIENT_ID_PATTERN = /^[0-9a-zA-Z._:-]{8,80}$/;
+const SAVE_FAILURE_MESSAGE = '回饋暫時未能保存，請稍後重試。';
+const SAVE_SUCCESS_MESSAGE = '回饋已收到，感謝你的意見。';
+
+type FeedbackRow = {
+  id: string;
+  vote: HomeFeedback['vote'];
+  message: string | null;
+  category: FeedbackCategory | null;
+  status: FeedbackStatus;
+  device_type: HomeFeedback['deviceType'] | null;
+  allow_contact: boolean | null;
+  created_at: string;
+};
+
+type SupabaseErrorLike = {
+  code?: string;
+  message?: string;
+  details?: string;
+  hint?: string;
+};
+
+function nowIso() {
+  return new Date().toISOString();
+}
+
+function saveFailure(): FeedbackSubmitResult {
+  return {
+    success: false,
+    timestamp: nowIso(),
+    message: SAVE_FAILURE_MESSAGE,
+  };
+}
+
+function saveSuccess(feedbackId: string, timestamp = nowIso()): FeedbackSubmitResult {
+  return {
+    success: true,
+    feedbackId,
+    timestamp,
+    message: SAVE_SUCCESS_MESSAGE,
+  };
+}
+
+function resolveFeedbackId(request: FeedbackSubmitRequest): string {
+  const clientId = typeof request.clientId === 'string' && CLIENT_ID_PATTERN.test(request.clientId)
+    ? request.clientId
+    : '';
+  return clientId || generateFeedbackId();
+}
+
+function isDuplicateKeyError(error: SupabaseErrorLike | null | undefined): boolean {
+  if (!error) return false;
+  if (error.code === '23505') return true;
+  const text = `${error.message ?? ''} ${error.details ?? ''}`.toLowerCase();
+  return text.includes('duplicate key') || text.includes('unique constraint');
+}
+
+function emptyStats(): FeedbackStats {
+  return {
+    totalFeedback: 0,
+    agreeCount: 0,
+    disagreeCount: 0,
+    byCategory: {
+      CONTENT_ACCURACY: 0,
+      FEATURE_SUGGESTION: 0,
+      USABILITY: 0,
+      DISPLAY: 0,
+      SPEED: 0,
+      OTHER: 0,
+    },
+    byStatus: {
+      NEW: 0,
+      REVIEWED: 0,
+      ACTIONED: 0,
+      ARCHIVED: 0,
+    },
+    unreviewed: 0,
+  };
+}
 
 /**
  * 新增回饋到私密後台系統
@@ -26,57 +109,37 @@ export async function saveFeedback(
   request: FeedbackSubmitRequest
 ): Promise<FeedbackSubmitResult> {
   try {
-    const clientId = typeof request.clientId === 'string' && /^[0-9a-zA-Z._:-]{8,80}$/.test(request.clientId)
-      ? request.clientId
-      : '';
-    if (clientId) {
-      const existing = mockFeedbackDatabase.find(item => item.id === clientId);
-      if (existing) {
-        return {
-          success: true,
-          feedbackId: existing.id,
-          timestamp: existing.createdAt,
-          message: '回饋已收到，感謝你的意見。',
-        };
-      }
+    const client = getVisitorSupabaseClient();
+    if (!client) {
+      console.error('[HomeTrust-Feedback] Failed to save feedback: missing database configuration');
+      return saveFailure();
     }
 
-    const feedbackId = clientId || generateFeedbackId();
-
-    // TODO: 儲存到資料庫
-    // INSERT INTO home_feedback (
-    //   id, vote, message, category, status,
-    //   device_type, created_at
-    // ) VALUES (...)
-
-    const feedback: HomeFeedback = {
+    const feedbackId = resolveFeedbackId(request);
+    const row = {
       id: feedbackId,
       vote: request.vote,
       message: request.message || '',
-      category: request.category,
-      status: 'NEW',
-      createdAt: new Date().toISOString(),
-      deviceType: request.deviceType,
-      allowContact: request.allowContact || false,
+      category: request.category ?? null,
+      status: 'NEW' as const,
+      device_type: request.deviceType ?? null,
+      allow_contact: request.allowContact || false,
     };
 
-    await persistFeedbackToDatabase(feedback);
+    const { error } = await client
+      .from('home_feedback')
+      .upsert(row, { onConflict: 'id', ignoreDuplicates: true });
 
-    return {
-      success: true,
-      feedbackId,
-      timestamp: new Date().toISOString(),
-      message: '回饋已收到，感謝你的意見。',
-    };
+    if (error && !isDuplicateKeyError(error)) {
+      console.error('[HomeTrust-Feedback] Failed to save feedback:', error.code || error.message || 'unknown');
+      return saveFailure();
+    }
+
+    return saveSuccess(feedbackId);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     console.error('[HomeTrust-Feedback] Failed to save feedback:', errorMessage);
-
-    return {
-      success: false,
-      timestamp: new Date().toISOString(),
-      message: '回饋暫時未能保存，請稍後重試。',
-    };
+    return saveFailure();
   }
 }
 
@@ -140,26 +203,7 @@ export async function getFeedbackStats(): Promise<FeedbackStats> {
   } catch (error) {
     console.error('[HomeTrust-Feedback] Failed to get stats:', error);
 
-    return {
-      totalFeedback: 0,
-      agreeCount: 0,
-      disagreeCount: 0,
-      byCategory: {
-        CONTENT_ACCURACY: 0,
-        FEATURE_SUGGESTION: 0,
-        USABILITY: 0,
-        DISPLAY: 0,
-        SPEED: 0,
-        OTHER: 0,
-      },
-      byStatus: {
-        NEW: 0,
-        REVIEWED: 0,
-        ACTIONED: 0,
-        ARCHIVED: 0,
-      },
-      unreviewed: 0,
-    };
+    return emptyStats();
   }
 }
 
@@ -171,14 +215,18 @@ export async function updateFeedbackStatus(
   status: FeedbackStatus
 ): Promise<boolean> {
   try {
-    // TODO: 更新資料庫
-    // UPDATE home_feedback
-    // SET status = ?, updated_at = CURRENT_TIMESTAMP
-    // WHERE id = ?
+    const client = getVisitorSupabaseClient();
+    if (!client) return false;
 
-    console.log(
-      `[HomeTrust-Feedback] Updated feedback ${feedbackId} to ${status}`
-    );
+    const { error } = await client
+      .from('home_feedback')
+      .update({ status })
+      .eq('id', feedbackId);
+
+    if (error) {
+      console.error('[HomeTrust-Feedback] Failed to update status:', error.code || error.message || 'unknown');
+      return false;
+    }
 
     return true;
   } catch (error) {
@@ -187,63 +235,34 @@ export async function updateFeedbackStatus(
   }
 }
 
-/**
- * 模擬資料庫操作
- */
-
-let mockFeedbackDatabase: HomeFeedback[] = [];
-
 function generateFeedbackId(): string {
   return `fb_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
 }
 
-async function persistFeedbackToDatabase(feedback: HomeFeedback): Promise<void> {
-  // 模擬資料庫延遲
-  await new Promise(resolve => setTimeout(resolve, 50));
-
-  mockFeedbackDatabase.push(feedback);
-
-  console.log(
-    `[HomeTrust-Feedback] Saved feedback: ${feedback.id} (${feedback.vote})`
-  );
-}
-
 async function queryFeedbackStats(): Promise<FeedbackStats> {
-  await new Promise(resolve => setTimeout(resolve, 50));
+  const client = getVisitorSupabaseClient();
+  if (!client) return emptyStats();
 
-  const byCategory: Record<FeedbackCategory, number> = {
-    CONTENT_ACCURACY: 0,
-    FEATURE_SUGGESTION: 0,
-    USABILITY: 0,
-    DISPLAY: 0,
-    SPEED: 0,
-    OTHER: 0,
-  };
+  const { data, error } = await client
+    .from('home_feedback')
+    .select('vote, category, status');
 
-  const byStatus: Record<FeedbackStatus, number> = {
-    NEW: 0,
-    REVIEWED: 0,
-    ACTIONED: 0,
-    ARCHIVED: 0,
-  };
-
-  let agreeCount = 0;
-  let disagreeCount = 0;
-
-  for (const feedback of mockFeedbackDatabase) {
-    if (feedback.vote === 'AGREE') agreeCount++;
-    if (feedback.vote === 'DISAGREE') disagreeCount++;
-
-    if (feedback.category) byCategory[feedback.category]++;
-    byStatus[feedback.status]++;
+  if (error || !Array.isArray(data)) {
+    throw new Error(error?.message || 'unavailable');
   }
 
-  return {
-    totalFeedback: mockFeedbackDatabase.length,
-    agreeCount,
-    disagreeCount,
-    byCategory,
-    byStatus,
-    unreviewed: byStatus['NEW'],
-  };
+  const stats = emptyStats();
+  for (const feedback of data as Array<Pick<FeedbackRow, 'vote' | 'category' | 'status'>>) {
+    stats.totalFeedback += 1;
+    if (feedback.vote === 'AGREE') stats.agreeCount += 1;
+    if (feedback.vote === 'DISAGREE') stats.disagreeCount += 1;
+    if (feedback.category && feedback.category in stats.byCategory) {
+      stats.byCategory[feedback.category] += 1;
+    }
+    if (feedback.status && feedback.status in stats.byStatus) {
+      stats.byStatus[feedback.status] += 1;
+    }
+  }
+  stats.unreviewed = stats.byStatus.NEW;
+  return stats;
 }
