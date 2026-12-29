@@ -33,6 +33,7 @@
     "health:cards:prod": "node scripts/health/run.mjs --prod --compare auto",
     "health:cards:url": "node scripts/health/run.mjs --compare auto --base",
     "test:health-toolkit": "node tests/health-toolkit.test.mjs",
+    "test:tarot-waite-sources": "node tests/tarot-waite-sources.test.cjs",
     "test:beast-orb-authority": "node tests/beast-orb-terminal.test.cjs && node tests/beast-orb-weapon-life-lock.test.cjs && node tests/beast-orb-energy-batch.test.cjs && node tests/beast-orb-authority.test.cjs",
     "test:card-request-lifecycle": "node --test tests/numerology-request-lifecycle.test.cjs tests/bazi-request-lifecycle.test.cjs tests/red-luan-request-lifecycle.test.cjs",
     "screen:watch": "node scripts/screen-health-monitor.mjs --watch",

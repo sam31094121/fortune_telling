@@ -52,20 +52,9 @@ const EMPTY_WEIGHTS: TarotElementWeights = {
   EARTH: 0,
 };
 
-const FORBIDDEN_TO_ASSERTIVE: Array<[string, string]> = [
-  ['可能', '易經卜卦判定'],
-  ['也許', '易經卜卦判定'],
-  ['或許', '易經卜卦判定'],
-  ['建議可以', '請直接'],
-  ['傾向', '判定為'],
-  ['比較像', '判定為'],
-  ['疑似', '判定為'],
-  ['看起來', '判定為'],
-  ['大概', '已判定'],
-];
-
-function forceAssertiveText(text: string): string {
-  return FORBIDDEN_TO_ASSERTIVE.reduce((current, [from, to]) => current.replaceAll(from, to), text);
+function sourcedMeaningText(card: TarotInterpretationCardInput): string {
+  const meaning = card.baseMeaning.trim();
+  return meaning || '原典未載';
 }
 
 function getDrawnCards(input: TarotInterpretationInput): TarotInterpretationCardInput[] {
@@ -99,8 +88,7 @@ function getElementEntries(weights: TarotElementWeights) {
 function buildCardDetails(cards: TarotInterpretationCardInput[]) {
   return cards.map((card) => {
     const orientationLabel = card.orientation === 'upright' ? '正位' : '逆位';
-    const keywordText = card.keywords.slice(0, 4).join('、');
-    return `${card.positionLabel}：${card.cardName}${orientationLabel}，關鍵字：${keywordText}。${card.baseMeaning}`;
+    return `${card.positionLabel}：${card.cardName}${orientationLabel}。${sourcedMeaningText(card)}`;
   });
 }
 
@@ -258,26 +246,13 @@ function buildCardAnswers(question: string, category: TarotInterpretationInput['
 
   // 簡潔直答原則：每張牌只回答自己管的時間段，一到兩句講完，不重複問題原句、
   // 不塞運算術語（吻合度細節留在 analysisMatrix 後台）、三張之間零矛盾。
-  const pastVerdict = pastScore >= 60
-    ? `過去：你為「${topicWord}」的累積足夠。${past.keywords.slice(0, 2).join('、')}已經到位，今天不是僥倖。`
-    : `過去：你為「${topicWord}」的累積不足。${past.keywords.slice(0, 2).join('、')}是缺口，造成今天的局面。`;
-
-  const presentVerdict = presentScore >= 60
-    ? `現在：成功機率 ${presentScore}%。${dominantElementLabel(present)}元素正旺，立刻推進。`
-    : `現在：成功機率 ${presentScore}%。${dominantElementLabel(present)}元素失衡卡住你，先處理它。`;
-
-  // 未來牌只講綜合結果，與最終判定同一個數字、同一個結論，保證零矛盾
-  const futureVerdict = successProbability >= 60
-    ? `未來：${verdictWord}。綜合達成機率 ${successProbability}%，照這個方向走。`
-    : `未來：${verdictWord}。綜合達成機率 ${successProbability}%，先補最低分的那張牌。`;
-
   const cardAnswers = [
     {
       positionLabel: '過去',
       cardName: past.cardName,
       orientation: past.orientation,
-      cardStory: `${past.cardName}${orientationWord(past)}的牌面精神：${past.baseMeaning}`,
-      directAnswer: pastVerdict,
+      cardStory: `${past.cardName}${orientationWord(past)}：${sourcedMeaningText(past)}`,
+      directAnswer: sourcedMeaningText(past),
       probability: pastScore,
       probabilityLabel: '過去累積充足度',
     },
@@ -285,8 +260,8 @@ function buildCardAnswers(question: string, category: TarotInterpretationInput['
       positionLabel: '現在',
       cardName: present.cardName,
       orientation: present.orientation,
-      cardStory: `${present.cardName}${orientationWord(present)}的牌面精神：${present.baseMeaning}`,
-      directAnswer: presentVerdict,
+      cardStory: `${present.cardName}${orientationWord(present)}：${sourcedMeaningText(present)}`,
+      directAnswer: sourcedMeaningText(present),
       probability: presentScore,
       probabilityLabel: '當下成功機率',
     },
@@ -294,8 +269,8 @@ function buildCardAnswers(question: string, category: TarotInterpretationInput['
       positionLabel: '未來',
       cardName: future.cardName,
       orientation: future.orientation,
-      cardStory: `${future.cardName}${orientationWord(future)}的牌面精神：${future.baseMeaning}`,
-      directAnswer: futureVerdict,
+      cardStory: `${future.cardName}${orientationWord(future)}：${sourcedMeaningText(future)}`,
+      directAnswer: sourcedMeaningText(future),
       probability: futureScore,
       probabilityLabel: '最終達成機率',
     },
@@ -343,27 +318,27 @@ export function generateTarotInterpretation(input: TarotInterpretationInput): Ta
   if (!question) throw new Error('缺少塔羅問題，無法產生解讀。');
 
   const spreadSummary = spreadType === 'three_card'
-    ? `本次三張牌陣已完成：${cardDetails.map((item) => item.split('。')[0]).join('；')}。易經依牌位、正逆位、使用者問題與五元素權重交叉判定，不以單張牌取代整體結論。`
-    : `本次一張牌核心判定已完成：${firstCard.cardName}${firstCard.orientation === 'upright' ? '正位' : '逆位'}鎖定本題主訊號。`;
+    ? `本次三張牌陣：${cardDetails.join(' ')}`
+    : `本次一張牌：${firstCard.cardName}${firstCard.orientation === 'upright' ? '正位' : '逆位'}。${sourcedMeaningText(firstCard)}`;
 
-  const elementDecision = `易經卜卦判定：目前最缺${primaryLabel}元素。請優先補強${primaryLabel}元素。完成後再補${secondaryLabel}元素，最後補${thirdLabel}元素。五元素總權重：${elementText}。第一與第二差距 ${gap} 分。`;
-  const integrationSummary = `${spreadLabel}已產生 Integration Layer 訊號；塔羅提供人格權重、事件權重與象徵權重，不直接覆蓋會員核心五元素。${AI_CORE_JUDGEMENT_PRINCIPLE}`;
+  const elementDecision = `五元素權重：${elementText}。目前權重最高為${primaryLabel}，其次${secondaryLabel}，再次${thirdLabel}。第一與第二差距 ${gap} 分。`;
+  const integrationSummary = `${spreadLabel}已產生整合訊號；塔羅提供人格權重、事件權重與象徵權重，不直接覆蓋會員核心五元素。${AI_CORE_JUDGEMENT_PRINCIPLE}`;
   const { cardAnswers, successProbability, finalVerdict, questionFitMatrix } = buildCardAnswers(question, input.category, drawnCards);
   if (questionFitMatrix) analysisMatrix.push(...questionFitMatrix);
 
+  const sourcedSummary = drawnCards.map((card) => `${card.positionLabel}${card.cardName}${card.orientation === 'upright' ? '正位' : '逆位'}：${sourcedMeaningText(card)}`).join(' ');
+
   return {
-    summary: finalVerdict ?? forceAssertiveText(`${firstCard.cardName}${firstCard.orientation === 'upright' ? '正位' : '逆位'}帶出的核心是「${firstCard.keywords.slice(0, 5).join('、')}」。${firstCard.baseMeaning} ${spreadSummary} ${elementDecision}`),
-    questionConnection: forceAssertiveText(`以「${categoryLabel}」來看，你問的是「${question}」。後端判定本題核心落在${CATEGORY_LENSES[input.category]}；本次塔羅牌陣為${spreadLabel}。結論已鎖定：請優先補強${primaryLabel}元素，完成後再補${secondaryLabel}元素，最後補${thirdLabel}元素，再交由 Integration Layer 與姓名學、八字、紫微、西洋星座、血型等資料共同整合。`),
-    reflectionQuestion: forceAssertiveText(`本次反思只問一件事：我今天要如何用${primaryLabel}元素完成第一個明確行動？${firstCard.reflectionPrompt}`),
-    actionSuggestion: forceAssertiveText(ELEMENT_ACTIONS[primaryElement]),
+    summary: finalVerdict ? `${finalVerdict} ${sourcedSummary}` : `${sourcedSummary} ${spreadSummary}`,
+    questionConnection: `以「${categoryLabel}」來看，你問的是「${question}」。本題核心落在${CATEGORY_LENSES[input.category]}；本次塔羅牌陣為${spreadLabel}。五元素權重排序為${primaryLabel}、${secondaryLabel}、${thirdLabel}。`,
+    reflectionQuestion: firstCard.reflectionPrompt || '原典未載',
+    actionSuggestion: sourcedMeaningText(firstCard),
     disclaimer: TAROT_FIXED_DISCLAIMER,
-    spreadSummary: forceAssertiveText(spreadSummary),
-    elementDecision: forceAssertiveText(elementDecision),
-    integrationSummary: forceAssertiveText(integrationSummary),
-    cardDetails: cardDetails.map(forceAssertiveText),
+    spreadSummary,
+    elementDecision,
+    integrationSummary,
+    cardDetails,
     analysisMatrix,
-    // 逐張直答的文字本身已是斷定語氣，且內含使用者原句與正逆位牌義，
-    // 不再套 forceAssertiveText，避免「可能性」被誤改成「易經卜卦判定性」這類破壞。
     cardAnswers,
     successProbability,
     finalVerdict,

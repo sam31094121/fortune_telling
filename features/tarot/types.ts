@@ -86,6 +86,16 @@ export type TarotVisualKnowledge = {
   };
 };
 
+export type TarotMeaningSource = {
+  book: string;
+  bookZh: string;
+  year: number;
+  chapter: string;
+  cardName: string;
+  gutenbergId: number;
+  citationLabel: string;
+};
+
 export type TarotCard = {
   id: string;
   number?: number;
@@ -98,6 +108,11 @@ export type TarotCard = {
   reversedKeywords: string[];
   uprightMeaning: string;
   reversedMeaning: string;
+  uprightMeaningEn: string;
+  reversedMeaningEn: string;
+  reversedMissing: boolean;
+  source: TarotMeaningSource;
+  reversedSourceChapter?: string;
   reflectionPrompt: string;
   symbolism: string;
   elementWeights: TarotElementWeights;
@@ -124,6 +139,11 @@ export type TarotCardResource = {
   reversedKeywords: string[];
   uprightMeaning: string;
   reversedMeaning: string;
+  uprightMeaningEn: string;
+  reversedMeaningEn: string;
+  reversedMissing: boolean;
+  source: TarotMeaningSource;
+  reversedSourceChapter?: string;
   reflectionPrompt: string;
   symbolism: string;
   elementWeights: TarotElementWeights;

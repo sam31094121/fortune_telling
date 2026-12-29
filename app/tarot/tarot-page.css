@@ -1,0 +1,99 @@
+/* 塔羅頁專用覆寫：不動 app/globals.css。 */
+
+.tarot-brand-mark {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  max-width: 100%;
+}
+
+.tarot-brand-mark__ai,
+.tarot-brand-mark__name {
+  white-space: nowrap !important;
+  display: inline !important;
+}
+
+@media (max-width: 390px) {
+  .tarot-brand-mark {
+    gap: 0.28rem !important;
+  }
+
+  .tarot-brand-mark__ai {
+    font-size: 2.15rem !important;
+  }
+
+  .tarot-brand-mark__name {
+    font-size: 2.05rem !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .tarot-brand-mark__ai {
+    font-size: 1.95rem !important;
+  }
+
+  .tarot-brand-mark__name {
+    font-size: 1.88rem !important;
+  }
+}
+
+.tarot-shuffle-overlay {
+  z-index: 240 !important;
+  gap: 0.45rem !important;
+  padding: 1rem 0.75rem !important;
+}
+
+.tarot-shuffle-overlay__stage {
+  height: min(42vw, 168px) !important;
+}
+
+.tarot-original-shell {
+  min-height: min(62vh, 34rem) !important;
+}
+
+.tarot-original-shell--revealing,
+.tarot-original-shell:has(.reveal--finished) {
+  min-height: 0 !important;
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.6rem !important;
+}
+
+.tarot-original-shell--has-revealed .tarot-original-status,
+.tarot-original-shell--revealing .tarot-original-status,
+.tarot-original-shell:has(.reveal--finished) .tarot-original-status {
+  display: none !important;
+}
+
+.tarot-original-shell--has-revealed .reveal,
+.tarot-original-shell:has(.reveal--finished) .reveal {
+  padding-top: 0.45rem !important;
+}
+
+.tarot-original-shell .growth-detail-drawer > summary,
+.tarot-original-shell .growth-detail-drawer--major > summary {
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.tarot-original-shell .reveal__meaning-en,
+.tarot-original-shell .reveal__meaning-source {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+.tarot-license-footer {
+  margin-top: 0.5rem;
+  padding: 0.9rem 0.2rem 0.2rem;
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.tarot-license-footer a {
+  color: #a5f3fc;
+  text-decoration: underline;
+  text-underline-offset: 0.16rem;
+}

@@ -4,7 +4,6 @@ import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import IdentitySplitSelector from '@/components/IdentitySplitSelector';
-import TarotDeckAdminReview from '@/features/tarot/components/TarotDeckAdminReview';
 import TarotOriginalFortuneTeller from '@/features/tarot/components/TarotOriginalFortuneTeller';
 import { TAROT_CARD_BACK_URL } from '@/features/tarot/constants/cardBack';
 import { TAROT_CARDS } from '@/features/tarot/data/cards';
@@ -60,13 +59,12 @@ export default function TarotPageClient() {
   const [isGenerating, setIsGenerating] = useState(false);
   /** 真實洗牌演出（2026-08-12 依指示）：只做視覺呈現，洗牌順序仍 100% 由後端決定，零改核心 */
   const [isShuffling, setIsShuffling] = useState(false);
-  useCardWait(isGenerating || isShuffling);
+  useCardWait(isGenerating && !isShuffling);
   const [error, setError] = useState('');
   const [tarotQuestion, setTarotQuestion] = useState('');
   const [activeQuestion, setActiveQuestion] = useState('');
   const [activeScope, setActiveScope] = useState<TarotReadingScope>('self');
   const [activeSessionId, setActiveSessionId] = useState('');
-  const [adminMode, setAdminMode] = useState(false);
 
   const cardsById = useMemo(() => new Map(TAROT_CARDS.map((card) => [card.id, card] as const)), []);
   const trimmedQuestionLength = tarotQuestion.trim().length;
@@ -87,7 +85,6 @@ export default function TarotPageClient() {
     setActiveSessionId(record.result.sessionId ?? '');
     setTarotQuestion(record.result.question);
     setError('');
-    setAdminMode(false);
     setStep('theater');
     window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 80);
   }, []);
@@ -97,15 +94,6 @@ export default function TarotPageClient() {
     if (!record) return;
     setDailyRecord(record);
     setTarotQuestion(record.result.question);
-  }, []);
-
-  const openAdminReview = useCallback(() => {
-    setAdminMode(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  const closeAdminReview = useCallback(() => {
-    setAdminMode(false);
   }, []);
 
   const beginShuffle = useCallback(async () => {
@@ -147,7 +135,7 @@ export default function TarotPageClient() {
       const nextDeck = shuffle.shuffleSequence.map((deckCard) => ({
         deckKey: deckCard.deckKey,
         cardId: deckCard.cardId,
-        orientation: 'upright' as const,
+        orientation: deckCard.orientation,
         order: deckCard.shuffleOrder,
       }));
 
@@ -175,7 +163,6 @@ export default function TarotPageClient() {
   }, [isGenerating, restoreDailyRecord, tarotQuestion]);
 
   const resetExperience = useCallback(() => {
-    setAdminMode(false);
     setStep('ready_to_draw');
     setDeck([]);
     setSelectedDeckCards([]);
@@ -214,14 +201,12 @@ export default function TarotPageClient() {
           <Link href="/" className="feature-home-link feature-home-link--cyan shrink-0">
             返回首頁
           </Link>
-          <span className="hidden rounded-full border border-amber-200/25 bg-amber-300/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-amber-100">
-            Tarot Draw 1.0
+          <span className="hidden rounded-full border border-amber-200/25 bg-amber-300/10 px-4 py-2 text-xs font-black tracking-[0.22em] text-amber-100">
+            塔羅抽牌
           </span>
         </div>
 
-        {adminMode && <TarotDeckAdminReview cards={TAROT_CARDS} onClose={closeAdminReview} />}
-
-        {!adminMode && step === 'ready_to_draw' && (
+        {step === 'ready_to_draw' && (
           <div className="tarot-entry-two-card-grid">
           <section className="fortune-card tarot-experience-hero tarot-experience-hero--primary border-cyan-200/25 p-5 sm:p-7">
             <div className="tarot-experience-copy">
@@ -326,14 +311,6 @@ export default function TarotPageClient() {
                       <span className="tarot-question-entry__action-icon" aria-hidden="true">◈</span>
                       <span>{submitLabel}</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={openAdminReview}
-                      className="tarot-question-entry__action tarot-question-entry__library"
-                    >
-                      <span className="tarot-question-entry__action-icon" aria-hidden="true">◫</span>
-                      <span>查看 78 張牌庫</span>
-                    </button>
                   </div>
                 </form>
             </div>
@@ -342,7 +319,7 @@ export default function TarotPageClient() {
           </div>
         )}
 
-        {!adminMode && step === 'theater' && (
+        {step === 'theater' && (
           <TarotOriginalFortuneTeller
             deck={deck}
             cardsById={cardsById}
@@ -353,6 +330,16 @@ export default function TarotPageClient() {
             onComplete={setSelectedDeckCards}
           />
         )}
+
+        <footer className="tarot-license-footer">
+          <p>牌面與音效：Elmar Chavez（CodingWithJiro/freecodecamp-js-fortune-teller），MIT 授權。</p>
+          <p>牌義原文：偉特相關文獻之公有領域本，Project Gutenberg #43548《The Illustrated Key to the Tarot》。</p>
+          <p>
+            <Link href="/tarot-license">查看授權與出處</Link>
+            {' · '}
+            <a href="/THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a>
+          </p>
+        </footer>
       </div>
     </main>
   );

@@ -289,7 +289,7 @@ export default function BeastDuelRitual({ player, opponent, timeline, replay, pa
           >
             <div className={styles.face} aria-hidden={open}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {card && <img src="/tarot/card-back-luxe.png" alt={`${side === 'player' ? '你' : '對手'}的${position}牌背`} />}
+              {card && <img src="/tarot/card-back-luxe.webp" alt={`${side === 'player' ? '你' : '對手'}的${position}牌背`} />}
             </div>
             <div className={`${styles.face} ${styles.front}`} aria-hidden={!open}>
               {card && <>

@@ -1,0 +1,51 @@
+THIRD PARTY NOTICES
+===================
+
+1) Tarot card faces and sound effects
+-------------------------------------
+Project: Veil and Visions / freecodecamp-js-fortune-teller
+Repository: https://github.com/CodingWithJiro/freecodecamp-js-fortune-teller
+Author: Elmar Chavez
+License: MIT
+
+MIT License
+
+Copyright (c) 2025 Elmar Chavez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The card PNG originals used by this site were converted to WebP for delivery.
+The MIT notice above still applies to those derived image files and to the
+sound-effect files kept under public/tarot/freecodecamp-js-fortune-teller/.
+
+
+2) Waite tarot divinatory text
+------------------------------
+Work: The Illustrated Key to the Tarot
+Related author: Arthur Edward Waite
+Source used by this site: Project Gutenberg eBook #43548
+URL: https://www.gutenberg.org/ebooks/43548
+Plain text: https://www.gutenberg.org/files/43548/43548-0.txt
+Status: Public domain in the USA.
+
+Gutenberg catalog notes that L. W. de Laurence issued a facsimile under the
+title The Illustrated Key to the Tarot, and lists Waite as author. Card
+meanings on the tarot page are excerpted from that public-domain text
+(Part III divinatory sections) and translated into Traditional Chinese
+without added interpretation.
