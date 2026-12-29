@@ -148,7 +148,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
                   <div className="mt-2 space-y-1 text-sm font-semibold leading-6 text-white/55">
                     <p><HomeTranslatedText text={"天干十神："} />{detail.stemTenGod}<HomeTranslatedText text={"｜地支主氣："} />{detail.branchMainElement} · {detail.branchMainTenGod}</p>
                     {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                    <p><HomeTranslatedText text={"藏干："} />{hidden.map((h: any) => `${h.roleLabel}${h.stem}${h.element}${h.tenGod}(${Math.round(h.weight * 100)}%)`).join('、')}</p>
+                    <p><HomeTranslatedText text={"藏干："} />{hidden.map((h: any) => `${h.roleLabel}${h.stem}${h.element}${h.tenGod}`).join('、')}</p>
                   </div>
                 )}
               </div>
@@ -161,9 +161,9 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
       <section className="rounded-[20px] border border-white/8 bg-white/[0.03] p-5">
         <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"03｜五行分層統計"} /></h4>
         <div className="mt-3 space-y-2 text-sm font-semibold leading-6 text-white/60">
-          {Object.entries(pc.elementStatistics.percentages).map(([element, percent]) => (
+          {Object.entries(pc.elementStatistics.percentages).map(([element]) => (
             <p key={element}>
-              {element}：{String(percent)}<HomeTranslatedText text={"%（天干"} />{pc.elementStatistics.stems[element] ?? 0}<HomeTranslatedText text={"・地支"} />{pc.elementStatistics.branches[element] ?? 0}<HomeTranslatedText text={"・藏干"} />{pc.elementStatistics.hiddenStems[element] ?? 0}）
+              {element}<HomeTranslatedText text={"（天干"} />{pc.elementStatistics.stems[element] ?? 0}<HomeTranslatedText text={"・地支"} />{pc.elementStatistics.branches[element] ?? 0}<HomeTranslatedText text={"・藏干"} />{pc.elementStatistics.hiddenStems[element] ?? 0}）
             </p>
           ))}
         </div>
@@ -175,7 +175,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <div className="mt-3 flex flex-wrap gap-2">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {pc.tenGodDistribution.ranked.map((item: any) => (
-            <span key={item.tenGod} className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-sm font-bold text-white/70">{item.tenGod} {item.score}</span>
+            <span key={item.tenGod} className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-sm font-bold text-white/70">{item.tenGod}</span>
           ))}
         </div>
       </section>
@@ -191,7 +191,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <div className="mt-3 space-y-1.5">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {pc.strengthFactors.map((f: any) => (
-            <p key={f.id} className="text-sm font-semibold leading-6 text-white/55">・{f.label}（{f.score}）：{f.detail}</p>
+            <p key={f.id} className="text-sm font-semibold leading-6 text-white/55">・{f.label}：{f.detail}</p>
           ))}
         </div>
       </section>
