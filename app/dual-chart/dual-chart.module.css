@@ -3997,6 +3997,32 @@ details[open] > summary .moreHint::after {
   letter-spacing: -0.06em;
   font-size: 12.5pt;
 }
+.printPreview .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  font-size: 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+.printPreview .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th::before {
+  content: "十\A二\A運";
+  white-space: pre;
+  position: absolute;
+  inset: 3px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  color: #f6e2a8;
+  -webkit-text-fill-color: #f6e2a8;
+  font-size: 13pt;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.printPreview.monochrome .fusedChart .baziMain > .pillarGrid tbody tr:nth-child(6) th::before {
+  color: #111;
+  -webkit-text-fill-color: #111;
+}
 .printPreview .fusedChart .baziMain > .elementSummary {
   flex: 1 1 35%;
   min-height: 35%;
@@ -4021,11 +4047,11 @@ details[open] > summary .moreHint::after {
   overflow: hidden;
 }
 .printPreview .fusedChart .seasonStar svg {
-  width: auto !important;
-  height: 100% !important;
+  width: 100% !important;
+  height: auto !important;
   max-width: 100% !important;
   max-height: 100% !important;
-  aspect-ratio: 400 / 436;
+  aspect-ratio: 560 / 400;
   flex: 0 0 auto;
   align-self: center;
 }
