@@ -17,7 +17,12 @@ const L = (file) => load(file, 'zh-Hant', cache);
 // lintAsuraVoice 在 server-only 檔內；測試時去掉那一行直接載入。
 const voiceSrc = fs.readFileSync(path.join(root, 'lib/server/ghost-asura-voice.ts'), 'utf8').replace("import 'server-only';", '');
 const voice = { exports: {} };
-new Function('module', 'exports', ts.transpileModule(voiceSrc, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText)(voice, voice.exports);
+const voiceCode = ts.transpileModule(voiceSrc, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+}).outputText;
+new Function('module', 'exports', 'require', voiceCode)(voice, voice.exports, (id) =>
+  id.startsWith('@/') ? L(id.slice(2) + '.ts') : require(id)
+);
 const { lintAsuraVoice } = voice.exports;
 
 const { parseBirthDate, buildNineGridStudy } = L('lib/nine-grid-numbers.ts');

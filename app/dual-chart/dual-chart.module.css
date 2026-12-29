@@ -2082,16 +2082,16 @@ details[open] > summary .moreHint::after {
 .printPreview:not(.monochrome) .summaryGrid.elementReading > div[data-reading] dd [data-element-label='土'] { color: #8b3f12 !important; -webkit-text-fill-color: #8b3f12; }
 
 /* 流年命宮醒目標示：與本命命宮紫底、身宮綠底分開，手機／桌面／列印都用邊框與徽章辨識。 */
-.flowYearLifeSummary,.flowYearLifeCenter{margin:0;padding:8px 10px;border:2px solid #f0c14b;border-radius:10px;background:#4a220c;color:#ffe7a3;font-size:14px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
-.flowYearLifeCenter{font-size:12px;padding:6px 8px}
+.flowYearLifeSummary,.flowYearLifeCenter{margin:0;padding:8px 10px;border:2px solid #f0c14b;border-radius:10px;background:#4a220c;color:#ffe7a3;font-size:calc(14px * var(--ts, 1));font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.flowYearLifeCenter{font-size:calc(12px * var(--ts, 1));padding:6px 8px}
 .flowYearLife{background:#4a1c12!important;box-shadow:inset 0 0 0 3px #f0c14b,inset 0 0 0 6px #c43b2a;z-index:1}
 .life.flowYearLife{background:#4a1c12!important}
 .body.flowYearLife{background:#4a1c12!important}
-.flowYearLifeBadge{display:inline-block;max-width:100%;padding:2px 7px;border-radius:999px;background:#c43b2a;color:#fff7d6;font-size:11px;font-weight:900;line-height:1.35;letter-spacing:.01em;overflow-wrap:anywhere;white-space:normal}
+.flowYearLifeBadge{display:inline-block;max-width:100%;padding:2px 7px;border-radius:999px;background:#c43b2a;color:#fff7d6;font-size:calc(11px * var(--ts, 1));font-weight:900;line-height:1.35;letter-spacing:.01em;overflow-wrap:anywhere;white-space:normal}
 @media(max-width:767px){
- .flowYearLifeSummary{font-size:13px;padding:8px}
- .flowYearLifeBadge{font-size:10px;padding:2px 5px}
- .ziweiScroll .flowYearLifeBadge{font-size:10px}
+ .flowYearLifeSummary{font-size:calc(13px * var(--ts, 1));padding:8px}
+ .flowYearLifeBadge{font-size:calc(10px * var(--ts, 1));padding:2px 5px}
+ .ziweiScroll .flowYearLifeBadge{font-size:calc(10px * var(--ts, 1))}
 }
 .printPreview .flowYearLifeSummary,.printPreview .flowYearLifeCenter{background:#fff4d6!important;color:#6b1d16!important;border:2px solid #9b2f2a!important}
 .printPreview .flowYearLife{background:#fff4d6!important;border:3px solid #9b2f2a!important;box-shadow:none!important}

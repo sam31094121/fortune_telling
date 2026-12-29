@@ -1,50 +1,290 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { HOME_TRUST_EPOCH, isHomeTrustSnapshot, type HomeTrustKind, type HomeTrustSnapshot } from '@/lib/home-trust-contract';
+import {
+  applyHomeTrustLocalIncrement,
+  cacheHomeTrustCloudSnapshot,
+  clearHomeTrustPendingVote,
+  readHomeTrustFallbackSnapshot,
+  readHomeTrustLastVote,
+  readHomeTrustReadyLocalSnapshot,
+  readHomeTrustLocalFeedback,
+  readHomeTrustPendingVotes,
+  removeHomeTrustLocalFeedback,
+  type HomeTrustVoteChoice,
+} from '@/lib/home-trust-local-fallback';
+import {
+  HOME_TRUST_READ_INTERVAL_MS,
+  HOME_TRUST_VISIBLE_COOLDOWN_MS,
+  createSharedHomeTrustRead,
+  homeTrustStatusNote,
+  newHomeTrustEventId,
+  shouldRefreshHomeTrust,
+} from '@/lib/home-trust-sync';
+
+export { newHomeTrustEventId };
+
 const UPDATE_EVENT = 'home-trust-v2-confirmed';
-export function newHomeTrustEventId() {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  bytes[6] = (bytes[6] & 15) | 64;
-  bytes[8] = (bytes[8] & 63) | 128;
-  const hex = Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
-  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+
+type HomeTrustUpdateDetail = HomeTrustSnapshot & { force?: boolean };
+
+type SharedHomeTrustState = {
+  counts: HomeTrustSnapshot | null;
+  lastVote: HomeTrustVoteChoice | null;
+  offline: boolean;
+  checking: boolean;
+  message: string;
+};
+
+const SERVER_STATE: SharedHomeTrustState = { counts: null, lastVote: null, offline: false, checking: false, message: '' };
+
+let sharedState: SharedHomeTrustState = { ...SERVER_STATE };
+let cloudLive = false;
+let lastReadAt = 0;
+let subscriberCount = 0;
+let pollTimer: number | null = null;
+let flushInFlight: Promise<void> | null = null;
+const listeners = new Set<() => void>();
+
+function browserStorage() {
+  try { return window.localStorage; } catch { return null; }
 }
+
+async function readJson(response: Response) {
+  try { return await response.json(); } catch { return null; }
+}
+
+function emit() {
+  listeners.forEach(listener => listener());
+}
+
+function setSharedState(next: SharedHomeTrustState) {
+  sharedState = next;
+  emit();
+}
+
+function keepHigherCounts(previous: HomeTrustSnapshot | null, next: HomeTrustSnapshot) {
+  if (!previous) return next;
+  return {
+    epoch: next.epoch,
+    agreeCount: Math.max(previous.agreeCount, next.agreeCount),
+    disagreeCount: Math.max(previous.disagreeCount, next.disagreeCount),
+    viewCount: Math.max(previous.viewCount, next.viewCount),
+    revision: Math.max(previous.revision, next.revision),
+  };
+}
+
+function acceptCloud(value: HomeTrustSnapshot) {
+  const recovering = !cloudLive;
+  cacheHomeTrustCloudSnapshot(browserStorage(), value);
+  cloudLive = true;
+  const counts = recovering || !sharedState.counts || value.revision >= sharedState.counts.revision
+    ? value
+    : keepHigherCounts(sharedState.counts, value);
+  setSharedState({
+    counts,
+    lastVote: readHomeTrustLastVote(browserStorage()),
+    offline: false,
+    checking: false,
+    message: '',
+  });
+  return recovering;
+}
+
+function acceptFallback(value: HomeTrustSnapshot) {
+  cloudLive = false;
+  setSharedState({
+    counts: keepHigherCounts(sharedState.counts, value),
+    lastVote: readHomeTrustLastVote(browserStorage()),
+    offline: true,
+    checking: false,
+    message: '',
+  });
+}
+
+async function postHomeTrustKind(kind: HomeTrustKind, eventId: string) {
+  const response = await fetch(`/api/home-trust/${kind}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ epoch: HOME_TRUST_EPOCH, eventId }),
+    signal: AbortSignal.timeout(8000),
+  });
+  const data = await readJson(response);
+  if (!response.ok || !data?.ok || !isHomeTrustSnapshot(data)) throw new Error('unavailable');
+  return data as HomeTrustSnapshot;
+}
+
+async function flushPendingHomeTrust() {
+  if (flushInFlight) return flushInFlight;
+  flushInFlight = (async () => {
+    const storage = browserStorage();
+    for (const pending of readHomeTrustPendingVotes(storage)) {
+      try {
+        const data = await postHomeTrustKind(pending.kind, pending.eventId);
+        clearHomeTrustPendingVote(storage, pending.eventId);
+        acceptCloud(data);
+        window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: { ...data, force: true } }));
+      } catch {
+        return;
+      }
+    }
+    for (const item of readHomeTrustLocalFeedback(storage)) {
+      try {
+        const response = await fetch('/api/home-trust/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            vote: item.vote,
+            message: item.message,
+            category: item.category,
+            clientId: item.clientId,
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        let data: { success?: boolean } | null = null;
+        try { data = await response.json(); } catch { data = null; }
+        if (!response.ok || !data?.success) return;
+        removeHomeTrustLocalFeedback(storage, item.clientId);
+      } catch {
+        return;
+      }
+    }
+  })().finally(() => {
+    flushInFlight = null;
+  });
+  return flushInFlight;
+}
+
+async function loadHomeTrustSnapshot() {
+  lastReadAt = Date.now();
+  try {
+    const response = await fetch('/api/home-trust', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    const data = await readJson(response);
+    if (!response.ok || !data?.ok || !isHomeTrustSnapshot(data)) throw new Error('unavailable');
+    const recovering = acceptCloud(data);
+    if (recovering) window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: { ...data, force: true } }));
+    await flushPendingHomeTrust();
+  } catch {
+    acceptFallback(readHomeTrustFallbackSnapshot(browserStorage()));
+  }
+}
+
+const readHomeTrustShared = createSharedHomeTrustRead(loadHomeTrustSnapshot);
+
+function refreshIfVisible(force = false) {
+  if (typeof document === 'undefined') return;
+  if (!shouldRefreshHomeTrust(document.visibilityState)) return;
+  if (!force && Date.now() - lastReadAt < HOME_TRUST_VISIBLE_COOLDOWN_MS) return;
+  void readHomeTrustShared();
+}
+
+function onVisibleChange() {
+  if (shouldRefreshHomeTrust(document.visibilityState)) refreshIfVisible(false);
+}
+
+function onOnline() {
+  refreshIfVisible(true);
+}
+
+function startHomeTrustSync() {
+  if (!(sharedState.counts && Date.now() - lastReadAt < HOME_TRUST_VISIBLE_COOLDOWN_MS)) {
+    void readHomeTrustShared();
+  }
+  pollTimer = window.setInterval(() => refreshIfVisible(true), HOME_TRUST_READ_INTERVAL_MS);
+  window.addEventListener('online', onOnline);
+  document.addEventListener('visibilitychange', onVisibleChange);
+}
+
+function stopHomeTrustSync() {
+  if (pollTimer != null) window.clearInterval(pollTimer);
+  pollTimer = null;
+  window.removeEventListener('online', onOnline);
+  document.removeEventListener('visibilitychange', onVisibleChange);
+}
+
+function subscribeHomeTrust(listener: () => void) {
+  listeners.add(listener);
+  subscriberCount += 1;
+  if (subscriberCount === 1) startHomeTrustSync();
+  return () => {
+    listeners.delete(listener);
+    subscriberCount = Math.max(0, subscriberCount - 1);
+    if (subscriberCount === 0) stopHomeTrustSync();
+  };
+}
+
+function hydrateLocalCacheIfNeeded() {
+  if (typeof window === 'undefined' || sharedState.counts) return;
+  const ready = readHomeTrustReadyLocalSnapshot(browserStorage());
+  if (!ready) return;
+  sharedState = {
+    counts: ready,
+    lastVote: readHomeTrustLastVote(browserStorage()),
+    offline: false,
+    checking: true,
+    message: '',
+  };
+}
+
+function getHomeTrustSnapshot() {
+  hydrateLocalCacheIfNeeded();
+  return sharedState;
+}
+
+function getHomeTrustServerSnapshot() {
+  return SERVER_STATE;
+}
+
 export function useHomeTrust() {
-  const [counts, setCounts] = useState<HomeTrustSnapshot | null>(null);
-  const [message, setMessage] = useState('');
-  const accept = useCallback((value: unknown) => {
-    if (!isHomeTrustSnapshot(value)) return;
-    setCounts(previous => !previous || value.revision >= previous.revision ? value : previous);
-  }, []);
-  const read = useCallback(async () => {
-    try {
-      const response = await fetch('/api/home-trust', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
-      const data = await response.json();
-      if (!response.ok || !data.ok || !isHomeTrustSnapshot(data)) throw new Error('unavailable');
-      accept(data); setMessage('');
-    } catch { setMessage('暫時無法取得，請稍後重試。'); }
-  }, [accept]);
+  const state = useSyncExternalStore(subscribeHomeTrust, getHomeTrustSnapshot, getHomeTrustServerSnapshot);
+  const [, setTick] = useState(0);
+
   useEffect(() => {
-    void read();
-    const updated = (event: Event) => accept((event as CustomEvent).detail);
-    const visible = () => { if (!document.hidden) void read(); };
-    const timer = window.setInterval(visible, 30000);
+    const updated = (event: Event) => {
+      const detail = (event as CustomEvent<HomeTrustUpdateDetail>).detail;
+      if (!isHomeTrustSnapshot(detail)) return;
+      if (!sharedState.counts || detail.force || detail.revision >= sharedState.counts.revision) {
+        setSharedState({
+          ...sharedState,
+          counts: detail.force ? detail : keepHigherCounts(sharedState.counts, detail),
+          lastVote: readHomeTrustLastVote(browserStorage()),
+          checking: detail.force ? false : sharedState.checking,
+          offline: detail.force ? false : sharedState.offline,
+        });
+      }
+      setTick(value => value + 1);
+    };
     window.addEventListener(UPDATE_EVENT, updated);
-    window.addEventListener('online', visible);
-    document.addEventListener('visibilitychange', visible);
-    return () => { clearInterval(timer); window.removeEventListener(UPDATE_EVENT, updated); window.removeEventListener('online', visible); document.removeEventListener('visibilitychange', visible); };
-  }, [accept, read]);
+    return () => window.removeEventListener(UPDATE_EVENT, updated);
+  }, []);
+
   const submit = useCallback(async (kind: HomeTrustKind, eventId: string) => {
     try {
-      const response = await fetch(`/api/home-trust/${kind}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ epoch: HOME_TRUST_EPOCH, eventId }), signal: AbortSignal.timeout(8000) });
-      const data = await response.json();
-      if (!response.ok || !data.ok || !isHomeTrustSnapshot(data)) throw new Error(data.message || '暫時無法取得，請稍後重試。');
-      accept(data); setMessage(''); window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: data }));
+      const data = await postHomeTrustKind(kind, eventId);
+      clearHomeTrustPendingVote(browserStorage(), eventId);
+      const recovering = acceptCloud(data);
+      window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: recovering ? { ...data, force: true } : data }));
+      if (recovering) await flushPendingHomeTrust();
       return true;
-    } catch (error) { setMessage(error instanceof Error ? error.message : '暫時無法取得，請稍後重試。'); return false; }
-  }, [accept]);
-  return { counts, message, submit };
+    } catch {
+      const snapshot = applyHomeTrustLocalIncrement(browserStorage(), kind, eventId);
+      acceptFallback(snapshot);
+      window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: snapshot }));
+      return false;
+    }
+  }, []);
+
+  return {
+    counts: state.counts,
+    message: state.message,
+    submit,
+    lastVote: state.lastVote,
+    offline: state.offline,
+    checking: state.checking,
+    statusNote: homeTrustStatusNote(state.checking, state.offline),
+  };
 }
+
 export function useHomeVote() {
   const state = useHomeTrust();
   const pending = useRef<Partial<Record<'agree' | 'disagree', string>>>({});

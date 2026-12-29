@@ -28,6 +28,21 @@ export function conversationBasis(display: AsuraDisplay, section?: AsuraDisplayS
   });
 }
 
+// SKILL_LOCK「有據必斷」：只依本盤當段取材。行動提醒來自整盤，不推斷個人處境。
+function selectConversationEvidence(display: AsuraDisplay, topic: AsuraConversationTopic, intent: AsuraConversationIntent, voice: AsuraThreeCoreVoice | null) {
+  const section = display.sections.find(item => item.key === sectionKeys[topic]);
+  const basis = intent === 'why' ? conversationBasis(display, section) : [];
+  const action = intent === 'summary' ? undefined : nonempty([voice?.lines.find(line => line.label === '斷語')?.text])[0];
+  if (intent === 'action') return { basis, action, pieces: nonempty([action]) };
+  if (intent === 'why') return { basis, action, pieces: basis.map(item => item.columnLabel + '・' + item.name + '\n' + item.text) };
+
+  // 主判優先。僅在整段缺失時使用同段既有分段或引言，不借別的時段補答。
+  let pieces = nonempty([section?.narrative]);
+  if (!pieces.length) pieces = nonempty((section?.blocks ?? []).map(block => block.text));
+  if (!pieces.length) pieces = nonempty([section?.lead]);
+  return { basis, action, pieces };
+}
+
 /** Compose the bounded guide from server output, never from a client-supplied display. */
 export function conversationFromDisplay(display: AsuraDisplay, topic: AsuraConversationTopic, intent: AsuraConversationIntent, voice: AsuraThreeCoreVoice | null): AsuraConversationResponse {
   const step: AsuraConversationResponse['step'] = intent === 'summary'
@@ -38,21 +53,12 @@ export function conversationFromDisplay(display: AsuraDisplay, topic: AsuraConve
   const unavailable = (answer: string): AsuraConversationResponse => ({ status: 'UNAVAILABLE', topic, intent, step, answer, options: [], scopeNote });
   if (display.ageGate?.status === 'WITHHELD') return unavailable(display.ageGate.message || '目前無法提供這段解說。');
   if (!display.audit.listing.ok || display.hourAssumed) return unavailable('目前資料核對未完成，暫時無法取得。');
-  const section = display.sections.find((item) => item.key === sectionKeys[topic]);
-  const basis = conversationBasis(display, section);
-  const action = nonempty([voice?.lines.find((line) => line.label === '斷語')?.text])[0];
+  const { basis, action, pieces } = selectConversationEvidence(display, topic, intent, voice);
   const options = [
     ...(intent === 'summary' ? [{ id: 'intent:why', label: '看依據' }] : []),
     ...(intent === 'why' && action ? [{ id: 'intent:action', label: '看行動提醒' }] : []),
     ...Object.entries(topics).filter(([key]) => key !== topic && display.sections.some((item) => item.key === sectionKeys[key as AsuraConversationTopic] && Boolean(item.narrative || item.blocks?.length || item.lead))).map(([key, label]) => ({ id: `topic:${key}`, label })),
   ];
-  let pieces: string[] = [];
-  if (intent === 'action') pieces = nonempty([action]);
-  else if (section && intent === 'summary') {
-    pieces = nonempty([section.narrative]);
-    if (!pieces.length) pieces = nonempty((section.blocks ?? []).map((block) => block.text));
-    if (!pieces.length) pieces = nonempty([section.lead]);
-  } else if (intent === 'why') pieces = basis.map((item) => `${item.columnLabel}・${item.name}\n${item.text}`);
   return {
     status: pieces.length ? 'READY' : 'UNAVAILABLE', topic, intent, step,
     answer: pieces.length ? pieces.join('\n\n') : intent === 'why' ? '這段解說目前沒有可對應的印記依據，不補作判斷。' : '這份解說目前沒有對應內容。', options,

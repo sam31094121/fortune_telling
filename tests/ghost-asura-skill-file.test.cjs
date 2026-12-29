@@ -40,7 +40,12 @@ const same = (a, b, msg) => { checks += 1; assert.equal(JSON.stringify(a), JSON.
 // lintAsuraVoice 在 server-only 檔內；測試時去掉那一行直接載入。
 const voiceSrc = read('lib/server/ghost-asura-voice.ts').replace("import 'server-only';", '');
 const voice = { exports: {} };
-new Function('module', 'exports', ts.transpileModule(voiceSrc, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText)(voice, voice.exports);
+const voiceCode = ts.transpileModule(voiceSrc, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+}).outputText;
+new Function('module', 'exports', 'require', voiceCode)(voice, voice.exports, (id) =>
+  id.startsWith('@/') ? L(id.slice(2) + '.ts') : require(id)
+);
 
 const fileMod = L('lib/ghost-asura-skill-file.ts');
 const alias = L('lib/asura-display-alias.ts');
