@@ -3740,20 +3740,24 @@ details[open] > summary .moreHint::after {
   align-content: stretch;
   min-height: 0;
 }
-.printPreview .fusedChart .baziMain > .pillarGrid { font-size: 14.5pt; }
+.printPreview .fusedChart .baziMain > .pillarGrid {
+  font-size: 16pt;
+  flex: 0 0 53%;
+  height: 53%;
+}
 .printPreview .fusedChart .baziMain > .pillarGrid .largeGlyph td {
-  font-size: 26pt;
-  padding-block: 1px;
-  line-height: 1;
+  font-size: 28pt;
+  padding-block: 6px;
+  line-height: 1.12;
 }
 .printPreview .fusedChart .baziMain > .pillarGrid td .stack,
 .printPreview .fusedChart .baziMain > .pillarGrid td {
-  line-height: 1.08;
+  line-height: 1.32;
 }
 .printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li,
 .printPreview .fusedChart .baziMain > .pillarGrid .embeddedShenShaRow .shenshaPillars li a {
-  font-size: 15.5px !important;
-  line-height: 1.08 !important;
+  font-size: 17px !important;
+  line-height: 1.42 !important;
 }
 .printPreview .fusedChart .baziSidebar .summaryGrid.elementReading dt {
   font-size: 10.5pt !important;
@@ -3777,10 +3781,15 @@ details[open] > summary .moreHint::after {
   font-size: 12.5px;
 }
 .printPreview .fusedChart .relations h3 { font-size: 14px; }
-.printPreview .fusedChart .baziMain > .luckGrid { font-size: 13px; margin-top: 0.6mm; }
-.printPreview .fusedChart .baziMain > .luckGrid b { font-size: 19.5px; }
+.printPreview .fusedChart .baziMain > .luckGrid {
+  font-size: 13.5px;
+  margin-top: 1mm;
+  flex: 0 0 10%;
+  height: 10%;
+}
+.printPreview .fusedChart .baziMain > .luckGrid b { font-size: 20.5px; }
 .printPreview .fusedChart .baziMain > .luckGrid th,
-.printPreview .fusedChart .baziMain > .luckGrid td { padding-block: 2px; }
+.printPreview .fusedChart .baziMain > .luckGrid td { padding-block: 4px; }
 .printPreview .fusedChart .birthBand > .ownerNameField { min-height: 11mm; }
 .printPreview .fusedChart .birthBand { padding-block: 1mm; }
 .printPreview .fusedChart .ownerNameText { font-size: 20pt; }
@@ -3989,38 +3998,39 @@ details[open] > summary .moreHint::after {
   font-size: 12.5pt;
 }
 .printPreview .fusedChart .baziMain > .elementSummary {
-  flex: 1 1 auto;
+  flex: 1 1 35%;
+  min-height: 35%;
   width: 100%;
   align-self: stretch;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow: visible;
+  overflow: hidden;
 }
 .printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
 .printPreview .fusedChart .seasonStar {
   width: 100% !important;
   max-width: none !important;
-  height: auto;
+  height: 100%;
   flex: 1 1 auto;
   min-height: 0;
-  margin: 0.4mm 0 0 !important;
+  margin: 0.6mm 0 0 !important;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
 }
 .printPreview .fusedChart .seasonStar svg {
-  width: 100% !important;
-  height: auto !important;
+  width: auto !important;
+  height: 100% !important;
   max-width: 100% !important;
-  max-height: none !important;
-  aspect-ratio: 400 / 412;
+  max-height: 100% !important;
+  aspect-ratio: 400 / 436;
   flex: 0 0 auto;
   align-self: center;
 }
 .printPreview .fusedChart .seasonStar svg text[data-ten-god-label] {
-  font-size: 26px !important;
+  paint-order: stroke fill;
 }
 .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid {
   border-color: #a7843e !important;
