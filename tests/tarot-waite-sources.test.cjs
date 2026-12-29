@@ -43,6 +43,14 @@ for (const phrase of leftoverSelfWritten) {
 
 assert.equal(cardsSource.includes('rank.upright}${theme.upright}'), false, '不得再用數字句＋花色句拼接牌義');
 assert.equal(interpretationSource.includes('的牌面精神：'), false, '自動解讀不得再自編牌面精神句');
+assert.equal(interpretationSource.includes('直答'), false, '自動解讀不得再輸出直答句');
+assert.equal(interpretationSource.includes('successProbability'), false, '自動解讀不得再輸出達成機率');
+assert.equal(interpretationSource.includes('五元素權重'), false, '自動解讀不得再輸出五元素分數');
+
+const resultUi = fs.readFileSync(path.join(ROOT, 'features/tarot/components/TarotOriginalFortuneTeller.tsx'), 'utf8');
+for (const banned of ['successProbability', '最終達成機率', '直答', 'probabilityLabel', '五元素']) {
+  assert.equal(resultUi.includes(banned), false, `結果頁仍顯示「${banned}」`);
+}
 
 for (const id of cardIds) {
   const card = meanings.cards[id];

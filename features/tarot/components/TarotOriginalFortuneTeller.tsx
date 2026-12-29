@@ -532,83 +532,61 @@ export default function TarotOriginalFortuneTeller({
           {finished && aiReadingState === 'ready' && aiReading && (
             <div className="space-y-3">
               <div className="rounded-[28px] border border-amber-300/35 bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.22),rgba(16,185,129,0.12)_42%,rgba(15,23,42,0.88)_100%)] p-5 shadow-[0_0_44px_rgba(251,191,36,0.16)]">
-                <p className="text-[11px] font-black uppercase tracking-[0.22em] text-amber-200">易經最終判定</p>
-                {typeof aiReading.interpretation.successProbability === 'number' && (
-                  <div className="mt-3 flex items-center gap-3">
-                    <span className="text-4xl font-black text-amber-50">{aiReading.interpretation.successProbability}%</span>
-                    <span className="text-sm font-bold leading-6 text-amber-200">綜合三張牌的<br />最終達成機率</span>
+                <p className="text-[11px] font-black tracking-[0.22em] text-amber-200">本次問題</p>
+                <p className="mt-3 text-base font-semibold leading-8 text-amber-50">{aiReading.interpretation.questionTitle || question}</p>
+                {aiReading.interpretation.classicalUnavailable ? (
+                  <p className="mt-4 text-base font-semibold leading-8 text-amber-50">{aiReading.interpretation.classicalUnavailable}</p>
+                ) : (
+                  <div className="mt-4 space-y-3">
+                    {aiReading.interpretation.classicalHexagramName && (
+                      <p className="text-base font-black leading-7 text-amber-50">本卦：{aiReading.interpretation.classicalHexagramName}</p>
+                    )}
+                    {aiReading.interpretation.classicalPassages?.map((passage) => (
+                      <article key={passage.id} className="rounded-2xl border border-amber-200/20 bg-black/20 px-4 py-4">
+                        <p className="text-sm font-black leading-7 text-amber-100">{passage.title}</p>
+                        <p className="mt-2 text-base font-semibold leading-8 text-amber-50">{passage.text}</p>
+                        <p className="mt-2 text-sm leading-6 text-amber-100">
+                          {passage.url ? <a href={passage.url} target="_blank" rel="noreferrer">{passage.citation}</a> : passage.citation}
+                        </p>
+                      </article>
+                    ))}
                   </div>
                 )}
-                <p className="mt-3 text-base font-semibold leading-8 text-amber-50">{aiReading.interpretation.summary}</p>
-                <p className="mt-4 rounded-2xl border border-amber-200/20 bg-black/20 px-4 py-4 text-base font-black leading-7 text-amber-50">立即行動：{aiReading.interpretation.actionSuggestion}</p>
               </div>
-
-              {aiReading.interpretation.cardAnswers?.map((answer, index) => (
-                <article key={`${answer.positionLabel}-${answer.cardName}`} className="rounded-[24px] border border-cyan-200/25 bg-slate-950/70 p-5">
-                  {/* 2026-10-17 tarot QA：手機上機率膠囊太寬，標題被擠成每行兩個字；改成放不下時膠囊換到下一行。 */}
-                  <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                    <p className="w-full text-[11px] font-black uppercase tracking-[0.2em] text-cyan-200 sm:w-auto">
-                      第{['一', '二', '三'][index] ?? index + 1}張・{answer.positionLabel}｜{answer.cardName}{answer.orientation === 'upright' ? '正位' : '逆位'}
-                    </p>
-                    <p className="shrink-0 rounded-full border border-cyan-200/30 bg-cyan-400/10 px-3 py-1 text-sm font-black text-cyan-100">
-                      {answer.probabilityLabel} {answer.probability}%
-                    </p>
-                  </header>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-800" role="img" aria-label={`${answer.probabilityLabel} ${answer.probability}%`}>
-                    <div
-                      className={`h-full rounded-full ${answer.probability >= 60 ? 'bg-emerald-400' : 'bg-rose-400'}`}
-                      style={{ width: `${answer.probability}%` }}
-                    />
-                  </div>
-                  <p className="mt-4 text-sm font-semibold leading-7 text-[color:var(--text-sub)]">{answer.cardStory}</p>
-                  <p className="mt-3 rounded-2xl border border-cyan-200/15 bg-black/25 px-4 py-3 text-base font-bold leading-8 text-cyan-50">{answer.directAnswer}</p>
-                </article>
-              ))}
 
               <details className="growth-detail-drawer growth-detail-drawer--major">
                 <summary>查看 易經精華分析</summary>
                 <div className="mt-3 space-y-3">
-                  <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{aiReading.interpretation.questionConnection}</p>
-                  <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{aiReading.interpretation.elementDecision}</p>
-                  <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{aiReading.interpretation.reflectionQuestion}</p>
+                  {aiReading.interpretation.classicalUnavailable ? (
+                    <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{aiReading.interpretation.classicalUnavailable}</p>
+                  ) : (
+                    aiReading.interpretation.classicalPassages?.map((passage) => (
+                      <div key={`essence-${passage.id}`}>
+                        <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{passage.title}</p>
+                        <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{passage.text}</p>
+                        <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{passage.citation}</p>
+                      </div>
+                    ))
+                  )}
                 </div>
               </details>
 
               <details className="growth-detail-drawer">
                 <summary>查看完整專業資料（易經牌陣交叉判定）</summary>
                 <div className="mt-3 space-y-2">
-                  <p>{aiReading.interpretation.spreadSummary}</p>
-                  <p>{aiReading.interpretation.integrationSummary}</p>
-                  {aiReading.interpretation.analysisMatrix?.map((line) => <p key={line}>{line}</p>)}
-                  <p className="pt-2 text-[0.7rem] opacity-75">{aiReading.interpretation.disclaimer}</p>
+                  {aiReading.interpretation.classicalUnavailable ? (
+                    <p>{aiReading.interpretation.classicalUnavailable}</p>
+                  ) : (
+                    aiReading.interpretation.classicalPassages?.map((passage) => (
+                      <div key={`full-${passage.id}`}>
+                        <p>{passage.title}</p>
+                        <p>{passage.text}</p>
+                        <p>{passage.citation}</p>
+                      </div>
+                    ))
+                  )}
                 </div>
               </details>
-
-              {scope === 'self' && (
-                <section className="tarot-daily-quest" aria-label="今日關卡">
-                  <div className="tarot-daily-quest__header">
-                    <div>
-                      <p>今日關卡</p>
-                      <h2>{questProgress?.completedDay === todayInTaipei() ? '今天已完成' : '把這張牌帶進今天'}</h2>
-                    </div>
-                    <span>覺察值 {questProgress?.totalCompleted ?? 0}</span>
-                  </div>
-                  {!questStarted && questProgress?.completedDay !== todayInTaipei() && (
-                    <button type="button" className="tarot-daily-quest__start" onClick={() => setQuestStarted(true)}>
-                      開啟 20 秒關卡
-                    </button>
-                  )}
-                  {questStarted && questProgress?.completedDay !== todayInTaipei() && (
-                    <div className="tarot-daily-quest__mission">
-                      <p>{aiReading.interpretation.actionSuggestion}</p>
-                      <button type="button" onClick={completeTodayQuest}>我今天會做到</button>
-                    </div>
-                  )}
-                  {questProgress?.completedDay === todayInTaipei() && (
-                    <p className="tarot-daily-quest__done">已記下今天的一步；明天回來，會接續你的下一個關卡。</p>
-                  )}
-                </section>
-              )}
             </div>
           )}
 
@@ -618,7 +596,7 @@ export default function TarotOriginalFortuneTeller({
               <h2>{growthSyncState === 'saved' ? '塔羅牌任務已完成，易經個人成長中心已更新。' : '塔羅牌單次任務已完成。'}</h2>
               <p>
                 {growthSyncState === 'saved'
-                  ? `本次三張牌、${drawnCards.map((item) => `${item.card.nameZh}${item.deckCard.orientation === 'upright' ? '正位' : '逆位'}`).join('、')}與五元素訊號已寫入成長中心。回到首頁後會顯示 8/8，並可開啟 易經個人成長中心。`
+                  ? `本次三張牌、${drawnCards.map((item) => `${item.card.nameZh}${item.deckCard.orientation === 'upright' ? '正位' : '逆位'}`).join('、')}已寫入成長中心。回到首頁後會顯示 8/8，並可開啟 易經個人成長中心。`
                   : '這次是親朋好友模式，只保留本次抽牌結果，不寫入你的會員成長中心。'}
               </p>
               {growthSyncState === 'saved' && (

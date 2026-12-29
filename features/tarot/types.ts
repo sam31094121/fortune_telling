@@ -283,6 +283,14 @@ export type TarotCardAnswer = {
   probabilityLabel: string; // 這個數字代表什麼（如「準備充足度」「當下成功機率」「最終達成機率」）
 };
 
+export type TarotClassicalPassageView = {
+  id: string;
+  title: string;
+  text: string;
+  citation: string;
+  url: string;
+};
+
 export type TarotInterpretationOutput = {
   summary: string;
   questionConnection: string;
@@ -294,9 +302,13 @@ export type TarotInterpretationOutput = {
   integrationSummary?: string;
   cardDetails?: string[];
   analysisMatrix?: string[];
-  cardAnswers?: TarotCardAnswer[]; // 三張牌逐張直答（過去／現在／未來）
-  successProbability?: number; // 綜合三張牌後的最終達成機率
-  finalVerdict?: string; // 一句話直接回答使用者的問題
+  cardAnswers?: TarotCardAnswer[];
+  successProbability?: number;
+  finalVerdict?: string;
+  questionTitle?: string;
+  classicalHexagramName?: string;
+  classicalPassages?: TarotClassicalPassageView[];
+  classicalUnavailable?: string;
 };
 
 export type TarotReadinessItem = {
