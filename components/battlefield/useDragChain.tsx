@@ -94,10 +94,18 @@ export function useDragChain(board: Board, enabled: boolean, onRelease: (path: C
   /** 早按：演出還沒結束（enabled=false）就先按住起點的那一筆。放開前只要手指沒離開那一格、那一格的珠子也沒變，
    *  解鎖後手指一動就從那一格開始連；離開過、珠子換過或放開，就作廢（不會替玩家起一條他沒看到的路線）。 */
   const early = useRef<{ id: number; r: number; c: number; el: unknown; mp: number; ok: boolean } | null>(null);
+  // One contact owns the entire gesture, including an early hold during refill.
+  const owner = useRef<number | null>(null);
+  const capture = (id: number) => {
+    owner.current = id;
+    try { ref.current?.setPointerCapture(id); } catch { /* 部分瀏覽器不支援 */ }
+  };
   const onPointerDown = (e: RPointerEvent<HTMLDivElement>) => {
+    if (owner.current !== null) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (!enabled) {
       measureCells(); const hit = cellAt(e.clientX, e.clientY, false);
+      if (hit) capture(e.pointerId);
       early.current = hit ? { id: e.pointerId, r: hit.cell.r, c: hit.cell.c, el: board[hit.cell.r]?.[hit.cell.c], mp: magic?.[hit.cell.r]?.[hit.cell.c] ?? 0, ok: true } : null;
       return;
     }
@@ -107,14 +115,15 @@ export function useDragChain(board: Board, enabled: boolean, onRelease: (path: C
     if (!hit) {
       const near = nearCells(e.clientX, e.clientY); if (!near.length) return;
       e.preventDefault(); gapStart.current = near;
-      try { ref.current?.setPointerCapture(e.pointerId); } catch { /* 部分瀏覽器不支援 */ }
+      capture(e.pointerId);
       return;
     }
     e.preventDefault();
-    try { ref.current?.setPointerCapture(e.pointerId); } catch { /* 部分瀏覽器不支援 */ }
+    capture(e.pointerId);
     ptsRef.current = [hit.pt]; commit([hit.cell], ptsRef.current);
   };
   const onPointerMove = (e: Pick<RPointerEvent<HTMLDivElement>, 'clientX' | 'clientY' | 'nativeEvent'>) => {
+    if (owner.current === null || (e.nativeEvent.pointerId !== undefined && e.nativeEvent.pointerId !== owner.current)) return;
     const held = early.current;
     if (held && !pathRef.current.length) {
       const id = (e.nativeEvent as PointerEvent).pointerId;
@@ -165,15 +174,24 @@ export function useDragChain(board: Board, enabled: boolean, onRelease: (path: C
     return () => host.removeEventListener('pointermove', move);
   }, []);
 
-  const end = () => {
+  const end = (e?: RPointerEvent<HTMLDivElement>) => {
+    if (owner.current === null || (e && e.pointerId !== owner.current)) return;
+    owner.current = null;
     early.current = null; gapStart.current = null;
     releaseGeometry();
     const done = pathRef.current; ptsRef.current = []; commit([], []);
     if (done.length) onRelease(done);
   };
-  const cancel = () => { early.current = null; gapStart.current = null; releaseGeometry(); ptsRef.current = []; commit([], []); };
+  const cancel = (e?: RPointerEvent<HTMLDivElement>) => {
+    if (owner.current === null || (e && e.pointerId !== owner.current)) return;
+    owner.current = null;
+    early.current = null; gapStart.current = null; releaseGeometry(); ptsRef.current = []; commit([], []);
+  };
+  const lost = (e: RPointerEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) cancel(e);
+  };
 
-  return { ref, path, points, store: store as DragStore, handlers: { onPointerDown, onPointerUp: end, onPointerCancel: cancel } };
+  return { ref, path, points, store: store as DragStore, handlers: { onPointerDown, onPointerUp: end, onPointerCancel: cancel, onLostPointerCapture: lost } };
 }
 
 /** 拖曳路徑：SVG 折線，疊在盤面上，不擋指標。 */
