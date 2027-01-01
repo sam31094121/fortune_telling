@@ -224,8 +224,10 @@ async function clickElementOrb(page, sourceLabel) {
   await page.locator('[data-bazi-reading-panel="true"]').waitFor();
   const panel = await page.locator('[data-bazi-reading-panel="true"]').innerText();
   if (panel.length < 20) throw new Error(`點閱 ${sourceLabel} 沒有展開白話解說`);
-  if (!panel.includes('三命通會') || !panel.includes('淵海子平') || !panel.includes('滴天髓')) {
-    throw new Error(`點閱 ${sourceLabel} 缺少古籍來源`);
+  const honesty = '這段沒有古籍原典記載，我不亂編。';
+  const registeredQuote = panel.includes('淮南子') || panel.includes('東方，木也') || panel.includes('南方，火也') || panel.includes('西方，金也') || panel.includes('北方，水也');
+  if (!registeredQuote && !panel.includes(honesty)) {
+    throw new Error(`點閱 ${sourceLabel} 沒有已登記原文，也沒有誠實句`);
   }
   if (!panel.includes('此五行所屬十神')) {
     throw new Error(`點閱 ${sourceLabel} 沒有列出所屬十神`);
@@ -248,7 +250,7 @@ async function runViewport(browser, viewport, shotName, { print = false, click =
       clickTexts[name] = await clickElementOrb(page, name);
       const details = await page.locator('[data-bazi-element-tengod]').count();
       const empty = await page.locator('[data-bazi-element-tengods="true"]').innerText();
-      if (details === 0 && !empty.includes('未列出對應十神')) {
+      if (details === 0 && !empty.includes('這段沒有古籍原典記載，我不亂編。')) {
         throw new Error(`/bazi 點閱 ${name} 缺少十神明細`);
       }
       if (details > 0) {
