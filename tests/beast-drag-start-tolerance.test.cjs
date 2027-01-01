@@ -14,8 +14,11 @@ function setup(board0){
   const at=([r,c])=>({clientX:c*P+S/2,clientY:r*P+S/2});
   return {released,render,
     downXY:(x,y)=>hook.handlers.onPointerDown({clientX:x,clientY:y,pointerType:'touch',pointerId:1,button:0,preventDefault(){}}),
-    down:p=>hook.handlers.onPointerDown({...at(p),pointerType:'touch',pointerId:1,button:0,preventDefault(){}}),
-    move:p=>listeners.get('pointermove')({...at(p),pointerId:1}),up:()=>hook.handlers.onPointerUp()};
+    down:(p,pointerId=1)=>hook.handlers.onPointerDown({...at(p),pointerType:'touch',pointerId,button:0,preventDefault(){}}),
+    move:(p,pointerId=1)=>listeners.get('pointermove')({...at(p),pointerId}),
+    up:(pointerId=1)=>hook.handlers.onPointerUp({pointerId}),
+    cancel:pointerId=>hook.handlers.onPointerCancel({pointerId}),
+    lost:pointerId=>hook.handlers.onLostPointerCapture({pointerId,target:host,currentTarget:host})};
 }
 const row=[Array(5).fill('FIRE')];
 // 1) 起手在兩格之間的 4px 空隙（x=12：第 0 格右緣 10、第 1 格左緣 14）→ 吸附最近格，整筆照算
@@ -45,3 +48,31 @@ h=setup(row);h.render(false);h.down([0,0]);h.up();h.render(true);h.move([0,1]);h
 // 9) 一般情況不變：解鎖狀態正常拖
 h=setup(row);h.render(true);h.down([0,1]);h.move([0,2]);h.move([0,3]);h.up();assert.deepEqual(h.released[0],[{r:0,c:1},{r:0,c:2},{r:0,c:3}]);
 console.log('PASS drag start tolerance: gap/padding start ≤8px decided on first orb entered (no guess, tap sends nothing), far ignored, early hold same-cell only, moved/changed/released early dropped, normal drag unchanged');
+
+// A second contact cannot extend, replace, cancel or submit the first route.
+for (const enabled of [true, false]) {
+  const h = setup(row);
+  h.render(enabled);
+  h.down([0,0]);
+  h.down([0,4], 2);
+  h.render(true);
+  h.move([0,1]);
+  h.move([0,2], 2);
+  h.up(2);
+  assert.equal(h.released.length, 0);
+  h.cancel(2);
+  h.move([0,2]);
+  h.up();
+  h.up();
+  assert.deepEqual(h.released, [[{r:0,c:0},{r:0,c:1},{r:0,c:2}]]);
+}
+for (const stop of ['cancel','lost']) {
+  const h = setup(row);
+  h.render(true);
+  h.down([0,0]); h.move([0,1]); h[stop](1);
+  h.move([0,2]); h.up();
+  assert.equal(h.released.length, 0);
+  h.down([0,0], 3); h.move([0,1], 3); h.move([0,2], 3); h.up(3);
+  assert.equal(h.released.length, 1);
+}
+console.log('PASS pointer ownership, cancellation and recovery');

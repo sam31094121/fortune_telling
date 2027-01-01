@@ -524,9 +524,17 @@ async function checkRoute(route) {
 async function checkHomeVisualStyles() {
   const startedAt = Date.now();
   const home = await fetchRoute('/');
-  const cssMatch = home.text.match(/href="([^"?]*\/_next\/static\/css\/app\/page\.css(?:\?[^\"]*)?)"/);
+  // Next serves app/page.css in dev and content-hashed chunks in production.
+  // Only follow stylesheets linked by this page, never arbitrary HTML URLs.
+  const links = home.text.match(/<link\b[^>]*>/gi) ?? [];
+  const paths = links
+    .filter(link => /\srel=["']stylesheet["']/i.test(link))
+    .map(link => link.match(/\shref=["'](\/_next\/static\/css\/(?:app\/page|[a-f0-9]+)\.css(?:\?[^"']*)?)["']/i)?.[1]?.replaceAll('&amp;', '&'))
+    .filter(Boolean);
+  const devPath = paths.find(path => path.startsWith('/_next/static/css/app/page.css'));
+  const cssPaths = devPath ? [devPath] : [...new Set(paths)];
 
-  if (!home.ok || !cssMatch) {
+  if (!home.ok || !cssPaths.length) {
     return {
       id: 'HOME_VISUAL_STYLES',
       module: 'home_visual_styles',
@@ -541,9 +549,11 @@ async function checkHomeVisualStyles() {
     };
   }
 
-  const cssPath = cssMatch[1].replaceAll('&amp;', '&');
-  const css = await fetchRoute(cssPath);
   const requiredMarkers = ['TodayDirectionQuest_quest'];
+  const sheets = await Promise.all(cssPaths.map(async path => ({ path, css: await fetchRoute(path) })));
+  const { path: cssPath, css } = sheets.find(sheet => !sheet.css.ok)
+    ?? sheets.find(sheet => requiredMarkers.every(marker => sheet.css.text.includes(marker)))
+    ?? sheets[0];
   const missingMarkers = requiredMarkers.filter((marker) => !css.text.includes(marker));
   const issue = !css.ok
     ? css.error || `homepage stylesheet returned status ${css.status}`
