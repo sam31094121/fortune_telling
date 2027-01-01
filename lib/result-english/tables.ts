@@ -6,7 +6,7 @@
  */
 export const FIXED_SENTENCE_EN: Record<string, string> = {
   // match-stability.ts buildStableSummary (8 variants)
-  '整體指標偏高，共鳴與相處節奏是這組配對的優勢；持續把話說清楚，是讓這份默契維持下去的關鍵。': 'Overall scores are high: resonance and a shared rhythm are this pair’s strengths. Keep saying things clearly; that is what keeps this understanding going.',
+  '整體指標偏高，共鳴與相處節奏是這組配對的優勢；持續把話說清楚，是讓這份默契維持下去的關鍵。': 'Overall results run high: resonance and a shared rhythm are this pair’s strengths. Keep saying things clearly; that is what keeps this understanding going.',
   '整體配對基礎不錯，但溝通節奏仍需要磨合。放慢情緒反應、把話說清楚，比較能維持穩定並慢慢加深。': 'The overall foundation is good, but your communication rhythm still needs work. Slowing down emotional reactions and saying things clearly helps you stay steady and grow closer over time.',
   '雙方有一定吸引力與互補性，但安全感與生活節奏仍需協調。先把日常規則談清楚，會比只靠感覺更穩。': 'There is real attraction and complementarity, but security and daily rhythm still need coordinating. Agreeing on everyday ground rules first is steadier than relying on feelings alone.',
   '這組配對有不錯的共鳴基礎，互補性也足夠。持續照顧彼此的感受與節奏，比較容易往穩定的方向走。': 'This pair has a good base of resonance and enough complementarity. Keep looking after each other’s feelings and pace, and things are more likely to settle into stability.',
@@ -47,7 +47,7 @@ export const FIXED_SENTENCE_EN: Record<string, string> = {
   '雙方未填出生時辰，因此以年、月、日三柱建立基礎合盤；時柱不作推定。': 'Neither person gave a birth time, so a basic chart is built from the year, month and day pillars; the hour pillar is not guessed.',
   '八字年度訊號與紫微本命夫妻宮資料皆已各自核對；請分開閱讀證據，不合併成感情結果。': 'The annual BaZi signals and the natal Zi Wei Spouse Palace data have each been checked. Read the evidence separately; it is not combined into a relationship verdict.',
   '八字年度訊號已核對；紫微本命資料仍待補出生時辰，暫不進行跨系統推論。': 'The annual BaZi signals have been checked. The natal Zi Wei data still needs a birth time, so no cross-system inference is made yet.',
-  '交叉摘要只說明資料是否可並列閱讀，不新增評比、不以 AI 補足缺項，也不保證關係事件。': 'The cross-check summary only says whether the data can be read side by side. It adds no score, does not fill gaps with AI and does not guarantee any relationship event.',
+  '交叉摘要只說明資料是否可並列閱讀，不新增評比、不以 AI 補足缺項，也不保證關係事件。': 'The cross-check summary only says whether the data can be read side by side. It adds no new rating, does not fill gaps with AI and does not guarantee any relationship event.',
   '雙人合卦目前還沒有能查證出處的起卦規則，所以這裡不產生卦，也不借別的卦來湊。': 'There is not yet a verifiable rule for casting a joint hexagram for two people, so no hexagram is produced here and none is borrowed to fill the gap.',
 
   // red-luan-heartbeat-engine.ts
@@ -75,7 +75,7 @@ export const FIXED_SENTENCE_EN: Record<string, string> = {
   '虛構遊戲情境': 'Fictional game scenario',
   '這週可以一起做的一件事': 'One thing to do together this week',
   '回音明顯': 'Strong echo', '回音存在': 'Echo present', '回音微弱': 'Faint echo',
-  '目前這組結果的回音較淡，不能從這組結果推定誰一定在想誰。先用一次真誠、無壓力的聯絡，讓關係有重新被聽見的機會。': 'The echo in these scores is faint, and the scores cannot tell who is thinking of whom. Start with one sincere, no-pressure message to give the relationship a chance to be heard again.',
+  '目前這組結果的回音較淡，不能從這組結果推定誰一定在想誰。先用一次真誠、無壓力的聯絡，讓關係有重新被聽見的機會。': 'The echo in these results is faint, and the results cannot tell who is thinking of whom. Start with one sincere, no-pressure message to give the relationship a chance to be heard again.',
   '第一幕・靈異磁場啟動': 'Act I · The haunted field awakens',
   '第二幕・情感壓力逼近': 'Act II · Emotional pressure closes in',
   '第三幕・鬼魅低語回應': 'Act III · The ghost whispers back',

@@ -123,9 +123,9 @@ function enSharedReason(result: MatchFiveElementResult, pair: string) {
     const owner = sharedElement === personA.primaryElement ? personA : personB;
     const other = owner === personA ? personB : personA;
     if (owner.needScores[sharedElement] !== other.needScores[other.primaryElement]) {
-      return `The elements you each need most generate each other (${pair}), so you start with the one with the higher need score: the ${label} (${owner.name} ${owner.needScores[sharedElement]}).`;
+      return `The elements you each need most generate each other (${pair}), so you start with the one with the higher need: the ${label} (${owner.name} ${owner.needScores[sharedElement]}).`;
     }
-    return `The elements you each need most generate each other (${pair}) and have equal need scores. The ${label} ranks #1 for ${owner.name} and #${other.needOrder.indexOf(sharedElement) + 1} for ${other.name}, the highest combined, so you reinforce the ${label} together first.`;
+    return `The elements you each need most generate each other (${pair}) and have equal needs. The ${label} ranks #1 for ${owner.name} and #${other.needOrder.indexOf(sharedElement) + 1} for ${other.name}, the highest combined, so you reinforce the ${label} together first.`;
   }
   return `The elements you each need most control each other, so the combined need of both people decides: the highest is the ${label}.`;
 }
