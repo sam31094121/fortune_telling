@@ -2195,9 +2195,17 @@ details[open] > summary .moreHint::after {
     overflow-wrap: anywhere;
     word-break: break-word;
   }
+  .page:not(.printPreview) .pillarGrid th,
+  .page:not(.printPreview) .luckGrid th,
+  .page:not(.printPreview) .annualGrid th {
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
   .page:not(.printPreview) .luckGrid th,
   .page:not(.printPreview) .pillarGrid th:last-child {
-    width: 2.1em;
+    width: 4.8em;
+    min-width: 4.8em;
   }
   .page:not(.printPreview) .shenshaRow .stack,
   .page:not(.printPreview) .shenshaPillars li[data-shensha-method=reference] {

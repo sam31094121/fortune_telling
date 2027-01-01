@@ -47,6 +47,7 @@ function scanDom() {
     percent: [],
     weightDecimal: [],
     directSpeech: [],
+    wordBreak: [],
   };
   const vw = window.innerWidth;
   if (root.scrollWidth > vw) issues.overflowX.push({ scrollWidth: root.scrollWidth, vw });
@@ -175,6 +176,36 @@ function scanDom() {
       }
     }
   }
+  const labelSelector = 'th, h1, h2, h3, h4, button, button p, small, label, [data-word-label]';
+  for (const el of document.querySelectorAll(labelSelector)) {
+    if (!visible(el)) continue;
+    if (el.matches('button') && el.querySelector('p, [data-word-label]')) continue;
+    const chars = [];
+    const walkerLabel = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let textNode;
+    while ((textNode = walkerLabel.nextNode())) {
+      const parent = textNode.parentElement;
+      if (!parent || !visible(parent)) continue;
+      const text = textNode.textContent || '';
+      for (let i = 0; i < text.length; i += 1) {
+        const ch = text[i];
+        if (!/[\u3400-\u9fff]/.test(ch)) continue;
+        const range = document.createRange();
+        range.setStart(textNode, i);
+        range.setEnd(textNode, i + 1);
+        const rects = range.getClientRects();
+        const rect = rects[0] || range.getBoundingClientRect();
+        if (!rect.width && !rect.height) continue;
+        chars.push({ ch, top: Math.round(rect.top) });
+      }
+    }
+    if (chars.length < 2 || chars.length > 6) continue;
+    const tops = [];
+    for (const item of chars) {
+      if (!tops.some((top) => Math.abs(top - item.top) <= 4)) tops.push(item.top);
+    }
+    if (tops.length > 1) issues.wordBreak.push({ text: chars.map((item) => item.ch).join(''), lines: tops.length, tag: el.tagName });
+  }
   return issues;
 }
 
@@ -249,7 +280,7 @@ function countIssues(issues) {
     await context.close();
   }
 
-  const totals = { overflowX: 0, textOverflow: 0, leadingPunct: 0, internalId: 0, bareUrl: 0, scoreWeight: 0, percent: 0, weightDecimal: 0, directSpeech: 0 };
+  const totals = { overflowX: 0, textOverflow: 0, leadingPunct: 0, internalId: 0, bareUrl: 0, scoreWeight: 0, percent: 0, weightDecimal: 0, directSpeech: 0, wordBreak: 0 };
   for (const width of Object.values(report.widths)) {
     for (const page of Object.values(width)) {
       for (const key of Object.keys(totals)) totals[key] += page.counts[key];

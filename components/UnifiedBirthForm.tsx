@@ -223,9 +223,10 @@ export function HourBranchSelector({ value, unknown, missing, requireExplicitPic
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChange(branch)}
-                  className={`min-h-[88px] rounded-xl border px-3 py-4 text-left transition-all active:scale-[0.97] ${selected ? 'border-cyan-200 bg-cyan-400/20 text-cyan-100 shadow-[0_0_18px_rgba(255,255,255,0.18)]' : 'border-white/10 bg-white/5 hover:border-cyan-300/50 hover:bg-cyan-400/10'}`}
+                  className={`relative min-h-[88px] rounded-xl border px-3 py-4 text-left transition-all active:scale-[0.97] ${selected ? 'border-cyan-200 bg-cyan-400/20 text-cyan-100 shadow-[0_0_18px_rgba(255,255,255,0.18)]' : 'border-white/10 bg-white/5 hover:border-cyan-300/50 hover:bg-cyan-400/10'}`}
                 >
-                  <p className={`text-lg font-black ${selected ? 'text-cyan-100' : 'text-[color:var(--text-main)]'}`}>{selected ? '✓ ' : ''}<HomeTranslatedText text={item.label} /></p>
+                  {selected && <span aria-hidden="true" className="absolute right-1.5 top-1.5 text-[11px] font-black leading-none text-cyan-100">✓</span>}
+                  <p className={`whitespace-nowrap text-base font-black sm:text-lg ${selected ? 'text-cyan-100' : 'text-[color:var(--text-main)]'}`} data-word-label={item.label}><HomeTranslatedText text={item.label} /></p>
                   <p className="mt-0.5 text-xs font-semibold text-[color:var(--text-sub)]">{item.range}</p>
                   <p className="mt-1 text-xs leading-5 text-[color:var(--text-sub)]"><HomeTranslatedText text={item.period} /></p>
                 </button>
@@ -456,7 +457,7 @@ export function UnifiedBirthForm({
         <span className="grid place-items-center text-center">
           <span className={`inline-flex items-center justify-center gap-2 [grid-area:1/1] ${isSubmitting ? 'invisible' : ''}`}>
             {completed.every((item) => item.done) && <span aria-hidden="true">✨</span>}
-            <HomeTranslatedText text={submitLabel} />
+            <span className="whitespace-nowrap" data-word-label={submitLabel}><HomeTranslatedText text={submitLabel} /></span>
           </span>
           <span className={`[grid-area:1/1] ${isSubmitting ? '' : 'invisible'}`}><HomeTranslatedText text={loadingLabel} /></span>
         </span>
