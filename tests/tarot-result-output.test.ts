@@ -142,10 +142,23 @@ assert.equal(classicalUi.includes('維基文庫《周易注疏》'), true);
 assert.equal(/>\s*\{source\.url\}\s*</.test(classicalUi), false, '來源連結不得把整串網址當可見文字');
 assert.equal(classicalUi.includes('hideQuote={source.quote === view.conclusion}'), true);
 assert.equal(classicalUi.includes('tarot-classical-card__passage-id'), true);
-assert.equal(classicalUi.includes('zh.wikisource') || classicalUi.includes('[A-Za-z]'), true);
+assert.equal(classicalUi.includes('tarot-classical-card__passage-id tarot-nowrap'), true, '段號與後面的括號必須同一行');
+const keepWrap = readFileSync(new URL('../features/tarot/components/TarotKeepWrap.tsx', import.meta.url), 'utf8');
+assert.equal(keepWrap.includes('《[^》]+》'), true);
+assert.equal(keepWrap.includes('[A-Za-z]'), false, '出處文字不得再把拉丁片段拆成 nowrap 小塊');
+assert.equal(classicalUi.includes('TarotKeepWrap'), true);
+const tarotCss = readFileSync(new URL('../app/tarot/tarot-page.css', import.meta.url), 'utf8');
+assert.equal(tarotCss.includes('line-break: strict'), true);
+assert.equal(tarotCss.includes('aspect-ratio: auto !important'), true);
+assert.equal(tarotCss.includes('min-height: 94mm'), false, '列印不得靠拉高空白牌義卡填頁');
+assert.equal(/nth-child\(n \+ 2\) \.tarot-asura-card \{\s*min-height: 108mm/.test(tarotCss), false, '列印不得靠拉高空白牌義卡填頁');
+assert.equal(tarotCss.includes("data-tarot-print-page2='faces'"), true);
+const fortunePrint = readFileSync(new URL('../features/tarot/components/TarotOriginalFortuneTeller.tsx', import.meta.url), 'utf8');
+assert.equal(fortunePrint.includes('data-tarot-print-cards'), true);
+assert.equal(fortunePrint.includes('tarot-print-meaning-face'), true);
 
 const asuraUi = readFileSync(new URL('../features/tarot/components/TarotAsuraCard.tsx', import.meta.url), 'utf8');
-assert.equal(asuraUi.includes('tarot-nowrap'), true);
+assert.equal(asuraUi.includes('TarotKeepWrap'), true);
 assert.equal(/>\s*\{card\.sourceUrl\}\s*</.test(asuraUi), false, '牌義出處不得把整串網址當可見文字');
 
 const tarotPage = readFileSync(new URL('../app/tarot/page.tsx', import.meta.url), 'utf8');

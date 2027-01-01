@@ -209,7 +209,20 @@
   border: 1px solid #8a7344;
   border-radius: 12px;
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  line-break: strict;
+}
+
+.tarot-asura-card,
+.tarot-license-footer,
+.tarot-original-shell .reveal,
+.tarot-original-shell .reveal.reveal--finished .reveal__meaning-card,
+.tarot-classical-card__line,
+.tarot-classical-card__source-item,
+.tarot-classical-card__quote {
+  word-break: keep-all;
+  overflow-wrap: normal !important;
+  line-break: strict;
 }
 
 .tarot-classical-card__first,
@@ -315,6 +328,11 @@
 }
 
 @media (max-width: 360px) {
+  .tarot-classical-card__source-item {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
   .identity-split-selector--compact .identity-split-selector__button {
     white-space: nowrap;
     font-size: 0.95rem;
@@ -431,6 +449,15 @@ section[aria-label='古老塔羅牌公領域古典配樂'] button span:first-chi
     page-break-before: auto;
   }
 
+  .reveal__interpretation > .reveal__meaning-card:nth-child(2) {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card {
+    min-height: 0 !important;
+  }
+
   .tarot-classical-card,
   .tarot-classical-card * {
     color: #111111 !important;
@@ -439,9 +466,20 @@ section[aria-label='古老塔羅牌公領域古典配樂'] button span:first-chi
   }
 
   .tarot-classical-card {
-    padding: 8px 10px !important;
-    gap: 6px !important;
+    padding: 4px 6px !important;
+    gap: 2px !important;
     border-color: #444 !important;
+  }
+
+  .tarot-classical-card__sources {
+    padding-top: 4px !important;
+  }
+
+  .tarot-classical-card__first,
+  .tarot-classical-card__line,
+  .tarot-classical-card__source-title,
+  .tarot-classical-card__source-heading {
+    line-height: 1.35 !important;
   }
 
   .tarot-classical-card__toggle {
@@ -463,35 +501,45 @@ section[aria-label='古老塔羅牌公領域古典配樂'] button span:first-chi
   }
 
   .reveal__meaning-card {
-    padding-top: 0.25rem !important;
+    padding-top: 0.28rem !important;
   }
 
   .tarot-asura-card {
-    margin-top: 0.16rem !important;
-    padding: 0.38rem 0.55rem !important;
+    margin-top: 0.1rem !important;
+    padding: 0.32rem 0.5rem 0.36rem !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
   }
 
   .tarot-asura-card__speech,
   .tarot-asura-card__source,
   .tarot-asura-card__source p {
-    line-height: 1.4 !important;
+    line-height: 1.34 !important;
   }
 
   .tarot-asura-card__source {
-    margin-top: 0.28rem !important;
-    padding-top: 0.25rem !important;
-    line-height: 1.4 !important;
+    margin-top: 0.16rem !important;
+    padding-top: 0.14rem !important;
+    line-height: 1.34 !important;
+    font-size: 0.84rem !important;
   }
 
   .tarot-asura-card__speech {
-    margin-top: 0.3rem !important;
-    line-height: 1.45 !important;
+    margin-top: 0.14rem !important;
+    line-height: 1.36 !important;
+    font-size: 0.95rem !important;
+  }
+
+  .tarot-asura-card__title {
+    font-size: 0.94rem !important;
+    line-height: 1.28 !important;
   }
 
   .tarot-asura-card__source p,
   .tarot-asura-card__original,
   .tarot-asura-card__english {
-    margin-top: 0.15rem !important;
+    margin-top: 0.12rem !important;
   }
 
   .tarot-license-footer,
@@ -524,20 +572,32 @@ section[aria-label='古老塔羅牌公領域古典配樂'] button span:first-chi
   }
 
   .tarot-original-shell .reveal__three-cards {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
     width: 100% !important;
     max-width: none !important;
     height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
     opacity: 1 !important;
     transform: none !important;
   }
 
   .tarot-original-shell .reveal__card-stage,
   .tarot-original-shell .reveal__card-front {
-    width: 100% !important;
+    width: auto !important;
     height: auto !important;
-    max-width: none !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
     max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+
+  .tarot-original-shell .reveal__card-name,
+  .tarot-original-shell .reveal__position {
+    min-height: 0 !important;
+    height: auto !important;
   }
 
   .tarot-original-shell .reveal__card-back {
@@ -559,16 +619,181 @@ section[aria-label='古老塔羅牌公領域古典配樂'] button span:first-chi
   .tarot-original-shell .reveal__card-back img {
     position: static !important;
     display: block !important;
-    width: 100% !important;
-    height: auto !important;
+    width: auto !important;
+    height: 60mm !important;
     max-width: 100% !important;
-    max-height: 118mm !important;
+    max-height: 60mm !important;
+    min-height: 60mm !important;
     object-fit: contain !important;
   }
 
   .tarot-original-shell .reveal__spread {
-    margin-bottom: 0.2rem !important;
+    margin-top: 0.15rem !important;
+    margin-bottom: 0.05rem !important;
   }
+
+  .tarot-original-shell .reveal__card-name,
+  .tarot-original-shell .reveal__position {
+    margin-top: 0.08rem !important;
+    margin-bottom: 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-cards='108'] .reveal__card-front img,
+  .tarot-original-shell[data-tarot-print-cards='108'] .reveal__card-back img {
+    height: 108mm !important;
+    max-height: 108mm !important;
+    min-height: 108mm !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-cards='92'] .reveal__card-front img,
+  .tarot-original-shell[data-tarot-print-cards='92'] .reveal__card-back img {
+    height: 92mm !important;
+    max-height: 92mm !important;
+    min-height: 92mm !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-cards='84'] .reveal__card-front img,
+  .tarot-original-shell[data-tarot-print-cards='84'] .reveal__card-back img {
+    height: 84mm !important;
+    max-height: 84mm !important;
+    min-height: 84mm !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-cards='80'] .reveal__card-front img,
+  .tarot-original-shell[data-tarot-print-cards='80'] .reveal__card-back img {
+    height: 80mm !important;
+    max-height: 80mm !important;
+    min-height: 80mm !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-cards='76'] .reveal__card-front img,
+  .tarot-original-shell[data-tarot-print-cards='76'] .reveal__card-back img {
+    height: 76mm !important;
+    max-height: 76mm !important;
+    min-height: 76mm !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-cards='74'] .reveal__card-front img,
+  .tarot-original-shell[data-tarot-print-cards='74'] .reveal__card-back img {
+    height: 74mm !important;
+    max-height: 74mm !important;
+    min-height: 74mm !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-cards='68'] .reveal__card-front img,
+  .tarot-original-shell[data-tarot-print-cards='68'] .reveal__card-back img {
+    height: 68mm !important;
+    max-height: 68mm !important;
+    min-height: 68mm !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='faces'] .tarot-print-meaning-face {
+    display: block !important;
+    height: 60mm !important;
+    width: auto !important;
+    margin: 0.15rem auto 0.25rem !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='faces'] .reveal__meaning-card[data-orientation='reversed'] .tarot-print-meaning-face {
+    transform: rotate(180deg);
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='pair'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__speech {
+    font-size: 1.32rem !important;
+    line-height: 2.15 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='pair'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source,
+  .tarot-original-shell[data-tarot-print-page2='pair'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source p {
+    font-size: 1.16rem !important;
+    line-height: 2.1 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='pairstrong'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__speech {
+    font-size: 1.34rem !important;
+    line-height: 2.18 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='pairstrong'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source,
+  .tarot-original-shell[data-tarot-print-page2='pairstrong'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source p {
+    font-size: 1.17rem !important;
+    line-height: 2.13 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='wide'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__speech {
+    font-size: 1.2rem !important;
+    line-height: 2 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='wide'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source,
+  .tarot-original-shell[data-tarot-print-page2='wide'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source p {
+    font-size: 1.08rem !important;
+    line-height: 2 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='open'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__speech {
+    font-size: 1.18rem !important;
+    line-height: 1.96 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='open'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source,
+  .tarot-original-shell[data-tarot-print-page2='open'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source p {
+    font-size: 1.06rem !important;
+    line-height: 1.96 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='roomy'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__speech {
+    font-size: 1.14rem !important;
+    line-height: 1.92 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='roomy'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source,
+  .tarot-original-shell[data-tarot-print-page2='roomy'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source p {
+    font-size: 1.04rem !important;
+    line-height: 1.92 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='mid'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__speech {
+    font-size: 1.11rem !important;
+    line-height: 1.86 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='mid'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source,
+  .tarot-original-shell[data-tarot-print-page2='mid'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source p {
+    font-size: 1.01rem !important;
+    line-height: 1.86 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='long'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__speech {
+    font-size: 1.06rem !important;
+    line-height: 1.72 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='long'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source,
+  .tarot-original-shell[data-tarot-print-page2='long'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source p {
+    font-size: 0.96rem !important;
+    line-height: 1.72 !important;
+  }
+
+  .tarot-original-shell[data-tarot-print-page2='compact'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__speech,
+  .tarot-original-shell[data-tarot-print-page2='compact'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source,
+  .tarot-original-shell[data-tarot-print-page2='compact'] .reveal__interpretation > .reveal__meaning-card:nth-child(n + 2) .tarot-asura-card__source p {
+    line-height: 1.46 !important;
+  }
+
+  body:has(.tarot-original-shell[data-tarot-print-page2='compact']) .tarot-license-footer {
+    margin-top: 0.5rem !important;
+    line-height: 1.75 !important;
+  }
+
+  .tarot-original-shell .reveal__interpretation > .reveal__meaning-card:nth-child(2) {
+    margin-bottom: var(--tarot-print-page2-gap, 0mm) !important;
+  }
+}
+
+.tarot-print-meaning-face {
+  display: none;
 }
 
 .tarot-license-footer a {
