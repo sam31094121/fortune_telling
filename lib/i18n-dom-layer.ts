@@ -65,6 +65,8 @@ export function startDomTranslation(root: HTMLElement, translate: Translate, tar
     const record = texts.get(node);
     if (record && value === record.written) return;
     if (record) texts.delete(node);
+    // 配對頁稍後才把五行字包成 span；已包好的片段不要再當整句翻譯。
+    if (node.parentElement?.closest('.match-element, [data-i18n-skip]')) return;
     if (!HAS_CJK.test(value) || blocked(node.parentElement)) return;
     const { lead, core, trail } = split(value);
     const out = safeTranslate(core);

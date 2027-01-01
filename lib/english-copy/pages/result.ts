@@ -6,10 +6,10 @@
  * Display only: never use these strings as calculation input.
  */
 
-// Five elements. Void=金 Metal, Air=木 Wood, Water=水, Fire=火, Earth=土.
+// Five elements. 空=Metal, 風=Wood, 水=Water, 火=Fire, 地=Earth.
 const EL = ['空', '風', '水', '火', '地'] as const;
 type El = (typeof EL)[number];
-const EN: Record<El, string> = { 空: 'Void', 風: 'Air', 水: 'Water', 火: 'Fire', 地: 'Earth' };
+const EN: Record<El, string> = { 空: 'Metal', 風: 'Wood', 水: 'Water', 火: 'Fire', 地: 'Earth' };
 /** Short theme in parentheses, e.g. "（穩定、承諾與落地）". */
 const THEME: Record<El, string> = {
   地: 'stability, commitment and grounding', 水: 'emotion, empathy and repair', 火: 'warmth, initiative and momentum',
@@ -55,12 +55,12 @@ for (const e of EL) {
   put(`兩人共同先補${e}元素（${THEME_ZH[e]}）。兩人最需要補的元素相剋，所以改看兩人補強需求加總：最高的是${e}元素。`, `Build up the ${n} element together first (${THEME[e]}). The elements you each most need clash, so the totals of both people's needs are used instead: the highest is the ${n} element.`);
 }
 // Traditional generating and controlling cycle, one sentence per element
-put('傳統五行生剋：生地的是火，地再生空（金）；剋地的是風（木），地剋水。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Fire generates Earth, and Earth generates Void (Metal). Air (Wood) controls Earth, and Earth controls Water. This is a map of how the elements relate, not something happening between the two of you.');
-put('傳統五行生剋：生水的是空（金），水再生風（木）；剋水的是地（土），水剋火。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Void (Metal) generates Water, and Water generates Air (Wood). Earth controls Water, and Water controls Fire. This is a map of how the elements relate, not something happening between the two of you.');
-put('傳統五行生剋：生火的是風（木），火再生地（土）；剋火的是水，火剋空（金）。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Air (Wood) generates Fire, and Fire generates Earth. Water controls Fire, and Fire controls Void (Metal). This is a map of how the elements relate, not something happening between the two of you.');
-put('傳統五行生剋：生風的是水，風再生火；剋風的是空（金），風剋地（土）。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Water generates Air, and Air generates Fire. Void (Metal) controls Air, and Air controls Earth. This is a map of how the elements relate, not something happening between the two of you.');
-put('傳統五行生剋：生空的是地（土），空再生水；剋空的是火，空剋風（木）。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Earth generates Void, and Void generates Water. Fire controls Void, and Void controls Air (Wood). This is a map of how the elements relate, not something happening between the two of you.');
-put('本站五元素對應傳統五行：空＝金、風＝木、水＝水、火＝火、地＝土。', 'This site maps its five elements to the traditional ones: Void = Metal, Air = Wood, Water = Water, Fire = Fire, Earth = Earth.');
+put('傳統五行生剋：生地的是火，地再生空（金）；剋地的是風（木），地剋水。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Fire generates Earth, and Earth generates Metal. Wood controls Earth, and Earth controls Water. This is a map of how the elements relate, not something happening between the two of you.');
+put('傳統五行生剋：生水的是空（金），水再生風（木）；剋水的是地（土），水剋火。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Metal generates Water, and Water generates Wood. Earth controls Water, and Water controls Fire. This is a map of how the elements relate, not something happening between the two of you.');
+put('傳統五行生剋：生火的是風（木），火再生地（土）；剋火的是水，火剋空（金）。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Wood generates Fire, and Fire generates Earth. Water controls Fire, and Fire controls Metal. This is a map of how the elements relate, not something happening between the two of you.');
+put('傳統五行生剋：生風的是水，風再生火；剋風的是空（金），風剋地（土）。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Water generates Wood, and Wood generates Fire. Metal controls Wood, and Wood controls Earth. This is a map of how the elements relate, not something happening between the two of you.');
+put('傳統五行生剋：生空的是地（土），空再生水；剋空的是火，空剋風（木）。這是元素之間的關係圖，不是兩人之間正在發生的事。', 'Traditional five-element cycle: Earth generates Metal, and Metal generates Water. Fire controls Metal, and Metal controls Wood. This is a map of how the elements relate, not something happening between the two of you.');
+put('本站五元素對應傳統五行：空＝金、風＝木、水＝水、火＝火、地＝土。', 'This site’s five elements are the traditional ones: Metal, Wood, Water, Fire and Earth.');
 for (const [a, b] of GEN) {
   const r = `${a}生${b}`;
   put(r, `${EN[a]} generates ${EN[b]}`);
@@ -94,7 +94,7 @@ export const enResultCopy: Record<string, string> = {
   "鬼魅回應・封印低語": "Ghost's response · whisper of the seal",
   "鬼魅留下唯一出口：兩人一起拿到下方的五元素封印寶珠，解除結界。": "The ghost leaves one way out: the two of you take the five-element seal orb below together and break the barrier.",
   "下一步：兩人一起拿到下方的五元素封印寶珠，解除結界，完成這一局的共同任務。": "Next: the two of you take the five-element seal orb below together, break the barrier and complete this round's shared task.",
-  "空": "Void", "風": "Air", "水": "Water", "火": "Fire", "地": "Earth",
+  "空": "Metal", "風": "Wood", "水": "Water", "火": "Fire", "地": "Earth",
   "第一位・我的八字神獸": "Person 1 · My Ba Zi beast",
   "第二位・對方的八字神獸": "Person 2 · Their Ba Zi beast",
   "兩人八字・二十八宿神獸": "Both Ba Zi · 28 lunar-mansion beasts",
@@ -124,7 +124,7 @@ export const enResultCopy: Record<string, string> = {
   "五元素封印寶珠・結界解除中": "Five-element seal orb · barrier being broken",
   "五顆封印寶珠・從這一顆開始解除": "Five seal orbs · start breaking them from this one",
   "這一顆是兩人目前共同要補的元素。兩位老師會先解讀原因，最後由你們一起拿到這顆五元素封印寶珠、解除結界並收下它。": "This orb is the element the two of you most need to build up together right now. The two teachers explain the reason first, and in the end you take this five-element seal orb together, break the barrier and keep it.",
-  "五元素共有五顆封印寶珠：空、風、水、火、地。本局只解除兩人共同先補的這一顆；其餘四顆保留封印作為對照。": "The five elements have five seal orbs: Void, Air, Water, Fire and Earth. This round only breaks the one you both need first, and the other four stay sealed for comparison.",
+  "五元素共有五顆封印寶珠：空、風、水、火、地。本局只解除兩人共同先補的這一顆；其餘四顆保留封印作為對照。": "The five elements have five seal orbs: Metal, Wood, Water, Fire and Earth. This round only breaks the one you both need first, and the other four stay sealed for comparison.",
   "把兩人八字五行的補強需求換成五顆星：數字是兩人的平均補強值，越高越需要補。亮起的那顆是兩人共同先補的元素；點星可看它代表什麼、可以先做什麼。": "Your two Ba Zi five-element reinforcement needs are turned into five stars. The number is the two-person average need, and the higher it is the more it needs building up. The lit star is the element you both build up first. Tap a star to see what it stands for and what to do first.",
   "鬼魅・神祕・靈異磁場遊戲": "Ghost · Mystery · Supernatural-field game",
   "鬼魅儀式・虛構遊戲劇情": "Ghost ritual · fictional game story",
