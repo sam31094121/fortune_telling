@@ -34,6 +34,9 @@ import type { LifeTeacherResult, NarrativeTeacherResult, PalaceId as ZiweiTeache
 import type { ZiweiBirthInput } from '@/lib/ziwei/engine';
 import type { EntertainmentTeacherId, EntertainmentTeacherResult } from '@/lib/ziwei-teacher/entertainment-types';
 import FiveElementPriorityCard from '@/components/FiveElementPriorityCard';
+import ScoreExplainCard from '@/components/ScoreExplainCard';
+import HonestySentence from '@/components/HonestySentence';
+import { noClassicExplainCard } from '@/lib/asura-score-explain';
 import MegaInputGuide from '@/components/MegaInputGuide';
 import { calculateBoneWeight, formatQian } from '@/lib/bone-weight';
 import { WaterTreasureOrb } from '@/components/bazi/customer/WaterTreasureOrb';
@@ -493,15 +496,6 @@ function ChoiceCard({
   );
 }
 
-function getScoreColor(score: number) {
-  if (score >= 80) return '#22c55e';
-  if (score >= 70) return '#10b981';
-  if (score >= 60) return '#eab308';
-  if (score >= 50) return '#f97316';
-  return '#ef4444';
-}
-
-
 function NameologyResultPanel({ analysis }: { analysis?: InsightResult['nameology'] }) {
   if (!analysis) return null;
 
@@ -540,10 +534,9 @@ function NameologyResultPanel({ analysis }: { analysis?: InsightResult['nameolog
           </p>
         </div>
 
-        <div className="mx-auto w-full max-w-[12rem] rounded-3xl border border-amber-300/30 bg-amber-300/[0.12] px-5 py-5 text-center shadow-[0_18px_42px_rgba(2,6,23,0.28)] lg:mx-0">
-          <p className="text-xs text-amber-100/75">姓名學分數</p>
-          <p className="mt-1 text-6xl font-black text-amber-100">{analysis.score}</p>
-          <p className="mt-1 text-sm font-semibold text-amber-200">{analysis.level}</p>
+        <div className="mx-auto w-full max-w-[18rem] lg:mx-0">
+          <ScoreExplainCard view={noClassicExplainCard()} />
+          <p className="mt-2 text-center text-sm font-semibold text-amber-200">{analysis.level}</p>
         </div>
       </div>
 
@@ -611,10 +604,6 @@ function NameologyResultPanel({ analysis }: { analysis?: InsightResult['nameolog
               <article key={item.key} className="rounded-2xl border border-white/10 bg-black/15 p-3">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-black text-amber-100">{item.label}</p>
-                  <span className="text-xs font-bold text-cyan-100">{item.score}</span>
-                </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-gradient-to-r from-amber-200 to-cyan-200" style={{ width: `${item.score}%` }} />
                 </div>
                 <p className="mt-2 text-[11px] leading-5 text-[color:var(--text-sub)]">{item.tone}</p>
               </article>
@@ -671,7 +660,7 @@ function NameologyResultPanel({ analysis }: { analysis?: InsightResult['nameolog
               <div className="mt-3 flex flex-wrap gap-2">
                 {(item.tendencies ?? []).slice(0, 3).map((tendency) => (
                   <span key={tendency.key} className="rounded-full border border-amber-300/20 bg-amber-400/10 px-2.5 py-1 text-[11px] font-semibold text-amber-100">
-                    {tendency.label} {tendency.score}
+                    {tendency.label}
                   </span>
                 ))}
                 {item.traits.slice(0, 2).map((trait) => (
@@ -739,8 +728,6 @@ function NameologyResultPanel({ analysis }: { analysis?: InsightResult['nameolog
 }
 
 function ScoreEvidenceCard({ item }: { item: InsightResult['statisticalAnalysis'][number] }) {
-  const color = getScoreColor(item.score);
-
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
       <div className="flex items-start justify-between gap-4">
@@ -748,15 +735,9 @@ function ScoreEvidenceCard({ item }: { item: InsightResult['statisticalAnalysis'
           <p className="font-semibold text-[color:var(--text-main)]">{item.dimension}</p>
           <p className="mt-1 text-xs text-[color:var(--text-muted)]">{item.globalComparison}</p>
         </div>
-        {/* shrink-0：窄螢幕上分數欄會被壓縮，兩位數的「68」曾被斷成「6」「8」兩行。 */}
-        <div className="shrink-0 text-right">
-          <p className="whitespace-nowrap text-3xl font-bold tabular-nums text-[color:var(--text-main)]">{item.score}</p>
-          <p className="text-xs text-[color:var(--text-muted)]">分</p>
-        </div>
       </div>
-
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
-        <div className="h-full rounded-full transition-all" style={{ width: `${item.score}%`, background: color }} />
+      <div className="mt-3">
+        <ScoreExplainCard view={noClassicExplainCard()} />
       </div>
 
       {/*
@@ -774,9 +755,7 @@ function ScoreEvidenceCard({ item }: { item: InsightResult['statisticalAnalysis'
             <div key={source.label} className="rounded-xl border border-white/10 bg-black/15 px-3 py-2 text-xs leading-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[color:var(--text-sub)]">{source.label}</span>
-                <span className="font-semibold text-cyan-200">{source.value} × {source.weight}%</span>
               </div>
-              <p className="mt-1 text-[color:var(--text-muted)]">貢獻值：{source.contribution}</p>
             </div>
           ))}
         </div>
@@ -873,7 +852,7 @@ function ZiweiSanFangPanel({ analysis }: { analysis?: InsightResult['ziweiSanFan
 
       {analysis.palaces.length === 0 ? (
         <div className="mt-8 border-l-2 border-amber-400 px-4 py-3 text-sm leading-7 text-amber-100">
-          <p className="font-semibold">命宮尚未定盤</p>
+          <p className="font-semibold pr-2"><HonestySentence /></p>
           <p className="mt-1 text-xs text-amber-100/75">出生日期可以計算年、月、日，但命宮與三方四正必須先確認出生時辰。請選擇真實時辰後重新分析。</p>
         </div>
       ) : (
@@ -993,7 +972,7 @@ function InsightActionCard({
       <h3 className="mt-3 font-serif text-2xl text-emerald-100">今年可以先做這幾件事</h3>
       <div className="mt-5 grid gap-2.5">
         {actions.map((action, index) => (
-          <div key={action} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-black/20 p-4">
+          <div key={action} className="flex min-w-0 max-w-full items-start gap-3 rounded-2xl border border-white/10 bg-black/20 p-4">
             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-300/20 text-xs font-black text-emerald-100">
               {index + 1}
             </span>
@@ -1090,10 +1069,9 @@ function InsightTrustCard({
               <div key={item.label} className="rounded-2xl border border-white/10 bg-black/20 p-4">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="text-sm font-black text-white">{item.label}</p>
-                  <p className="text-lg font-black text-cyan-100">{item.value}</p>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-cyan-300/70" style={{ width: `${Math.max(0, Math.min(100, item.value))}%` }} />
+                <div className="mt-2">
+                  <ScoreExplainCard view={noClassicExplainCard()} />
                 </div>
                 <p className="mt-2 text-xs leading-6 text-[color:var(--text-muted)]">{item.description}</p>
               </div>
@@ -1117,7 +1095,7 @@ function InsightTrustCard({
       {(metrics?.length ?? 0) > 0 && (
         <details className="group mt-6 rounded-2xl border border-white/[0.12] bg-black/20">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden">
-            <span className="text-sm font-black text-white">每一個分數的算式（{metrics?.length} 項）</span>
+            <span className="text-sm font-black text-white">每一項的算式（{metrics?.length} 項）</span>
             <span className="shrink-0 text-xs font-black text-white/50">
               <span className="group-open:hidden">展開驗算 ▾</span>
               <span className="hidden group-open:inline">收起 ▴</span>
@@ -1489,17 +1467,8 @@ function SanFangSummaryCard({ analysis, plainSummary, meta, starBeasts, threeInO
         </section>
         )}
 
-        <div className="hidden mt-4 grid grid-cols-3 gap-2" aria-hidden="true">
-          {[
-            ['關鍵星覆蓋', `${analysis.patternMetrics.patternCoverage}%`],
-            ['三方分布', `${analysis.patternMetrics.trinePalaceCoverage}%`],
-            ['遷移對宮訊號', analysis.patternMetrics.oppositePalaceStarCount],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-white/10 bg-black/20 px-2 py-3 text-center">
-              <p className="text-[11px] font-bold leading-4 text-[color:var(--text-muted)]">{label}</p>
-              <p className="mt-1 text-xl font-black text-cyan-100">{value}</p>
-            </div>
-          ))}
+        <div className="hidden mt-4" aria-hidden="true">
+          <ScoreExplainCard view={noClassicExplainCard()} />
         </div>
 
       </div>
@@ -1516,12 +1485,6 @@ function AnnualFortunePanel({ analysis }: { analysis?: InsightResult['annualFort
     GUAN_LU: 'border-amber-400/30 bg-amber-950/15 text-amber-100',
     QIAN_YI: 'border-rose-400/30 bg-rose-950/15 text-rose-100',
   } as const;
-
-  const scoreTone = analysis.overallScore >= 75
-    ? 'text-emerald-200'
-    : analysis.overallScore >= 60
-      ? 'text-amber-200'
-      : 'text-rose-200';
 
   return (
     <section className="fortune-card relative overflow-hidden p-6 sm:p-8">
@@ -1540,8 +1503,7 @@ function AnnualFortunePanel({ analysis }: { analysis?: InsightResult['annualFort
           </p>
         </div>
         <div className="shrink-0 rounded-2xl border border-amber-300/25 bg-amber-950/20 px-5 py-4 text-left sm:text-right">
-          <p className={`text-5xl font-bold ${scoreTone}`}>{analysis.overallScore}</p>
-          <p className="mt-1 text-xs text-[color:var(--text-muted)]">年度綜合分數</p>
+          <ScoreExplainCard view={noClassicExplainCard()} />
         </div>
       </div>
 
@@ -1586,22 +1548,24 @@ function AnnualFortunePanel({ analysis }: { analysis?: InsightResult['annualFort
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
+      <div className="mt-6">
+        <ScoreExplainCard view={noClassicExplainCard()} />
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
         {[
-          ['主動', analysis.adviceMatrix.initiative],
-          ['耐心', analysis.adviceMatrix.patience],
-          ['溝通', analysis.adviceMatrix.communication],
-          ['執行', analysis.adviceMatrix.execution],
-          ['財務', analysis.adviceMatrix.financialDiscipline],
-          ['適應', analysis.adviceMatrix.adaptability],
-          ['關係', analysis.adviceMatrix.relationshipAwareness],
-          ['壓力', analysis.adviceMatrix.stressManagement],
-          ['成長', analysis.adviceMatrix.learningGrowth],
-          ['完整', analysis.adviceMatrix.confidence],
-        ].map(([label, value]) => (
+          '主動',
+          '耐心',
+          '溝通',
+          '執行',
+          '財務',
+          '適應',
+          '關係',
+          '壓力',
+          '成長',
+          '完整',
+        ].map((label) => (
           <div key={label} className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-center">
             <p className="text-[11px] text-[color:var(--text-muted)]">{label}</p>
-            <p className="mt-1 text-lg font-bold text-cyan-100">{value}</p>
           </div>
         ))}
       </div>
@@ -1615,7 +1579,6 @@ function AnnualFortunePanel({ analysis }: { analysis?: InsightResult['annualFort
                 <h3 className="mt-1 text-xl font-bold">今年{item.palaceName}</h3>
               </div>
               <div className="text-right">
-                <p className="text-3xl font-bold">{item.score}</p>
                 <p className="text-[11px] opacity-75">{item.trend}</p>
               </div>
             </div>
@@ -1777,11 +1740,10 @@ function getZiweiAiElementPriorities(fiveElement?: FiveElementIntegrationResult)
   ];
   return order.map((key, index) => {
     const element = ZIWEI_ELEMENT_LABELS[key] ?? key;
-    const need = fiveElement?.elementScores?.[key]?.need;
     return {
       label: ['第一補強', '第二補強', '第三補強'][index] ?? '後續補強',
       element: `${element}元素`,
-      detail: `依五元素分數：目前${index === 0 ? '最需要' : '依序需要'}補強 ${element}元素${typeof need === 'number' ? `，補強需求 ${need} 分` : ''}。`,
+      detail: `目前${index === 0 ? '最需要' : '依序需要'}補強 ${element}元素。`,
     };
   });
 }
@@ -2343,7 +2305,7 @@ function getZiweiPalaceThreeLayerMaterial(
 
 // 2026-10-23 ai-to-asura：無宮位故事素材時不自編文字，一律顯示明確狀態「暫時無法取得」。
 function buildZiweiFallbackStory(palaceName: string): ZiweiPalaceStoryMaterial {
-  const unavailable = '暫時無法取得';
+  const unavailable = '這段沒有古籍原典記載，我不亂編。';
   return {
     subtitle: palaceName,
     icon: palaceName.slice(0, 1) || '宮',
@@ -2527,7 +2489,7 @@ function ZiweiProfessionalTeacherMode({
       </div>
 
       <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 text-xs font-bold leading-6 text-[color:var(--text-sub)]">
-        飛星交接欄位已建立：目前以前端收到的正式排盤四化訊號為準；資料不足時不由 易經補星、不自行亂推飛化。紫微只提供權重與證據，最後五元素仍交由 Integration Layer 統一判定。
+        飛星交接欄位已建立：目前以前端收到的正式排盤四化訊號為準；資料不足時不由 易經補星、不自行亂推飛化。紫微只提供證據，最後五元素仍交由 Integration Layer 統一判定。
       </div>
     </div>
   );
@@ -2673,6 +2635,9 @@ function ZiweiGhostAsuraLinesView({ reading }: { reading: NonNullable<LifeTeache
       {reading.status !== 'OK' && (
         <p data-ghost-asura="status" className="mt-3 text-sm font-semibold text-amber-200">此組合古籍暫無條文。</p>
       )}
+      <div className="mt-3">
+        <ScoreExplainCard view={noClassicExplainCard()} />
+      </div>
       {reading.lines.length > 0 && (
         <ul className="mt-2 space-y-2">
           {reading.lines.map((line) => (
@@ -2918,6 +2883,9 @@ function ZiweiTeacherResultView({ result }: { result: StructureTeacherResult | L
             </div>
           </details>
         </div>
+        <div className="mt-3">
+          <ScoreExplainCard view={noClassicExplainCard()} />
+        </div>
         <ZiweiTeacherEvidenceRefs refs={result.evidenceRefs} />
       </div>
     );
@@ -2940,6 +2908,9 @@ function ZiweiTeacherResultView({ result }: { result: StructureTeacherResult | L
           <p><span className="font-black text-cyan-200">決策風格：</span>{result.decisionStyle}</p>
           <p><span className="font-black text-purple-200">與環境的關係：</span>{result.relationshipWithEnvironment}</p>
           <p><span className="font-black text-amber-200">道德收束：</span>{result.practicalDirection}</p>
+        </div>
+        <div className="mt-3">
+          <ScoreExplainCard view={noClassicExplainCard()} />
         </div>
         <ZiweiTeacherEvidenceRefs refs={result.evidenceRefs} />
       </div>
@@ -3158,7 +3129,7 @@ function ZiweiTeacherSynthesisPanel({
       .then((data) => setTeacherCache((prev) => ({ ...prev, [key]: data })))
       .catch((err) => {
         fetchedKeysRef.current.delete(key);
-        setKeyError(key, err instanceof Error ? err.message : '鬼魅段落暫時無法整理，請稍後再試。');
+        setKeyError(key, err instanceof Error ? err.message : '這段沒有古籍原典記載，我不亂編。');
       })
       .finally(() => {
         setKeyLoading(key, false);
@@ -3274,7 +3245,7 @@ function ZiweiTeacherSynthesisPanel({
         </>
       )}
 
-      {!isHorrorGhostMode && <>
+      {!isHorrorGhostMode && <div className="[word-break:keep-all] [overflow-wrap:break-word] [line-break:strict]">
       <div className="mt-3 flex flex-wrap gap-2">
         {synthesis.harmonyTexts.map((item) => (
           <span key={item.zoneKey} className="rounded-full border border-purple-200/25 bg-purple-300/10 px-3 py-1.5 text-xs font-bold text-purple-100">
@@ -3342,18 +3313,18 @@ function ZiweiTeacherSynthesisPanel({
           </p>
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]">
             <span className="font-black text-cyan-200">今年流年重點：</span>{synthesis.annualSignal.focus}
-            {typeof synthesis.annualSignal.score === 'number' ? `（${synthesis.annualSignal.scoreSource} ${synthesis.annualSignal.score}）` : ''}
           </p>
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]">
             <span className="font-black text-rose-200">目前最需要注意：</span>{synthesis.annualSignal.tensions[0] ?? synthesis.annualSignal.advice ?? '本次未提供特別警示訊號。'}
           </p>
+          <ScoreExplainCard view={noClassicExplainCard()} />
         </div>
       </details>
 
       <details className="mt-3 rounded-xl border border-purple-200/20 bg-purple-300/[0.06] p-3">
         <summary className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 text-sm font-black text-purple-100">老師完整判讀<span aria-hidden="true" className="shrink-0 text-xs font-bold text-purple-200/75">點開 ▾</span></summary>
         <div className="mt-2 grid gap-2.5">
-          <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]"><span className="font-black text-purple-200">格局：</span>{synthesis.corePattern}</p>
+          <p className="text-base font-semibold leading-7 text-[color:var(--text-main)] [word-break:keep-all] [overflow-wrap:break-word] [line-break:strict]"><span className="font-black text-purple-200">格局：</span>{synthesis.corePattern}</p>
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]"><span className="font-black text-emerald-200">優勢：</span>{synthesis.strength}</p>
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]"><span className="font-black text-rose-200">結構風險：</span>{synthesis.structuralRisk}</p>
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]"><span className="font-black text-cyan-200">當前主題：</span>{synthesis.currentTheme}</p>
@@ -3362,7 +3333,7 @@ function ZiweiTeacherSynthesisPanel({
 
       <p className="mt-4 text-[11px] font-semibold leading-5 text-white/40">老師判讀只根據你的正式命盤；命盤裡找不到證據的，不會寫成結論。</p>
       <p className="mt-1 text-[11px] font-semibold leading-5 text-white/35">恐怖型與鬼魅型只改解盤方式；不恐嚇、不診斷、不保證未來，且每一句都可回查正式命盤。</p>
-      </>}
+      </div>}
     </div>
   );
 }
@@ -3683,7 +3654,7 @@ function ZiweiTwelvePalaceCards({
 
   const trustCards = [
     { label: '命宮', value: `${normalizeZiweiPalaceName(mingPalace.name)} · ${formatMajorStars(mingPalace, '主星待確認')}`, detail: `宮干 ${mingPalace.palaceStem}／地支 ${mingPalace.branch}` },
-    { label: '身宮', value: bodyPalace ? `${normalizeZiweiPalaceName(bodyPalace.name)} · ${formatMajorStars(bodyPalace)}` : '後端尚未提供', detail: bodyPalace ? `宮干 ${bodyPalace.palaceStem}／地支 ${bodyPalace.branch}` : '已預留欄位，前端不自行推測。' },
+    { label: '身宮', value: bodyPalace ? `${normalizeZiweiPalaceName(bodyPalace.name)} · ${formatMajorStars(bodyPalace)}` : '這段沒有古籍原典記載，我不亂編。', detail: bodyPalace ? `宮干 ${bodyPalace.palaceStem}／地支 ${bodyPalace.branch}` : '已預留欄位，前端不自行推測。' },
     { label: '十二宮', value: `${sortedPalaces.length} 宮完整回傳`, detail: `${completedPalaceCount} 宮已有星曜或四化訊號。` },
     { label: '星曜', value: `${allMajorStars.length} 種主星／${allMinorStars.length} 種輔星小星`, detail: '主星、輔星、小星保留在完整命盤資料，不只顯示單一主星。' },
     { label: '吉星', value: allAuspiciousStars.length ? formatStars(allAuspiciousStars) : '本次未見吉星', detail: '依後端固定星曜字典分類，前端只讀結果。' },
@@ -3770,7 +3741,7 @@ function ZiweiTwelvePalaceCards({
           <p className="mt-1 text-xs font-semibold leading-5 text-cyan-100/70">想調整出生資料，請使用報告下方的「重新分析」。</p>
         </div>
         <p className="mt-3 rounded-2xl border-2 border-amber-300/70 bg-amber-400/15 px-4 py-3 text-sm font-black leading-6 text-amber-50" data-flow-year-life-summary role="status">
-          {flowYearLifePalace?.status === 'READY' ? flowYearLifePalace.summaryText : (flowYearLifePalace?.unavailableText ?? '暫時無法取得')}
+          {flowYearLifePalace?.status === 'READY' ? flowYearLifePalace.summaryText : (flowYearLifePalace?.unavailableText && flowYearLifePalace.unavailableText !== '暫時無法取得' ? flowYearLifePalace.unavailableText : '這段沒有古籍原典記載，我不亂編。')}
         </p>
         <div className="hidden mt-4 flex flex-wrap gap-2" aria-hidden="true">
           {[
@@ -3806,10 +3777,10 @@ function ZiweiTwelvePalaceCards({
             };
             const isFlowYearLife = flowYearLifePalace?.status === 'READY' && palace.key === flowYearLifePalace.palaceKey;
             return (
-              <details key={palace.key} data-palace={palace.key} data-flow-year-life={isFlowYearLife ? 'true' : undefined} className={`group relative overflow-hidden rounded-[24px] border p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_34px_rgba(2,6,23,0.22)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_42px_rgba(2,6,23,0.4)] ${visual.tone}${isFlowYearLife ? ' border-amber-300 ring-2 ring-amber-300/80 bg-amber-950/40' : ''}`}>
+              <details key={palace.key} data-palace={palace.key} data-flow-year-life={isFlowYearLife ? 'true' : undefined} className={`group relative overflow-hidden rounded-[24px] border p-3 sm:p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_34px_rgba(2,6,23,0.22)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_42px_rgba(2,6,23,0.4)] ${visual.tone}${isFlowYearLife ? ' border-amber-300 ring-2 ring-amber-300/80 bg-amber-950/40' : ''}`}>
                 <span className={`pointer-events-none absolute -right-2 -top-8 font-serif text-[118px] font-black leading-none opacity-[0.08] ${visual.accent}`}>{visual.glyph}</span>
                 <span className="pointer-events-none absolute bottom-5 right-5 h-2 w-2 rounded-full bg-white/60 shadow-[0_0_18px_rgba(255,255,255,0.95)]" />
-                <summary className="relative flex min-h-[132px] cursor-pointer touch-manipulation select-none list-none flex-col items-stretch gap-3 rounded-2xl px-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 [-webkit-tap-highlight-color:transparent] [&::-webkit-details-marker]:hidden">
+                <summary className="relative flex min-h-[132px] w-full max-w-full cursor-pointer touch-manipulation select-none list-none flex-col items-stretch gap-3 overflow-hidden rounded-2xl px-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 [-webkit-tap-highlight-color:transparent] [&::-webkit-details-marker]:hidden">
                   {/*
                     收合狀態原本十二張卡寫的都是同一句「點選按鈕展開完整資料」，
                     命宮和父母宮長得一模一樣，客戶不知道該點哪一個，也看不出哪一宮重要。
@@ -3836,7 +3807,7 @@ function ZiweiTwelvePalaceCards({
                       <span className="hidden group-open:inline">完整資料如下</span>
                     </p>
                   </div>
-                  <span className={`whitespace-nowrap rounded-full border px-4 py-2.5 text-center text-sm font-black shadow-[0_8px_20px_rgba(2,6,23,0.2)] ${visual.chip}`}><span className="group-open:hidden">查看{palaceName}資料</span><span className="hidden group-open:inline">收起資料</span></span>
+                  <span className={`box-border inline-flex min-h-[44px] w-full max-w-full items-center justify-center rounded-full border px-3 py-2.5 text-center text-sm font-black leading-5 shadow-[0_8px_20px_rgba(2,6,23,0.2)] sm:w-auto ${visual.chip}`}><span className="group-open:hidden">查看{palaceName}資料</span><span className="hidden group-open:inline">收起資料</span></span>
                 </summary>
                 <div className="relative border-t border-white/10 pt-4">
                 <div className="flex items-start justify-between gap-3">
@@ -3869,13 +3840,13 @@ function ZiweiTwelvePalaceCards({
                   onClick={() => setTeacherPalaceKey(palace.key)}
                   aria-expanded={teacherPalaceKey === palace.key}
                   aria-label={`查看${palaceName}兩位老師解盤`}
-                  className="relative mt-4 flex min-h-[64px] w-full items-center justify-between gap-3 rounded-xl border border-purple-200/45 bg-[linear-gradient(135deg,rgba(168,85,247,0.22),rgba(30,41,59,0.68))] px-4 text-left text-purple-50 shadow-[0_10px_24px_rgba(88,28,135,0.22)] transition hover:border-amber-200/55 hover:bg-purple-300/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                  className="relative mt-4 flex min-h-[64px] w-full max-w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-purple-200/45 bg-[linear-gradient(135deg,rgba(168,85,247,0.22),rgba(30,41,59,0.68))] px-3 py-2 text-left text-purple-50 shadow-[0_10px_24px_rgba(88,28,135,0.22)] transition hover:border-amber-200/55 hover:bg-purple-300/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                 >
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-sm font-black">{teacherPalaceKey === palace.key ? '本宮老師解盤已顯示' : '查看兩位老師解盤'}</span>
                     <span className="mt-1 block text-[11px] font-bold leading-4 text-purple-100/75">易經老師解盤 · 鬼魅老師解盤</span>
                   </span>
-                  <span className="shrink-0 rounded-full border border-amber-200/30 bg-amber-300/10 px-2.5 py-1 text-[11px] font-black text-amber-100">本宮＋三方四正</span>
+                  <span className="max-w-full rounded-full border border-amber-200/30 bg-amber-300/10 px-2.5 py-1 text-[11px] font-black text-amber-100">本宮＋三方四正</span>
                 </button>
                 </div>
               </details>
@@ -3902,7 +3873,7 @@ function ZiweiTwelvePalaceCards({
               fiveElement={fiveElement}
             />
           ) : (
-            <p className="mt-3 text-xs font-semibold leading-6 text-amber-200/80">找不到分析編號，暫時無法呼叫老師 易經，僅顯示命盤證據。</p>
+            <p className="mt-3 text-xs font-semibold leading-6 text-amber-200/80 pr-2"><HonestySentence /></p>
           )}
         </div>
       )}
@@ -4008,7 +3979,9 @@ function ZiweiPalaceStoryPanel({
         <div className="rounded-2xl border border-white/15 bg-black/15 px-4 py-3 text-left sm:text-right">
           <p className="text-xs opacity-70">命盤格局</p>
           <p className="mt-1 text-sm font-bold">{patternName}</p>
-          {annualSignal.score !== null && <p className="mt-2 text-xs opacity-80">{annualSignal.scoreSource} {annualSignal.score}</p>}
+          <div className="mt-2">
+            <ScoreExplainCard view={noClassicExplainCard()} />
+          </div>
         </div>
       </div>
 
@@ -4088,7 +4061,7 @@ function ZiweiPalaceStoryPanel({
               <div key={key} className="min-h-[116px] rounded-[18px] border border-white/10 bg-black/[0.18] px-3 py-3">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[11px] font-semibold tracking-[0.18em] text-cyan-100/60">{label.role}</p>
-                  {itemAnnual && <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[11px] font-semibold text-cyan-100/80">{itemAnnual.score} 分</span>}
+                  {itemAnnual && <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[11px] font-semibold text-cyan-100/80">{itemAnnual.trend}</span>}
                 </div>
                 <p className="mt-2 font-serif text-lg font-black leading-none text-cyan-50">{label.label}</p>
                 <p className="mt-2 line-clamp-2 text-[11px] font-semibold leading-5 text-[color:var(--text-main)]">{stars}</p>
@@ -4203,7 +4176,7 @@ function ZiweiPalaceStoryPanel({
         <div className="mt-4 rounded-2xl border border-white/10 bg-black/15 p-4">
           <p className="text-xs font-semibold tracking-[0.2em] opacity-70">年度訊號納入</p>
           <p className="mt-3 text-sm leading-7 text-[color:var(--text-sub)]">
-            {annual.year} {annual.ganzhi}年整體為「{annual.level}」，綜合分數 {annual.overallScore}。此宮位採用「{annualSignal.label}」作為年度切入點，把原本年度運勢統計轉成這一宮的實用提醒。
+            {annual.year} {annual.ganzhi}年整體為「{annual.level}」。此宮位採用「{annualSignal.label}」作為年度切入點，把原本年度運勢統計轉成這一宮的實用提醒。
           </p>
           {annualSignal.strengths.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
@@ -5154,8 +5127,10 @@ export default function InsightPage() {
                             // 只用顏色標示選中，讀屏無從得知選了哪一張，色弱與強光下也難分辨。
                             aria-pressed={selected}
                             onClick={() => setInput({ ...input, shichen: s.branchIndex })}
+                            data-hour-card={s.branch}
+                            data-hour-selected={selected ? 'true' : 'false'}
                             className={`rounded-xl border px-3 py-3 text-left transition-all ${
-                              selected ? 'border-cyan-200 bg-cyan-400/20 text-cyan-100 shadow-[0_0_18px_rgba(255,255,255,0.18)]' : 'border-white/10 bg-white/5 hover:border-cyan-300/50 hover:bg-cyan-400/10'
+                              selected ? 'border-cyan-200 bg-cyan-400/20 text-cyan-100 shadow-[0_0_18px_rgba(255,255,255,0.18)]' : 'border-white/10 bg-white/5'
                             }`}
                           >
                             <p className={`text-base font-bold ${selected ? 'text-cyan-100' : 'text-[color:var(--text-main)]'}`}>{selected ? '✓ ' : ''}{s.label}</p>

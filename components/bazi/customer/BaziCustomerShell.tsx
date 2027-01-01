@@ -14,6 +14,7 @@ import { BaziHeroCard } from './BaziHeroCard';
 import { BaziTeacherModes } from './BaziTeacherModes';
 import { ProfessionalBaziTable } from './ProfessionalBaziTable';
 import { BaziBottomActions } from './BaziBottomActions';
+import HonestySentence from '@/components/HonestySentence';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function BaziCustomerShell({ result, hourUnknown }: { result: any; hourUnknown: boolean }) {
@@ -32,7 +33,7 @@ export function BaziCustomerShell({ result, hourUnknown }: { result: any; hourUn
   if (pipelineIssues.length > 0) {
     return (
       <section className="rounded-[24px] border border-rose-300/25 bg-rose-500/[0.06] p-5 text-center sm:p-6">
-        <p className="text-lg font-black text-rose-100"><HomeTranslatedText text={"命盤尚未完成"} /></p>
+        <p className="text-lg font-black text-rose-100 pr-2"><HonestySentence /></p>
         <p className="mt-1 text-sm font-semibold text-white/55"><HomeTranslatedText text={"Final Render Gate 未通過，系統已停止顯示命盤。"} /></p>
         <p className="mt-3 text-xs font-semibold leading-5 text-white/40">{pipelineIssues.join('；')}</p>
       </section>
@@ -48,8 +49,8 @@ export function BaziCustomerShell({ result, hourUnknown }: { result: any; hourUn
       <div ref={detailRef} className="scroll-mt-24">
         {level === 'teacher' && (
           <div>
-            <div className="mb-3 flex items-baseline justify-between">
-              <h3 className="text-xl font-black text-[color:var(--text-main)]"><HomeTranslatedText text={view.traditionalGate.interpretationReady ? '兩位老師解盤' : '命盤資料說明'} /></h3>
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h3 className="whitespace-nowrap text-base font-black text-[color:var(--text-main)] sm:text-xl"><HomeTranslatedText text={view.traditionalGate.interpretationReady ? '兩位老師解盤' : '命盤資料說明'} /></h3>
               <p className="text-xs font-bold text-white/40"><HomeTranslatedText text={view.traditionalGate.interpretationReady ? '同盤鎖定，切換解讀。' : '依本次排盤逐項列示。'} /></p>
             </div>
             <BaziTeacherModes view={view} onOpenFull={() => openLevel('full')} />

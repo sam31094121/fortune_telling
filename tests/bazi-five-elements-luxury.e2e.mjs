@@ -2,8 +2,9 @@
 /**
  * /bazi 五行大卡片：production 實測零重疊、零橫向捲軸、零 Console 錯誤，並輸出四張截圖。
  */
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const BASE = (process.env.SCREEN_HEALTH_BASE_URL || 'http://localhost:8888').replace(/\/$/, '');
@@ -12,6 +13,56 @@ mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 const ELEMENT_NODES = ['木', '火', '土', '金', '水'];
 const DISPLAY_NODES = ['風', '火', '地', '空', '水'];
+const HONESTY = '這段沒有古籍原典記載，我不亂編。';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function registeredHuainanQuote() {
+  const src = readFileSync(path.join(ROOT, 'components/classical-citations.ts'), 'utf8');
+  const block = src.split("book: '《淮南子》'")[1] || '';
+  const match = block.match(/quote: '([^']+)'/);
+  if (!match) throw new Error('找不到已登記《淮南子》quote');
+  return match[1];
+}
+
+const HUAINAN_QUOTE = registeredHuainanQuote();
+const HUAINAN_QUOTE_COMPACT = HUAINAN_QUOTE.replace(/\s+/g, '');
+const ELEMENT_MARKERS = { 木: '東方，木也', 火: '南方，火也', 土: '中央，土也', 金: '西方，金也', 水: '北方，水也' };
+
+function elementExcerpt(element) {
+  const starts = ELEMENT_NODES.map((name) => HUAINAN_QUOTE.indexOf(ELEMENT_MARKERS[name]));
+  if (starts.some((index) => index < 0)) throw new Error('登記 quote 缺少五行段落標記');
+  const index = ELEMENT_NODES.indexOf(element);
+  const start = starts[index];
+  const end = index + 1 < starts.length ? starts[index + 1] : HUAINAN_QUOTE.length;
+  const excerpt = HUAINAN_QUOTE.slice(start, end);
+  if (!excerpt || !HUAINAN_QUOTE.includes(excerpt)) throw new Error(`登記 quote 切不出 ${element} 句`);
+  return excerpt;
+}
+
+function compact(text) {
+  return String(text || '').replace(/\s+/g, '');
+}
+
+function leftoverSelfWritten(cardText, element) {
+  let rest = compact(cardText);
+  const allowed = [
+    compact(elementExcerpt(element)),
+    compact(HONESTY),
+    '我直接講：',
+    '權威古籍來源',
+    '展開來源',
+    '收合來源',
+    '淮南子',
+    '《淮南子》',
+    '卷三〈天文訓〉',
+    '維基文庫原典〈天文訓〉',
+    '西方經典',
+  ];
+  for (const piece of allowed) rest = rest.split(compact(piece)).join('');
+  rest = rest.replace(/https?:\/\/[^\s]+/g, '');
+  rest = rest.replace(/[A-Za-z0-9:/._?&=%#\-]+/g, '');
+  return rest.replace(/[，。、；：！？「」『』（）()《》〈〉·\s]/g, '');
+}
 
 async function fillChart(page) {
   await page.goto(`${BASE}/bazi`, { waitUntil: 'networkidle' });
@@ -222,15 +273,45 @@ async function measure(page, label) {
 async function clickElementOrb(page, sourceLabel) {
   await page.locator(`[data-bazi-orbit-node="${sourceLabel}"]`).click();
   await page.locator('[data-bazi-reading-panel="true"]').waitFor();
-  const panel = await page.locator('[data-bazi-reading-panel="true"]').innerText();
-  if (panel.length < 20) throw new Error(`點閱 ${sourceLabel} 沒有展開白話解說`);
-  if (!panel.includes('三命通會') || !panel.includes('淵海子平') || !panel.includes('滴天髓')) {
-    throw new Error(`點閱 ${sourceLabel} 缺少古籍來源`);
+  const panel = page.locator('[data-bazi-reading-panel="true"]');
+  const card = panel.locator('[data-asura-explain]');
+  await card.waitFor();
+  const status = await card.getAttribute('data-asura-explain');
+  const cardText = await card.innerText();
+  const quoteCount = await card.locator('blockquote').count();
+  const quoteText = quoteCount ? compact(await card.locator('blockquote').textContent()) : '';
+  const excerpt = elementExcerpt(sourceLabel);
+  const excerptCompact = compact(excerpt);
+  const leftover = leftoverSelfWritten(cardText, sourceLabel);
+  if (leftover) {
+    throw new Error(`點閱 ${sourceLabel} 解說卡出現自寫文字：${leftover.slice(0, 40)}`);
   }
-  if (!panel.includes('此五行所屬十神')) {
+  const visible = compact(cardText);
+  for (const other of ELEMENT_NODES) {
+    if (other === sourceLabel) continue;
+    if (visible.includes(compact(ELEMENT_MARKERS[other])) || quoteText.includes(compact(ELEMENT_MARKERS[other]))) {
+      throw new Error(`點閱 ${sourceLabel} 出現其他五行段落：${other}`);
+    }
+  }
+  if (status === 'ready') {
+    if (quoteText !== excerptCompact) {
+      throw new Error(`點閱 ${sourceLabel} 原文未與登記 quote 中該五行句逐字相同`);
+    }
+    if (!visible.includes(compact(`我直接講：${excerpt}`))) {
+      throw new Error(`點閱 ${sourceLabel} 結論未逐字帶出該五行原文`);
+    }
+    if (!HUAINAN_QUOTE.includes(excerpt)) {
+      throw new Error(`點閱 ${sourceLabel} 原文不是登記 quote 的子字串`);
+    }
+  } else if (visible !== compact(HONESTY)) {
+    throw new Error(`點閱 ${sourceLabel} 沒有已登記原文，也沒有誠實句`);
+  }
+  const panelText = await panel.innerText();
+  if (panelText.length < 20) throw new Error(`點閱 ${sourceLabel} 沒有展開白話解說`);
+  if (!panelText.includes('此五行所屬十神')) {
     throw new Error(`點閱 ${sourceLabel} 沒有列出所屬十神`);
   }
-  return panel;
+  return panelText;
 }
 
 async function runViewport(browser, viewport, shotName, { print = false, click = false, grayscale = false } = {}) {
@@ -248,13 +329,13 @@ async function runViewport(browser, viewport, shotName, { print = false, click =
       clickTexts[name] = await clickElementOrb(page, name);
       const details = await page.locator('[data-bazi-element-tengod]').count();
       const empty = await page.locator('[data-bazi-element-tengods="true"]').innerText();
-      if (details === 0 && !empty.includes('未列出對應十神')) {
-        throw new Error(`/bazi 點閱 ${name} 缺少十神分數比例`);
+      if (details === 0 && !empty.includes('這段沒有古籍原典記載，我不亂編。')) {
+        throw new Error(`/bazi 點閱 ${name} 缺少十神明細`);
       }
       if (details > 0) {
         const detailText = await page.locator('[data-bazi-element-tengods="true"]').innerText();
-        if (!/本盤分數/.test(detailText) || !/佔比/.test(detailText)) {
-          throw new Error(`/bazi 點閱 ${name} 缺少十神分數或比例`);
+        if (/本盤分數|佔比|%/.test(detailText)) {
+          throw new Error(`/bazi 點閱 ${name} 仍顯示十神分數或比例`);
         }
       }
     }

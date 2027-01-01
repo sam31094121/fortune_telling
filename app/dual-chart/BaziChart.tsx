@@ -331,7 +331,7 @@ function openShenShaItemCard(anchor: string) {
 function ShenShaPillarCard({ column: col, showHeading = true }: { column: DualChartResult['specialStars']['card']['columns'][number]; showHeading?: boolean }) {
   return <div data-shensha-column={col.pillar} data-shensha-column-state={col.state}>{showHeading && <h4>{col.label}</h4>}
     {col.hits.length > 0 && <ul aria-label={`${col.label}神煞`}>{col.hits.map(hit => <li key={`${hit.id}:${hit.name}`} data-shensha-result={hit.id} data-shensha-method={hit.displayOnlyName ? 'supplement' : hit.reference ? 'reference' : 'source'} data-shensha-tone={hit.tone ?? undefined} data-print-shensha-ink={printShenShaInk(hit.id)} aria-label={hit.tone ? `${hit.name}（${hit.tone}）` : undefined} title={hit.displayOnlyName ? hit.name : `${hit.name}${hit.tone ? `（${hit.tone}）` : ''}｜${hit.rule}｜${hit.sourceLabel}`}>{hit.anchor ? <a href={`#${hit.anchor}`} onClick={event => { if (openShenShaItemCard(hit.anchor)) event.preventDefault(); }}>{hit.name}</a> : hit.name}</li>)}</ul>}
-    {col.emptyText && <span className={styles.shenshaEmpty} aria-label={col.state === 'PENDING' ? `結果尚未完整：${col.pendingNames.join('、')}` : '本次未命中本站既有規則'}>{col.emptyText}</span>}
+    {col.emptyText && <span className={styles.shenshaEmpty} aria-label={col.state === 'PENDING' ? '這段沒有古籍原典記載，我不亂編。' : '本次未命中本站既有規則'}>{col.emptyText}</span>}
     {col.note && <small className={styles.shenshaPillarNote}>{col.note}</small>}
   </div>;
 }
@@ -367,7 +367,7 @@ export function ShenShaCard({ result, printMode = false, hideShenShaGrid = false
     {!hideShenShaGrid && !hidePillarCards && card && card.columns.length > 0 && <div id="shensha-grid" className={styles.shenshaPillars}>{columns?.map(col => <ShenShaPillarCard key={col.pillar} column={col} />)}</div>}
     {!hideShenShaGrid && card && card.columns.length > 0 && <p className={styles.shenshaLegend} aria-label="圖例"><span data-shensha-tone="福氣">福氣</span><span data-shensha-tone="動能">動能</span><span data-shensha-tone="提醒">提醒</span><span>＊ 本派取法</span></p>}
     {!printMode && card?.notice && <p role="status">{card.notice}</p>}
-    {!printMode && !card && <p role="status">神煞資料尚未完整，暫不能判斷有無結果。</p>}
+    {!printMode && !card && <p role="status" data-honesty-sentence="true" className="[word-break:keep-all] pr-2">這段沒有古籍原典記載，我不亂編。</p>}
     {!printMode && card?.footnote && <p className={styles.shenshaFootnote}>{card.footnote}</p>}
     {!printMode && result.specialStars?.flow?.state === 'READY' && <div className={styles.flowStrip} aria-label="流年一句話">{result.specialStars.flow.years.map(year => { const isCurrent = year.year === currentTaipeiYear; return <p key={year.year} className={isCurrent ? cy.plaque : undefined} data-current-year={isCurrent ? 'true' : undefined} data-current-year-element={isCurrent ? currentYearElementOf({ ganzhi: year.ganZhi }) : undefined}><b>{year.label}</b>{isCurrent && <CurrentYearBadge inline />}{year.oneLiner}</p>; })}</div>}
     {!printMode && result.specialStars?.iching?.state === 'READY' && <div className={styles.teacherTriple} aria-label="三位老師一句話">
@@ -509,9 +509,9 @@ export default function BaziChart({ result, colorPrint = false, monochrome = fal
             return <table key={start} className={styles.annualGrid} aria-label={`流年 ${annual[start === 0 ? 1 : start].year} 年起`}><tbody>
             <tr>{slice.map(a => a === annual[0]
               ? <th key="range" rowSpan={3} className={styles.annualRange} aria-label={`流年 ${annual[1].year} 至 ${annual.at(-1)?.year}`}><span>流年</span><span>{annual[1].year}</span><span className={styles.annualRangeDivider} aria-hidden="true">～</span><span>{annual.at(-1)?.year}</span></th>
-              : <th key={a.year} {...currentCol(a, 'colTop')} data-annual-row="liunian">{a.year}<small>{a.age}虛歲</small>{a.year === currentTaipeiYear && <CurrentYearBadge block />}</th>)}<th className={styles.annualRowLabel} scope="row" data-annual-row="liunian">流年</th></tr>
+              : <th key={a.year} {...currentCol(a, 'colTop')} data-annual-row="liunian">{a.year}<small data-word-label="虛歲">{a.age}虛歲</small>{a.year === currentTaipeiYear && <CurrentYearBadge block />}</th>)}<th className={styles.annualRowLabel} scope="row" data-annual-row="liunian">流年</th></tr>
             <tr>{yearCells.map(a => <td key={a.year} {...currentCol(a, 'colMid')} data-annual-row="ganzhi"><b>{a.ganzhi}</b><span>{a.stemGod}</span><span>{a.branchGod}</span></td>)}<th className={styles.annualRowLabel} scope="row" data-annual-row="ganzhi">干支</th></tr>
-            <tr>{yearCells.map(a => { const cur = currentCol(a, 'colBottom'); return <td key={a.year} {...cur} className={cur.className ? styles.annualShensha + ' ' + cur.className : styles.annualShensha} data-annual-row="shensha" title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "暫時無法取得"}</td>; })}<th className={styles.annualRowLabel} scope="row" data-annual-row="shensha">神煞</th></tr>
+            <tr>{yearCells.map(a => { const cur = currentCol(a, 'colBottom'); return <td key={a.year} {...cur} className={cur.className ? styles.annualShensha + ' ' + cur.className : styles.annualShensha} data-annual-row="shensha" title={a.annualShenSha?.rule}>{a.annualShenSha?.name ?? "這段沒有古籍原典記載，我不亂編。"}</td>; })}<th className={styles.annualRowLabel} scope="row" data-annual-row="shensha">神煞</th></tr>
           </tbody></table>;
           })}
           <p className={`${styles.micro} ${styles.annualMethodNote}`}>上列依次為干支、干十神、支主氣十神、流年神煞；立春換年。流年神煞以流年地支起太歲排十二位（一律順排），看本命年支落位；名稱依《命理探原》《星學大成》，原掃描頁待逐頁核對。</p>

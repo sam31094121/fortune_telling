@@ -420,7 +420,7 @@ export function BaziGateFailed({ issues, onRetry, onCheckInput }: { issues: stri
   const systemIssues = issues.filter((issue) => !issue.includes('｜'));
   return (
     <section className="rounded-[24px] border border-rose-300/25 bg-rose-500/[0.06] p-5 text-center sm:p-6">
-      <p className="text-lg font-black text-rose-100"><HomeTranslatedText text={"命盤尚未完成"} /></p>
+      <p className="text-lg font-black text-rose-100"><HomeTranslatedText text={"這段沒有古籍原典記載，我不亂編。"} /></p>
       <p className="mt-1 text-sm font-semibold text-white/55"><HomeTranslatedText text={"台灣完整八字欄位仍有資料未接入，系統不會宣稱完整完成。"} /></p>
       {fieldIssues.length > 0 && (
         <div className="mt-4 rounded-2xl border border-rose-200/15 bg-black/18 px-4 py-3 text-left">

@@ -13,6 +13,7 @@ import {
   type AsuraExplainCardView,
   type AsuraExplainResolvedSource,
 } from '@/lib/asura-explain/types';
+import HonestySentence from '@/components/HonestySentence';
 import styles from './AsuraExplainCard.module.css';
 
 const ELEMENT_SET = new Set(['金', '木', '水', '火', '土']);
@@ -49,6 +50,11 @@ function ElementText({ text }: { text: string }) {
   );
 }
 
+function HonestyMessage({ text }: { text: string }) {
+  if (text !== ASURA_EXPLAIN_NO_CLASSIC) return <>{text}</>;
+  return <HonestySentence />;
+}
+
 function SourceItem({ source }: { source: AsuraExplainResolvedSource }) {
   return (
     <article className={styles.sourceItem} data-tradition={source.tradition}>
@@ -82,7 +88,7 @@ export default function AsuraExplainCard({ view }: { view: AsuraExplainCardView 
       view.message === ASURA_EXPLAIN_UNAVAILABLE ? ASURA_EXPLAIN_UNAVAILABLE : ASURA_EXPLAIN_NO_CLASSIC;
     return (
       <article className={styles.card} data-asura-explain="blocked">
-        <p className={styles.blocked}>{message}</p>
+        <p className={styles.blocked}><HonestyMessage text={message} /></p>
       </article>
     );
   }

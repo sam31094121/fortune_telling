@@ -1,10 +1,11 @@
 import BaziInk from '@/components/bazi/BaziInk';
 import type { BaziCustomerView } from './adapter';
+import HonestySentence from '@/components/HonestySentence';
 
 /** 僅呈現已核對的排盤欄位；不引用被扣住的 AI 段落或喜用結論。 */
 export function BasicChartReading({ view }: { view: BaziCustomerView }) {
   if (!view.traditionalGate.coreReady) {
-    return <p className="text-sm leading-7">本次命盤資料尚未完成核對，請重新排盤。</p>;
+    return <p className="text-sm leading-7 pr-2"><HonestySentence /></p>;
   }
   const pillars = view.pillars.filter(p => !(view.hourUnknown && p.key === 'hour'));
   return <section aria-label="基礎命盤說明" className="space-y-3 text-sm leading-7">

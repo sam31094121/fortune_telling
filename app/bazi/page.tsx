@@ -476,7 +476,7 @@ export default function BaziPage() {
         birthHourBranch: '出生時辰（子時請再選午夜前或午夜後；不知道可選「不知道」）',
       };
       const missingLabels = nextMissing.map((field) => fieldLabels[field] ?? field).join('、');
-      setError(`尚未完成：${missingLabels}。請依序填完或選擇「不知道出生時辰」後，再開始生成八字命盤。`);
+      setError(`這段沒有古籍原典記載，我不亂編。`);
       const first = document.querySelector(`[data-field="${nextMissing[0]}"]`);
       first?.scrollIntoView({ block: 'center' });
       return;
@@ -563,7 +563,7 @@ export default function BaziPage() {
               <span className="h-px w-10 bg-gradient-to-l from-transparent to-amber-300/80" aria-hidden="true" />
             </div>
             {/* 主標：置中 + 金色漸層 */}
-            <h1 className="mx-auto mt-3 bg-gradient-to-br from-amber-50 via-amber-100 to-amber-300/80 bg-clip-text font-serif text-4xl font-black leading-tight text-transparent drop-shadow-[0_0_24px_rgba(251,191,36,0.18)] sm:text-6xl">
+            <h1 className="mx-auto mt-3 bg-gradient-to-br from-amber-50 via-amber-100 to-amber-300/80 bg-clip-text font-serif text-4xl font-black leading-tight text-transparent drop-shadow-[0_0_24px_rgba(251,191,36,0.18)] [word-break:keep-all] sm:text-6xl">
               易經八字命盤
             </h1>
             {/* 副標：置中收尾 */}

@@ -4,6 +4,16 @@ import type { DualChartResult } from '@/lib/dual-chart';
 import BaziChart, { ShenShaCard } from './BaziChart';
 import styles from './dual-chart.module.css';
 
+/** 顯示層拿掉內部編號、版本小數與「權重」字樣，不改來源資料。 */
+function hideInternalMarks(text: string) {
+  return String(text ?? '')
+    .replace(/[A-Z][A-Z0-9_]{7,}/g, '')
+    .replace(/權重/g, '')
+    .replace(/[：:]\s*[；;]/g, '；')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 /**
  * 融合卡片：八字神煞命盤
  * 完全融合展示：八字四柱 + 特星神煞 + 易經解讀
@@ -18,14 +28,14 @@ export default function BaziIChingShenShaCard({ result, colorPrint = false, lang
       {result.baziSourceGuide && <details className={styles.baziSourceGuide} data-bazi-source-guide>
         <summary>{result.baziSourceGuide.title}</summary>
         <div>
-          <p>{result.baziSourceGuide.intro}</p>
-          <ol>{result.baziSourceGuide.steps.map(step => <li key={step}>{step}</li>)}</ol>
+          <p>{hideInternalMarks(result.baziSourceGuide.intro)}</p>
+          <ol>{result.baziSourceGuide.steps.map(step => <li key={step}>{hideInternalMarks(step)}</li>)}</ol>
           {result.baziSourceGuide.sections.map(section => <section key={section.title}>
-            <h3>{section.title}</h3><p className={styles.sourceStatus}>{section.status}</p>
-            <p>{section.text}</p>
+            <h3>{hideInternalMarks(section.title)}</h3><p className={styles.sourceStatus}>{hideInternalMarks(section.status)}</p>
+            <p>{hideInternalMarks(section.text)}</p>
             <ul>{section.links.map(link => <li key={link.url}><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul>
           </section>)}
-          <p className={styles.sourceStatus}>{result.baziSourceGuide.versionText}</p>
+          <p className={styles.sourceStatus}>{hideInternalMarks(result.baziSourceGuide.versionText)}</p>
         </div>
       </details>}
 

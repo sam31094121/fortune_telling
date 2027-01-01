@@ -477,7 +477,7 @@ export function buildZiweiTeacherSynthesis(
     : '三方四正未見化忌，暫無明顯卡點訊號，仍以主星特質與輔星組合為觀察重點。';
 
   const currentTheme = annualPalace
-    ? `年度訊號落在${originName}：${annualPalace.focus ?? '流年主題與本宮呼應'}${typeof annualPalace.score === 'number' ? `（年度分數 ${annualPalace.score}）` : ''}。`
+    ? `年度訊號落在${originName}：${annualPalace.focus ?? '流年主題與本宮呼應'}。`
     : `本次未提供${originName}的流年比對資料，先以命盤結構為主，不另行推測流年。`;
 
   const teacherAdvice = [buildZiweiStarCombinationText(structure.origin), strength, structuralRisk].join(' ');

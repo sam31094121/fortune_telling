@@ -188,6 +188,11 @@
 
 .nodeGlyph {
   margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
   font-family: "Ma Shan Zheng", "Noto Serif TC", "DFKai-SB", "BiauKai", "Kaiti TC", serif !important;
   font-size: clamp(22px, 7.4cqi, 36px);
   font-weight: 400;
@@ -203,6 +208,7 @@
   font-size: clamp(13px, 3.8cqi, 17px);
   font-weight: 800;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .nodeGods {
@@ -360,8 +366,56 @@
 
 @media (max-width: 390px) {
   .node {
-    min-width: 58px;
-    min-height: 58px;
+    width: 26%;
+    height: 26%;
+    min-width: 74px;
+    min-height: 74px;
+  }
+  .nodeGods {
+    display: none;
+  }
+}
+
+.explainWrap :global(p),
+.explainWrap :global(blockquote),
+.explainWrap :global(span),
+.panelSpeech,
+.panelFact {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  line-break: strict !important;
+}
+.explainWrap :global([data-honesty-phrase]),
+.panelFact [data-honesty-phrase] {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+.explainWrap :global([data-honesty-sentence]),
+.panelFact [data-honesty-sentence] {
+  display: inline-block;
+  max-width: 100%;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+.explainWrap :global([data-asura-explain='blocked'] p) {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  font-weight: 700 !important;
+  padding-right: 8px !important;
+}
+.explainWrap :global([data-asura-explain='blocked']) {
+  padding: 12px !important;
+}
+@media (max-width: 390px) {
+  .panel {
+    margin-left: -6px;
+    margin-right: -6px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .explainWrap :global([data-asura-explain='blocked'] p) {
+    font-size: 16px !important;
   }
 }
 

@@ -224,22 +224,22 @@ function buildLocalStructureResult(context: PalaceAnalysisContext): StructureTea
   return {
     teacherId: 'STRUCTURE_MASTER',
     palace: p.palaceName,
-    corePattern: `${p.palaceName}結構分數 ${score}/100（${structureType}）：主星${majorText(p)}，四化${transText(p)}。`,
+    corePattern: `${p.palaceName}為${structureType}：主星${majorText(p)}，四化${transText(p)}。`,
     primaryStarSynthesis: `本宮主星${majorText(p)}，主星 ${p.majorStars.length} 顆、輔星 ${p.supportingStars.length} 顆、煞曜 ${p.maleficStars.length} 顆——星曜越多，這一宮在「${guide.topic}」上扛得住的事越多。`,
-    threeHarmonySynthesis: `三方四正分數：${context.threeHarmony.harmonyA.palaceName} ${scores.A}、${context.threeHarmony.harmonyB.palaceName} ${scores.B}、對宮${context.threeHarmony.opposite.palaceName} ${scores.O}。支撐最強的是${strongest.palaceName}（${majorText(strongest)}），牽制最明顯的是${weakest.palaceName}。`,
+    threeHarmonySynthesis: `三方四正：${context.threeHarmony.harmonyA.palaceName}、${context.threeHarmony.harmonyB.palaceName}、對宮${context.threeHarmony.opposite.palaceName}。支撐最強的是${strongest.palaceName}（${majorText(strongest)}），牽制最明顯的是${weakest.palaceName}。`,
     transformationEffect: jiList.length > 0
       ? `${jiList.map((t) => `${t.starName}化忌`).join('、')}是這一宮最主要的耗損點；其餘四化${p.transformations.filter((t) => t.type !== 'JI').map((t) => `${t.starName}化${TRANS_LABEL[t.type]}`).join('、') || '無'}提供加分能量。`
       : `本宮${transText(p)}；${p.transformations.length > 0 ? '四化以加分方向為主，結構取得額外推力。' : '無四化引入額外波動，結構以星曜本質穩定運作。'}`,
     importantSupportingStars: [
-      ...p.supportingStars.slice(0, 2).map((s) => `輔星${s.name}：加分，讓這一宮更撐得住。`),
-      ...p.maleficStars.slice(0, 2).map((s) => `煞曜${s.name}：扣分，是分數被拉低的原因。`),
+      ...p.supportingStars.slice(0, 2).map((s) => `輔星${s.name}：讓這一宮更撐得住。`),
+      ...p.maleficStars.slice(0, 2).map((s) => `煞曜${s.name}：是這一宮被拉低的原因。`),
     ],
-    structuralStrength: `最能撐住你的是${strongest.palaceName}（${Math.max(scores.A, scores.B, scores.O)} 分），配合主星${majorText(p)}，在「${guide.topic}」上有一再用得上的底氣。`,
-    structuralPressure: `壓力集中在${weakest.palaceName}（${Math.min(scores.A, scores.B, scores.O)} 分）${jiList.length > 0 ? `，且${jiList[0].starName}化忌落在本宮，` : '，'}這裡決定了這一宮最低會掉到哪裡；遇到${guide.lifeScenes}這類時刻，這裡最容易先出現摩擦。`,
+    structuralStrength: `最能撐住你的是${strongest.palaceName}，配合主星${majorText(p)}，在「${guide.topic}」上有一再用得上的底氣。`,
+    structuralPressure: `壓力集中在${weakest.palaceName}${jiList.length > 0 ? `，且${jiList[0].starName}化忌落在本宮，` : '，'}這裡決定了這一宮最低會掉到哪裡；遇到${guide.lifeScenes}這類時刻，這裡最容易先出現摩擦。`,
     pastStructure: `此宮長期容易養成「${guide.topic}」上的固定慣性：能量高時傾向多承接、能量低時傾向遞延處理；這是盤面推論，不指涉具體經歷。`,
     // 流年主題是一整段話，塞進「」會變成引號套引號的長句；主題留在命盤依據裡回查即可。
-    futureTendency: `${context.timeContext.annualYear} 年這一年，若${weakest.palaceName}的牽制沒有處理，分數容易往下掉；反過來把那裡補上，${structureType}結構就有機會再往上走。`,
-    conclusion: `${authoritySummary(p)}結論：${p.palaceName}為${structureType}結構（${score}/100）。同次核對的易經卦象為「${reviewedHexagram(context).hexagramName}」印證：${reviewedHexagram(context).advice}優先處理${weakest.palaceName}的牽制、善用${strongest.palaceName}的支撐，是這張盤最省力的走法。提醒一句：星曜只是描述盤面的形容詞，走勢要看整張盤的星曜組合、亮度、四化與三方四正一起怎麼配，不是單一顆星說了算。`,
+    futureTendency: `${context.timeContext.annualYear} 年這一年，若${weakest.palaceName}的牽制沒有處理，這一宮容易再被拉低；反過來把那裡補上，${structureType}結構就有機會再往上走。`,
+    conclusion: `${authoritySummary(p)}結論：${p.palaceName}為${structureType}結構。同次核對的易經卦象為「${reviewedHexagram(context).hexagramName}」印證：${reviewedHexagram(context).advice}優先處理${weakest.palaceName}的牽制、善用${strongest.palaceName}的支撐，是這張盤最省力的走法。提醒一句：星曜只是描述盤面的形容詞，走勢要看整張盤的星曜組合、亮度、四化與三方四正一起怎麼配，不是單一顆星說了算。`,
     evidenceRefs: buildEvidenceRefs(context),
   };
 }
@@ -248,7 +248,6 @@ function buildLocalLifeResult(context: PalaceAnalysisContext): LifeTeacherResult
   const p = context.selectedPalace;
   const guide = PALACE_SITUATION_GUIDES[p.palaceId];
   const img = momentImagery(context.timeContext.sceneMoment);
-  const score = palaceEnergyScore(p);
   const mainStar = p.majorStars[0]?.name ?? context.threeHarmony.opposite.majorStars[0]?.name ?? '對宮主星';
   const malefic = p.maleficStars[0]?.name;
   const ji = p.transformations.find((t) => t.type === 'JI');
@@ -259,7 +258,7 @@ function buildLocalLifeResult(context: PalaceAnalysisContext): LifeTeacherResult
     lifeMeaning: `本宮壓力核心：${pressurePoint}。它讓「${guide.topic}」的每個決定都帶著隱形利息，越晚面對，本金越大；好處是這種壓力有跡可循，早一點處理，成本就小一點。`,
     pastPattern: `此宮長期容易重複的模式：在${guide.lifeScenes}的場景中先扛下、後消化；這是盤面傾向的推論，不是已發生事件。`,
     futureRiskWindow: `${context.timeContext.annualYear} 年這一年${context.timeContext.currentAge !== null ? `、${context.timeContext.currentAge} 歲的這一段` : ''}，當${pressurePoint}與截止壓力疊加時，是需要提高警覺的窗口；條件不成立時，壓力不會自動引爆。`,
-    strengthInReality: `可用的力量是${mainStar}帶來的承載力（結構分數 ${score}/100）；但它失控時會反噬成「什麼都自己扛」，反而把${guide.topic}的界線推垮。`,
+    strengthInReality: `可用的力量是${mainStar}帶來的承載力；但它失控時會反噬成「什麼都自己扛」，反而把${guide.topic}的界線推垮。`,
     repeatedPattern: `一開始：你告訴自己再撐一下。接著：${guide.lifeScenes}裡的訊號被合理化。最後代價：壓力放大成整個結構發出聲響的規模——這是象徵畫面，提醒失控的方向，不是命定結局。`,
     blindSpot: `最容易被合理化的盲點：把「還沒出事」當成「沒有事」。${pressurePoint}的耗損是複利式的，安靜不等於安全；但這個盲點看得見，就有得處理，單一星曜不會替你決定結果。`,
     decisionStyle: `壓力下的決策傾向：${mainStar}式的先斬後奏或先扛再說；證據就在本宮星曜配置——快，但容易把代價往後挪。`,
