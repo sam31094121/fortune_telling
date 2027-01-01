@@ -152,6 +152,22 @@ function wrapTextNode(node: Text) {
   parent.replaceChild(frag, node);
 }
 
+function breakPearlNames(root: ParentNode) {
+  root.querySelectorAll('.match-pearl-name').forEach((node) => {
+    if (!(node instanceof HTMLElement) || node.querySelector('wbr')) return;
+    const text = node.textContent || '';
+    const at = text.search(/[（(]/);
+    if (at <= 0) return;
+    const head = document.createElement('span');
+    head.className = 'match-keep';
+    head.textContent = text.slice(0, at);
+    const tail = document.createElement('span');
+    tail.className = 'match-keep';
+    tail.textContent = text.slice(at);
+    node.replaceChildren(head, document.createElement('wbr'), tail);
+  });
+}
+
 function wrapAll(root: ParentNode) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
@@ -162,6 +178,7 @@ function wrapAll(root: ParentNode) {
   }
   for (const node of nodes) wrapTextNode(node);
   markKeepElements(root);
+  breakPearlNames(root);
 }
 
 function targetLang() {

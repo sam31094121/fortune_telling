@@ -114,9 +114,37 @@ body:has(.match-page) a[href^="http"] {
   overflow-wrap: break-word;
 }
 
-/* 神獸卡名字在牌面上預設單行省略；配對頁改成換行，列印時也不裁切。 */
+/* 神獸卡名字在牌面上預設單行省略；配對頁改成換行，列印時也不裁切。
+   換行後卡頭變高，固定比例卡面會把技能說明壓成半行。配對頁讓說明留在完整行高，卡面跟著內容長高。 */
+.match-page [class*="fv1Face"] {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+.match-page [class*="fv1Card"],
+.match-page [class*="fv1Inner"] {
+  height: auto;
+  overflow: visible;
+}
+
+.match-page [class*="fv1Text"] {
+  flex: 0 0 auto;
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-height: 1.35;
+  max-height: none;
+}
+
 .match-page [class*="fv1Head"] {
   flex-wrap: wrap;
+}
+
+/* 寶珠名可在括號前換行，括號前後各自保持完整，不拆詞。 */
+.match-page .match-pearl-name {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 
 .match-page [class*="fv1Name"] {
@@ -162,6 +190,25 @@ body:has(.match-page) [data-classical-citation] a {
   font-weight: 600;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/* 窄螢幕：阿修羅解說卡所在的格子可縮，卡片不撐出格子。640–1023 原本會排成三欄。 */
+.match-page .grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.match-page [class*="AsuraExplainCard_card"] {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1023px) {
+  .match-page .grid[class*="sm:grid-cols-3"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }
 
 .match-print-phone {
