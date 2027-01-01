@@ -143,7 +143,7 @@ assert.equal(sample.tenGodDetails[0].name, '食神');
 assert.equal(sample.tenGodDetails[0].heading, '食神');
 assert.equal(sample.speech.some((line) => line.includes('%') || line.includes('本盤分數') || line.includes('佔比')), false);
 assert.equal(sample.facts.some((line) => line.includes('%') || line.includes('本盤比例')), false);
-assert.equal(sample.tenGodDetails[0].speech, reading.TEN_GOD_PLAIN['食神']);
+  assert.equal(sample.tenGodDetails[0].speech, '這段沒有古籍原典記載，我不亂編。');
 
 const rankedSample = [
   { tenGod: '劫財', score: 2.4 },
@@ -159,9 +159,8 @@ assert.equal(reading.formatTenGodShare(1.2, shareTotal), '27.3%');
 assert.equal(reading.formatTenGodShare(0.8, shareTotal), '18.2%');
 for (const name of reading.BAZI_TEN_GOD_ORDER) {
   const role = reading.tenGodPlain(name);
-  assert.equal(role, reading.TEN_GOD_PLAIN[name], `${name} 須讀同一份白話定義`);
+  assert.equal(role, '這段沒有古籍原典記載，我不亂編。', `${name} 沒有登記原文時只准誠實句`);
   assert.equal(role.includes('可能') || role.includes('也許') || role.includes('大概') || role.includes('或許'), false, `${name} 白話不得含糊`);
-  assert.equal(role.includes('我不亂編'), false, `${name} 須有既有角色白話`);
 }
 const dualGuide = read('components/bazi/customer/DualChartTenGodGuide.tsx');
 const baziChart = read('app/dual-chart/BaziChart.tsx');

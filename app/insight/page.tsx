@@ -754,9 +754,7 @@ function ScoreEvidenceCard({ item }: { item: InsightResult['statisticalAnalysis'
             <div key={source.label} className="rounded-xl border border-white/10 bg-black/15 px-3 py-2 text-xs leading-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[color:var(--text-sub)]">{source.label}</span>
-                <span className="font-semibold text-cyan-200">{source.label}</span>
               </div>
-              <p className="mt-1 text-[color:var(--text-muted)]">貢獻值：{source.contribution}</p>
             </div>
           ))}
         </div>
@@ -2490,7 +2488,7 @@ function ZiweiProfessionalTeacherMode({
       </div>
 
       <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 text-xs font-bold leading-6 text-[color:var(--text-sub)]">
-        飛星交接欄位已建立：目前以前端收到的正式排盤四化訊號為準；資料不足時不由 易經補星、不自行亂推飛化。紫微只提供權重與證據，最後五元素仍交由 Integration Layer 統一判定。
+        飛星交接欄位已建立：目前以前端收到的正式排盤四化訊號為準；資料不足時不由 易經補星、不自行亂推飛化。紫微只提供證據，最後五元素仍交由 Integration Layer 統一判定。
       </div>
     </div>
   );
@@ -2636,6 +2634,9 @@ function ZiweiGhostAsuraLinesView({ reading }: { reading: NonNullable<LifeTeache
       {reading.status !== 'OK' && (
         <p data-ghost-asura="status" className="mt-3 text-sm font-semibold text-amber-200">此組合古籍暫無條文。</p>
       )}
+      <div className="mt-3">
+        <ScoreExplainCard view={noClassicExplainCard()} />
+      </div>
       {reading.lines.length > 0 && (
         <ul className="mt-2 space-y-2">
           {reading.lines.map((line) => (
@@ -3243,7 +3244,7 @@ function ZiweiTeacherSynthesisPanel({
         </>
       )}
 
-      {!isHorrorGhostMode && <>
+      {!isHorrorGhostMode && <div className="[word-break:keep-all] [overflow-wrap:break-word] [line-break:strict]">
       <div className="mt-3 flex flex-wrap gap-2">
         {synthesis.harmonyTexts.map((item) => (
           <span key={item.zoneKey} className="rounded-full border border-purple-200/25 bg-purple-300/10 px-3 py-1.5 text-xs font-bold text-purple-100">
@@ -3315,13 +3316,14 @@ function ZiweiTeacherSynthesisPanel({
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]">
             <span className="font-black text-rose-200">目前最需要注意：</span>{synthesis.annualSignal.tensions[0] ?? synthesis.annualSignal.advice ?? '本次未提供特別警示訊號。'}
           </p>
+          <ScoreExplainCard view={noClassicExplainCard()} />
         </div>
       </details>
 
       <details className="mt-3 rounded-xl border border-purple-200/20 bg-purple-300/[0.06] p-3">
         <summary className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 text-sm font-black text-purple-100">老師完整判讀<span aria-hidden="true" className="shrink-0 text-xs font-bold text-purple-200/75">點開 ▾</span></summary>
         <div className="mt-2 grid gap-2.5">
-          <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]"><span className="font-black text-purple-200">格局：</span>{synthesis.corePattern}</p>
+          <p className="text-base font-semibold leading-7 text-[color:var(--text-main)] [word-break:keep-all] [overflow-wrap:break-word] [line-break:strict]"><span className="font-black text-purple-200">格局：</span>{synthesis.corePattern}</p>
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]"><span className="font-black text-emerald-200">優勢：</span>{synthesis.strength}</p>
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]"><span className="font-black text-rose-200">結構風險：</span>{synthesis.structuralRisk}</p>
           <p className="text-base font-semibold leading-7 text-[color:var(--text-main)]"><span className="font-black text-cyan-200">當前主題：</span>{synthesis.currentTheme}</p>
@@ -3330,7 +3332,7 @@ function ZiweiTeacherSynthesisPanel({
 
       <p className="mt-4 text-[11px] font-semibold leading-5 text-white/40">老師判讀只根據你的正式命盤；命盤裡找不到證據的，不會寫成結論。</p>
       <p className="mt-1 text-[11px] font-semibold leading-5 text-white/35">恐怖型與鬼魅型只改解盤方式；不恐嚇、不診斷、不保證未來，且每一句都可回查正式命盤。</p>
-      </>}
+      </div>}
     </div>
   );
 }

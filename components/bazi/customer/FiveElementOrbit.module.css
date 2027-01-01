@@ -360,9 +360,24 @@
 
 @media (max-width: 390px) {
   .node {
-    min-width: 58px;
-    min-height: 58px;
+    width: 26%;
+    height: 26%;
+    min-width: 74px;
+    min-height: 74px;
   }
+  .nodeGods {
+    display: none;
+  }
+}
+
+.explainWrap :global(p),
+.explainWrap :global(blockquote),
+.explainWrap :global(span),
+.panelSpeech,
+.panelFact {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  line-break: strict !important;
 }
 
 @media print {

@@ -51,8 +51,14 @@
 .comparisonSection h4{font-size:18px;font-weight:700;color:#d9bef5;margin-bottom:16px}
 .elementComparison{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px}
 .elementColumn h5{font-size:14px;color:#a899ba;margin-bottom:12px;font-weight:700}
-.elementBar{display:grid;grid-template-columns:40px 1fr 30px;gap:12px;align-items:center;margin-bottom:12px;font-size:13px}
-.elementBar label{color:#c4bfd2;font-weight:400}
+.elementLabelRow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.elementBar{display:inline-flex;align-items:center;margin:0;font-size:16px}
+.elementBar label{color:#f3e7c8;font-weight:700;white-space:nowrap}
+.comparisonExplain{margin:8px 0 16px;width:100%}
+.comparisonExplain :global(p),.comparisonExplain :global(blockquote),.comparisonExplain :global(span){word-break:keep-all!important;overflow-wrap:break-word!important;line-break:strict!important}
+@media (max-width: 640px){
+  .elementComparison{grid-template-columns:1fr;gap:16px}
+}
 .barContainer{height:16px;background:#0a0d14;border-radius:8px;overflow:hidden;border:1px solid #6b5a7f}
 .barFill{height:100%;background:linear-gradient(90deg,#d9bef5,#b9a9d6);transition:width 0.3s ease}
 .barValue{color:#9d8fb3;font-weight:700;text-align:right}
@@ -344,7 +350,7 @@
 .elementComparisonTable tbody th{font-size:17px;font-weight:600;padding:7px 2px}
 .elementComparisonTable td{padding:7px 2px;font-variant-numeric:tabular-nums}
 .elementComparisonTable tbody tr+tr{border-top:1px solid #a78b6026}
-.elementGodShare{display:flex;justify-content:space-between;gap:6px;max-width:94px;margin:2px auto;line-height:1.65;font-weight:500;font-variant-numeric:tabular-nums}
+.elementGodShare{display:flex;justify-content:space-between;gap:6px;max-width:94px;margin:2px auto;line-height:1.65;font-weight:600;font-variant-numeric:tabular-nums}
 .elementRowOrb{position:relative;display:block;width:46px;height:46px;margin:0 auto 5px}
 .elementRowName{position:absolute;inset:0;display:grid;place-items:center;font-family:"DFKai-SB","BiauKai","KaiTi",serif;font-size:23px;font-weight:600;z-index:2}
 .printPreview .elementRowOrb{width:30px;height:30px;margin-bottom:2px}
@@ -1767,7 +1773,7 @@ details[open] > summary .moreHint::after {
 .elementComparisonTable thead th{padding:5px 5px;letter-spacing:.02em}
 .elementComparisonTable tbody td{padding-left:5px;padding-right:5px;vertical-align:middle}
 .elementGodShare>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.elementComparisonTable tbody th small{font-weight:500!important}
+.elementComparisonTable tbody th small{font-weight:600!important}
 .printPreview .elementComparisonTable thead th{padding:3px 2px;font-size:calc(9px * var(--element-text-scale, 1));letter-spacing:0}
 .printPreview .elementComparisonTable tbody td{padding-left:2px;padding-right:2px}
 
@@ -3709,7 +3715,7 @@ details[open] > summary .moreHint::after {
 }
 .printPreview .seasonStar svg text[data-ten-god-label] {
   font-family: "Ma Shan Zheng", "DFKai-SB", "BiauKai", "Kaiti TC", "KaiTi", serif !important;
-  font-weight: 400 !important;
+  font-weight: 600 !important;
   -webkit-text-stroke: 0.28px currentColor;
 }
 

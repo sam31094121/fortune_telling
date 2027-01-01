@@ -261,8 +261,10 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
               <HomeTranslatedText text={"收合"} />
             </button>
           </div>
-          <ScoreExplainCard view={fiveElementExplainCard(activeItem?.sourceLabel ?? '')} />
-          {reading.speech.map((line) => (
+          <div className={styles.explainWrap}>
+            <ScoreExplainCard view={fiveElementExplainCard(activeItem?.sourceLabel ?? '')} />
+          </div>
+          {reading.speech.filter((line) => line !== '這段沒有古籍原典記載，我不亂編。').map((line) => (
             <p key={line} className={styles.panelSpeech}>{line}</p>
           ))}
           {reading.facts.map((line) => (
@@ -273,7 +275,9 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             {reading.tenGodDetails.length > 0 ? reading.tenGodDetails.map((detail) => (
               <div key={detail.name} className={styles.tenGodDetail} data-bazi-element-tengod={detail.name}>
                 <p className={styles.tenGodDetailHeading}>{detail.heading}</p>
-                <p className={styles.panelSpeech}>{detail.speech}</p>
+                <div className={styles.explainWrap}>
+                  <ScoreExplainCard view={fiveElementExplainCard('')} />
+                </div>
               </div>
             )) : (
               <p className={styles.panelFact}>本盤此行未列出對應十神</p>

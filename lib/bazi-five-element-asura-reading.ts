@@ -182,7 +182,7 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
   const tier = visualTierFromPercent(input.percent, allPercents);
   const tierLabel = visualTierLabel(tier);
   const tenGods = input.tenGodLabels.length > 0 ? input.tenGodLabels.join('、') : '本盤此行未列出對應十神';
-  const plain = ELEMENT_PLAIN[input.sourceLabel] ?? '這段沒有古籍原典記載，我不亂編。';
+  const plain = '這段沒有古籍原典記載，我不亂編。';
   const tenGodDetails = buildFiveElementTenGodDetails({
     tenGodLabels: input.tenGodLabels,
     tenGodsRanked: input.tenGodsRanked,
@@ -262,7 +262,8 @@ function tenGodOrderIndex(name: string): number {
 }
 
 export function tenGodPlain(tenGod: string): string {
-  return TEN_GOD_PLAIN[tenGod] ?? '這段沒有古籍原典記載，我不亂編。';
+  void tenGod;
+  return '這段沒有古籍原典記載，我不亂編。';
 }
 
 /** 顯示層比例：只把後端已排出的十神分數換成佔比，不重算四柱或十神。 */

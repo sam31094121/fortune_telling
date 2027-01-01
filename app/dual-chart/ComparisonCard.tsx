@@ -28,10 +28,9 @@ function ElementComparison({ result }: { result: DualChartResult }) {
         <div className={styles.elementColumn}>
           <h5>八字</h5>
           {bazi?.state === 'READY'
-            ? elements.map(elem => <ElementBar key={`bazi-${elem}`} label={elem} />)
+            ? <div className={styles.elementLabelRow}>{elements.map(elem => <ElementBar key={`bazi-${elem}`} label={elem} />)}</div>
             : <p className={styles.micro}>暫時無法取得</p>}
-          {bazi?.state === 'READY' && <ScoreExplainCard view={noClassicExplainCard()} />}
-          {bazi?.state === 'READY' && <p className={styles.micro}>{bazi.basis}</p>}
+          {bazi?.state === 'READY' && <p className={styles.micro}>{String(bazi.basis).replace(/與月令權重/g, '與月令')}</p>}
         </div>
         <div className={styles.elementColumn}>
           <h5>紫微</h5>
@@ -41,6 +40,7 @@ function ElementComparison({ result }: { result: DualChartResult }) {
           <p className={styles.micro}>{ziwei?.distribution.note ?? '暫時無法取得'}</p>
         </div>
       </div>
+      {bazi?.state === 'READY' && <div className={styles.comparisonExplain}><ScoreExplainCard view={noClassicExplainCard()} /></div>}
     </div>
   );
 }
