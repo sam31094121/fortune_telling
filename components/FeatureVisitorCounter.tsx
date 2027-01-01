@@ -65,8 +65,7 @@ export default function FeatureVisitorCounter({ className = '', compact = false 
     <aside data-visitor-counter="home" className={`inline-flex w-fit flex-col border border-amber-300/30 bg-white/[0.08] text-[color:var(--text-main)] shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl ${compact ? 'items-center justify-center rounded-xl px-2.5 py-2 text-center' : 'rounded-2xl px-[18px] py-[14px]'} ${className}`} aria-label="累計瀏覽次數">
       <div className={`visitor-counter-label ${compact ? 'text-[13px] leading-tight sm:text-[14px]' : 'text-[14px]'} font-bold text-[color:var(--text-main)] opacity-90`}>累計瀏覽次數</div>
       <div data-visitor-counter-count className="top-feedback-count visitor-counter-count mt-1 text-sm font-bold leading-tight text-amber-300" style={{ minHeight: '1.25em', width: '100%', textAlign: 'center' }}>{counts ? counts.viewCount : message ? '暫時無法取得' : '載入中'}</div>
-      <p data-home-trust-status data-home-trust-offline={statusNote.trim() ? 'yes' : 'no'} style={HOME_TRUST_STATUS_SLOT_STYLE}>{statusNote}</p>
-      {counts && message && <p role="status" className="mt-1 text-xs">等待更新</p>}
+      <p data-home-trust-status data-home-trust-offline={statusNote.trim() ? 'yes' : 'no'} role={message ? 'status' : undefined} style={HOME_TRUST_STATUS_SLOT_STYLE}>{statusNote}</p>
     </aside>
   );
 }

@@ -80,7 +80,7 @@ export default function ClassicalMusicPlayer({
             {activeTrack.layerType}
           </span>
           <span className="text-sm text-slate-300">
-            舒適度 {activeTrack.comfortScore}/10・{activeTrack.durationSec} 秒・{activeTrack.integratedLufs} LUFS
+            {activeTrack.durationSec} 秒・{activeTrack.integratedLufs} LUFS
           </span>
         </div>
 

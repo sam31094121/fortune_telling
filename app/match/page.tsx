@@ -26,6 +26,8 @@ import type { MatchStory, MatchStoryTone } from '@/lib/match-story-engine';
 import type { MatchThreeCoreView } from '@/lib/match-three-core-view';
 import { useMatchResultView, useResultUi } from '@/components/ResultEnglishText';
 import { PEARL_NAME_EN, PEARL_TITLE_EN, RESULT_UI_TEMPLATES as EN_TPL, STAR_BEAST_LABELS_EN, UNSEAL_SOUND_LABELS_EN } from '@/lib/result-english/ui';
+import AsuraExplainFromSources from '@/components/asura-explain/AsuraExplainFromSources';
+import { hexagramJudgementSourceId, kingWenFromHexagramLine } from '@/lib/asura-explain/from-source-ids';
 
 interface PersonInput {
   name: string;
@@ -369,25 +371,13 @@ function ElderChoiceCard({
   );
 }
 
-function ScoreRow({ label, score, tone }: { label: string; score: number; tone: 'violet' | 'amber' | 'cyan' | 'pink' }) {
-  const gradients = {
-    violet: 'linear-gradient(90deg, #6D4AFF, #A78BFA)',
-    amber: 'linear-gradient(90deg, #C9A24A, #F4C95D)',
-    cyan: 'linear-gradient(90deg, #22D3EE, #6EE7F9)',
-    pink: 'linear-gradient(90deg, #EC4899, #F9A8D4)',
-  };
-
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between gap-4">
-        <span className="text-sm text-[color:var(--text-sub)]"><HomeTranslatedText text={label} /></span>
-        <span className="text-sm font-semibold text-[color:var(--text-main)]">{score}</span>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-white/8">
-        <div className="h-full rounded-full" style={{ width: `${score}%`, background: gradients[tone] }} />
-      </div>
-    </div>
-  );
+function matchExplainSourceIds(view?: MatchThreeCoreView): string[] {
+  const ids: string[] = [];
+  for (const person of view?.people ?? []) {
+    const sourceId = hexagramJudgementSourceId(kingWenFromHexagramLine(person.hexagram?.line));
+    if (sourceId && !ids.includes(sourceId)) ids.push(sourceId);
+  }
+  return ids;
 }
 
 function OracleHint({ text }: { text: string }) {
@@ -595,7 +585,7 @@ function PersonStep({
         </div>
 
         <div>
-          <label className="mb-2.5 block text-sm font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"4. 血型"} /><OracleHint text="🧬 血型只用在「相處共鳴指數」的固定規則裡；不知道就用預設值，不會影響八字與五元素。" />
+          <label className="mb-2.5 block text-sm font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"4. 血型"} /><OracleHint text="🧬 血型只用在固定規則裡；不知道就用預設值，不會影響八字與五元素。" />
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
             <ElderChoiceCard
@@ -635,7 +625,7 @@ function PersonStep({
         </div>
 
         <div>
-          <label className="mb-2.5 block text-sm font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"5. 性別"} /><OracleHint text="✦ 性別不會改變八字四柱；紫微命盤與相處共鳴指數會參考它。" />
+          <label className="mb-2.5 block text-sm font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"5. 性別"} /><OracleHint text="✦ 性別不會改變八字四柱；紫微命盤會參考它。" />
           </label>
           {showMissingGender && (
             <p className="form-missing-alert"><HomeTranslatedText text={"⚠️ 請點選性別，這欄還沒有確認。"} /></p>
@@ -786,7 +776,7 @@ function RedLuanHeartbeatPanel({ result, personAName, personBName }: { result?: 
       </article>
       <details className="mt-5 rounded-2xl border border-white/10 bg-black/15 p-4" open>
         <summary className="cursor-pointer list-none text-base font-black text-amber-100"><HomeTranslatedText text={"查看八字年度關係訊號"} /><span className="ml-2 text-xs text-rose-100/80"><HomeTranslatedText text={"點選可收起"} /></span></summary>
-        <div className="mt-4 grid gap-3 lg:grid-cols-2">{people.map(({ name, bazi }) => <article key={name} className="rounded-2xl border border-rose-100/12 bg-white/[0.04] p-4"><p className="font-black text-rose-100">{name}</p><p className="mt-1 text-xs font-semibold text-white/80">{resultUi.en ? EN_TPL.annualLine(bazi.inputCompleteness, bazi.annualYear, bazi.annualBranch) : <>{bazi.inputCompleteness}・{bazi.annualYear} 是{bazi.annualBranch}年</>}</p><p className="mt-3 text-sm font-black text-amber-100"><HomeTranslatedText text={"今年碰到的關係訊號"} /></p>{bazi.annualTriggers.length ? <ul className="mt-2 space-y-1.5 text-sm leading-6 text-rose-50/85">{bazi.annualTriggers.map((item) => <li key={`${item.label}-${item.evidence}`}>• {item.label}：{item.evidence}</li>)}</ul> : <p className="mt-2 text-sm leading-6 text-white/80"><HomeTranslatedText text={"今年沒有碰到這組規則的關係訊號；不代表感情沒有可能或沒有價值。"} /></p>}{bazi.natalEvidence.length > 0 && <><p className="mt-3 text-xs font-black text-amber-100"><HomeTranslatedText text={"命盤裡本來就有"} /></p><ul className="mt-1 space-y-1 text-xs leading-6 text-white/80">{bazi.natalEvidence.map((item) => <li key={`${item.label}-${item.evidence}`}>• {item.label}：{item.evidence}</li>)}</ul></>}</article>)}</div>
+        <div className="mt-4 grid gap-3 lg:grid-cols-2">{people.map(({ name, bazi }) => <article key={name} className="rounded-2xl border border-rose-100/12 bg-white/[0.04] p-4"><p className="font-black text-rose-100">{name}</p><p className="mt-1 text-xs font-semibold text-white/80">{resultUi.en ? EN_TPL.annualLine(bazi.inputCompleteness, bazi.annualYear, bazi.annualBranch) : <>{bazi.inputCompleteness}・{bazi.annualYear} 是{bazi.annualBranch}年</>}</p><p className="mt-3 text-sm font-black text-amber-100"><HomeTranslatedText text={"今年碰到的關係訊號"} /></p>{bazi.annualTriggers.length ? <ul className="mt-2 space-y-1.5 text-sm leading-6 text-rose-50/85">{bazi.annualTriggers.map((item) => <li key={`${item.label}-${item.evidence}`}>• {item.label}：{item.evidence}</li>)}</ul> : <p className="mt-2 text-sm leading-6 text-white/80"><HomeTranslatedText text={"今年沒有碰到這組規則的關係訊號；不代表感情沒有價值。"} /></p>}{bazi.natalEvidence.length > 0 && <><p className="mt-3 text-xs font-black text-amber-100"><HomeTranslatedText text={"命盤裡本來就有"} /></p><ul className="mt-1 space-y-1 text-xs leading-6 text-white/80">{bazi.natalEvidence.map((item) => <li key={`${item.label}-${item.evidence}`}>• {item.label}：{item.evidence}</li>)}</ul></>}</article>)}</div>
         <p className="mt-4 text-xs leading-6 text-white/80"><HomeTranslatedText text={"依據："} />{result.bazi.personA.sources.map((item) => `${item.title}（${item.reference}）`).join('；')}</p>
       </details>
       <details className="mt-3 rounded-2xl border border-violet-100/12 bg-violet-950/20 p-4">
@@ -926,7 +916,7 @@ const ORBIT_ELEMENT_STYLE: Record<MatchFiveElementKey, { className: string; halo
   earth: { className: 'border-amber-300/60 bg-amber-400/16 text-amber-50', halo: 'rgba(251,191,36,0.55)' },
 };
 
-function MatchFiveElementOrbitSystem({ result }: { result: MatchFiveElementResult }) {
+function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveElementResult; sourceIds: string[] }) {
   const [selectedElement, setSelectedElement] = useState<MatchFiveElementKey>(result.sharedElement);
   const resultUi = useResultUi();
   const { orbit, elementGuide } = result;
@@ -956,7 +946,7 @@ function MatchFiveElementOrbitSystem({ result }: { result: MatchFiveElementResul
           <p className="text-xs font-black tracking-[0.2em] text-cyan-100"><HomeTranslatedText text={"五元素補強星軌"} /></p>
           <h2 className="mt-2 font-serif text-3xl font-black leading-tight text-cyan-50 sm:text-5xl"><HomeTranslatedText text={"五元素星軌配對"} /></h2>
           <p className="mt-3 text-sm font-bold leading-7 text-[color:var(--text-sub)]">
-            {resultUi.t('把兩人八字五行的補強需求換成五顆星：數字是兩人的平均補強值，越高越需要補。亮起的那顆是兩人共同先補的元素；點星可看它代表什麼、可以先做什麼。')}
+            {resultUi.t('把兩人八字五行的補強需求換成五顆星。亮起的那顆是兩人共同先補的元素；點星可看它代表什麼、可以先做什麼。')}
           </p>
         </div>
 
@@ -980,8 +970,7 @@ function MatchFiveElementOrbitSystem({ result }: { result: MatchFiveElementResul
             <p className="mt-1 font-serif text-2xl font-black leading-none text-amber-50">{shared.short}</p>
           </div>
           <div className="rounded-2xl border border-rose-200/25 bg-rose-300/10 px-3 py-3 text-center">
-            <p className="text-xs font-black text-rose-100">{resultUi.en ? resultUi.t('平均補強值（卡片）') : <HomeTranslatedText text={"平均補強值"} />}</p>
-            <p className="mt-1 font-serif text-2xl font-black leading-none text-rose-50">{averageOf(result.sharedElement)}</p>
+            <AsuraExplainFromSources sourceIds={sourceIds} />
           </div>
         </div>
       </div>
@@ -1073,7 +1062,6 @@ function MatchFiveElementOrbitSystem({ result }: { result: MatchFiveElementResul
                 >
                   <span className="sr-only"><HomeTranslatedText text={guide.label} /></span>
                   <span className="font-serif text-2xl font-black leading-none">{guide.short}</span>
-                  <span className="mt-1 text-xs font-black leading-none">{score}</span>
                   <span className={`mt-1 text-xs font-black leading-tight ${isShared ? 'text-amber-50' : 'text-white/80'}`}>{resultUi.en ? EN_TPL.starCaption(isShared, isSelected) : isShared ? '共同先補' : isSelected ? '解讀中' : '點選'}</span>
                 </button>
               );
@@ -1102,8 +1090,7 @@ function MatchFiveElementOrbitSystem({ result }: { result: MatchFiveElementResul
                 <HomeTranslatedText text={selected.label} />・<HomeTranslatedText text={selected.title} />
               </h3>
             </div>
-            <span className="rounded-full border border-white/15 bg-black/20 px-3 py-1 text-xs font-black text-amber-50"><HomeTranslatedText text={"平均補強值"} />{averageOf(selectedElement)}
-            </span>
+            <AsuraExplainFromSources sourceIds={sourceIds} />
           </div>
 
           <p className="mt-3 text-sm font-bold leading-7 text-[color:var(--text-sub)]"><HomeTranslatedText text={selected.story} /></p>
@@ -1139,19 +1126,18 @@ function MatchFiveElementOrbitSystem({ result }: { result: MatchFiveElementResul
         <div className="rounded-[24px] border border-white/10 bg-black/18 p-4">
           <p className="text-sm font-black tracking-[0.12em] text-white/80"><HomeTranslatedText text={"兩人平均補強排序"} /></p>
           <div className="mt-3 space-y-2">
-            {orbit.ranking.map(({ element, averageNeed }, index) => (
+            {orbit.ranking.map(({ element }, index) => (
               <button
                 type="button"
                 key={element}
                 data-print-keep
                 onClick={() => setSelectedElement(element)}
-                className={`grid w-full grid-cols-[1.5rem_1fr_2.25rem] items-center gap-2 rounded-xl border px-3 py-2 text-left ${
+                className={`grid w-full grid-cols-[1.5rem_1fr] items-center gap-2 rounded-xl border px-3 py-2 text-left ${
                   selectedElement === element ? 'border-amber-200/45 bg-amber-300/12' : 'border-white/10 bg-white/[0.035]'
                 }`}
               >
                 <span className="text-xs font-black text-white/75">{index + 1}.</span>{' '}
-                <span className="text-sm font-black text-[color:var(--text-main)]">{elementGuide[element].label}{element === result.sharedElement ? resultUi.t('・共同先補') : ''}</span>{' '}
-                <span className="text-right text-sm font-black text-amber-100">{averageNeed}</span>
+                <span className="text-sm font-black text-[color:var(--text-main)]">{elementGuide[element].label}{element === result.sharedElement ? resultUi.t('・共同先補') : ''}</span>
               </button>
             ))}
           </div>
@@ -1666,11 +1652,10 @@ export default function MatchPage() {
               <section className="fortune-card border border-amber-200/30 p-5 sm:p-6" aria-label={resultUi.t('一眼看懂')}>
                 <p className="text-xs font-black tracking-[0.24em] text-amber-200"><HomeTranslatedText text={"一眼看懂"} /></p>
                 <h2 className="mt-2 font-serif text-2xl font-black text-amber-50">{data.displayA.name} × {data.displayB.name}</h2>
-                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-2xl border border-rose-200/25 bg-rose-300/10 px-2 py-3">
-                    <p className="text-xs font-black text-rose-100"><HomeTranslatedText text={"相處共鳴指數"} /></p>
-                    <p className="mt-1 font-serif text-3xl font-black leading-none text-rose-50">{data.result.match_score}</p>
-                  </div>
+                <div className="mt-4">
+                  <AsuraExplainFromSources sourceIds={matchExplainSourceIds(data.threeCore)} />
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-2 text-center">
                   <div className="rounded-2xl border border-amber-200/30 bg-amber-300/12 px-2 py-3">
                     <p className="text-xs font-black text-amber-100"><HomeTranslatedText text={"共同先補"} /></p>
                     <p className="mt-1 font-serif text-3xl font-black leading-none text-amber-50">{data.fiveElementMatch.elementGuide[data.fiveElementMatch.sharedElement].short}</p>
@@ -1692,7 +1677,6 @@ export default function MatchPage() {
                 </div>
                 <p className="mt-4 text-xs font-black tracking-[0.12em] text-amber-100">{data.story.closingAction.title}</p>
                 <p className="mt-1 text-base font-black leading-7 text-[color:var(--text-main)]">{data.story.closingAction.copy}</p>
-                {data.scoreBasis && <p className="mt-3 text-xs font-semibold leading-5 text-[color:var(--text-sub)]">{data.scoreBasis}</p>}
                 <p className="mt-2 text-xs font-semibold leading-5 text-[color:var(--text-sub)]"><HomeTranslatedText text={"兩人的三核心命盤與卦、兩位老師的解讀，都在下面。"} /></p>
               </section>
             )}
@@ -1747,9 +1731,9 @@ export default function MatchPage() {
 
             <div className="fortune-card p-6 sm:p-8 text-center">
               <p className="text-xs uppercase tracking-[0.35em] text-rose-300"><HomeTranslatedText text={"配對結果"} /></p>
-              <h2 className="mt-3 font-serif text-5xl text-[color:var(--text-main)]">{data.result.match_score}</h2>
-              <p className="mt-2 text-sm text-[color:var(--text-sub)]"><HomeTranslatedText text={"相處共鳴指數"} /></p>
-              {data.scoreBasis && <p className="mx-auto mt-3 max-w-2xl rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-xs font-semibold leading-6 text-[color:var(--text-sub)]">{data.scoreBasis}</p>}
+              <div className="mx-auto mt-3 max-w-2xl text-left">
+                <AsuraExplainFromSources sourceIds={matchExplainSourceIds(data.threeCore)} />
+              </div>
               <p className="mx-auto mt-6 max-w-3xl text-sm leading-8 text-[color:var(--text-sub)]"><HomeTranslatedText text={data.result.summary} /></p>
               {data.fiveElementMatch && (
                 <>
@@ -1762,17 +1746,11 @@ export default function MatchPage() {
               )}
             </div>
 
-            {data.fiveElementMatch && <MatchFiveElementOrbitSystem result={data.fiveElementMatch} />}
+            {data.fiveElementMatch && <MatchFiveElementOrbitSystem result={data.fiveElementMatch} sourceIds={matchExplainSourceIds(data.threeCore)} />}
 
             <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="fortune-card p-6 sm:p-8">
-                <p className="mb-6 text-xs tracking-[0.35em] text-[color:var(--text-sub)]"><HomeTranslatedText text={"四項核心指標"} /></p>
-                <div className="space-y-5">
-                  <ScoreRow label="共鳴感" score={data.result.resonance} tone="violet" />
-                  <ScoreRow label="溝通感" score={data.result.communication} tone="cyan" />
-                  <ScoreRow label="穩定度" score={data.result.stability} tone="amber" />
-                  <ScoreRow label="衝突風險" score={data.result.conflict_risk} tone="pink" />
-                </div>
+                <AsuraExplainFromSources sourceIds={matchExplainSourceIds(data.threeCore)} />
               </div>
 
               <div className="fortune-card p-6 sm:p-8">
