@@ -12,6 +12,11 @@ import { CLASSICAL_PAGE_CITATIONS } from '../lib/classical-page-citations';
 import { getClassicalPassageSource } from '../lib/iching-wikisource-source-gate';
 import { buildAsuraExplainCard } from '../lib/asura-explain/build-card';
 import {
+  displaySegmentsForExactQuote,
+  displaySegmentsForQuote,
+  listRegisteredQuoteDisplaySegmentIds,
+} from '../lib/asura-explain/quote-display-segments';
+import {
   ASURA_EXPLAIN_HONESTY,
   ASURA_EXPLAIN_NO_CLASSIC,
   ASURA_EXPLAIN_OPENING,
@@ -86,6 +91,44 @@ function blockedClassic(view: ReturnType<typeof buildAsuraExplainCard>, label: s
     sources: [{ id: '1-0', quote: ichingQuote }],
   }));
   eq(view.status, 'ready', '易經 450 段合法卡片必須成立');
+}
+
+// 顯示用斷句：各段相接必須等於登記原文，不得改字
+{
+  const tongren = getClassicalPassageSource('13-0');
+  ok(tongren, '易經閘門必須找得到 13-0');
+  const tongrenQuote = tongren!.經;
+  eq(tongrenQuote, '同人于野亨利渉大川利君子貞', '同人卦辭必須與登記原文逐字相同');
+  const segments = displaySegmentsForQuote('13-0', tongrenQuote);
+  ok(segments, '同人卦辭必須有顯示用斷句');
+  eq(segments?.join(''), tongrenQuote, '斷句相接必須等於登記原文');
+  eq(segments, ['同人于野', '亨', '利渉大川', '利君子貞'], '同人斷句位置固定');
+  eq(displaySegmentsForExactQuote(tongrenQuote)?.join(''), tongrenQuote, '依原文查找的斷句也必須拼回原文');
+  eq(displaySegmentsForQuote('13-0', `${tongrenQuote}改一字`), null, '原文不符時不得套用斷句');
+  eq(displaySegmentsForQuote('ghost-asura-1', ghostQuote), null, '未登記斷句的原文維持原本換行');
+  eq(displaySegmentsForExactQuote(ghostQuote), null, '未登記斷句的原文不得被誤套');
+  for (const id of listRegisteredQuoteDisplaySegmentIds()) {
+    const hit = lookupRegisteredExplainSource(id);
+    ok(hit, `斷句來源 ${id} 必須已登記`);
+    const quote = hit?.quotes[0] ?? '';
+    const registered = displaySegmentsForQuote(id, quote);
+    ok(registered, `${id} 斷句必須對得上登記原文`);
+    eq(registered?.join(''), quote, `${id} 斷句相接必須等於登記原文`);
+  }
+  const view = buildAsuraExplainCard(validInput({
+    conclusion: sourced('13-0', tongrenQuote),
+    sources: [{ id: '13-0', quote: tongrenQuote }],
+  }));
+  eq(view.status, 'ready', '同人卦辭卡片必須成立');
+  if (view.status === 'ready') {
+    eq(view.sources[0].quote, tongrenQuote, '畫面原文必須仍與登記逐字相同');
+    eq(view.conclusion, tongrenQuote, '結論必須仍是登記原文');
+    ok(view.firstLine.startsWith('我直接講：'), '第一行必須以我直接講：開頭');
+  }
+  const component = fs.readFileSync(path.join(root, 'components/asura-explain/AsuraExplainCard.tsx'), 'utf8');
+  ok(component.includes('data-quote-segment'), '元件必須用顯示用段落包住斷句');
+  ok(component.includes('<wbr'), '段落之間必須留下可換行點');
+  ok(!component.includes('同人于野，'), '元件不得把標點寫進原文');
 }
 
 {
@@ -282,7 +325,7 @@ async function assertComputedFontWeights(): Promise<void> {
       launch: (options: { executablePath?: string; args: string[] }) => Promise<{
         newPage: (options: { viewport: { width: number; height: number } }) => Promise<{
           setContent: (html: string, options: { waitUntil: 'load' }) => Promise<void>;
-          evaluate: <T>(fn: () => T) => Promise<T>;
+          evaluate: <T>(fn: (() => T) | string) => Promise<T>;
         }>;
         close: () => Promise<void>;
       }>;
@@ -291,6 +334,7 @@ async function assertComputedFontWeights(): Promise<void> {
   const html = `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8" /><style>
 html,body{margin:0;background:#120e16}
+*,*::before,*::after{box-sizing:border-box}
 ${css.replace(/^\./gm, '.')}
 </style></head><body>
 <article class="card" data-asura-explain="ready">
@@ -307,7 +351,7 @@ ${css.replace(/^\./gm, '.')}
         <p class="westernLabel">西方經典</p>
         <p class="sourceTitle">書名</p>
         <p class="sourceLine">卷篇</p>
-        <blockquote class="quote"><span>原文</span></blockquote>
+        <blockquote class="quote"><span class="quoteSegment" data-quote-segment=""><span>原文</span></span></blockquote>
         <p class="sourceLine">版本</p>
         <a class="sourceLink" href="https://example.com">https://example.com</a>
       </article>
@@ -365,7 +409,155 @@ ${css.replace(/^\./gm, '.')}
   }
 }
 
+async function assertTongrenQuoteWrapsAtSegments(): Promise<void> {
+  const css = fs.readFileSync(path.join(root, 'components/asura-explain/AsuraExplainCard.module.css'), 'utf8');
+  const playwrightPath = path.join(root, 'scripts/card-preview/node_modules/playwright');
+  const { chromium } = require(playwrightPath) as {
+    chromium: {
+      launch: (options: { executablePath?: string; args: string[] }) => Promise<{
+        newPage: (options: { viewport: { width: number; height: number } }) => Promise<{
+          setContent: (html: string, options: { waitUntil: 'load' }) => Promise<void>;
+          evaluate: <T>(fn: (() => T) | string) => Promise<T>;
+        }>;
+        close: () => Promise<void>;
+      }>;
+    };
+  };
+  const quote = '同人于野亨利渉大川利君子貞';
+  const segments = displaySegmentsForQuote('13-0', quote);
+  ok(segments, '換行實測需要同人斷句');
+  const segmented = (segments ?? [])
+    .map((part, idx) => `${idx > 0 ? '<wbr>' : ''}<span class="quoteSegment" data-quote-segment="">${part}</span>`)
+    .join('');
+  const html = `<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8" /><style>
+html,body{margin:0;background:#120e16}
+*,*::before,*::after{box-sizing:border-box}
+${css.replace(/^\./gm, '.')}
+</style></head><body>
+<article class="card" data-asura-explain="ready">
+  <p class="firstLine"><span>我直接講：</span>${segmented}</p>
+  <section class="sources">
+    <div class="sourceBody sourceBodyOpen">
+      <article class="sourceItem">
+        <blockquote class="quote">${segmented}</blockquote>
+      </article>
+    </div>
+  </section>
+</article>
+</body></html>`;
+
+  const browser = await chromium.launch({
+    executablePath: resolveChromeExecutable(),
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  });
+  try {
+    for (const viewport of [
+      { width: 320, height: 740 },
+      { width: 360, height: 800 },
+      { width: 390, height: 844 },
+    ]) {
+      const page = await browser.newPage({ viewport });
+      await page.setContent(html, { waitUntil: 'load' });
+      const report = await page.evaluate(`((expectedSegments) => {
+        const quoteEl = document.querySelector('blockquote.quote');
+        const firstEl = document.querySelector('.firstLine');
+        const card = document.querySelector('.card');
+        const quoteLines = [];
+        const firstLines = [];
+        const collect = (el, lines) => {
+          if (!el) return;
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          let node = walker.nextNode();
+          const chars = [];
+          while (node) {
+            const text = node.textContent || '';
+            for (let i = 0; i < text.length; i += 1) {
+              const range = document.createRange();
+              range.setStart(node, i);
+              range.setEnd(node, i + 1);
+              const box = range.getBoundingClientRect();
+              if (box.width === 0 && box.height === 0) continue;
+              chars.push({ ch: text[i], top: Math.round(box.top) });
+            }
+            node = walker.nextNode();
+          }
+          let currentTop = null;
+          for (const item of chars) {
+            if (currentTop === null || Math.abs(item.top - currentTop) > 4) {
+              currentTop = item.top;
+              lines.push(item.ch);
+            } else {
+              lines[lines.length - 1] += item.ch;
+            }
+          }
+        };
+        collect(quoteEl, quoteLines);
+        collect(firstEl, firstLines);
+        const breaksOnlyAtSegments = (lines, skipPrefix) => {
+          const joined = lines.join('');
+          const body = skipPrefix && joined.startsWith(skipPrefix) ? joined.slice(skipPrefix.length) : joined;
+          if (body !== expectedSegments.join('')) return false;
+          let cursor = 0;
+          let rebuilt = '';
+          let seenContent = false;
+          for (const line of lines) {
+            const piece = skipPrefix && !seenContent && line.startsWith(skipPrefix)
+              ? line.slice(skipPrefix.length)
+              : line;
+            if (!piece) continue;
+            seenContent = true;
+            let offset = 0;
+            while (offset < piece.length) {
+              const next = expectedSegments[cursor];
+              if (!next || !piece.startsWith(next, offset)) return false;
+              rebuilt += next;
+              offset += next.length;
+              cursor += 1;
+            }
+          }
+          return rebuilt === expectedSegments.join('');
+        };
+        return {
+          quoteText: quoteEl ? quoteEl.textContent : '',
+          firstText: firstEl ? firstEl.textContent : '',
+          quoteLines,
+          firstLines,
+          quoteOverflow: quoteEl ? quoteEl.scrollWidth - quoteEl.clientWidth : 99,
+          firstOverflow: firstEl ? firstEl.scrollWidth - firstEl.clientWidth : 99,
+          cardOverflow: card ? card.scrollWidth - card.clientWidth : 99,
+          pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          quoteBreaksOk: breaksOnlyAtSegments(quoteLines, ''),
+          firstBreaksOk: breaksOnlyAtSegments(firstLines, '我直接講：'),
+        };
+      })(${JSON.stringify([...(segments ?? [])])})`) as {
+        quoteText: string;
+        firstText: string;
+        quoteLines: string[];
+        firstLines: string[];
+        quoteOverflow: number;
+        firstOverflow: number;
+        cardOverflow: number;
+        pageOverflow: number;
+        quoteBreaksOk: boolean;
+        firstBreaksOk: boolean;
+      };
+      eq(report.quoteText, quote, `${viewport.width}px 原文必須保持不變`);
+      eq(report.firstText, `我直接講：${quote}`, `${viewport.width}px 第一行文字必須保持不變`);
+      ok(report.quoteBreaksOk, `${viewport.width}px 原文只能在斷句處換行：${JSON.stringify(report.quoteLines)}`);
+      ok(report.firstBreaksOk, `${viewport.width}px 第一行只能在斷句處換行：${JSON.stringify(report.firstLines)}`);
+      ok(report.quoteOverflow <= 0, `${viewport.width}px 原文不得水平溢出`);
+      ok(report.firstOverflow <= 0, `${viewport.width}px 第一行不得水平溢出`);
+      ok(report.cardOverflow <= 0, `${viewport.width}px 卡片不得水平溢出`);
+      ok(report.pageOverflow <= 0, `${viewport.width}px 頁面不得水平溢出`);
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
 assertComputedFontWeights()
+  .then(() => assertTongrenQuoteWrapsAtSegments())
   .then(() => {
     console.log(`asura-explain-card tests passed: ${checks}`);
   })
