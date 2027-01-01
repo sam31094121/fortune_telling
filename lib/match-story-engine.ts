@@ -112,10 +112,10 @@ export function buildMatchStory(input: MatchStoryInput): MatchStory {
     ? '當警報停下，唯一的出口是：先聽完彼此的感受，再決定答案。'
     : '當最後一盞燈亮起，唯一的出口是：把在意說出口，別讓沉默替你們下結論。';
   const soulEcho: MatchStory['mystery']['soulEcho'] = result.resonance >= 75 && result.communication >= 65
-    ? { label: '回音明顯', copy: `${aName}與${bName}的共鳴與溝通分數都偏高，容易在相處後留下牽掛；這代表比較容易想起彼此，不等於能讀到對方當下正在想什麼。`, tone: 'cyan' }
+    ? { label: '回音明顯', copy: `${aName}與${bName}的共鳴與溝通都偏高，容易在相處後留下牽掛；這代表比較容易想起彼此，不等於能讀到對方當下正在想什麼。`, tone: 'cyan' }
     : result.resonance >= 60
       ? { label: '回音存在', copy: `${aName}與${bName}之間有牽掛的訊號，但容易被忙碌、沉默或猜測蓋住。想確認彼此是否在意，最可靠的方式仍是主動而清楚的聯絡。`, tone: 'violet' }
-      : { label: '回音微弱', copy: '目前這組分數的回音較淡，不能從分數推定誰一定在想誰。先用一次真誠、無壓力的聯絡，讓關係有重新被聽見的機會。', tone: 'slate' };
+      : { label: '回音微弱', copy: '目前這組結果的回音較淡，不能從這組結果推定誰一定在想誰。先用一次真誠、無壓力的聯絡，讓關係有重新被聽見的機會。', tone: 'slate' };
 
   return {
     version: 'match_story_v1',
@@ -136,7 +136,7 @@ export function buildMatchStory(input: MatchStoryInput): MatchStory {
       soulEcho,
       acts: [
         { title: '第一幕・靈異磁場啟動', copy: `${resonanceScene}接著，${paranormalEvent}${pairTrigger}`, tone: 'violet' },
-        { title: '第二幕・情感壓力逼近', copy: `${realm.omen}。門外的聲音越來越近，門卻始終沒有被打開。遊戲把兩人分數最低的「${weakest}」放在門後：${friction}。越假裝沒事，封印就越緊。`, tone: 'rose' },
+        { title: '第二幕・情感壓力逼近', copy: `${realm.omen}。門外的聲音越來越近，門卻始終沒有被打開。遊戲把兩人最低的「${weakest}」放在門後：${friction}。越假裝沒事，封印就越緊。`, tone: 'rose' },
         { title: '第三幕・鬼魅低語回應', copy: `${aName}與${bName}，門後的回音不替你們下結論；它只把你們可能正在避開的線索說回來：${friction}。先有人回應，這道門才會開始鬆動。`, tone: 'fuchsia' },
         { title: '第四幕・神祕封印出口', copy: `${ending}本局的出口是「${realm.exit}」。拿到下方的五元素封印寶珠、解除結界，象徵兩人願意一起練習${sharedGuide.label}這一課。`, tone: 'amber' },
       ],
