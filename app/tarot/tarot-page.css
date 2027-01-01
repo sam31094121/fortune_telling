@@ -191,6 +191,115 @@
   text-underline-offset: 0.16rem;
 }
 
+.tarot-nowrap,
+.tarot-classical-card__passage-id {
+  white-space: nowrap;
+}
+
+.tarot-classical-card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #1c1724;
+  color: #f7edd6;
+  font-weight: 600;
+  border: 1px solid #8a7344;
+  border-radius: 12px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.tarot-classical-card__first,
+.tarot-classical-card__blocked,
+.tarot-classical-card__line,
+.tarot-classical-card__source-title,
+.tarot-classical-card__quote,
+.tarot-classical-card__source-heading {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #f7edd6;
+}
+
+.tarot-classical-card__first {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.tarot-classical-card__blocked {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.tarot-classical-card__sources {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 3px solid #c4a45a;
+}
+
+.tarot-classical-card__source-heading {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f0d48a;
+}
+
+.tarot-classical-card__toggle {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
+  border: 1px solid #c4a45a;
+  border-radius: 8px;
+  background: #2a2233;
+  color: #f7edd6;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tarot-classical-card__source-body {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarot-classical-card__source-body--open {
+  display: flex;
+}
+
+.tarot-classical-card__source-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid #6f5a32;
+  border-radius: 8px;
+  background: #241c2c;
+}
+
+.tarot-classical-card__source-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tarot-classical-card__quote {
+  padding: 8px 10px 8px 14px;
+  border-left: 3px solid #c4a45a;
+}
+
+.tarot-classical-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #9fd0ff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .tarot-license-footer {
   margin-top: 0.5rem;
   padding: 0.9rem 0.2rem 0.2rem;
@@ -219,20 +328,23 @@
   }
 }
 
-section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-child {
+section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-child,
+section[aria-label='古老塔羅牌公領域古典配樂'] button span:first-child {
   word-break: keep-all !important;
   overflow-wrap: normal !important;
   line-height: 1.45;
 }
 
 @media (max-width: 390px) {
-  section[aria-label='古老塔羅牌公領域古典配樂'] summary {
+  section[aria-label='古老塔羅牌公領域古典配樂'] summary,
+  section[aria-label='古老塔羅牌公領域古典配樂'] button {
     flex-wrap: wrap;
     align-items: flex-start;
     font-size: 0.68rem;
   }
 
-  section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-child {
+  section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-child,
+  section[aria-label='古老塔羅牌公領域古典配樂'] button span:first-child {
     flex: 1 1 100%;
   }
 }
@@ -250,12 +362,30 @@ section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-ch
 
 /* 全站列印會清掉 background-image。結果頁牌面改用 img，列印時保留已翻開的牌。 */
 @media print {
+  @page {
+    margin: 8mm 10mm;
+  }
+
   html,
   body,
   main,
   .min-h-screen {
     min-height: 0 !important;
     height: auto !important;
+  }
+
+  main.min-h-screen {
+    padding: 0 !important;
+  }
+
+  main.min-h-screen > div {
+    gap: 0.35rem !important;
+  }
+
+  .tarot-original-shell .reveal {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    gap: 0.25rem !important;
   }
 
   [data-classical-citation='tarot'] {
@@ -273,9 +403,12 @@ section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-ch
   .tarot-original-shell section,
   .tarot-original-shell .reveal,
   .tarot-original-shell .reveal.reveal--finished,
+  .tarot-original-shell .reveal__interpretation,
   main,
   main section,
-  main .fortune-card {
+  main .fortune-card,
+  main .space-y-3,
+  main .rounded-\[28px\] {
     min-height: 0 !important;
     height: auto !important;
     overflow: visible !important;
@@ -286,10 +419,47 @@ section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-ch
   .tarot-asura-card,
   .reveal__meaning-card,
   [data-asura-explain],
+  [data-tarot-classical-card],
   .reveal__three-cards,
   .tarot-license-footer {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .reveal__meaning-card:first-child {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .tarot-classical-card,
+  .tarot-classical-card * {
+    color: #111111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .tarot-classical-card {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    border-color: #444 !important;
+  }
+
+  .tarot-classical-card__toggle {
+    display: none !important;
+  }
+
+  .tarot-classical-card__source-body,
+  .tarot-classical-card__source-body--open {
+    display: flex !important;
+  }
+
+  .tarot-classical-card__link {
+    display: none !important;
+  }
+
+  .tarot-classical-card__source-item {
+    border-color: #666 !important;
+    padding: 6px 8px !important;
   }
 
   .reveal__meaning-card {
@@ -297,8 +467,14 @@ section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-ch
   }
 
   .tarot-asura-card {
-    margin-top: 0.2rem !important;
-    padding: 0.4rem 0.6rem !important;
+    margin-top: 0.16rem !important;
+    padding: 0.38rem 0.55rem !important;
+  }
+
+  .tarot-asura-card__speech,
+  .tarot-asura-card__source,
+  .tarot-asura-card__source p {
+    line-height: 1.4 !important;
   }
 
   .tarot-asura-card__source {
@@ -349,8 +525,19 @@ section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-ch
 
   .tarot-original-shell .reveal__three-cards {
     display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .tarot-original-shell .reveal__card-stage,
+  .tarot-original-shell .reveal__card-front {
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
   }
 
   .tarot-original-shell .reveal__card-back {
@@ -371,11 +558,16 @@ section[aria-label='古老塔羅牌公領域古典配樂'] summary span:first-ch
   .tarot-original-shell .reveal__card-front img,
   .tarot-original-shell .reveal__card-back img {
     position: static !important;
-    width: auto !important;
+    display: block !important;
+    width: 100% !important;
     height: auto !important;
     max-width: 100% !important;
-    max-height: 70mm !important;
+    max-height: 118mm !important;
     object-fit: contain !important;
+  }
+
+  .tarot-original-shell .reveal__spread {
+    margin-bottom: 0.2rem !important;
   }
 }
 

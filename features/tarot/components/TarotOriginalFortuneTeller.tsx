@@ -1,9 +1,9 @@
 'use client';
 
-import AsuraExplainCard from '@/components/asura-explain/AsuraExplainCard';
 import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TarotAsuraCard } from '@/features/tarot/components/TarotAsuraCard';
+import { TarotClassicalExplainCard } from '@/features/tarot/components/TarotClassicalExplainCard';
 import { ASURA_EXPLAIN_NO_CLASSIC, type AsuraExplainCardView } from '@/lib/asura-explain/types';
 import { TAROT_CARD_BACK_URL } from '@/features/tarot/constants/cardBack';
 import { withTarotSpreadPosition } from '@/features/tarot/services/asura-presentation';
@@ -36,35 +36,11 @@ type TarotQuestProgress = {
   totalCompleted: number;
 };
 
-const SITE_PIANO_SRC = '/audio/classical/relaxation/satie-gymnopedie-no1.m4a';
-
 const POSITIONS: Array<{ id: DrawnPosition; label: string }> = [
   { id: 'past', label: '過去' },
   { id: 'present', label: '現在' },
   { id: 'future', label: '未來' },
 ];
-
-function playAudio(root: HTMLElement | null, selector: string, options?: { loop?: boolean; volume?: number }) {
-  const audio = root?.querySelector<HTMLAudioElement>(selector);
-  if (!audio) return;
-  const pendingSrc = audio.dataset.src;
-  if (pendingSrc && audio.getAttribute('src') !== pendingSrc) {
-    audio.src = pendingSrc;
-  }
-  audio.pause();
-  audio.currentTime = 0;
-  audio.loop = Boolean(options?.loop);
-  audio.volume = options?.volume ?? 1;
-  void audio.play().catch(() => undefined);
-}
-
-function stopAllAudio(root: HTMLElement | null) {
-  root?.querySelectorAll<HTMLAudioElement>('audio').forEach((audio) => {
-    audio.pause();
-    audio.currentTime = 0;
-    audio.loop = false;
-  });
-}
 
 const SAFE_READING_FALLBACK = '系統暫時無法完成整合，請稍後重試；不會影響已經翻開的牌面。';
 const TAROT_QUEST_STORAGE_KEY = 'tarot-daily-quest-progress-v1';
@@ -151,7 +127,6 @@ export default function TarotOriginalFortuneTeller({
     return () => {
       timersRef.current.forEach((timer) => window.clearTimeout(timer));
       timersRef.current = [];
-      stopAllAudio(rootRef.current);
     };
   }, []);
 
@@ -264,7 +239,6 @@ export default function TarotOriginalFortuneTeller({
     if (position === 'present') setActivePosition('future');
     if (position === 'future') {
       setFinished(true);
-      playAudio(rootRef.current, '.reveal__piano-sfx', { loop: true, volume: 0.34 });
       onComplete?.(drawnCards.map((drawnCard) => drawnCard.deckCard));
 
       const completingCard = drawnByPosition.get('future') ?? drawnCards[drawnCards.length - 1];
@@ -387,8 +361,6 @@ export default function TarotOriginalFortuneTeller({
       className={`tarot-original-shell ${drawStarted ? 'tarot-original-shell--drawing' : ''} ${cardsFaded ? 'tarot-original-shell--cards-faded' : ''} ${showReveal ? 'tarot-original-shell--revealing' : ''} ${drawAnimationReady ? 'tarot-original-shell--draw-ready' : ''} ${hasRevealedCards ? 'tarot-original-shell--has-revealed' : ''}`}
       aria-label="tarot fortune teller"
     >
-      <audio className="reveal__piano-sfx" data-src={SITE_PIANO_SRC} preload="none" />
-
       <div className="tarot-original-status">
         <h1>命運三張牌</h1>
         <span>{question}</span>
@@ -509,7 +481,7 @@ export default function TarotOriginalFortuneTeller({
                     ? aiReading.interpretation.classicalExplainCards
                     : [{ status: 'blocked', message: ASURA_EXPLAIN_NO_CLASSIC } satisfies AsuraExplainCardView]
                   ).map((card, index) => (
-                    <AsuraExplainCard key={`classical-${index}`} view={card} />
+                    <TarotClassicalExplainCard key={`classical-${index}`} view={card} />
                   ))}
                 </div>
               </div>

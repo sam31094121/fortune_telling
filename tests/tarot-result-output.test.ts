@@ -134,4 +134,27 @@ const resultUi = readFileSync(new URL('../features/tarot/components/TarotAsuraCa
 assert.equal(resultUi.includes('權威古籍來源') || resultUi.includes('sourceHeading'), true);
 assert.equal(resultUi.includes('data-tarot-asura-source'), true);
 
+const classicalUi = readFileSync(new URL('../features/tarot/components/TarotClassicalExplainCard.tsx', import.meta.url), 'utf8');
+const resultPage = readFileSync(new URL('../features/tarot/components/TarotOriginalFortuneTeller.tsx', import.meta.url), 'utf8');
+assert.equal(resultPage.includes('TarotClassicalExplainCard'), true);
+assert.equal(resultPage.includes("from '@/components/asura-explain/AsuraExplainCard'"), false);
+assert.equal(classicalUi.includes('維基文庫《周易注疏》'), true);
+assert.equal(/>\s*\{source\.url\}\s*</.test(classicalUi), false, '來源連結不得把整串網址當可見文字');
+assert.equal(classicalUi.includes('hideQuote={source.quote === view.conclusion}'), true);
+assert.equal(classicalUi.includes('tarot-classical-card__passage-id'), true);
+assert.equal(classicalUi.includes('zh.wikisource') || classicalUi.includes('[A-Za-z]'), true);
+
+const asuraUi = readFileSync(new URL('../features/tarot/components/TarotAsuraCard.tsx', import.meta.url), 'utf8');
+assert.equal(asuraUi.includes('tarot-nowrap'), true);
+assert.equal(/>\s*\{card\.sourceUrl\}\s*</.test(asuraUi), false, '牌義出處不得把整串網址當可見文字');
+
+const tarotPage = readFileSync(new URL('../app/tarot/page.tsx', import.meta.url), 'utf8');
+assert.equal(tarotPage.includes('audioPreload="none"'), true);
+assert.equal(tarotPage.includes('pointerdown'), false, '抽牌點擊不得先掛上音樂播放器');
+assert.equal(tarotPage.includes('reveal__piano-sfx'), false);
+
+const fortuneUi = readFileSync(new URL('../features/tarot/components/TarotOriginalFortuneTeller.tsx', import.meta.url), 'utf8');
+assert.equal(fortuneUi.includes('satie-gymnopedie-no1'), false);
+assert.equal(fortuneUi.includes('playAudio'), false);
+
 console.log('tarot-result-output: guest result has no probability, verdict, or element scores');
