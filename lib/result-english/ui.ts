@@ -2,7 +2,7 @@
  * English copy for fixed Chinese written directly in the /match results components
  * (app/match/page.tsx results section). Keys are the exact Chinese literals; anything not
  * listed falls back to the original text. Templates rebuild the few literals that wrap values.
- * Element words follow lib/result-english-copy.ts (Space / Air / Water / Fire / Earth).
+ * Element words follow lib/result-english-copy.ts (Metal / Wood / Water / Fire / Earth).
  */
 import { resultEnglishCopy } from '../result-english-copy';
 import { enProductElement } from './terms';
@@ -49,14 +49,14 @@ export const RESULT_UI_EN: Record<string, string> = {
   '這一顆是兩人目前共同要補的元素。兩位老師會先解讀原因，最後由你們一起拿到這顆五元素封印寶珠、解除結界並收下它。':
     'This orb is the element you both need to reinforce right now. The two teachers explain why first; then the two of you take this five-element sealed orb together, open the barrier and keep it.',
   '五元素共有五顆封印寶珠：空、風、水、火、地。本局只解除兩人共同先補的這一顆；其餘四顆保留封印作為對照。':
-    'There are five sealed orbs, one for each element: Space, Air, Water, Fire and Earth. This round releases only the one you both reinforce first; the other four stay sealed for comparison.',
+    'There are five sealed orbs, one for each element: Metal, Wood, Water, Fire and Earth. This round releases only the one you both reinforce first; the other four stay sealed for comparison.',
   '第一位先補': 'Person 1 reinforces first',
   '第二位先補': 'Person 2 reinforces first',
   '儀式完成・五元素封印寶珠已收下': 'Ritual complete · Five-element sealed orb collected',
   '五元素封印寶珠・靜止等待先行者': 'Five-element sealed orb · Waiting for someone to go first',
   '其餘四顆封印元素對照': 'The other four sealed elements, for comparison',
   '還原封印・再次進行完整儀式': 'Reseal · Run the full ritual again',
-  '空元素': 'Space element', '風元素': 'Air element', '水元素': 'Water element', '火元素': 'Fire element', '地元素': 'Earth element',
+  '空元素': 'Metal element', '風元素': 'Wood element', '水元素': 'Water element', '火元素': 'Fire element', '地元素': 'Earth element',
   // Story card
   '鬼魅・神祕・靈異磁場遊戲': 'Ghostly · Mysterious · Supernatural field game',
   '鬼魅儀式・虛構遊戲劇情': 'Ghost ritual · Fictional game story',
@@ -72,7 +72,7 @@ export const RESULT_UI_EN: Record<string, string> = {
 
 /** Pearl names and titles by element key (MATCH_PEARL_META in page.tsx). */
 export const PEARL_NAME_EN: Record<string, string> = {
-  space: 'Star-Abyss Space Orb', air: 'Azure Gale Orb', water: 'Tidal Echo Orb', fire: 'Ember-Star Karmic Fire Orb', earth: 'Earth-Vein Amber Orb',
+  space: 'Star-Abyss Metal Orb', air: 'Azure Gale Orb', water: 'Tidal Echo Orb', fire: 'Ember-Star Karmic Fire Orb', earth: 'Earth-Vein Amber Orb',
 };
 export const PEARL_TITLE_EN: Record<string, string> = {
   space: 'Boundaries and perspective', air: 'Communication and understanding', water: 'Emotion and repair', fire: 'Warmth and momentum', earth: 'Stability and commitment',

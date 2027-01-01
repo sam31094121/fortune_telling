@@ -20,16 +20,16 @@ export const EN_CHANGE_TARGET: Record<K, string> = {
 export const EN_ELEMENT_GUIDE_COPY: Record<K, Omit<MatchElementGuide, 'label' | 'short' | 'traditional'>> = {
   space: {
     title: 'Boundaries, perspective and distance',
-    story: 'The Space element is the breathing room between two people. It gives the relationship a sense of the bigger picture and shows where to come close and where to hold back.',
-    benefit: 'With more Space, it is easier to respect each other, and care is less likely to turn into pressure or guessing.',
-    friction: 'When Space is lacking, people may cling too tightly, overthink, or one person suddenly withdraws and leaves the other uneasy.',
+    story: 'The Metal element is the breathing room between two people. It gives the relationship a sense of the bigger picture and shows where to come close and where to hold back.',
+    benefit: 'With more Metal, it is easier to respect each other, and care is less likely to turn into pressure or guessing.',
+    friction: 'When Metal is lacking, people may cling too tightly, overthink, or one person suddenly withdraws and leaves the other uneasy.',
     action: 'Agree on how much time together, time alone and reassurance each of you needs, and each give one clear answer.',
   },
   air: {
     title: 'Communication, understanding and shifting perspective',
-    story: 'The Air element is signals and language: whether each person can turn the picture in their head into words the other can understand.',
-    benefit: 'With more Air, misunderstandings are easier to talk through and interactions feel lighter and clearer.',
-    friction: 'When Air is lacking, words get stuck; when Air is chaotic, you can talk a lot without really getting closer.',
+    story: 'The Wood element is signals and language: whether each person can turn the picture in their head into words the other can understand.',
+    benefit: 'With more Wood, misunderstandings are easier to talk through and interactions feel lighter and clearer.',
+    friction: 'When Wood is lacking, words get stuck; when Wood is chaotic, you can talk a lot without really getting closer.',
     action: 'Whenever there is friction, start with one key sentence: what I care about, and how I hope you will respond.',
   },
   water: {

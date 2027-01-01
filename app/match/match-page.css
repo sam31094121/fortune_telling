@@ -1,0 +1,59 @@
+/* /match only. Overrides the site-wide overflow-wrap:anywhere so English words stay whole. */
+.match-page .fortune-card {
+  min-width: 0;
+}
+
+.match-page .fortune-card p,
+.match-page .fortune-card h2,
+.match-page .fortune-card li,
+.match-page .match-need-pair,
+.match-page .match-need-relation {
+  min-width: 0;
+}
+
+.match-page .fortune-card p,
+.match-page .fortune-card span,
+.match-page .fortune-card li,
+.match-page .fortune-card h1,
+.match-page .fortune-card h2,
+.match-page .fortune-card h3,
+.match-page .fortune-card button,
+.match-page .fortune-card summary {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.match-page[data-match-lang="en"] .fortune-card,
+.match-page[data-match-lang="en"] .fortune-card * {
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.match-page .match-need-pair,
+.match-page .match-need-relation {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.match-page[data-match-lang="en"] .match-need-pair,
+.match-page[data-match-lang="en"] .match-need-relation,
+.match-page[data-match-lang="en"] .match-shared-short {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.match-page .match-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* 神獸卡名字在牌面上預設單行省略；配對頁改成換行，列印時也不裁切。 */
+.match-page [class*="fv1Name"] {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: anywhere;
+}

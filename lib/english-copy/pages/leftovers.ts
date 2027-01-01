@@ -109,7 +109,7 @@ export const enLeftoversCopy: Record<string, string> = {
   "深海潮汐珠": "Deep-sea tide orb",
   "第一篇": "Chapter 1",
   "八關試煉": "Eight-Gate Trial",
-  "星淵虛空珠": "Star-abyss void orb",
+  "星淵虛空珠": "Star-abyss metal orb",
   "體": "Vitality",
   "攻": "Attack",
   "生我": "Generates me",
