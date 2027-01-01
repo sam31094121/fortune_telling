@@ -47,6 +47,30 @@ test('real flooding from one IP is still blocked', () => {
   assert.equal(limiter.checkVoteRateLimit(ip, 'flood-over', t0 + limiter.VOTE_WINDOW_MAX), 'limited');
 });
 
+test('client IP prefers Vercel trusted headers and ignores spoofed x-forwarded-for', () => {
+  const spoofed = new Request('http://localhost/api/home-trust/agree', {
+    headers: {
+      'x-forwarded-for': '198.51.100.1, 203.0.113.9',
+      'x-real-ip': '203.0.113.77',
+      'x-vercel-forwarded-for': '203.0.113.88',
+    },
+  });
+  assert.equal(limiter.getClientIp(spoofed), '203.0.113.77');
+
+  const vercelOnly = new Request('http://localhost/api/home-trust/agree', {
+    headers: {
+      'x-forwarded-for': '198.51.100.1',
+      'x-vercel-forwarded-for': '203.0.113.88, 10.0.0.1',
+    },
+  });
+  assert.equal(limiter.getClientIp(vercelOnly), '203.0.113.88');
+
+  const local = new Request('http://localhost/api/home-trust/agree', {
+    headers: { 'x-forwarded-for': '198.51.100.1' },
+  });
+  assert.equal(limiter.getClientIp(local), 'local');
+});
+
 test('same event retry is not treated as flooding', () => {
   limiter.resetVoteRateLimiter();
   const ip = '192.0.2.9';

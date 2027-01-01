@@ -13,6 +13,14 @@ function snapshot(counts) {
   return { ok: true, epoch: 'home-20261108-v2', ...counts };
 }
 
+async function waitForButtonEnabled(button) {
+  for (let i = 0; i < 200; i++) {
+    if (await button.isEnabled()) return;
+    await button.page().waitForTimeout(50);
+  }
+  throw new Error('按鈕仍在送出中');
+}
+
 async function waitForCountsReady(strip) {
   const agree = strip.locator('.home-ai-feedback-stat--like .top-feedback-count');
   const button = strip.getByRole('button', { name: '我認同', exact: true });
@@ -55,7 +63,7 @@ async function assertStatusText(page, expected) {
     assert.notEqual(info.textOverflow, 'ellipsis');
     assert.ok(info.scrollWidth <= info.clientWidth + 1, '狀態文字不可橫向溢出：' + JSON.stringify(info));
     assert.ok(info.scrollHeight <= info.clientHeight + 1, '狀態文字不可被裁切：' + JSON.stringify(info));
-    assert.ok(Math.abs(info.height - 22) <= 1.5, '狀態列高度應固定，實際 ' + info.height);
+    assert.ok(Math.abs(info.height - 26) <= 1.5, '狀態列高度應固定為 26px，實際 ' + info.height);
   }
 }
 
@@ -133,11 +141,16 @@ async function assertStatusText(page, expected) {
 
       mode = 'limit';
       const agree = await waitForCountsReady(strip);
+      const heightBeforeLimit = await strip.evaluate(el => el.getBoundingClientRect().height);
       await agree.click();
-      await strip.getByText('操作太頻繁，請稍後再試。').waitFor({ timeout: 5000 });
+      await waitForButtonEnabled(agree);
+      await strip.getByText('操作太頻繁，請稍後再試。').first().waitFor({ timeout: 5000 });
       assert.equal(await agree.isEnabled(), true, '429 後按鈕不可卡住');
+      const heightAfterLimit = await strip.evaluate(el => el.getBoundingClientRect().height);
+      assert.ok(Math.abs(heightAfterLimit - heightBeforeLimit) <= 1.5, viewport.name + ' 顯示 429 提示後信任區高度不可改變');
       await agree.click();
-      await strip.getByText('操作太頻繁，請稍後再試。').waitFor({ timeout: 5000 });
+      await waitForButtonEnabled(agree);
+      await strip.getByText('操作太頻繁，請稍後再試。').first().waitFor({ timeout: 5000 });
       assert.equal(await agree.isEnabled(), true, '再次 429 後按鈕仍可按');
 
       mode = 'down';

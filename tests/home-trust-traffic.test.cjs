@@ -82,6 +82,7 @@ test('trust card source keeps shared reading, slow visible refresh, and honest o
   assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.fontSize, 14);
   assert.ok(sync.HOME_TRUST_STATUS_SLOT_STYLE.fontWeight >= 600);
   assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.whiteSpace, 'nowrap');
+  assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.height, 26);
   assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.height, sync.HOME_TRUST_STATUS_SLOT_STYLE.minHeight);
   assert.equal(sync.HOME_TRUST_STATUS_SLOT_STYLE.minHeight, sync.HOME_TRUST_STATUS_SLOT_STYLE.maxHeight);
   assert.equal(sync.HOME_TRUST_RATE_LIMIT_NOTE, '操作太頻繁，請稍後再試。');

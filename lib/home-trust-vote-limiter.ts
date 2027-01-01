@@ -5,7 +5,8 @@
   - 同一個事件編號（eventId）重送：不佔額度。已確認寫入的事件直接判定為重複，不再 +1；
     還在處理中的重送照常交給資料庫（資料庫本身也以事件編號去重）。
   - 全部存在記憶體 Map：有筆數上限，並在每次呼叫時順手清掉過期資料，不開計時器、不會洩漏。
-  - 這是「擋灌票」的輕量防線，不是安全邊界：多台伺服器各自計數；同一 IP 後面的多位真人（公司網路、電信 NAT）共用額度。
+  - 這是「擋灌票」的輕量防線，不是安全邊界：限流次數記在單台伺服器記憶體，多台／冷啟動會各自計算；同一 IP 後面的多位真人（公司網路、電信 NAT）共用額度。
+  - 客戶 IP 只採用 Vercel 提供的可信標頭（x-real-ip、x-vercel-forwarded-for），不採用可偽造的 x-forwarded-for 第一段。
 */
 
 export const VOTE_MIN_INTERVAL_MS = 0;
@@ -26,11 +27,17 @@ let lastVoteCleanup = 0;
 /** allow：可以 +1；duplicate：同一事件已確認寫入，不要再 +1；inflight：同一事件還在處理中，交給資料庫去重；limited：太頻繁。 */
 export type VoteLimitDecision = 'allow' | 'duplicate' | 'inflight' | 'limited';
 
+function firstHeaderIp(value: string | null): string {
+  if (!value) return '';
+  return value.split(',')[0]?.trim().slice(0, 64) || '';
+}
+
 export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-  if (forwarded) return forwarded.slice(0, 64);
-  const realIp = request.headers.get('x-real-ip')?.trim();
-  return realIp ? realIp.slice(0, 64) : 'unknown';
+  const realIp = firstHeaderIp(request.headers.get('x-real-ip'));
+  if (realIp) return realIp;
+  const vercelForwarded = firstHeaderIp(request.headers.get('x-vercel-forwarded-for'));
+  if (vercelForwarded) return vercelForwarded;
+  return 'local';
 }
 
 function dropOldest<K, V>(map: Map<K, V>, maxSize: number) {

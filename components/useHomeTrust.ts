@@ -314,7 +314,7 @@ export function useHomeTrust() {
     lastVote: state.lastVote,
     offline: state.offline,
     checking: state.checking,
-    statusNote: homeTrustStatusNote(state.checking, state.offline),
+    statusNote: state.message.trim() ? state.message : homeTrustStatusNote(state.checking, state.offline),
   };
 }
 
