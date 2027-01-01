@@ -69,6 +69,16 @@ export async function loadDisplayTranslator(language: InterfaceLanguage): Promis
     };
     return withHomeCopy('ja', withPatterns);
   }
-  const { koreanCopy } = await import('@/lib/korean-copy');
-  return withHomeCopy('ko', fromDictionary({ ...phase1Copy.ko, ...koreanCopy }));
+  const { koreanCopy, koreanPatterns } = await import('@/lib/korean-copy');
+  const lookup = fromDictionary({ ...phase1Copy.ko, ...koreanCopy });
+  const withPatterns: Translate = text => {
+    const exact = lookup(text);
+    if (exact !== undefined) return exact;
+    for (const [pattern, build] of koreanPatterns) {
+      const m = text.match(pattern);
+      if (m) return build(m, zh => lookup(zh) ?? zh);
+    }
+    return undefined;
+  };
+  return withHomeCopy('ko', withPatterns);
 }
