@@ -128,11 +128,10 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
         </svg>
       </figure> :
       <table aria-label="五行季節旺衰與現有加權統計對照" className={styles.elementComparisonTable}>
-        <thead><tr><th>五行</th><th>季節旺衰</th><th>十神</th></tr></thead>
+        <thead><tr><th>五行</th><th>季節旺衰</th></tr></thead>
         <tbody>{points.map(p => <tr key={p.element} data-element={p.element}>
           <th scope="row"><span className={styles.elementRowOrb}>{!monochrome && <ElementTreasureOrb element={orbElement[p.element]} released animated={false} preview visualScale={.7} />}<span className={styles.elementRowName}>{p.element}</span></span><small style={{ display: 'block', fontWeight: 400, fontSize: 12 }}>{seasonal?.elements.find(item => item.element === p.element)?.tenGodShares.map(god => <span key={god.name} className={styles.elementGodShare}><span>{god.name}</span></span>)}</small></th>
           <td>{seasonal?.elements.find(item => item.element === p.element)?.text}</td>
-          <td>{seasonal?.elements.find(item => item.element === p.element)?.tenGodShares.map(god => god.name).join('、') || '暫時無法取得'}</td>
         </tr>)}</tbody>
       </table>}
     </section>;
