@@ -28,7 +28,7 @@ const ok = (cond, msg) => { assert.ok(cond, msg); checks += 1; };
 const srv = await startAsuraE2eServer();
 const PORT = 9400 + Math.floor(Math.random() * 90);
 const profile = mkdtempSync(path.join(os.tmpdir(), 'asura-e2e-edge-'));
-const edge = spawn(EDGE, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', '--window-size=390,844', 'about:blank'], { stdio: 'ignore' });
+const edge = spawn(EDGE, ['--headless=new', '--mute-audio', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', '--window-size=390,844', 'about:blank'], { stdio: 'ignore' });
 let ws;
 const cleanup = async () => {
   try { ws?.close(); } catch { /* 已關 */ }

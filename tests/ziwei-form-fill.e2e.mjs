@@ -86,7 +86,7 @@ function findChrome() {
 
 function launchChrome(chromePath, userDataDir) {
   const child = spawn(chromePath, [
-    '--headless=new',
+    '--headless=new', '--mute-audio',
     '--remote-debugging-port=0',
     `--user-data-dir=${userDataDir}`,
     '--no-first-run',

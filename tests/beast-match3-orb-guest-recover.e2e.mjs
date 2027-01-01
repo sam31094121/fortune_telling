@@ -11,7 +11,7 @@ const outDir = process.env.OUT || '/opt/cursor/artifacts/match3-orb-guest-recove
 mkdirSync(outDir, { recursive: true });
 const port = 9500 + Math.floor(Math.random() * 80);
 const profileDir = mkdtempSync(path.join(os.tmpdir(), 'match3-orb-guest-recover-'));
-const browser = spawn(chrome, ['--headless=new', '--no-first-run', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${profileDir}`, 'about:blank'], { stdio: 'ignore' });
+const browser = spawn(chrome, ['--headless=new', '--mute-audio', '--no-first-run', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${profileDir}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function waitTarget() {
