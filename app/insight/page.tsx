@@ -1070,10 +1070,9 @@ function InsightTrustCard({
               <div key={item.label} className="rounded-2xl border border-white/10 bg-black/20 p-4">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="text-sm font-black text-white">{item.label}</p>
-                  <p className="text-lg font-black text-cyan-100">{item.value}</p>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-cyan-300/70" style={{ width: `${Math.max(0, Math.min(100, item.value))}%` }} />
+                <div className="mt-2">
+                  <ScoreExplainCard view={noClassicExplainCard()} />
                 </div>
                 <p className="mt-2 text-xs leading-6 text-[color:var(--text-muted)]">{item.description}</p>
               </div>
@@ -1097,7 +1096,7 @@ function InsightTrustCard({
       {(metrics?.length ?? 0) > 0 && (
         <details className="group mt-6 rounded-2xl border border-white/[0.12] bg-black/20">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden">
-            <span className="text-sm font-black text-white">每一個分數的算式（{metrics?.length} 項）</span>
+            <span className="text-sm font-black text-white">每一項的算式（{metrics?.length} 項）</span>
             <span className="shrink-0 text-xs font-black text-white/50">
               <span className="group-open:hidden">展開驗算 ▾</span>
               <span className="hidden group-open:inline">收起 ▴</span>
@@ -1550,22 +1549,24 @@ function AnnualFortunePanel({ analysis }: { analysis?: InsightResult['annualFort
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
+      <div className="mt-6">
+        <ScoreExplainCard view={noClassicExplainCard()} />
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
         {[
-          ['主動', analysis.adviceMatrix.initiative],
-          ['耐心', analysis.adviceMatrix.patience],
-          ['溝通', analysis.adviceMatrix.communication],
-          ['執行', analysis.adviceMatrix.execution],
-          ['財務', analysis.adviceMatrix.financialDiscipline],
-          ['適應', analysis.adviceMatrix.adaptability],
-          ['關係', analysis.adviceMatrix.relationshipAwareness],
-          ['壓力', analysis.adviceMatrix.stressManagement],
-          ['成長', analysis.adviceMatrix.learningGrowth],
-          ['完整', analysis.adviceMatrix.confidence],
-        ].map(([label, value]) => (
+          '主動',
+          '耐心',
+          '溝通',
+          '執行',
+          '財務',
+          '適應',
+          '關係',
+          '壓力',
+          '成長',
+          '完整',
+        ].map((label) => (
           <div key={label} className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-center">
             <p className="text-[11px] text-[color:var(--text-muted)]">{label}</p>
-            <p className="mt-1 text-lg font-bold text-cyan-100">{value}</p>
           </div>
         ))}
       </div>

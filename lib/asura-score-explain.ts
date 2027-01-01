@@ -25,10 +25,10 @@ export function noClassicExplainCard(): AsuraExplainCardView {
 export function fiveElementExplainCard(element: string): AsuraExplainCardView {
   if (!HUAINAN || !ELEMENTS_IN_HUAINAN.has(element)) return noClassicExplainCard();
   const quote = String(HUAINAN.quote ?? '').trim();
-  if (!quote) return noClassicExplainCard();
+  if (!quote || !HUAINAN_ID) return noClassicExplainCard();
   return buildAsuraExplainCard({
     opening: ASURA_EXPLAIN_OPENING,
-    conclusion: quote,
+    conclusion: { sourceId: HUAINAN_ID, text: quote },
     sources: [{ id: HUAINAN_ID, quote }],
   });
 }
