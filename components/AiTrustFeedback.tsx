@@ -40,8 +40,7 @@ export default function AiTrustFeedback({ className = '' }: { className?: string
       >
         意見回饋
       </button>
-      <p data-home-trust-status data-home-trust-offline={statusNote.trim() ? 'yes' : 'no'} style={HOME_TRUST_STATUS_SLOT_STYLE}>{statusNote}</p>
-      {message && <p role="status" className="mt-2 text-xs">{message}</p>}
+      <p data-home-trust-status data-home-trust-offline={statusNote.trim() ? 'yes' : 'no'} role={message ? 'status' : undefined} style={HOME_TRUST_STATUS_SLOT_STYLE}>{statusNote}</p>
       {feedbackOpen && (
         <FeedbackForm
           vote={feedbackVote}
