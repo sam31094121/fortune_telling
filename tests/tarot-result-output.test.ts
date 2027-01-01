@@ -152,10 +152,10 @@ assert.equal(tarotCss.includes('line-break: strict'), true);
 assert.equal(tarotCss.includes('aspect-ratio: auto !important'), true);
 assert.equal(tarotCss.includes('min-height: 94mm'), false, '列印不得靠拉高空白牌義卡填頁');
 assert.equal(/nth-child\(n \+ 2\) \.tarot-asura-card \{\s*min-height: 108mm/.test(tarotCss), false, '列印不得靠拉高空白牌義卡填頁');
-assert.equal(tarotCss.includes("data-tarot-print-page2='faces'"), true);
+assert.equal(tarotCss.includes('tarot-print-meaning-face'), false, '列印第 2 頁不得重印牌圖');
 const fortunePrint = readFileSync(new URL('../features/tarot/components/TarotOriginalFortuneTeller.tsx', import.meta.url), 'utf8');
 assert.equal(fortunePrint.includes('data-tarot-print-cards'), true);
-assert.equal(fortunePrint.includes('tarot-print-meaning-face'), true);
+assert.equal(fortunePrint.includes('tarot-print-meaning-face'), false, '列印第 2 頁不得重印牌圖');
 
 const asuraUi = readFileSync(new URL('../features/tarot/components/TarotAsuraCard.tsx', import.meta.url), 'utf8');
 assert.equal(asuraUi.includes('TarotKeepWrap'), true);

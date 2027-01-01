@@ -8,7 +8,6 @@ import { ASURA_EXPLAIN_NO_CLASSIC, type AsuraExplainCardView } from '@/lib/asura
 import { TAROT_CARD_BACK_URL } from '@/features/tarot/constants/cardBack';
 import { withTarotSpreadPosition } from '@/features/tarot/services/asura-presentation';
 import { tarotPrintProfile } from '@/features/tarot/services/tarot-print-profile';
-import { fitTarotPrintLayout } from '@/features/tarot/services/tarot-print-fit';
 import type { TarotCard, TarotDeckCard, TarotReadingScope } from '@/features/tarot/types';
 import { TAROT_VISIBLE_DECK_COUNT } from '@/features/tarot/types';
 import type { TarotReadingApiResponse } from '@/features/tarot/services/api';
@@ -126,7 +125,7 @@ export default function TarotOriginalFortuneTeller({
       if (!drawnCard || !revealed.has(position.id)) return null;
       return drawnCard.deckCard.orientation === 'reversed' ? drawnCard.card.asuraReversed : drawnCard.card.asuraUpright;
     });
-    if (views.some((view) => !view)) return { cards: '60' as const, page2: 'compact' as const };
+    if (views.some((view) => !view)) return { cards: '60' as const };
     return tarotPrintProfile(views.filter((view) => view !== null));
   }, [drawnByPosition, revealed]);
 
@@ -144,17 +143,6 @@ export default function TarotOriginalFortuneTeller({
   useEffect(() => {
     setQuestProgress(readTarotQuestProgress());
   }, []);
-
-  useEffect(() => {
-    if (!finished || revealed.size < 3) return;
-    const timer = window.setTimeout(() => fitTarotPrintLayout(), 80);
-    const onBeforePrint = () => fitTarotPrintLayout();
-    window.addEventListener('beforeprint', onBeforePrint);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('beforeprint', onBeforePrint);
-    };
-  }, [finished, revealed, printProfile.cards, printProfile.page2]);
 
   const runSingleShuffle = useCallback(() => {
     setShuffleTick((value) => value + 1);
@@ -382,7 +370,6 @@ export default function TarotOriginalFortuneTeller({
       ref={rootRef}
       className={`tarot-original-shell ${drawStarted ? 'tarot-original-shell--drawing' : ''} ${cardsFaded ? 'tarot-original-shell--cards-faded' : ''} ${showReveal ? 'tarot-original-shell--revealing' : ''} ${drawAnimationReady ? 'tarot-original-shell--draw-ready' : ''} ${hasRevealedCards ? 'tarot-original-shell--has-revealed' : ''}`}
       data-tarot-print-cards={printProfile.cards}
-      data-tarot-print-page2={printProfile.page2}
       aria-label="tarot fortune teller"
     >
       <div className="tarot-original-status">
@@ -462,14 +449,7 @@ export default function TarotOriginalFortuneTeller({
               const drawnCard = drawnByPosition.get(position.id);
               if (!drawnCard || !revealed.has(position.id)) return null;
               return (
-                <div
-                  key={position.id}
-                  className="reveal__meaning-card"
-                  data-orientation={drawnCard.deckCard.orientation}
-                >
-                  {position.id !== 'past' ? (
-                    <img className="tarot-print-meaning-face" src={drawnCard.card.imageUrl} alt="" />
-                  ) : null}
+                <div key={position.id} className="reveal__meaning-card">
                   <TarotAsuraCard
                     card={withTarotSpreadPosition(
                       drawnCard.deckCard.orientation === 'reversed' ? drawnCard.card.asuraReversed : drawnCard.card.asuraUpright,
