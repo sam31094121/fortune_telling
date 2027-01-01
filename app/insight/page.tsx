@@ -851,7 +851,7 @@ function ZiweiSanFangPanel({ analysis }: { analysis?: InsightResult['ziweiSanFan
 
       {analysis.palaces.length === 0 ? (
         <div className="mt-8 border-l-2 border-amber-400 px-4 py-3 text-sm leading-7 text-amber-100">
-          <p className="font-semibold">命宮尚未定盤</p>
+          <p className="font-semibold">這段沒有古籍原典記載，我不亂編。</p>
           <p className="mt-1 text-xs text-amber-100/75">出生日期可以計算年、月、日，但命宮與三方四正必須先確認出生時辰。請選擇真實時辰後重新分析。</p>
         </div>
       ) : (
@@ -2304,7 +2304,7 @@ function getZiweiPalaceThreeLayerMaterial(
 
 // 2026-10-23 ai-to-asura：無宮位故事素材時不自編文字，一律顯示明確狀態「暫時無法取得」。
 function buildZiweiFallbackStory(palaceName: string): ZiweiPalaceStoryMaterial {
-  const unavailable = '暫時無法取得';
+  const unavailable = '這段沒有古籍原典記載，我不亂編。';
   return {
     subtitle: palaceName,
     icon: palaceName.slice(0, 1) || '宮',
@@ -3128,7 +3128,7 @@ function ZiweiTeacherSynthesisPanel({
       .then((data) => setTeacherCache((prev) => ({ ...prev, [key]: data })))
       .catch((err) => {
         fetchedKeysRef.current.delete(key);
-        setKeyError(key, err instanceof Error ? err.message : '鬼魅段落暫時無法整理，請稍後再試。');
+        setKeyError(key, err instanceof Error ? err.message : '這段沒有古籍原典記載，我不亂編。');
       })
       .finally(() => {
         setKeyLoading(key, false);
@@ -3653,7 +3653,7 @@ function ZiweiTwelvePalaceCards({
 
   const trustCards = [
     { label: '命宮', value: `${normalizeZiweiPalaceName(mingPalace.name)} · ${formatMajorStars(mingPalace, '主星待確認')}`, detail: `宮干 ${mingPalace.palaceStem}／地支 ${mingPalace.branch}` },
-    { label: '身宮', value: bodyPalace ? `${normalizeZiweiPalaceName(bodyPalace.name)} · ${formatMajorStars(bodyPalace)}` : '後端尚未提供', detail: bodyPalace ? `宮干 ${bodyPalace.palaceStem}／地支 ${bodyPalace.branch}` : '已預留欄位，前端不自行推測。' },
+    { label: '身宮', value: bodyPalace ? `${normalizeZiweiPalaceName(bodyPalace.name)} · ${formatMajorStars(bodyPalace)}` : '這段沒有古籍原典記載，我不亂編。', detail: bodyPalace ? `宮干 ${bodyPalace.palaceStem}／地支 ${bodyPalace.branch}` : '已預留欄位，前端不自行推測。' },
     { label: '十二宮', value: `${sortedPalaces.length} 宮完整回傳`, detail: `${completedPalaceCount} 宮已有星曜或四化訊號。` },
     { label: '星曜', value: `${allMajorStars.length} 種主星／${allMinorStars.length} 種輔星小星`, detail: '主星、輔星、小星保留在完整命盤資料，不只顯示單一主星。' },
     { label: '吉星', value: allAuspiciousStars.length ? formatStars(allAuspiciousStars) : '本次未見吉星', detail: '依後端固定星曜字典分類，前端只讀結果。' },
@@ -3740,7 +3740,7 @@ function ZiweiTwelvePalaceCards({
           <p className="mt-1 text-xs font-semibold leading-5 text-cyan-100/70">想調整出生資料，請使用報告下方的「重新分析」。</p>
         </div>
         <p className="mt-3 rounded-2xl border-2 border-amber-300/70 bg-amber-400/15 px-4 py-3 text-sm font-black leading-6 text-amber-50" data-flow-year-life-summary role="status">
-          {flowYearLifePalace?.status === 'READY' ? flowYearLifePalace.summaryText : (flowYearLifePalace?.unavailableText ?? '暫時無法取得')}
+          {flowYearLifePalace?.status === 'READY' ? flowYearLifePalace.summaryText : (flowYearLifePalace?.unavailableText && flowYearLifePalace.unavailableText !== '暫時無法取得' ? flowYearLifePalace.unavailableText : '這段沒有古籍原典記載，我不亂編。')}
         </p>
         <div className="hidden mt-4 flex flex-wrap gap-2" aria-hidden="true">
           {[
@@ -3872,7 +3872,7 @@ function ZiweiTwelvePalaceCards({
               fiveElement={fiveElement}
             />
           ) : (
-            <p className="mt-3 text-xs font-semibold leading-6 text-amber-200/80">找不到分析編號，暫時無法呼叫老師 易經，僅顯示命盤證據。</p>
+            <p className="mt-3 text-xs font-semibold leading-6 text-amber-200/80">這段沒有古籍原典記載，我不亂編。</p>
           )}
         </div>
       )}

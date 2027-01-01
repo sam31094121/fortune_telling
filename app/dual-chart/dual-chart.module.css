@@ -55,9 +55,9 @@
 .comparisonSection h4{font-size:18px;font-weight:700;color:#d9bef5;margin-bottom:16px}
 .elementComparison{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px}
 .elementColumn h5{font-size:14px;color:#a899ba;margin-bottom:12px;font-weight:700}
-.elementLabelRow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-.elementBar{display:inline-flex;align-items:center;margin:0;font-size:16px}
-.elementBar label{color:#f3e7c8;font-weight:700;white-space:nowrap}
+.elementLabelRow{display:flex;flex-wrap:nowrap;gap:16px;align-items:center;justify-content:flex-start}
+.elementBar{display:inline-flex;align-items:center;justify-content:center;margin:0;width:1.4em;font-size:16px}
+.elementBar label{color:#f3e7c8;font-weight:700;white-space:nowrap;letter-spacing:0}
 .comparisonExplain{margin:8px 0 16px;width:100%}
 .comparisonExplain :global(p),.comparisonExplain :global(blockquote),.comparisonExplain :global(span){word-break:keep-all!important;overflow-wrap:break-word!important;line-break:strict!important}
 .comparisonExplain :global([data-asura-explain='blocked'] p){font-size:16px!important;line-height:1.6!important;font-weight:700!important}
@@ -1449,7 +1449,7 @@ details[open] > summary .moreHint::after {
 .page:not(.printPreview) .shenshaComment,.page:not(.printPreview) .comparisonHint,.page:not(.printPreview) .comparisonFooter p{line-height:1.85}
 .page:not(.printPreview) .shenshaExtendedList li{border-radius:12px;background:linear-gradient(135deg,#0d1018,#0a0d14)}
 .page:not(.printPreview) .shenshaItemHead b{letter-spacing:.1em}
-.page:not(.printPreview) .elementBar label{letter-spacing:.08em}
+.page:not(.printPreview) .elementLabelRow .elementBar label{letter-spacing:0}
 .page:not(.printPreview) .elementBar .barValue,.page:not(.printPreview) .barValue{font-variant-numeric:tabular-nums}
 .page:not(.printPreview) .chartDivider::after{color:#c9a961;opacity:.7}
 .page:not(.printPreview) .teacherCard>summary b{letter-spacing:.16em}

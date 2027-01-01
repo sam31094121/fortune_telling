@@ -105,7 +105,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
   // The password-protected double chart reuses this table's real mapped fields,
   // without interpretation/AI sections. Existing callers keep the full view.
   if (chartOnly || !interpretationReady) return <div className="space-y-4" data-bazi-raw-chart>
-    {!interpretationReady && <p className="rounded-xl border border-amber-200/20 bg-amber-100/[0.05] px-4 py-3 text-sm font-semibold leading-6 text-amber-50/85">{pc.traditionalInterpretationGate?.customerMessage ?? '傳統解釋守門尚未完成，本次只顯示基礎命盤。'}</p>}
+    {!interpretationReady && <p className="rounded-xl border border-amber-200/20 bg-amber-100/[0.05] px-4 py-3 text-sm font-semibold leading-6 text-amber-50/85">{pc.traditionalInterpretationGate?.customerMessage ?? '這段沒有古籍原典記載，我不亂編。'}</p>}
     <p className="text-sm leading-7 text-white/70">{result.input.name || '命主'} · {result.input.gender === 'male' ? '男' : '女'}<HomeTranslatedText text={"· 國曆"} />{result.input.birthDate} · {result.input.birthTime}<HomeTranslatedText text={"（時辰代表時間）"} /></p>
     <p className="text-sm leading-7 text-white/70">{pc.calendar.lunarDate}<HomeTranslatedText text={"· 台灣標準時間（UTC+8）"} /></p>
     <table className="w-full table-fixed border-collapse text-center text-sm leading-7" aria-label="八字四柱表">

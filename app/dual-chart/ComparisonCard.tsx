@@ -47,18 +47,17 @@ function ElementComparison({ result }: { result: DualChartResult }) {
           <h5>八字</h5>
           {bazi?.state === 'READY'
             ? <div className={styles.elementLabelRow}>{elements.map(elem => <ElementBar key={`bazi-${elem}`} label={elem} />)}</div>
-            : <p className={styles.micro}>暫時無法取得</p>}
+            : null}
           {bazi?.state === 'READY' && <p className={styles.micro}>{String(bazi.basis).replace(/月令權重/g, '月令').replace(/權重/g, '')}</p>}
         </div>
         <div className={styles.elementColumn}>
           <h5>紫微</h5>
           {ziwei?.state === 'READY'
             ? <><p className={styles.ziweiBureau}>{ziwei.bureau}・屬{ziwei.element}</p><p className={styles.micro}>{ziwei.basis}</p></>
-            : <p className={styles.comparisonHint}>暫時無法取得</p>}
-          <p className={styles.micro}>暫時無法取得</p>
+            : null}
         </div>
       </div>
-      {bazi?.state === 'READY' && <div className={styles.comparisonExplain}><ScoreExplainCard view={noClassicExplainCard()} /></div>}
+      <div className={styles.comparisonExplain}><ScoreExplainCard view={noClassicExplainCard()} /></div>
     </div>
   );
 }

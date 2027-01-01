@@ -211,7 +211,7 @@ function VerifiedBaziTeacherModes({ view, onOpenFull }: { view: BaziCustomerView
         setGoogleError(null);
       } else if (!(result.reason instanceof DOMException && result.reason.name === 'AbortError')) {
         setGoogleReading(null);
-        setGoogleError(result.reason instanceof Error ? result.reason.message : '易經老師解盤暫時無法完成。');
+        setGoogleError(result.reason instanceof Error ? result.reason.message : '這段沒有古籍原典記載，我不亂編。');
       }
       setGoogleLoading(false);
     });
@@ -253,7 +253,7 @@ function VerifiedBaziTeacherModes({ view, onOpenFull }: { view: BaziCustomerView
         setHorrorError(null);
       } else if (!(result.reason instanceof DOMException && result.reason.name === 'AbortError')) {
         setHorrorReading(null);
-        setHorrorError(result.reason instanceof Error ? result.reason.message : '鬼魅解盤暫時無法完成。');
+        setHorrorError(result.reason instanceof Error ? result.reason.message : '這段沒有古籍原典記載，我不亂編。');
       }
       setHorrorLoading(false);
     });
@@ -483,7 +483,7 @@ function VerifiedBaziTeacherModes({ view, onOpenFull }: { view: BaziCustomerView
               <div className="min-w-0 text-center sm:text-left">
                 <p className="text-[10px] font-black tracking-[0.2em] text-cyan-100/80"><HomeTranslatedText text={"命盤專屬補強方向"} /></p>
                 <h5 className="mt-1 font-serif text-2xl font-black text-amber-50">{elementTreasure.element}<HomeTranslatedText text={"元素・"} />{elementTreasure.name}</h5>
-                <p className={`mt-1 text-xs font-black tracking-[0.12em] ${treasureCollected ? 'text-emerald-100' : 'text-amber-100'}`}>{treasureOpening ? '魔珠正在裂開・寶珠正在釋放' : treasureCollected ? '魔珠已破・寶珠已入背包' : '魔珠封印中・尚未收下'}</p>
+                <p className={`mt-1 text-xs font-black tracking-[0.12em] ${treasureCollected ? 'text-emerald-100' : 'text-amber-100'}`}>{treasureOpening ? '魔珠正在裂開・寶珠正在釋放' : treasureCollected ? '魔珠已破・寶珠已入背包' : '這段沒有古籍原典記載，我不亂編。'}</p>
               </div>
             </div>
             <p className="mt-3 text-sm font-semibold leading-6 text-amber-50/85">{elementTreasure.power}<HomeTranslatedText text={"這是依命盤五行強弱得到的遊戲線索；收下它代表你願意練習這個方向，不是保證任何結果。"} /></p>

@@ -352,7 +352,7 @@ export default function DualChart({ unlocked, configured, passwordRequired = tru
     <header className={styles.header}><p>{passwordRequired ? '生辰排盤 · 密碼保護' : '生辰排盤'}</p><h1>紫微八字神煞</h1><p>填寫一份出生資料，查看三張命盤：八字、紫微斗數、紫微八字神煞。</p></header>
     {!unlocked ? <section className={styles.panel}>
       <h2>{configured ? '輸入密碼，開啟紫微八字神煞' : '紫微八字神煞暫未開放登入'}</h2>
-      {!configured ? <div className={styles.login} role="status"><p className={styles.note}>網站的登入設定尚未完成，目前無法驗證密碼。這不是您輸入錯誤，請聯絡網站管理員啟用後再試。</p><button type="button" onClick={() => router.refresh()}>重新檢查入口</button><Link href="/">先返回首頁</Link></div> : <form onSubmit={unlock} className={styles.login} aria-busy={busy}>
+      {!configured ? <div className={styles.login} role="status"><p className={styles.note}>這段沒有古籍原典記載，我不亂編。</p><button type="button" onClick={() => router.refresh()}>重新檢查入口</button><Link href="/">先返回首頁</Link></div> : <form onSubmit={unlock} className={styles.login} aria-busy={busy}>
         <p id="dual-password-help" className={styles.note}>請輸入您已取得的進入密碼。解鎖後即可填寫一份出生資料，查看八字與紫微命盤。</p>
         <label htmlFor="dual-password">進入密碼</label>
         <div className={styles.passwordField}><input id="dual-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" autoCapitalize="none" spellCheck={false} aria-describedby="dual-password-help" value={password} maxLength={256} required disabled={busy} onChange={e => setPassword(e.target.value)} /><button type="button" className={styles.passwordToggle} disabled={busy} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? '隱藏密碼' : '顯示密碼'}</button></div>

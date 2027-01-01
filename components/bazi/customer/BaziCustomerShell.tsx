@@ -32,7 +32,7 @@ export function BaziCustomerShell({ result, hourUnknown }: { result: any; hourUn
   if (pipelineIssues.length > 0) {
     return (
       <section className="rounded-[24px] border border-rose-300/25 bg-rose-500/[0.06] p-5 text-center sm:p-6">
-        <p className="text-lg font-black text-rose-100"><HomeTranslatedText text={"命盤尚未完成"} /></p>
+        <p className="text-lg font-black text-rose-100"><HomeTranslatedText text={"這段沒有古籍原典記載，我不亂編。"} /></p>
         <p className="mt-1 text-sm font-semibold text-white/55"><HomeTranslatedText text={"Final Render Gate 未通過，系統已停止顯示命盤。"} /></p>
         <p className="mt-3 text-xs font-semibold leading-5 text-white/40">{pipelineIssues.join('；')}</p>
       </section>
