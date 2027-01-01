@@ -170,8 +170,8 @@ export function buildFiveElementTenGodDetails(input: {
   return input.tenGodLabels.map((name) => {
     const rankedItem = ranked.find((item) => item.tenGod === name);
     const present = rankedItem != null && Number.isFinite(rankedItem.score) && rankedItem.score > 0 && !missing.includes(name);
-    const scoreLabel = present ? '本盤已列出' : '暫時無法取得';
-    const shareLabel = present ? '本盤已列出' : '暫時無法取得';
+    const scoreLabel = present ? '本盤已列出' : '這段沒有古籍原典記載，我不亂編。';
+    const shareLabel = present ? '本盤已列出' : '這段沒有古籍原典記載，我不亂編。';
     const heading = name;
     const speech = tenGodPlain(name);
     return { name, heading, speech, scoreLabel, shareLabel };
