@@ -161,6 +161,6 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
       <text x="80" y="79" textAnchor="middle" fontSize="24" fontWeight="700" fill="currentColor">五行</text><text x="80" y="99" textAnchor="middle" fontSize="11" fill="currentColor">分布</text>
     </svg>
     <div className={styles.elementLegend}>{sectors.map(s => <span key={s.element}><svg viewBox="0 0 14 14" aria-hidden="true"><rect x=".5" y=".5" width="13" height="13" stroke="#555" strokeWidth="1" fill={monochrome ? s.pattern : colors[s.index]} className={styles.ringSwatch} /></svg>{s.element}<small> {textures[s.index]}</small></span>)}</div>
-    <p className={styles.micro}>含天干、地支、藏干與月令權重</p>
+    <p className={styles.micro}>含天干、地支、藏干與月令</p>
   </section>;
 }
