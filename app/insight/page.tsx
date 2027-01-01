@@ -971,7 +971,7 @@ function InsightActionCard({
       <h3 className="mt-3 font-serif text-2xl text-emerald-100">今年可以先做這幾件事</h3>
       <div className="mt-5 grid gap-2.5">
         {actions.map((action, index) => (
-          <div key={action} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-black/20 p-4">
+          <div key={action} className="flex min-w-0 max-w-full items-start gap-3 rounded-2xl border border-white/10 bg-black/20 p-4">
             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-300/20 text-xs font-black text-emerald-100">
               {index + 1}
             </span>
@@ -3776,10 +3776,10 @@ function ZiweiTwelvePalaceCards({
             };
             const isFlowYearLife = flowYearLifePalace?.status === 'READY' && palace.key === flowYearLifePalace.palaceKey;
             return (
-              <details key={palace.key} data-palace={palace.key} data-flow-year-life={isFlowYearLife ? 'true' : undefined} className={`group relative overflow-hidden rounded-[24px] border p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_34px_rgba(2,6,23,0.22)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_42px_rgba(2,6,23,0.4)] ${visual.tone}${isFlowYearLife ? ' border-amber-300 ring-2 ring-amber-300/80 bg-amber-950/40' : ''}`}>
+              <details key={palace.key} data-palace={palace.key} data-flow-year-life={isFlowYearLife ? 'true' : undefined} className={`group relative overflow-hidden rounded-[24px] border p-3 sm:p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_34px_rgba(2,6,23,0.22)] transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_22px_42px_rgba(2,6,23,0.4)] ${visual.tone}${isFlowYearLife ? ' border-amber-300 ring-2 ring-amber-300/80 bg-amber-950/40' : ''}`}>
                 <span className={`pointer-events-none absolute -right-2 -top-8 font-serif text-[118px] font-black leading-none opacity-[0.08] ${visual.accent}`}>{visual.glyph}</span>
                 <span className="pointer-events-none absolute bottom-5 right-5 h-2 w-2 rounded-full bg-white/60 shadow-[0_0_18px_rgba(255,255,255,0.95)]" />
-                <summary className="relative flex min-h-[132px] cursor-pointer touch-manipulation select-none list-none flex-col items-stretch gap-3 rounded-2xl px-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 [-webkit-tap-highlight-color:transparent] [&::-webkit-details-marker]:hidden">
+                <summary className="relative flex min-h-[132px] w-full max-w-full cursor-pointer touch-manipulation select-none list-none flex-col items-stretch gap-3 overflow-hidden rounded-2xl px-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 [-webkit-tap-highlight-color:transparent] [&::-webkit-details-marker]:hidden">
                   {/*
                     收合狀態原本十二張卡寫的都是同一句「點選按鈕展開完整資料」，
                     命宮和父母宮長得一模一樣，客戶不知道該點哪一個，也看不出哪一宮重要。
@@ -3806,7 +3806,7 @@ function ZiweiTwelvePalaceCards({
                       <span className="hidden group-open:inline">完整資料如下</span>
                     </p>
                   </div>
-                  <span className={`whitespace-nowrap rounded-full border px-4 py-2.5 text-center text-sm font-black shadow-[0_8px_20px_rgba(2,6,23,0.2)] ${visual.chip}`}><span className="group-open:hidden">查看{palaceName}資料</span><span className="hidden group-open:inline">收起資料</span></span>
+                  <span className={`box-border inline-flex min-h-[44px] w-full max-w-full items-center justify-center rounded-full border px-3 py-2.5 text-center text-sm font-black leading-5 shadow-[0_8px_20px_rgba(2,6,23,0.2)] sm:w-auto ${visual.chip}`}><span className="group-open:hidden">查看{palaceName}資料</span><span className="hidden group-open:inline">收起資料</span></span>
                 </summary>
                 <div className="relative border-t border-white/10 pt-4">
                 <div className="flex items-start justify-between gap-3">
@@ -3839,13 +3839,13 @@ function ZiweiTwelvePalaceCards({
                   onClick={() => setTeacherPalaceKey(palace.key)}
                   aria-expanded={teacherPalaceKey === palace.key}
                   aria-label={`查看${palaceName}兩位老師解盤`}
-                  className="relative mt-4 flex min-h-[64px] w-full items-center justify-between gap-3 rounded-xl border border-purple-200/45 bg-[linear-gradient(135deg,rgba(168,85,247,0.22),rgba(30,41,59,0.68))] px-4 text-left text-purple-50 shadow-[0_10px_24px_rgba(88,28,135,0.22)] transition hover:border-amber-200/55 hover:bg-purple-300/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                  className="relative mt-4 flex min-h-[64px] w-full max-w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-purple-200/45 bg-[linear-gradient(135deg,rgba(168,85,247,0.22),rgba(30,41,59,0.68))] px-3 py-2 text-left text-purple-50 shadow-[0_10px_24px_rgba(88,28,135,0.22)] transition hover:border-amber-200/55 hover:bg-purple-300/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                 >
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-sm font-black">{teacherPalaceKey === palace.key ? '本宮老師解盤已顯示' : '查看兩位老師解盤'}</span>
                     <span className="mt-1 block text-[11px] font-bold leading-4 text-purple-100/75">易經老師解盤 · 鬼魅老師解盤</span>
                   </span>
-                  <span className="shrink-0 rounded-full border border-amber-200/30 bg-amber-300/10 px-2.5 py-1 text-[11px] font-black text-amber-100">本宮＋三方四正</span>
+                  <span className="max-w-full rounded-full border border-amber-200/30 bg-amber-300/10 px-2.5 py-1 text-[11px] font-black text-amber-100">本宮＋三方四正</span>
                 </button>
                 </div>
               </details>

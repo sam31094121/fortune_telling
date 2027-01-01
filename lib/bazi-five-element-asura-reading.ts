@@ -195,7 +195,7 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
     `相生次序是 ${GENERATING_ORDER}。本盤此行是「${input.generatesMe}生${input.sourceLabel}」、「${input.sourceLabel}生${input.iGenerate}」。`,
     `相剋次序是 ${CONTROLLING_ORDER}。本盤此行受「${input.controlsMe}」所剋。`,
     `對應十神只讀本盤後端已排出的結果：${tenGods}。日主是 ${input.dayMasterLabel}。`,
-    `力量來源計數也只讀本盤：天干 ${input.stems} 個、地支 ${input.branches} 個、藏干 ${input.hiddenStems} 個。`,
+    `力量來源計數也只讀本盤：天干 ${input.stems} 個、地支 ${input.branches} 個、藏干 ${Number.isInteger(input.hiddenStems) ? `${input.hiddenStems} 個` : input.hiddenStems > 0 ? '有' : '沒有'}。`,
   ];
 
   const facts = [

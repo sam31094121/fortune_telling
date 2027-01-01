@@ -275,9 +275,6 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             {reading.tenGodDetails.length > 0 ? reading.tenGodDetails.map((detail) => (
               <div key={detail.name} className={styles.tenGodDetail} data-bazi-element-tengod={detail.name}>
                 <p className={styles.tenGodDetailHeading}>{detail.heading}</p>
-                <div className={styles.explainWrap}>
-                  <ScoreExplainCard view={fiveElementExplainCard('')} />
-                </div>
               </div>
             )) : (
               <p className={styles.panelFact}>本盤此行未列出對應十神</p>
@@ -288,7 +285,7 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             {reading.sources.map((source) => (
               <p key={source.url} className={styles.sourceLine}>
                 《{source.title}》　{source.eraAuthor}　{source.chapter}　{source.edition}　
-                <a className={styles.sourceLink} href={source.url} target="_blank" rel="noreferrer">{source.url}</a>
+                <a className={styles.sourceLink} href={source.url} target="_blank" rel="noreferrer">《{source.title}》</a>
               </p>
             ))}
             <p className={styles.panelHonesty}>{reading.honesty}</p>

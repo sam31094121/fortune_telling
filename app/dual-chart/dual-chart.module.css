@@ -44,7 +44,11 @@
 .chartTabNav button{flex:1;padding:14px 12px;background:transparent;color:#c4bfd2;border:none;font-weight:700;border-bottom:3px solid transparent;cursor:pointer;transition:all 0.2s}
 .chartTabNav button[aria-selected=true],.chartTabNav button.active{color:#d9bef5;border-bottom-color:#d9bef5}
 .comparisionPlaceholder{color:#a899ba;text-align:center;padding:40px 20px;font-style:italic}
-.comparisonCard{display:grid;gap:32px}
+.comparisonCard{display:grid;gap:32px;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.comparisonCard,.comparisonSection,.comparisonHeader,.comparisonFooter,.shenshaExtendedList,.shenshaExtendedList li,.mappingTable{max-width:100%;min-width:0;box-sizing:border-box}
+.comparisonSubtitle,.micro,.shenshaComment,.comparisonFooter p,.comparisonHint{overflow-wrap:anywhere;word-break:break-word}
+.mappingTable{display:block;overflow-x:hidden}
+.mappingTable th,.mappingTable td{overflow-wrap:anywhere;word-break:break-word}
 .comparisonHeader h3{font-size:24px;font-weight:900;color:#eee2ff;margin-bottom:4px}
 .comparisonSubtitle{font-size:14px;color:#c4bfd2;margin-bottom:20px}
 .comparisonSection{padding:20px;background:#1b2030;border-radius:16px;border:1px solid #bca0e833}
@@ -56,8 +60,14 @@
 .elementBar label{color:#f3e7c8;font-weight:700;white-space:nowrap}
 .comparisonExplain{margin:8px 0 16px;width:100%}
 .comparisonExplain :global(p),.comparisonExplain :global(blockquote),.comparisonExplain :global(span){word-break:keep-all!important;overflow-wrap:break-word!important;line-break:strict!important}
+.comparisonExplain :global([data-asura-explain='blocked'] p){font-size:16px!important;line-height:1.6!important;font-weight:700!important}
+.comparisonFooter strong{white-space:nowrap}
 @media (max-width: 640px){
   .elementComparison{grid-template-columns:1fr;gap:16px}
+  .comparisonSection{padding:14px 12px}
+  .comparisonHeader h3{font-size:20px}
+  .mappingTable,.mappingTable thead,.mappingTable tbody,.mappingTable tr,.mappingTable th,.mappingTable td{display:block;width:100%}
+  .mappingTable thead{display:none}
 }
 .barContainer{height:16px;background:#0a0d14;border-radius:8px;overflow:hidden;border:1px solid #6b5a7f}
 .barFill{height:100%;background:linear-gradient(90deg,#d9bef5,#b9a9d6);transition:width 0.3s ease}
@@ -2121,6 +2131,14 @@ details[open] > summary .moreHint::after {
     max-width: 100%;
     overflow-x: hidden;
     box-sizing: border-box;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .page:not(.printPreview) .comparisonCard,
+  .page:not(.printPreview) .comparisonSection,
+  .page:not(.printPreview) .panel {
+    max-width: 100%;
+    min-width: 0;
   }
   .page:not(.printPreview) .panel,
   .page:not(.printPreview) .results,

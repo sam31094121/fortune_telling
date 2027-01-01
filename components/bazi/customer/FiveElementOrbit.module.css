@@ -379,6 +379,25 @@
   overflow-wrap: break-word !important;
   line-break: strict !important;
 }
+.explainWrap :global([data-asura-explain='blocked'] p) {
+  font-size: 17px !important;
+  line-height: 1.6 !important;
+  font-weight: 700 !important;
+}
+.explainWrap :global([data-asura-explain='blocked']) {
+  padding: 12px !important;
+}
+@media (max-width: 390px) {
+  .panel {
+    margin-left: -6px;
+    margin-right: -6px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .explainWrap :global([data-asura-explain='blocked'] p) {
+    font-size: 16px !important;
+  }
+}
 
 @media print {
   .card,

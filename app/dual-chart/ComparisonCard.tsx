@@ -7,6 +7,24 @@ import styles from './dual-chart.module.css';
 
 const TEN_GODS = ['比肩', '劫財', '食神', '傷官', '偏財', '正財', '七殺', '正官', '偏印', '正印'];
 
+/** 顯示層只留書名／取法名稱與短出處連結，不把內部編號或裸網址給客人看。 */
+function ShenShaRuleView({ name, rule }: { name: string; rule: string }) {
+  const url = rule.match(/https?:\/\/[^\s〕）)\]]+/)?.[0] ?? '';
+  const title = rule
+    .replace(/https?:\/\/[^\s〕）)\]]+/g, '')
+    .replace(/\b[A-Z][A-Z0-9_]{7,}\b/g, '')
+    .replace(/[〔〕；;]+/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  const book = title.split('：')[0]?.trim() || name;
+  return (
+    <>
+      {book}
+      {url ? <>　<a href={url} target="_blank" rel="noreferrer">出處</a></> : null}
+    </>
+  );
+}
+
 function ElementBar({ label }: { label: string }) {
   return (
     <div className={styles.elementBar}>
@@ -30,14 +48,14 @@ function ElementComparison({ result }: { result: DualChartResult }) {
           {bazi?.state === 'READY'
             ? <div className={styles.elementLabelRow}>{elements.map(elem => <ElementBar key={`bazi-${elem}`} label={elem} />)}</div>
             : <p className={styles.micro}>暫時無法取得</p>}
-          {bazi?.state === 'READY' && <p className={styles.micro}>{String(bazi.basis).replace(/與月令權重/g, '與月令')}</p>}
+          {bazi?.state === 'READY' && <p className={styles.micro}>{String(bazi.basis).replace(/月令權重/g, '月令').replace(/權重/g, '')}</p>}
         </div>
         <div className={styles.elementColumn}>
           <h5>紫微</h5>
           {ziwei?.state === 'READY'
             ? <><p className={styles.ziweiBureau}>{ziwei.bureau}・屬{ziwei.element}</p><p className={styles.micro}>{ziwei.basis}</p></>
             : <p className={styles.comparisonHint}>暫時無法取得</p>}
-          <p className={styles.micro}>{ziwei?.distribution.note ?? '暫時無法取得'}</p>
+          <p className={styles.micro}>暫時無法取得</p>
         </div>
       </div>
       {bazi?.state === 'READY' && <div className={styles.comparisonExplain}><ScoreExplainCard view={noClassicExplainCard()} /></div>}
@@ -113,7 +131,7 @@ function ShenShaExtended({ result }: { result: DualChartResult }) {
                 {hit.tone && <em>{hit.tone}</em>}
               </div>
               <p className={styles.shenshaComment}>
-                {teacherComments[hit.name] || `${hit.name}的傳統解法是「${hit.rule}」。在你的命盤上，這代表${hit.pillar}柱的能量特徵。`}
+                {teacherComments[hit.name] || <ShenShaRuleView name={hit.name} rule={String(hit.rule ?? '')} />}
               </p>
             </li>
           ))}
@@ -138,7 +156,7 @@ export default function ComparisonCard({ result }: { result: DualChartResult }) 
       <ShenShaExtended result={result} />
 
       <footer className={styles.comparisonFooter}>
-        <p>💡 <strong>使用提示</strong>：五行不平衡時，優先補八字用神；十神對應幫助你理解內在動力與外在舞台的互動；神煞延伸則給你生活應用的具體方向。</p>
+        <p>💡 <strong>使用提示：</strong>五行不平衡時，優先補八字用神；十神對應幫助你理解內在動力與外在舞台的互動；神煞延伸則給你生活應用的具體方向。</p>
       </footer>
     </div>
   );

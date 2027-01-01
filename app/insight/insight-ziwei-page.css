@@ -1463,3 +1463,51 @@
     color: #1a1a1a !important;
   }
 }
+
+@media (max-width: 430px) {
+  .insight-ziwei-page,
+  .insight-ziwei-page main,
+  .insight-ziwei-page section,
+  .insight-ziwei-page article,
+  .insight-ziwei-page details,
+  .insight-ziwei-page button,
+  .insight-ziwei-page main {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .insight-ziwei-page main {
+    width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .insight-ziwei-page .fortune-card,
+  .insight-ziwei-page section,
+  .insight-ziwei-page article {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .insight-ziwei-page p,
+  .insight-ziwei-page li,
+  .insight-ziwei-page summary,
+  .insight-ziwei-page button {
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hanging-punctuation: allow-end;
+    font-size: 14px;
+  }
+  .insight-ziwei-page summary,
+  .insight-ziwei-page button {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .insight-ziwei-page summary {
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+  .insight-ziwei-page p,
+  .insight-ziwei-page li {
+    font-size: 13px;
+  }
+}
