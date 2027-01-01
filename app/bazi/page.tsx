@@ -201,7 +201,6 @@ type BaziResult = {
     imageUrl: string;
     uprightMeaning: string;
     uprightKeywords: string[];
-    reflectionPrompt: string;
     bridge: string;
   };
 };
@@ -333,10 +332,6 @@ function BaziDailyTarotCard({ tarot }: { tarot: NonNullable<BaziResult['dailyTar
               <div className="rounded-2xl border border-white/10 bg-black/16 p-4">
                 <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200"><HomeTranslatedText text={"與命盤的關聯"} /></p>
                 <p className="mt-2 text-sm leading-7 text-[color:var(--text-main)]">{tarot.bridge}</p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-black/16 p-4">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-200"><HomeTranslatedText text={"今日自問"} /></p>
-                <p className="mt-2 text-sm leading-7 text-[color:var(--text-main)]">{tarot.reflectionPrompt}</p>
               </div>
             </>
           ) : (

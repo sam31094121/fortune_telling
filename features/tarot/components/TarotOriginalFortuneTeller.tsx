@@ -2,14 +2,17 @@
 
 import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import { TarotAsuraCard } from '@/features/tarot/components/TarotAsuraCard';
+import { TarotClassicalExplainCard } from '@/features/tarot/components/TarotClassicalExplainCard';
+import { ASURA_EXPLAIN_NO_CLASSIC, type AsuraExplainCardView } from '@/lib/asura-explain/types';
 import { TAROT_CARD_BACK_URL } from '@/features/tarot/constants/cardBack';
+import { withTarotSpreadPosition } from '@/features/tarot/services/asura-presentation';
+import { tarotPrintProfile } from '@/features/tarot/services/tarot-print-profile';
 import type { TarotCard, TarotDeckCard, TarotReadingScope } from '@/features/tarot/types';
 import { TAROT_VISIBLE_DECK_COUNT } from '@/features/tarot/types';
 import type { TarotReadingApiResponse } from '@/features/tarot/services/api';
 import { requestTarotReading } from '@/features/tarot/services/api';
 import { recordTarotIntegrationSignal } from '@/features/tarot/services/integration';
-import { enforceAiCopywritingTone } from '@/lib/ai-copywriting-style-center';
 
 type TarotOriginalFortuneTellerProps = {
   deck: TarotDeckCard[];
@@ -34,50 +37,11 @@ type TarotQuestProgress = {
   totalCompleted: number;
 };
 
-const SOURCE_BASE = '/tarot/freecodecamp-js-fortune-teller';
-const AUDIO = {
-  dealAll: `${SOURCE_BASE}/assets/media/audio/dealAllCards.mp3`,
-  shuffleOut: `${SOURCE_BASE}/assets/media/audio/shuffleCardOut.mp3`,
-  shuffleIn: `${SOURCE_BASE}/assets/media/audio/shuffleCardIn.mp3`,
-  slide: `${SOURCE_BASE}/assets/media/audio/slideCard.mp3`,
-  deal: `${SOURCE_BASE}/assets/media/audio/dealCard.mp3`,
-  flip: `${SOURCE_BASE}/assets/media/audio/flipCard.mp3`,
-  chime1: `${SOURCE_BASE}/assets/media/audio/chime1.mp3`,
-  chime2: `${SOURCE_BASE}/assets/media/audio/chime2.mp3`,
-  chime3: `${SOURCE_BASE}/assets/media/audio/chime3.mp3`,
-  swoosh: `${SOURCE_BASE}/assets/media/audio/swoosh.mp3`,
-  piano: '/audio/classical/relaxation/satie-gymnopedie-no1.m4a',
-} as const;
-
 const POSITIONS: Array<{ id: DrawnPosition; label: string }> = [
   { id: 'past', label: '過去' },
   { id: 'present', label: '現在' },
   { id: 'future', label: '未來' },
 ];
-
-const CHIME_SELECTOR: Record<DrawnPosition, string> = {
-  past: '.cards__chime1-sfx',
-  present: '.cards__chime2-sfx',
-  future: '.cards__chime3-sfx',
-};
-
-function playAudio(root: HTMLElement | null, selector: string, options?: { loop?: boolean; volume?: number }) {
-  const audio = root?.querySelector<HTMLAudioElement>(selector);
-  if (!audio) return;
-  audio.pause();
-  audio.currentTime = 0;
-  audio.loop = Boolean(options?.loop);
-  audio.volume = options?.volume ?? 1;
-  void audio.play().catch(() => undefined);
-}
-
-function stopAllAudio(root: HTMLElement | null) {
-  root?.querySelectorAll<HTMLAudioElement>('audio').forEach((audio) => {
-    audio.pause();
-    audio.currentTime = 0;
-    audio.loop = false;
-  });
-}
 
 const SAFE_READING_FALLBACK = '系統暫時無法完成整合，請稍後重試；不會影響已經翻開的牌面。';
 const TAROT_QUEST_STORAGE_KEY = 'tarot-daily-quest-progress-v1';
@@ -147,7 +111,7 @@ export default function TarotOriginalFortuneTeller({
   const growthSyncedReadingRef = useRef<string | null>(null);
 
   const orderedDeck = useMemo(
-    () => deck.map((deckCard) => ({ ...deckCard, orientation: 'upright' as const })),
+    () => deck.map((deckCard) => ({ ...deckCard })),
     [deck],
   );
 
@@ -155,17 +119,24 @@ export default function TarotOriginalFortuneTeller({
     return new Map(drawnCards.map((drawnCard) => [drawnCard.position, drawnCard] as const));
   }, [drawnCards]);
   const hasRevealedCards = revealed.size > 0;
+  const printProfile = useMemo(() => {
+    const views = POSITIONS.map((position) => {
+      const drawnCard = drawnByPosition.get(position.id);
+      if (!drawnCard || !revealed.has(position.id)) return null;
+      return drawnCard.deckCard.orientation === 'reversed' ? drawnCard.card.asuraReversed : drawnCard.card.asuraUpright;
+    });
+    if (views.some((view) => !view)) return { cards: '60' as const };
+    return tarotPrintProfile(views.filter((view) => view !== null));
+  }, [drawnByPosition, revealed]);
 
   useEffect(() => {
     setDeckDealt(true);
-    playAudio(rootRef.current, '.cards__deal-all-sfx');
     const controlsTimer = window.setTimeout(() => setControlsReady(true), 2540);
     timersRef.current.push(controlsTimer);
 
     return () => {
       timersRef.current.forEach((timer) => window.clearTimeout(timer));
       timersRef.current = [];
-      stopAllAudio(rootRef.current);
     };
   }, []);
 
@@ -217,7 +188,6 @@ export default function TarotOriginalFortuneTeller({
 
     frontCard.style.opacity = '0';
     frontCard.style.zIndex = '1';
-    playAudio(rootRef.current, '.cards__shuffle-out-sfx');
 
     const liftTimer = window.setTimeout(() => {
       movingCard.style.transition = 'transform 1700ms cubic-bezier(.2, .76, .16, 1)';
@@ -259,7 +229,6 @@ export default function TarotOriginalFortuneTeller({
       movingCard.style.zIndex = String(insertedZIndex);
       const cleanupTimer = window.setTimeout(() => movingCard.remove(), 80);
       timersRef.current.push(cleanupTimer);
-      playAudio(rootRef.current, '.cards__shuffle-in-sfx');
     }, 6280);
     timersRef.current.push(liftTimer, insertTimer, settleTimer, finishTimer);
   }, []);
@@ -276,15 +245,10 @@ export default function TarotOriginalFortuneTeller({
       return next;
     });
 
-    playAudio(rootRef.current, '.cards__flip-sfx');
-    const chimeTimer = window.setTimeout(() => playAudio(rootRef.current, CHIME_SELECTOR[position]), 360);
-    timersRef.current.push(chimeTimer);
-
     if (position === 'past') setActivePosition('present');
     if (position === 'present') setActivePosition('future');
     if (position === 'future') {
       setFinished(true);
-      playAudio(rootRef.current, '.reveal__piano-sfx', { loop: true, volume: 0.34 });
       onComplete?.(drawnCards.map((drawnCard) => drawnCard.deckCard));
 
       const completingCard = drawnByPosition.get('future') ?? drawnCards[drawnCards.length - 1];
@@ -364,32 +328,26 @@ export default function TarotOriginalFortuneTeller({
     setAiReading(null);
     setAiReadingError('');
     growthSyncedReadingRef.current = null;
-    playAudio(rootRef.current, '.cards__slide-sfx');
 
     const fadeTimer = window.setTimeout(() => setCardsFaded(true), 1000);
     const revealTimer = window.setTimeout(() => setShowReveal(true), 2000);
     const futureTimer = window.setTimeout(() => {
       setDealtPositions((current) => new Set(current).add('future'));
-      playAudio(rootRef.current, '.cards__deal-sfx');
     }, 2500);
     const presentTimer = window.setTimeout(() => {
       setDealtPositions((current) => new Set(current).add('present'));
-      playAudio(rootRef.current, '.cards__deal-sfx');
     }, 3000);
     const pastTimer = window.setTimeout(() => {
       setDealtPositions((current) => new Set(current).add('past'));
-      playAudio(rootRef.current, '.cards__deal-sfx');
     }, 3500);
     const spreadTimer = window.setTimeout(() => {
       setDrawAnimationReady(true);
-      playAudio(rootRef.current, '.cards__slide-sfx');
     }, 4500);
     const readyTimer = window.setTimeout(() => setReadReady(true), 5500);
     timersRef.current.push(fadeTimer, revealTimer, futureTimer, presentTimer, pastTimer, spreadTimer, readyTimer);
   }, [cardsById, orderedDeck]);
 
   const handleNext = useCallback(() => {
-    playAudio(rootRef.current, '.cards__swoosh-sfx');
     revealCard(activePosition);
   }, [activePosition, revealCard]);
 
@@ -411,23 +369,12 @@ export default function TarotOriginalFortuneTeller({
     <section
       ref={rootRef}
       className={`tarot-original-shell ${drawStarted ? 'tarot-original-shell--drawing' : ''} ${cardsFaded ? 'tarot-original-shell--cards-faded' : ''} ${showReveal ? 'tarot-original-shell--revealing' : ''} ${drawAnimationReady ? 'tarot-original-shell--draw-ready' : ''} ${hasRevealedCards ? 'tarot-original-shell--has-revealed' : ''}`}
+      data-tarot-print-cards={printProfile.cards}
       aria-label="tarot fortune teller"
     >
-      <audio className="cards__deal-all-sfx" src={AUDIO.dealAll} preload="auto" />
-      <audio className="cards__shuffle-out-sfx" src={AUDIO.shuffleOut} preload="auto" />
-      <audio className="cards__shuffle-in-sfx" src={AUDIO.shuffleIn} preload="auto" />
-      <audio className="cards__slide-sfx" src={AUDIO.slide} preload="auto" />
-      <audio className="cards__deal-sfx" src={AUDIO.deal} preload="auto" />
-      <audio className="cards__flip-sfx" src={AUDIO.flip} preload="auto" />
-      <audio className="cards__chime1-sfx" src={AUDIO.chime1} preload="auto" />
-      <audio className="cards__chime2-sfx" src={AUDIO.chime2} preload="auto" />
-      <audio className="cards__chime3-sfx" src={AUDIO.chime3} preload="auto" />
-      <audio className="cards__swoosh-sfx" src={AUDIO.swoosh} preload="auto" />
-      <audio className="reveal__piano-sfx" src={AUDIO.piano} preload="auto" />
-
       <div className="tarot-original-status">
         <h1>命運三張牌</h1>
-        <span>{enforceAiCopywritingTone(question)}</span>
+        <span>{question}</span>
       </div>
 
       <section className={`cards ${deckDealt ? 'cards--dealt' : ''}`} data-shuffle={shuffleTick}>
@@ -469,14 +416,27 @@ export default function TarotOriginalFortuneTeller({
                   key={position.id}
                   type="button"
                   className={`reveal__three-cards reveal__${position.id} ${isDealt ? 'reveal__three-cards--dealt' : ''} ${isRevealed ? 'reveal__three-cards--open' : ''} ${isActive ? 'reveal__three-cards--active' : ''}`}
+                  data-orientation={drawnCard.deckCard.orientation}
+                  data-print-keep=""
                   onClick={() => {
                     if (isActive) revealCard(position.id);
                   }}
                 >
                   <span className="reveal__position">{position.label}</span>
                   <span className="reveal__card-stage">
-                    <span className="reveal__card-back" style={{ backgroundImage: `url(${TAROT_CARD_BACK_URL})` }} />
-                    <span className="reveal__card-front" style={{ backgroundImage: `url(${drawnCard.card.imageUrl})` }} />
+                    <span className="reveal__card-back">
+                      <img src={TAROT_CARD_BACK_URL} alt="" />
+                    </span>
+                    <span
+                    className="reveal__card-front"
+                    style={{
+                      transform: drawnCard.deckCard.orientation === 'reversed'
+                        ? (isRevealed ? 'rotateY(0deg) rotate(180deg)' : 'rotateY(180deg) rotate(180deg)')
+                        : undefined,
+                    }}
+                  >
+                      <img src={drawnCard.card.imageUrl} alt="" />
+                    </span>
                   </span>
                   <span className="reveal__card-name">{isRevealed ? drawnCard.card.nameZh : '尚未翻開'}</span>
                 </button>
@@ -489,16 +449,16 @@ export default function TarotOriginalFortuneTeller({
               const drawnCard = drawnByPosition.get(position.id);
               if (!drawnCard || !revealed.has(position.id)) return null;
               return (
-                <article key={position.id} className="reveal__meaning-card">
-                  <p className="reveal__meaning-position">{position.label}</p>
-                  <h2>{drawnCard.card.nameZh}</h2>
-                  <p>{enforceAiCopywritingTone(drawnCard.card.uprightMeaning)}</p>
-                  <div className="reveal__keywords">
-                    {drawnCard.card.uprightKeywords.slice(0, 4).map((keyword) => (
-                      <span key={keyword}>{keyword}</span>
-                    ))}
-                  </div>
-                </article>
+                <div key={position.id} className="reveal__meaning-card">
+                  <TarotAsuraCard
+                    card={withTarotSpreadPosition(
+                      drawnCard.deckCard.orientation === 'reversed' ? drawnCard.card.asuraReversed : drawnCard.card.asuraUpright,
+                      position.label,
+                      drawnCard.card.nameZh,
+                      drawnCard.deckCard.orientation,
+                    )}
+                  />
+                </div>
               );
             })}
           </div>
@@ -522,101 +482,21 @@ export default function TarotOriginalFortuneTeller({
           {finished && aiReadingState === 'ready' && aiReading && (
             <div className="space-y-3">
               <div className="rounded-[28px] border border-amber-300/35 bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.22),rgba(16,185,129,0.12)_42%,rgba(15,23,42,0.88)_100%)] p-5 shadow-[0_0_44px_rgba(251,191,36,0.16)]">
-                <p className="text-[11px] font-black uppercase tracking-[0.22em] text-amber-200">易經最終判定</p>
-                {typeof aiReading.interpretation.successProbability === 'number' && (
-                  <div className="mt-3 flex items-center gap-3">
-                    <span className="text-4xl font-black text-amber-50">{aiReading.interpretation.successProbability}%</span>
-                    <span className="text-sm font-bold leading-6 text-amber-200">綜合三張牌的<br />最終達成機率</span>
-                  </div>
-                )}
-                <p className="mt-3 text-base font-semibold leading-8 text-amber-50">{aiReading.interpretation.summary}</p>
-                <p className="mt-4 rounded-2xl border border-amber-200/20 bg-black/20 px-4 py-4 text-base font-black leading-7 text-amber-50">立即行動：{aiReading.interpretation.actionSuggestion}</p>
+                <p className="text-[11px] font-black tracking-[0.22em] text-amber-200">本次問題</p>
+                <p className="mt-3 text-base font-semibold leading-8 text-amber-50">{aiReading.interpretation.questionTitle || question}</p>
+                <div className="mt-4 space-y-3">
+                  {aiReading.interpretation.classicalHexagramName && !aiReading.interpretation.classicalUnavailable && (
+                    <p className="text-base font-black leading-7 text-amber-50">本卦：{aiReading.interpretation.classicalHexagramName}</p>
+                  )}
+                  {(aiReading.interpretation.classicalExplainCards?.length
+                    ? aiReading.interpretation.classicalExplainCards
+                    : [{ status: 'blocked', message: ASURA_EXPLAIN_NO_CLASSIC } satisfies AsuraExplainCardView]
+                  ).map((card, index) => (
+                    <TarotClassicalExplainCard key={`classical-${index}`} view={card} />
+                  ))}
+                </div>
               </div>
 
-              {aiReading.interpretation.cardAnswers?.map((answer, index) => (
-                <article key={`${answer.positionLabel}-${answer.cardName}`} className="rounded-[24px] border border-cyan-200/25 bg-slate-950/70 p-5">
-                  {/* 2026-10-17 tarot QA：手機上機率膠囊太寬，標題被擠成每行兩個字；改成放不下時膠囊換到下一行。 */}
-                  <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                    <p className="w-full text-[11px] font-black uppercase tracking-[0.2em] text-cyan-200 sm:w-auto">
-                      第{['一', '二', '三'][index] ?? index + 1}張・{answer.positionLabel}｜{answer.cardName}{answer.orientation === 'upright' ? '正位' : '逆位'}
-                    </p>
-                    <p className="shrink-0 rounded-full border border-cyan-200/30 bg-cyan-400/10 px-3 py-1 text-sm font-black text-cyan-100">
-                      {answer.probabilityLabel} {answer.probability}%
-                    </p>
-                  </header>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-800" role="img" aria-label={`${answer.probabilityLabel} ${answer.probability}%`}>
-                    <div
-                      className={`h-full rounded-full ${answer.probability >= 60 ? 'bg-emerald-400' : 'bg-rose-400'}`}
-                      style={{ width: `${answer.probability}%` }}
-                    />
-                  </div>
-                  <p className="mt-4 text-sm font-semibold leading-7 text-[color:var(--text-sub)]">{answer.cardStory}</p>
-                  <p className="mt-3 rounded-2xl border border-cyan-200/15 bg-black/25 px-4 py-3 text-base font-bold leading-8 text-cyan-50">{answer.directAnswer}</p>
-                </article>
-              ))}
-
-              <details className="growth-detail-drawer growth-detail-drawer--major">
-                <summary>查看 易經精華分析</summary>
-                <div className="mt-3 space-y-3">
-                  <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{aiReading.interpretation.questionConnection}</p>
-                  <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{aiReading.interpretation.elementDecision}</p>
-                  <p className="text-base font-semibold leading-7 text-[color:var(--text-sub)]">{aiReading.interpretation.reflectionQuestion}</p>
-                </div>
-              </details>
-
-              <details className="growth-detail-drawer">
-                <summary>查看完整專業資料（易經牌陣交叉判定）</summary>
-                <div className="mt-3 space-y-2">
-                  <p>{aiReading.interpretation.spreadSummary}</p>
-                  <p>{aiReading.interpretation.integrationSummary}</p>
-                  {aiReading.interpretation.analysisMatrix?.map((line) => <p key={line}>{line}</p>)}
-                  <p className="pt-2 text-[0.7rem] opacity-75">{aiReading.interpretation.disclaimer}</p>
-                </div>
-              </details>
-
-              {scope === 'self' && (
-                <section className="tarot-daily-quest" aria-label="今日關卡">
-                  <div className="tarot-daily-quest__header">
-                    <div>
-                      <p>今日關卡</p>
-                      <h2>{questProgress?.completedDay === todayInTaipei() ? '今天已完成' : '把這張牌帶進今天'}</h2>
-                    </div>
-                    <span>覺察值 {questProgress?.totalCompleted ?? 0}</span>
-                  </div>
-                  {!questStarted && questProgress?.completedDay !== todayInTaipei() && (
-                    <button type="button" className="tarot-daily-quest__start" onClick={() => setQuestStarted(true)}>
-                      開啟 20 秒關卡
-                    </button>
-                  )}
-                  {questStarted && questProgress?.completedDay !== todayInTaipei() && (
-                    <div className="tarot-daily-quest__mission">
-                      <p>{aiReading.interpretation.actionSuggestion}</p>
-                      <button type="button" onClick={completeTodayQuest}>我今天會做到</button>
-                    </div>
-                  )}
-                  {questProgress?.completedDay === todayInTaipei() && (
-                    <p className="tarot-daily-quest__done">已記下今天的一步；明天回來，會接續你的下一個關卡。</p>
-                  )}
-                </section>
-              )}
-            </div>
-          )}
-
-          {finished && aiReadingState === 'ready' && (
-            <div className="tarot-growth-complete" data-tarot-growth-state={growthSyncState} role="status" aria-live="polite">
-              <p className="tarot-growth-complete__eyebrow">TASK COMPLETE</p>
-              <h2>{growthSyncState === 'saved' ? '塔羅牌任務已完成，易經個人成長中心已更新。' : '塔羅牌單次任務已完成。'}</h2>
-              <p>
-                {growthSyncState === 'saved'
-                  ? '本次三張牌、正位與五元素訊號已寫入成長中心。回到首頁後會顯示 8/8，並可開啟 易經個人成長中心。'
-                  : '這次是親朋好友模式，只保留本次抽牌結果，不寫入你的會員成長中心。'}
-              </p>
-              {growthSyncState === 'saved' && (
-                <div className="tarot-growth-complete__actions">
-                  <Link href="/" className="tarot-growth-complete__primary">回首頁查看 8/8</Link>
-                  <Link href="/growth-center" className="tarot-growth-complete__secondary">開啟 易經個人成長中心</Link>
-                </div>
-              )}
             </div>
           )}
 
