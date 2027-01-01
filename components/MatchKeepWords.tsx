@@ -16,34 +16,139 @@ const TOKENS = [
   '相生', '相剋', '相克',
 ].sort((a, b) => b.length - a.length);
 
+/** 列印時五行字各自上色。只加標記，不改畫面顏色與文字。 */
+const ELEMENT_TOKENS: Array<[string, '金' | '木' | '水' | '火' | '土']> = ([
+  ['金の元素', '金'], ['木の元素', '木'], ['水の元素', '水'], ['火の元素', '火'], ['土の元素', '土'],
+  ['空の元素', '金'], ['風の元素', '木'], ['地の元素', '土'],
+  ['空元素', '金'], ['風元素', '木'], ['风元素', '木'], ['水元素', '水'], ['火元素', '火'], ['地元素', '土'],
+  ['금(金) 원소', '金'], ['목(木) 원소', '木'], ['수(水) 원소', '水'], ['화(火) 원소', '火'], ['토(土) 원소', '土'],
+  ['공(空) 원소', '金'], ['풍(風) 원소', '木'], ['지(地) 원소', '土'],
+  ['금(金)', '金'], ['목(木)', '木'], ['수(水)', '水'], ['화(火)', '火'], ['토(土)', '土'],
+  ['공(空)', '金'], ['풍(風)', '木'], ['지(地)', '土'],
+  ['Metal element', '金'], ['Wood element', '木'], ['Water element', '水'], ['Fire element', '火'], ['Earth element', '土'],
+  ['Metal', '金'], ['Wood', '木'], ['Water', '水'], ['Fire', '火'], ['Earth', '土'],
+  ['金', '金'], ['木', '木'], ['水', '水'], ['火', '火'], ['土', '土'],
+  ['空', '金'], ['風', '木'], ['风', '木'], ['地', '土'],
+] as Array<[string, '金' | '木' | '水' | '火' | '土']>).sort((a, b) => b[0].length - a[0].length);
+
+const LATIN_ELEMENT = /^(Metal|Wood|Water|Fire|Earth)( element)?$/;
+const ALIAS_ELEMENT = /^[空風风地]$/;
+
+function latinBoundary(text: string, index: number, length: number) {
+  const before = index === 0 ? '' : text[index - 1];
+  const after = text[index + length] ?? '';
+  return !/[A-Za-z-]/.test(before) && !/[A-Za-z-]/.test(after);
+}
+
+function aliasBoundary(text: string, index: number, length: number) {
+  const before = index === 0 ? '' : text[index - 1];
+  const after = text.slice(index + length);
+  if (after.startsWith('元素') || after.startsWith('の元素') || after.startsWith('원소')) return true;
+  const isolatedBefore = before === '' || /[：:、，,（(\s「『【＝=]/.test(before);
+  const isolatedAfter = after === '' || /^[、，,。．・）)\s」』】＝=]/.test(after);
+  return isolatedBefore && isolatedAfter;
+}
+
+function elementKeyFor(text: string) {
+  const trimmed = text.replace(/\s+/g, '');
+  const exact = ELEMENT_TOKENS.find(([token]) => token.replace(/\s+/g, '') === trimmed);
+  if (exact) return exact[1];
+  if (/^[金木水火土]$/.test(trimmed)) return trimmed as '金' | '木' | '水' | '火' | '土';
+  if (trimmed === '空') return '金';
+  if (trimmed === '風' || trimmed === '风') return '木';
+  if (trimmed === '地') return '土';
+  return '';
+}
+
+function markKeepElements(root: ParentNode) {
+  root.querySelectorAll('.match-keep').forEach((node) => {
+    const key = elementKeyFor(node.textContent || '');
+    if (!key || !(node instanceof HTMLElement)) return;
+    node.classList.add('match-element');
+    node.dataset.printElement = key;
+    node.dataset.elementLabel = key;
+  });
+}
+
+function lockedFragment(text: string) {
+  const span = document.createElement('span');
+  span.dataset.i18nSkip = '1';
+  span.textContent = text;
+  return span;
+}
+
 function wrapTextNode(node: Text) {
   const parent = node.parentElement;
-  if (!parent || parent.closest('.match-keep, script, style, textarea')) return;
+  if (!parent || parent.closest('.match-element, .sr-only, script, style, textarea')) return;
+  const keepParent = parent.closest('.match-keep');
+  if (keepParent) {
+    const key = elementKeyFor(keepParent.textContent || '') || elementKeyFor(node.nodeValue || '');
+    if (key && keepParent instanceof HTMLElement) {
+      keepParent.classList.add('match-element');
+      keepParent.dataset.printElement = key;
+      keepParent.dataset.elementLabel = key;
+    }
+    return;
+  }
   const text = node.nodeValue || '';
-  if (!TOKENS.some((token) => text.includes(token))) return;
+  const hasKeep = TOKENS.some((token) => text.includes(token));
+  const hasElement = ELEMENT_TOKENS.some(([token]) => text.includes(token));
+  if (!hasKeep && !hasElement) return;
   const frag = document.createDocumentFragment();
   let rest = text;
   while (rest) {
     let hit = '';
     let at = -1;
+    let element: '金' | '木' | '水' | '火' | '土' | '' = '';
+    let keep = false;
     for (const token of TOKENS) {
       const index = rest.indexOf(token);
       if (index >= 0 && (at < 0 || index < at || (index === at && token.length > hit.length))) {
         at = index;
         hit = token;
+        element = ELEMENT_TOKENS.find(([label]) => label === token)?.[1] ?? '';
+        keep = true;
       }
     }
-    if (at < 0) {
-      frag.append(rest);
+    for (const [token, key] of ELEMENT_TOKENS) {
+      let from = 0;
+      let index = rest.indexOf(token, from);
+      while (
+        index >= 0
+        && (
+          (LATIN_ELEMENT.test(token) && !latinBoundary(rest, index, token.length))
+          || (ALIAS_ELEMENT.test(token) && !aliasBoundary(rest, index, token.length))
+        )
+      ) {
+        from = index + 1;
+        index = rest.indexOf(token, from);
+      }
+      if (index < 0) continue;
+      if (at < 0 || index < at || (index === at && token.length > hit.length)) {
+        at = index;
+        hit = token;
+        element = key;
+        keep = TOKENS.includes(token);
+      }
+    }
+    if (at < 0 || !hit) {
+      frag.append(lockedFragment(rest));
+      rest = '';
       break;
     }
-    if (at > 0) frag.append(rest.slice(0, at));
+    if (at > 0) frag.append(lockedFragment(rest.slice(0, at)));
     const span = document.createElement('span');
-    span.className = 'match-keep';
+    if (keep) span.className = 'match-keep';
+    if (element) {
+      span.classList.add('match-element');
+      span.dataset.printElement = element;
+      span.dataset.elementLabel = element;
+    }
     span.textContent = hit;
     frag.append(span);
     rest = rest.slice(at + hit.length);
   }
+  if (frag.childNodes.length === 0) return;
   parent.replaceChild(frag, node);
 }
 
@@ -56,23 +161,67 @@ function wrapAll(root: ParentNode) {
     current = walker.nextNode();
   }
   for (const node of nodes) wrapTextNode(node);
+  markKeepElements(root);
+}
+
+function targetLang() {
+  try {
+    const stored = window.localStorage.getItem('interface-reading-language-v1');
+    if (stored) return stored;
+  } catch { /* 無痕模式讀不到就看畫面語言 */ }
+  return document.documentElement.getAttribute('data-reading-lang')
+    || document.documentElement.getAttribute('lang')
+    || 'zh-Hant';
+}
+
+function i18nReady() {
+  const lang = targetLang();
+  const ready = document.documentElement.getAttribute('data-i18n-ready');
+  if (lang === 'zh-Hant' || lang === 'zh-TW') return ready === 'zh-Hant' || ready === 'zh-TW' || !ready;
+  return ready === lang;
 }
 
 export default function MatchKeepWords() {
   useEffect(() => {
     const root = document.body;
-    wrapAll(root);
-    const observer = new MutationObserver(() => wrapAll(root));
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
+    let wrapping = false;
+    let timer = 0;
+    const started = Date.now();
+    const run = () => {
+      if (wrapping) return;
+      wrapping = true;
+      observer.disconnect();
+      try { wrapAll(root); } finally {
+        observer.observe(root, { childList: true, subtree: true, characterData: true });
+        wrapping = false;
+      }
+    };
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!i18nReady() && Date.now() - started < 8000) {
+          schedule();
+          return;
+        }
+        run();
+      }, 50);
+    };
+    const observer = new MutationObserver(() => schedule());
+    const langObserver = new MutationObserver(() => schedule());
+    langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-reading-lang', 'data-i18n-ready'] });
+    schedule();
     const openForPrint = () => {
       document.querySelectorAll('details').forEach((detail) => { detail.open = true; });
+      run();
     };
     const printMedia = window.matchMedia('print');
     const onPrintMedia = () => { if (printMedia.matches) openForPrint(); };
     window.addEventListener('beforeprint', openForPrint);
     printMedia.addEventListener('change', onPrintMedia);
     return () => {
+      window.clearTimeout(timer);
       observer.disconnect();
+      langObserver.disconnect();
       window.removeEventListener('beforeprint', openForPrint);
       printMedia.removeEventListener('change', onPrintMedia);
     };

@@ -35,16 +35,29 @@ export default function I18nDisplayLayer() {
     root.setAttribute('lang', language);
   }, [language]);
   useEffect(() => {
-    if (language === 'zh-Hant') return;
+    const root = document.documentElement;
+    if (language === 'zh-Hant') {
+      root.setAttribute('data-i18n-ready', 'zh-Hant');
+      return;
+    }
     // <html lang> 由上面的效果統一同步（2026-10-17 起各語言都標，不再只有简体）。
     let cancelled = false;
     let stop: (() => void) | undefined;
+    root.removeAttribute('data-i18n-ready');
     loadDisplayTranslator(language)
-      .then(translate => { if (!cancelled && translate) stop = startDomTranslation(document.body, translate, language); })
-      .catch(() => { /* 載入失敗就維持原文，不影響操作。 */ });
+      .then(translate => {
+        if (cancelled) return;
+        if (translate) stop = startDomTranslation(document.body, translate, language);
+        root.setAttribute('data-i18n-ready', language);
+      })
+      .catch(() => {
+        if (!cancelled) root.setAttribute('data-i18n-ready', language);
+        /* 載入失敗就維持原文，不影響操作。 */
+      });
     return () => {
       cancelled = true;
       stop?.();
+      root.removeAttribute('data-i18n-ready');
     };
   }, [language]);
   return null;
