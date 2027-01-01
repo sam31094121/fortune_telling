@@ -255,6 +255,24 @@ function hexLuminance(hex: string): number {
   return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
 }
 
+function resolveChromeExecutable(): string {
+  const fromEnv = String(process.env.CHROME_PATH ?? '').trim();
+  if (fromEnv) {
+    if (fs.existsSync(fromEnv)) return fromEnv;
+    throw new Error(`找不到 Chrome：環境變數 CHROME_PATH=${fromEnv} 指向的檔案不存在`);
+  }
+  const candidates = [
+    '/usr/local/bin/google-chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  throw new Error(`找不到 Chrome。已依序檢查：${candidates.join('、')}。可設定 CHROME_PATH。`);
+}
+
 async function assertComputedFontWeights(): Promise<void> {
   const css = fs.readFileSync(path.join(root, 'components/asura-explain/AsuraExplainCard.module.css'), 'utf8');
   const playwrightPath = path.join(root, 'scripts/card-preview/node_modules/playwright');
@@ -302,7 +320,7 @@ ${css.replace(/^\./gm, '.')}
 </body></html>`;
 
   const browser = await chromium.launch({
-    executablePath: fs.existsSync('/usr/local/bin/google-chrome') ? '/usr/local/bin/google-chrome' : undefined,
+    executablePath: resolveChromeExecutable(),
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
   try {
