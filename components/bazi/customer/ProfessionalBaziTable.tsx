@@ -16,6 +16,7 @@ function hideDisplayedScore(text: unknown): string {
     .replace(/補強分數為\s*[\d.]+/g, '')
     .replace(/補強分數\s*[\d.]+/g, '')
     .replace(/\d+(?:\.\d+)?%/g, '')
+    .replace(/(^|[^\d])0\.\d+/g, '$1')
     .replace(/｜\s*｜/g, '｜')
     .replace(/：\s*，/g, '：')
     .replace(/，\s*。/g, '。')
@@ -93,6 +94,12 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
     if (typeof value === 'object') return JSON.stringify(value);
     return String(value);
   };
+  const displayHiddenStemCount = (value: unknown) => {
+    const count = Number(value);
+    if (!Number.isFinite(count) || count <= 0) return '沒有';
+    if (Number.isInteger(count)) return String(count);
+    return '有';
+  };
   const unavailableProfessionalFields = [
     { label: '十二長生／十二運', value: pc.twelveStages },
     { label: '空亡', value: pc.kongWang },
@@ -105,6 +112,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
   // The password-protected double chart reuses this table's real mapped fields,
   // without interpretation/AI sections. Existing callers keep the full view.
   if (chartOnly || !interpretationReady) return <div className="space-y-4" data-bazi-raw-chart>
+    <ScoreExplainCard view={noClassicExplainCard()} />
     {!interpretationReady && <p className="rounded-xl border border-amber-200/20 bg-amber-100/[0.05] px-4 py-3 text-sm font-semibold leading-6 text-amber-50/85">{pc.traditionalInterpretationGate?.customerMessage ?? '這段沒有古籍原典記載，我不亂編。'}</p>}
     <p className="text-sm leading-7 text-white/70">{result.input.name || '命主'} · {result.input.gender === 'male' ? '男' : '女'}<HomeTranslatedText text={"· 國曆"} />{result.input.birthDate} · {result.input.birthTime}<HomeTranslatedText text={"（時辰代表時間）"} /></p>
     <p className="text-sm leading-7 text-white/70">{pc.calendar.lunarDate}<HomeTranslatedText text={"· 台灣標準時間（UTC+8）"} /></p>
@@ -180,7 +188,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <div className="mt-3 space-y-2 text-sm font-semibold leading-6 text-white/60">
           {Object.entries(pc.elementStatistics.percentages).map(([element]) => (
             <p key={element}>
-              {element}<HomeTranslatedText text={"（天干"} />{pc.elementStatistics.stems[element] ?? 0}<HomeTranslatedText text={"・地支"} />{pc.elementStatistics.branches[element] ?? 0}<HomeTranslatedText text={"・藏干"} />{pc.elementStatistics.hiddenStems[element] ?? 0}）
+              {element}<HomeTranslatedText text={"（天干"} />{pc.elementStatistics.stems[element] ?? 0}<HomeTranslatedText text={"・地支"} />{pc.elementStatistics.branches[element] ?? 0}<HomeTranslatedText text={"・藏干"} />{displayHiddenStemCount(pc.elementStatistics.hiddenStems[element] ?? 0)}）
             </p>
           ))}
         </div>
@@ -247,7 +255,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
           <p><HomeTranslatedText text={"月令季節："} />{pc.strengthAnalysis.monthSeason}</p>
           <p><HomeTranslatedText text={"判定："} />{hideDisplayedScore(pc.strengthAnalysis.verdict)}</p>
           <p>{hideDisplayedScore(pc.strengthAnalysis.explanation)}</p>
-          <p className="text-white/45"><HomeTranslatedText text={"格局主軸摘要："} />{result.structureFocus}</p>
+          <p className="text-white/45"><HomeTranslatedText text={"格局主軸摘要："} />{hideDisplayedScore(result.structureFocus)}</p>
         </div>
       </section>
 
@@ -323,10 +331,10 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <section className="rounded-[20px] border border-white/8 bg-white/[0.03] p-5">
           <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"13｜易經白話解讀"} /></h4>
           <div className="mt-3 space-y-2 text-sm font-semibold leading-6 text-white/60">
-            {result.aiReading.chartSummary && <p>{result.aiReading.chartSummary}</p>}
-            {result.aiReading.summary && <p>{result.aiReading.summary}</p>}
-            {result.aiReading.plainText && <p>{result.aiReading.plainText}</p>}
-            {result.aiReading.encouragement && <p className="text-amber-100/80">{result.aiReading.encouragement}</p>}
+            {result.aiReading.chartSummary && <p>{hideDisplayedScore(result.aiReading.chartSummary)}</p>}
+            {result.aiReading.summary && <p>{hideDisplayedScore(result.aiReading.summary)}</p>}
+            {result.aiReading.plainText && <p>{hideDisplayedScore(result.aiReading.plainText)}</p>}
+            {result.aiReading.encouragement && <p className="text-amber-100/80">{hideDisplayedScore(result.aiReading.encouragement)}</p>}
           </div>
         </section>
       )}

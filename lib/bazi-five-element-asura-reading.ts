@@ -9,7 +9,6 @@ import {
   assertNoAmbiguousWording,
   type AsuraVerifiedSource,
 } from './asura-classical-knowledge';
-import { CLASSICAL_PAGE_CITATIONS } from './classical-page-citations';
 
 export type FiveElementVisualTier = 'wang' | 'strong' | 'even' | 'weak' | 'missing';
 
@@ -90,7 +89,6 @@ export type AsuraClickReading = {
 };
 
 const BAZI_SOURCES = ASURA_CARD_KNOWLEDGE_REGISTRY.bazi.sources;
-const BAZI_PAGE = CLASSICAL_PAGE_CITATIONS.bazi;
 
 const GENERATING_ORDER = '木生火、火生土、土生金、金生水、水生木';
 const CONTROLLING_ORDER = '木剋土、土剋水、水剋火、火剋金、金剋木';
@@ -190,12 +188,7 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
   });
 
   const speech = [
-    `我直接講：你這張盤上，「${input.displayLabel}」對應正統五行「${input.sourceLabel}」，畫面標為「${tierLabel}」。`,
     plain,
-    `相生次序是 ${GENERATING_ORDER}。本盤此行是「${input.generatesMe}生${input.sourceLabel}」、「${input.sourceLabel}生${input.iGenerate}」。`,
-    `相剋次序是 ${CONTROLLING_ORDER}。本盤此行受「${input.controlsMe}」所剋。`,
-    `對應十神只讀本盤後端已排出的結果：${tenGods}。日主是 ${input.dayMasterLabel}。`,
-    `力量來源計數也只讀本盤：天干 ${input.stems} 個、地支 ${input.branches} 個、藏干 ${Number.isInteger(input.hiddenStems) ? `${input.hiddenStems} 個` : input.hiddenStems > 0 ? '有' : '沒有'}。`,
   ];
 
   const facts = [
@@ -213,31 +206,20 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
     facts,
     tenGodDetails,
     sources: sourceCards(BAZI_SOURCES),
-    honesty: `${ASURA_CARD_KNOWLEDGE_REGISTRY.bazi.honestyBoundary} ${BAZI_PAGE.heading}頁尾古籍來源與本卡同一套登記。`,
+    honesty: plain,
   };
 }
 
 export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickReading {
   const plain = tenGodPlain(input.tenGod);
-  const presence = input.present
-    ? `本盤十神分布列出「${input.tenGod}」。`
-    : `本盤十神分布未把「${input.tenGod}」列為出現項。`;
-  const related = input.relatedElements.length > 0
-    ? `本盤五行對應裡，「${input.tenGod}」出現在：${input.relatedElements.join('、')}。`
-    : `本盤五行對應表沒有把「${input.tenGod}」掛到任何一行。`;
-
   const speech = [
-    `我直接講：十神是以日主為中心排出的角色名稱。你這張盤的日主是 ${input.dayMasterLabel}。`,
     plain,
-    presence,
-    related,
-    `十神名稱與生剋角色對讀《淵海子平》《三命通會》《滴天髓》通行篇章，本卡不另造十神公式。`,
   ];
 
   const facts = [
     `十神：${input.tenGod}`,
     input.present ? '本盤狀態：已列出' : '本盤狀態：未列出',
-    related,
+    input.dayMasterLabel ? `日主：${input.dayMasterLabel}` : '這段沒有古籍原典記載，我不亂編。',
   ];
 
   assertSpeechClean([...speech, ...facts]);
@@ -248,7 +230,7 @@ export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickRe
     facts,
     tenGodDetails: [],
     sources: sourceCards(BAZI_SOURCES),
-    honesty: ASURA_CARD_KNOWLEDGE_REGISTRY.bazi.honestyBoundary,
+    honesty: plain,
   };
 }
 

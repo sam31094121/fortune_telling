@@ -264,9 +264,6 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
           <div className={styles.explainWrap}>
             <ScoreExplainCard view={fiveElementExplainCard(activeItem?.sourceLabel ?? '')} />
           </div>
-          {reading.speech.filter((line) => line !== '這段沒有古籍原典記載，我不亂編。').map((line) => (
-            <p key={line} className={styles.panelSpeech}>{line}</p>
-          ))}
           {reading.facts.map((line) => (
             <p key={line} className={styles.panelFact}>{line}</p>
           ))}
@@ -277,18 +274,8 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
                 <p className={styles.tenGodDetailHeading}>{detail.heading}</p>
               </div>
             )) : (
-              <p className={styles.panelFact}>本盤此行未列出對應十神</p>
+              <p className={styles.panelFact}>這段沒有古籍原典記載，我不亂編。</p>
             )}
-          </div>
-          <div className={styles.sourceBlock}>
-            <p className={styles.sourceHeading}>權威古籍來源</p>
-            {reading.sources.map((source) => (
-              <p key={source.url} className={styles.sourceLine}>
-                《{source.title}》　{source.eraAuthor}　{source.chapter}　{source.edition}　
-                <a className={styles.sourceLink} href={source.url} target="_blank" rel="noreferrer">《{source.title}》</a>
-              </p>
-            ))}
-            <p className={styles.panelHonesty}>{reading.honesty}</p>
           </div>
         </div>
       )}

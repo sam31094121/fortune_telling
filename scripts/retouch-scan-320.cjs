@@ -11,7 +11,12 @@ const OUT = '/opt/cursor/artifacts/retouch-scan-report.json';
 const WIDTHS = [320, 360, 390];
 const PUNCT = new Set(['，', '。', '、', '；', '：', '！', '？', '）', '》', '」', '』', ',', '.', ';', ':', '!', '?']);
 
-async function fillBirth(page, insight) {
+const BIRTHS = [
+  { id: '1974', roc: '63', month: '6', day: '28', gender: /男性/, hour: /酉時/ },
+  { id: '1990', roc: '79', month: '1', day: '1', gender: /女性/, hour: /午時/ },
+];
+
+async function fillBirth(page, insight, birth = BIRTHS[0]) {
   const friend = page.getByRole('button', { name: /親朋好友/ });
   if (await friend.count()) await friend.first().click();
   if (insight) await page.locator('#ziwei-name-input').fill('親朋好友');
@@ -19,12 +24,14 @@ async function fillBirth(page, insight) {
     const name = page.locator('input').first();
     if (await name.count()) await name.fill('親朋好友');
   }
-  await page.locator('input[aria-label="民國年"]').first().fill('63');
-  await page.locator('input[aria-label="月份"]').first().fill('6');
-  await page.locator('input[aria-label="日期"]').first().fill('28');
-  await page.getByRole('button', { name: /男性/ }).first().click();
-  await page.getByRole('button', { name: /我知道出生時辰/ }).first().click();
-  await page.getByRole('button', { name: /酉時/ }).first().click();
+  await page.locator('input[aria-label="民國年"]').first().fill(birth.roc);
+  await page.locator('input[aria-label="月份"]').first().fill(birth.month);
+  await page.locator('input[aria-label="日期"]').first().fill(birth.day);
+  await page.getByRole('button', { name: birth.gender }).first().click();
+    await page.getByRole('button', { name: /我知道出生時辰/ }).first().click();
+    const hourBtn = page.getByRole('button', { name: birth.hour }).first();
+    await hourBtn.waitFor();
+    await hourBtn.click();
 }
 
 function scanDom() {
@@ -37,6 +44,9 @@ function scanDom() {
     internalId: [],
     bareUrl: [],
     scoreWeight: [],
+    percent: [],
+    weightDecimal: [],
+    directSpeech: [],
   };
   const vw = window.innerWidth;
   if (root.scrollWidth > vw) issues.overflowX.push({ scrollWidth: root.scrollWidth, vw });
@@ -115,6 +125,27 @@ function scanDom() {
     if (/分數|權重|貢獻值|藏干\s*\d+\.\d+|\d+(?:\.\d+)?%/.test(text)) {
       issues.scoreWeight.push(text.trim().slice(0, 80));
     }
+
+    const progress = parent.closest('[data-pdf-progress], [role="progressbar"], [data-progress]');
+    if (text.includes('%') && !progress) {
+      issues.percent.push(text.trim().slice(0, 80));
+    }
+    if (/0\.\d/.test(text)) {
+      issues.weightDecimal.push(text.trim().slice(0, 80));
+    }
+  }
+
+  const quotes = [...document.querySelectorAll('blockquote')]
+    .map((node) => (node.textContent || '').replace(/\s+/g, ''))
+    .filter(Boolean);
+  const honesty = '這段沒有古籍原典記載，我不亂編。';
+  const bodyText = document.body.innerText || '';
+  const speechHits = bodyText.match(/我直接講：?[^\n]*/g) || [];
+  for (const hit of speechHits) {
+    const rest = hit.replace(/^我直接講：?/, '').replace(/\s+/g, '');
+    const allowed = rest === honesty.replace(/\s+/g, '')
+      || quotes.some((quote) => rest === quote || quote.includes(rest) || rest.includes(quote));
+    if (!allowed) issues.directSpeech.push(hit.trim().slice(0, 80));
   }
 
   for (const block of document.querySelectorAll('p, li, h1, h2, h3, h4, button, summary, label, td, th')) {
@@ -164,22 +195,26 @@ function countIssues(issues) {
     page.setDefaultTimeout(120000);
     const bucket = {};
 
-    await page.goto(`${BASE}/bazi`, { waitUntil: 'domcontentloaded' });
-    await fillBirth(page, false);
-    await page.getByRole('button', { name: /立即開始|開始分析|查看今日結果|重新分析/ }).click();
-    await page.locator('[data-bazi-five-card="true"]').waitFor();
-    bucket.bazi = await page.evaluate(scanDom);
-    for (const element of ['木', '火', '土', '金', '水']) {
-      await page.locator(`[data-bazi-orbit-node="${element}"]`).click();
-      await page.locator('[data-bazi-reading-panel="true"]').waitFor();
-      bucket[`bazi-${element}`] = await page.evaluate(scanDom);
+    for (const birth of BIRTHS) {
+      await page.goto(`${BASE}/bazi`, { waitUntil: 'domcontentloaded' });
+      await fillBirth(page, false, birth);
+      await page.getByRole('button', { name: /立即開始|開始分析|查看今日結果|重新分析/ }).click();
+      await page.locator('[data-bazi-five-card="true"]').waitFor();
+      bucket[`bazi-${birth.id}-basic`] = await page.evaluate(scanDom);
+      await page.screenshot({ path: `/opt/cursor/artifacts/bazi-${birth.id}-basic-${width}.png`, fullPage: true });
+      for (const element of ['木', '火', '土', '金', '水']) {
+        await page.locator(`[data-bazi-orbit-node="${element}"]`).click();
+        await page.locator('[data-bazi-reading-panel="true"]').waitFor();
+        bucket[`bazi-${birth.id}-${element}`] = await page.evaluate(scanDom);
+      }
+      const fullBtn = page.getByRole('button', { name: /完整傳統八字命盤|完整命盤/ });
+      if (await fullBtn.count()) {
+        await fullBtn.first().click();
+        await page.waitForTimeout(400);
+      }
+      bucket[`bazi-${birth.id}-full`] = await page.evaluate(scanDom);
+      await page.screenshot({ path: `/opt/cursor/artifacts/bazi-${birth.id}-full-${width}.png`, fullPage: true });
     }
-    const fullBtn = page.getByRole('button', { name: /完整傳統八字命盤|完整命盤/ });
-    if (await fullBtn.count()) {
-      await fullBtn.first().click();
-      await page.waitForTimeout(400);
-    }
-    bucket.baziFull = await page.evaluate(scanDom);
 
     await page.goto(`${BASE}/dual-chart`, { waitUntil: 'domcontentloaded' });
     await fillBirth(page, false);
@@ -214,7 +249,7 @@ function countIssues(issues) {
     await context.close();
   }
 
-  const totals = { overflowX: 0, textOverflow: 0, leadingPunct: 0, internalId: 0, bareUrl: 0, scoreWeight: 0 };
+  const totals = { overflowX: 0, textOverflow: 0, leadingPunct: 0, internalId: 0, bareUrl: 0, scoreWeight: 0, percent: 0, weightDecimal: 0, directSpeech: 0 };
   for (const width of Object.values(report.widths)) {
     for (const page of Object.values(width)) {
       for (const key of Object.keys(totals)) totals[key] += page.counts[key];

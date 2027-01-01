@@ -48,8 +48,8 @@ export function BaziCustomerShell({ result, hourUnknown }: { result: any; hourUn
       <div ref={detailRef} className="scroll-mt-24">
         {level === 'teacher' && (
           <div>
-            <div className="mb-3 flex items-baseline justify-between">
-              <h3 className="text-xl font-black text-[color:var(--text-main)]"><HomeTranslatedText text={view.traditionalGate.interpretationReady ? '兩位老師解盤' : '命盤資料說明'} /></h3>
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h3 className="whitespace-nowrap text-base font-black text-[color:var(--text-main)] sm:text-xl"><HomeTranslatedText text={view.traditionalGate.interpretationReady ? '兩位老師解盤' : '命盤資料說明'} /></h3>
               <p className="text-xs font-bold text-white/40"><HomeTranslatedText text={view.traditionalGate.interpretationReady ? '同盤鎖定，切換解讀。' : '依本次排盤逐項列示。'} /></p>
             </div>
             <BaziTeacherModes view={view} onOpenFull={() => openLevel('full')} />

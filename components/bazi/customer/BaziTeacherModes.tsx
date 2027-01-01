@@ -4,6 +4,8 @@ import HomeTranslatedText from '@/components/HomeTranslatedText';
 import { useEffect, useMemo, useState } from 'react';
 import type { BaziCustomerView } from './adapter';
 import { BasicChartReading } from './BasicChartReading';
+import ScoreExplainCard from '@/components/ScoreExplainCard';
+import { noClassicExplainCard } from '@/lib/asura-score-explain';
 import { CustomerEvidenceDrawer } from './CustomerAccordion';
 import { WaterTreasureOrb, type ProductElement } from './WaterTreasureOrb';
 import { getProductElementNameFromTraditional } from '@/lib/five-element-engine';
@@ -116,6 +118,7 @@ export function BaziTeacherModes({ view, onOpenFull }: { view: BaziCustomerView;
   if (!view.traditionalGate.interpretationReady) {
     return (
       <section className="rounded-[20px] border border-amber-200/25 bg-amber-100/[0.05] p-5" aria-label="命盤資料說明">
+        <ScoreExplainCard view={noClassicExplainCard()} />
         <BasicChartReading view={view} />
         <button type="button" onClick={onOpenFull} className="mt-3 min-h-[44px] rounded-xl border border-white/20 bg-white/[0.04] px-4 py-2 text-sm font-black text-white/80">查看已核對的基礎命盤</button>
       </section>
@@ -266,6 +269,7 @@ function VerifiedBaziTeacherModes({ view, onOpenFull }: { view: BaziCustomerView
 
   return (
     <section className="space-y-4 overflow-x-hidden" aria-label="易經八字老師解盤">
+      <ScoreExplainCard view={noClassicExplainCard()} />
       <div className="rounded-[22px] border-2 border-amber-200/60 bg-[linear-gradient(135deg,rgba(120,53,15,0.28),rgba(2,6,23,0.68))] p-3.5 shadow-[0_0_28px_rgba(251,191,36,0.18)]">
         <p className="rounded-xl border-2 border-amber-100/60 bg-amber-300/12 px-3 py-2.5 text-xs font-black tracking-[0.14em] text-amber-100 shadow-[0_0_16px_rgba(251,191,36,0.12)]"><HomeTranslatedText text={"友善引導・先選一位老師開始解盤"} /></p>
         <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
