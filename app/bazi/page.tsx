@@ -563,7 +563,7 @@ export default function BaziPage() {
               <span className="h-px w-10 bg-gradient-to-l from-transparent to-amber-300/80" aria-hidden="true" />
             </div>
             {/* 主標：置中 + 金色漸層 */}
-            <h1 className="mx-auto mt-3 bg-gradient-to-br from-amber-50 via-amber-100 to-amber-300/80 bg-clip-text font-serif text-4xl font-black leading-tight text-transparent drop-shadow-[0_0_24px_rgba(251,191,36,0.18)] sm:text-6xl">
+            <h1 className="mx-auto mt-3 bg-gradient-to-br from-amber-50 via-amber-100 to-amber-300/80 bg-clip-text font-serif text-4xl font-black leading-tight text-transparent drop-shadow-[0_0_24px_rgba(251,191,36,0.18)] [word-break:keep-all] sm:text-6xl">
               易經八字命盤
             </h1>
             {/* 副標：置中收尾 */}

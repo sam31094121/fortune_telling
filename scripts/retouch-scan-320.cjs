@@ -12,23 +12,24 @@ const WIDTHS = [320, 360, 390];
 const PUNCT = new Set(['，', '。', '、', '；', '：', '！', '？', '）', '》', '」', '』', ',', '.', ';', ':', '!', '?']);
 
 const BIRTHS = [
-  { id: '1974', roc: '63', month: '6', day: '28', gender: /男性/, hour: /酉時/ },
-  { id: '1990', roc: '79', month: '1', day: '1', gender: /女性/, hour: /午時/ },
+  { id: '1974', roc: '63', month: '6', day: '28', gender: /男性|Male|남성/, hour: /酉時|酉时|You \(酉\)|유\(酉\)시|酉/ },
+  { id: '1990', roc: '79', month: '1', day: '1', gender: /女性|Female|여성/, hour: /午時|午时|Wu \(午\)|오\(午\)시|午/ },
 ];
+const LANGUAGES = ['zh-Hant', 'zh-Hans', 'en', 'ja', 'ko'];
 
 async function fillBirth(page, insight, birth = BIRTHS[0]) {
-  const friend = page.getByRole('button', { name: /親朋好友/ });
+  const friend = page.getByRole('button', { name: /親朋好友|亲朋好友|Friend or family|親しい人|가족/ });
   if (await friend.count()) await friend.first().click();
   if (insight) await page.locator('#ziwei-name-input').fill('親朋好友');
   else {
     const name = page.locator('input').first();
     if (await name.count()) await name.fill('親朋好友');
   }
-  await page.locator('input[aria-label="民國年"]').first().fill(birth.roc);
-  await page.locator('input[aria-label="月份"]').first().fill(birth.month);
-  await page.locator('input[aria-label="日期"]').first().fill(birth.day);
+  await page.locator('input[aria-label="民國年"], input[aria-label="民国年"], input[aria-label="Year (ROC or Gregorian)"], input[aria-label="연도(민국 또는 서기)"], input[aria-label="年"]').first().fill(birth.roc);
+  await page.locator('input[aria-label="月份"], input[aria-label="Month"], input[aria-label="월"], input[aria-label="月"]').first().fill(birth.month);
+  await page.locator('input[aria-label="日期"], input[aria-label="Day"], input[aria-label="일"], input[aria-label="日"]').first().fill(birth.day);
   await page.getByRole('button', { name: birth.gender }).first().click();
-    await page.getByRole('button', { name: /我知道出生時辰/ }).first().click();
+    await page.getByRole('button', { name: /我知道出生時辰|我知道出生时辰|I know the birth time|出生時刻を知っている|출생 시간을 알고/ }).first().click();
     const hourBtn = page.getByRole('button', { name: birth.hour }).first();
     await hourBtn.waitFor();
     await hourBtn.click();
@@ -48,6 +49,8 @@ function scanDom() {
     weightDecimal: [],
     directSpeech: [],
     wordBreak: [],
+    cellOverlap: [],
+    brokenWord: [],
   };
   const vw = window.innerWidth;
   if (root.scrollWidth > vw) issues.overflowX.push({ scrollWidth: root.scrollWidth, vw });
@@ -293,6 +296,67 @@ function scanDom() {
       }
     }
   }
+  const table = document.querySelector('[data-bazi-pillar-table="true"], table[aria-label="八字四柱表"]');
+  if (table && visible(table)) {
+    for (const cell of table.querySelectorAll('th, td')) {
+      if (!visible(cell)) continue;
+      const style = getComputedStyle(cell);
+      const box = cell.getBoundingClientRect();
+      const contentRight = box.right - (parseFloat(style.paddingRight) || 0) - (parseFloat(style.borderRightWidth) || 0);
+      const contentLeft = box.left + (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.borderLeftWidth) || 0);
+      const contentTop = box.top + (parseFloat(style.paddingTop) || 0) + (parseFloat(style.borderTopWidth) || 0);
+      const contentBottom = box.bottom - (parseFloat(style.paddingBottom) || 0) - (parseFloat(style.borderBottomWidth) || 0);
+      const walkerCell = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+      let cellNode;
+      while ((cellNode = walkerCell.nextNode())) {
+        const value = cellNode.textContent || '';
+        for (let i = 0; i < value.length; i += 1) {
+          if (/\s/.test(value[i])) continue;
+          const range = document.createRange();
+          range.setStart(cellNode, i);
+          range.setEnd(cellNode, i + 1);
+          const rect = range.getClientRects()[0] || range.getBoundingClientRect();
+          if (!rect.width && !rect.height) continue;
+          if (rect.right > contentRight + 0.5 || rect.left < contentLeft - 0.5 || rect.bottom > contentBottom + 1 || rect.top < contentTop - 1) {
+            issues.cellOverlap.push({
+              text: value.trim().slice(0, 24),
+              ch: value[i],
+              right: Math.round(rect.right),
+              contentRight: Math.round(contentRight),
+            });
+          }
+        }
+      }
+    }
+  }
+
+  const lang = document.documentElement.lang || '';
+  if (lang === 'en' || lang === 'en-US' || document.documentElement.getAttribute('data-reading-lang') === 'en') {
+    const wordRoot = document.body;
+    const walkerWord = document.createTreeWalker(wordRoot, NodeFilter.SHOW_TEXT);
+    let wordNode;
+    while ((wordNode = walkerWord.nextNode())) {
+      const parent = wordNode.parentElement;
+      if (!parent || !visible(parent)) continue;
+      const value = wordNode.textContent || '';
+      const re = /[A-Za-z]+/g;
+      let match;
+      while ((match = re.exec(value))) {
+        const tops = [];
+        for (let i = match.index; i < match.index + match[0].length; i += 1) {
+          const range = document.createRange();
+          range.setStart(wordNode, i);
+          range.setEnd(wordNode, i + 1);
+          const rect = range.getClientRects()[0] || range.getBoundingClientRect();
+          if (!rect.width && !rect.height) continue;
+          const top = Math.round(rect.top);
+          if (!tops.some((item) => Math.abs(item - top) <= 10)) tops.push(top);
+        }
+        if (tops.length > 1) issues.brokenWord.push({ word: match[0], lines: tops.length });
+      }
+    }
+  }
+
   for (const phraseEl of document.querySelectorAll('[data-honesty-phrase]')) {
     if (!visible(phraseEl)) continue;
     const phrase = phraseEl.getAttribute('data-honesty-phrase') || '';
@@ -319,66 +383,81 @@ function countIssues(issues) {
   });
   const report = { base: BASE, widths: {}, totals: {} };
   for (const width of WIDTHS) {
-    const context = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 1 });
-    const page = await context.newPage();
-    page.setDefaultTimeout(120000);
     const bucket = {};
-
-    for (const birth of BIRTHS) {
-      await page.goto(`${BASE}/bazi`, { waitUntil: 'domcontentloaded' });
-      await fillBirth(page, false, birth);
-      await page.getByRole('button', { name: /立即開始|開始分析|查看今日結果|重新分析/ }).click();
-      await page.locator('[data-bazi-five-card="true"]').waitFor();
-      bucket[`bazi-${birth.id}-basic`] = await page.evaluate(scanDom);
-      await page.screenshot({ path: `/opt/cursor/artifacts/bazi-${birth.id}-basic-${width}.png`, fullPage: true });
-      for (const element of ['木', '火', '土', '金', '水']) {
-        await page.locator(`[data-bazi-orbit-node="${element}"]`).click();
-        await page.locator('[data-bazi-reading-panel="true"]').waitFor();
-        bucket[`bazi-${birth.id}-${element}`] = await page.evaluate(scanDom);
+    for (const lang of LANGUAGES) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 1 });
+      await context.addInitScript((value) => {
+        localStorage.setItem('interface-reading-language-v1', value);
+      }, lang);
+      const page = await context.newPage();
+      page.setDefaultTimeout(120000);
+      for (const birth of BIRTHS) {
+        await page.goto(`${BASE}/bazi`, { waitUntil: 'domcontentloaded' });
+        await fillBirth(page, false, birth);
+        await page.getByRole('button', { name: /立即開始|立即开始|開始分析|查看今日結果|重新分析|Start now|Get started|지금 시작하기|始める/ }).click();
+        await page.locator('[data-bazi-five-card="true"]').waitFor();
+        bucket[`${lang}-bazi-${birth.id}-basic`] = await page.evaluate(scanDom);
+        if (lang === 'zh-Hant') await page.screenshot({ path: `/opt/cursor/artifacts/bazi-${birth.id}-basic-${width}.png`, fullPage: true });
+        if (lang === 'zh-Hant') {
+          for (const element of ['木', '火', '土', '金', '水']) {
+            await page.locator(`[data-bazi-orbit-node="${element}"]`).click();
+            await page.locator('[data-bazi-reading-panel="true"]').waitFor();
+            bucket[`bazi-${birth.id}-${element}`] = await page.evaluate(scanDom);
+          }
+        }
+        const fullBtn = page.getByRole('button', { name: /完整傳統八字命盤|完整命盤|完整命盘|Full chart|전체 명반|命盤の全体/ });
+        if (await fullBtn.count()) {
+          await fullBtn.first().click();
+          await page.waitForTimeout(400);
+        }
+        bucket[`${lang}-bazi-${birth.id}-full`] = await page.evaluate(scanDom);
+        if (lang === 'zh-Hant') await page.screenshot({ path: `/opt/cursor/artifacts/bazi-${birth.id}-full-${width}.png`, fullPage: true });
+        if ((lang === 'en' || lang === 'ko') && birth.id === '1990' && (width === 320 || width === 390)) {
+          const table = page.locator('[data-bazi-pillar-table="true"]');
+          if (await table.count()) {
+            await table.scrollIntoViewIfNeeded();
+            await table.screenshot({ path: `/opt/cursor/artifacts/pillars-${lang}-${width}.png` });
+          }
+        }
       }
-      const fullBtn = page.getByRole('button', { name: /完整傳統八字命盤|完整命盤/ });
-      if (await fullBtn.count()) {
-        await fullBtn.first().click();
-        await page.waitForTimeout(400);
+      if (lang !== 'zh-Hant') {
+        await context.close();
+        continue;
       }
-      bucket[`bazi-${birth.id}-full`] = await page.evaluate(scanDom);
-      await page.screenshot({ path: `/opt/cursor/artifacts/bazi-${birth.id}-full-${width}.png`, fullPage: true });
+      await page.goto(`${BASE}/dual-chart`, { waitUntil: 'domcontentloaded' });
+      await fillBirth(page, false);
+      await page.getByRole('button', { name: /排出紫微八字神煞/ }).click();
+      await page.getByRole('button', { name: '列印八字', exact: true }).waitFor();
+      const baziTab = page.getByRole('tab', { name: '八字' });
+      if (await baziTab.count()) await baziTab.click();
+      const guide = page.locator('[data-bazi-source-guide] summary');
+      if (await guide.count()) await guide.first().click();
+      bucket.dualBazi = await page.evaluate(scanDom);
+      const compareTab = page.getByRole('tab', { name: '對比' });
+      if (await compareTab.count()) await compareTab.click();
+      await page.waitForTimeout(300);
+      bucket.dualCompare = await page.evaluate(scanDom);
+
+      await page.goto(`${BASE}/insight`, { waitUntil: 'domcontentloaded' });
+      await fillBirth(page, true);
+      await page.getByRole('button', { name: /開始紫微斗數分析/ }).click();
+      await page.locator('[data-palace]').first().waitFor({ timeout: 120000 });
+      await page.waitForTimeout(800);
+      bucket.insight = await page.evaluate(scanDom);
+      const palaces = page.locator('[data-palace]');
+      const palaceCount = await palaces.count();
+      for (let i = 0; i < palaceCount; i += 1) {
+        await palaces.nth(i).locator('summary').click();
+        await page.waitForTimeout(150);
+      }
+      await page.waitForTimeout(400);
+      bucket.insightPalaces = await page.evaluate(scanDom);
+      await context.close();
     }
-
-    await page.goto(`${BASE}/dual-chart`, { waitUntil: 'domcontentloaded' });
-    await fillBirth(page, false);
-    await page.getByRole('button', { name: /排出紫微八字神煞/ }).click();
-    await page.getByRole('button', { name: '列印八字', exact: true }).waitFor();
-    const baziTab = page.getByRole('tab', { name: '八字' });
-    if (await baziTab.count()) await baziTab.click();
-    const guide = page.locator('[data-bazi-source-guide] summary');
-    if (await guide.count()) await guide.first().click();
-    bucket.dualBazi = await page.evaluate(scanDom);
-    const compareTab = page.getByRole('tab', { name: '對比' });
-    if (await compareTab.count()) await compareTab.click();
-    await page.waitForTimeout(300);
-    bucket.dualCompare = await page.evaluate(scanDom);
-
-    await page.goto(`${BASE}/insight`, { waitUntil: 'domcontentloaded' });
-    await fillBirth(page, true);
-    await page.getByRole('button', { name: /開始紫微斗數分析/ }).click();
-    await page.locator('[data-palace]').first().waitFor({ timeout: 120000 });
-    await page.waitForTimeout(800);
-    bucket.insight = await page.evaluate(scanDom);
-    const palaces = page.locator('[data-palace]');
-    const palaceCount = await palaces.count();
-    for (let i = 0; i < palaceCount; i += 1) {
-      await palaces.nth(i).locator('summary').click();
-      await page.waitForTimeout(150);
-    }
-    await page.waitForTimeout(400);
-    bucket.insightPalaces = await page.evaluate(scanDom);
-
     report.widths[width] = Object.fromEntries(Object.entries(bucket).map(([key, issues]) => [key, { counts: countIssues(issues), issues }]));
-    await context.close();
   }
 
-  const totals = { overflowX: 0, textOverflow: 0, leadingPunct: 0, internalId: 0, bareUrl: 0, scoreWeight: 0, percent: 0, weightDecimal: 0, directSpeech: 0, wordBreak: 0 };
+  const totals = { overflowX: 0, textOverflow: 0, leadingPunct: 0, internalId: 0, bareUrl: 0, scoreWeight: 0, percent: 0, weightDecimal: 0, directSpeech: 0, wordBreak: 0, cellOverlap: 0, brokenWord: 0 };
   for (const width of Object.values(report.widths)) {
     for (const page of Object.values(width)) {
       for (const key of Object.keys(totals)) totals[key] += page.counts[key];
