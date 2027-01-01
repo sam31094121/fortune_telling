@@ -5,16 +5,27 @@ export const HOME_TRUST_VIEW_RETRY_MAX = 3;
 export const HOME_TRUST_OFFLINE_NOTE = '暫時離線，僅顯示此裝置紀錄';
 export const HOME_TRUST_CHECKING_NOTE = '確認中・此裝置紀錄';
 export const HOME_TRUST_FEEDBACK_LOCAL_NOTE = '目前暫時無法送出，已先存在此裝置，恢復後會自動補送';
+export const HOME_TRUST_RATE_LIMIT_NOTE = '操作太頻繁，請稍後再試。';
 export const HOME_TRUST_STATUS_SLOT_STYLE = {
-  display: 'block',
-  minHeight: '2.6em',
-  maxHeight: '2.6em',
-  marginTop: 6,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  boxSizing: 'border-box',
+  width: '100%',
   maxWidth: '100%',
-  overflow: 'hidden',
-  overflowWrap: 'anywhere',
-  fontSize: 10,
-  lineHeight: 1.3,
+  alignSelf: 'stretch',
+  height: 26,
+  minHeight: 26,
+  maxHeight: 26,
+  marginTop: 6,
+  overflow: 'visible',
+  whiteSpace: 'nowrap',
+  textOverflow: 'clip',
+  fontSize: 14,
+  fontWeight: 700,
+  lineHeight: '26px',
+  letterSpacing: 0,
+  textAlign: 'center',
   color: 'var(--text-sub)',
 } as const;
 
