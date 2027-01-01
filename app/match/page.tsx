@@ -738,7 +738,7 @@ function BaziBeastPairCards({
 
               <div className="match-chip-row mt-2 flex flex-wrap gap-1.5">
                 <span className={`rounded-full border px-2 py-1 text-xs font-black ${isViolet ? 'border-violet-200/25 bg-violet-200/10 text-violet-100' : 'border-amber-200/25 bg-amber-200/10 text-amber-100'}`}>
-                  {resultUi.en ? EN_TPL.productElement(beast.productElement) : <>{beast.productElement}元素</>}
+                  <span className="match-keep">{resultUi.en ? EN_TPL.productElement(beast.productElement) : <>{beast.productElement}元素</>}</span>
                 </span>
                 <span className="rounded-full border border-white/10 bg-black/20 px-2 py-1 text-xs font-bold text-white/75">{resultUi.en ? EN_TPL.dayPillar(beast.dayPillar) : <>日柱 {beast.dayPillar}</>}</span>
               </div>
@@ -837,8 +837,8 @@ function MatchSharedElementPearl({ result }: { result?: MatchFiveElementResult }
           <p className="text-xs font-black tracking-[0.22em] text-cyan-100/80">
             {resultUi.t(released ? '五元素封印寶珠・本局已解除' : opening ? '五元素封印寶珠・結界解除中' : '五顆封印寶珠・從這一顆開始解除')}
           </p>
-          <h2 className="mt-1 font-serif text-2xl font-black tracking-wide text-amber-50 sm:text-3xl">{pearlName(result.sharedElement)}</h2>
-          <p className="mt-1 text-sm font-black text-cyan-100">{resultUi.en ? `${resultUi.t(elementLabel)} · ${PEARL_TITLE_EN[result.sharedElement]}` : <>{elementLabel}・{meta.title}</>}</p>
+          <h2 className="mt-1 font-serif text-2xl font-black tracking-wide text-amber-50 sm:text-3xl"><span className="match-keep">{pearlName(result.sharedElement)}</span></h2>
+          <p className="mt-1 text-sm font-black text-cyan-100"><span className="match-keep">{resultUi.en ? resultUi.t(elementLabel) : elementLabel}</span>{resultUi.en ? ` · ${PEARL_TITLE_EN[result.sharedElement]}` : <>・{meta.title}</>}</p>
           <p className="mt-2 text-xs font-semibold leading-6 text-[color:var(--text-sub)]">
             {resultUi.t('這一顆是兩人目前共同要補的元素。兩位老師會先解讀原因，最後由你們一起拿到這顆五元素封印寶珠、解除結界並收下它。')}
           </p>
@@ -854,7 +854,7 @@ function MatchSharedElementPearl({ result }: { result?: MatchFiveElementResult }
             <div key={label} className="rounded-2xl border border-white/10 bg-black/20 px-3 py-2.5">
               <p className="text-xs font-black tracking-wide text-white/80">{resultUi.t(label)}</p>
               <p className="mt-1 text-sm font-black text-amber-50">{resultUi.t(MATCH_ELEMENT_LABEL[person.primaryElement])}</p>
-              <p className="mt-0.5 text-xs font-semibold text-cyan-100/80">{resultUi.en ? pearlName(person.primaryElement) : personalMeta.name}</p>
+              <p className="mt-0.5 text-xs font-semibold text-cyan-100/80"><span className="match-keep">{resultUi.en ? pearlName(person.primaryElement) : personalMeta.name}</span></p>
             </div>
           );
         })}
@@ -962,7 +962,7 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
               </>
             ) : (
               <>
-                <p className="match-need-pair mt-1 font-serif text-xl font-black leading-tight text-cyan-50 sm:text-2xl">{elementGuide[result.personA.primaryElement].short}・{elementGuide[result.personB.primaryElement].short}</p>
+                <p className="match-need-pair mt-1 font-serif text-xl font-black leading-tight text-cyan-50 sm:text-2xl"><span className="match-keep">{elementGuide[result.personA.primaryElement].short}</span>・<span className="match-keep">{elementGuide[result.personB.primaryElement].short}</span></p>
                 <p className="match-need-relation mt-1 text-xs font-bold leading-4 text-cyan-100">{result.relationPair}</p>
               </>
             )}
@@ -1075,7 +1075,7 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
               {neighbours.map((item) => (
                 <div key={item.label} className={`rounded-xl border px-2 py-2 ${item.tone}`}>
                   <p className="text-xs font-black">{item.label}</p>
-                  <p className="mt-0.5 text-base font-black">{elementGuide[item.element].short}<span className="ml-1 text-xs font-bold text-white/80">{resultUi.en ? `(${elementGuide[item.element].traditional})` : <>（{elementGuide[item.element].traditional}）</>}</span></p>
+                  <p className="mt-0.5 text-base font-black"><span className="match-keep">{elementGuide[item.element].short}</span><span className="ml-1 text-xs font-bold text-white/80">{resultUi.en ? `(${elementGuide[item.element].traditional})` : <>（{elementGuide[item.element].traditional}）</>}</span></p>
                 </div>
               ))}
             </div>
@@ -1139,7 +1139,7 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
                 }`}
               >
                 <span className="text-xs font-black text-white/75">{index + 1}.</span>{' '}
-                <span className="text-sm font-black text-[color:var(--text-main)]">{elementGuide[element].label}{element === result.sharedElement ? resultUi.t('・共同先補') : ''}</span>
+                <span className="text-sm font-black text-[color:var(--text-main)]"><span className="match-keep">{elementGuide[element].label}</span>{element === result.sharedElement ? resultUi.t('・共同先補') : ''}</span>
               </button>
             ))}
           </div>
@@ -1153,11 +1153,11 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
             <div className="mt-3 grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
               <div className="rounded-2xl border border-amber-200/20 bg-amber-300/10 p-3">
                 <p className="text-xs font-black text-amber-100"><HomeTranslatedText text={"最需要補"} /></p>
-                <p className="mt-1 text-lg font-black text-amber-50">{elementGuide[person.primaryElement].label}</p>
+                <p className="mt-1 text-lg font-black text-amber-50"><span className="match-keep">{elementGuide[person.primaryElement].label}</span></p>
               </div>
               <div className="rounded-2xl border border-cyan-200/20 bg-cyan-300/10 p-3">
                 <p className="text-xs font-black text-cyan-100"><HomeTranslatedText text={"其次"} /></p>
-                <p className="mt-1 text-lg font-black text-cyan-50">{elementGuide[person.secondaryElement].label}</p>
+                <p className="mt-1 text-lg font-black text-cyan-50"><span className="match-keep">{elementGuide[person.secondaryElement].label}</span></p>
               </div>
             </div>
             <p className="mt-3 text-sm font-bold leading-6 text-[color:var(--text-sub)]">{person.reason}</p>
@@ -1661,7 +1661,7 @@ export default function MatchPage() {
                 <div className="mt-4 grid grid-cols-1 gap-2 text-center min-[400px]:grid-cols-2">
                   <div className="min-w-0 rounded-2xl border border-amber-200/30 bg-amber-300/12 px-2 py-3">
                     <p className="text-xs font-black text-amber-100"><HomeTranslatedText text={"共同先補"} /></p>
-                    <p className="match-shared-short mt-1 font-serif text-3xl font-black leading-none text-amber-50">{data.fiveElementMatch.elementGuide[data.fiveElementMatch.sharedElement].short}</p>
+                    <p className="match-shared-short mt-1 font-serif text-3xl font-black leading-none text-amber-50"><span className="match-keep">{data.fiveElementMatch.elementGuide[data.fiveElementMatch.sharedElement].short}</span></p>
                   </div>
                   <div className="min-w-0 rounded-2xl border border-cyan-200/25 bg-cyan-300/10 px-2 py-3">
                     <p className="text-xs font-black text-cyan-100"><HomeTranslatedText text={"各自最缺"} /></p>
@@ -1672,7 +1672,7 @@ export default function MatchPage() {
                       </>
                     ) : (
                       <>
-                        <p className="match-need-pair mt-1 font-serif text-xl font-black leading-tight text-cyan-50 min-[400px]:text-2xl">{data.fiveElementMatch.elementGuide[data.fiveElementMatch.personA.primaryElement].short}・{data.fiveElementMatch.elementGuide[data.fiveElementMatch.personB.primaryElement].short}</p>
+                        <p className="match-need-pair mt-1 font-serif text-xl font-black leading-tight text-cyan-50 min-[400px]:text-2xl"><span className="match-keep">{data.fiveElementMatch.elementGuide[data.fiveElementMatch.personA.primaryElement].short}</span>・<span className="match-keep">{data.fiveElementMatch.elementGuide[data.fiveElementMatch.personB.primaryElement].short}</span></p>
                         <p className="match-need-relation mt-1 text-xs font-bold leading-4 text-cyan-100">{data.fiveElementMatch.relationPair}</p>
                       </>
                     )}
@@ -1828,6 +1828,7 @@ export default function MatchPage() {
             </div>
 
             <NextStepGuide current="match" hideDestinations={['music', 'insight']} />
+            <p className="match-print-phone">電話：0800-000-000</p>
           </div>
         ))(resultView)}
       </main>

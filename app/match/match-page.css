@@ -1,4 +1,8 @@
-/* /match only. Overrides the site-wide overflow-wrap:anywhere so English words stay whole. */
+/* /match only. Keep Korean words whole, and keep Chinese/Japanese from splitting protected names. */
+.match-page {
+  font-weight: 600;
+}
+
 .match-page .fortune-card {
   min-width: 0;
 }
@@ -11,6 +15,8 @@
   min-width: 0;
 }
 
+/* Override the site-wide overflow-wrap:anywhere. Korean breaks only at spaces.
+   overflow-wrap:break-word is the last resort when one string is wider than the line. */
 .match-page .fortune-card p,
 .match-page .fortune-card span,
 .match-page .fortune-card li,
@@ -18,9 +24,30 @@
 .match-page .fortune-card h2,
 .match-page .fortune-card h3,
 .match-page .fortune-card button,
-.match-page .fortune-card summary {
-  overflow-wrap: anywhere;
+.match-page .fortune-card summary,
+.match-page .fortune-card a,
+.match-page .match-need-pair,
+.match-page .match-need-relation,
+.match-page .match-shared-short {
+  overflow-wrap: break-word;
   word-break: normal;
+  line-break: strict;
+}
+
+.match-page[data-match-lang="ko"],
+.match-page[data-match-lang="ko"] .fortune-card,
+.match-page[data-match-lang="ko"] .fortune-card *,
+.match-page[data-match-lang="zh-Hant"],
+.match-page[data-match-lang="zh-Hant"] .fortune-card,
+.match-page[data-match-lang="zh-Hant"] .fortune-card *,
+.match-page[data-match-lang="zh-Hans"],
+.match-page[data-match-lang="zh-Hans"] .fortune-card,
+.match-page[data-match-lang="zh-Hans"] .fortune-card *,
+.match-page[data-match-lang="ja"],
+.match-page[data-match-lang="ja"] .fortune-card,
+.match-page[data-match-lang="ja"] .fortune-card * {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .match-page[data-match-lang="en"] .fortune-card,
@@ -30,19 +57,16 @@
   hyphens: auto;
 }
 
+.match-page[data-match-lang] .fortune-card a[href^="http"],
+body:has(.match-page) a[href^="http"] {
+  overflow-wrap: anywhere !important;
+  word-break: break-all !important;
+  white-space: normal !important;
+}
+
 .match-page .match-need-pair,
 .match-page .match-need-relation {
   white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-.match-page[data-match-lang="en"] .match-need-pair,
-.match-page[data-match-lang="en"] .match-need-relation,
-.match-page[data-match-lang="en"] .match-shared-short {
-  overflow-wrap: break-word;
-  word-break: normal;
-  hyphens: auto;
 }
 
 .match-page .match-chip-row {
@@ -50,10 +74,178 @@
   flex-wrap: wrap;
 }
 
+.match-page li > span:first-child {
+  flex: 0 0 auto;
+  min-width: 0.8em;
+}
+
+.match-page li > span:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: break-word;
+}
+
+.match-page .match-keep {
+  display: inline;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.match-page[data-match-lang="en"] .match-keep {
+  display: inline;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
 /* 神獸卡名字在牌面上預設單行省略；配對頁改成換行，列印時也不裁切。 */
 .match-page [class*="fv1Name"] {
   white-space: normal;
   overflow: visible;
   text-overflow: unset;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.match-page [class*="fv1Stage"] {
+  font-weight: 600;
+}
+
+/* 神獸卡關係圓標原本固定寬，韓文「화(火)」會撐出圓外。配對頁讓圓標跟著文字變寬。 */
+.match-page [class*="fv1Rel"] b {
+  width: auto;
+  min-width: 6cqw;
+  height: auto;
+  min-height: 6cqw;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* 古籍出處在 /match 版面外，字重仍須至少 600。這份樣式只在配對頁載入。 */
+body:has(.match-page) [data-classical-citation] {
+  font-weight: 600;
+}
+
+body:has(.match-page) [data-classical-citation] .summary,
+body:has(.match-page) [data-classical-citation] span,
+body:has(.match-page) [data-classical-citation] p,
+body:has(.match-page) [data-classical-citation] a {
+  font-weight: 600;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.match-print-phone {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html:has(.match-page),
+  body:has(.match-page),
+  body:has(.match-page) .match-page,
+  body:has(.match-page) .app-bg {
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    color: #1c1917 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body:has(.match-page) * {
+    background-image: none !important;
+    background-color: transparent !important;
+    color: #1c1917 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: #1c1917 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+  }
+
+  body:has(.match-page) .match-page p,
+  body:has(.match-page) .match-page span,
+  body:has(.match-page) .match-page li,
+  body:has(.match-page) .match-page h1,
+  body:has(.match-page) .match-page h2,
+  body:has(.match-page) .match-page h3,
+  body:has(.match-page) .match-page a,
+  body:has(.match-page) [data-classical-citation] span,
+  body:has(.match-page) [data-classical-citation] p,
+  body:has(.match-page) [data-classical-citation] a {
+    color: #1c1917 !important;
+    -webkit-text-fill-color: #1c1917 !important;
+    background-image: none !important;
+  }
+
+  body:has(.match-page) .font-bold,
+  body:has(.match-page) .font-semibold,
+  body:has(.match-page) b,
+  body:has(.match-page) strong {
+    font-weight: 700 !important;
+  }
+
+  body:has(.match-page) .font-black,
+  body:has(.match-page) h1,
+  body:has(.match-page) h2,
+  body:has(.match-page) h3 {
+    font-weight: 800 !important;
+  }
+
+  html:has(.match-page),
+  body:has(.match-page),
+  body:has(.match-page) .match-page,
+  body:has(.match-page) .app-bg,
+  body:has(.match-page) .fortune-card,
+  body:has(.match-page) details,
+  body:has(.match-page) section,
+  body:has(.match-page) article {
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    border-color: #d6d3d1 !important;
+    color: #1c1917 !important;
+  }
+
+  /* 五行只作強調色，不合併。對白底都高於 4.5:1。 */
+  body:has(.match-page) [data-print-element="金"],
+  body:has(.match-page) [data-element-label="金"] { color: #7a5b00 !important; -webkit-text-fill-color: #7a5b00 !important; }
+  body:has(.match-page) [data-print-element="木"],
+  body:has(.match-page) [data-element-label="木"] { color: #0f6b34 !important; -webkit-text-fill-color: #0f6b34 !important; }
+  body:has(.match-page) [data-print-element="水"],
+  body:has(.match-page) [data-element-label="水"] { color: #0d4ea3 !important; -webkit-text-fill-color: #0d4ea3 !important; }
+  body:has(.match-page) [data-print-element="火"],
+  body:has(.match-page) [data-element-label="火"] { color: #b00000 !important; -webkit-text-fill-color: #b00000 !important; }
+  body:has(.match-page) [data-print-element="土"],
+  body:has(.match-page) [data-element-label="土"] { color: #7a4b00 !important; -webkit-text-fill-color: #7a4b00 !important; }
+
+  body:has(.match-page) a[href^="http"] {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  body:has(.match-page) .match-page .grid,
+  body:has(.match-page) .match-page [class*="grid-cols"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  body:has(.match-page) .match-page .fortune-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .match-print-phone {
+    display: block !important;
+    margin-top: 16px;
+    color: #1c1917 !important;
+    -webkit-text-fill-color: #1c1917 !important;
+    font-weight: 600 !important;
+    font-size: 12px;
+  }
 }
