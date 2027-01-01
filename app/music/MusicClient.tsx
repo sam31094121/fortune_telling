@@ -20,6 +20,7 @@ import DailyAnalysisNotice from '@/components/DailyAnalysisNotice';
 import MegaInputGuide from '@/components/MegaInputGuide';
 import { getDailyAnalysisButtonLabel, readDailyAnalysis, saveDailyAnalysis, type DailyAnalysisRecord } from '@/lib/daily-analysis-limit';
 import type { FiveElementIntegrationResult } from '@/lib/five-element-engine';
+import AsuraExplainFromSources from '@/components/asura-explain/AsuraExplainFromSources';
 
 interface SongTrack {
   title: string;
@@ -331,19 +332,8 @@ function VoiceResultCard({ voiceProfile }: { voiceProfile: VoiceProfile }) {
         </span>
       </div>
       {voiceProfile.sample && (
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-2 py-3">
-            <p className="text-[10px] text-[color:var(--text-muted)]">模式</p>
-            <p className="mt-1 text-sm font-black text-violet-100">易經主唱</p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-2 py-3">
-            <p className="text-[10px] text-[color:var(--text-muted)]">品質</p>
-            <p className="mt-1 text-sm font-black text-cyan-100">{voiceProfile.sample.qualityScore}</p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-2 py-3">
-            <p className="text-[10px] text-[color:var(--text-muted)]">情緒脈衝</p>
-            <p className="mt-1 text-sm font-black text-amber-100">{Math.round(voiceProfile.sample.tempoPulse * 100)}</p>
-          </div>
+        <div className="mt-4">
+          <AsuraExplainFromSources sourceIds={['liji-yueji']} />
         </div>
       )}
     </section>

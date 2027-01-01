@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import MusicPlayer from './MusicPlayer';
+import AsuraExplainFromSources from './asura-explain/AsuraExplainFromSources';
 
 interface PersonalityMatrix {
   emotion: number;
@@ -195,31 +196,6 @@ const GENRE_EMOJI: Record<string, string> = {
   psychedelic_rock: 'PSY',
   classical_ambient: 'CLS',
 };
-
-const MATRIX_CONFIG: Array<{ key: keyof PersonalityMatrix; label: string; low: string; mid: string; high: string }> = [
-  { key: 'emotion', label: '情緒深度', low: '冷靜收斂', mid: '溫柔穩定', high: '情感濃烈' },
-  { key: 'logic', label: '邏輯判斷', low: '直覺優先', mid: '理性平衡', high: '結構清楚' },
-  { key: 'social', label: '人際連結', low: '保留距離', mid: '自然互動', high: '感染力強' },
-  { key: 'leadership', label: '主導能力', low: '低調觀察', mid: '穩定帶領', high: '號召明確' },
-  { key: 'security', label: '安全感', low: '需要安定', mid: '逐步建立', high: '穩固可靠' },
-  { key: 'creativity', label: '創造力', low: '務實簡潔', mid: '靈感穩定', high: '想像力強' },
-  { key: 'risk', label: '冒險度', low: '保守謹慎', mid: '願意嘗試', high: '突破性強' },
-  { key: 'attachment', label: '依附感', low: '獨立自主', mid: '重視陪伴', high: '情感黏著' },
-];
-
-const OCEAN_CONFIG: Array<{ key: keyof OceanProfile; label: string }> = [
-  { key: 'openness', label: '開放度' },
-  { key: 'conscientiousness', label: '責任感' },
-  { key: 'extraversion', label: '外向度' },
-  { key: 'agreeableness', label: '親和度' },
-  { key: 'neuroticism', label: '敏感度' },
-];
-
-function getScoreWord(score: number, low: string, mid: string, high: string) {
-  if (score >= 75) return high;
-  if (score >= 50) return mid;
-  return low;
-}
 
 function simplifyClientText(value?: string, fallback = '') {
   if (!value) return fallback;
@@ -1097,7 +1073,7 @@ function IntegratedSongMaker({
         setLyriaError(
           response.status === 401 && data?.locked
             ? '進入密碼已過期（每次 30 分鐘）。請重新整理這一頁、再輸入一次密碼後重新生成。'
-            : serverMessage || '這次 MP3 沒有生成完成（可能是服務忙碌或等太久），請稍後再按一次；歌曲資料都還在。',
+            : serverMessage || '這次 MP3 沒有生成完成（服務忙碌或等太久），請稍後再按一次；歌曲資料都還在。',
         );
         setLyriaPromptPreview(data?.promptPreview || '');
         return;
@@ -1772,11 +1748,8 @@ export default function PersonalityMusicReport({
             <p className="mt-2 text-xs text-[color:var(--text-sub)] leading-6">
               系統依照出生年代、人格特質與五行喜忌，整理適合的歌曲頻率與聲線方向。
             </p>
-            <div className="mt-4 flex items-center gap-3">
-              <div className="flex-1 h-1.5 bg-slate-900 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full animate-pulse" style={{ width: '99.8%' }}></div>
-              </div>
-              <span className="text-[10px] font-mono text-violet-300">易經匹配度 99.8%</span>
+            <div className="mt-4">
+              <AsuraExplainFromSources sourceIds={['liji-yueji', 'hanshu-luli']} />
             </div>
           </div>
         </div>
@@ -1857,54 +1830,13 @@ export default function PersonalityMusicReport({
 
       <div className="fortune-card px-6 py-7 sm:px-8">
         <p className="mb-6 text-xs uppercase tracking-[0.4em] text-[color:var(--text-muted)]">人格能量矩陣</p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {MATRIX_CONFIG.map(({ key, label, low, mid, high }) => {
-            const score = personalityMatrix[key];
-            const word = getScoreWord(score, low, mid, high);
-            const barColor =
-              score >= 75
-                ? 'linear-gradient(90deg, var(--sky-violet), #c084fc)'
-                : score >= 50
-                  ? 'linear-gradient(90deg, var(--human-cyan), #67e8f9)'
-                  : 'linear-gradient(90deg, var(--earth-gold), #fcd34d)';
-
-            return (
-              <div key={key} className="space-y-2">
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="text-xs tracking-widest text-[color:var(--text-muted)]">{label}</span>
-                  <span className="text-xs font-semibold text-[color:var(--text-sub)]">{word} · {score}</span>
-                </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
-                  <div className="h-full rounded-full" style={{ width: `${score}%`, background: barColor }} />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <AsuraExplainFromSources sourceIds={['liji-yueji', 'hanshu-luli']} />
       </div>
 
       {meta.ocean && (
         <div className="fortune-card px-6 py-7 sm:px-8">
           <p className="mb-6 text-xs uppercase tracking-[0.4em] text-cyan-300/70">OCEAN 心理輪廓</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {OCEAN_CONFIG.map(({ key, label }) => {
-              const score = meta.ocean![key];
-              return (
-                <div key={key} className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-xs tracking-widest text-[color:var(--text-muted)]">{label}</span>
-                    <span className="text-xs font-semibold text-cyan-200">{score}</span>
-                  </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
-                    <div
-                      className="h-full rounded-full"
-                      style={{ width: `${score}%`, background: 'linear-gradient(90deg, #22d3ee, #67e8f9)' }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <AsuraExplainFromSources sourceIds={['neijing-jinkui', 'neijing-yinyang']} />
         </div>
       )}
 

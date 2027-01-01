@@ -67,9 +67,9 @@ function act1En(copy: string, realm: Realm | undefined, a: string, b: string) {
 
 function act2En(copy: string, realm: Realm | undefined, zh: RealmZh | undefined) {
   if (!realm || !zh) return copy;
-  const m = new RegExp(`^${esc(zh.omen)}。門外的聲音越來越近，門卻始終沒有被打開。遊戲把兩人分數最低的「(.+?)」放在門後：(.*)。越假裝沒事，封印就越緊。$`).exec(copy);
+  const m = new RegExp(`^${esc(zh.omen)}。門外的聲音越來越近，門卻始終沒有被打開。遊戲把兩人最低的「(.+?)」放在門後：(.*)。越假裝沒事，封印就越緊。$`).exec(copy);
   if (!m) return copy;
-  return `${realm.omen}. The voices outside draw closer, yet the door never opens. The game puts your lowest score, “${WEAKEST_EN[m[1]] ?? m[1]}”, behind the door: ${fixedEn(m[2])}. The more you pretend nothing is wrong, the tighter the seal.`;
+  return `${realm.omen}. The voices outside draw closer, yet the door never opens. The game puts your weakest area, “${WEAKEST_EN[m[1]] ?? m[1]}”, behind the door: ${fixedEn(m[2])}. The more you pretend nothing is wrong, the tighter the seal.`;
 }
 
 function act3En(copy: string, a: string, b: string) {
@@ -121,7 +121,7 @@ export function renderMatchStoryEnglish(story: MatchStory, fe: MatchFiveElementR
   const openingZh = realm && new RegExp(`^${esc(a)}與${esc(b)}，本局進入「${esc(realmZhTitle)}」：`).test(story.mystery.opening);
   const echo = story.mystery.soulEcho;
   const echoCopy = echo.label === '回音明顯'
-    ? `${a} and ${b} both score high on resonance and communication, so you tend to keep each other in mind after time together. That means you think of each other easily; it does not mean you can read what the other is thinking right now.`
+    ? `${a} and ${b} both run high on resonance and communication, so you tend to keep each other in mind after time together. That means you think of each other easily; it does not mean you can read what the other is thinking right now.`
     : echo.label === '回音存在'
       ? `There is a signal of care between ${a} and ${b}, but it is easily buried by busyness, silence or guessing. The most reliable way to know whether you matter to each other is still to reach out clearly.`
       : fixedEn(echo.copy);
