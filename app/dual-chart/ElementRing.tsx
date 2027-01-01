@@ -81,8 +81,10 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             const [tx,ty] = points[(i+step)%5];
             const length = Math.hypot(tx-x,ty-y);
             const dx = (tx-x)/length, dy = (ty-y)/length;
-            const gap = printMode ? 54 : 51;
-            const gapEnd = printMode ? 56 : 53;
+            // 長對角線的外框會罩住土、金兩球；線端再往外收，箭頭仍停在球外。
+            const longPrint = printMode && length > 240;
+            const gap = printMode ? (longPrint ? 104 : 64) : (length > 180 ? 72 : 58);
+            const gapEnd = printMode ? (longPrint ? 106 : 66) : (length > 180 ? 74 : 60);
             return <line key={i+'-'+step} x1={x+dx*gap} y1={y+dy*gap} x2={tx-dx*gapEnd} y2={ty-dy*gapEnd}
               stroke={step===1?generateStroke:controlStroke} strokeWidth="1.8" strokeDasharray={step===2?'4 5':undefined} markerEnd={'url(#'+id+'arrow'+(step-1)+')'} />;
           }))}
@@ -107,9 +109,9 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             <path d={colorPrint && el === '金' ? 'M-23 -22 Q-13 -33 1 -32 Q-11 -30 -23 -22Z' : 'M-28 -12 Q-23 -31 -4 -32 Q6 -32 12 -28 Q-10 -29 -27 -10Z'} fill={monochrome ? '#ffffff' : '#fff8e8'} opacity={monochrome ? '.42' : '.65'}/>
             <path d="M-17 28 Q4 39 23 23" fill="none" stroke={gemColors[i]} strokeWidth="2" strokeLinecap="round"/>
             {colorPrint
-              ? <path d={orbBrushPaths[el]} fill={glyphInk} aria-label={el}/>
-              : <text className={styles.seasonBrush} x="-10" y="6" fill={ink} fontSize={printMode ? 38 : 34}>{el}</text>}
-            <text className={styles.seasonBrush} x="17" y="12" fill={seasonInk} fontSize={printMode ? 25 : 22}>{seasonal?.elements.find(item=>item.element===el)?.text}</text>
+              ? <g transform="translate(0 -13) scale(1.05) translate(10 7)"><path d={orbBrushPaths[el]} fill={glyphInk} aria-label={el}/></g>
+              : <text className={styles.seasonBrush} x="0" y={printMode ? -2 : -6} fill={ink} fontSize={printMode ? 32 : 30}>{el}</text>}
+            <text className={styles.seasonBrush} x="0" y={printMode ? 26 : 24} fill={seasonInk} fontSize={printMode ? 21 : 19}>{seasonal?.elements.find(item=>item.element===el)?.text}</text>
             </g>
           </g>;
           })}
