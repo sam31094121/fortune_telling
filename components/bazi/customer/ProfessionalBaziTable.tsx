@@ -1,5 +1,4 @@
 'use client';
-import { useEffect, useRef } from 'react';
 import BaziInk from '@/components/bazi/BaziInk';
 import HomeTranslatedText from '@/components/HomeTranslatedText';
 import type { BaziShenShaItem } from '@/lib/bazi/engine';
@@ -48,24 +47,6 @@ function PillarLabel({ text, stack = false }: { text: string; stack?: boolean })
   );
 }
 
-function insertKoreanParenBreaks(root: HTMLElement) {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const nodes: Text[] = [];
-  let node: Node | null;
-  while ((node = walker.nextNode())) nodes.push(node as Text);
-  for (const textNode of nodes) {
-    const value = textNode.textContent || '';
-    const index = value.indexOf('(');
-    if (index <= 0) continue;
-    const parent = textNode.parentElement;
-    if (!parent || parent.querySelector(':scope > wbr')) continue;
-    parent.insertBefore(document.createTextNode(value.slice(0, index)), textNode);
-    parent.insertBefore(document.createElement('wbr'), textNode);
-    parent.insertBefore(document.createTextNode(value.slice(index)), textNode);
-    parent.removeChild(textNode);
-  }
-}
-
 function HonestyOrText({ text }: { text: string }) {
   if (text !== '這段沒有古籍原典記載，我不亂編。') return <>{text}</>;
   return <HonestySentence />;
@@ -75,16 +56,7 @@ function HonestyOrText({ text }: { text: string }) {
 export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }: { result: any; hourUnknown: boolean; chartOnly?: boolean }) {
   const pc = result.professionalChart;
   const { language } = useInterfaceLanguage();
-  const tableRef = useRef<HTMLTableElement | null>(null);
   const currentTaipeiYear = useCurrentTaipeiYear();
-  useEffect(() => {
-    const root = tableRef.current;
-    if (!root || language !== 'ko') return;
-    insertKoreanParenBreaks(root);
-    const observer = new MutationObserver(() => insertKoreanParenBreaks(root));
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
-    return () => observer.disconnect();
-  }, [language, result]);
   const locale = language === 'en' ? 'en' : 'zh';
   const copy = shenShaDisplayCopy[locale];
   const interpretationReady = pc.traditionalInterpretationGate?.interpretationReady === true;
@@ -161,8 +133,8 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
     {!interpretationReady && <p className="rounded-xl border border-amber-200/20 bg-amber-100/[0.05] px-4 py-3 text-sm font-semibold leading-6 text-amber-50/85"><HonestyOrText text={pc.traditionalInterpretationGate?.customerMessage ?? '這段沒有古籍原典記載，我不亂編。'} /></p>}
     <p className="text-sm leading-7 text-white/70">{result.input.name || '命主'} · {result.input.gender === 'male' ? '男' : '女'}<HomeTranslatedText text={"· 國曆"} />{result.input.birthDate} · {result.input.birthTime}<HomeTranslatedText text={"（時辰代表時間）"} /></p>
     <p className="text-sm leading-7 text-white/70">{pc.calendar.lunarDate}<HomeTranslatedText text={"· 台灣標準時間（UTC+8）"} /></p>
-    <table ref={tableRef} className={tableStyles.table} aria-label="八字四柱表" data-bazi-pillar-table="true">
-      <thead><tr>{PILLAR_ORDER.map((key) => <th key={key} scope="col" className={`${PILLAR_CELL} ${tableStyles.head}`} data-pillar-head={pc.pillarDetails[key].label}><HomeTranslatedText text={pc.pillarDetails[key].label} /></th>)}</tr></thead>
+    <table className={tableStyles.table} aria-label="八字四柱表" data-bazi-pillar-table="true">
+      <thead><tr>{PILLAR_ORDER.map((key) => <th key={key} scope="col" className={`${PILLAR_CELL} ${tableStyles.head}`} data-pillar-head={pc.pillarDetails[key].label}>{pc.pillarDetails[key].label}</th>)}</tr></thead>
       <tbody>
         <tr>{PILLAR_ORDER.map((key) => <td key={key} className={`${PILLAR_CELL} px-1 py-4 font-serif text-2xl text-amber-100`}>{pillarGlyph(key)}</td>)}</tr>
         <tr>{PILLAR_ORDER.map((key) => <td key={key} className={PILLAR_CELL}><PillarLabel text="天干" stack /><PillarLabel text="十神" stack /><span className={tableStyles.value} data-word-label={pc.pillarDetails[key].stemTenGod}>{pc.pillarDetails[key].stemTenGod}</span></td>)}</tr>

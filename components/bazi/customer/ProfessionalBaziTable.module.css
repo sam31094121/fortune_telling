@@ -6,7 +6,7 @@
   border-collapse: separate;
   border-spacing: 4px;
   border: 1px solid rgba(254, 243, 199, 0.4);
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 4px;
   text-align: center;
   font-size: 0.875rem;
@@ -16,7 +16,7 @@
 .cell {
   vertical-align: top;
   border: 1px solid rgba(254, 243, 199, 0.3);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 6px 4px;
   overflow: hidden;
 }
@@ -91,7 +91,7 @@
 :global(html[lang='ko']) .value,
 :global(html[data-reading-lang='ko']) .value {
   hyphens: none;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   word-break: keep-all;
   white-space: normal;
 }
