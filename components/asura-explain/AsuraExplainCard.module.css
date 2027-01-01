@@ -33,7 +33,9 @@
 }
 
 .keepPhrase {
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
   word-break: keep-all;
 }
 
@@ -52,7 +54,10 @@
 }
 
 .blocked {
-  font-size: 1.05rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-right: 8px;
+  font-size: 1rem;
   line-height: 1.7;
   font-weight: 700;
   color: #f7edd6;
@@ -208,6 +213,11 @@
   .card {
     padding: 12px;
     border-radius: 10px;
+  }
+
+  .blocked {
+    font-size: 0.95rem;
+    padding-right: 8px;
   }
 
   .sourceHead,

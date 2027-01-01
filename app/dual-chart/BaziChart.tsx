@@ -367,7 +367,7 @@ export function ShenShaCard({ result, printMode = false, hideShenShaGrid = false
     {!hideShenShaGrid && !hidePillarCards && card && card.columns.length > 0 && <div id="shensha-grid" className={styles.shenshaPillars}>{columns?.map(col => <ShenShaPillarCard key={col.pillar} column={col} />)}</div>}
     {!hideShenShaGrid && card && card.columns.length > 0 && <p className={styles.shenshaLegend} aria-label="圖例"><span data-shensha-tone="福氣">福氣</span><span data-shensha-tone="動能">動能</span><span data-shensha-tone="提醒">提醒</span><span>＊ 本派取法</span></p>}
     {!printMode && card?.notice && <p role="status">{card.notice}</p>}
-    {!printMode && !card && <p role="status" data-honesty-sentence="true" className="[word-break:keep-all]">這段沒有古籍原典記載，我不亂編。</p>}
+    {!printMode && !card && <p role="status" data-honesty-sentence="true" className="[word-break:keep-all] pr-2">這段沒有古籍原典記載，我不亂編。</p>}
     {!printMode && card?.footnote && <p className={styles.shenshaFootnote}>{card.footnote}</p>}
     {!printMode && result.specialStars?.flow?.state === 'READY' && <div className={styles.flowStrip} aria-label="流年一句話">{result.specialStars.flow.years.map(year => { const isCurrent = year.year === currentTaipeiYear; return <p key={year.year} className={isCurrent ? cy.plaque : undefined} data-current-year={isCurrent ? 'true' : undefined} data-current-year-element={isCurrent ? currentYearElementOf({ ganzhi: year.ganZhi }) : undefined}><b>{year.label}</b>{isCurrent && <CurrentYearBadge inline />}{year.oneLiner}</p>; })}</div>}
     {!printMode && result.specialStars?.iching?.state === 'READY' && <div className={styles.teacherTriple} aria-label="三位老師一句話">

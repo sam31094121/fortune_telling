@@ -175,5 +175,20 @@ assert.match(citations, /中央，土也，其帝黃帝，其佐后土，執繩�
 assert.doesNotMatch(citations, /其日丙丁。……西方/, '登記原文不得再用省略號跳過土段');
 assert.match(explainSrc, /ELEMENTS_IN_HUAINAN = new Set\(\['木', '火', '土', '金', '水'\]\)/, '土須列入可對讀五行');
 assert.doesNotMatch(explainSrc, /土未見於該段/, '不得再寫土未見於該段');
+assert.match(explainSrc, /huainanElementExcerpt/, '五行卡須只取登記 quote 中該行那一句');
+const quoteMatch = citations.match(/book: '《淮南子》'[\s\S]*?quote: '([^']+)'/);
+assert.ok(quoteMatch, '須讀到淮南子登記 quote');
+const fullQuote = quoteMatch[1];
+const markers = [['木', '東方，木也'], ['火', '南方，火也'], ['土', '中央，土也'], ['金', '西方，金也'], ['水', '北方，水也']];
+const starts = markers.map(([, marker]) => fullQuote.indexOf(marker));
+assert.equal(starts.every((index) => index >= 0), true, '登記 quote 須含五段標記');
+for (let i = 0; i < markers.length; i += 1) {
+  const excerpt = fullQuote.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : fullQuote.length);
+  assert.equal(fullQuote.includes(excerpt), true, `${markers[i][0]} 句須為登記 quote 子字串`);
+  for (let j = 0; j < markers.length; j += 1) {
+    if (i === j) continue;
+    assert.equal(excerpt.includes(markers[j][1]), false, `${markers[i][0]} 句不得含 ${markers[j][0]} 段`);
+  }
+}
 
 console.log('bazi-five-elements-luxury: 全部通過');

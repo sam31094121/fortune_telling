@@ -111,6 +111,28 @@ function sidecarQuote(id: string): string | null {
   return quote ? quote : null;
 }
 
+const HUAINAN_MARKERS = ['東方，木也', '南方，火也', '中央，土也', '西方，金也', '北方，水也'] as const;
+
+/** 只從已登記原文切出連續子字串，不改字、不加字。 */
+export function huainanElementExcerpts(quote: string): string[] {
+  const starts = HUAINAN_MARKERS.map((marker) => quote.indexOf(marker));
+  if (starts.some((index) => index < 0)) return [];
+  for (let i = 1; i < starts.length; i += 1) {
+    if (!(starts[i] > starts[i - 1])) return [];
+  }
+  return starts.map((start, index) => {
+    const end = index + 1 < starts.length ? starts[index + 1] : quote.length;
+    return quote.slice(start, end);
+  }).filter((excerpt) => excerpt && quote.includes(excerpt));
+}
+
+export function huainanElementExcerpt(quote: string, element: string): string {
+  const order = ['木', '火', '土', '金', '水'];
+  const index = order.indexOf(element);
+  if (index < 0) return '';
+  return huainanElementExcerpts(quote)[index] ?? '';
+}
+
 export function lookupRegisteredExplainSource(id: string): AsuraExplainRegistryHit | null {
   const page = pageEntriesById().get(id);
   if (page) {
@@ -133,13 +155,14 @@ export function lookupRegisteredExplainSource(id: string): AsuraExplainRegistryH
       const generatedId = `${group.prefix}-${idx + 1}`;
       if (id === generatedId || id === entry.href) {
         const quote = String(entry.quote ?? '').trim();
+        const excerpts = quote ? huainanElementExcerpts(quote) : [];
         return {
           id: generatedId,
           title: entry.book.replace(/^《|》$/g, ''),
           chapter: entry.chapter,
           edition: entry.hrefLabel,
           url: entry.href,
-          quotes: quote ? [quote] : [],
+          quotes: quote ? [quote, ...excerpts.filter((excerpt) => excerpt !== quote)] : [],
           translations: [],
           tradition: 'chinese-classic',
           registry: 'text-citation',

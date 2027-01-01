@@ -13,6 +13,7 @@ import {
   type AsuraExplainCardView,
   type AsuraExplainResolvedSource,
 } from '@/lib/asura-explain/types';
+import HonestySentence from '@/components/HonestySentence';
 import styles from './AsuraExplainCard.module.css';
 
 const ELEMENT_SET = new Set(['金', '木', '水', '火', '土']);
@@ -51,12 +52,7 @@ function ElementText({ text }: { text: string }) {
 
 function HonestyMessage({ text }: { text: string }) {
   if (text !== ASURA_EXPLAIN_NO_CLASSIC) return <>{text}</>;
-  return (
-    <span data-honesty-sentence="true">
-      <span className={styles.keepPhrase} data-honesty-phrase="記載">這段沒有古籍原典記載，</span>
-      <span className={styles.keepPhrase} data-honesty-phrase="亂編">我不亂編。</span>
-    </span>
-  );
+  return <HonestySentence />;
 }
 
 function SourceItem({ source }: { source: AsuraExplainResolvedSource }) {

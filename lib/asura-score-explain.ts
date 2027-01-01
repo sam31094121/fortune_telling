@@ -6,6 +6,7 @@
 
 import { STAR_BEASTS_CITATIONS } from '@/components/classical-citations';
 import { buildAsuraExplainCard } from '@/lib/asura-explain/build-card';
+import { huainanElementExcerpt } from '@/lib/asura-explain/validate';
 import {
   ASURA_EXPLAIN_OPENING,
   type AsuraExplainCardView,
@@ -25,10 +26,11 @@ export function noClassicExplainCard(): AsuraExplainCardView {
 export function fiveElementExplainCard(element: string): AsuraExplainCardView {
   if (!HUAINAN || !ELEMENTS_IN_HUAINAN.has(element)) return noClassicExplainCard();
   const quote = String(HUAINAN.quote ?? '').trim();
-  if (!quote || !HUAINAN_ID) return noClassicExplainCard();
+  const excerpt = huainanElementExcerpt(quote, element);
+  if (!quote || !excerpt || !HUAINAN_ID || !quote.includes(excerpt)) return noClassicExplainCard();
   return buildAsuraExplainCard({
     opening: ASURA_EXPLAIN_OPENING,
-    conclusion: { sourceId: HUAINAN_ID, text: quote },
-    sources: [{ id: HUAINAN_ID, quote }],
+    conclusion: { sourceId: HUAINAN_ID, text: excerpt },
+    sources: [{ id: HUAINAN_ID, quote: excerpt }],
   });
 }

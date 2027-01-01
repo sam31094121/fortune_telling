@@ -26,15 +26,27 @@ function registeredHuainanQuote() {
 
 const HUAINAN_QUOTE = registeredHuainanQuote();
 const HUAINAN_QUOTE_COMPACT = HUAINAN_QUOTE.replace(/\s+/g, '');
+const ELEMENT_MARKERS = { 木: '東方，木也', 火: '南方，火也', 土: '中央，土也', 金: '西方，金也', 水: '北方，水也' };
+
+function elementExcerpt(element) {
+  const starts = ELEMENT_NODES.map((name) => HUAINAN_QUOTE.indexOf(ELEMENT_MARKERS[name]));
+  if (starts.some((index) => index < 0)) throw new Error('登記 quote 缺少五行段落標記');
+  const index = ELEMENT_NODES.indexOf(element);
+  const start = starts[index];
+  const end = index + 1 < starts.length ? starts[index + 1] : HUAINAN_QUOTE.length;
+  const excerpt = HUAINAN_QUOTE.slice(start, end);
+  if (!excerpt || !HUAINAN_QUOTE.includes(excerpt)) throw new Error(`登記 quote 切不出 ${element} 句`);
+  return excerpt;
+}
 
 function compact(text) {
   return String(text || '').replace(/\s+/g, '');
 }
 
-function leftoverSelfWritten(cardText) {
+function leftoverSelfWritten(cardText, element) {
   let rest = compact(cardText);
   const allowed = [
-    HUAINAN_QUOTE_COMPACT,
+    compact(elementExcerpt(element)),
     compact(HONESTY),
     '我直接講：',
     '權威古籍來源',
@@ -268,29 +280,31 @@ async function clickElementOrb(page, sourceLabel) {
   const cardText = await card.innerText();
   const quoteCount = await card.locator('blockquote').count();
   const quoteText = quoteCount ? compact(await card.locator('blockquote').textContent()) : '';
-  const leftover = leftoverSelfWritten(cardText);
+  const excerpt = elementExcerpt(sourceLabel);
+  const excerptCompact = compact(excerpt);
+  const leftover = leftoverSelfWritten(cardText, sourceLabel);
   if (leftover) {
     throw new Error(`點閱 ${sourceLabel} 解說卡出現自寫文字：${leftover.slice(0, 40)}`);
   }
+  const visible = compact(cardText);
+  for (const other of ELEMENT_NODES) {
+    if (other === sourceLabel) continue;
+    if (visible.includes(compact(ELEMENT_MARKERS[other])) || quoteText.includes(compact(ELEMENT_MARKERS[other]))) {
+      throw new Error(`點閱 ${sourceLabel} 出現其他五行段落：${other}`);
+    }
+  }
   if (status === 'ready') {
-    if (quoteText !== HUAINAN_QUOTE_COMPACT) {
-      throw new Error(`點閱 ${sourceLabel} 原文未與登記 quote 逐字相同`);
+    if (quoteText !== excerptCompact) {
+      throw new Error(`點閱 ${sourceLabel} 原文未與登記 quote 中該五行句逐字相同`);
     }
-    if (!compact(cardText).includes(compact(`我直接講：${HUAINAN_QUOTE}`))) {
-      throw new Error(`點閱 ${sourceLabel} 結論未逐字帶出登記原文`);
+    if (!visible.includes(compact(`我直接講：${excerpt}`))) {
+      throw new Error(`點閱 ${sourceLabel} 結論未逐字帶出該五行原文`);
     }
-  } else if (sourceLabel === '土') {
-    if (compact(cardText) !== compact(HONESTY)) {
-      throw new Error('點閱 土 只能顯示登記原文或誠實句');
+    if (!HUAINAN_QUOTE.includes(excerpt)) {
+      throw new Error(`點閱 ${sourceLabel} 原文不是登記 quote 的子字串`);
     }
-  } else if (compact(cardText) !== compact(HONESTY) && quoteText !== HUAINAN_QUOTE_COMPACT) {
+  } else if (visible !== compact(HONESTY)) {
     throw new Error(`點閱 ${sourceLabel} 沒有已登記原文，也沒有誠實句`);
-  }
-  if (sourceLabel === '土' && status === 'ready' && quoteText !== HUAINAN_QUOTE_COMPACT) {
-    throw new Error('點閱 土 原文未與登記 quote 逐字相同');
-  }
-  if (sourceLabel === '土' && status !== 'ready' && compact(cardText) !== compact(HONESTY)) {
-    throw new Error('點閱 土 不可顯示登記原文或誠實句以外的文字');
   }
   const panelText = await panel.innerText();
   if (panelText.length < 20) throw new Error(`點閱 ${sourceLabel} 沒有展開白話解說`);

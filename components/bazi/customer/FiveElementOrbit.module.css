@@ -386,10 +386,18 @@
   word-break: keep-all !important;
   overflow-wrap: normal !important;
 }
+.explainWrap :global([data-honesty-sentence]),
+.panelFact [data-honesty-sentence] {
+  display: inline-block;
+  max-width: 100%;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
 .explainWrap :global([data-asura-explain='blocked'] p) {
-  font-size: 17px !important;
+  font-size: 15px !important;
   line-height: 1.6 !important;
   font-weight: 700 !important;
+  padding-right: 8px !important;
 }
 .explainWrap :global([data-asura-explain='blocked']) {
   padding: 12px !important;

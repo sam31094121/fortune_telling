@@ -35,6 +35,7 @@ import type { ZiweiBirthInput } from '@/lib/ziwei/engine';
 import type { EntertainmentTeacherId, EntertainmentTeacherResult } from '@/lib/ziwei-teacher/entertainment-types';
 import FiveElementPriorityCard from '@/components/FiveElementPriorityCard';
 import ScoreExplainCard from '@/components/ScoreExplainCard';
+import HonestySentence from '@/components/HonestySentence';
 import { noClassicExplainCard } from '@/lib/asura-score-explain';
 import MegaInputGuide from '@/components/MegaInputGuide';
 import { calculateBoneWeight, formatQian } from '@/lib/bone-weight';
@@ -851,7 +852,7 @@ function ZiweiSanFangPanel({ analysis }: { analysis?: InsightResult['ziweiSanFan
 
       {analysis.palaces.length === 0 ? (
         <div className="mt-8 border-l-2 border-amber-400 px-4 py-3 text-sm leading-7 text-amber-100">
-          <p className="font-semibold" data-honesty-sentence="true"><span className="whitespace-nowrap" data-honesty-phrase="記載">這段沒有古籍原典記載，</span><span className="whitespace-nowrap" data-honesty-phrase="亂編">我不亂編。</span></p>
+          <p className="font-semibold pr-2"><HonestySentence /></p>
           <p className="mt-1 text-xs text-amber-100/75">出生日期可以計算年、月、日，但命宮與三方四正必須先確認出生時辰。請選擇真實時辰後重新分析。</p>
         </div>
       ) : (
@@ -3872,7 +3873,7 @@ function ZiweiTwelvePalaceCards({
               fiveElement={fiveElement}
             />
           ) : (
-            <p className="mt-3 text-xs font-semibold leading-6 text-amber-200/80" data-honesty-sentence="true"><span className="whitespace-nowrap" data-honesty-phrase="記載">這段沒有古籍原典記載，</span><span className="whitespace-nowrap" data-honesty-phrase="亂編">我不亂編。</span></p>
+            <p className="mt-3 text-xs font-semibold leading-6 text-amber-200/80 pr-2"><HonestySentence /></p>
           )}
         </div>
       )}

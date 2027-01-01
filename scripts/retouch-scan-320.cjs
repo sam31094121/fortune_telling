@@ -253,6 +253,46 @@ function scanDom() {
       if (tops.length > 1) issues.wordBreak.push({ text: phrase, lines: tops.length, tag: el.tagName, reason: 'honesty-split' });
     }
   }
+  const honestyBoxes = [...document.querySelectorAll('[data-honesty-sentence], [data-asura-explain="blocked"]')];
+  for (const el of honestyBoxes) {
+    if (!visible(el)) continue;
+    const text = (el.innerText || '').replace(/\s+/g, '');
+    if (!text.includes('這段沒有古籍原典記載') && !text.includes('我不亂編')) continue;
+    const container = el.closest('[data-asura-explain]') || el.closest('section, article') || el.parentElement || el;
+    const style = getComputedStyle(container);
+    const box = container.getBoundingClientRect();
+    const padRight = parseFloat(style.paddingRight) || 0;
+    const borderRight = parseFloat(style.borderRightWidth) || 0;
+    const padLeft = parseFloat(style.paddingLeft) || 0;
+    const borderLeft = parseFloat(style.borderLeftWidth) || 0;
+    const contentRight = box.right - padRight - borderRight;
+    const contentLeft = box.left + padLeft + borderLeft;
+    if (padRight < 8) {
+      issues.textOverflow.push({ text: '誠實句右內距不足', padRight: Math.round(padRight), tag: container.tagName });
+    }
+    const walkerHonesty = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let honestyNode;
+    while ((honestyNode = walkerHonesty.nextNode())) {
+      const value = honestyNode.textContent || '';
+      for (let i = 0; i < value.length; i += 1) {
+        const ch = value[i];
+        if (/\s/.test(ch)) continue;
+        const range = document.createRange();
+        range.setStart(honestyNode, i);
+        range.setEnd(honestyNode, i + 1);
+        const rect = range.getClientRects()[0] || range.getBoundingClientRect();
+        if (!rect.width && !rect.height) continue;
+        if (rect.right > contentRight + 0.5 || rect.left < contentLeft - 0.5) {
+          issues.textOverflow.push({
+            text: `誠實句「${ch}」超出內容框`,
+            right: Math.round(rect.right),
+            contentRight: Math.round(contentRight),
+            tag: container.tagName,
+          });
+        }
+      }
+    }
+  }
   for (const phraseEl of document.querySelectorAll('[data-honesty-phrase]')) {
     if (!visible(phraseEl)) continue;
     const phrase = phraseEl.getAttribute('data-honesty-phrase') || '';
