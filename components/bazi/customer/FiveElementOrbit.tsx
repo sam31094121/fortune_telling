@@ -274,7 +274,7 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
                 <p className={styles.tenGodDetailHeading}>{detail.heading}</p>
               </div>
             )) : (
-              <p className={styles.panelFact}>這段沒有古籍原典記載，我不亂編。</p>
+              <p className={styles.panelFact} data-honesty-sentence="true"><span className="whitespace-nowrap" data-honesty-phrase="記載">這段沒有古籍原典記載，</span><span className="whitespace-nowrap" data-honesty-phrase="亂編">我不亂編。</span></p>
             )}
           </div>
         </div>

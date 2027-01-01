@@ -169,4 +169,11 @@ assert.doesNotMatch(dualGuide, /plaquesOnly/, '雙盤頁不得再只掛十神銘
 assert.match(baziChart, /DualChartTenGodGuide/, '雙盤八字卡須掛上同一套五行五圓點閱');
 assert.match(baziChart, /電話：0800-000-000/, '列印頁尾公司電話不得改動');
 
+const citations = read('components/classical-citations.ts');
+const explainSrc = read('lib/asura-score-explain.ts');
+assert.match(citations, /中央，土也，其帝黃帝，其佐后土，執繩而制四方。其神為鎮星，其獸黃龍，其音宮，其日戊己。/, '淮南子登記原文須含維基文庫土段');
+assert.doesNotMatch(citations, /其日丙丁。……西方/, '登記原文不得再用省略號跳過土段');
+assert.match(explainSrc, /ELEMENTS_IN_HUAINAN = new Set\(\['木', '火', '土', '金', '水'\]\)/, '土須列入可對讀五行');
+assert.doesNotMatch(explainSrc, /土未見於該段/, '不得再寫土未見於該段');
+
 console.log('bazi-five-elements-luxury: 全部通過');

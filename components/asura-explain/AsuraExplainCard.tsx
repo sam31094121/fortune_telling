@@ -49,6 +49,16 @@ function ElementText({ text }: { text: string }) {
   );
 }
 
+function HonestyMessage({ text }: { text: string }) {
+  if (text !== ASURA_EXPLAIN_NO_CLASSIC) return <>{text}</>;
+  return (
+    <span data-honesty-sentence="true">
+      <span className={styles.keepPhrase} data-honesty-phrase="記載">這段沒有古籍原典記載，</span>
+      <span className={styles.keepPhrase} data-honesty-phrase="亂編">我不亂編。</span>
+    </span>
+  );
+}
+
 function SourceItem({ source }: { source: AsuraExplainResolvedSource }) {
   return (
     <article className={styles.sourceItem} data-tradition={source.tradition}>
@@ -82,7 +92,7 @@ export default function AsuraExplainCard({ view }: { view: AsuraExplainCardView 
       view.message === ASURA_EXPLAIN_UNAVAILABLE ? ASURA_EXPLAIN_UNAVAILABLE : ASURA_EXPLAIN_NO_CLASSIC;
     return (
       <article className={styles.card} data-asura-explain="blocked">
-        <p className={styles.blocked}>{message}</p>
+        <p className={styles.blocked}><HonestyMessage text={message} /></p>
       </article>
     );
   }

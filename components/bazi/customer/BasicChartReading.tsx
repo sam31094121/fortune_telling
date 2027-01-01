@@ -4,7 +4,7 @@ import type { BaziCustomerView } from './adapter';
 /** 僅呈現已核對的排盤欄位；不引用被扣住的 AI 段落或喜用結論。 */
 export function BasicChartReading({ view }: { view: BaziCustomerView }) {
   if (!view.traditionalGate.coreReady) {
-    return <p className="text-sm leading-7">這段沒有古籍原典記載，我不亂編。</p>;
+    return <p className="text-sm leading-7" data-honesty-sentence="true"><span className="whitespace-nowrap" data-honesty-phrase="記載">這段沒有古籍原典記載，</span><span className="whitespace-nowrap" data-honesty-phrase="亂編">我不亂編。</span></p>;
   }
   const pillars = view.pillars.filter(p => !(view.hourUnknown && p.key === 'hour'));
   return <section aria-label="基礎命盤說明" className="space-y-3 text-sm leading-7">

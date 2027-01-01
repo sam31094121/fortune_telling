@@ -34,6 +34,17 @@ import { currentYearElementOf } from '@/lib/current-year-highlight';
  */
 
 const PILLAR_ORDER = ['year', 'month', 'day', 'hour'] as const;
+const PILLAR_CELL = 'align-top rounded-lg border border-amber-100/30';
+
+function HonestySentence({ text }: { text: string }) {
+  if (text !== '這段沒有古籍原典記載，我不亂編。') return <>{text}</>;
+  return (
+    <span data-honesty-sentence="true">
+      <span className="whitespace-nowrap" data-honesty-phrase="記載">這段沒有古籍原典記載，</span>
+      <span className="whitespace-nowrap" data-honesty-phrase="亂編">我不亂編。</span>
+    </span>
+  );
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }: { result: any; hourUnknown: boolean; chartOnly?: boolean }) {
@@ -113,16 +124,16 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
   // without interpretation/AI sections. Existing callers keep the full view.
   if (chartOnly || !interpretationReady) return <div className="space-y-4" data-bazi-raw-chart>
     <ScoreExplainCard view={noClassicExplainCard()} />
-    {!interpretationReady && <p className="rounded-xl border border-amber-200/20 bg-amber-100/[0.05] px-4 py-3 text-sm font-semibold leading-6 text-amber-50/85">{pc.traditionalInterpretationGate?.customerMessage ?? '這段沒有古籍原典記載，我不亂編。'}</p>}
+    {!interpretationReady && <p className="rounded-xl border border-amber-200/20 bg-amber-100/[0.05] px-4 py-3 text-sm font-semibold leading-6 text-amber-50/85"><HonestySentence text={pc.traditionalInterpretationGate?.customerMessage ?? '這段沒有古籍原典記載，我不亂編。'} /></p>}
     <p className="text-sm leading-7 text-white/70">{result.input.name || '命主'} · {result.input.gender === 'male' ? '男' : '女'}<HomeTranslatedText text={"· 國曆"} />{result.input.birthDate} · {result.input.birthTime}<HomeTranslatedText text={"（時辰代表時間）"} /></p>
     <p className="text-sm leading-7 text-white/70">{pc.calendar.lunarDate}<HomeTranslatedText text={"· 台灣標準時間（UTC+8）"} /></p>
-    <table className="w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-2xl border border-amber-100/40 text-center text-sm leading-7" aria-label="八字四柱表">
-      <thead><tr>{PILLAR_ORDER.map((key, index) => <th key={key} scope="col" className={`border-b border-amber-100/30 p-2 font-bold text-amber-50 ${index < PILLAR_ORDER.length - 1 ? 'border-r' : ''}`}>{pc.pillarDetails[key].label}</th>)}</tr></thead>
+    <table className="w-full table-fixed border-separate border-spacing-1 rounded-2xl border border-amber-100/40 p-1 text-center text-sm leading-7" aria-label="八字四柱表">
+      <thead><tr>{PILLAR_ORDER.map((key) => <th key={key} scope="col" className={`${PILLAR_CELL} p-2 font-bold text-amber-50`}>{pc.pillarDetails[key].label}</th>)}</tr></thead>
       <tbody>
-        <tr>{PILLAR_ORDER.map((key, index) => <td key={key} className={`border-b border-amber-100/30 px-1 py-4 font-serif text-2xl text-amber-100 ${index < PILLAR_ORDER.length - 1 ? 'border-r' : ''}`}>{pillarGlyph(key)}</td>)}</tr>
-        <tr>{PILLAR_ORDER.map((key, index) => <td key={key} className={`border-b border-amber-100/30 p-1 sm:p-2 ${index < PILLAR_ORDER.length - 1 ? 'border-r' : ''}`}><small className="mb-1.5 flex flex-col items-center text-[11px] font-bold leading-4 text-[#e4c98a]"><span className="whitespace-nowrap" data-word-label="天干"><HomeTranslatedText text={"天干"} /></span><span className="whitespace-nowrap" data-word-label="十神"><HomeTranslatedText text={"十神"} /></span></small><span className="whitespace-nowrap text-[15px] font-semibold text-[#f6efe0]" data-word-label={pc.pillarDetails[key].stemTenGod}>{pc.pillarDetails[key].stemTenGod}</span></td>)}</tr>
-        <tr>{PILLAR_ORDER.map((key, index) => <td key={key} className={`border-b border-amber-100/30 p-1 sm:p-2 ${index < PILLAR_ORDER.length - 1 ? 'border-r' : ''}`}><small className="mb-1.5 block whitespace-nowrap text-[11px] font-bold leading-4 text-[#e4c98a]" data-word-label="藏干"><HomeTranslatedText text={"藏干"} /></small>{(pc.hiddenStemStructure[key] ?? []).map((h: { stem: string; tenGod: string }) => <span key={h.stem} className="mt-1 flex flex-col items-center text-[15px] leading-5 text-[#f6efe0]"><span className="whitespace-nowrap font-semibold" data-word-label={`${h.stem}·`}>{h.stem} ·</span><span className="whitespace-nowrap font-semibold" data-word-label={h.tenGod}>{h.tenGod}</span></span>)}</td>)}</tr>
-        <tr>{PILLAR_ORDER.map((key, index) => <td key={key} className={`p-1 sm:p-2 ${index < PILLAR_ORDER.length - 1 ? 'border-r border-amber-100/30' : ''}`}><small className="mb-1.5 flex flex-col items-center text-[11px] font-bold leading-4 text-[#e4c98a]"><span className="whitespace-nowrap" data-word-label="十二"><HomeTranslatedText text={"十二"} /></span><span className="whitespace-nowrap" data-word-label="長生"><HomeTranslatedText text={"長生"} /></span></small><span className="whitespace-nowrap text-[15px] font-semibold text-[#f6efe0]" data-word-label={pc.twelveStages[key]}>{pc.twelveStages[key]}</span></td>)}</tr>
+        <tr>{PILLAR_ORDER.map((key) => <td key={key} className={`${PILLAR_CELL} px-1 py-4 font-serif text-2xl text-amber-100`}>{pillarGlyph(key)}</td>)}</tr>
+        <tr>{PILLAR_ORDER.map((key) => <td key={key} className={`${PILLAR_CELL} p-1 sm:p-2`}><small className="mb-1.5 flex flex-col items-center text-[11px] font-bold leading-4 text-[#e4c98a]"><span className="whitespace-nowrap" data-word-label="天干"><HomeTranslatedText text={"天干"} /></span><span className="whitespace-nowrap" data-word-label="十神"><HomeTranslatedText text={"十神"} /></span></small><span className="whitespace-nowrap text-[15px] font-semibold text-[#f6efe0]" data-word-label={pc.pillarDetails[key].stemTenGod}>{pc.pillarDetails[key].stemTenGod}</span></td>)}</tr>
+        <tr>{PILLAR_ORDER.map((key) => <td key={key} className={`${PILLAR_CELL} p-1 sm:p-2`}><small className="mb-1.5 block whitespace-nowrap text-[11px] font-bold leading-4 text-[#e4c98a]" data-word-label="藏干"><HomeTranslatedText text={"藏干"} /></small>{(pc.hiddenStemStructure[key] ?? []).map((h: { stem: string; tenGod: string }) => <span key={h.stem} className="mt-1 flex flex-col items-center text-[15px] leading-5 text-[#f6efe0]"><span className="whitespace-nowrap font-semibold" data-word-label={`${h.stem}·`}>{h.stem} ·</span><span className="whitespace-nowrap font-semibold" data-word-label={h.tenGod}>{h.tenGod}</span></span>)}</td>)}</tr>
+        <tr>{PILLAR_ORDER.map((key) => <td key={key} className={`${PILLAR_CELL} p-1 sm:p-2`}><small className="mb-1.5 flex flex-col items-center text-[11px] font-bold leading-4 text-[#e4c98a]"><span className="whitespace-nowrap" data-word-label="十二"><HomeTranslatedText text={"十二"} /></span><span className="whitespace-nowrap" data-word-label="長生"><HomeTranslatedText text={"長生"} /></span></small><span className="whitespace-nowrap text-[15px] font-semibold text-[#f6efe0]" data-word-label={pc.twelveStages[key]}>{pc.twelveStages[key]}</span></td>)}</tr>
       </tbody>
     </table>
     {shenShaSummary}

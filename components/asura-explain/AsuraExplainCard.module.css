@@ -15,7 +15,7 @@
   border: 1px solid #8a7344;
   border-radius: 12px;
   overflow-wrap: anywhere;
-  word-break: break-word;
+  word-break: keep-all;
 }
 
 .firstLine,
@@ -29,7 +29,12 @@
 .sourceHeading {
   margin: 0;
   overflow-wrap: anywhere;
-  word-break: break-word;
+  word-break: keep-all;
+}
+
+.keepPhrase {
+  white-space: nowrap;
+  word-break: keep-all;
 }
 
 .firstLine {

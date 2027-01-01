@@ -380,6 +380,12 @@
   overflow-wrap: break-word !important;
   line-break: strict !important;
 }
+.explainWrap :global([data-honesty-phrase]),
+.panelFact [data-honesty-phrase] {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
 .explainWrap :global([data-asura-explain='blocked'] p) {
   font-size: 17px !important;
   line-height: 1.6 !important;

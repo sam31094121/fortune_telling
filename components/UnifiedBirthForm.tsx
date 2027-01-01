@@ -223,7 +223,9 @@ export function HourBranchSelector({ value, unknown, missing, requireExplicitPic
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onChange(branch)}
-                  className={`relative min-h-[88px] rounded-xl border px-3 py-4 text-left transition-all active:scale-[0.97] ${selected ? 'border-cyan-200 bg-cyan-400/20 text-cyan-100 shadow-[0_0_18px_rgba(255,255,255,0.18)]' : 'border-white/10 bg-white/5 hover:border-cyan-300/50 hover:bg-cyan-400/10'}`}
+                  data-hour-card={branch}
+                  data-hour-selected={selected ? 'true' : 'false'}
+                  className={`relative min-h-[88px] rounded-xl border px-3 py-4 text-left transition-all active:scale-[0.97] ${selected ? 'border-cyan-200 bg-cyan-400/20 text-cyan-100 shadow-[0_0_18px_rgba(255,255,255,0.18)]' : 'border-white/10 bg-white/5'}`}
                 >
                   {selected && <span aria-hidden="true" className="absolute right-1.5 top-1.5 text-[11px] font-black leading-none text-cyan-100">✓</span>}
                   <p className={`whitespace-nowrap text-base font-black sm:text-lg ${selected ? 'text-cyan-100' : 'text-[color:var(--text-main)]'}`} data-word-label={item.label}><HomeTranslatedText text={item.label} /></p>

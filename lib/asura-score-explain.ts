@@ -15,13 +15,13 @@ const HUAINAN_INDEX = STAR_BEASTS_CITATIONS.findIndex((entry) => entry.book === 
 const HUAINAN = HUAINAN_INDEX >= 0 ? STAR_BEASTS_CITATIONS[HUAINAN_INDEX] : null;
 const HUAINAN_ID = HUAINAN_INDEX >= 0 ? `star-beasts-${HUAINAN_INDEX + 1}` : '';
 
-const ELEMENTS_IN_HUAINAN = new Set(['木', '火', '金', '水']);
+const ELEMENTS_IN_HUAINAN = new Set(['木', '火', '土', '金', '水']);
 
 export function noClassicExplainCard(): AsuraExplainCardView {
   return buildAsuraExplainCard(null);
 }
 
-/** 木火金水可對讀已登記《淮南子》〈天文訓〉原文；土未見於該段，只顯示誠實句。 */
+/** 木火土金水可對讀已登記《淮南子》〈天文訓〉原文；沒有登記原文時只顯示誠實句。 */
 export function fiveElementExplainCard(element: string): AsuraExplainCardView {
   if (!HUAINAN || !ELEMENTS_IN_HUAINAN.has(element)) return noClassicExplainCard();
   const quote = String(HUAINAN.quote ?? '').trim();

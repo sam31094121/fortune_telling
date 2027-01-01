@@ -2,8 +2,9 @@
 /**
  * /bazi 五行大卡片：production 實測零重疊、零橫向捲軸、零 Console 錯誤，並輸出四張截圖。
  */
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const BASE = (process.env.SCREEN_HEALTH_BASE_URL || 'http://localhost:8888').replace(/\/$/, '');
@@ -12,6 +13,44 @@ mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 const ELEMENT_NODES = ['木', '火', '土', '金', '水'];
 const DISPLAY_NODES = ['風', '火', '地', '空', '水'];
+const HONESTY = '這段沒有古籍原典記載，我不亂編。';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function registeredHuainanQuote() {
+  const src = readFileSync(path.join(ROOT, 'components/classical-citations.ts'), 'utf8');
+  const block = src.split("book: '《淮南子》'")[1] || '';
+  const match = block.match(/quote: '([^']+)'/);
+  if (!match) throw new Error('找不到已登記《淮南子》quote');
+  return match[1];
+}
+
+const HUAINAN_QUOTE = registeredHuainanQuote();
+const HUAINAN_QUOTE_COMPACT = HUAINAN_QUOTE.replace(/\s+/g, '');
+
+function compact(text) {
+  return String(text || '').replace(/\s+/g, '');
+}
+
+function leftoverSelfWritten(cardText) {
+  let rest = compact(cardText);
+  const allowed = [
+    HUAINAN_QUOTE_COMPACT,
+    compact(HONESTY),
+    '我直接講：',
+    '權威古籍來源',
+    '展開來源',
+    '收合來源',
+    '淮南子',
+    '《淮南子》',
+    '卷三〈天文訓〉',
+    '維基文庫原典〈天文訓〉',
+    '西方經典',
+  ];
+  for (const piece of allowed) rest = rest.split(compact(piece)).join('');
+  rest = rest.replace(/https?:\/\/[^\s]+/g, '');
+  rest = rest.replace(/[A-Za-z0-9:/._?&=%#\-]+/g, '');
+  return rest.replace(/[，。、；：！？「」『』（）()《》〈〉·\s]/g, '');
+}
 
 async function fillChart(page) {
   await page.goto(`${BASE}/bazi`, { waitUntil: 'networkidle' });
@@ -222,17 +261,43 @@ async function measure(page, label) {
 async function clickElementOrb(page, sourceLabel) {
   await page.locator(`[data-bazi-orbit-node="${sourceLabel}"]`).click();
   await page.locator('[data-bazi-reading-panel="true"]').waitFor();
-  const panel = await page.locator('[data-bazi-reading-panel="true"]').innerText();
-  if (panel.length < 20) throw new Error(`點閱 ${sourceLabel} 沒有展開白話解說`);
-  const honesty = '這段沒有古籍原典記載，我不亂編。';
-  const registeredQuote = panel.includes('淮南子') || panel.includes('東方，木也') || panel.includes('南方，火也') || panel.includes('西方，金也') || panel.includes('北方，水也');
-  if (!registeredQuote && !panel.includes(honesty)) {
+  const panel = page.locator('[data-bazi-reading-panel="true"]');
+  const card = panel.locator('[data-asura-explain]');
+  await card.waitFor();
+  const status = await card.getAttribute('data-asura-explain');
+  const cardText = await card.innerText();
+  const quoteCount = await card.locator('blockquote').count();
+  const quoteText = quoteCount ? compact(await card.locator('blockquote').textContent()) : '';
+  const leftover = leftoverSelfWritten(cardText);
+  if (leftover) {
+    throw new Error(`點閱 ${sourceLabel} 解說卡出現自寫文字：${leftover.slice(0, 40)}`);
+  }
+  if (status === 'ready') {
+    if (quoteText !== HUAINAN_QUOTE_COMPACT) {
+      throw new Error(`點閱 ${sourceLabel} 原文未與登記 quote 逐字相同`);
+    }
+    if (!compact(cardText).includes(compact(`我直接講：${HUAINAN_QUOTE}`))) {
+      throw new Error(`點閱 ${sourceLabel} 結論未逐字帶出登記原文`);
+    }
+  } else if (sourceLabel === '土') {
+    if (compact(cardText) !== compact(HONESTY)) {
+      throw new Error('點閱 土 只能顯示登記原文或誠實句');
+    }
+  } else if (compact(cardText) !== compact(HONESTY) && quoteText !== HUAINAN_QUOTE_COMPACT) {
     throw new Error(`點閱 ${sourceLabel} 沒有已登記原文，也沒有誠實句`);
   }
-  if (!panel.includes('此五行所屬十神')) {
+  if (sourceLabel === '土' && status === 'ready' && quoteText !== HUAINAN_QUOTE_COMPACT) {
+    throw new Error('點閱 土 原文未與登記 quote 逐字相同');
+  }
+  if (sourceLabel === '土' && status !== 'ready' && compact(cardText) !== compact(HONESTY)) {
+    throw new Error('點閱 土 不可顯示登記原文或誠實句以外的文字');
+  }
+  const panelText = await panel.innerText();
+  if (panelText.length < 20) throw new Error(`點閱 ${sourceLabel} 沒有展開白話解說`);
+  if (!panelText.includes('此五行所屬十神')) {
     throw new Error(`點閱 ${sourceLabel} 沒有列出所屬十神`);
   }
-  return panel;
+  return panelText;
 }
 
 async function runViewport(browser, viewport, shotName, { print = false, click = false, grayscale = false } = {}) {

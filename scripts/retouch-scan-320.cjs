@@ -206,6 +206,64 @@ function scanDom() {
     }
     if (tops.length > 1) issues.wordBreak.push({ text: chars.map((item) => item.ch).join(''), lines: tops.length, tag: el.tagName });
   }
+
+  function charTops(root, phrase) {
+    const chars = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let textNode;
+    let seen = '';
+    while ((textNode = walker.nextNode())) {
+      const text = textNode.textContent || '';
+      for (let i = 0; i < text.length; i += 1) {
+        seen += text[i];
+        if (!phrase.includes(text[i]) && !/[\u3400-\u9fff]/.test(text[i])) continue;
+        const range = document.createRange();
+        range.setStart(textNode, i);
+        range.setEnd(textNode, i + 1);
+        const rect = range.getClientRects()[0] || range.getBoundingClientRect();
+        if (!rect.width && !rect.height) continue;
+        chars.push({ ch: text[i], top: Math.round(rect.top) });
+      }
+    }
+    const joined = chars.map((item) => item.ch).join('');
+    const start = joined.indexOf(phrase);
+    if (start < 0) return null;
+    return chars.slice(start, start + phrase.length);
+  }
+
+  const honestyPhrases = ['記載', '亂編'];
+  const honestyCompact = '這段沒有古籍原典記載，我不亂編。';
+  const honestyRoots = [...document.querySelectorAll('[data-honesty-sentence], [data-asura-explain="blocked"], p')];
+  const seenHonesty = new Set();
+  for (const el of honestyRoots) {
+    if (!visible(el) || seenHonesty.has(el)) continue;
+    const text = (el.innerText || '').replace(/\s+/g, '');
+    if (text !== honestyCompact && !text.includes(honestyCompact)) continue;
+    seenHonesty.add(el);
+    for (const phrase of honestyPhrases) {
+      const chars = charTops(el, phrase);
+      if (!chars || chars.length < phrase.length) {
+        issues.wordBreak.push({ text: phrase, lines: 0, tag: el.tagName, reason: 'honesty-missing' });
+        continue;
+      }
+      const tops = [];
+      for (const item of chars) {
+        if (!tops.some((top) => Math.abs(top - item.top) <= 4)) tops.push(item.top);
+      }
+      if (tops.length > 1) issues.wordBreak.push({ text: phrase, lines: tops.length, tag: el.tagName, reason: 'honesty-split' });
+    }
+  }
+  for (const phraseEl of document.querySelectorAll('[data-honesty-phrase]')) {
+    if (!visible(phraseEl)) continue;
+    const phrase = phraseEl.getAttribute('data-honesty-phrase') || '';
+    const chars = charTops(phraseEl, phrase);
+    if (!chars) continue;
+    const tops = [];
+    for (const item of chars) {
+      if (!tops.some((top) => Math.abs(top - item.top) <= 4)) tops.push(item.top);
+    }
+    if (tops.length > 1) issues.wordBreak.push({ text: phrase, lines: tops.length, tag: phraseEl.tagName, reason: 'honesty-phrase' });
+  }
   return issues;
 }
 
