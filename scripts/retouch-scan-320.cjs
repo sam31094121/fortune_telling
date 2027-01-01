@@ -179,7 +179,7 @@ function scanDom() {
   const labelSelector = 'th, h1, h2, h3, h4, button, button p, small, label, [data-word-label]';
   for (const el of document.querySelectorAll(labelSelector)) {
     if (!visible(el)) continue;
-    if (el.matches('button') && el.querySelector('p, [data-word-label]')) continue;
+    if (el.querySelector('[data-word-label], p, small')) continue;
     const chars = [];
     const walkerLabel = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let textNode;
