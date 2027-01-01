@@ -73,7 +73,7 @@ const guestText = JSON.stringify({
   })),
   classicalUnavailable: output.classicalUnavailable,
   asuraCards: output.asuraCards,
-  classicalAsuraCards: output.classicalAsuraCards,
+  classicalExplainCards: output.classicalExplainCards,
 });
 
 const guestTextWithoutUrls = guestText.replace(/https?:\/\/[^"\\]+/g, '');
@@ -108,13 +108,25 @@ for (const card of output.asuraCards ?? []) {
   assert.ok(card.sourceEnglish, `${card.title} 缺少英文原文`);
 }
 
-if (output.classicalAsuraCards?.length) {
-  for (const card of output.classicalAsuraCards) {
-    assert.equal(card.title.startsWith('【') && card.title.endsWith('】'), true);
-    assert.equal(card.speech.startsWith('我直接講：'), true);
-    assert.equal(card.sourceHeading, '權威古籍來源');
-    assert.ok(card.sourceOriginal, `${card.title} 缺少周易注疏原文`);
-    assert.ok(card.sourceCitation.includes('周易注疏'), `${card.title} 缺少周易注疏出處`);
+assert.equal(guestText.includes('暫時無法取得這段《周易注疏》的已核定白話。'), false, '易經卡不得再寫未核定白話句');
+assert.ok(output.classicalExplainCards?.length, '易經結果要有共用解說卡');
+if (output.classicalPassages?.length) {
+  assert.equal(output.classicalExplainCards?.length, output.classicalPassages.length, '有原文時易經卡數量須對上古籍段');
+}
+for (const [index, card] of (output.classicalExplainCards ?? []).entries()) {
+  if (output.classicalPassages?.length) {
+    assert.equal(card.status, 'ready', '有已核定原文時不得改用無原典句');
+  }
+  if (card.status === 'ready') {
+    const passage = output.classicalPassages?.[index];
+    assert.equal(card.firstLine.startsWith('我直接講：'), true);
+    assert.equal(card.sources[0].quote, card.conclusion, '易經卡結論必須是已核定原文');
+    if (passage) assert.equal(card.conclusion, passage.text, '易經卡結論必須逐字等於古籍原文');
+    assert.ok(card.sources[0].title.includes('周易注疏'), '易經卡缺少周易注疏書名');
+    assert.ok(card.sources[0].chapter, '易經卡缺少爻題');
+    assert.ok(card.sources[0].url.startsWith('http'), '易經卡缺少出處連結');
+  } else {
+    assert.equal(card.message, '這段沒有古籍原典記載，我不亂編。');
   }
 }
 

@@ -20,8 +20,8 @@ Each of the 78 card faces used by this site was checked through the Wikimedia
 Commons API imageinfo extmetadata fields LicenseShortName, Copyrighted, Artist,
 and DateTimeOriginal. Every file is marked LicenseShortName = Public domain,
 Copyrighted = False, and Artist = Pamela Colman Smith. The site delivers
-300-pixel-wide WebP copies under public/tarot/rws-1909/. These files are scans
-of the original public-domain deck, not modern redraws or recolors.
+WebP copies 363 to 382 pixels wide and 640 pixels tall under public/tarot/rws-1909/.
+These files are scans of the original public-domain deck, not modern redraws or recolors.
 
 The previous third-party MIT card faces, card back, and sound effects are no
 longer used by the site.

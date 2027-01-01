@@ -1,7 +1,6 @@
-import type { TarotAsuraCardView, TarotClassicalPassageView, TarotMeaningSource, TarotOrientation } from '@/features/tarot/types';
+import type { TarotAsuraCardView, TarotMeaningSource, TarotOrientation } from '@/features/tarot/types';
 
 export const TAROT_ASURA_HEDGE_WORDS = ['可能', '也許', '或許', '大概'] as const;
-export const TAROT_CLASSICAL_VERNACULAR_UNAVAILABLE = '暫時無法取得這段《周易注疏》的已核定白話。';
 
 function assertNoHedgeWords(text: string, label: string) {
   for (const word of TAROT_ASURA_HEDGE_WORDS) {
@@ -48,25 +47,4 @@ export function withTarotSpreadPosition(card: TarotAsuraCardView, positionLabel:
     id: `${positionLabel}-${cardName}-${orientation}`,
     title: `【${positionLabel}・${cardName}・${orientationLabel}】`,
   };
-}
-
-export function buildClassicalAsuraView(input: {
-  hexagramName: string;
-  passage: TarotClassicalPassageView;
-}): TarotAsuraCardView {
-  const speech = `我直接講：${TAROT_CLASSICAL_VERNACULAR_UNAVAILABLE}`;
-  const view: TarotAsuraCardView = {
-    id: input.passage.id,
-    title: `【${input.hexagramName}】`,
-    speech,
-    sourceHeading: '權威古籍來源',
-    sourceBook: '《周易注疏（四庫全書本）》',
-    sourceChapter: input.passage.title,
-    sourceEnglish: '',
-    sourceCitation: input.passage.citation,
-    sourceUrl: input.passage.url,
-    sourceOriginal: input.passage.text,
-  };
-  assertNoHedgeWords(`${view.title}${view.speech}`, view.title);
-  return view;
 }

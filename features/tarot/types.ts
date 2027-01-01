@@ -1,3 +1,5 @@
+import type { AsuraExplainCardView } from '@/lib/asura-explain/types';
+
 export const TAROT_VISIBLE_DECK_COUNT = 12;
 
 export type TarotQuestionCategoryId =
@@ -323,7 +325,7 @@ export type TarotInterpretationOutput = {
   classicalPassages?: TarotClassicalPassageView[];
   classicalUnavailable?: string;
   asuraCards?: TarotAsuraCardView[];
-  classicalAsuraCards?: TarotAsuraCardView[];
+  classicalExplainCards?: AsuraExplainCardView[];
 };
 
 export type TarotReadinessItem = {

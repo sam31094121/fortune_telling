@@ -1,8 +1,10 @@
 'use client';
 
+import AsuraExplainCard from '@/components/asura-explain/AsuraExplainCard';
 import { useCardWait } from '@/components/useCardWait';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TarotAsuraCard } from '@/features/tarot/components/TarotAsuraCard';
+import { ASURA_EXPLAIN_NO_CLASSIC, type AsuraExplainCardView } from '@/lib/asura-explain/types';
 import { TAROT_CARD_BACK_URL } from '@/features/tarot/constants/cardBack';
 import { withTarotSpreadPosition } from '@/features/tarot/services/asura-presentation';
 import type { TarotCard, TarotDeckCard, TarotReadingScope } from '@/features/tarot/types';
@@ -499,18 +501,17 @@ export default function TarotOriginalFortuneTeller({
               <div className="rounded-[28px] border border-amber-300/35 bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.22),rgba(16,185,129,0.12)_42%,rgba(15,23,42,0.88)_100%)] p-5 shadow-[0_0_44px_rgba(251,191,36,0.16)]">
                 <p className="text-[11px] font-black tracking-[0.22em] text-amber-200">本次問題</p>
                 <p className="mt-3 text-base font-semibold leading-8 text-amber-50">{aiReading.interpretation.questionTitle || question}</p>
-                {aiReading.interpretation.classicalUnavailable ? (
-                  <p className="mt-4 text-base font-semibold leading-8 text-amber-50">{aiReading.interpretation.classicalUnavailable}</p>
-                ) : (
-                  <div className="mt-4 space-y-3">
-                    {aiReading.interpretation.classicalHexagramName && (
-                      <p className="text-base font-black leading-7 text-amber-50">本卦：{aiReading.interpretation.classicalHexagramName}</p>
-                    )}
-                    {aiReading.interpretation.classicalAsuraCards?.map((card) => (
-                      <TarotAsuraCard key={card.id} card={card} />
-                    ))}
-                  </div>
-                )}
+                <div className="mt-4 space-y-3">
+                  {aiReading.interpretation.classicalHexagramName && !aiReading.interpretation.classicalUnavailable && (
+                    <p className="text-base font-black leading-7 text-amber-50">本卦：{aiReading.interpretation.classicalHexagramName}</p>
+                  )}
+                  {(aiReading.interpretation.classicalExplainCards?.length
+                    ? aiReading.interpretation.classicalExplainCards
+                    : [{ status: 'blocked', message: ASURA_EXPLAIN_NO_CLASSIC } satisfies AsuraExplainCardView]
+                  ).map((card, index) => (
+                    <AsuraExplainCard key={`classical-${index}`} view={card} />
+                  ))}
+                </div>
               </div>
 
             </div>

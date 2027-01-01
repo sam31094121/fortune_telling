@@ -1,11 +1,13 @@
 import { TAROT_CARDS } from '@/features/tarot/data/cards';
-import { buildClassicalAsuraView, buildTarotCardAsuraView } from '@/features/tarot/services/asura-presentation';
+import { buildTarotCardAsuraView } from '@/features/tarot/services/asura-presentation';
 import {
   type TarotClassicalPassageView,
   type TarotInterpretationCardInput,
   type TarotInterpretationInput,
   type TarotInterpretationOutput,
 } from '@/features/tarot/types';
+import { buildAsuraExplainCard } from '@/lib/asura-explain/build-card';
+import { ASURA_EXPLAIN_NO_CLASSIC, ASURA_EXPLAIN_OPENING, type AsuraExplainCardView } from '@/lib/asura-explain/types';
 import { readClassicalPassages } from '@/lib/iching-classical-reading';
 import { castHexagram, describeHexagramLines } from '@/lib/iching-engine';
 import { CLASSICAL_SOURCE_UNAVAILABLE } from '@/lib/iching-wikisource-source-gate';
@@ -72,6 +74,22 @@ function buildClassicalView(question: string, cards: TarotInterpretationCardInpu
   }
 }
 
+function buildClassicalExplainCards(passages: TarotClassicalPassageView[] | undefined): AsuraExplainCardView[] {
+  if (!passages?.length) {
+    return [{ status: 'blocked', message: ASURA_EXPLAIN_NO_CLASSIC }];
+  }
+  return passages.map((passage) => {
+    const quote = passage.text.trim();
+    if (!quote) return { status: 'blocked', message: ASURA_EXPLAIN_NO_CLASSIC };
+    return buildAsuraExplainCard({
+      opening: ASURA_EXPLAIN_OPENING,
+      conclusion: { sourceId: passage.id, text: quote },
+      sources: [{ id: passage.id, quote }],
+      method: 'classic',
+    });
+  });
+}
+
 export function generateTarotInterpretation(input: TarotInterpretationInput): TarotInterpretationOutput {
   const question = input.question.trim();
   const drawnCards = getDrawnCards(input);
@@ -101,12 +119,7 @@ export function generateTarotInterpretation(input: TarotInterpretationInput): Ta
       positionLabel: card.positionLabel,
     });
   });
-  const classicalAsuraCards = classical.classicalHexagramName && classical.classicalPassages
-    ? classical.classicalPassages.map((passage) => buildClassicalAsuraView({
-      hexagramName: classical.classicalHexagramName as string,
-      passage,
-    }))
-    : [];
+  const classicalExplainCards = buildClassicalExplainCards(classical.classicalPassages);
 
   return {
     summary: question,
@@ -121,7 +134,7 @@ export function generateTarotInterpretation(input: TarotInterpretationInput): Ta
     analysisMatrix: classicalLines,
     questionTitle: question,
     asuraCards,
-    classicalAsuraCards,
+    classicalExplainCards,
     ...classical,
   };
 }
