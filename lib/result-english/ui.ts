@@ -72,7 +72,7 @@ export const RESULT_UI_EN: Record<string, string> = {
 
 /** Pearl names and titles by element key (MATCH_PEARL_META in page.tsx). */
 export const PEARL_NAME_EN: Record<string, string> = {
-  space: 'Star-Abyss Metal Orb', air: 'Azure Gale Orb', water: 'Tidal Echo Orb', fire: 'Ember-Star Karmic Fire Orb', earth: 'Earth-Vein Amber Orb',
+  space: 'Star-Abyss Void Orb', air: 'Azure Gale Orb', water: 'Tidal Echo Orb', fire: 'Ember-Star Karmic Fire Orb', earth: 'Earth-Vein Amber Orb',
 };
 export const PEARL_TITLE_EN: Record<string, string> = {
   space: 'Boundaries and perspective', air: 'Communication and understanding', water: 'Emotion and repair', fire: 'Warmth and momentum', earth: 'Stability and commitment',
