@@ -215,7 +215,6 @@ function pickBaziDailyTarotCard(result: ReturnType<typeof analyzeBazi>) {
     imageUrl: card.imageUrl,
     uprightMeaning: card.uprightMeaning,
     uprightKeywords: card.uprightKeywords,
-    reflectionPrompt: card.reflectionPrompt,
     bridge: `今日運勢卡依你的${result.dayMaster.element}日主（${result.dayMaster.stem}）與「${structure}」命盤格局判定，每日固定一張，24 小時後才會依當日日期重新判定。`,
   };
 }
