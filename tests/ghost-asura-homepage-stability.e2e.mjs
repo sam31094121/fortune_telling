@@ -10,7 +10,7 @@ const base=process.env.SCREEN_HEALTH_BASE_URL||'http://localhost:8888';
 const profile=mkdtempSync(path.join(os.tmpdir(),'asura-homepage-qa-'));
 const executable=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].find(p=>p&&existsSync(p));
 assert(executable,'Chrome required');
-const chrome=spawn(executable,['--headless=new','--remote-debugging-port=0',`--user-data-dir=${profile}`,'--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe']});
+const chrome=spawn(executable,['--headless=new', '--mute-audio','--remote-debugging-port=0',`--user-data-dir=${profile}`,'--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe']});
 let browser,page,lastRequest=0;
 async function connect(url){const ws=new WebSocket(url),pending=new Map(),handlers=[];let n=0;await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.j(new Error(m.error.message)):p.r(m.result);}}else handlers.forEach(h=>h(m));};return{send(method,params={}){return new Promise((r,j)=>{const id=++n;pending.set(id,{r,j});ws.send(JSON.stringify({id,method,params}));});},on(h){handlers.push(h);},close(){ws.close();}};}
 async function evaluate(expression){const r=await page.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}

@@ -12,7 +12,7 @@ const port = 9700 + Math.floor(Math.random() * 150);
 const profile = mkdtempSync(path.join(os.tmpdir(), 'match3-mobile-review-'));
 const output = process.env.MATCH3_SOUND_OUTPUT || path.join(os.tmpdir(),'match3-sound-acceptance-20261031');
 mkdirSync(output, { recursive: true });
-const browser = spawn(edgePath, ['--headless=new', '--no-first-run', '--disable-default-apps', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+const browser = spawn(edgePath, ['--headless=new', '--mute-audio', '--no-first-run', '--disable-default-apps', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const results = []; let ws; const errors = [];
 try {
