@@ -17,6 +17,8 @@ type Props = {
   overlayClassName?: string;
   buttonClassName?: string;
   showName?: boolean;
+  /** Catalog lookup name when the visible beast.name has already been translated. */
+  catalogName?: string;
   /** Optional display labels (e.g. English on /match); omitted = the original Chinese copy. */
   labels?: {
     adult: string;
@@ -40,6 +42,7 @@ export default function StarBeastLineageReveal({
   overlayClassName = '',
   buttonClassName = '',
   showName = true,
+  catalogName,
   labels,
 }: Props) {
   const [view, setView] = useState<'adult' | 'child'>('adult');
@@ -50,7 +53,7 @@ export default function StarBeastLineageReveal({
 
   return (
     <div className={`relative ${className}`} aria-live="polite">
-      <CatalogBeastCard name={beast.name} young={!isAdult} />
+      <CatalogBeastCard name={catalogName || beast.name} young={!isAdult} />
       <div className="relative bg-slate-950/90 p-3">
         <p className="text-xs font-black tracking-[0.14em] text-amber-100/90">{label}</p>
         {showName && <p className="mt-0.5 text-xs font-black text-white">{beast.name}</p>}

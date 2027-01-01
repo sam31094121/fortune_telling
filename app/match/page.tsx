@@ -682,12 +682,16 @@ function BaziBeastPairCards({
   personBName,
   personABirthDate,
   personBBirthDate,
+  catalogNameA,
+  catalogNameB,
 }: {
   foundation?: BaziMatchFoundation;
   personAName: string;
   personBName: string;
   personABirthDate?: string;
   personBBirthDate?: string;
+  catalogNameA?: string;
+  catalogNameB?: string;
 }) {
   const resultUi = useResultUi();
   const beastA = foundation?.personA.beastCard;
@@ -695,12 +699,12 @@ function BaziBeastPairCards({
   if (!beastA || !beastB) return null;
 
   const cards = [
-    { label: '第一位・我的八字神獸', name: personAName, age: getAgeFromBirthDate(personABirthDate), beast: beastA, tone: 'violet' },
-    { label: '第二位・對方的八字神獸', name: personBName, age: getAgeFromBirthDate(personBBirthDate), beast: beastB, tone: 'amber' },
+    { label: '第一位・我的八字神獸', name: personAName, age: getAgeFromBirthDate(personABirthDate), beast: beastA, catalogName: catalogNameA, tone: 'violet' },
+    { label: '第二位・對方的八字神獸', name: personBName, age: getAgeFromBirthDate(personBBirthDate), beast: beastB, catalogName: catalogNameB, tone: 'amber' },
   ] as const;
 
   return (
-    <section className="fortune-card relative overflow-hidden border border-cyan-100/20 bg-[radial-gradient(circle_at_18%_0%,rgba(34,211,238,0.14),transparent_37%),radial-gradient(circle_at_82%_0%,rgba(251,191,36,0.12),transparent_37%),linear-gradient(145deg,rgba(15,23,42,0.98),rgba(17,24,39,0.95))] p-3 shadow-[0_20px_56px_rgba(0,0,0,0.28)] sm:p-5">
+    <section className="match-beast-pair-section fortune-card relative overflow-hidden border border-cyan-100/20 bg-[radial-gradient(circle_at_18%_0%,rgba(34,211,238,0.14),transparent_37%),radial-gradient(circle_at_82%_0%,rgba(251,191,36,0.12),transparent_37%),linear-gradient(145deg,rgba(15,23,42,0.98),rgba(17,24,39,0.95))] p-3 shadow-[0_20px_56px_rgba(0,0,0,0.28)] sm:p-5">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/70 to-transparent" />
       <div className="px-1 pb-3 pt-1 text-center sm:pb-4">
         <p className="text-xs font-black tracking-[0.25em] text-cyan-100/80">{resultUi.t('兩人八字・二十八宿神獸')}</p>
@@ -710,12 +714,12 @@ function BaziBeastPairCards({
       </div>
 
       <div className="grid grid-cols-1 gap-2.5 min-[400px]:grid-cols-2 sm:gap-4">
-        {cards.map(({ label, name, age, beast, tone }) => {
+        {cards.map(({ label, name, age, beast, catalogName, tone }) => {
           const isViolet = tone === 'violet';
           return (
             <article
               key={label}
-              className={`relative min-w-0 overflow-hidden rounded-[22px] border p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] sm:p-4 ${
+              className={`match-beast-pair-card relative min-w-0 overflow-hidden rounded-[22px] border p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] sm:p-4 ${
                 isViolet
                   ? 'border-violet-200/35 bg-[linear-gradient(145deg,rgba(76,29,149,0.36),rgba(15,23,42,0.94)_72%)]'
                   : 'border-amber-200/35 bg-[linear-gradient(145deg,rgba(146,64,14,0.28),rgba(15,23,42,0.94)_72%)]'
@@ -727,6 +731,7 @@ function BaziBeastPairCards({
               <div className="relative mt-2 overflow-hidden rounded-[17px] border border-white/14 bg-black/25">
                 <StarBeastLineageReveal
                   beast={beast}
+                  catalogName={catalogName}
                   context={resultUi.t('八字配對神獸卡')}
                   labels={resultUi.en ? STAR_BEAST_LABELS_EN : undefined}
                   className="h-full"
@@ -979,6 +984,7 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
 
       <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(330px,420px)_minmax(0,1fr)] lg:items-stretch">
         <div className="rounded-[28px] border border-white/10 bg-black/24 p-3 sm:p-4">
+          <div className="match-orbit-keep">
           <div className="flex flex-col gap-2">
             <p className="text-xs font-black tracking-[0.16em] text-white/75"><HomeTranslatedText text={"五星生剋圖"} /></p>
             <div className="match-chip-row flex flex-wrap gap-1.5 text-xs font-black">
@@ -989,7 +995,7 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
             </div>
           </div>
 
-          <div className="relative mx-auto mt-10 aspect-square w-full max-w-[390px] min-w-0">
+          <div className="match-orbit-board relative mx-auto mt-10 aspect-square w-full max-w-[390px] min-w-0">
             <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
               <circle cx="50" cy="50" r="44" fill="rgba(255,255,255,0.014)" stroke="rgba(255,255,255,0.14)" strokeWidth="0.9" />
               <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.7" />
@@ -1021,11 +1027,11 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
               />
             </svg>
 
-            <div className="absolute inset-[35%] grid place-items-center rounded-full border border-white/12 bg-slate-950/72 text-center shadow-[inset_0_0_24px_rgba(255,255,255,0.06)]">
+            <div className="match-orbit-center absolute inset-[35%] grid place-items-center rounded-full border border-white/12 bg-slate-950/72 text-center shadow-[inset_0_0_24px_rgba(255,255,255,0.06)]">
               <div>
-                <p className="text-xs font-black tracking-[0.12em] text-white/75"><HomeTranslatedText text={"共同先補"} /></p>
-                <p className="mt-1 font-serif text-3xl font-black leading-none text-amber-100">{shared.short}</p>
-                <p className="mt-1 text-xs font-bold text-cyan-100"><HomeTranslatedText text={"點星看解讀"} /></p>
+                <p className="match-orbit-center-label text-xs font-black tracking-[0.12em] text-white/75"><HomeTranslatedText text={"共同先補"} /></p>
+                <p className="match-orbit-center-short mt-1 font-serif text-3xl font-black leading-none text-amber-100">{shared.short}</p>
+                <p className="match-orbit-center-hint mt-1 text-xs font-bold text-cyan-100"><HomeTranslatedText text={"點星看解讀"} /></p>
               </div>
             </div>
 
@@ -1041,10 +1047,11 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
                 <button
                   type="button"
                   key={element}
+                  data-print-keep
                   aria-pressed={isSelected}
                   aria-label={resultUi.en ? EN_TPL.viewReading(guide.label) : `查看${guide.label}解讀`}
                   onClick={() => setSelectedElement(element)}
-                  className={`absolute grid place-items-center rounded-full border px-2 text-center ${style.className} ${
+                  className={`match-orbit-star absolute grid place-items-center rounded-full border px-2 text-center ${style.className} ${
                     isSelected
                       ? 'ring-4 ring-amber-100/80'
                       : isShared
@@ -1063,11 +1070,12 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
                   }}
                 >
                   <span className="sr-only"><HomeTranslatedText text={guide.label} /></span>
-                  <span className="font-serif text-2xl font-black leading-none">{guide.short}</span>
-                  <span className={`mt-1 text-xs font-black leading-tight ${isShared ? 'text-amber-50' : 'text-white/80'}`}>{resultUi.en ? EN_TPL.starCaption(isShared, isSelected) : isShared ? '共同先補' : isSelected ? '解讀中' : '點選'}</span>
+                  <span className="match-orbit-star-short font-serif text-2xl font-black leading-none">{guide.short}</span>
+                  <span className={`match-orbit-star-caption mt-1 text-xs font-black leading-tight ${isShared ? 'text-amber-50' : 'text-white/80'}`}>{resultUi.en ? EN_TPL.starCaption(isShared, isSelected) : isShared ? '共同先補' : isSelected ? '解讀中' : '點選'}</span>
                 </button>
               );
             })}
+          </div>
           </div>
 
           <div className="mt-3 rounded-2xl border border-white/10 bg-black/30 px-3 py-3" aria-label={resultUi.t('共同先補元素的生剋對照')}>
@@ -1116,9 +1124,9 @@ function MatchFiveElementOrbitSystem({ result, sourceIds }: { result: MatchFiveE
 
       <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="rounded-[24px] border border-cyan-200/20 bg-cyan-300/10 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="match-direction-head flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-black tracking-[0.12em] text-cyan-100"><HomeTranslatedText text={"兩人的補強方向"} /></p>
-            <span className="rounded-full border border-cyan-200/25 bg-black/20 px-3 py-1 text-xs font-black text-cyan-50"><HomeTranslatedText text={result.relationTitle} /></span>
+            <span className="match-direction-chip rounded-full border border-cyan-200/25 bg-black/20 px-3 py-1 text-xs font-black text-cyan-50"><HomeTranslatedText text={result.relationTitle} /></span>
           </div>
           <p className="mt-2 text-sm font-bold leading-6 text-[color:var(--text-sub)]"><HomeTranslatedText text={result.relationStory} /></p>
           <p className="mt-2 text-sm font-black leading-6 text-amber-100"><HomeTranslatedText text={result.relationFocus} /></p>
@@ -1177,7 +1185,7 @@ function MatchThreeCorePanel({ view }: { view?: MatchThreeCoreView }) {
   const resultUi = useResultUi();
   if (!view) return null;
   return (
-    <section className="fortune-card border border-violet-200/25 bg-[linear-gradient(145deg,rgba(46,16,101,0.32),rgba(15,23,42,0.95))] p-5 sm:p-6">
+    <section className="match-three-core-card fortune-card border border-violet-200/25 bg-[linear-gradient(145deg,rgba(46,16,101,0.32),rgba(15,23,42,0.95))] p-5 sm:p-6">
       <p className="text-xs font-black tracking-[0.2em] text-violet-200"><HomeTranslatedText text={"① 八字 → ② 紫微 → ③ 易經"} /></p>
       <h2 className="mt-2 font-serif text-2xl font-black text-violet-50 sm:text-3xl"><HomeTranslatedText text={"兩人各自的三核心命盤"} /></h2>
       <p className="mt-2 text-sm font-bold leading-6 text-[color:var(--text-main)]">{view.people.map((person) => person.teaser).join(resultUi.en ? '; ' : '；')}</p>
@@ -1200,7 +1208,7 @@ function MatchThreeCorePanel({ view }: { view?: MatchThreeCoreView }) {
               {person.hexagram && (
                 <div className="mt-3 rounded-2xl border border-amber-200/25 bg-amber-300/[0.06] p-4">
                   <div className="flex flex-col items-start gap-2 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-3">
-                    <span className="shrink-0 text-5xl leading-none text-amber-100" aria-hidden="true">{person.hexagram.glyph}</span>
+                    <span className="match-hexagram-glyph shrink-0 text-5xl leading-none text-amber-100" aria-hidden="true">{person.hexagram.glyph}</span>
                     <div className="min-w-0">
                       <p className="text-lg font-black text-amber-50">{person.hexagram.patternName}</p>
                       <p className="mt-1 text-xs font-bold text-amber-100/85">{person.hexagram.line}</p>
@@ -1247,6 +1255,8 @@ export default function MatchPage() {
   const formDisplay = useDisplayText();
   // English: display copy of the result built from the same engine values; other languages get `data` unchanged.
   const resultView = useMatchResultView(data);
+  const catalogBeastA = data?.baziFoundation?.personA.beastCard?.name;
+  const catalogBeastB = data?.baziFoundation?.personB.beastCard?.name;
   const resultUi = useResultUi();
   const { language } = useInterfaceLanguage();
 
@@ -1691,6 +1701,8 @@ export default function MatchPage() {
               personBName={data.displayB.name}
               personABirthDate={personA.birthDate}
               personBBirthDate={personB.birthDate}
+              catalogNameA={catalogBeastA}
+              catalogNameB={catalogBeastB}
             />
             <RedLuanHeartbeatPanel
               result={data.redLuanHeartbeat}
@@ -1782,6 +1794,7 @@ export default function MatchPage() {
               </div>
             </div>
 
+            <div className="match-print-tail">
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {[
                 { title: '最有共鳴', items: data.result.zones.resonance, tone: 'violet' },
@@ -1805,6 +1818,7 @@ export default function MatchPage() {
               ))}
             </div>
 
+            <div className="match-print-keep">
             {data.story && (
               <div className="fortune-card border border-amber-200/30 p-6 sm:p-8">
                 <p className="text-xs font-black tracking-[0.24em] text-amber-200"><HomeTranslatedText text={"下一步"} /></p>
@@ -1829,6 +1843,8 @@ export default function MatchPage() {
 
             <NextStepGuide current="match" hideDestinations={['music', 'insight']} />
             <p className="match-print-phone">電話：0800-000-000</p>
+            </div>
+            </div>
           </div>
         ))(resultView)}
       </main>

@@ -13,6 +13,7 @@ const TOKENS = [
   '地の元素', '風の元素', '空の元素', '水の元素', '火の元素', '土の元素', '木の元素', '金の元素',
   '목(木) 원소', '화(火) 원소', '토(土) 원소', '금(金) 원소', '수(水) 원소',
   '목(木)', '화(火)', '토(土)', '금(金)', '수(水)',
+  '相生', '相剋', '相克',
 ].sort((a, b) => b.length - a.length);
 
 function wrapTextNode(node: Text) {
@@ -63,7 +64,18 @@ export default function MatchKeepWords() {
     wrapAll(root);
     const observer = new MutationObserver(() => wrapAll(root));
     observer.observe(root, { childList: true, subtree: true, characterData: true });
-    return () => observer.disconnect();
+    const openForPrint = () => {
+      document.querySelectorAll('details').forEach((detail) => { detail.open = true; });
+    };
+    const printMedia = window.matchMedia('print');
+    const onPrintMedia = () => { if (printMedia.matches) openForPrint(); };
+    window.addEventListener('beforeprint', openForPrint);
+    printMedia.addEventListener('change', onPrintMedia);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('beforeprint', openForPrint);
+      printMedia.removeEventListener('change', onPrintMedia);
+    };
   }, []);
   return null;
 }
