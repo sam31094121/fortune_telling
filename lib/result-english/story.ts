@@ -67,7 +67,7 @@ function act1En(copy: string, realm: Realm | undefined, a: string, b: string) {
 
 function act2En(copy: string, realm: Realm | undefined, zh: RealmZh | undefined) {
   if (!realm || !zh) return copy;
-  const m = new RegExp(`^${esc(zh.omen)}。門外的聲音越來越近，門卻始終沒有被打開。遊戲把兩人分數最低的「(.+?)」放在門後：(.*)。越假裝沒事，封印就越緊。$`).exec(copy);
+  const m = new RegExp(`^${esc(zh.omen)}。門外的聲音越來越近，門卻始終沒有被打開。遊戲把兩人最低的「(.+?)」放在門後：(.*)。越假裝沒事，封印就越緊。$`).exec(copy);
   if (!m) return copy;
   return `${realm.omen}. The voices outside draw closer, yet the door never opens. The game puts your lowest score, “${WEAKEST_EN[m[1]] ?? m[1]}”, behind the door: ${fixedEn(m[2])}. The more you pretend nothing is wrong, the tighter the seal.`;
 }

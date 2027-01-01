@@ -109,7 +109,7 @@ const NAMEOLOGY_ESSENCE_DIMENSION_HINT: Record<NameologyEssenceSignal['dimension
   COMMUNICATION: '把意思說清楚，讓人願意跟上。',
   RELATIONSHIP: '用互動、理解與回應建立連結。',
   DECISION: '把猶豫收斂成可以執行的選擇。',
-  CREATIVITY: '把靈感整理成作品。',
+  CREATIVITY: '把靈感整理成作品或新的可能。',
   DISCIPLINE: '用規則與持續性保護成果。',
   EMOTION: '先理解感受，再讓判斷回到清楚。',
   LEADERSHIP: '主動承擔方向，讓事情有主心骨。',

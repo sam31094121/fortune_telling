@@ -377,40 +377,6 @@ function ElderChoiceCard({
   );
 }
 
-function NumberTicker({ value }: { value: number }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-    const end = value;
-    if (start === end) {
-      setCount(value);
-      return;
-    }
-
-    const duration = 1000; // 1秒
-    const startTime = performance.now();
-
-    let frameId = 0;
-
-    function updateNumber(now: number) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const easeProgress = progress * (2 - progress);
-      setCount(Math.floor(easeProgress * end));
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(updateNumber);
-      }
-    }
-
-    frameId = requestAnimationFrame(updateNumber);
-    return () => cancelAnimationFrame(frameId);
-  }, [value]);
-
-  return <>{count}</>;
-}
-
 function mapAnalysisJobStatus(status?: AnalysisJobPublicStatus): SystemStatus {
   if (status === 'VALIDATING') return 'validating';
   if (status === 'QUEUED' || status === 'PROCESSING' || status === 'FINALIZING') return 'loading';
@@ -3546,10 +3512,9 @@ export default function HomePage() {
               <p className={`text-xs uppercase tracking-[0.35em] ${isUnlocked ? 'text-amber-300 font-semibold' : 'text-rose-300 font-medium'}`}>
                 {isUnlocked ? '👑 尊榮 VIP 天宿配對報告' : '配對結果'}
               </p>
-              <h2 className={`mt-3 font-serif text-5xl ${isUnlocked ? 'vip-glow-text font-black' : 'text-[color:var(--text-main)]'}`}>
-                <NumberTicker value={data.result.match_score} />
-              </h2>
-              <p className="mt-2 text-sm text-[color:var(--text-sub)]">相處共鳴指數</p>
+              <div className="mx-auto mt-3 max-w-2xl text-left">
+                <AsuraExplainFromSources sourceIds={[]} />
+              </div>
               <p className="mx-auto mt-6 max-w-3xl text-sm leading-8 text-[color:var(--text-sub)]">{enforceAiCopywritingTone(data.result.summary)}</p>
             </div>
 

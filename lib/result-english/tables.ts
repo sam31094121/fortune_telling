@@ -47,7 +47,7 @@ export const FIXED_SENTENCE_EN: Record<string, string> = {
   '雙方未填出生時辰，因此以年、月、日三柱建立基礎合盤；時柱不作推定。': 'Neither person gave a birth time, so a basic chart is built from the year, month and day pillars; the hour pillar is not guessed.',
   '八字年度訊號與紫微本命夫妻宮資料皆已各自核對；請分開閱讀證據，不合併成感情結果。': 'The annual BaZi signals and the natal Zi Wei Spouse Palace data have each been checked. Read the evidence separately; it is not combined into a relationship verdict.',
   '八字年度訊號已核對；紫微本命資料仍待補出生時辰，暫不進行跨系統推論。': 'The annual BaZi signals have been checked. The natal Zi Wei data still needs a birth time, so no cross-system inference is made yet.',
-  '交叉摘要只說明資料是否可並列閱讀，不新增分數、不以 AI 補足缺項，也不保證關係事件。': 'The cross-check summary only says whether the data can be read side by side. It adds no score, does not fill gaps with AI and does not guarantee any relationship event.',
+  '交叉摘要只說明資料是否可並列閱讀，不新增評比、不以 AI 補足缺項，也不保證關係事件。': 'The cross-check summary only says whether the data can be read side by side. It adds no score, does not fill gaps with AI and does not guarantee any relationship event.',
   '雙人合卦目前還沒有能查證出處的起卦規則，所以這裡不產生卦，也不借別的卦來湊。': 'There is not yet a verifiable rule for casting a joint hexagram for two people, so no hexagram is produced here and none is borrowed to fill the gap.',
 
   // red-luan-heartbeat-engine.ts
@@ -75,7 +75,7 @@ export const FIXED_SENTENCE_EN: Record<string, string> = {
   '虛構遊戲情境': 'Fictional game scenario',
   '這週可以一起做的一件事': 'One thing to do together this week',
   '回音明顯': 'Strong echo', '回音存在': 'Echo present', '回音微弱': 'Faint echo',
-  '目前這組分數的回音較淡，不能從分數推定誰一定在想誰。先用一次真誠、無壓力的聯絡，讓關係有重新被聽見的機會。': 'The echo in these scores is faint, and the scores cannot tell who is thinking of whom. Start with one sincere, no-pressure message to give the relationship a chance to be heard again.',
+  '目前這組結果的回音較淡，不能從這組結果推定誰一定在想誰。先用一次真誠、無壓力的聯絡，讓關係有重新被聽見的機會。': 'The echo in these scores is faint, and the scores cannot tell who is thinking of whom. Start with one sincere, no-pressure message to give the relationship a chance to be heard again.',
   '第一幕・靈異磁場啟動': 'Act I · The haunted field awakens',
   '第二幕・情感壓力逼近': 'Act II · Emotional pressure closes in',
   '第三幕・鬼魅低語回應': 'Act III · The ghost whispers back',

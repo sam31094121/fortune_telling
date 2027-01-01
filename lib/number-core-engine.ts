@@ -737,7 +737,7 @@ function buildText(value: string, mode: NumberAnalysisMode, score: number, level
     cautions: cautions.map((item) => `${item.label} ${item.value}`),
     suitableDirections: directions,
     summary: `${subject}，級別為「${level}」。分析解說：${levelExplanation}`,
-    advice: `計分原則：${scorePrinciple}系統會把結構、平衡、組合、穩定、趨勢五項合成一個總分，因此前端只呈現一個要害分數。本次最值得把握的是${keyStrength}，最需要留意的是${keyCaution}。建議：${rule.adviceTone}鼓勵：${rule.encouragement}此結果屬數字結構傾向分析，作為調整方向參考。`,
+    advice: `計分原則：${scorePrinciple}系統會把結構、平衡、組合、穩定、趨勢五項合成一個總分，因此前端只呈現同一個結果。本次最值得把握的是${keyStrength}，最需要留意的是${keyCaution}。建議：${rule.adviceTone}鼓勵：${rule.encouragement}此結果屬數字結構傾向分析，作為調整方向參考。`,
   };
 }
 
