@@ -730,13 +730,13 @@ function buildText(value: string, mode: NumberAnalysisMode, score: number, level
         : mode === 'digit2' || mode === 'digit3' || mode === 'digit5' || mode === 'digit7' || mode === 'digit9'
           ? '中間碼數模式採全碼、前段、後四碼、整體組合、重複排列與數字根交叉加權。'
           : '後四碼模式以單碼、雙碼、三碼、整體組合、重複排列與數字根加權。';
-  const levelExplanation = `${score} 分屬於「${level}」，代表目前數字結構的主軸是「${rule.headline}」${rule.principle}`;
+  const levelExplanation = `屬於「${level}」，代表目前數字結構的主軸是「${rule.headline}」${rule.principle}`;
 
   return {
     strengths: strengths.map((item) => `${item.label} ${item.value}`),
     cautions: cautions.map((item) => `${item.label} ${item.value}`),
     suitableDirections: directions,
-    summary: `${subject} 的要害分數為 ${score} 分，級別為「${level}」。分析解說：${levelExplanation}`,
+    summary: `${subject}，級別為「${level}」。分析解說：${levelExplanation}`,
     advice: `計分原則：${scorePrinciple}系統會把結構、平衡、組合、穩定、趨勢五項合成一個總分，因此前端只呈現一個要害分數。本次最值得把握的是${keyStrength}，最需要留意的是${keyCaution}。建議：${rule.adviceTone}鼓勵：${rule.encouragement}此結果屬數字結構傾向分析，作為調整方向參考。`,
   };
 }
