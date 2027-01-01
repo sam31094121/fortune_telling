@@ -33,6 +33,7 @@ interface ClassicalMusicPlayerProps {
   cardLabel: string;
   compact?: boolean;
   className?: string;
+  audioPreload?: 'none' | 'metadata' | 'auto';
 }
 
 export default function ClassicalMusicPlayer({
@@ -41,6 +42,7 @@ export default function ClassicalMusicPlayer({
   cardLabel,
   compact = false,
   className = '',
+  audioPreload = 'metadata',
 }: ClassicalMusicPlayerProps) {
   const [element, setElement] = useState<FiveElement>('水');
   const [ageGroup, setAgeGroup] = useState<ListenerAgeGroup>('middle');
@@ -90,7 +92,7 @@ export default function ClassicalMusicPlayer({
         <audio
           key={activeTrack.url}
           controls
-          preload="metadata"
+          preload={audioPreload}
           src={activeTrack.url}
           className="w-full min-h-[44px]"
           aria-label={`播放 ${activeTrack.title}`}

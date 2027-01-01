@@ -332,6 +332,10 @@ function cardDataComplete() {
     && Boolean(card.imageUrl)
     && Boolean(card.uprightMeaning)
     && Boolean(card.reversedMeaning)
+    && Boolean(card.source?.book)
+    && Boolean(card.source?.year)
+    && Boolean(card.source?.chapter)
+    && Boolean(card.source?.cardName)
     && card.uprightKeywords.length > 0
     && card.reversedKeywords.length > 0
     && Boolean(card.symbolism)
@@ -368,7 +372,13 @@ function toCardResource(card: TarotCard): TarotCardResource {
     reversedKeywords: [...card.reversedKeywords],
     uprightMeaning: card.uprightMeaning,
     reversedMeaning: card.reversedMeaning,
-    reflectionPrompt: card.reflectionPrompt,
+    uprightMeaningEn: card.uprightMeaningEn,
+    reversedMeaningEn: card.reversedMeaningEn,
+    reversedMissing: card.reversedMissing,
+    source: card.source,
+    reversedSourceChapter: card.reversedSourceChapter,
+    asuraUpright: card.asuraUpright,
+    asuraReversed: card.asuraReversed,
     symbolism: card.symbolism,
     elementWeights: { ...card.elementWeights },
     visualKnowledge: card.visualKnowledge,
@@ -425,11 +435,11 @@ function createRevealSequence(drawResults: TarotDrawResultItem[]): TarotRevealSe
 function buildTarotReadiness(): TarotSystemReadiness {
   const integrity = deckIntegrity();
   const uniqueIds = new Set(TAROT_CARDS.map((card) => card.id));
-  const unifiedArt = TAROT_CARDS.every((card) => card.imageUrl.startsWith('/tarot/freecodecamp-js-fortune-teller/assets/img/cards/') && card.imageUrl.endsWith('.png'));
+  const unifiedArt = TAROT_CARDS.every((card) => card.imageUrl.startsWith('/tarot/rws-1909/') && card.imageUrl.endsWith('.webp'));
   const checklist = [
     { id: 'deck_78', title: '78 張完整牌庫', complete: integrity.complete && uniqueIds.size === 78, detail: `${integrity.total} 張；大阿爾克那 ${integrity.major}；小阿爾克那 ${integrity.minor}` },
     { id: 'card_meaning', title: '每張牌含正位／逆位／象徵／關鍵字', complete: cardDataComplete(), detail: '每張牌均具備牌義、正逆位解釋、象徵與五元素權重。' },
-    { id: 'unified_art', title: '同一套牌面風格', complete: unifiedArt, detail: '牌面統一使用 Rider-Waite Smith CC0 PNG 素材。' },
+    { id: 'unified_art', title: '同一套牌面風格', complete: unifiedArt, detail: '牌面統一使用 1909 年 Pamela Colman Smith Rider-Waite-Smith 公有領域 WebP 素材。' },
     { id: 'shuffle', title: 'Fisher-Yates 真洗牌', complete: true, detail: '後端使用 crypto randomInt 搭配 Fisher-Yates，每次重新排列 78 張。' },
     { id: 'user_draw', title: '使用者親手抽牌', complete: true, detail: '後端只提供牌背牌序與 session，易經不代替使用者選牌。' },
     { id: 'orientation', title: '正逆位同步判定', complete: true, detail: '每張牌入牌堆時即以後端亂數決定正位或逆位。' },
@@ -636,7 +646,6 @@ function createInterpretation(reading: TarotReading, cards: TarotCard[]): TarotI
       orientation: readingCard.orientation,
       keywords: cardKeywords,
       baseMeaning: readingCard.orientation === 'upright' ? card.uprightMeaning : card.reversedMeaning,
-      reflectionPrompt: card.reflectionPrompt,
       symbolism: card.symbolism,
       elementWeights: orientationAdjustedWeights(card.elementWeights, readingCard.orientation),
     };
@@ -649,7 +658,6 @@ function createInterpretation(reading: TarotReading, cards: TarotCard[]): TarotI
     orientation: primaryReadingCard.orientation,
     keywords,
     baseMeaning,
-    reflectionPrompt: primaryCard.reflectionPrompt,
     symbolism: primaryCard.symbolism,
     elementWeights: combineReadingWeights(readingCards, cards),
     spreadType: reading.spreadType ?? 'single',
