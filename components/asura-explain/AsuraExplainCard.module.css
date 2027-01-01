@@ -157,6 +157,12 @@
   background: #1c1724;
 }
 
+.quoteSegment {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: inherit;
+}
+
 .quote::before {
   content: '';
   position: absolute;

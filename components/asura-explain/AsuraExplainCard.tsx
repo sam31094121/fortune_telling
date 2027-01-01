@@ -7,12 +7,17 @@
 import React, { useState } from 'react';
 import {
   ASURA_EXPLAIN_NO_CLASSIC,
+  ASURA_EXPLAIN_OPENING,
   ASURA_EXPLAIN_SOURCE_HEADING,
   ASURA_EXPLAIN_UNAVAILABLE,
   ASURA_EXPLAIN_WESTERN_LABEL,
   type AsuraExplainCardView,
   type AsuraExplainResolvedSource,
 } from '@/lib/asura-explain/types';
+import {
+  displaySegmentsForExactQuote,
+  displaySegmentsForQuote,
+} from '@/lib/asura-explain/quote-display-segments';
 import styles from './AsuraExplainCard.module.css';
 
 const ELEMENT_SET = new Set(['金', '木', '水', '火', '土']);
@@ -49,6 +54,31 @@ function ElementText({ text }: { text: string }) {
   );
 }
 
+function QuoteText({
+  text,
+  sourceId,
+}: {
+  text: string;
+  sourceId?: string;
+}) {
+  const segments =
+    (sourceId ? displaySegmentsForQuote(sourceId, text) : null) ?? displaySegmentsForExactQuote(text);
+  if (!segments) return <ElementText text={text} />;
+
+  return (
+    <>
+      {segments.map((segment, idx) => (
+        <React.Fragment key={`${segment}-${idx}`}>
+          {idx > 0 ? <wbr /> : null}
+          <span className={styles.quoteSegment} data-quote-segment="">
+            <ElementText text={segment} />
+          </span>
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
 function SourceItem({ source }: { source: AsuraExplainResolvedSource }) {
   return (
     <article className={styles.sourceItem} data-tradition={source.tradition}>
@@ -62,7 +92,7 @@ function SourceItem({ source }: { source: AsuraExplainResolvedSource }) {
         <ElementText text={source.chapter} />
       </p>
       <blockquote className={styles.quote}>
-        <ElementText text={source.quote} />
+        <QuoteText text={source.quote} sourceId={source.id} />
       </blockquote>
       <p className={styles.sourceLine}>
         <ElementText text={source.edition} />
@@ -90,11 +120,18 @@ export default function AsuraExplainCard({ view }: { view: AsuraExplainCardView 
   return (
     <article className={styles.card} data-asura-explain="ready">
       <p className={styles.firstLine}>
-        <ElementText text={view.firstLine} />
+        {view.firstLine.startsWith(ASURA_EXPLAIN_OPENING) ? (
+          <>
+            <ElementText text={ASURA_EXPLAIN_OPENING} />
+            <QuoteText text={view.conclusion} sourceId={view.sources[0]?.id} />
+          </>
+        ) : (
+          <ElementText text={view.firstLine} />
+        )}
       </p>
       {view.body.map((line, idx) => (
         <p key={`body-${idx}`} className={styles.bodyLine}>
-          <ElementText text={line} />
+          <QuoteText text={line} />
         </p>
       ))}
       {view.honesty ? (
