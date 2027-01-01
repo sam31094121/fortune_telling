@@ -1,0 +1,286 @@
+/* 鬼魅阿修羅解說卡：樣式只住本模組。手機單欄、可折行、點擊區 ≥ 44px。 */
+
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #1c1724;
+  color: #f7edd6;
+  font-weight: 600;
+  border: 1px solid #8a7344;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.firstLine,
+.honesty,
+.bodyLine,
+.blocked,
+.sourceTitle,
+.sourceLine,
+.quote,
+.westernLabel,
+.sourceHeading {
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.firstLine {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  font-weight: 700;
+  color: #f7edd6;
+}
+
+.honesty {
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 600;
+  color: #f7edd6;
+}
+
+.blocked {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  font-weight: 700;
+  color: #f7edd6;
+}
+
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  position: relative;
+}
+
+.sources::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: #c4a45a;
+}
+
+.sourceHead {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.sourceHeading {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-weight: 800;
+  color: #f0d48a;
+}
+
+.toggle {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
+  border: 1px solid #c4a45a;
+  border-radius: 8px;
+  background: #2a2233;
+  color: #f7edd6;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid #f0d48a;
+  outline-offset: 2px;
+}
+
+.sourceBody {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sourceBodyOpen {
+  display: flex;
+}
+
+.sourceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid #6f5a32;
+  border-radius: 8px;
+  background: #241c2c;
+}
+
+.westernLabel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  padding: 0 10px;
+  border: 1px solid #d7c08a;
+  border-radius: 6px;
+  color: #f7edd6;
+  font-weight: 800;
+}
+
+.sourceTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f7edd6;
+}
+
+.sourceLine,
+.quote {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  font-weight: 600;
+  color: #f7edd6;
+}
+
+.quote {
+  position: relative;
+  padding: 8px 10px 8px 14px;
+  background: #1c1724;
+}
+
+.quote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 999px;
+  background: #c4a45a;
+}
+
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #9fd0ff;
+  font-weight: 700;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.bodyLine {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 600;
+  color: #f7edd6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.element {
+  font-weight: 600;
+}
+
+.element[data-element-label='金'] { color: #f2d27a; }
+.element[data-element-label='木'] { color: #5fd38d; }
+.element[data-element-label='水'] { color: #62b6f5; }
+.element[data-element-label='火'] { color: #ff7b6b; }
+.element[data-element-label='土'] { color: #f5cf4a; }
+
+@media (max-width: 390px) {
+  .card {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .sourceHead,
+  .sources,
+  .sourceItem {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .toggle,
+  .sourceBody,
+  .sourceLink {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .card {
+    background: #fff;
+    color: #1a1a1a;
+    border-color: #444;
+    max-width: none;
+  }
+
+  .firstLine,
+  .honesty,
+  .bodyLine,
+  .blocked,
+  .sourceTitle,
+  .sourceHeading,
+  .westernLabel {
+    color: #1a1a1a;
+  }
+
+  .sourceItem {
+    background: #fff;
+    border-color: #666;
+  }
+
+  .sourceLine,
+  .quote {
+    color: #1a1a1a;
+    background: #fff;
+  }
+
+  .bodyLine {
+    background: transparent;
+  }
+
+  .sources::before,
+  .quote::before {
+    background: #8a6c42;
+  }
+
+  .westernLabel {
+    border-color: #444;
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .sourceBody,
+  .sourceBodyOpen {
+    display: flex;
+  }
+
+  .sourceLink {
+    color: #0d3d78;
+  }
+
+  .element[data-element-label='金'] { color: #a67c00; }
+  .element[data-element-label='木'] { color: #0f6b34; }
+  .element[data-element-label='水'] { color: #0d4ea3; }
+  .element[data-element-label='火'] { color: #c01616; }
+  .element[data-element-label='土'] { color: #8b3f12; }
+}

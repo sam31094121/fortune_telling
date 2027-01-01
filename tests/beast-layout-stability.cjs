@@ -12,4 +12,18 @@ const cases = process.env.MATCH3_LAYOUT_IMAGE_DELAY_MS
       ...HEIGHTS.map((h) => ({ name: `layout ${h}px`, env: { ...base, MATCH3_LAYOUT_HEIGHT: String(h), MATCH3_SOUND_OUTPUT: outDir(`layout-${h}`) } })),
       { name: 'layout 650px + late image', env: { ...base, MATCH3_LAYOUT_HEIGHT: '650', MATCH3_LAYOUT_IMAGE_DELAY_MS: '1500', MATCH3_SOUND_OUTPUT: outDir('layout-late') } },
     ];
-runParallel('tests/beast-match3-refill.e2e.mjs', cases).then((code) => process.exit(code));
+async function run() {
+  // Warm the route once before parallel cold navigations. No browser cookies,
+  // images or animation frames are shared with the measured sessions.
+  const origin = process.env.MATCH3_E2E_BASE || 'http://localhost:8888';
+  const response = await fetch(`${origin}/beast-game/match3-hard`, {
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw new Error(`Match3 layout route: HTTP ${response.status}`);
+  await response.arrayBuffer();
+  return runParallel('tests/beast-match3-refill.e2e.mjs', cases);
+}
+run().then(code => process.exit(code)).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
