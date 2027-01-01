@@ -92,6 +92,11 @@ export default function AsuraExplainCard({ view }: { view: AsuraExplainCardView 
       <p className={styles.firstLine}>
         <ElementText text={view.firstLine} />
       </p>
+      {view.body.map((line, idx) => (
+        <p key={`body-${idx}`} className={styles.bodyLine}>
+          <ElementText text={line} />
+        </p>
+      ))}
       {view.honesty ? (
         <p className={styles.honesty}>
           <ElementText text={view.honesty} />

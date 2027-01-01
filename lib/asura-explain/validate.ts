@@ -24,11 +24,13 @@ import {
 } from '../iching-wikisource-source-gate';
 import sidecar from '../../reports/iching/網路直抓來源-20261212.json';
 import {
+  ASURA_EXPLAIN_HONESTY,
   ASURA_EXPLAIN_OPENING,
   type AsuraExplainCardInput,
   type AsuraExplainMethod,
   type AsuraExplainRegistryHit,
   type AsuraExplainSourceInput,
+  type AsuraExplainSourcedText,
   type AsuraExplainTradition,
 } from './types';
 
@@ -119,6 +121,7 @@ export function lookupRegisteredExplainSource(id: string): AsuraExplainRegistryH
       edition: page.edition,
       url: page.url,
       quotes: [],
+      translations: [],
       tradition: traditionForPageId(page.id, page.note),
       registry: 'page-citation',
     };
@@ -137,6 +140,7 @@ export function lookupRegisteredExplainSource(id: string): AsuraExplainRegistryH
           edition: entry.hrefLabel,
           url: entry.href,
           quotes: quote ? [quote] : [],
+          translations: [],
           tradition: 'chinese-classic',
           registry: 'text-citation',
         };
@@ -156,6 +160,7 @@ export function lookupRegisteredExplainSource(id: string): AsuraExplainRegistryH
       edition,
       url: gate.url,
       quotes: [gate.經],
+      translations: [],
       tradition: 'chinese-classic',
       registry: 'iching-450',
     };
@@ -164,16 +169,25 @@ export function lookupRegisteredExplainSource(id: string): AsuraExplainRegistryH
   return null;
 }
 
-export function existingHonestyTexts(): readonly string[] {
-  const texts = new Set<string>();
-  for (const page of Object.values(CLASSICAL_PAGE_CITATIONS)) {
-    if (page.honesty && page.honesty.trim()) texts.add(page.honesty);
-  }
-  return [...texts];
+export function honestyForMethod(method: AsuraExplainMethod | undefined): string | null {
+  const key = method ?? 'classic';
+  return ASURA_EXPLAIN_HONESTY[key];
 }
 
 export function isModernExplainMethod(method: AsuraExplainMethod | undefined): boolean {
   return Boolean(method && MODERN_METHODS.has(method));
+}
+
+export function registeredTextsForSource(hit: AsuraExplainRegistryHit): readonly string[] {
+  return [...hit.quotes, ...hit.translations];
+}
+
+export function sourcedTextMatchesRegistry(entry: AsuraExplainSourcedText | null | undefined): boolean {
+  if (!entry || typeof entry.sourceId !== 'string' || typeof entry.text !== 'string') return false;
+  if (!entry.sourceId.trim() || !entry.text.trim()) return false;
+  const hit = lookupRegisteredExplainSource(entry.sourceId);
+  if (!hit) return false;
+  return registeredTextsForSource(hit).includes(entry.text);
 }
 
 export type AsuraExplainValidationFailure =
@@ -183,8 +197,10 @@ export type AsuraExplainValidationFailure =
   | 'quote-mismatch'
   | 'empty-sources'
   | 'tradition-mismatch'
-  | 'modern-honesty'
-  | 'modern-pose';
+  | 'empty-conclusion'
+  | 'conclusion-mismatch'
+  | 'body-mismatch'
+  | 'caller-honesty';
 
 export type AsuraExplainValidationResult =
   | { ok: true }
@@ -199,26 +215,36 @@ export function validateAsuraExplainCard(input: AsuraExplainCardInput): AsuraExp
     return { ok: false, reason: 'opening' };
   }
 
+  if (Object.prototype.hasOwnProperty.call(input, 'honesty')) {
+    return { ok: false, reason: 'caller-honesty' };
+  }
+
   if (!Array.isArray(input.sources) || input.sources.length === 0) {
     return { ok: false, reason: 'empty-sources' };
   }
 
-  const wordingParts = [input.opening, input.conclusion, input.honesty ?? ''];
+  const conclusion = input.conclusion;
+  if (!conclusion || typeof conclusion.text !== 'string' || !conclusion.text.trim()) {
+    return { ok: false, reason: 'empty-conclusion' };
+  }
+  if (!sourcedTextMatchesRegistry(conclusion)) {
+    return { ok: false, reason: 'conclusion-mismatch' };
+  }
+
+  const body = input.body ?? [];
+  for (const entry of body) {
+    if (!sourcedTextMatchesRegistry(entry)) {
+      return { ok: false, reason: 'body-mismatch' };
+    }
+  }
+
+  const wordingParts = [input.opening, conclusion.text, ...body.map((entry) => entry.text)];
   for (const source of input.sources) {
     wordingParts.push(source.quote ?? '');
   }
+  const honesty = honestyForMethod(input.method);
+  if (honesty) wordingParts.push(honesty);
   assertAsuraExplainWording(wordingParts.join('\n'));
-
-  const method = input.method ?? 'classic';
-  if (isModernExplainMethod(method)) {
-    const honesty = String(input.honesty ?? '').trim();
-    if (!honesty || !existingHonestyTexts().includes(honesty)) {
-      return { ok: false, reason: 'modern-honesty' };
-    }
-    if (input.conclusion.trim() !== honesty) {
-      return { ok: false, reason: 'modern-pose' };
-    }
-  }
 
   for (const source of input.sources) {
     if (!sourceHasQuote(source)) {
