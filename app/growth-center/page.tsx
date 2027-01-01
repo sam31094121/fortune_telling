@@ -24,6 +24,7 @@ import { COLLECTION_UPDATED } from '@/lib/beast-collection';
 import { getProductOrbFromBrand } from '@/lib/five-element-orb-map';
 import { trackEvent } from '@/lib/analytics';
 import { withShareVersion } from '@/lib/share-preview';
+import AsuraExplainFromSources from '@/components/asura-explain/AsuraExplainFromSources';
 
 type ApiResult = GrowthCenterResult & { requestId?: string };
 type CheckInHistory = Record<string, string>;
@@ -44,7 +45,6 @@ const ELEMENT_BADGE: Record<GrowthElement, string> = {
   EARTH: '地',
 };
 
-const ELEMENT_ORDER: GrowthElement[] = ['AIR', 'SPACE', 'WATER', 'FIRE', 'EARTH'];
 const GROWTH_ORB_ELEMENT: Record<GrowthElement, ProductElement> = Object.freeze({
   SPACE: getProductOrbFromBrand('space'), AIR: getProductOrbFromBrand('air'), WATER: getProductOrbFromBrand('water'), FIRE: getProductOrbFromBrand('fire'), EARTH: getProductOrbFromBrand('earth'),
 });
@@ -157,10 +157,6 @@ function writeHistory(history: CheckInHistory): boolean {
   }
 }
 
-
-function scoreWidth(score: number | undefined) {
-  return `${Math.max(4, Math.min(100, Math.round(score ?? 0)))}%`;
-}
 
 function parseIsoWeekKey(weekKey: string): { year: number; week: number } | null {
   const match = /^(\d{4})-W(\d{2})$/.exec(weekKey);
@@ -772,13 +768,8 @@ export default function GrowthCenterPage() {
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-amber-200/25 bg-amber-300/12 text-xl font-black text-amber-100">{ELEMENT_BADGE[data.weeklyReinforcement.element]}</span>
                 </div>
                 <p className="mt-4 text-base font-semibold leading-7 text-[color:var(--text-sub)]">{data.fiveElement.summary}</p>
-                <div className="mt-4 space-y-3">
-                  {ELEMENT_ORDER.map((element) => (
-                    <div key={element}>
-                      <div className="mb-1 flex items-center justify-between text-xs font-bold text-[color:var(--text-sub)]"><span>{ELEMENT_LABEL[element]}</span><span>{data.fiveElement.elementScore[element] ?? 0}</span></div>
-                      <div className="h-2 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-gradient-to-r from-cyan-300 via-amber-300 to-emerald-300" style={{ width: scoreWidth(data.fiveElement.elementScore[element]) }} /></div>
-                    </div>
-                  ))}
+                <div className="mt-4">
+                  <AsuraExplainFromSources sourceIds={[]} />
                 </div>
               </section>
               <section className="mt-4 rounded-2xl border border-cyan-300/25 bg-cyan-300/8 p-5">

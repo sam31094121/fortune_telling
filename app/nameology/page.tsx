@@ -26,6 +26,8 @@ import { clearDailyAnalysis, getDailyAnalysisButtonLabel, readDailyAnalysis, sav
 import { TAROT_CARD_BACK_URL } from '@/features/tarot/constants/cardBack';
 import { deriveNameologyTotalBeast } from '@/lib/nameology-total-beast';
 import StarBeastLineageReveal from '@/components/StarBeastLineageReveal';
+import AsuraExplainFromSources from '@/components/asura-explain/AsuraExplainFromSources';
+import { hexagramJudgementSourceId } from '@/lib/asura-explain/from-source-ids';
 import styles from './nameology.module.css';
 
 type NameologyResponse = {
@@ -107,7 +109,7 @@ const NAMEOLOGY_ESSENCE_DIMENSION_HINT: Record<NameologyEssenceSignal['dimension
   COMMUNICATION: '把意思說清楚，讓人願意跟上。',
   RELATIONSHIP: '用互動、理解與回應建立連結。',
   DECISION: '把猶豫收斂成可以執行的選擇。',
-  CREATIVITY: '把靈感整理成作品或新的可能。',
+  CREATIVITY: '把靈感整理成作品。',
   DISCIPLINE: '用規則與持續性保護成果。',
   EMOTION: '先理解感受，再讓判斷回到清楚。',
   LEADERSHIP: '主動承擔方向，讓事情有主心骨。',
@@ -459,15 +461,8 @@ function NameologyCustomerSummary({ analysis }: { analysis: NameologyAnalysis })
             易經已先讀取臺灣繁體姓名字典，先確認每個字的部首與總筆畫，再整合生日與性別。客戶第一眼只看結論：姓名如何被記住、今天先補哪一個方向、下一步怎麼做。
           </p>
         </div>
-        <div className="grid shrink-0 grid-cols-2 gap-3 lg:w-[260px]">
-          <div className="rounded-2xl border border-amber-200/25 bg-amber-950/30 p-4 text-center">
-            <p className="text-[11px] font-bold text-amber-100/75">姓名分數</p>
-            <p className="mt-1 text-4xl font-black text-amber-100">{analysis.score}</p>
-          </div>
-          <div className="rounded-2xl border border-cyan-200/20 bg-cyan-950/25 p-4 text-center">
-            <p className="text-[11px] font-bold text-cyan-100/75">字典信心</p>
-            <p className="mt-1 text-4xl font-black text-cyan-100">{dictionaryStatus.confidence}</p>
-          </div>
+        <div className="w-full lg:w-[320px]">
+          <AsuraExplainFromSources sourceIds={hexagramJudgementSourceId(analysis.iching?.kingWen) ? [hexagramJudgementSourceId(analysis.iching?.kingWen)!] : []} />
         </div>
       </div>
 
@@ -879,6 +874,7 @@ function NameologyBackendVerificationDetails({ analysis, revealCount }: { analys
 function ResultPanel({ analysis, fiveElement }: { analysis: NameologyAnalysis; fiveElement: FiveElementIntegrationResult }) {
   return (
     <section className="space-y-5">
+      <AsuraExplainFromSources sourceIds={hexagramJudgementSourceId(analysis.iching?.kingWen) ? [hexagramJudgementSourceId(analysis.iching?.kingWen)!] : []} />
       <NameologyUltimateDecisionPanel analysis={analysis} />
       <NameologyCharacterDeckPreview analysis={analysis} />
       <NameologyNamingIntentionCard analysis={analysis} />

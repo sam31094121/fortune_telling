@@ -38,6 +38,7 @@ import { getCompletedGrowthModules, markGrowthModuleCompleted } from '@/lib/grow
 import type { GrowthElement } from '@/lib/growth-center-engine';
 import { getAnalysisIdentityTarget, getIdentityRequiredMessage, IDENTITY_TARGET_UPDATED_EVENT } from '@/lib/identity-split-client';
 import FeatureVisitorCounter from '@/components/FeatureVisitorCounter';
+import AsuraExplainFromSources from '@/components/asura-explain/AsuraExplainFromSources';
 import TaijiTopShell3D from '@/components/taiji/TaijiTopShell3D';
 import { SharedElementSealPaper } from '@/components/bazi/customer/SharedElementSealPaper';
 import TodayDirectionQuest from '@/components/TodayDirectionQuest';
@@ -702,9 +703,8 @@ function NumberFortuneGradeBanner({ result }: { result: NumberAnalysisResult }) 
         </p>
 
         <div className="mt-1 flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-4 sm:flex-row sm:gap-6">
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-white/45">Final Score</p>
-            <p className={`mt-1 font-mono text-6xl font-black leading-none ${grade.scoreClass}`}>{result.finalScore}</p>
+          <div className="w-full">
+            <AsuraExplainFromSources sourceIds={[]} />
           </div>
           <div className="hidden h-14 w-px bg-white/10 sm:block" />
           <div>
@@ -846,10 +846,12 @@ function NumberFortuneThreeLayerCard({
             <p className="text-[10px] font-black uppercase tracking-[0.22em] text-emerald-200">第一層｜易經最終判定</p>
             <h5 className={`mt-2 font-serif text-2xl font-black leading-tight ${grade.titleClass}`}>{grade.title}</h5>
             <p className="mt-2 text-sm font-bold leading-7 text-cyan-50/85">{grade.subtitle}</p>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[11px] font-black">
+            <div className="mt-3 grid grid-cols-2 gap-2 text-center text-[11px] font-black">
               <span className="rounded-2xl border border-white/10 bg-black/20 px-2 py-2 text-cyan-100">{activeValue}</span>
               <span className="rounded-2xl border border-white/10 bg-black/20 px-2 py-2 text-amber-100">{result.level}</span>
-              <span className="rounded-2xl border border-white/10 bg-black/20 px-2 py-2 text-cyan-100">{result.finalScore} 分</span>
+            </div>
+            <div className="mt-3">
+              <AsuraExplainFromSources sourceIds={[]} />
             </div>
             <p className="mt-3 rounded-2xl border border-amber-200/20 bg-amber-300/10 p-3 text-sm font-black leading-7 text-amber-100">
               立即行動：{getNumberFortuneCustomerAction(result)}
@@ -894,39 +896,6 @@ function NumberFortuneThreeLayerCard({
     </div>
   );
 }
-function ScoreRow({ label, score, tone }: { label: string; score: number; tone: 'violet' | 'amber' | 'cyan' | 'pink' }) {
-  const [width, setWidth] = useState(0);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setWidth(score), 80);
-    return () => clearTimeout(timer);
-  }, [score]);
-
-  const gradients = {
-    violet: 'linear-gradient(90deg, #6D4AFF, #A78BFA)',
-    amber: 'linear-gradient(90deg, #C9A24A, #F4C95D)',
-    cyan: 'linear-gradient(90deg, #22D3EE, #6EE7F9)',
-    pink: 'linear-gradient(90deg, #EC4899, #F9A8D4)',
-  };
-
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between gap-4">
-        <span className="text-sm text-[color:var(--text-sub)]">{label}</span>
-        <span className="text-sm font-semibold text-[color:var(--text-main)]">
-          <NumberTicker value={score} />
-        </span>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-white/8">
-        <div 
-          className="h-full rounded-full transition-all duration-1000 ease-out" 
-          style={{ width: `${width}%`, background: gradients[tone] }} 
-        />
-      </div>
-    </div>
-  );
-}
-
 function CelestialAstrolabe() {
   return (
     <div className="relative w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center shrink-0">
@@ -3587,13 +3556,7 @@ export default function HomePage() {
             <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
               <div className={`fortune-card p-6 sm:p-8 transition-all duration-500 ${isUnlocked ? 'vip-gold-card' : ''}`}>
                 <p className={`mb-6 text-xs uppercase tracking-[0.35em] ${isUnlocked ? 'text-amber-300 font-semibold' : 'text-[color:var(--text-muted)]'}`}>五項核心指標</p>
-                <div className="space-y-5">
-                  <ScoreRow label="共鳴感" score={data.result.resonance} tone="violet" />
-                  <ScoreRow label="溝通感" score={data.result.communication} tone="cyan" />
-                  <ScoreRow label="穩定度" score={data.result.stability} tone="amber" />
-                  <ScoreRow label="因果關係" score={data.karmaRelation?.overallResonance ?? 50} tone="violet" />
-                  <ScoreRow label="衝突風險" score={data.result.conflict_risk} tone="pink" />
-                </div>
+                <AsuraExplainFromSources sourceIds={[]} />
               </div>
 
               <div className={`fortune-card p-6 sm:p-8 transition-all duration-500 ${isUnlocked ? 'vip-gold-card' : ''}`}>
@@ -3670,10 +3633,8 @@ export default function HomePage() {
                 </div>
                 <p className={`text-xs uppercase tracking-[0.35em] ${isUnlocked ? 'text-amber-300 font-semibold' : 'text-rose-300 font-medium'}`}>🔮 天宿地脈人和 · 因果重力軌道</p>
                 <h3 className="mt-3 font-serif text-xl font-bold text-white">三才業力磁場引力</h3>
-                <div className="mt-6 grid gap-6 md:grid-cols-3">
-                  <ScoreRow label="🌌 天宿相引力 (生肖星曜月令)" score={data.karmaRelation.zodiacHarmony} tone="violet" />
-                  <ScoreRow label="⛰️ 地脈相融力 (血型五行喜忌)" score={data.karmaRelation.wuxingAlignment} tone="cyan" />
-                  <ScoreRow label="🧬 人和相應力 (姓名人格執念)" score={data.karmaRelation.nameHarmony} tone="amber" />
+                <div className="mt-6">
+                  <AsuraExplainFromSources sourceIds={[]} />
                 </div>
                 <p className="mt-6 text-xs leading-6 text-[color:var(--text-muted)] italic border-t border-white/5 pt-4">
                   * 此項因果軌道結合了你的九宮姓名筆劃格局（人和）、生辰八字喜忌（天宿）與血型氣場引力（地脈）。「人一出生便與天地人緊密相連，修行在於以善為本、改心改命，一切順天而行。」
@@ -3817,8 +3778,7 @@ export default function HomePage() {
                       <h2 className="mt-3 font-serif text-3xl text-white">配對前世今生因果關係</h2>
                     </div>
                     <div className="text-left sm:text-right">
-                      <p className="text-xs text-[color:var(--text-muted)]">天宿關係共鳴度</p>
-                      <p className="mt-2 font-serif text-4xl text-amber-300 font-black text-shadow-glow">{data?.karma_story?.resonance_score ?? 60}%</p>
+                      <AsuraExplainFromSources sourceIds={[]} />
                     </div>
                   </div>
                 </div>
