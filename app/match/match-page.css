@@ -158,7 +158,7 @@ body:has(.match-page) a[href^="http"] {
 
 @font-face {
   font-family: "Match Quote Rare";
-  src: url("/fonts/match-quote/quote-rare-bmp.woff2") format("woff2");
+  src: url("/fonts/match-quote/quote-rare-bmp-600.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -167,7 +167,25 @@ body:has(.match-page) a[href^="http"] {
 
 @font-face {
   font-family: "Match Quote Rare";
-  src: url("/fonts/match-quote/quote-rare-extb.woff2") format("woff2");
+  src: url("/fonts/match-quote/quote-rare-bmp-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+36F0, U+3760, U+386C, U+5185, U+5BBC, U+5BAB, U+5F5A, U+6238, U+66F5, U+6B73, U+6E09, U+6FF3, U+7232, U+7501, U+7700, U+7E4B, U+9682, U+985A, U+9AD9, U+9F14;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-bmp-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+36F0, U+3760, U+386C, U+5185, U+5BBC, U+5BAB, U+5F5A, U+6238, U+66F5, U+6B73, U+6E09, U+6FF3, U+7232, U+7501, U+7700, U+7E4B, U+9682, U+985A, U+9AD9, U+9F14;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-extb-600.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -176,8 +194,44 @@ body:has(.match-page) a[href^="http"] {
 
 @font-face {
   font-family: "Match Quote Rare";
-  src: url("/fonts/match-quote/quote-rare-extc.woff2") format("woff2");
+  src: url("/fonts/match-quote/quote-rare-extb-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+22606, U+248E5, U+24F35;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-extb-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+22606, U+248E5, U+24F35;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-extc-600.woff2") format("woff2");
   font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2B26C, U+2B387;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-extc-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2B26C, U+2B387;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-extc-800.woff2") format("woff2");
+  font-weight: 800;
   font-style: normal;
   font-display: swap;
   unicode-range: U+2B26C, U+2B387;
@@ -187,6 +241,7 @@ body:has(.match-page) a[href^="http"] {
 .match-page [class*="AsuraExplainCard_card"],
 .match-page [class*="AsuraExplainCard_card"] * {
   font-family: "Match Quote Rare", "Noto Sans TC", "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+  font-synthesis: none;
 }
 
 /* 寶珠名可在括號前換行，括號前後各自保持完整，不拆詞。 */
@@ -502,6 +557,7 @@ body:has(.match-page) [data-classical-citation] a {
   html body:has(.match-page) .match-page [class*="AsuraExplainCard_card"],
   html body:has(.match-page) .match-page [class*="AsuraExplainCard_card"] * {
     font-family: "Match Quote Rare", "Noto Sans TC", "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif !important;
+    font-synthesis: none !important;
   }
 
   html body:has(.match-page) .match-page [class*="fv1Name"] {
