@@ -138,6 +138,55 @@ body:has(.match-page) a[href^="http"] {
 
 .match-page [class*="fv1Head"] {
   flex-wrap: wrap;
+  column-gap: 0.45em;
+  row-gap: 0.2em;
+}
+
+/* 英文五行寫成 Metal／Water，固定圓標會蓋住字的開頭。配對頁讓圓標跟著字變寬。 */
+.match-page [class*="fv1Wx"] {
+  width: auto;
+  min-width: 9cqw;
+  height: auto;
+  min-height: 9cqw;
+  padding: 0.12em 0.42em;
+  margin-inline-start: 0.2em;
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1.15;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-bmp.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+36F0, U+3760, U+386C, U+5185, U+5BBC, U+5BAB, U+5F5A, U+6238, U+66F5, U+6B73, U+6E09, U+6FF3, U+7232, U+7501, U+7700, U+7E4B, U+9682, U+985A, U+9AD9, U+9F14;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-extb.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+22606, U+248E5, U+24F35;
+}
+
+@font-face {
+  font-family: "Match Quote Rare";
+  src: url("/fonts/match-quote/quote-rare-extc.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2B26C, U+2B387;
+}
+
+/* 英文頁 lang=en 時，原文若落到拉丁字型會整段變成空框。配對頁原文改走中日韓字型。 */
+.match-page [class*="AsuraExplainCard_card"],
+.match-page [class*="AsuraExplainCard_card"] * {
+  font-family: "Match Quote Rare", "Noto Sans TC", "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
 }
 
 /* 寶珠名可在括號前換行，括號前後各自保持完整，不拆詞。 */
@@ -435,6 +484,24 @@ body:has(.match-page) [data-classical-citation] a {
 
   html body:has(.match-page) .match-page [class*="fv1Head"] {
     flex-wrap: wrap !important;
+    column-gap: 0.45em !important;
+    row-gap: 0.2em !important;
+  }
+
+  html body:has(.match-page) .match-page [class*="fv1Wx"] {
+    width: auto !important;
+    min-width: 1.6em !important;
+    height: auto !important;
+    min-height: 1.6em !important;
+    padding: 0.12em 0.42em !important;
+    margin-inline-start: 0.2em !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+  }
+
+  html body:has(.match-page) .match-page [class*="AsuraExplainCard_card"],
+  html body:has(.match-page) .match-page [class*="AsuraExplainCard_card"] * {
+    font-family: "Match Quote Rare", "Noto Sans TC", "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif !important;
   }
 
   html body:has(.match-page) .match-page [class*="fv1Name"] {

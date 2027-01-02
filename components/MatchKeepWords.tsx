@@ -191,6 +191,22 @@ function targetLang() {
     || 'zh-Hant';
 }
 
+function markClassicalLang(root: ParentNode) {
+  root.querySelectorAll('[data-asura-explain] blockquote, [data-asura-explain] [class*="firstLine"], [data-asura-explain] [class*="sourceTitle"], [data-asura-explain] [class*="sourceLine"]').forEach((node) => {
+    if (node instanceof HTMLElement) node.lang = 'zh-Hant';
+  });
+}
+
+function ensureQuoteFont() {
+  if (document.getElementById('match-quote-noto')) return;
+  if (!document.querySelector('[data-asura-explain]')) return;
+  const link = document.createElement('link');
+  link.id = 'match-quote-noto';
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&display=swap';
+  document.head.append(link);
+}
+
 function i18nReady() {
   const lang = targetLang();
   const ready = document.documentElement.getAttribute('data-i18n-ready');
@@ -208,7 +224,7 @@ export default function MatchKeepWords() {
       if (wrapping) return;
       wrapping = true;
       observer.disconnect();
-      try { wrapAll(root); } finally {
+      try { wrapAll(root); markClassicalLang(root); ensureQuoteFont(); } finally {
         observer.observe(root, { childList: true, subtree: true, characterData: true });
         wrapping = false;
       }
@@ -229,6 +245,7 @@ export default function MatchKeepWords() {
     schedule();
     const openForPrint = () => {
       document.querySelectorAll('details').forEach((detail) => { detail.open = true; });
+      ensureQuoteFont();
       run();
     };
     const printMedia = window.matchMedia('print');
