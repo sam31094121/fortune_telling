@@ -13,8 +13,8 @@ const printLabelAt: Record<typeof elements[number], readonly [number, number]> =
   木: [168, 34],
   火: [500, 42],
   土: [500, 348],
-  金: [70, 348],
-  水: [48, 236],
+  金: [60, 348],
+  水: [62, 236],
 };
 const textures = ['斜線', '點紋', '方格', '橫線', '直線'];
 function sectorPath(start: number, share: number) {
@@ -111,7 +111,11 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             {colorPrint
               ? <g transform="translate(0 -13) scale(1.05) translate(10 7)"><path d={orbBrushPaths[el]} fill={glyphInk} aria-label={el}/></g>
               : <text className={styles.seasonBrush} x="0" y={printMode ? -2 : -6} fill={ink} fontSize={printMode ? 32 : 30}>{el}</text>}
-            <text className={styles.seasonBrush} x="0" y={printMode ? 26 : 24} fill={seasonInk} fontSize={printMode ? 21 : 19}>{seasonal?.elements.find(item=>item.element===el)?.text}</text>
+            <text className={styles.seasonBrush} x={Number.isFinite(percentages[el]) ? -21 : 0} y="19" fill={seasonInk} fontSize="14">{seasonal?.elements.find(item=>item.element===el)?.text}</text>
+            {Number.isFinite(percentages[el]) && (
+              <text data-element-percent="" x="9.5" y="19" fill={seasonInk} fontSize="12.5" fontWeight="700"
+                fontFamily="Arial, sans-serif" style={{ fontVariantNumeric: 'tabular-nums' }}>{percentages[el]}%</text>
+            )}
             </g>
           </g>;
           })}
@@ -121,9 +125,14 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             return <g key={el + '-labels'} transform={'translate(' + labelPoint.join(' ') + ')'} textAnchor="middle">
               {shares.map((god, row) => {
                 const y = printMode ? row * 24 : 69 + row * 20;
-                return <g key={god.name}><text data-ten-god-label="" y={y} fill={labelInk} fontSize={printMode ? 20 : 16}
+                return <g key={god.name}><text data-ten-god-label="" x={Number.isFinite(god.percentage) ? -28 : 0} y={y} fill={labelInk} fontSize={printMode ? 20 : 16}
                   fontFamily={printMode ? 'Ma Shan Zheng, DFKai-SB, BiauKai, Kaiti TC, KaiTi, serif' : undefined}
-                  stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name}</text></g>;
+                  stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name}</text>
+                  {Number.isFinite(god.percentage) && (
+                    <text data-god-share={god.name} x="47" y={y} textAnchor="end" fill={labelInk}
+                      fontSize="17" fontFamily="Arial, sans-serif" fontWeight="600" style={{ fontVariantNumeric: 'tabular-nums' }}>{god.percentage}%</text>
+                  )}
+                </g>;
               })}
             </g>;
           })}

@@ -228,17 +228,28 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
               <span className={styles.nodeInner}>
                 <span>
                   <p className={`${styles.nodeGlyph} font-serif text-2xl font-black leading-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]`}>{item.label}</p>
-                  <p className={styles.nodePercent}>{visualTierLabel(tier)}</p>
-                  <p className={styles.nodeGods}>
-                    {item.tenGodLabels.length > 0
-                      ? item.tenGodLabels.map((god) => <span key={god}>{god}</span>)
-                      : '未提供'}
+                  <p className={styles.nodePercent}>
+                    <span>{visualTierLabel(tier)}</span>
+                    {Number.isFinite(item.value) && <span data-element-percent="">{item.value}%</span>}
                   </p>
+                  {!item.tenGodShares?.length && <p className={styles.nodeGods}>
+                    {item.tenGodLabels.length ? item.tenGodLabels.map(god => <span key={god}>{god}</span>) : '未提供'}
+                  </p>}
                 </span>
               </span>
             </button>
           );
         })}
+        {view.items.map(item => item.tenGodShares?.length ? (
+          <div key={item.element} className={styles.shares} data-share-element={item.sourceLabel}>
+            {item.tenGodShares.map(god => (
+              <div key={god.name}>
+                <span>{god.name}</span>
+                {Number.isFinite(god.percentage) && <span data-god-share={god.name}>{god.percentage}%</span>}
+              </div>
+            ))}
+          </div>
+        ) : null)}
       </div>
 
       <div className={styles.legend}>

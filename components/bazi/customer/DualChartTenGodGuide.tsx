@@ -6,7 +6,7 @@
  */
 
 import { FiveElementOrbit } from './FiveElementOrbit';
-import type { FiveElementOrbitItem, FiveElementOrbitViewModel } from './adapter';
+import type { ElementShares, FiveElementOrbitItem, FiveElementOrbitViewModel } from './adapter';
 import { getProductElementNameFromTraditional } from '@/lib/five-element-engine';
 
 const ORDER: Array<{ element: FiveElementOrbitItem['element']; sourceLabel: string }> = [
@@ -32,8 +32,9 @@ type DualChartTenGodSource = {
   };
 };
 
-export function DualChartTenGodGuide({ chart, printSurface = false }: {
+export function DualChartTenGodGuide({ chart, seasonal, printSurface = false }: {
   chart: DualChartTenGodSource;
+  seasonal?: ElementShares;
   printSurface?: boolean;
 }) {
   const percentages = chart.elementStatistics?.percentages ?? {};
@@ -52,6 +53,7 @@ export function DualChartTenGodGuide({ chart, printSurface = false }: {
         ratio: typeof value === 'number' ? value : null,
         strength: typeof value === 'number' ? value : null,
         tenGodLabels: tenGodMap[sourceLabel] ?? [],
+        tenGodShares: seasonal?.elements.find(row => row.element === sourceLabel)?.tenGodShares,
         status: typeof value === 'number' ? 'AVAILABLE' : 'UNAVAILABLE',
       };
     }),

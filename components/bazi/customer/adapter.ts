@@ -24,6 +24,10 @@ export interface CustomerElementBar { element: string; percent: number }
 
 export type FiveElementOrbitElement = 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER';
 
+export type ElementShares = {
+  elements: Array<{ element: string; tenGodShares: Array<{ name: string; percentage: number }> }>;
+};
+
 export interface FiveElementOrbitItem {
   element: FiveElementOrbitElement;
   /** Backend-only orthodox five-element key. Never display this to customers. */
@@ -33,6 +37,7 @@ export interface FiveElementOrbitItem {
   ratio: number | null;
   strength: number | null;
   tenGodLabels: string[];
+  tenGodShares?: ElementShares['elements'][number]['tenGodShares'];
   status: 'AVAILABLE' | 'UNAVAILABLE';
 }
 
@@ -117,6 +122,7 @@ export interface BaziCustomerView {
 
 /* 後端結果的結構型輸入（唯讀，不完整列型別即可） */
 type BackendResult = {
+  seasonalElements?: ElementShares;
   input: { name?: string; birthDate?: string; gender?: string };
   engineVersion: string;
   pillars: Record<PillarKey, { label: string; stem: string; branch: string; stemTenGod: string; hiddenStems: Array<{ stem: string; element: string; tenGod: string }> }>;
@@ -178,6 +184,7 @@ function toFiveElementOrbitView(result: BackendResult): FiveElementOrbitViewMode
         ratio: typeof value === 'number' ? value : null,
         strength: typeof value === 'number' ? value : null,
         tenGodLabels: tenGodMap[sourceLabel] ?? [],
+        tenGodShares: result.seasonalElements?.elements.find(row => row.element === sourceLabel)?.tenGodShares,
         status: typeof value === 'number' ? 'AVAILABLE' : 'UNAVAILABLE',
       };
     }),

@@ -1993,7 +1993,15 @@ details[open] > summary .moreHint::after {
 }
 .printPreview .ziweiPrintSheet .cellTitle > * { -webkit-text-stroke: 0; }
 .printPhone { display: block; white-space: nowrap; }
-.printPreview .fusedChart .printPhone { display: block; white-space: nowrap; color: #443c40; font-size: 9pt; }
+.printPreview .fusedChart .printPhone {
+  display: block;
+  white-space: nowrap;
+  color: #443c40;
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
 .printPreview .fusedChart .printNotes {
   display: flex;
   align-items: center;
@@ -3755,7 +3763,8 @@ details[open] > summary .moreHint::after {
   max-height: 297mm;
   margin-left: auto;
   margin-right: auto;
-  padding: 1.6mm 2mm 0.8mm;
+  /* Keep the brush heading and footer clear of A4 printer feed margins. */
+  padding: 8mm 2mm;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -3833,13 +3842,21 @@ details[open] > summary .moreHint::after {
 }
 .printPreview .fusedChart .baziReport .reportFooter {
   flex-shrink: 0;
+  padding-inline: 4mm;
   position: relative;
   z-index: 2;
   background: inherit;
   margin-top: 0;
-  padding-top: 2px !important;
-  font-size: 11px;
-  line-height: 1.15;
+  padding-top: 1.4mm !important;
+  align-items: center;
+  font-family: Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 9pt;
+  line-height: 1.35;
+}
+.printPreview .fusedChart .baziReport .reportFooter > span {
+  font-family: inherit;
+  line-height: inherit;
 }
 .printPreview .fusedChart .baziMain > .elementSummary .seasonStar,
 .printPreview .fusedChart .seasonStar {
@@ -3995,6 +4012,11 @@ details[open] > summary .moreHint::after {
   align-items: stretch;
 }
 .printPreview .fusedChart h2 { margin-bottom: 0.6mm; }
+.printPreview .results > .fusedChart > h2 {
+  flex: 0 0 auto;
+  line-height: 1.2;
+  padding-block: 0 1mm;
+}
 .printPreview .fusedChart .baziPrintTitle { height: 7mm; }
 .printPreview .fusedChart .birthBand { margin-bottom: 1.2mm; margin-top: 0; }
 .printPreview .fusedChart .baziColumns { padding-top: 0; }

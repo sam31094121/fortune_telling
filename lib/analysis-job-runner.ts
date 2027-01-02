@@ -6,6 +6,7 @@ import { buildNameologyBaziCrossCheck, normalizeNameologyShichen } from './nameo
 import { loadLocalNameologyDictionary } from './nameology-dictionary-loader';
 import { generateInsightAnalysis } from './insight-engine';
 import { analyzeBazi, type BaziAnalysisInput } from './bazi-engine';
+import type { BaziProfessionalResult } from './bazi/engine';
 import { attachBaziProfessionalCoreV5, type BaziRuntimeInput } from './bazi-professional-result-v5';
 import { analyzeZodiac } from './zodiac-engine';
 import { isValidBirthday } from './validation';
@@ -225,6 +226,15 @@ async function runBaziJob(job: AnalysisJob, inputData: unknown) {
 
   updateAnalysisJob(job.jobId, { status: 'PROCESSING', progressStage: 'RUNNING_ENGINE', progressPercent: null, message: ANALYSIS_MODULES.BAZI.loadingCopy.processing });
   const result = attachBaziProfessionalCoreV5(analyzeBazi(input), input);
+  // Reuse the dual chart's approved display weights on the same verified pillars.
+  const core = (result.professionalChart as { traditionalCore?: BaziProfessionalResult }).traditionalCore;
+  const pillars = core?.pillars;
+  const seasonalElements = core && pillars
+    ? (await import('./dual-chart')).buildSeasonalElementDisplay(
+        pillars.month.earthlyBranch, core.dayMaster.stem,
+        [pillars.year, pillars.month, pillars.day, ...(pillars.hour === 'UNKNOWN' ? [] : [pillars.hour])],
+      )
+    : undefined;
   const fiveElement = buildBaziFiveElementResult({
     analysisId: ['bazi', input.birthDate, input.birthTime, input.gender].join(':'),
     elementEnergy: buildBaziElementEnergy(result.elementCounts),
@@ -235,7 +245,7 @@ async function runBaziJob(job: AnalysisJob, inputData: unknown) {
 
   updateAnalysisJob(job.jobId, { status: 'FINALIZING', progressStage: 'BUILDING_RESULT', progressPercent: null, message: ANALYSIS_MODULES.BAZI.loadingCopy.finalizing });
   const dailyTarot = pickBaziDailyTarotCard(result);
-  return { ...result, moduleId: job.moduleId, fiveElement, dailyTarot };
+  return { ...result, moduleId: job.moduleId, fiveElement, dailyTarot, seasonalElements };
 }
 
 function logZodiacJob(jobId: string, step: string, detail?: Record<string, unknown>) {

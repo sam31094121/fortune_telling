@@ -226,6 +226,64 @@
   white-space: nowrap;
 }
 
+.nodePercent:has([data-element-percent]) {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .24em;
+  font: 750 clamp(10px, 3.2cqi, 14px)/1.1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.nodePercent:has([data-element-percent]) > :first-child {
+  font-size: .88em;
+  font-weight: 600;
+}
+
+.shares {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: min(26%, 7em);
+  font-size: clamp(10px, 3.35cqi, 15px);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--feo-ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.shares > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25em;
+}
+
+.shares [data-god-share] {
+  font: 650 .96em/1.25 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.card:has(.shares) {
+  padding-block-start: clamp(29px, 10cqi, 48px);
+}
+
+.stage:has(.shares) {
+  margin-block-end: clamp(15px, 5cqi, 24px);
+}
+
+.shares[data-share-element='木'] { left: 50%; top: -4%; }
+.shares[data-share-element='火'] { left: 81.38%; top: 14%; }
+.shares[data-share-element='水'] { left: 18.62%; top: 14%; }
+.shares[data-share-element='金'] { left: 30.6%; top: 98%; }
+.shares[data-share-element='土'] { left: 69.4%; top: 98%; }
+
+@media print {
+  .shares { color: #1c1812; }
+  .node[data-wuxing='土'] .nodePercent span { color: #fff6e8 !important; }
+  .card:has(.shares) { break-inside: avoid; }
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -365,6 +423,10 @@
 }
 
 @media (max-width: 390px) {
+  .stage:has(.shares) .node {
+    min-width: 66px;
+    min-height: 66px;
+  }
   .node {
     width: 26%;
     height: 26%;
