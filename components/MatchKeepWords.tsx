@@ -208,6 +208,84 @@ function holdTogether(text: string) {
   return span;
 }
 
+/** #48 尚未合併，main 沒有 quote-display-segments。這裡只保護審查點名的詞，不另建斷句表。 */
+const KEEP_WORDS = ['君子', '大川', '大人', '小人', '無咎', '无咎', '惔亡', '利貞', '利贞', '元亨', '有孚', '童蒙', '初筮', '再三'];
+
+function wrapRange(node: HTMLElement, start: number, end: number, className: string) {
+  const nodes = textNodesOf(node);
+  let seen = 0;
+  let startNode: Text | null = null;
+  let startOffset = 0;
+  let endNode: Text | null = null;
+  let endOffset = 0;
+  for (const textNode of nodes) {
+    const value = textNode.nodeValue || '';
+    for (let index = 0; index < value.length; ) {
+      const cp = value.codePointAt(index) || 0;
+      const size = cp > 0xffff ? 2 : 1;
+      if (seen === start) {
+        startNode = textNode;
+        startOffset = index;
+      }
+      seen += 1;
+      index += size;
+      if (seen === end) {
+        endNode = textNode;
+        endOffset = index;
+      }
+    }
+  }
+  if (!startNode || !endNode || start >= end) return null;
+  const range = document.createRange();
+  range.setStart(startNode, startOffset);
+  range.setEnd(endNode, endOffset);
+  const span = document.createElement('span');
+  span.className = className;
+  span.append(range.extractContents());
+  if (!span.textContent) return null;
+  range.insertNode(span);
+  return span;
+}
+
+function unwrapMarks(node: HTMLElement) {
+  node.querySelectorAll('.match-quote-hold, .match-quote-word').forEach((span) => {
+    span.replaceWith(...Array.from(span.childNodes));
+  });
+  node.normalize();
+  delete node.dataset.quoteHold;
+}
+
+function wordRanges(chars: string[]) {
+  const text = chars.join('');
+  const ranges: Array<[number, number]> = [];
+  for (const word of KEEP_WORDS) {
+    let from = 0;
+    while (from < text.length) {
+      const at = text.indexOf(word, from);
+      if (at < 0) break;
+      const start = codePoints(text.slice(0, at)).length;
+      ranges.push([start, start + codePoints(word).length]);
+      from = at + word.length;
+    }
+  }
+  return ranges.sort((a, b) => b[0] - a[0]);
+}
+
+function expandHoldStart(start: number, ranges: Array<[number, number]>) {
+  let next = start;
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [wordStart, wordEnd] of ranges) {
+      if (wordStart < next && next < wordEnd) {
+        next = wordStart;
+        changed = true;
+      }
+    }
+  }
+  return next;
+}
+
 function textNodesOf(root: HTMLElement) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
@@ -219,50 +297,40 @@ function textNodesOf(root: HTMLElement) {
   return nodes;
 }
 
-/** 把一段文字的頭尾兩字包成不換行，保留原本的元素標記，不改可見文字。 */
+/** 原文裡的常用詞不拆開。最後 4 字黏在一起，放不下就改 3 字，再改 2 字。 */
 function holdEdgePairs(node: HTMLElement) {
-  if (node.dataset.quoteHold === '1') return;
+  unwrapMarks(node);
   const chars = codePoints(node.textContent || '');
   if (chars.length < 2) return;
-  const leadRare = (chars[0].codePointAt(0) || 0) > 0xffff;
-  const holdFrom = (start: number, end: number) => {
-    const nodes = textNodesOf(node);
-    let seen = 0;
-    let startNode: Text | null = null;
-    let startOffset = 0;
-    let endNode: Text | null = null;
-    let endOffset = 0;
-    for (const textNode of nodes) {
-      const value = textNode.nodeValue || '';
-      for (let index = 0; index < value.length; ) {
-        const cp = value.codePointAt(index) || 0;
-        const size = cp > 0xffff ? 2 : 1;
-        if (seen === start) {
-          startNode = textNode;
-          startOffset = index;
-        }
-        seen += 1;
-        index += size;
-        if (seen === end) {
-          endNode = textNode;
-          endOffset = index;
-        }
-      }
+  const ranges = wordRanges(chars);
+  for (const [start, end] of ranges) wrapRange(node, start, end, 'match-quote-word');
+  const rarePairs: Array<[number, number]> = [];
+  for (let index = 0; index < chars.length - 1; index += 1) {
+    if ((chars[index].codePointAt(0) || 0) > 0xffff) rarePairs.push([index, index + 2]);
+  }
+  for (const [start, end] of rarePairs.sort((a, b) => b[0] - a[0])) {
+    wrapRange(node, start, end, 'match-quote-hold');
+  }
+  const limit = node.clientWidth || node.getBoundingClientRect().width;
+  let chosen = 2;
+  for (const count of [4, 3, 2]) {
+    if (chars.length < count) continue;
+    const start = expandHoldStart(chars.length - count, ranges);
+    if (rarePairs.some(([rareStart, rareEnd]) => rareStart < chars.length && rareEnd > start)) continue;
+    const span = wrapRange(node, start, chars.length, 'match-quote-hold');
+    if (!span) continue;
+    const fits = limit <= 0 || span.getBoundingClientRect().width <= limit + 1;
+    if (fits || count === 2) {
+      chosen = count;
+      break;
     }
-    if (!startNode || !endNode) return;
-    const range = document.createRange();
-    range.setStart(startNode, startOffset);
-    range.setEnd(endNode, endOffset);
-    const span = holdTogether('');
-    span.append(range.extractContents());
-    range.insertNode(span);
-  };
-  holdFrom(chars.length - 2, chars.length);
-  if (leadRare && chars.length >= 4) holdFrom(0, 2);
-  node.dataset.quoteHold = '1';
+    span.replaceWith(...Array.from(span.childNodes));
+    node.normalize();
+  }
+  node.dataset.quoteHold = String(chosen);
 }
 
-/** 解說區的主句與原文：最後兩字不拆開，避免最後一行只剩一個字。開頭若是擴展區字，也跟下一字黏住。 */
+/** 解說區的主句與原文：常用詞與句尾不拆開，避免最後一行只剩一個字。 */
 function keepQuotePairs(root: ParentNode) {
   root.querySelectorAll('[data-asura-explain] [class*="firstLine"], [data-asura-explain] [class*="bodyLine"], [data-asura-explain] [class*="honesty"], [data-asura-explain] blockquote, [data-asura-explain] [class*="sourceTitle"], [data-asura-explain] [class*="sourceLine"]').forEach((node) => {
     if (node instanceof HTMLElement) holdEdgePairs(node);
@@ -313,12 +381,14 @@ export default function MatchKeepWords() {
     const onPrintMedia = () => { if (printMedia.matches) openForPrint(); };
     window.addEventListener('beforeprint', openForPrint);
     printMedia.addEventListener('change', onPrintMedia);
+    window.addEventListener('resize', schedule);
     return () => {
       window.clearTimeout(timer);
       observer.disconnect();
       langObserver.disconnect();
       window.removeEventListener('beforeprint', openForPrint);
       printMedia.removeEventListener('change', onPrintMedia);
+      window.removeEventListener('resize', schedule);
     };
   }, []);
   return null;

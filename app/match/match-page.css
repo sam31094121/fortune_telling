@@ -241,10 +241,12 @@ body:has(.match-page) a[href^="http"] {
 .match-page [class*="AsuraExplainCard_card"],
 .match-page [class*="AsuraExplainCard_card"] * {
   font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", "Source Han Sans TW", "WenQuanYi Micro Hei", "Droid Sans Fallback", "Match Quote Rare", sans-serif;
-  font-synthesis: none;
+  /* 系統中日韓字多半只有 Regular。允許補粗，避免 font-synthesis:none 時 600 仍畫成細字。自架子集本身已有 600 以上字重。 */
+  font-synthesis: weight;
 }
 
-.match-page [class*="AsuraExplainCard_card"] .match-quote-hold {
+.match-page [class*="AsuraExplainCard_card"] .match-quote-hold,
+.match-page [class*="AsuraExplainCard_card"] .match-quote-word {
   white-space: nowrap;
 }
 
@@ -571,7 +573,7 @@ body:has(.match-page) [data-classical-citation] a {
   html body:has(.match-page) .match-page [class*="AsuraExplainCard_card"],
   html body:has(.match-page) .match-page [class*="AsuraExplainCard_card"] * {
     font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", "Source Han Sans TW", "WenQuanYi Micro Hei", "Droid Sans Fallback", "Match Quote Rare", sans-serif !important;
-    font-synthesis: none !important;
+    font-synthesis: weight !important;
   }
 
   html body:has(.match-page) .match-page [class*="fv1Name"] {
