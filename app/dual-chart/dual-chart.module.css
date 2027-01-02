@@ -3773,6 +3773,19 @@ details[open] > summary .moreHint::after {
   transform: scaleX(.90);
   transform-origin: center;
 }
+.printPreview:not(.monochrome) .results > .panel.fusedChart {
+  position: relative;
+  box-shadow: none !important;
+}
+.printPreview:not(.monochrome) .results > .panel.fusedChart::after {
+  content: "";
+  position: absolute;
+  inset: 6mm 10mm;
+  border: .35mm solid #a98836;
+  outline: .2mm solid #e6d5a0;
+  outline-offset: -.95mm;
+  pointer-events: none;
+}
 .printPreview .fusedChart .baziReport,
 .printPreview .fusedChart .reportScroll,
 .printPreview .fusedChart .baziColumns {
