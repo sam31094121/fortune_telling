@@ -47,5 +47,13 @@ export const englishPatterns: EnglishPattern[] = [
   }],
   [/^(.+)，寶珠(已亮起|尚未亮起)$/, (m, t) => `${t(m[1])}, orb ${m[2] === '已亮起' ? 'lit' : 'not lit yet'}`],
   [/^(.+)詳細資料$/, (m, t) => `${t(m[1])} details`],
+  [/^兩人共同先補(.+元素)（(.+)）。兩人最需要補的都是(.+元素)，所以一起先補(.+元素)。$/, (m, t) =>
+    `Build up the ${t(m[1])} together first (${t(m[2])}). You both most need the ${t(m[3])}, so build up the ${t(m[4])} together first.`],
+  [/^兩人共同先補(.+元素)（(.+)）。兩人最需要補的元素相剋，所以改看兩人補強需求加總：最高的是(.+元素)。$/, (m, t) =>
+    `Build up the ${t(m[1])} together first (${t(m[2])}). The elements you each most need clash, so the totals of both people's needs are used instead: the highest is the ${t(m[3])}.`],
+  [/^兩人共同先補(.+元素)（(.+)）。兩人最需要補的元素相生（(.+)），先補需求較高的(.+元素)（(.+)）。$/, (m, t) =>
+    `Build up the ${t(m[1])} together first (${t(m[2])}). The elements you each most need generate each other (${t(m[3])}), so start with the higher need: the ${t(m[4])} (${m[5]}).`],
+  [/^兩人共同先補(.+元素)（(.+)）。兩人最需要補的元素相生（(.+)），需求一樣高；(.+元素)在(.+)排第 1、在(.+)排第 (\d+)，兩人加起來最前面，所以先一起補(.+元素)。$/, (m, t) =>
+    `Build up the ${t(m[1])} together first (${t(m[2])}). The elements you each most need generate each other (${t(m[3])}) and the needs are equal. The ${t(m[4])} ranks first for ${m[5]} and ${m[7]} for ${m[6]}, the highest combined, so build up the ${t(m[8])} together first.`],
   [/^(.+?): (.+)$/, (m, t) => { const a = t(m[1]); const b = t(m[2]); return a !== m[1] && b !== m[2] ? `${a}: ${b}` : m[0]; }],
 ];

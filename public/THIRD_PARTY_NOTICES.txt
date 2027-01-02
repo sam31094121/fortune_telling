@@ -51,3 +51,41 @@ Result music: /audio/classical/relaxation/satie-gymnopedie-no1.m4a is the site
 classical library recording of Satie, documented as public domain in
 public/audio/classical/tracks-manifest.json. Third-party tarot sound effects
 are not used.
+
+
+4) Noto Sans CJK TC subset
+--------------------------
+Font name: Noto Sans CJK TC
+Copyright holder: © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+License: OFL-1.1
+Upstream source: https://github.com/notofonts/noto-cjk
+License text: public/fonts/match-quote/OFL.txt
+Subset files:
+- public/fonts/match-quote/quote-rare-bmp-600.woff2
+- public/fonts/match-quote/quote-rare-bmp-700.woff2
+- public/fonts/match-quote/quote-rare-bmp-800.woff2
+These files are subsets of the Noto Sans CJK TC font, instantiated at weights
+600, 700, and 800. The copyright statement reserves the name Source.
+Noto Sans CJK TC is not a Reserved Font Name. The subset files keep the
+internal family name Noto Sans CJK TC and do not use Source as the primary
+font name. The page stylesheet refers to these files as Match Quote Rare.
+
+
+5) Plangothic subset
+--------------------
+Font name: Plangothic P1
+Copyright holder: Copyright (c) 2024 by Fitzgerald P. Köeingsegg. All rights reserved.
+License: OFL-1.1
+Upstream source: https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project
+License text: public/fonts/match-quote/LICENSE-OFL.txt
+Subset files:
+- public/fonts/match-quote/quote-rare-extb-600.woff2
+- public/fonts/match-quote/quote-rare-extb-700.woff2
+- public/fonts/match-quote/quote-rare-extb-800.woff2
+- public/fonts/match-quote/quote-rare-extc-600.woff2
+- public/fonts/match-quote/quote-rare-extc-700.woff2
+- public/fonts/match-quote/quote-rare-extc-800.woff2
+The upstream README reserves the names Plangothic and 遍黑. The subset files use
+the primary font name Match Quote Rare and do not use those reserved names.
+The subset outlines were thickened so the rare characters match the surrounding
+weight 600, 700, and 800 text.

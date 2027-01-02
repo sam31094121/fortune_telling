@@ -313,6 +313,8 @@ check('第一屏看得到分數依據；本站格局名不冒充古籍卦名；�
   const glanceStart = Math.max(page.indexOf('aria-label="一眼看懂"'), page.indexOf("aria-label={resultUi.t('一眼看懂')}"));
   const glance = page.slice(glanceStart, page.indexOf('<MatchTeacherReadings'));
   assert.ok(glance.includes('AsuraExplainFromSources'), '一眼看懂要改放阿修羅解說卡，不再顯示分數');
+  assert.ok(page.includes('matchExplainSourceIds(data?.threeCore)'), '解說卡要用未翻譯的三核心卦行查原文');
+  assert.ok(!page.includes('matchExplainSourceIds(data.threeCore)'), '解說卡不得拿英文顯示層改寫後的卦行查原文');
   assert.ok(!glance.includes('{data.result.match_score}'), '一眼看懂不得再顯示相處共鳴指數數字');
   assert.ok(page.includes('print:block') && page.includes('匯出報告時兩位老師都印出來'), '列印時未點選的老師也要印出來');
   const view = fs.readFileSync('lib/match-three-core-view.ts', 'utf8');

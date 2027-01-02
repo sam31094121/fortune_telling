@@ -842,7 +842,7 @@ function MatchSharedElementPearl({ result }: { result?: MatchFiveElementResult }
           <p className="text-xs font-black tracking-[0.22em] text-cyan-100/80">
             {resultUi.t(released ? '五元素封印寶珠・本局已解除' : opening ? '五元素封印寶珠・結界解除中' : '五顆封印寶珠・從這一顆開始解除')}
           </p>
-          <h2 className="mt-1 font-serif text-2xl font-black tracking-wide text-amber-50 sm:text-3xl"><span className="match-keep">{pearlName(result.sharedElement)}</span></h2>
+          <h2 className="mt-1 font-serif text-2xl font-black tracking-wide text-amber-50 sm:text-3xl"><span className="match-keep match-pearl-name">{pearlName(result.sharedElement)}</span></h2>
           <p className="mt-1 text-sm font-black text-cyan-100"><span className="match-keep">{resultUi.en ? resultUi.t(elementLabel) : elementLabel}</span>{resultUi.en ? ` · ${PEARL_TITLE_EN[result.sharedElement]}` : <>・{meta.title}</>}</p>
           <p className="mt-2 text-xs font-semibold leading-6 text-[color:var(--text-sub)]">
             {resultUi.t('這一顆是兩人目前共同要補的元素。兩位老師會先解讀原因，最後由你們一起拿到這顆五元素封印寶珠、解除結界並收下它。')}
@@ -859,7 +859,7 @@ function MatchSharedElementPearl({ result }: { result?: MatchFiveElementResult }
             <div key={label} className="rounded-2xl border border-white/10 bg-black/20 px-3 py-2.5">
               <p className="text-xs font-black tracking-wide text-white/80">{resultUi.t(label)}</p>
               <p className="mt-1 text-sm font-black text-amber-50">{resultUi.t(MATCH_ELEMENT_LABEL[person.primaryElement])}</p>
-              <p className="mt-0.5 text-xs font-semibold text-cyan-100/80"><span className="match-keep">{resultUi.en ? pearlName(person.primaryElement) : personalMeta.name}</span></p>
+              <p className="mt-0.5 text-xs font-semibold text-cyan-100/80"><span className="match-keep match-pearl-name">{resultUi.en ? pearlName(person.primaryElement) : personalMeta.name}</span></p>
             </div>
           );
         })}
@@ -1257,6 +1257,8 @@ export default function MatchPage() {
   const resultView = useMatchResultView(data);
   const catalogBeastA = data?.baziFoundation?.personA.beastCard?.name;
   const catalogBeastB = data?.baziFoundation?.personB.beastCard?.name;
+  // 解說卡查原文要用未翻譯的卦行。英文顯示層會把「第 N 卦」改成 Hexagram N，查詢鍵就對不上。
+  const explainSourceIds = matchExplainSourceIds(data?.threeCore);
   const resultUi = useResultUi();
   const { language } = useInterfaceLanguage();
 
@@ -1666,7 +1668,7 @@ export default function MatchPage() {
                 <p className="text-xs font-black tracking-[0.24em] text-amber-200"><HomeTranslatedText text={"一眼看懂"} /></p>
                 <h2 className="mt-2 font-serif text-2xl font-black text-amber-50">{data.displayA.name} × {data.displayB.name}</h2>
                 <div className="mt-4">
-                  <AsuraExplainFromSources sourceIds={matchExplainSourceIds(data.threeCore)} />
+                  <AsuraExplainFromSources sourceIds={explainSourceIds} />
                 </div>
                 <div className="mt-4 grid grid-cols-1 gap-2 text-center min-[400px]:grid-cols-2">
                   <div className="min-w-0 rounded-2xl border border-amber-200/30 bg-amber-300/12 px-2 py-3">
@@ -1747,7 +1749,7 @@ export default function MatchPage() {
             <div className="fortune-card p-6 sm:p-8 text-center">
               <p className="text-xs uppercase tracking-[0.35em] text-rose-300"><HomeTranslatedText text={"配對結果"} /></p>
               <div className="mx-auto mt-3 max-w-2xl text-left">
-                <AsuraExplainFromSources sourceIds={matchExplainSourceIds(data.threeCore)} />
+                <AsuraExplainFromSources sourceIds={explainSourceIds} />
               </div>
               <p className="mx-auto mt-6 max-w-3xl text-sm leading-8 text-[color:var(--text-sub)]"><HomeTranslatedText text={data.result.summary} /></p>
               {data.fiveElementMatch && (
@@ -1761,11 +1763,11 @@ export default function MatchPage() {
               )}
             </div>
 
-            {data.fiveElementMatch && <MatchFiveElementOrbitSystem result={data.fiveElementMatch} sourceIds={matchExplainSourceIds(data.threeCore)} />}
+            {data.fiveElementMatch && <MatchFiveElementOrbitSystem result={data.fiveElementMatch} sourceIds={explainSourceIds} />}
 
             <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="fortune-card p-6 sm:p-8">
-                <AsuraExplainFromSources sourceIds={matchExplainSourceIds(data.threeCore)} />
+                <AsuraExplainFromSources sourceIds={explainSourceIds} />
               </div>
 
               <div className="fortune-card p-6 sm:p-8">
