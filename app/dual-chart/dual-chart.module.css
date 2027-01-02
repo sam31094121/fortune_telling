@@ -3768,6 +3768,11 @@ details[open] > summary .moreHint::after {
   box-sizing: border-box;
   overflow: hidden;
 }
+.printPreview .results > .fusedChart > h2,
+.printPreview .results > .fusedChart > .reportScroll {
+  transform: scaleX(.90);
+  transform-origin: center;
+}
 .printPreview .fusedChart .baziReport,
 .printPreview .fusedChart .reportScroll,
 .printPreview .fusedChart .baziColumns {
