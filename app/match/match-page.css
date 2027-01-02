@@ -240,8 +240,12 @@ body:has(.match-page) a[href^="http"] {
 /* 英文頁 lang=en 時，原文若落到拉丁字型會整段變成空框。配對頁原文改走中日韓字型。 */
 .match-page [class*="AsuraExplainCard_card"],
 .match-page [class*="AsuraExplainCard_card"] * {
-  font-family: "Match Quote Rare", "Noto Sans TC", "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", "Source Han Sans TW", "WenQuanYi Micro Hei", "Droid Sans Fallback", "Match Quote Rare", sans-serif;
   font-synthesis: none;
+}
+
+.match-page [class*="AsuraExplainCard_card"] .match-quote-hold {
+  white-space: nowrap;
 }
 
 /* 寶珠名可在括號前換行，括號前後各自保持完整，不拆詞。 */
@@ -556,7 +560,7 @@ body:has(.match-page) [data-classical-citation] a {
 
   html body:has(.match-page) .match-page [class*="AsuraExplainCard_card"],
   html body:has(.match-page) .match-page [class*="AsuraExplainCard_card"] * {
-    font-family: "Match Quote Rare", "Noto Sans TC", "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif !important;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", "Source Han Sans TW", "WenQuanYi Micro Hei", "Droid Sans Fallback", "Match Quote Rare", sans-serif !important;
     font-synthesis: none !important;
   }
 

@@ -197,14 +197,37 @@ function markClassicalLang(root: ParentNode) {
   });
 }
 
-function ensureQuoteFont() {
-  if (document.getElementById('match-quote-noto')) return;
-  if (!document.querySelector('[data-asura-explain]')) return;
-  const link = document.createElement('link');
-  link.id = 'match-quote-noto';
-  link.rel = 'stylesheet';
-  link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&display=swap';
-  document.head.append(link);
+function codePoints(text: string) {
+  return Array.from(text);
+}
+
+function holdTogether(text: string) {
+  const span = document.createElement('span');
+  span.className = 'match-quote-hold';
+  span.textContent = text;
+  return span;
+}
+
+/** 中日韓斷行會把開頭的擴展區字形單獨留在第一行。只把相鄰兩字黏在一起，不改可見文字。 */
+function keepQuotePairs(root: ParentNode) {
+  root.querySelectorAll('[data-asura-explain] blockquote').forEach((quote) => {
+    if (!(quote instanceof HTMLElement) || quote.dataset.quoteHold === '1') return;
+    const text = quote.textContent || '';
+    const chars = codePoints(text);
+    if (chars.length < 2) return;
+    const leadRare = (chars[0].codePointAt(0) || 0) > 0xffff;
+    const frag = document.createDocumentFragment();
+    let index = 0;
+    if (leadRare) {
+      frag.append(holdTogether(chars[0] + chars[1]));
+      index = 2;
+    }
+    const tailStart = Math.max(index, chars.length - 2);
+    if (index < tailStart) frag.append(document.createTextNode(chars.slice(index, tailStart).join('')));
+    if (tailStart < chars.length) frag.append(holdTogether(chars.slice(tailStart).join('')));
+    quote.replaceChildren(frag);
+    quote.dataset.quoteHold = '1';
+  });
 }
 
 function i18nReady() {
@@ -224,7 +247,7 @@ export default function MatchKeepWords() {
       if (wrapping) return;
       wrapping = true;
       observer.disconnect();
-      try { wrapAll(root); markClassicalLang(root); ensureQuoteFont(); } finally {
+      try { wrapAll(root); markClassicalLang(root); keepQuotePairs(root); } finally {
         observer.observe(root, { childList: true, subtree: true, characterData: true });
         wrapping = false;
       }
@@ -245,7 +268,6 @@ export default function MatchKeepWords() {
     schedule();
     const openForPrint = () => {
       document.querySelectorAll('details').forEach((detail) => { detail.open = true; });
-      ensureQuoteFont();
       run();
     };
     const printMedia = window.matchMedia('print');
