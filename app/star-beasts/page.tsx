@@ -268,7 +268,7 @@ export default function StarBeastsPage() {
               <p className="mt-1 text-sm text-amber-100/85">{myGuardianReason}</p>
             </div>
           )}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div data-beast-catalog="" className={`grid grid-cols-2 gap-3 sm:grid-cols-4 ${modeStyles.catalog}`}>
             {FOUR_GUARDIANS.map((guardian) => (
               <article key={guardian.name} data-my-guardian={myGuardian === guardian.name || undefined} className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-slate-950/70 shadow-lg ${myGuardian === guardian.name ? 'border-amber-200 ring-2 ring-amber-200 shadow-[0_0_24px_rgba(252,211,77,0.55)]' : 'border-amber-200/20'}`}>
                 {myGuardian === guardian.name && <p id="my-guardian" className="order-last border-t border-amber-200/40 bg-gradient-to-b from-amber-300/25 to-transparent whitespace-nowrap py-2 text-center font-serif text-base font-black tracking-[0.12em] text-amber-100 drop-shadow-[0_0_6px_rgba(252,211,77,0.8)]">✦ 我的神獸 ✦</p>}
@@ -320,7 +320,7 @@ export default function StarBeastsPage() {
             <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-slate-300">{visibleBeasts.length} 張{FORM_LABELS[form]}</span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">
+          <div data-beast-catalog="" className={`grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 ${modeStyles.catalog}`}>
             {visibleBeasts.map((beast) => (
               <button key={beast.id} type="button" onClick={() => openBeast(beast.id)} className="group relative text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">
                 <CatalogBeastCard id={`beast_${form === 'young' ? 'y' : 'a'}${String(beast.id).padStart(2, '0')}`} />

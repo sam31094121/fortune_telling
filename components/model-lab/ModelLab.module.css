@@ -316,3 +316,44 @@
     order: 1;
   }
 }
+
+@media screen {
+  .lab :is(.sub, .groupTitle, .row, .select, .number, .note, .fileBtn, .primaryBtn, .stepBtn, .frameNo, .toggle, .readout, .status) {
+    font-size: max(14px, .875rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .lab .toggle input[type="checkbox"] { width: 44px; height: 44px; margin: 0; flex: none; cursor: pointer; }
+  .lab .panel input[type="range"] { min-height: 44px; }
+}
+
+@media screen and (forced-colors: none) {
+  .lab .toggle input[type="checkbox"] {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .lab .toggle input[type="checkbox"]::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    border: 2px solid #94bdff;
+    border-radius: 5px;
+    background: #121623;
+  }
+  .lab .toggle input[type="checkbox"]:checked::before { background: #94bdff; }
+  .lab .toggle input[type="checkbox"]:checked::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 7px;
+    height: 13px;
+    border: solid #141728;
+    border-width: 0 3px 3px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  .lab .toggle input[type="checkbox"]::before { grid-area: 1 / 1; }
+  .lab .toggle input[type="checkbox"]:focus-visible { outline: 2px solid #94bdff; outline-offset: -3px; }
+}

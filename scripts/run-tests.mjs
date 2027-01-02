@@ -34,16 +34,11 @@ export const ENV_ONLY = {
   'test:beast-match3-treasures': '要寶珠戰局簽章密鑰（環境變數）',
 };
 
-// 主線（6f4588e2 以前）就失敗、這次沒修；照跑、照印，但不擋 exit code
-export const KNOWN_FAILING = {
-  'test:mobile-zoom-pan': 'dual-chart.module.css「手機字體再加大一階」之後有 11 處寫死 px 字級（後來加的規則）；要改成隨字體大小設定放大，會改變「大／特大」時的畫面，待業主決定',
-  'test:battle-reward': '測試比對 API 原始碼字串（battleRewardFor(match, …)），程式已改寫、字串對不上，待確認新寫法是否等價',
-  'test:iching-sources': 'docs/技能戰鬥檔案/八字/年度單一神煞來源查核.md 沒有登記來源（命理資料，不由工具代填）',
-  'test:taiji-lock': 'lib/taiji24-sound-engine.ts、components/UnifiedTaijiCore.tsx 在主線（e27b6a81 等）改過，reports/taiji-lock 基準指紋沒跟著更新；太極是保護檔，要不要重設基準待業主決定',
-  'test:red-luan-audit': '腳本的 tsc 少了 --resolveJsonModule，編譯就失敗',
-};
+// 已恢復的測試照一般失敗處理。
+export const KNOWN_FAILING = {};
 
-const ALWAYS_FIRST = ['test:jest', 'test:health-toolkit'];
+// 結算畫面有即時動畫，避免多個瀏覽器同時搶用繪圖資源造成逾時。
+const ALWAYS_FIRST = ['test:jest', 'test:health-toolkit', 'test:beast-match3-no-text'];
 
 function parseArgs(argv) {
   const a = { jobs: Number(process.env.TEST_JOBS) || 3, only: null, list: false };
@@ -87,6 +82,13 @@ async function main() {
   const worker = async () => { while (queue.length) { const n = queue.shift(); const r = await runScript(n); results.push(r); const ok = r.code === 0; const known = KNOWN_FAILING[n]; console.log(`${ok ? (known ? 'PASS?' : 'PASS ') : known ? 'KNOWN' : 'FAIL '} ${n} (${(r.ms / 1000).toFixed(1)}s)`); } };
   // Jest 與工具測試先單獨跑（較吃資源），其餘並行
   for (const n of ALWAYS_FIRST.filter((k) => run.includes(k))) { queue.splice(queue.indexOf(n), 1); const r = await runScript(n); results.push(r); console.log(`${r.code === 0 ? 'PASS ' : 'FAIL '} ${n} (${(r.ms / 1000).toFixed(1)}s)`); }
+  // 並行重編 .beast-game-build 會讓其他測試讀到尚未寫完的 JSON。
+  if (a.jobs > 1 && queue.filter((name) => scripts[name].includes('scripts/beast-build.mjs')).length > 1) {
+    const build = await runScript('build:beast');
+    if (build.code !== 0) throw new Error('神獸共用編譯失敗\n' + build.out);
+    process.env.BEAST_BUILD_READY = '1';
+    console.log('神獸共用編譯完成');
+  }
   await Promise.all(Array.from({ length: a.jobs }, worker));
   const fail = results.filter((r) => r.code !== 0 && !KNOWN_FAILING[r.name]);
   const known = results.filter((r) => r.code !== 0 && KNOWN_FAILING[r.name]);

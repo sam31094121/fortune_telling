@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const GhostAsuraHomeEntry = dynamic(() => import('@/components/GhostAsuraHomeEntry'), {
   ssr: false,
+  loading: () => <div aria-hidden="true" style={{ minHeight: 240 }} />,
 });
 
 /** 不改受保護的 GhostAsuraHomeEntry：只從外層延後掛載，避免預渲染 HTML 預載玄武大圖。 */

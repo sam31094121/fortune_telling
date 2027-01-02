@@ -303,9 +303,12 @@ async function closeHelp(page) {
 async function openResult(page) {
   const forfeit = page.locator('[data-testid="match3-forfeit"]').locator('visible=true').first();
   await forfeit.click();
-  await page.waitForTimeout(200);
-  const confirm = page.locator('[data-testid="match3-forfeit-confirm"]').locator('visible=true').first();
-  if (await confirm.count()) await confirm.click();
+  const confirm = page.locator('[data-testid="match3-forfeit-confirm"]:visible').first();
+  await confirm.waitFor({ state: 'visible', timeout: 5000 });
+  // 未出手的確認會回選卡，無法用來驗收結算。只讀伺服器版本衍生的標示。
+  const acted = await page.getByTestId('match3-leave-note').first().getAttribute('data-acted');
+  if (acted !== 'true') throw new Error('尚無伺服器確認的出手，確認後將回選卡，無法測試結算');
+  await confirm.click();
   await page.waitForSelector('[data-testid="match3-next"], [data-battle-result-banner], .result, [class*="result"]', { timeout: 20000 });
   await page.waitForTimeout(500);
 }
@@ -355,6 +358,7 @@ async function openResult(page) {
           }
         }
         if (PHASES.includes('result')) {
+          if (!PHASES.includes('attack')) rec.chainLen = await dragAttack(page, context);
           await openResult(page);
           rec.phases.result = await page.evaluate(SCAN_FN);
           await page.screenshot({ path: path.join(OUT, `result-${vp.name}.jpg`), type: 'jpeg', quality: 80, animations: 'disabled' }).catch(() => {});

@@ -484,7 +484,7 @@ export function renderMarkdown(rep) {
   const L = [];
   const widths = [...new Set(rep.rows.map((r) => r.width))];
   const sub = rep.subflows || [];
-  L.push(`# 首頁 15 卡健康檢查 ${rep.startedAtLocal}`);
+  L.push(`# 首頁 17 卡健康檢查 ${rep.startedAtLocal}`);
   L.push('');
   L.push(`- 目標：${rep.base}（${rep.target}）${rep.gitSha ? `，受測程式版本 ${rep.gitSha}` : '，受測版本未知（外部伺服器）'}${rep.deployIds?.length ? `；部署 ${rep.deployIds.join('、')}` : ''}`);
   L.push(`- 模式：${rep.readOnly ? '唯讀（非 GET 請求一律攔下）' : '可寫'}；寬度 ${widths.join('/')}；耗時 ${rep.elapsedSec}s；建置：${rep.build}；工具 ${rep.tool}`);

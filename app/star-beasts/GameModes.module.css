@@ -132,3 +132,9 @@
 .duelPhoenix { right: 4%; top: 22%; transform: rotate(-24deg); }
 .duelTitle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0 6px; color: #fff3df; font-family: system-ui, sans-serif; font-size: clamp(20px, 3vw, 26px); font-weight: 900; line-height: 1.4; letter-spacing: .035em; }
 .duelTitle > span { color: #dbc69e; font-size: 24px; }
+
+@media screen {
+  .catalog { grid-template-columns: repeat(auto-fit, minmax(min(100%, 284px), 1fr)); }
+  .catalog > button, .catalog > article { width: 100%; max-width: 360px; justify-self: center; }
+  .catalog > button > p { font-size: 14px; line-height: 1.5; }
+}

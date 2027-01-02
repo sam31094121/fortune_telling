@@ -37,7 +37,7 @@ function modelDefaults(model: LabModel | undefined): Partial<StageSettings> {
 
 const INITIAL_MODEL = LAB_MODELS[0];
 
-export default function ModelLab() {
+export default function ModelLab({ softwareRendering = false }: { softwareRendering?: boolean }) {
   useCardWait(false);
   const [inside, setInside] = useState(false);
   const [entrance, setEntrance] = useState(false);
@@ -486,6 +486,7 @@ export default function ModelLab() {
       <main className={styles.stage}>
         <div className={aspectLocked ? styles.frameLocked : styles.frame} style={frameStyle}>
           <LabStage
+            softwareRendering={softwareRendering}
             paused={inside || entrance}
             settings={settings}
             readoutRef={readoutRef}

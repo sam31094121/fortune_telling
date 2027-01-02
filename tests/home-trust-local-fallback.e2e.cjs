@@ -101,6 +101,8 @@ function isIgnorableConsole(text) {
         let mode = 'cloud';
         const counts = { agreeCount: 4, disagreeCount: 1, viewCount: 10, revision: 15 };
         const readCalls = [];
+        const sent = [];
+        await page.route('**/api/guestbook', route => route.fulfill({json:{messages:[]}}));
         await page.route(/\/api\/home-trust(?:\/[^?]*)?(?:\?.*)?$/, async route => {
           const request = route.request();
           const path = new URL(request.url()).pathname;
@@ -119,6 +121,7 @@ function isIgnorableConsole(text) {
             return route.fulfill({ json: { success: true, message: '回饋已收到，感謝你的意見。' } });
           }
           const kind = path.split('/').at(-1);
+          sent.push(request.postDataJSON().eventId);
           counts[kind + 'Count'] += 1;
           counts.revision += 1;
           return route.fulfill({ json: { ...snapshot(counts), applied: true } });
@@ -155,14 +158,17 @@ function isIgnorableConsole(text) {
         await page.waitForTimeout(200);
         const afterAgreeReady = await waitForCountsReady(downStrip);
         const afterAgree = afterAgreeReady.agree;
-        assert.equal(afterAgree, beforeAgree + 1);
+        assert.equal(afterAgree, beforeAgree);
 
         const downDisagree = await waitForEnabled(downStrip, '我不認同');
         const beforeDisagree = (await waitForCountsReady(downStrip)).disagree;
         await downDisagree.click();
         await page.waitForTimeout(200);
         const afterDisagree = (await waitForCountsReady(downStrip)).disagree;
-        assert.equal(afterDisagree, beforeDisagree + 1);
+        assert.equal(afterDisagree, beforeDisagree);
+        const pending = await page.evaluate(() => JSON.parse(localStorage.getItem('home-trust-fallback-v1')).pendingVotes);
+        const votes = pending.filter(p => p.kind !== 'view');
+        assert.deepEqual(votes.map(p => p.kind), ['agree','disagree']);
 
         await page.reload({ waitUntil: 'domcontentloaded' });
         const reloadStrip = await openHome(page);
@@ -205,6 +211,8 @@ function isIgnorableConsole(text) {
         assert.doesNotMatch(recoveredText, /暫時離線，僅顯示此裝置紀錄/);
         assert.equal(recoveredReady.agree, counts.agreeCount);
         assert.equal(recoveredReady.disagree, counts.disagreeCount);
+        assert.deepEqual([counts.agreeCount,counts.disagreeCount],[31,7]);
+        for (const vote of votes) assert.equal(sent.filter(id=>id===vote.eventId).length,1);
         const recoveredView = recoveredReady.view;
         assert.equal(recoveredView, counts.viewCount, '恢復後應回到伺服器瀏覽次數');
         assert.ok(counts.agreeCount >= 30 && counts.disagreeCount >= 6 && counts.viewCount >= 80, '恢復後數字不可低於伺服器累計');
@@ -221,30 +229,24 @@ function isIgnorableConsole(text) {
     }
 
     await withPage(browser, VIEWPORTS[1], async (page, errors) => {
+      await page.route('**/api/guestbook', route => route.fulfill({json:{messages:[]}}));
       await page.route(/\/api\/home-trust(?:\/[^?]*)?(?:\?.*)?$/, async route => route.fulfill({
         status: 503,
         contentType: 'application/json',
         body: JSON.stringify({ ok: false, message: '暫時無法取得，請稍後重試。' }),
       }));
       const strip = await openHome(page);
-      await waitForCountsReady(strip);
       await strip.getByText('暫時離線，僅顯示此裝置紀錄').first().waitFor({ timeout: 5000 });
-      let cleanReady = await waitForCountsReady(strip);
-      for (let i = 0; i < 40 && cleanReady.view < 1; i++) {
-        await page.waitForTimeout(50);
-        cleanReady = await waitForCountsReady(strip);
-      }
-      const text = await strip.innerText();
-      assert.doesNotMatch(text, /暫時無法取得|載入中/);
-      assert.match(text, /暫時離線，僅顯示此裝置紀錄/);
-      assert.equal(cleanReady.agree, 0);
-      assert.equal(cleanReady.disagree, 0);
-      const viewCount = cleanReady.view;
-      assert.equal(viewCount, 1);
+      const values = strip.locator('.top-feedback-count');
+      assert.deepEqual((await values.allTextContents()).map(v=>v.trim()),Array(3).fill('暫時無法取得'));
+      assert(await strip.getByRole('button',{name:'我認同',exact:true}).isDisabled());
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem('home-trust-fallback-v1')||'{}').pendingVotes?.some(p=>p.kind==='view'));
+      const pending = await page.evaluate(()=>JSON.parse(localStorage.getItem('home-trust-fallback-v1')).pendingVotes);
+      assert.equal(pending.filter(p=>p.kind==='view').length,1);
       await assertNoOverflow(page);
       const realErrors = errors.filter(text => !isIgnorableConsole(text));
       assert.deepEqual(realErrors, [], '無快取備援不應出現頁面錯誤');
-      report.push({ viewport: 'phone-390-clean-start', viewCount, agreeCount: 0, disagreeCount: 0 });
+      report.push({ viewport: 'phone-390-clean-start', unconfirmedHidden: true });
     });
 
     console.log(JSON.stringify({ passed: true, report }, null, 2));

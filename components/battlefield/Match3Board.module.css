@@ -2596,3 +2596,17 @@ section.wrap { touch-action: manipulation !important; }
     height: auto !important;
   }
 }
+
+@media screen {
+  /* 主圖和工具列之間留出羽化區，底座、血條與棋盤保持原位。 */
+  .wrap[data-mode^="hard"] .foes [data-asura-body="true"] .fusedUnit > .foeArt[data-testid="match3-enemy-art"] {
+    top: 7px;
+    height: calc(var(--bar-top) - 7px) !important;
+  }
+  @media (orientation: portrait) {
+    .wrap[data-mode^="hard"]:not([data-landscape-play="true"]) > .foes[data-formation="back3-front2"]:is([data-foe-count="2"], [data-foe-count="3"], [data-foe-count="4"]):not([data-guardian-duel="true"]) > [data-asura-body="true"] {
+      width: calc(100% + 4px) !important;
+      justify-self: end;
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import 'server-only';
+import * as local from './home-local-store.cjs';
 
 import { createHmac } from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -53,7 +54,9 @@ export function authorKeyFor(request: Request): string {
 type Row = { id: string; body: string; status: 'visible' | 'removed'; created_at: string; author_key: string };
 
 export async function listVisibleMessages(viewerKey?: string): Promise<PublicGuestbookMessage[]> {
-  const { data, error } = await getClient()
+  const { data, error } = local.localEnabled()
+    ? { data: local.messages(false), error: null }
+    : await getClient()
     .from('guestbook_messages')
     .select('id, body, status, created_at, author_key')
     .eq('status', 'visible')
@@ -69,7 +72,11 @@ export async function listVisibleMessages(viewerKey?: string): Promise<PublicGue
   }));
 }
 
-export async function addMessage(body: string, authorKey: string): Promise<void> {
+export async function addMessage(body: string, authorKey: string, requestId?: string): Promise<void> {
+  if (local.localEnabled()) {
+    if (!local.add(body, authorKey, GUESTBOOK_HOURLY_LIMIT, requestId)) throw new GuestbookRateLimitError();
+    return;
+  }
   const db = getClient();
   const { count, error: countError } = await db
     .from('guestbook_messages')
@@ -84,7 +91,9 @@ export async function addMessage(body: string, authorKey: string): Promise<void>
 }
 
 export async function listAllMessagesForAdmin(): Promise<AdminGuestbookMessage[]> {
-  const { data, error } = await getClient()
+  const { data, error } = local.localEnabled()
+    ? { data: local.messages(true), error: null }
+    : await getClient()
     .from('guestbook_messages')
     .select('id, body, status, created_at, author_key')
     .order('created_at', { ascending: false })
@@ -101,6 +110,7 @@ export async function listAllMessagesForAdmin(): Promise<AdminGuestbookMessage[]
 
 /** 下架或復原：不刪資料，管理員按錯可以救回來。 */
 export async function setMessageStatus(id: string, status: 'visible' | 'removed'): Promise<boolean> {
+  if (local.localEnabled()) return local.moderate(id, status);
   const { data, error } = await getClient()
     .from('guestbook_messages')
     .update({ status, removed_at: status === 'removed' ? new Date().toISOString() : null })

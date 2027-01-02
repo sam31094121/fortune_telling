@@ -321,3 +321,19 @@
 @media (max-width: 340px) {
   .progress { grid-template-columns: repeat(3,1fr); }
 }
+
+@media screen {
+  .panel .eyebrow, .tray p {
+    color: #ffedc4 !important;
+    background-color: rgba(11, 14, 26, 0.38);
+    border-radius: 0.25rem;
+  }
+  .primary:disabled, .secondary:disabled {
+    color: #e6d8b7 !important;
+    background: #403a33 !important;
+    border-color: #8f7b55 !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+    box-shadow: none !important;
+  }
+}

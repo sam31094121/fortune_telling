@@ -14,6 +14,7 @@ import { CARDS, THRESHOLDS, MICHELIN_TARGETS, VIEWPORTS, LOCAL_ENV_GAP_APIS } fr
 import { metricsScript, INIT_SCRIPT } from '../scripts/health/probe.mjs';
 import { parseArgs, selectCards, UsageError, childEnv, GATE_ALL, distBusy, beadSize, EXTRAS_ALL, snapshotFiles, isCrash, deployIdOf, BUILD_IRRELEVANT, gateVerdict } from '../scripts/health/run.mjs';
 import { planTests, ENV_ONLY, KNOWN_FAILING } from '../scripts/run-tests.mjs';
+import { enterHomeCard } from '../scripts/health/run.mjs';
 import { startFixture, FIXTURE_CARDS, EXTRA_CARDS } from '../scripts/health/fixture-server.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -23,10 +24,32 @@ const results = [];
 const t = async (name, fn) => { const s = Date.now(); await fn(); results.push(`ok ${name} (${Date.now() - s}ms)`); };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hc-test-'));
 
+await t('首頁點閱必須區分姓名學模式及觸控與滑鼠', async () => {
+  for (const mobile of [true, false]) {
+    for (const card of CARDS.filter(c => c.href.startsWith('/nameology'))) {
+      const calls = [];
+      const page = {
+        locator(selector) {
+          assert.ok(selector.includes('[href="' + card.href + '"]'));
+          return {
+            count: async () => 1, waitFor: async () => {}, evaluate: async () => {},
+            tap: async () => calls.push('tap'), click: async () => calls.push('click'),
+          };
+        },
+        waitForURL: async url => calls.push(url),
+      };
+      await enterHomeCard(page, 'https://example.test', card, mobile);
+      assert.deepEqual(calls, [mobile ? 'tap' : 'click', 'https://example.test' + card.href]);
+    }
+  }
+});
+
 // ---------- 設定 ----------
 await t('config', () => {
-  assert.equal(CARDS.length, 15);
-  assert.deepEqual(CARDS.map((c) => c.n), Array.from({ length: 15 }, (_, i) => i + 1));
+  assert.equal(CARDS.length, 17);
+  assert.deepEqual(CARDS.slice(-2).map(c => c.href), ['/twenty-five-grid', '/number-fortune']);
+  assert.equal(new Set(CARDS.map(c => c.href)).size, 17);
+  assert.deepEqual(CARDS.map((c) => c.n), Array.from({ length: 17 }, (_, i) => i + 1));
   assert.deepEqual(VIEWPORTS.map((v) => v.width), [360, 390, 1280]);
   assert.equal(THRESHOLDS.clsMax, 0.05); assert.equal(THRESHOLDS.tapMinPx, 44); assert.equal(THRESHOLDS.fontMinBodyPx, 14);
   assert.deepEqual(MICHELIN_TARGETS, { quality: 9.5, stability: 9, service: 8.5 });
@@ -285,7 +308,8 @@ await t('#8 parseArgs / selectCards validation', () => {
   assert.deepEqual(parseArgs(['--widths', '360,390', '--concurrency', '3', '--keep', '2']).widths, [360, 390]);
   assert.throws(() => selectCards({ only: ['tarrot'] }), /不認得的卡：tarrot/);
   assert.equal(selectCards({ only: ['tarot', '13'] }).picked.length, 2);
-  assert.equal(selectCards({}).picked.length, 16);
+  assert.equal(selectCards({}).picked.length, 18); // Home plus all 17 cards.
+  assert.deepEqual(selectCards({ only: ['16', '17'] }).picked.map(c => c.id), ['twenty-five-grid', 'number-fortune']);
   const cf = path.join(tmp, 'cards.json'); fs.writeFileSync(cf, JSON.stringify({ cards: [] }));
   assert.throws(() => selectCards({ cardsFile: cf }), /沒有任何頁面/);
 });
@@ -342,7 +366,10 @@ await t('#M9 範圍分組保留＋完整基準不被試跑擠掉＋compare auto 
   const FULL = {}, ONE = { only: ['home'], widths: [390] };
   mk('20261125T010000-site', FULL);
   for (let i = 1; i <= 6; i++) mk(`20261125T02000${i}-site`, ONE);
-  mk('20261125T030000-site', null); // 中斷留下的空殼
+  const abandoned = mk('20261125T030000-site', null);
+  // Windows 檔案時間有小數毫秒，不讓剛建立的樣本比 Date.now() 更新。
+  const yesterday = new Date(Date.now() - 86400000);
+  fs.utimesSync(abandoned, yesterday, yesterday);
   mk('20261125T040000-site', { ...FULL, target: 'local-start' }); // 不同目標
   mk('20261125T050000-site', { widths: [1280, 390, 360] }); // 寬度順序不同仍是完整範圍、同一組
   const cur = mk('20261125T060000-site', null);

@@ -81,3 +81,14 @@
   content: ''; position: absolute; inset: -3px; pointer-events: none;
   border: 1px solid #ffdf97; border-radius: 50%; box-shadow: 0 0 10px #f4c46850;
 }
+
+@media screen {
+  .coin[data-face='unset'] .engraving {
+    color: #fff1c7;
+    background: #28261f;
+    border-radius: 50%;
+    min-width: 1.32em;
+    line-height: 1.32;
+    text-align: center;
+  }
+}

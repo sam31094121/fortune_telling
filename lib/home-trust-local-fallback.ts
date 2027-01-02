@@ -174,9 +174,7 @@ export function readHomeTrustFallbackSnapshot(storage: StorageLike | null | unde
 }
 
 export function readHomeTrustReadyLocalSnapshot(storage: StorageLike | null | undefined): HomeTrustSnapshot | null {
-  const state = readState(storage);
-  if (!state.cachedServer && state.localAgree === 0 && state.localDisagree === 0 && state.localView === 0) return null;
-  return snapshotFromFallbackState(state);
+  return readState(storage).cachedServer;
 }
 
 export function readHomeTrustLastVote(storage: StorageLike | null | undefined): HomeTrustVoteChoice | null {

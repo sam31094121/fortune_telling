@@ -1,11 +1,11 @@
-// 首頁 15 卡手機健康檢查設定（只描述「要查什麼」，不含任何產品邏輯）。
-// 卡片順序 = 首頁 .home-feature-launch 的實際視覺順序（reports/mobile-15-review-2026-11-20/home-cards.json）。
+// 首頁 17 卡手機健康檢查設定（只描述「要查什麼」，不含任何產品邏輯）。
+// 卡片順序取自首頁 .home-feature-launch 捲動載入後的實際視覺順序。
 export const HOME_CARD_SELECTOR = '.home-feature-launch';
 
 export const CARDS = [
   { n: 1, id: 'tarot', href: '/tarot', name: '古老塔羅牌' },
   { n: 2, id: 'red-luan', href: '/red-luan-heartbeat', name: '桃花紅鸞心動' },
-  { n: 3, id: 'numerology', href: '/numerology', name: '易經論數字' },
+  { n: 3, id: 'numerology', href: '/numerology', name: '易經八卦' },
   { n: 4, id: 'ghost-asura', href: '/ghost-asura', name: '鬼魅阿修羅' },
   { n: 5, id: 'insight', href: '/insight', name: '易經紫微斗數' },
   { n: 6, id: 'match', href: '/match', name: '易經靈魂配對' },
@@ -14,10 +14,12 @@ export const CARDS = [
   { n: 9, id: 'bazi', href: '/bazi', name: '易經八字命盤' },
   { n: 10, id: 'nameology', href: '/nameology', name: '易經姓名學' },
   { n: 11, id: 'nameology-bazi', href: '/nameology?mode=bazi', name: '八字姓名學' },
-  { n: 12, id: 'dual-chart', href: '/dual-chart', name: '易經神煞', gated: true },
-  { n: 13, id: 'star-beasts', href: '/star-beasts', name: '星宿神獸' },
+  { n: 12, id: 'dual-chart', href: '/dual-chart', name: '紫微八字神煞', gated: true },
+  { n: 13, id: 'star-beasts', href: '/star-beasts', name: '戰鬥神獸卡片' },
   { n: 14, id: '3d', href: '/3D', name: '立體太極模型' },
   { n: 15, id: 'nine-grid', href: '/nine-grid', name: '九宮格靈動數字' },
+  { n: 16, id: 'twenty-five-grid', href: '/twenty-five-grid', name: '天地人二十五宮格' },
+  { n: 17, id: 'number-fortune', href: '/number-fortune', name: '數字論好壞' },
 ];
 
 // 首頁本身也當一列檢查（第 0 列），並在手機寬度做「早滑被拉回」檢查。

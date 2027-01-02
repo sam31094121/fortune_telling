@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { newHomeTrustEventId } from '@/lib/home-trust-sync';
 import HomeTranslatedText from '@/components/HomeTranslatedText';
 import styles from './HomeGuestbook.module.css';
 
@@ -29,6 +30,7 @@ export default function HomeGuestbook({ enhancedFeedback = false }: { enhancedFe
   const [sending, setSending] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [highlightId, setHighlightId] = useState<string | null>(null);
+  const submission = useRef<{ body: string; id: string } | null>(null);
   const sendingRef = useRef(false);
   const highlightTimer = useRef<number | null>(null);
 
@@ -63,16 +65,18 @@ export default function HomeGuestbook({ enhancedFeedback = false }: { enhancedFe
     setSending(true);
     setFeedback(null);
     try {
+      if (submission.current?.body !== body) submission.current = { body, id: newHomeTrustEventId() };
       const res = await fetch('/api/guestbook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ body, website: trap }),
+        body: JSON.stringify({ body, website: trap, requestId: submission.current.id }),
       });
       const data = (await res.json()) as { messages?: Message[]; error?: string };
       if (!res.ok) {
         setFeedback({ kind: 'error', text: data.error ?? '送出失敗，請稍後再試。' });
         return;
       }
+      submission.current = null;
       const sentBody = body.trim();
       const before = new Set((messages ?? []).map((m) => m.id));
       setBody('');

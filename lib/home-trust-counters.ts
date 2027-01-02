@@ -1,4 +1,5 @@
 import 'server-only';
+import * as local from './home-local-store.cjs';
 import { NextResponse } from 'next/server';
 import { getVisitorSupabaseClient } from '@/lib/visitor-counter';
 import { HOME_TRUST_EPOCH, isHomeTrustSnapshot, type HomeTrustKind } from '@/lib/home-trust-contract';
@@ -13,6 +14,10 @@ function snapshot(row: Record<string, unknown> | null) {
 }
 export async function handleHomeTrustRead() {
   try {
+    if (local.localEnabled()) {
+      const current = snapshot(local.counters());
+      return current ? NextResponse.json({ ok: true, ...current }, { headers }) : failure();
+    }
     const client = getVisitorSupabaseClient();
     if (!client) return failure();
     const { data, error } = await client.from('home_trust_counters').select('epoch, agree_count, disagree_count, view_count, revision').eq('id', 'home').maybeSingle();
@@ -43,6 +48,12 @@ export async function handleHomeTrustIncrement(kind: HomeTrustKind, request: Req
     return NextResponse.json({ ok: false, message: '操作太頻繁，請稍後再試。' }, { status: 429, headers });
   }
   try {
+    if (local.localEnabled()) {
+      const result = local.counters(kind, eventId);
+      const current = snapshot(result);
+      if (!current) throw new Error('unavailable');
+      return NextResponse.json({ ok: true, ...current, applied: result.applied }, { headers });
+    }
     const client = getVisitorSupabaseClient();
     if (!client) throw new Error('unconfigured');
     const { data, error } = await client.rpc('home_trust_increment_v2', { p_kind: kind, p_event_id: eventId, p_epoch: HOME_TRUST_EPOCH });

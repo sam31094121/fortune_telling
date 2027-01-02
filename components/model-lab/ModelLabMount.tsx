@@ -64,9 +64,38 @@ class ModelLabBoundary extends Component<{ children: ReactNode }, { crashed: boo
 }
 
 export default function ModelLabMount() {
-  const [webgl, setWebgl] = useState<boolean | null>(null);
+  const [webgl, setWebgl] = useState<boolean | 'software' | null>(null);
   useCardWait(webgl === null, webgl === false);
-  useEffect(() => { setWebgl(hasWebGL()); }, []);
+  useEffect(() => {
+    // 首次啟動顯示驅動可能卡住捲動。支援時在工作執行緒探測，
+    // 失敗時回到原本的畫布檢查，避免誤判不支援。
+    if (typeof OffscreenCanvas === 'undefined' || typeof Worker === 'undefined') {
+      setWebgl(hasWebGL());
+      return;
+    }
+    let worker: Worker;
+    try {
+      worker = new Worker(new URL('./webgl-check.worker.ts', import.meta.url));
+    } catch {
+      setWebgl(hasWebGL());
+      return;
+    }
+    let active = true;
+    const dispose = () => {
+      active = false;
+      clearTimeout(timer);
+      worker.terminate();
+    };
+    const finish = (supported: boolean | 'software') => {
+      if (!active) return;
+      dispose();
+      setWebgl(supported || hasWebGL());
+    };
+    const timer = window.setTimeout(() => finish(false), 3000);
+    worker.onmessage = event => finish(event.data === 'software' ? 'software' : event.data === 'standard');
+    worker.onerror = event => { event.preventDefault(); finish(false); };
+    return dispose;
+  }, []);
   if (webgl === null) {
     return (
       <div role="status" style={{ height: '100dvh', display: 'grid', placeItems: 'center', background: '#070910', color: '#8592ac' }}>
@@ -75,5 +104,5 @@ export default function ModelLabMount() {
     );
   }
   if (!webgl) return <NoWebGLNotice reason="unsupported" />;
-  return <ModelLabBoundary><ModelLab /></ModelLabBoundary>;
+  return <ModelLabBoundary><ModelLab softwareRendering={webgl === 'software'} /></ModelLabBoundary>;
 }

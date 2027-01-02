@@ -494,3 +494,40 @@ a.toggle { display: inline-block; margin-top: 8px; text-decoration: none; }
   .scale, .originRow li { transition: none; }
   .codeLit { transform: none; }
 }
+
+@media screen {
+  .wrap :is(.kicker, .share, .privacy) { font-size: max(14px, var(--fs-note, .875rem)); }
+  .wrap .share { cursor: pointer; align-items: center; }
+  .wrap .share input { width: 44px; height: 44px; margin: 0; cursor: pointer; }
+}
+
+@media screen and (forced-colors: none) {
+  .wrap .share input[type="checkbox"] {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .wrap .share input[type="checkbox"]::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    border: 2px solid #e6c784;
+    border-radius: 5px;
+    background: #121623;
+  }
+  .wrap .share input[type="checkbox"]:checked::before { background: #e6c784; }
+  .wrap .share input[type="checkbox"]:checked::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 7px;
+    height: 13px;
+    border: solid #141728;
+    border-width: 0 3px 3px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  .wrap .share input[type="checkbox"]::before { grid-area: 1 / 1; }
+  .wrap .share input[type="checkbox"]:focus-visible { outline: 2px solid #e6c784; outline-offset: -3px; }
+}

@@ -144,6 +144,7 @@ function CameraNudger({ nudgeRef }: { nudgeRef: RefObject<NudgeFn | null> }) {
 }
 
 export default function LabStage({
+  softwareRendering = false,
   paused = false,
   settings,
   readoutRef,
@@ -152,6 +153,7 @@ export default function LabStage({
   onLoadError,
 }: {
   paused?: boolean;
+  softwareRendering?: boolean;
   settings: StageSettings;
   readoutRef: RefObject<HTMLElement | null>;
   nudgeRef: RefObject<NudgeFn | null>;
@@ -166,7 +168,7 @@ export default function LabStage({
   const modelPosition: [number, number, number] = view ? [view.offset[0], view.offset[1], 0] : ORIGIN;
 
   return (
-    <Canvas frameloop={paused ? 'never' : 'always'} shadows dpr={[1, 2]} gl={{ preserveDrawingBuffer: true, antialias: true }}>
+    <Canvas frameloop={paused ? 'never' : 'always'} shadows dpr={softwareRendering ? 1 : [1, 2]} gl={{ preserveDrawingBuffer: true, antialias: !softwareRendering }}>
       {settings.ortho ? (
         <OrthographicCamera makeDefault position={ORTHO_START} near={0.01} far={100} zoom={100} />
       ) : (

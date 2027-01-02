@@ -1,6 +1,6 @@
-# 首頁 15 卡健康檢查（scripts/health）
+# 首頁 17 卡健康檢查（scripts/health）
 
-一支指令查首頁＋15 張卡 × 360／390／1280，輸出 `report.json`（機器讀）＋ `report.md`（一頁人讀），米其林分數由數據算出。
+一支指令查首頁＋17 張卡 × 360／390／1280，輸出 `report.json`（機器讀）＋ `report.md`（一頁人讀），米其林分數由數據算出。
 只做量測，不改產品程式；預設 **唯讀**：所有非 GET／HEAD／OPTIONS 請求在 **瀏覽器層**（CDP `Fetch`，含 sendBeacon、XHR、Service／Web Worker、跨站 iframe、表單送出）攔下並列在報告裡（所以不會寫帳本、投票、FUSE）；攔截不停用 HTTP 快取，量到的載入時間接近真實使用者。
 
 ## 三種用法（由省到貴）
@@ -26,10 +26,10 @@
 | 穩定 | content | 頁面至少有可見文字、按鈕或圖像；全空白 → FAIL |
 | 穩定 | load | 文件 HTTP < 400、60 秒內載入 |
 | 穩定 | errors | console.error、未捕捉例外、HTTP≥400、連線失敗（requestfailed；ERR_ABORTED 另列不算）。密碼卡的 401 除外；本機缺後端的 home-trust／guestbook 503 在非正式站降為 WARN；唯讀攔下的寫入只抵銷「那一筆」造成的訊息 |
-| 穩定 | homeCards | 首頁入口依畫面位置排序後，與 config.mjs 的 15 張順序一致 |
+| 穩定 | homeCards | 首頁入口依畫面位置排序後，與 config.mjs 的 17 張順序一致 |
 | 穩定 | earlySwipe | 手機寬度：進首頁 0.4 秒就用 **真的觸控手勢**（CDP touch 事件，最多 3 次；不動才改滑鼠滾輪）滑 1500px，6 秒內被程式拉回 >200px 即 FAIL；手勢和滾輪都不動、只能用 scrollBy 時最多 WARN（沒模擬到使用者）；報告列出用的方法 |
 | 穩定 | reducedMotion | （extras）`prefers-reduced-motion: reduce` 下可見字數 ÷ 一般模式：<0.3 FAIL、<0.7 WARN |
-| 穩定 | backForward | （extras）首頁→卡片→上一頁→下一頁，兩邊都要有內容、期間沒有頁面錯誤 |
+| 穩定 | backForward | （extras）從首頁實際點擊卡片，核對網址含模式參數，再退回、重進並檢查內容與錯誤。entryMs 僅量到網址切換。自訂頁面和子流程用直接載入。 |
 | 品質 | cls | 載入後 **穩定即止**：至少 2.5 秒，之後網路請求都結束且 1.5 秒內畫面沒有變動／位移就停，最多 `--settle-ms`（預設 6 秒）；晚到的錯誤條仍會因為網路未停或畫面變動而被等到。web-vitals session-window CLS < 0.05；另列 2.5 秒後的「晚到位移」與位移元素 |
 | 品質 | tap | 點擊目標 ≥44px PASS；24–43px WARN；<24px FAIL（句中文字連結依 WCAG 例外） |
 | 品質 | font | <14px 字數占比 >15% 或有 ≥4 字的 <12px 文字 → FAIL；有少量 <14px → WARN |
@@ -85,3 +85,5 @@
 ## 不做的事
 
 不填表單、不輸入密碼、不開局、不投票、不按收藏／強化；表單流程與門後功能仍要用既有的 e2e／人工步驟驗。
+
+跨瀏覽器複測可設 HC_BROWSER_CHANNEL=chrome、msedge 或 chromium。預設仍用 Playwright 原有瀏覽器。report.json 的 browserChannel 記錄選擇，請分開保留結果，判定門檻不變。

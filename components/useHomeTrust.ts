@@ -2,12 +2,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { HOME_TRUST_EPOCH, isHomeTrustSnapshot, type HomeTrustKind, type HomeTrustSnapshot } from '@/lib/home-trust-contract';
 import {
-  applyHomeTrustLocalIncrement,
+  rememberHomeTrustPendingVote,
   cacheHomeTrustCloudSnapshot,
   clearHomeTrustPendingVote,
-  readHomeTrustFallbackSnapshot,
-  readHomeTrustLastVote,
   readHomeTrustReadyLocalSnapshot,
+  readHomeTrustLastVote,
   readHomeTrustLocalFeedback,
   readHomeTrustPendingVotes,
   removeHomeTrustLocalFeedback,
@@ -75,6 +74,7 @@ function keepHigherCounts(previous: HomeTrustSnapshot | null, next: HomeTrustSna
 }
 
 function acceptCloud(value: HomeTrustSnapshot) {
+  if (cloudLive && sharedState.counts && value.revision < sharedState.counts.revision) return false;
   const recovering = !cloudLive;
   cacheHomeTrustCloudSnapshot(browserStorage(), value);
   cloudLive = true;
@@ -91,14 +91,15 @@ function acceptCloud(value: HomeTrustSnapshot) {
   return recovering;
 }
 
-function acceptFallback(value: HomeTrustSnapshot) {
+function acceptFallback() {
+  const value = sharedState.counts ?? readHomeTrustReadyLocalSnapshot(browserStorage());
   cloudLive = false;
   setSharedState({
-    counts: keepHigherCounts(sharedState.counts, value),
+    counts: value,
     lastVote: readHomeTrustLastVote(browserStorage()),
     offline: true,
     checking: false,
-    message: '',
+    message: value ? '' : '暫時無法取得',
   });
 }
 
@@ -165,7 +166,7 @@ async function loadHomeTrustSnapshot() {
     if (recovering) window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: { ...data, force: true } }));
     await flushPendingHomeTrust();
   } catch {
-    acceptFallback(readHomeTrustFallbackSnapshot(browserStorage()));
+    acceptFallback();
   }
 }
 
@@ -243,7 +244,7 @@ export function useHomeTrust() {
     const updated = (event: Event) => {
       const detail = (event as CustomEvent<HomeTrustUpdateDetail>).detail;
       if (!isHomeTrustSnapshot(detail)) return;
-      if (!sharedState.counts || detail.force || detail.revision >= sharedState.counts.revision) {
+      if (!sharedState.counts || detail.revision >= sharedState.counts.revision) {
         setSharedState({
           ...sharedState,
           counts: detail.force ? detail : keepHigherCounts(sharedState.counts, detail),
@@ -267,9 +268,8 @@ export function useHomeTrust() {
       if (recovering) await flushPendingHomeTrust();
       return true;
     } catch {
-      const snapshot = applyHomeTrustLocalIncrement(browserStorage(), kind, eventId);
-      acceptFallback(snapshot);
-      window.dispatchEvent(new CustomEvent(UPDATE_EVENT, { detail: snapshot }));
+      rememberHomeTrustPendingVote(browserStorage(), kind, eventId);
+      acceptFallback();
       return false;
     }
   }, []);

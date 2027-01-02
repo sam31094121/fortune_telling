@@ -58,7 +58,8 @@ export function startFixture() {
 setTimeout(()=>fetch('/drop').catch((e)=>console.error('data failed', String(e))), 150);` }),
     '/writes-all': () => page(`<h1>各種寫入</h1><p>sendBeacon、XHR PUT、worker POST、跨站 iframe POST、表單 POST，唯讀模式都不能送到伺服器。</p><script src="/cached.js"></script><iframe src="http://localhost:${port()}/frame" width="10" height="10" title="x"></iframe><form id="f" method="post" action="/form"></form>`, {
       script: `navigator.sendBeacon('/beacon','x'); const x=new XMLHttpRequest(); x.open('PUT','/xhr'); x.send('1'); new Worker('/w.js'); fetch('/api/view',{method:'POST'}).catch(()=>{}); setTimeout(()=>document.getElementById('f').submit(),300);` }),
-    '/canvas-only': () => page('<canvas width="300" height="300"></canvas>', { script: "const c=document.querySelector('canvas').getContext('2d');c.fillStyle='#08c';c.fillRect(0,0,300,300);" }),
+    // 涵蓋率樣本只需無文字的可見畫布。用相同底色避免首次 2D 繪製的驅動初始化干擾退出碼測試。
+    '/canvas-only': () => page('<canvas width="300" height="300" style="background:#08c"></canvas>'),
     '/ok2': () => page('<h1>正常頁二</h1><p>同一支快取腳本，第二頁不應再向伺服器拿。</p><script src="/cached.js"></script>'),
     '/frame': () => '<!doctype html><html lang="zh-TW"><body><script>fetch("/f-post",{method:"POST"}).catch(()=>{})</script></body></html>',
     '/late-banner': () => page('<main><h1>晚到錯誤條</h1><p>1.8 秒後才去拿資料，再 1.5 秒失敗，才在最上面插入錯誤條。</p></main>', {

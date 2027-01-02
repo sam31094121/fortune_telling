@@ -6,6 +6,7 @@ function load(file,client) {
  const mod={exports:{}};
  const source=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  vm.runInNewContext(source,{module:mod,exports:mod.exports,URL,Number,require(id){
+  if(id==='./home-local-store.cjs')return {localEnabled:()=>false};
   if(id==='server-only')return {};
   if(id==='@/lib/visitor-counter')return {getVisitorSupabaseClient:()=>client};
   if(id==='@/lib/home-trust-contract')return load('lib/home-trust-contract.ts',client);

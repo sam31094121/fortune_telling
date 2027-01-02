@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 首頁 15 卡健康檢查：一支指令、最多一次建置（或直接指向既有伺服器／正式站）、一份 JSON＋一份短報告。
+// 首頁 17 卡健康檢查：一支指令、最多一次建置（或直接指向既有伺服器／正式站）、一份 JSON＋一份短報告。
 // 只讀量測，不改任何產品程式；預設攔下所有非 GET 請求，不會寫帳本。用法見 scripts/health/README.md。
 import fs from 'node:fs';
 import os from 'node:os';
@@ -260,7 +260,9 @@ async function checkPage(ctx, base, card, vp, a, shotsDir, ro, homeCards) {
       if (!nav.ok) nav.error = `HTTP ${resp?.status()}`;
     } catch (e) { if (isCrash(e)) throw e; nav.error = String(e.message).split('\n')[0].slice(0, 160); }
     // 等晚到的橫幅／後端文字，CLS 才抓得到；穩定了就提早結束。沒載入就不必久等
-    const settle = nav.ok ? await settlePage(page, netState, { minMs: T.settleMinMs, quietMs: T.settleQuietMs, maxMs: a.settleMs }) : (await page.waitForTimeout(Math.min(500, a.settleMs)), { ms: Math.min(500, a.settleMs), reason: 'not-loaded' });
+    // 3D 等待畫面也會達到 DOM 靜止條件，必須觀察完整時窗並確認繪圖已啟動。
+    const modelStage = card.id === '3d' && card.href === '/3D';
+    const settle = nav.ok ? await settlePage(page, netState, { minMs: modelStage ? a.settleMs : T.settleMinMs, quietMs: T.settleQuietMs, maxMs: a.settleMs }) : (await page.waitForTimeout(Math.min(500, a.settleMs)), { ms: Math.min(500, a.settleMs), reason: 'not-loaded' });
     nav.settleMs = settle.ms; nav.settleReason = settle.reason;
     let m;
     try { m = await page.evaluate(metricsScript({ ...T, visibleErrorRe: C.VISIBLE_ERROR_RE.source })); }
@@ -271,6 +273,13 @@ async function checkPage(ctx, base, card, vp, a, shotsDir, ro, homeCards) {
     const desktop = !vp.mobile && (a.desktopProfile ?? C.DESKTOP_PROFILE.enabled);
     const th = desktop ? { ...T, ...C.DESKTOP_PROFILE } : T;
     const checks = judge(m, errs, nav, th, card, { envGapApis: a.target === 'remote' ? null : C.LOCAL_ENV_GAP_APIS, tbtMs, tbtWindowMs: winMs });
+    if (modelStage) {
+      const ready = nav.ok && await page.evaluate(() =>
+        Array.from(document.querySelectorAll('canvas')).some(c => c.clientWidth && c.clientHeight && c.width && c.height)
+        && /x -?\d+\.\d+\s+y -?\d+\.\d+\s+z -?\d+\.\d+/.test(document.body.textContent || '')
+      );
+      checks.modelStage = mkCheck(ready ? 'PASS' : 'FAIL', ready ? '立體模型畫布與相機座標已載入' : '未確認立體模型畫布及相機座標');
+    }
     // 另算「若用桌機提案值」的點擊／字級（只在 ≥800px），給報告試算，不影響本次判定
     let whatIf = null;
     if (!vp.mobile && nav.ok && checks.tap?.status !== 'SKIP') { const alt = desktop ? T : { ...T, ...C.DESKTOP_PROFILE }; whatIf = { profile: desktop ? 'mobile' : 'desktop', tap: judgeTap(m, alt).status, font: judgeFont(m, alt).status }; }
@@ -358,6 +367,30 @@ async function loadMeasure(page, base, href, netState, maxMs) {
   const m = ok ? await page.evaluate(metricsScript({ ...T, visibleErrorRe: C.VISIBLE_ERROR_RE.source })).catch((e) => { if (isCrash(e)) throw e; return null; }) : null;
   return { ok: ok && !!m, status: resp?.status(), m };
 }
+export async function enterHomeCard(page, base, card, mobile) {
+  const target = new URL(card.href, base);
+  const sel = C.HOME_CARD_SELECTOR;
+  const entry = page.locator('a' + sel + '[href="' + card.href + '"], ' + sel + ' a[href="' + card.href + '"]');
+  // 延遲掛載的入口必須先進入視窗，不能靠固定捲動距離猜位置。
+  if (!await entry.count()) {
+    for (let i = 0; i < 30 && !await entry.count(); i++) {
+      const bottom = await page.evaluate(() => {
+        scrollBy({ top: innerHeight * 0.75, behavior: 'instant' });
+        return scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      });
+      await page.waitForTimeout(160);
+      if (bottom) break;
+    }
+  }
+  await entry.waitFor({ state: 'visible', timeout: 8000 });
+  await entry.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const start = Date.now();
+  if (mobile) await entry.tap({ timeout: 8000 });
+  else await entry.click({ timeout: 8000 });
+  await page.waitForURL(target.href, { waitUntil: 'domcontentloaded', timeout: 15000 });
+  return Date.now() - start;
+}
+
 async function extrasForCard(browser, ctxOpts, base, card, vp, a, ro, normalRow) {
   const out = {};
   const maxMs = Math.min(a.settleMs, T.extrasSettleMs);
@@ -402,7 +435,21 @@ async function extrasForCard(browser, ctxOpts, base, card, vp, a, ro, normalRow)
       await ctx.addInitScript(INIT_SCRIPT);
       const page = await ctx.newPage(); const { errs, netState } = watchPage(page, card, base, ro);
       const first = card.id === 'home' ? null : await loadMeasure(page, base, '/', netState, maxMs);
-      const r = await loadMeasure(page, base, card.href, netState, maxMs);
+      const startErrors = errN(errs);
+      let r, entryMs;
+      if (first?.ok && !a.cardsFile && C.CARDS.some(c => c.id === card.id)) {
+        try {
+          entryMs = await enterHomeCard(page, base, card, vp.mobile);
+          await settlePage(page, netState, { minMs: Math.min(1500, maxMs), quietMs: 1000, maxMs });
+          r = { ok: page.url() === new URL(card.href, base).href };
+          if (!r.ok) throw new Error('載入後網址或模式不符');
+        } catch (e) {
+          if (isCrash(e)) throw e;
+          out.backForward = mkCheck('FAIL', '首頁點閱失敗：' + e.message.slice(0, 140));
+          out.scroll = mkCheck('SKIP', '未能從首頁進入卡片');
+          return out;
+        }
+      } else r = await loadMeasure(page, base, card.href, netState, maxMs);
       if (r.ok) {
         const sc = await page.evaluate(async () => {
           const H = window.__hc; const t0 = performance.now(); const step = Math.round(innerHeight * 0.8);
@@ -416,14 +463,15 @@ async function extrasForCard(browser, ctxOpts, base, card, vp, a, ro, normalRow)
         out.scroll = mkCheck(cls >= T.clsMax || sc.broken ? 'FAIL' : 'PASS', `慢速捲到底（頁高 ${sc.height}px）：捲動中位移 ${cls}、捲後破圖 ${sc.broken}`, { value: cls, samples: [...sc.shifts.filter((s) => s.value >= 0.005).slice(0, 3).map((s) => `${s.t}ms ${round(s.value, 4)} ${(s.nodes || []).join(',')}`), ...sc.bad] });
       } else out.scroll = mkCheck('SKIP', '頁面沒有載入，未捲動');
       if (first && first.ok && r.ok) {
-        const e0 = errN(errs);
+        const e0 = entryMs == null ? errN(errs) : startErrors;
         await page.goBack({ waitUntil: 'load', timeout: 30000 }).catch(() => null); await page.waitForTimeout(1200);
         const back = await page.evaluate(() => ({ url: location.pathname, chars: (document.body?.innerText || '').replace(/\s+/g, '').length }));
         await page.goForward({ waitUntil: 'load', timeout: 30000 }).catch(() => null); await page.waitForTimeout(1200);
         const fwd = await page.evaluate(() => ({ url: location.pathname, chars: (document.body?.innerText || '').replace(/\s+/g, '').length, err: (document.body?.innerText || '').match(/Application error|發生錯誤|出錯了|載入失敗/)?.[0] || null }));
         const e1 = errN(errs) - e0;
-        const okBack = back.url === '/' && back.chars > 0, okFwd = fwd.url === new URL(card.href, base).pathname && fwd.chars > 0 && !fwd.err;
+        const okBack = back.url === '/' && back.chars > 0, okFwd = page.url() === new URL(card.href, base).href && fwd.chars > 0 && !fwd.err;
         out.backForward = mkCheck(okBack && okFwd && !e1 ? 'PASS' : 'FAIL', `上一頁 → ${back.url}（${back.chars} 字）、下一頁 → ${fwd.url}（${fwd.chars} 字${fwd.err ? '，顯示「' + fwd.err + '」' : ''}）、期間頁面錯誤 ${e1}`, { samples: errs.page.slice(-3) });
+        if (entryMs != null) out.backForward.entryMs = entryMs;
       } else if (card.id !== 'home') out.backForward = mkCheck('SKIP', '首頁或卡片沒有載入，未測返回／重進');
     } finally { await ctx.close().catch(() => {}); }
   }
@@ -580,7 +628,9 @@ async function main() {
       }
     }
     base = base.replace(/\/$/, '');
-    const launch = () => pw.chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'], handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false });
+    const channel = process.env.HC_BROWSER_CHANNEL || undefined;
+    if (channel && !['chrome', 'msedge', 'chromium'].includes(channel)) throw new Error('HC_BROWSER_CHANNEL 必須為 chrome、msedge 或 chromium');
+    const launch = () => pw.chromium.launch({ channel, headless: true, args: ['--mute-audio', '--no-sandbox', '--disable-dev-shm-usage'], handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false });
     // 唯讀：在瀏覽器層用 CDP Fetch 攔下所有非 GET（含 iframe、worker、sendBeacon、表單送出），不用 Playwright route
     // （route 會停用 HTTP 快取，每頁都重抓所有 JS）。攔截一啟用失敗就不量，絕不在沒防護的情況下打正式站。
     const ro = a.readOnly ? { width: null, blocked: [] } : null;
@@ -601,7 +651,7 @@ async function main() {
     const deployIds = new Set();
     const loadAtStart = os.loadavg().map((x) => round(x, 1));
     // 寶珠盤頁：唯讀時盤面不會出現，但頁面本身（CLS、錯誤、字級…）照一般頁面量
-    const beadPages = a.subflows && !a.only && !a.cardsFile ? C.SUBFLOWS.map((sub, i) => ({ n: 16 + i, id: sub.id + '-page', href: sub.href, name: '寶珠盤頁（' + sub.href + '）', sub: true })) : [];
+    const beadPages = a.subflows && !a.only && !a.cardsFile ? C.SUBFLOWS.map((sub, i) => ({ n: C.CARDS.length + 1 + i, id: sub.id + '-page', href: sub.href, name: '寶珠盤頁（' + sub.href + '）', sub: true })) : [];
     const extrasWidth = a.extras.length ? (a.widths.find((w) => w === 390) ?? a.widths.find((w) => w < 800)) : undefined;
     for (const width of a.widths) {
       const vp = C.VIEWPORTS.find((v) => v.width === width) || { width, height: width < 800 ? 844 : 900, mobile: width < 800 };
@@ -669,7 +719,7 @@ async function main() {
     if (deployIds.size > 1) warnings.push(`量測期間出現 ${deployIds.size} 個部署版本（${[...deployIds].join('、')}）——正式站可能在途中重新部署，結果混了兩版，建議重跑`);
     const contrastAll = rows.reduce((s, r) => ({ checked: s.checked + (r.metrics?.contrastChecked || 0), unknown: s.unknown + (r.metrics?.contrastUnknown || 0), gradient: s.gradient + (r.metrics?.contrastGradient || 0) }), { checked: 0, unknown: 0, gradient: 0 });
     const rep = {
-      tool: TOOL_VERSION, base, target, label, readOnly: a.readOnly, build,
+      tool: TOOL_VERSION, base, target, label, readOnly: a.readOnly, build, browserChannel: channel || 'playwright-default',
       gitSha: target === 'local-start' ? gitSha() : (a.serverSha || null), toolSha: gitSha(), deployIds: [...deployIds],
       startedAt: new Date(t0).toISOString(), startedAtLocal: new Date(t0).toLocaleString('zh-TW', { hour12: false, timeZone: 'Asia/Taipei' }) + ' (UTC+8)',
       elapsedSec: round((Date.now() - t0) / 1000, 0), host: { platform: process.platform, cpus: os.cpus().length, loadAvgAtStart: loadAtStart, loadAvgAtEnd: os.loadavg().map((x) => round(x, 1)), freeMemGb: round(os.freemem() / 1024 ** 3, 1) }, widths: a.widths, only: a.only || null, thresholds: C.THRESHOLDS,

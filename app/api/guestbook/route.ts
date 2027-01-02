@@ -48,7 +48,11 @@ export async function POST(request: NextRequest) {
 
   const authorKey = authorKeyFor(request);
   try {
-    await addMessage(checked.body, authorKey);
+    const id = payload.requestId;
+    if (id !== undefined && (typeof id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))) {
+      return reply({ error: '留言內容格式不正確。' }, 400);
+    }
+    await addMessage(checked.body, authorKey, id?.toLowerCase());
     return reply({ ok: true, messages: await listVisibleMessages(authorKey) }, 201);
   } catch (error) {
     if (error instanceof GuestbookRateLimitError) {
