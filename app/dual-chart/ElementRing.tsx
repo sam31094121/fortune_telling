@@ -24,7 +24,7 @@ function sectorPath(start: number, share: number) {
   return `M${point(74, start)} A74 74 0 0 1 ${point(74, mid)} A74 74 0 0 1 ${point(74, end)} L${point(50, end)} A50 50 0 0 0 ${point(50, mid)} A50 50 0 0 0 ${point(50, start)} Z`;
 }
 
-export default function ElementRing({ percentages, colorPrint = false, seasonal, monochrome = false, hideCircle = false, showStar = false }: { colorPrint?: boolean; percentages: Record<typeof elements[number], number>; seasonal?: { title: string; note: string; elements: { element: string; text: string; tenGodText: string; tenGodShares: { name: string; percentage: number }[] }[] }; monochrome?: boolean; hideCircle?: boolean; showStar?: boolean }) {
+export default function ElementRing({ dayMaster, percentages, colorPrint = false, seasonal, monochrome = false, hideCircle = false, showStar = false }: { dayMaster?: { stem?: string; element?: string }; colorPrint?: boolean; percentages: Record<typeof elements[number], number>; seasonal?: { title: string; note: string; elements: { element: string; text: string; tenGodText: string; tenGodShares: { name: string; percentage: number }[] }[] }; monochrome?: boolean; hideCircle?: boolean; showStar?: boolean }) {
   const printMode = colorPrint || monochrome;
   // 黑白影印用固定灰階：金偏淺銀灰、土偏深岩灰，拿掉整圖 grayscale 濾鏡以免毛筆字與百分比發毛。
   const gemColors = monochrome
@@ -88,6 +88,12 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             return <line key={i+'-'+step} x1={x+dx*gap} y1={y+dy*gap} x2={tx-dx*gapEnd} y2={ty-dy*gapEnd}
               stroke={step===1?generateStroke:controlStroke} strokeWidth="1.8" strokeDasharray={step===2?'4 5':undefined} markerEnd={'url(#'+id+'arrow'+(step-1)+')'} />;
           }))}
+          {printMode && dayMaster?.stem && dayMaster.element && (
+            <g transform="translate(280 188)" textAnchor="middle" fill={labelInk} data-bazi-center-seal="true">
+              <text y="-5" fontSize="16">日主</text>
+              <text y="19" className={styles.seasonBrush} fontSize="23">{dayMaster.stem}{dayMaster.element}</text>
+            </g>
+          )}
           {printMode && elements.map((el, i) => {
             const shares = seasonal?.elements.find(item => item.element === el)?.tenGodShares ?? [];
             const [lx, ly] = printLabelAt[el];
@@ -108,9 +114,9 @@ export default function ElementRing({ percentages, colorPrint = false, seasonal,
             <circle r="35.5" fill={'url(#'+id+'gem'+i+')'} stroke={monochrome ? '#1f1f1f' : '#302e35'} strokeWidth="1.4"/>
             <path d={colorPrint && el === '金' ? 'M-23 -22 Q-13 -33 1 -32 Q-11 -30 -23 -22Z' : 'M-28 -12 Q-23 -31 -4 -32 Q6 -32 12 -28 Q-10 -29 -27 -10Z'} fill={monochrome ? '#ffffff' : '#fff8e8'} opacity={monochrome ? '.42' : '.65'}/>
             <path d="M-17 28 Q4 39 23 23" fill="none" stroke={gemColors[i]} strokeWidth="2" strokeLinecap="round"/>
-            {colorPrint
+            {colorPrint && orbElement[el] === el
               ? <g transform="translate(0 -13) scale(1.05) translate(10 7)"><path d={orbBrushPaths[el]} fill={glyphInk} aria-label={el}/></g>
-              : <text className={styles.seasonBrush} x="0" y={printMode ? -2 : -6} fill={ink} fontSize={printMode ? 32 : 30}>{el}</text>}
+              : <text className={styles.seasonBrush} x="0" y={printMode ? -2 : -6} fill={ink} fontSize={printMode ? 32 : 30}>{orbElement[el]}</text>}
             <text className={styles.seasonBrush} x={Number.isFinite(percentages[el]) ? -21 : 0} y="19" fill={seasonInk} fontSize="14">{seasonal?.elements.find(item=>item.element===el)?.text}</text>
             {Number.isFinite(percentages[el]) && (
               <text data-element-percent="" x="9.5" y="19" fill={seasonInk} fontSize="12.5" fontWeight="700"
