@@ -16,3 +16,4 @@ export const koreanCopy: Record<string, string> = {
   ...resultKoreanCopy,
   ...pagesKoreanCopy,
 };
+export { koreanPatterns } from './patterns';

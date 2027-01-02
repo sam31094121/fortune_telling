@@ -317,9 +317,9 @@ function getSharedReason(personA: MatchFiveElementPersonResult, personB: MatchFi
     const other = owner === personA ? personB : personA;
     const pair = getRelationPair(personA.primaryElement, personB.primaryElement);
     if (owner.needScores[sharedElement] !== other.needScores[other.primaryElement]) {
-      return `兩人最需要補的元素相生（${pair}），先補需求分數較高的${label}（${owner.name} ${owner.needScores[sharedElement]}）。`;
+      return `兩人最需要補的元素相生（${pair}），先補需求較高的${label}（${owner.name}）。`;
     }
-    return `兩人最需要補的元素相生（${pair}），需求分數一樣高；${label}在${owner.name}排第 1、在${other.name}排第 ${other.needOrder.indexOf(sharedElement) + 1}，兩人加起來最前面，所以先一起補${label}。`;
+    return `兩人最需要補的元素相生（${pair}），需求一樣高；${label}在${owner.name}排第 1、在${other.name}排第 ${other.needOrder.indexOf(sharedElement) + 1}，兩人加起來最前面，所以先一起補${label}。`;
   }
   return `兩人最需要補的元素相剋，所以改看兩人補強需求加總：最高的是${label}。`;
 }

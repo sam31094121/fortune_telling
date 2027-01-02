@@ -140,9 +140,10 @@ assert.equal(sample.sources.length >= 3, true, '須列出八字頁既有三部�
 assert.equal(sample.sources.every((source) => source.url.startsWith('https://zh.wikisource.org/')), true);
 assert.equal(sample.tenGodDetails.length, 1, '點開火圈須列出所屬十神');
 assert.equal(sample.tenGodDetails[0].name, '食神');
-assert.match(sample.tenGodDetails[0].heading, /本盤分數 0\.8/);
-assert.match(sample.tenGodDetails[0].heading, /佔比 /);
-assert.equal(sample.tenGodDetails[0].speech, reading.TEN_GOD_PLAIN['食神']);
+assert.equal(sample.tenGodDetails[0].heading, '食神');
+assert.equal(sample.speech.some((line) => line.includes('%') || line.includes('本盤分數') || line.includes('佔比')), false);
+assert.equal(sample.facts.some((line) => line.includes('%') || line.includes('本盤比例')), false);
+  assert.equal(sample.tenGodDetails[0].speech, '這段沒有古籍原典記載，我不亂編。');
 
 const rankedSample = [
   { tenGod: '劫財', score: 2.4 },
@@ -158,9 +159,8 @@ assert.equal(reading.formatTenGodShare(1.2, shareTotal), '27.3%');
 assert.equal(reading.formatTenGodShare(0.8, shareTotal), '18.2%');
 for (const name of reading.BAZI_TEN_GOD_ORDER) {
   const role = reading.tenGodPlain(name);
-  assert.equal(role, reading.TEN_GOD_PLAIN[name], `${name} 須讀同一份白話定義`);
+  assert.equal(role, '這段沒有古籍原典記載，我不亂編。', `${name} 沒有登記原文時只准誠實句`);
   assert.equal(role.includes('可能') || role.includes('也許') || role.includes('大概') || role.includes('或許'), false, `${name} 白話不得含糊`);
-  assert.equal(role.includes('我不亂編'), false, `${name} 須有既有角色白話`);
 }
 const dualGuide = read('components/bazi/customer/DualChartTenGodGuide.tsx');
 const baziChart = read('app/dual-chart/BaziChart.tsx');
@@ -168,5 +168,27 @@ assert.match(dualGuide, /FiveElementOrbit/, '雙盤頁須沿用同一套五行�
 assert.doesNotMatch(dualGuide, /plaquesOnly/, '雙盤頁不得再只掛十神銘牌');
 assert.match(baziChart, /DualChartTenGodGuide/, '雙盤八字卡須掛上同一套五行五圓點閱');
 assert.match(baziChart, /電話：0800-000-000/, '列印頁尾公司電話不得改動');
+
+const citations = read('components/classical-citations.ts');
+const explainSrc = read('lib/asura-score-explain.ts');
+assert.match(citations, /中央，土也，其帝黃帝，其佐后土，執繩而制四方。其神為鎮星，其獸黃龍，其音宮，其日戊己。/, '淮南子登記原文須含維基文庫土段');
+assert.doesNotMatch(citations, /其日丙丁。……西方/, '登記原文不得再用省略號跳過土段');
+assert.match(explainSrc, /ELEMENTS_IN_HUAINAN = new Set\(\['木', '火', '土', '金', '水'\]\)/, '土須列入可對讀五行');
+assert.doesNotMatch(explainSrc, /土未見於該段/, '不得再寫土未見於該段');
+assert.match(explainSrc, /huainanElementExcerpt/, '五行卡須只取登記 quote 中該行那一句');
+const quoteMatch = citations.match(/book: '《淮南子》'[\s\S]*?quote: '([^']+)'/);
+assert.ok(quoteMatch, '須讀到淮南子登記 quote');
+const fullQuote = quoteMatch[1];
+const markers = [['木', '東方，木也'], ['火', '南方，火也'], ['土', '中央，土也'], ['金', '西方，金也'], ['水', '北方，水也']];
+const starts = markers.map(([, marker]) => fullQuote.indexOf(marker));
+assert.equal(starts.every((index) => index >= 0), true, '登記 quote 須含五段標記');
+for (let i = 0; i < markers.length; i += 1) {
+  const excerpt = fullQuote.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : fullQuote.length);
+  assert.equal(fullQuote.includes(excerpt), true, `${markers[i][0]} 句須為登記 quote 子字串`);
+  for (let j = 0; j < markers.length; j += 1) {
+    if (i === j) continue;
+    assert.equal(excerpt.includes(markers[j][1]), false, `${markers[i][0]} 句不得含 ${markers[j][0]} 段`);
+  }
+}
 
 console.log('bazi-five-elements-luxury: 全部通過');

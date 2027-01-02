@@ -1,0 +1,644 @@
+/* /match only. Keep Korean words whole, and keep Chinese/Japanese from splitting protected names. */
+.match-page {
+  font-weight: 600;
+}
+
+.match-page .fortune-card,
+.match-page .fortune-card .grid,
+.match-page .fortune-card .grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.match-page .fortune-card p,
+.match-page .fortune-card h2,
+.match-page .fortune-card li,
+.match-page .match-need-pair,
+.match-page .match-need-relation {
+  min-width: 0;
+}
+
+/* Override the site-wide overflow-wrap:anywhere. Korean breaks only at spaces.
+   overflow-wrap:break-word is the last resort when one string is wider than the line. */
+.match-page .fortune-card p,
+.match-page .fortune-card span,
+.match-page .fortune-card li,
+.match-page .fortune-card h1,
+.match-page .fortune-card h2,
+.match-page .fortune-card h3,
+.match-page .fortune-card button,
+.match-page .fortune-card summary,
+.match-page .fortune-card a,
+.match-page .match-need-pair,
+.match-page .match-need-relation,
+.match-page .match-shared-short {
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-break: strict;
+}
+
+.match-page[data-match-lang="ko"],
+.match-page[data-match-lang="ko"] .fortune-card,
+.match-page[data-match-lang="ko"] .fortune-card *,
+.match-page[data-match-lang="zh-Hant"],
+.match-page[data-match-lang="zh-Hant"] .fortune-card,
+.match-page[data-match-lang="zh-Hant"] .fortune-card *,
+.match-page[data-match-lang="zh-Hans"],
+.match-page[data-match-lang="zh-Hans"] .fortune-card,
+.match-page[data-match-lang="zh-Hans"] .fortune-card *,
+.match-page[data-match-lang="ja"],
+.match-page[data-match-lang="ja"] .fortune-card,
+.match-page[data-match-lang="ja"] .fortune-card * {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.match-page[data-match-lang="en"] .fortune-card,
+.match-page[data-match-lang="en"] .fortune-card * {
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.match-page[data-match-lang] .fortune-card a[href^="http"],
+body:has(.match-page) a[href^="http"] {
+  overflow-wrap: anywhere !important;
+  word-break: break-all !important;
+  white-space: normal !important;
+}
+
+.match-page .match-need-pair,
+.match-page .match-need-relation {
+  white-space: normal;
+}
+
+.match-page .match-chip-row,
+.match-page .match-direction-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.match-page .match-direction-chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.match-page li > span:first-child {
+  flex: 0 0 auto;
+  min-width: 0.8em;
+}
+
+.match-page li > span:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: break-word;
+}
+
+.match-page .match-keep {
+  display: inline;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.match-page[data-match-lang="en"] .match-keep {
+  display: inline;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* 神獸卡名字在牌面上預設單行省略；配對頁改成換行，列印時也不裁切。 */
+.match-page [class*="fv1Head"] {
+  flex-wrap: wrap;
+}
+
+.match-page [class*="fv1Name"] {
+  flex: 1 1 7.5rem;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  letter-spacing: 0;
+}
+
+.match-page[data-match-lang="en"] [class*="fv1Name"] {
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.match-page [class*="fv1Stage"] {
+  font-weight: 600;
+}
+
+/* 神獸卡關係圓標原本固定寬，韓文「화(火)」會撐出圓外。配對頁讓圓標跟著文字變寬。 */
+.match-page [class*="fv1Rel"] b {
+  width: auto;
+  min-width: 6cqw;
+  height: auto;
+  min-height: 6cqw;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* 古籍出處在 /match 版面外，字重仍須至少 600。這份樣式只在配對頁載入。 */
+body:has(.match-page) [data-classical-citation] {
+  font-weight: 600;
+}
+
+body:has(.match-page) [data-classical-citation] .summary,
+body:has(.match-page) [data-classical-citation] span,
+body:has(.match-page) [data-classical-citation] p,
+body:has(.match-page) [data-classical-citation] a {
+  font-weight: 600;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.match-print-phone {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 5mm 6mm;
+  }
+
+  html:has(.match-page),
+  body:has(.match-page),
+  body:has(.match-page) .match-page,
+  body:has(.match-page) .app-bg {
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    color: #1c1917 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body:has(.match-page) * {
+    background-image: none !important;
+    background-color: transparent !important;
+    color: #1c1917 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: #1c1917 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+  }
+
+  html body:has(.match-page) .match-page p,
+  html body:has(.match-page) .match-page span,
+  html body:has(.match-page) .match-page li,
+  html body:has(.match-page) .match-page h1,
+  html body:has(.match-page) .match-page h2,
+  html body:has(.match-page) .match-page h3,
+  html body:has(.match-page) .match-page a,
+  html body:has(.match-page) .match-page summary,
+  html body:has(.match-page) [data-classical-citation] span,
+  html body:has(.match-page) [data-classical-citation] p,
+  html body:has(.match-page) [data-classical-citation] a,
+  html body:has(.match-page) main .fortune-card [class*="text-[color:var(--text-"],
+  html body:has(.match-page) main [class*="text-[color:var(--text-muted)]"],
+  html body:has(.match-page) main [class*="text-[color:var(--text-sub)]"],
+  html body:has(.match-page):not(:has(.home-feature-stack)) main :is(.rounded-2xl, .rounded-3xl)[class*="bg-"][class*="border"] [class*="text-[color:var(--text-"] {
+    color: #1c1917 !important;
+    -webkit-text-fill-color: #1c1917 !important;
+    background-image: none !important;
+  }
+
+  html body:has(.match-page) details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+
+  body:has(.match-page) .font-bold,
+  body:has(.match-page) .font-semibold,
+  body:has(.match-page) b,
+  body:has(.match-page) strong {
+    font-weight: 700 !important;
+  }
+
+  body:has(.match-page) .font-black,
+  body:has(.match-page) h1,
+  body:has(.match-page) h2,
+  body:has(.match-page) h3 {
+    font-weight: 800 !important;
+  }
+
+  html:has(.match-page),
+  body:has(.match-page),
+  body:has(.match-page) .match-page,
+  body:has(.match-page) .app-bg,
+  body:has(.match-page) .fortune-card,
+  body:has(.match-page) details,
+  body:has(.match-page) section,
+  body:has(.match-page) article {
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    border-color: #d6d3d1 !important;
+    color: #1c1917 !important;
+  }
+
+  body:has(.match-page) a[href^="http"] {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  body:has(.match-page) .match-page .grid,
+  body:has(.match-page) .match-page [class*="grid-cols"] {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* 紙本改單欄，避免右側來源欄自己落到下一頁、留下近乎空白頁。短配對格仍維持兩欄。 */
+  html body:has(.match-page) .match-page .grid[class*="lg:grid-cols"],
+  html body:has(.match-page) .match-page .grid[class*="sm:grid-cols-2"],
+  html body:has(.match-page) .match-page .grid[class*="sm:grid-cols-3"],
+  html body:has(.match-page) .match-page .grid[class*="xl:grid-cols"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body:has(.match-page) .match-page [class*="min-[400px]:grid-cols-2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  body:has(.match-page) .match-page .fortune-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* 全站皮革卡規則用 !important 把底色鎖成 rgb(21,19,26)。列印時只在配對頁蓋回淺底。 */
+  html body:has(.match-page):not(:has(.home-feature-stack)) main :is(.rounded-2xl, .rounded-3xl)[class*="bg-"][class*="border"]:not(button, a, input, form, [role="button"]):not(:has(input, textarea, select)):not([class*="bg-white"]):not([class*="-50"]):not([class*="-100"]):not([class*="-200"]):not([class*="-300"]):not([class*="bg-gradient"]),
+  html body:has(.match-page) main .rounded-2xl,
+  html body:has(.match-page) main .rounded-3xl,
+  html body:has(.match-page) main [class*="rounded-["],
+  html body:has(.match-page) main .fortune-card,
+  html body:has(.match-page) main article,
+  html body:has(.match-page) main details,
+  html body:has(.match-page) main section,
+  html body:has(.match-page) .match-three-core-card,
+  html body:has(.match-page) .match-beast-pair-section,
+  html body:has(.match-page) .match-beast-pair-card,
+  html body:has(.match-page):not(:has(.home-feature-stack)) :is([class*="BeastCardFrame_card"], [class*="BeastCardTile_tile"], [class*="BeastCardTile_fv1Card"], [class*="BeastCardTile_fv1Inner"], [class*="BeastCardTile_fv1Head"], [class*="BeastCardTile_fv1Face"], [class*="BeastCardTile_fv1Panel"], [class*="BeastCardTile_fv1Window"]) {
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    background-image: none !important;
+    border-color: #d6d3d1 !important;
+    box-shadow: none !important;
+    color: #1c1917 !important;
+  }
+
+  /* 全站列印會藏 svg／button／aria-hidden；配對頁要把星軌、星點與卦象印出來。 */
+  html body:has(.match-page) .match-page svg {
+    display: block !important;
+    max-width: 100% !important;
+  }
+
+  html body:has(.match-page) .match-page .match-orbit-star {
+    display: grid !important;
+    width: 16mm !important;
+    height: 16mm !important;
+    padding: 0 !important;
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+    background-image: none !important;
+    border-color: #a8a29e !important;
+    color: #1c1917 !important;
+    -webkit-text-fill-color: #1c1917 !important;
+  }
+
+  html body:has(.match-page) .match-page .match-orbit-star span {
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+  }
+
+  html body:has(.match-page) .match-page .match-orbit-star-short,
+  html body:has(.match-page) .match-page .match-orbit-star-caption,
+  html body:has(.match-page) .match-page .match-orbit-center-short,
+  html body:has(.match-page) .match-page:not([data-match-lang="en"]) .match-orbit-center-label,
+  html body:has(.match-page) .match-page:not([data-match-lang="en"]) .match-orbit-center-hint {
+    white-space: nowrap !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="en"] .match-orbit-star {
+    width: 20mm !important;
+    height: 20mm !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="en"] .match-orbit-star-caption {
+    display: none !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="en"] .match-orbit-star-short {
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="en"] .match-orbit-center-label,
+  html body:has(.match-page) .match-page[data-match-lang="en"] .match-orbit-center-short {
+    white-space: nowrap !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="ko"] .match-orbit-star {
+    width: 22mm !important;
+    height: 22mm !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="ko"] .match-orbit-star-caption {
+    display: none !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="ko"] .match-orbit-star-short {
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="ko"] .match-orbit-center-label,
+  html body:has(.match-page) .match-page[data-match-lang="ko"] .match-orbit-center-short,
+  html body:has(.match-page) .match-page[data-match-lang="ko"] .match-orbit-center-hint {
+    white-space: nowrap !important;
+  }
+
+  html body:has(.match-page) .match-page .match-orbit-center-label,
+  html body:has(.match-page) .match-page .match-orbit-center-hint {
+    font-size: 8px !important;
+    letter-spacing: 0 !important;
+    line-height: 1.15 !important;
+  }
+
+  html body:has(.match-page) .match-page .match-orbit-center-short {
+    font-size: 16px !important;
+    white-space: nowrap !important;
+  }
+
+  html body:has(.match-page) .match-page [class*="fv1Inner"] {
+    overflow: visible !important;
+    background: #fffdf8 !important;
+    background-color: #fffdf8 !important;
+  }
+
+  html body:has(.match-page) .match-page [class*="fv1Head"] {
+    flex-wrap: wrap !important;
+  }
+
+  html body:has(.match-page) .match-page [class*="fv1Name"] {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="en"] [class*="fv1Name"] {
+    flex: 1 1 100% !important;
+  }
+
+  html body:has(.match-page) .match-page .match-hexagram-glyph {
+    display: inline !important;
+    color: #1c1917 !important;
+    -webkit-text-fill-color: #1c1917 !important;
+  }
+
+  html body:has(.match-page) .match-page .match-orbit-keep {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  html body:has(.match-page) .match-page .match-orbit-board {
+    width: 64mm !important;
+    max-width: 64mm !important;
+    margin-top: 0.3rem !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  html body:has(.match-page) .match-page[data-match-lang="en"] .match-orbit-board,
+  html body:has(.match-page) .match-page[data-match-lang="ko"] .match-orbit-board {
+    width: 82mm !important;
+    max-width: 82mm !important;
+  }
+
+  html body:has(.match-page) .match-page h1,
+  html body:has(.match-page) .match-page h2,
+  html body:has(.match-page) .match-page h3,
+  html body:has(.match-page) .match-page h4 {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  html body:has(.match-page) .match-page .fortune-card p,
+  html body:has(.match-page) .match-page .fortune-card li,
+  html body:has(.match-page) .match-page .fortune-card span {
+    line-height: 1.32 !important;
+  }
+
+  html body:has(.match-page) .match-page h2 {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+  }
+
+  html body:has(.match-page) .match-page .match-orbit-board svg circle {
+    stroke: #78716c !important;
+  }
+
+  html body:has(.match-page) .match-page,
+  html body:has(.match-page) .match-page .overflow-hidden,
+  html body:has(.match-page) .match-page .fortune-card,
+  html body:has(.match-page) .match-page article,
+  html body:has(.match-page) .match-page section,
+  html body:has(.match-page) .match-page details {
+    overflow: visible !important;
+  }
+
+  html body:has(.match-page) .match-page {
+    min-height: 0 !important;
+  }
+
+  html body:has(.match-page) .match-page .grid,
+  html body:has(.match-page) .match-page [class*="grid-cols"] {
+    align-items: start !important;
+  }
+
+  /* Chrome 列印常把 grid 當成不可拆區塊，整段被推到下一頁，上一頁只剩開頭。沒有欄位設定的單欄 grid 改回區塊流。 */
+  html body:has(.match-page) .match-page .grid:not([class*="grid-cols"]) {
+    display: block !important;
+  }
+
+  html body:has(.match-page) .match-page .grid:not([class*="grid-cols"]) > * + * {
+    margin-top: 0.4rem !important;
+  }
+
+  /* 寶珠圖在紙本會被全站列印規則藏起來，留下空欄；只收掉裝飾圖，文字說明照印。 */
+  html body:has(.match-page) .match-page .treasure-reveal-stage {
+    display: none !important;
+  }
+
+  html body:has(.match-page) .match-page .h-24.w-24:has(.treasure-reveal-stage) {
+    display: none !important;
+  }
+
+  /* 寶珠圖收掉後，原本留給圖的窄欄會把標題與說明擠成直條；列印改回單欄滿寬。 */
+  html body:has(.match-page) .match-page .grid:has(.treasure-reveal-stage--hero) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html body:has(.match-page) .match-page .grid:has(.treasure-reveal-stage--hero) > .min-w-0 {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body:has(.match-page) .fortune-card,
+  body:has(.match-page) section,
+  body:has(.match-page) details,
+  body:has(.match-page) article {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  body:has(.match-page) [class*="fv1Tile"],
+  body:has(.match-page) [class*="fv1Card"],
+  body:has(.match-page) [class*="BeastCardFrame_card"] {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  /* 神獸卡整張不拆頁，避免頁尾只剩空框、圖與說明落到下一頁。 */
+  html body:has(.match-page) .match-page .match-beast-pair-section {
+    overflow: visible !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  html body:has(.match-page) .match-page .match-beast-pair-card {
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  html body:has(.match-page) .match-page .match-beast-pair-card img,
+  html body:has(.match-page) .match-page [class*="fv1Window"] {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  html body:has(.match-page) .match-page [class*="fv1Face"] {
+    aspect-ratio: auto !important;
+    height: auto !important;
+  }
+
+  html body:has(.match-page) .match-page [class*="fv1Window"] {
+    max-height: 24mm !important;
+  }
+
+  body:has(.match-page) .match-page main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  html body:has(.match-page) .match-page .fortune-card {
+    padding: 5px 7px !important;
+  }
+
+  html body:has(.match-page) .match-page .mb-6 {
+    margin-bottom: 0.32rem !important;
+  }
+
+  html body:has(.match-page) .match-page .mt-4,
+  html body:has(.match-page) .match-page .mt-5,
+  html body:has(.match-page) .match-page .mt-6 {
+    margin-top: 0.32rem !important;
+  }
+
+  html body:has(.match-page) .match-page .gap-4,
+  html body:has(.match-page) .match-page .gap-3 {
+    gap: 0.32rem !important;
+  }
+
+  body:has(.match-page) .match-page .space-y-6 > :not([hidden]) ~ :not([hidden]),
+  body:has(.match-page) .match-page .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.28rem !important;
+  }
+
+  body:has(.match-page) .match-page .space-y-3 > :not([hidden]) ~ :not([hidden]),
+  body:has(.match-page) .match-page .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.2rem !important;
+  }
+
+  body:has(.match-page) .match-page img {
+    max-height: 24mm !important;
+  }
+
+  html body:has(.match-page) .match-print-tail {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body:has(.match-page) .match-page [class*="AsuraExplainCard_card"],
+  body:has(.match-page) .match-page [class*="AsuraExplainCard_sourceItem"] {
+    padding: 8px !important;
+    gap: 4px !important;
+  }
+
+  body:has(.match-page) .match-print-keep {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+  }
+
+  html body:has(.match-page) .match-print-keep > .flex {
+    display: none !important;
+  }
+
+  .match-print-phone {
+    display: block !important;
+    margin-top: 8px;
+    break-before: avoid !important;
+    page-break-before: avoid !important;
+    color: #1c1917 !important;
+    -webkit-text-fill-color: #1c1917 !important;
+    font-weight: 600 !important;
+    font-size: 12px;
+  }
+
+  html body:has(.match-page) .match-page span[data-print-element="金"],
+  html body:has(.match-page) .match-page [data-print-element="金"],
+  html body:has(.match-page) .match-page [data-element-label="金"],
+  html body:has(.match-page) .match-page .match-orbit-star [data-print-element="金"],
+  html body:has(.match-page) .match-page [data-print-element="金"] *,
+  html body:has(.match-page) .match-page [data-element-label="金"] * { color: #8a6a00 !important; -webkit-text-fill-color: #8a6a00 !important; }
+  html body:has(.match-page) .match-page span[data-print-element="木"],
+  html body:has(.match-page) .match-page [data-print-element="木"],
+  html body:has(.match-page) .match-page [data-element-label="木"],
+  html body:has(.match-page) .match-page .match-orbit-star [data-print-element="木"],
+  html body:has(.match-page) .match-page [data-print-element="木"] *,
+  html body:has(.match-page) .match-page [data-element-label="木"] * { color: #166534 !important; -webkit-text-fill-color: #166534 !important; }
+  html body:has(.match-page) .match-page span[data-print-element="水"],
+  html body:has(.match-page) .match-page [data-print-element="水"],
+  html body:has(.match-page) .match-page [data-element-label="水"],
+  html body:has(.match-page) .match-page .match-orbit-star [data-print-element="水"],
+  html body:has(.match-page) .match-page [data-print-element="水"] *,
+  html body:has(.match-page) .match-page [data-element-label="水"] * { color: #1d4ed8 !important; -webkit-text-fill-color: #1d4ed8 !important; }
+  html body:has(.match-page) .match-page span[data-print-element="火"],
+  html body:has(.match-page) .match-page [data-print-element="火"],
+  html body:has(.match-page) .match-page [data-element-label="火"],
+  html body:has(.match-page) .match-page .match-orbit-star [data-print-element="火"],
+  html body:has(.match-page) .match-page [data-print-element="火"] *,
+  html body:has(.match-page) .match-page [data-element-label="火"] * { color: #b91c1c !important; -webkit-text-fill-color: #b91c1c !important; }
+  html body:has(.match-page) .match-page span[data-print-element="土"],
+  html body:has(.match-page) .match-page [data-print-element="土"],
+  html body:has(.match-page) .match-page [data-element-label="土"],
+  html body:has(.match-page) .match-page .match-orbit-star [data-print-element="土"],
+  html body:has(.match-page) .match-page [data-print-element="土"] *,
+  html body:has(.match-page) .match-page [data-element-label="土"] * { color: #7a5c00 !important; -webkit-text-fill-color: #7a5c00 !important; }
+}

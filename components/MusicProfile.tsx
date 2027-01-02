@@ -1,6 +1,7 @@
 import type { MusicProfile as MusicProfileType } from '@/lib/types';
 import { getGenreTrack } from '@/lib/genre-tracks';
 import MusicPlayer from './MusicPlayer';
+import AsuraExplainFromSources from './asura-explain/AsuraExplainFromSources';
 
 interface MusicProfileProps {
   profile: MusicProfileType;
@@ -41,6 +42,9 @@ export default function MusicProfile({ profile, tier, era }: MusicProfileProps) 
         <p className="mt-3 max-w-3xl text-sm leading-8 text-[color:var(--text-sub)]">
           {listeningSummary}
         </p>
+        <div className="mt-4">
+          <AsuraExplainFromSources sourceIds={['liji-yueji']} />
+        </div>
       </div>
 
       {/* Auto-play player for top genre */}
@@ -82,38 +86,6 @@ export default function MusicProfile({ profile, tier, era }: MusicProfileProps) 
                       {genre.soundDesc}
                     </p>
                   </div>
-                  <div className="flex-shrink-0 text-right">
-                    <span
-                      className="text-3xl font-semibold"
-                      style={{
-                        color:
-                          index === 0
-                            ? 'var(--fortune-good)'
-                            : index === 1
-                              ? 'var(--earth-gold)'
-                              : 'var(--human-cyan)',
-                      }}
-                    >
-                      {genre.score}
-                    </span>
-                    <span className="ml-1 text-sm text-[color:var(--text-sub)]">分</span>
-                  </div>
-                </div>
-
-                {/* Score bar */}
-                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div
-                    className="h-full rounded-full transition-all duration-700"
-                    style={{
-                      width: `${genre.score}%`,
-                      background:
-                        index === 0
-                          ? 'linear-gradient(90deg, var(--fortune-good), #7bffb2)'
-                          : index === 1
-                            ? 'linear-gradient(90deg, var(--earth-gold), #ffe88a)'
-                            : 'linear-gradient(90deg, var(--human-cyan), #8bf5ff)',
-                    }}
-                  />
                 </div>
 
                 {/* Recommended artists */}
@@ -166,15 +138,7 @@ export default function MusicProfile({ profile, tier, era }: MusicProfileProps) 
                   <span className="min-w-[70px] text-sm text-[color:var(--text-sub)]">
                     {genre.name}
                   </span>
-                  <div className="flex-1 overflow-hidden rounded-full bg-white/10">
-                    <div
-                      className="h-1.5 rounded-full bg-white/40 transition-all duration-500"
-                      style={{ width: `${genre.score}%` }}
-                    />
-                  </div>
-                  <span className="w-8 text-right text-xs text-[color:var(--text-muted)]">
-                    {genre.score}
-                  </span>
+                  <div className="flex-1" />
                 </div>
               ))}
             </div>

@@ -11,6 +11,9 @@ import { getAnalysisIdentityTarget, getIdentityRequiredMessage, IDENTITY_TARGET_
 import { getNumerologyDisplayTier, NUMEROLOGY_ENERGY_LINE_STEPS, type NumerologyDisplayTier } from '@/lib/numerology-display-tiers';
 import { getNumerologyExtremeCopy, getNumerologyExtremeVisual } from '@/lib/numerology-extreme-visual';
 import { hasCompleteNumberCrossVerdict } from '@/lib/number-cross-gate';
+import AsuraExplainFromSources from '@/components/asura-explain/AsuraExplainFromSources';
+import { hexagramJudgementSourceId } from '@/lib/asura-explain/from-source-ids';
+import { stripNumberFortuneChainScore } from '@/lib/asura-explain/display-strip';
 
 type NumberMode = 'digit2' | 'digit3' | 'last4' | 'digit5' | 'six6' | 'digit7' | 'digit8' | 'digit9' | 'phone10';
 type NumberPurpose = 'general' | 'plate' | 'phone' | 'birthdate';
@@ -419,7 +422,7 @@ export default function NumberFortunePage() {
       savedAt: new Date().toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }),
       numberLabel: reflectionLabelOf(result),
       verdict: overallTier.label,
-      takeaway: result.iching.verdictLine,
+      takeaway: stripNumberFortuneChainScore(result.iching.verdictLine),
     };
     try {
       window.localStorage.setItem(SAVED_NUMBER_REFLECTION_KEY, JSON.stringify(next));
@@ -594,7 +597,7 @@ export default function NumberFortunePage() {
         {result && !crossVerdictComplete && (
           <section ref={resultRef} tabIndex={-1} className="number-fortune-analysis-card scroll-mt-5 rounded-[26px] border border-amber-200/20 bg-slate-950/90 p-5 outline-none">
             <p className="text-base font-black text-amber-100">交叉判定尚未完成</p>
-            <p className="mt-2 text-sm font-bold leading-6 text-white/70">需要同時取得數字結構與易經交叉資料後，才會顯示最終吉凶與能量線。請重新嘗試，不會以原始分數替代結論。</p>
+            <p className="mt-2 text-sm font-bold leading-6 text-white/70">需要同時取得數字結構與易經交叉資料後，才會顯示最終吉凶與能量線。請重新嘗試。</p>
           </section>
         )}
         {result && level && crossVerdictComplete && (
@@ -638,7 +641,10 @@ export default function NumberFortunePage() {
                     {String.fromCodePoint(0x4dc0 + result.iching.kingWen - 1)}
                   </span>
                 </div>
-                <p className="mt-3 rounded-xl border border-white/10 bg-black/25 px-3 py-2.5 text-sm font-bold leading-7 text-amber-50/90">{result.iching.verdictLine}</p>
+                <p className="mt-3 rounded-xl border border-white/10 bg-black/25 px-3 py-2.5 text-sm font-bold leading-7 text-amber-50/90">{stripNumberFortuneChainScore(result.iching.verdictLine)}</p>
+                <div className="mt-3">
+                  <AsuraExplainFromSources sourceIds={hexagramJudgementSourceId(result.iching.kingWen) ? [hexagramJudgementSourceId(result.iching.kingWen)!] : []} />
+                </div>
                 <div className="mt-3">
                   <p className="text-[10px] font-black tracking-[0.16em] text-amber-100/75">逐碼配卦・每一個數字都有它的卦</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -762,57 +768,11 @@ export default function NumberFortunePage() {
               <p className="text-[10px] font-black tracking-[0.18em] text-cyan-100">留給下次的自己</p>
               <p className="mt-2 text-sm font-bold leading-6 text-white/[0.82]">收藏本次重點；下次開啟時會先顯示這句提醒，不保存完整輸入數字。</p>
               <button type="button" onClick={saveCurrentReflection} className="mt-3 min-h-[46px] w-full rounded-xl border border-cyan-200/55 bg-cyan-200 px-4 text-sm font-black text-slate-950">
-                {savedReflection?.numberLabel === reflectionLabelOf(result) && savedReflection?.takeaway === result.iching?.verdictLine ? '已收藏這次解讀' : '收藏本次重點'}
+                {savedReflection?.numberLabel === reflectionLabelOf(result) && savedReflection?.takeaway === stripNumberFortuneChainScore(result.iching?.verdictLine ?? '') ? '已收藏這次解讀' : '收藏本次重點'}
               </button>
             </section>}
 
-            {/* 「補充：結構重點」是 8 個原始面向的強弱清單，跟上方金錢／感情兩個中軸完全重複，已依指示隱藏；保留程式碼供之後需要時叫醒。 */}
-            {false && (
-              <details className="rounded-2xl border border-cyan-200/15 bg-cyan-300/[0.045] p-4">
-                <summary className="cursor-pointer text-sm font-black text-cyan-100">補充：結構重點</summary>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <article className="rounded-2xl border border-white/10 bg-black/[0.18] p-3">
-                    <p className="text-xs font-black text-emerald-100">較可運用</p>
-                    <div className="mt-2 space-y-2">
-                      {topStrengths.map(([key, itemScore]) => (
-                        <p key={key} className="flex items-center justify-between gap-3 text-sm font-bold text-white/[0.76]">
-                          <span>{DIMENSION_LABELS[key] ?? key}</span>
-                          <span className="text-emerald-100">{getNumerologyDisplayTier(itemScore).label}<span className="ml-1 text-[10px] text-emerald-100/50">{itemScore}</span></span>
-                        </p>
-                      ))}
-                    </div>
-                  </article>
-                  <article className="rounded-2xl border border-white/10 bg-black/[0.18] p-3">
-                    <p className="text-xs font-black text-rose-100">先留意</p>
-                    <div className="mt-2 space-y-2">
-                      {topRisks.map(([key, itemScore]) => (
-                        <p key={key} className="flex items-center justify-between gap-3 text-sm font-bold text-white/[0.76]">
-                          <span>{DIMENSION_LABELS[key] ?? key}</span>
-                          <span className="text-rose-100">{getNumerologyDisplayTier(itemScore).label}<span className="ml-1 text-[10px] text-rose-100/50">{itemScore}</span></span>
-                        </p>
-                      ))}
-                    </div>
-                  </article>
-                </div>
-              </details>
-            )}
-
-            {/* 「老師模式：完整指標」依指示隱藏，不需要客戶看到；保留程式碼供之後需要時叫醒。 */}
-            {false && (
-              <details className="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
-                <summary className="cursor-pointer text-sm font-black text-amber-100">老師模式：完整指標</summary>
-                <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {Object.entries(result!.indexes).map(([key, itemScore]) => (
-                    <p key={key} className="rounded-xl border border-white/10 bg-black/[0.18] px-3 py-2 text-xs font-bold text-white/[0.58]">
-                      {DIMENSION_LABELS[key] ?? key}：<span className="text-cyan-100">{itemScore}</span>
-                    </p>
-                  ))}
-                </div>
-                <p className="mt-3 text-xs font-semibold leading-6 text-white/[0.44]">
-                  老師模式只保留後端運算指標，給需要細看的人展開；一般客戶先看上方三句判定即可。
-                </p>
-              </details>
-            )}
+            {/* 隱藏分數清單已移除顯示；計算仍由後端保留。 */}
           </section>
         )}
       </div>

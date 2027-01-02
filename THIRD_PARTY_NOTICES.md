@@ -1,17 +1,21 @@
-# Third-Party Notices
+# Third-Party and Public Domain Notices
 
-## Veil and Visions / freecodecamp-js-fortune-teller
+## Rider-Waite-Smith tarot card faces (1909)
 
-This project includes tarot card PNG assets and sound-effect assets from:
+This site uses public-domain scans of Pamela Colman Smith's original
+Rider-Waite-Smith illustrations from Wikimedia Commons.
 
-- Repository: https://github.com/CodingWithJiro/freecodecamp-js-fortune-teller
-- Author: Elmar Chavez
-- Copyright: Copyright (c) 2025 Elmar Chavez
-- License: MIT
+- Artist: Pamela Colman Smith
+- License: Public domain
+- Representative source: https://commons.wikimedia.org/wiki/File:RWS_Tarot_00_Fool.jpg
+- Per-card catalog: `data/tarot/rws-1909-image-sources.json`
+- Delivered files: `public/tarot/rws-1909/`
 
-The original repository files used by the tarot feature are preserved at:
+The former third-party MIT tarot folder is no longer used by the site.
 
-- `public/tarot/freecodecamp-js-fortune-teller/`
-- `public/tarot/freecodecamp-js-fortune-teller/LICENSE`
+## Waite tarot divinatory text
 
-The tarot implementation in this project keeps the card PNG assets, card back, and selected audio files for the local Next.js tarot experience. The original full-page CSS, JavaScript, fonts, preview images, background images, and reports are not included.
+- Work: The Illustrated Key to the Tarot
+- Source: Project Gutenberg eBook #43548
+- URL: https://www.gutenberg.org/ebooks/43548
+- Status: Public domain in the USA

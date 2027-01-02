@@ -26,6 +26,8 @@ import { clearDailyAnalysis, getDailyAnalysisButtonLabel, readDailyAnalysis, sav
 import { TAROT_CARD_BACK_URL } from '@/features/tarot/constants/cardBack';
 import { deriveNameologyTotalBeast } from '@/lib/nameology-total-beast';
 import StarBeastLineageReveal from '@/components/StarBeastLineageReveal';
+import AsuraExplainFromSources from '@/components/asura-explain/AsuraExplainFromSources';
+import { hexagramJudgementSourceId } from '@/lib/asura-explain/from-source-ids';
 import styles from './nameology.module.css';
 
 type NameologyResponse = {
@@ -142,7 +144,7 @@ const NAMEOLOGY_TAROT_BRIDGE: Record<NameologyBridgeElement, { label: string; ca
     label: '風元素 · 資源轉化',
     cardName: '魔術師',
     cardNameEn: 'The Magician',
-    imageUrl: '/tarot/freecodecamp-js-fortune-teller/assets/img/cards/major/magician.png',
+    imageUrl: '/tarot/rws-1909/major/magician.webp',
     meaning: '姓名訊號正在提醒你把手上的資源整理成可執行的一步。',
     action: '下一步塔羅可問：我目前最該先整合哪一項資源？',
   },
@@ -150,7 +152,7 @@ const NAMEOLOGY_TAROT_BRIDGE: Record<NameologyBridgeElement, { label: string; ca
     label: '空元素 · 內在答案',
     cardName: '女祭司',
     cardNameEn: 'The High Priestess',
-    imageUrl: '/tarot/freecodecamp-js-fortune-teller/assets/img/cards/major/high-priestess.png',
+    imageUrl: '/tarot/rws-1909/major/high-priestess.webp',
     meaning: '姓名訊號正在提醒你先聽見內在答案，再決定要不要行動。',
     action: '下一步塔羅可問：我還沒承認的真正答案是什麼？',
   },
@@ -158,7 +160,7 @@ const NAMEOLOGY_TAROT_BRIDGE: Record<NameologyBridgeElement, { label: string; ca
     label: '水元素 · 修復與流動',
     cardName: '星星',
     cardNameEn: 'The Star',
-    imageUrl: '/tarot/freecodecamp-js-fortune-teller/assets/img/cards/major/star.png',
+    imageUrl: '/tarot/rws-1909/major/star.webp',
     meaning: '姓名訊號正在提醒你用修復、流動與長期希望重新校準狀態。',
     action: '下一步塔羅可問：我現在最需要如何恢復力量？',
   },
@@ -166,7 +168,7 @@ const NAMEOLOGY_TAROT_BRIDGE: Record<NameologyBridgeElement, { label: string; ca
     label: '火元素 · 方向推進',
     cardName: '戰車',
     cardNameEn: 'The Chariot',
-    imageUrl: '/tarot/freecodecamp-js-fortune-teller/assets/img/cards/major/chariot.png',
+    imageUrl: '/tarot/rws-1909/major/chariot.webp',
     meaning: '姓名訊號正在提醒你把能量集中到清楚方向，不再分散衝刺。',
     action: '下一步塔羅可問：我該如何把行動集中到正確方向？',
   },
@@ -174,7 +176,7 @@ const NAMEOLOGY_TAROT_BRIDGE: Record<NameologyBridgeElement, { label: string; ca
     label: '地元素 · 結構承擔',
     cardName: '皇帝',
     cardNameEn: 'The Emperor',
-    imageUrl: '/tarot/freecodecamp-js-fortune-teller/assets/img/cards/major/emperor.png',
+    imageUrl: '/tarot/rws-1909/major/emperor.webp',
     meaning: '姓名訊號正在提醒你建立穩定規則，讓承擔變成可長久的結構。',
     action: '下一步塔羅可問：我需要建立哪一條界線或規則？',
   },
@@ -459,15 +461,8 @@ function NameologyCustomerSummary({ analysis }: { analysis: NameologyAnalysis })
             易經已先讀取臺灣繁體姓名字典，先確認每個字的部首與總筆畫，再整合生日與性別。客戶第一眼只看結論：姓名如何被記住、今天先補哪一個方向、下一步怎麼做。
           </p>
         </div>
-        <div className="grid shrink-0 grid-cols-2 gap-3 lg:w-[260px]">
-          <div className="rounded-2xl border border-amber-200/25 bg-amber-950/30 p-4 text-center">
-            <p className="text-[11px] font-bold text-amber-100/75">姓名分數</p>
-            <p className="mt-1 text-4xl font-black text-amber-100">{analysis.score}</p>
-          </div>
-          <div className="rounded-2xl border border-cyan-200/20 bg-cyan-950/25 p-4 text-center">
-            <p className="text-[11px] font-bold text-cyan-100/75">字典信心</p>
-            <p className="mt-1 text-4xl font-black text-cyan-100">{dictionaryStatus.confidence}</p>
-          </div>
+        <div className="w-full lg:w-[320px]">
+          <AsuraExplainFromSources sourceIds={hexagramJudgementSourceId(analysis.iching?.kingWen) ? [hexagramJudgementSourceId(analysis.iching?.kingWen)!] : []} />
         </div>
       </div>
 
@@ -879,6 +874,7 @@ function NameologyBackendVerificationDetails({ analysis, revealCount }: { analys
 function ResultPanel({ analysis, fiveElement }: { analysis: NameologyAnalysis; fiveElement: FiveElementIntegrationResult }) {
   return (
     <section className="space-y-5">
+      <AsuraExplainFromSources sourceIds={hexagramJudgementSourceId(analysis.iching?.kingWen) ? [hexagramJudgementSourceId(analysis.iching?.kingWen)!] : []} />
       <NameologyUltimateDecisionPanel analysis={analysis} />
       <NameologyCharacterDeckPreview analysis={analysis} />
       <NameologyNamingIntentionCard analysis={analysis} />

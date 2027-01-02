@@ -7,9 +7,9 @@ import type { MatchFiveElementKey } from '../match-five-element-engine';
 export type ElementKey = MatchFiveElementKey;
 
 /** Site elements (本站五元素). */
-/** Same words as lib/result-english-copy.ts (空元素 Space element, 風元素 Air element …). */
-export const EN_ELEMENT_SHORT: Record<ElementKey, string> = { space: 'Space', air: 'Air', water: 'Water', fire: 'Fire', earth: 'Earth' };
-export const EN_ELEMENT_LABEL: Record<ElementKey, string> = { space: 'Space element', air: 'Air element', water: 'Water element', fire: 'Fire element', earth: 'Earth element' };
+/** Same words as lib/result-english-copy.ts (空元素 Metal element, 風元素 Wood element …). */
+export const EN_ELEMENT_SHORT: Record<ElementKey, string> = { space: 'Metal', air: 'Wood', water: 'Water', fire: 'Fire', earth: 'Earth' };
+export const EN_ELEMENT_LABEL: Record<ElementKey, string> = { space: 'Metal element', air: 'Wood element', water: 'Water element', fire: 'Fire element', earth: 'Earth element' };
 /** Classic Five Phases (傳統五行) the site element maps onto. */
 export const EN_ELEMENT_TRADITIONAL: Record<ElementKey, string> = { space: 'Metal', air: 'Wood', water: 'Water', fire: 'Fire', earth: 'Earth' };
 

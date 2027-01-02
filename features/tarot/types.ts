@@ -1,3 +1,5 @@
+import type { AsuraExplainCardView } from '@/lib/asura-explain/types';
+
 export const TAROT_VISIBLE_DECK_COUNT = 12;
 
 export type TarotQuestionCategoryId =
@@ -86,6 +88,16 @@ export type TarotVisualKnowledge = {
   };
 };
 
+export type TarotMeaningSource = {
+  book: string;
+  bookZh: string;
+  year: number;
+  chapter: string;
+  cardName: string;
+  gutenbergId: number;
+  citationLabel: string;
+};
+
 export type TarotCard = {
   id: string;
   number?: number;
@@ -98,7 +110,13 @@ export type TarotCard = {
   reversedKeywords: string[];
   uprightMeaning: string;
   reversedMeaning: string;
-  reflectionPrompt: string;
+  uprightMeaningEn: string;
+  reversedMeaningEn: string;
+  reversedMissing: boolean;
+  source: TarotMeaningSource;
+  reversedSourceChapter?: string;
+  asuraUpright: TarotAsuraCardView;
+  asuraReversed: TarotAsuraCardView;
   symbolism: string;
   elementWeights: TarotElementWeights;
   visualKnowledge: TarotVisualKnowledge;
@@ -124,7 +142,13 @@ export type TarotCardResource = {
   reversedKeywords: string[];
   uprightMeaning: string;
   reversedMeaning: string;
-  reflectionPrompt: string;
+  uprightMeaningEn: string;
+  reversedMeaningEn: string;
+  reversedMissing: boolean;
+  source: TarotMeaningSource;
+  reversedSourceChapter?: string;
+  asuraUpright: TarotAsuraCardView;
+  asuraReversed: TarotAsuraCardView;
   symbolism: string;
   elementWeights: TarotElementWeights;
   visualKnowledge: TarotVisualKnowledge;
@@ -233,7 +257,6 @@ export type TarotInterpretationCardInput = {
   orientation: TarotOrientation;
   keywords: string[];
   baseMeaning: string;
-  reflectionPrompt: string;
   symbolism: string;
   elementWeights: TarotElementWeights;
 };
@@ -245,7 +268,6 @@ export type TarotInterpretationInput = {
   orientation: TarotOrientation;
   keywords: string[];
   baseMeaning: string;
-  reflectionPrompt: string;
   symbolism: string;
   elementWeights: TarotElementWeights;
   spreadType?: TarotSpreadType;
@@ -263,6 +285,27 @@ export type TarotCardAnswer = {
   probabilityLabel: string; // 這個數字代表什麼（如「準備充足度」「當下成功機率」「最終達成機率」）
 };
 
+export type TarotClassicalPassageView = {
+  id: string;
+  title: string;
+  text: string;
+  citation: string;
+  url: string;
+};
+
+export type TarotAsuraCardView = {
+  id: string;
+  title: string;
+  speech: string;
+  sourceHeading: '權威古籍來源';
+  sourceBook: string;
+  sourceChapter: string;
+  sourceEnglish: string;
+  sourceCitation: string;
+  sourceUrl?: string;
+  sourceOriginal?: string;
+};
+
 export type TarotInterpretationOutput = {
   summary: string;
   questionConnection: string;
@@ -274,9 +317,15 @@ export type TarotInterpretationOutput = {
   integrationSummary?: string;
   cardDetails?: string[];
   analysisMatrix?: string[];
-  cardAnswers?: TarotCardAnswer[]; // 三張牌逐張直答（過去／現在／未來）
-  successProbability?: number; // 綜合三張牌後的最終達成機率
-  finalVerdict?: string; // 一句話直接回答使用者的問題
+  cardAnswers?: TarotCardAnswer[];
+  successProbability?: number;
+  finalVerdict?: string;
+  questionTitle?: string;
+  classicalHexagramName?: string;
+  classicalPassages?: TarotClassicalPassageView[];
+  classicalUnavailable?: string;
+  asuraCards?: TarotAsuraCardView[];
+  classicalExplainCards?: AsuraExplainCardView[];
 };
 
 export type TarotReadinessItem = {

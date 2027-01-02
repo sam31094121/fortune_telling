@@ -358,7 +358,7 @@ console.log('PASS: 易經老師／鬼魅老師 fold below a visible pillar grid 
 const cardSource = fs.readFileSync('app/dual-chart/BaziChart.tsx', 'utf8');
 const cardSlice = cardSource.slice(cardSource.indexOf('function ShenShaIChingSection'), cardSource.indexOf('export function LuckGrid'));
 assert.ok(cardSlice.length > 500, 'card source slice found');
-const allowedStatus = ['神煞資料尚未完整，暫不能判斷有無結果。'];
+const allowedStatus = ['這段沒有古籍原典記載，我不亂編。'];
 const cjkSentence = /[一-鿿][^'"`<>{}\n]*[，。；]/;
 const literals = [...cardSlice.matchAll(/'([^'\n]*)'|"([^"\n]*)"|>([^<>{}\n]+)</g)].map(m => (m[1] ?? m[2] ?? m[3]).trim());
 const generated = literals.filter(text => cjkSentence.test(text) && !allowedStatus.includes(text));

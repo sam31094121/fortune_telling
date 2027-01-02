@@ -20,6 +20,8 @@ import type { ZodiacDistributionGuide, ZodiacDistributionRow } from '@/lib/zodia
 import guideStyles from './zodiac-guide.module.css';
 import type { BloodType } from '@/lib/types';
 import MegaInputGuide from '@/components/MegaInputGuide';
+import AsuraExplainFromSources from '@/components/asura-explain/AsuraExplainFromSources';
+import { stripZodiacNeedScore } from '@/lib/asura-explain/display-strip';
 import { clearDailyAnalysis, getDailyAnalysisButtonLabel, readDailyAnalysis, saveDailyAnalysis, type DailyAnalysisRecord } from '@/lib/daily-analysis-limit';
 
 type JobStatus = 'IDLE' | 'VALIDATING' | 'QUEUED' | 'PROCESSING' | 'FINALIZING' | 'COMPLETED' | 'FAILED' | 'TIMEOUT' | 'CANCELLED';
@@ -489,7 +491,9 @@ function DistributionLine({ row }: { row: ZodiacDistributionRow }) {
       <details className={guideStyles.raw}>
         <summary className="cursor-pointer">查看計算依據</summary>
         <p className={guideStyles.basis}>{row.basis}</p>
-        <p className="mt-2">加權分數：{row.value}；本組比重：{row.share}%</p>
+        <div className="mt-2">
+          <AsuraExplainFromSources sourceIds={['ptolemy-tetrabiblos']} />
+        </div>
       </details>
     </div>
   );
@@ -533,10 +537,12 @@ function ProfessionalZodiacLayer({ result }: { result: ZodiacResult }) {
         </div>
         <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4 lg:w-[460px]">
           <InfoItem label="LEVEL" value={PRECISION_LABEL[chart.precision]} />
-          <InfoItem label="SCORE" value={chart.precisionScore + '%'} />
           <InfoItem label="TIME" value={DATA_QUALITY_LABEL[chart.dataQuality.birthTime]} />
           <InfoItem label="CITY" value={DATA_QUALITY_LABEL[chart.dataQuality.birthCity]} />
         </div>
+      </div>
+      <div className="mt-4">
+        <AsuraExplainFromSources sourceIds={['ptolemy-tetrabiblos']} />
       </div>
 
       <div className="mt-5 grid gap-3 lg:grid-cols-3">
@@ -549,7 +555,10 @@ function ProfessionalZodiacLayer({ result }: { result: ZodiacResult }) {
         <div className="rounded-2xl border border-amber-200/20 bg-amber-300/[0.08] p-4">
           <p className="text-[10px] font-black uppercase tracking-[0.22em] text-amber-200">DOMINANT SIGNATURE</p>
           <h3 className="mt-2 text-xl font-black text-amber-50">{ELEMENT_LABEL[chart.dominantSignature.element]} {'\u00b7'} {MODALITY_LABEL[chart.dominantSignature.modality]} {'\u00b7'} {POLARITY_LABEL[chart.dominantSignature.polarity]}</h3>
-          <p className="mt-2 text-sm font-semibold leading-7 text-[color:var(--text-sub)]">主軸依據：{chart.dominantSignature.basis.join('、')}。結構分數：{chart.dominantSignature.score}</p>
+          <p className="mt-2 text-sm font-semibold leading-7 text-[color:var(--text-sub)]">主軸依據：{chart.dominantSignature.basis.join('、')}。</p>
+          <div className="mt-3">
+            <AsuraExplainFromSources sourceIds={['ptolemy-tetrabiblos']} />
+          </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {chart.professionalKeywords.map((keyword) => (
               <span key={keyword} className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-black text-[color:var(--text-main)]">{keyword}</span>
@@ -658,10 +667,12 @@ function ZodiacReinforcementPlanLayer({ result }: { result: ZodiacResult }) {
           <article key={item.element} className="min-w-0 rounded-2xl border border-amber-200/[0.18] bg-white/[0.04] p-4">
             <div className="flex items-center justify-between gap-3">
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-200">PRIORITY {item.rank}</p>
-              <span className="rounded-full border border-amber-200/25 bg-amber-300/10 px-3 py-1 text-xs font-black text-amber-100">{item.needScore}</span>
             </div>
             <h3 className="mt-3 text-xl font-black text-[color:var(--text-main)]">{item.elementLabel}</h3>
-            <p className="mt-2 text-sm font-semibold leading-7 text-[color:var(--text-sub)]">{item.reason}</p>
+            <p className="mt-2 text-sm font-semibold leading-7 text-[color:var(--text-sub)]">{stripZodiacNeedScore(item.reason)}</p>
+            <div className="mt-3">
+              <AsuraExplainFromSources sourceIds={['ptolemy-tetrabiblos']} />
+            </div>
             <div className="mt-3 space-y-2">
               {item.actions.map((action) => (
                 <p key={action} className="rounded-xl border border-white/10 bg-black/15 px-3 py-2 text-xs font-semibold leading-6 text-[color:var(--text-sub)]">{action}</p>

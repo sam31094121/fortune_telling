@@ -9,7 +9,6 @@ import {
   assertNoAmbiguousWording,
   type AsuraVerifiedSource,
 } from './asura-classical-knowledge';
-import { CLASSICAL_PAGE_CITATIONS } from './classical-page-citations';
 
 export type FiveElementVisualTier = 'wang' | 'strong' | 'even' | 'weak' | 'missing';
 
@@ -90,7 +89,6 @@ export type AsuraClickReading = {
 };
 
 const BAZI_SOURCES = ASURA_CARD_KNOWLEDGE_REGISTRY.bazi.sources;
-const BAZI_PAGE = CLASSICAL_PAGE_CITATIONS.bazi;
 
 const GENERATING_ORDER = '木生火、火生土、土生金、金生水、水生木';
 const CONTROLLING_ORDER = '木剋土、土剋水、水剋火、火剋金、金剋木';
@@ -167,13 +165,12 @@ export function buildFiveElementTenGodDetails(input: {
 }): FiveElementTenGodDetail[] {
   const ranked = input.tenGodsRanked ?? [];
   const missing = input.tenGodsMissing ?? [];
-  const total = tenGodScoreTotal(ranked, missing);
   return input.tenGodLabels.map((name) => {
     const rankedItem = ranked.find((item) => item.tenGod === name);
     const present = rankedItem != null && Number.isFinite(rankedItem.score) && rankedItem.score > 0 && !missing.includes(name);
-    const scoreLabel = present ? `本盤分數 ${rankedItem.score}` : '本盤分數暫時無法取得';
-    const shareLabel = present ? `佔比 ${formatTenGodShare(rankedItem.score, total)}` : '佔比暫時無法取得';
-    const heading = `${name}｜${scoreLabel}｜${shareLabel}`;
+    const scoreLabel = present ? '本盤已列出' : '這段沒有古籍原典記載，我不亂編。';
+    const shareLabel = present ? '本盤已列出' : '這段沒有古籍原典記載，我不亂編。';
+    const heading = name;
     const speech = tenGodPlain(name);
     return { name, heading, speech, scoreLabel, shareLabel };
   });
@@ -182,9 +179,8 @@ export function buildFiveElementTenGodDetails(input: {
 export function buildFiveElementClickReading(input: FiveElementReadingInput, allPercents: number[]): AsuraClickReading {
   const tier = visualTierFromPercent(input.percent, allPercents);
   const tierLabel = visualTierLabel(tier);
-  const percentText = input.percent == null ? '比例未提供' : `${input.percent}%`;
   const tenGods = input.tenGodLabels.length > 0 ? input.tenGodLabels.join('、') : '本盤此行未列出對應十神';
-  const plain = ELEMENT_PLAIN[input.sourceLabel] ?? '這段沒有古籍原典記載，我不亂編。';
+  const plain = '這段沒有古籍原典記載，我不亂編。';
   const tenGodDetails = buildFiveElementTenGodDetails({
     tenGodLabels: input.tenGodLabels,
     tenGodsRanked: input.tenGodsRanked,
@@ -192,17 +188,12 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
   });
 
   const speech = [
-    `我直接講：你這張盤上，「${input.displayLabel}」對應正統五行「${input.sourceLabel}」，本盤顯示比例是 ${percentText}，畫面標為「${tierLabel}」。`,
     plain,
-    `相生次序是 ${GENERATING_ORDER}。本盤此行是「${input.generatesMe}生${input.sourceLabel}」、「${input.sourceLabel}生${input.iGenerate}」。`,
-    `相剋次序是 ${CONTROLLING_ORDER}。本盤此行受「${input.controlsMe}」所剋。`,
-    `對應十神只讀本盤後端已排出的結果：${tenGods}。日主是 ${input.dayMasterLabel}。`,
-    `力量來源計數也只讀本盤：天干 ${input.stems} 個、地支 ${input.branches} 個、藏干 ${input.hiddenStems} 個。`,
   ];
 
   const facts = [
     `顯示名稱：${input.displayLabel}（正統五行 ${input.sourceLabel}）`,
-    `本盤比例：${percentText}｜畫面層級：${tierLabel}`,
+    `畫面層級：${tierLabel}`,
     `對應十神：${tenGods}`,
     `生剋：${input.generatesMe}生${input.sourceLabel}｜${input.sourceLabel}生${input.iGenerate}｜${input.controlsMe}剋${input.sourceLabel}`,
   ];
@@ -215,31 +206,20 @@ export function buildFiveElementClickReading(input: FiveElementReadingInput, all
     facts,
     tenGodDetails,
     sources: sourceCards(BAZI_SOURCES),
-    honesty: `${ASURA_CARD_KNOWLEDGE_REGISTRY.bazi.honestyBoundary} ${BAZI_PAGE.heading}頁尾古籍來源與本卡同一套登記。`,
+    honesty: plain,
   };
 }
 
 export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickReading {
   const plain = tenGodPlain(input.tenGod);
-  const presence = input.present
-    ? `本盤十神分布列出「${input.tenGod}」，分數 ${input.score ?? '未提供'}。`
-    : `本盤十神分布未把「${input.tenGod}」列為出現項。`;
-  const related = input.relatedElements.length > 0
-    ? `本盤五行對應裡，「${input.tenGod}」出現在：${input.relatedElements.join('、')}。`
-    : `本盤五行對應表沒有把「${input.tenGod}」掛到任何一行。`;
-
   const speech = [
-    `我直接講：十神是以日主為中心排出的角色名稱。你這張盤的日主是 ${input.dayMasterLabel}。`,
     plain,
-    presence,
-    related,
-    `十神名稱與生剋角色對讀《淵海子平》《三命通會》《滴天髓》通行篇章，本卡不另造十神公式。`,
   ];
 
   const facts = [
     `十神：${input.tenGod}`,
-    input.present ? `本盤分數：${input.score ?? '未提供'}` : '本盤狀態：未列出',
-    related,
+    input.present ? '本盤狀態：已列出' : '本盤狀態：未列出',
+    input.dayMasterLabel ? `日主：${input.dayMasterLabel}` : '這段沒有古籍原典記載，我不亂編。',
   ];
 
   assertSpeechClean([...speech, ...facts]);
@@ -250,7 +230,7 @@ export function buildTenGodClickReading(input: TenGodReadingInput): AsuraClickRe
     facts,
     tenGodDetails: [],
     sources: sourceCards(BAZI_SOURCES),
-    honesty: ASURA_CARD_KNOWLEDGE_REGISTRY.bazi.honestyBoundary,
+    honesty: plain,
   };
 }
 
@@ -264,7 +244,8 @@ function tenGodOrderIndex(name: string): number {
 }
 
 export function tenGodPlain(tenGod: string): string {
-  return TEN_GOD_PLAIN[tenGod] ?? '這段沒有古籍原典記載，我不亂編。';
+  void tenGod;
+  return '這段沒有古籍原典記載，我不亂編。';
 }
 
 /** 顯示層比例：只把後端已排出的十神分數換成佔比，不重算四柱或十神。 */

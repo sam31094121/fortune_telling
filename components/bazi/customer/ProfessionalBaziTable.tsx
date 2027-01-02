@@ -1,4 +1,5 @@
-'use client';import BaziInk from '@/components/bazi/BaziInk';
+'use client';
+import BaziInk from '@/components/bazi/BaziInk';
 import HomeTranslatedText from '@/components/HomeTranslatedText';
 import type { BaziShenShaItem } from '@/lib/bazi/engine';
 import { useInterfaceLanguage } from '@/components/InterfaceLanguage';
@@ -6,6 +7,25 @@ import ShenShaSourceEvidence, { ShenShaComparisonSummary, ShenShaEvidenceLinks }
 import { shenShaDisplayCopy, shenShaDisplayNames } from '@/lib/iching-shensha-display-copy';
 import cy from '@/components/current-year/current-year-highlight.module.css';
 import { CurrentYearBadge } from '@/components/current-year/CurrentYearBadge';
+import ScoreExplainCard from '@/components/ScoreExplainCard';
+import HonestySentence from '@/components/HonestySentence';
+import tableStyles from './ProfessionalBaziTable.module.css';
+import { noClassicExplainCard } from '@/lib/asura-score-explain';
+
+/** 只拿掉畫面上的分數與百分比字樣，不改後端計算結果。 */
+function hideDisplayedScore(text: unknown): string {
+  return String(text ?? '')
+    .replace(/，?統計分數為\s*[\d.]+/g, '')
+    .replace(/補強分數為\s*[\d.]+/g, '')
+    .replace(/補強分數\s*[\d.]+/g, '')
+    .replace(/\d+(?:\.\d+)?%/g, '')
+    .replace(/(^|[^\d])0\.\d+/g, '$1')
+    .replace(/｜\s*｜/g, '｜')
+    .replace(/：\s*，/g, '：')
+    .replace(/，\s*。/g, '。')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
 import { useCurrentTaipeiYear } from '@/components/current-year/useCurrentTaipeiYear';
 import { currentYearElementOf } from '@/lib/current-year-highlight';
 
@@ -17,6 +37,20 @@ import { currentYearElementOf } from '@/lib/current-year-highlight';
  */
 
 const PILLAR_ORDER = ['year', 'month', 'day', 'hour'] as const;
+const PILLAR_CELL = `${tableStyles.cell}`;
+
+function PillarLabel({ text, stack = false }: { text: string; stack?: boolean }) {
+  return (
+    <span className={stack ? `${tableStyles.label} ${tableStyles.labelStack}` : tableStyles.label} data-pillar-label={text}>
+      <HomeTranslatedText text={text} />
+    </span>
+  );
+}
+
+function HonestyOrText({ text }: { text: string }) {
+  if (text !== '這段沒有古籍原典記載，我不亂編。') return <>{text}</>;
+  return <HonestySentence />;
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }: { result: any; hourUnknown: boolean; chartOnly?: boolean }) {
@@ -77,6 +111,12 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
     if (typeof value === 'object') return JSON.stringify(value);
     return String(value);
   };
+  const displayHiddenStemCount = (value: unknown) => {
+    const count = Number(value);
+    if (!Number.isFinite(count) || count <= 0) return '沒有';
+    if (Number.isInteger(count)) return String(count);
+    return '有';
+  };
   const unavailableProfessionalFields = [
     { label: '十二長生／十二運', value: pc.twelveStages },
     { label: '空亡', value: pc.kongWang },
@@ -89,16 +129,17 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
   // The password-protected double chart reuses this table's real mapped fields,
   // without interpretation/AI sections. Existing callers keep the full view.
   if (chartOnly || !interpretationReady) return <div className="space-y-4" data-bazi-raw-chart>
-    {!interpretationReady && <p className="rounded-xl border border-amber-200/20 bg-amber-100/[0.05] px-4 py-3 text-sm font-semibold leading-6 text-amber-50/85">{pc.traditionalInterpretationGate?.customerMessage ?? '傳統解釋守門尚未完成，本次只顯示基礎命盤。'}</p>}
+    <ScoreExplainCard view={noClassicExplainCard()} />
+    {!interpretationReady && <p className="rounded-xl border border-amber-200/20 bg-amber-100/[0.05] px-4 py-3 text-sm font-semibold leading-6 text-amber-50/85"><HonestyOrText text={pc.traditionalInterpretationGate?.customerMessage ?? '這段沒有古籍原典記載，我不亂編。'} /></p>}
     <p className="text-sm leading-7 text-white/70">{result.input.name || '命主'} · {result.input.gender === 'male' ? '男' : '女'}<HomeTranslatedText text={"· 國曆"} />{result.input.birthDate} · {result.input.birthTime}<HomeTranslatedText text={"（時辰代表時間）"} /></p>
     <p className="text-sm leading-7 text-white/70">{pc.calendar.lunarDate}<HomeTranslatedText text={"· 台灣標準時間（UTC+8）"} /></p>
-    <table className="w-full table-fixed border-collapse text-center text-sm leading-7" aria-label="八字四柱表">
-      <thead><tr>{PILLAR_ORDER.map(key => <th key={key} scope="col" className="border border-white/20 p-2 text-amber-100">{pc.pillarDetails[key].label}</th>)}</tr></thead>
+    <table className={tableStyles.table} aria-label="八字四柱表" data-bazi-pillar-table="true">
+      <thead><tr>{PILLAR_ORDER.map((key) => <th key={key} scope="col" className={`${PILLAR_CELL} ${tableStyles.head}`} data-pillar-head={pc.pillarDetails[key].label}>{pc.pillarDetails[key].label}</th>)}</tr></thead>
       <tbody>
-        <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 px-1 py-4 font-serif text-2xl text-amber-100">{pillarGlyph(key)}</td>)}</tr>
-        <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 p-2"><small className="block text-white/50"><HomeTranslatedText text={"天干十神"} /></small>{pc.pillarDetails[key].stemTenGod}</td>)}</tr>
-        <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 p-2"><small className="block text-white/50"><HomeTranslatedText text={"藏干"} /></small>{(pc.hiddenStemStructure[key] ?? []).map((h: { stem: string; tenGod: string }) => <span key={h.stem} className="block">{h.stem} · {h.tenGod}</span>)}</td>)}</tr>
-        <tr>{PILLAR_ORDER.map(key => <td key={key} className="border border-white/20 p-2"><small className="block text-white/50"><HomeTranslatedText text={"十二長生"} /></small>{pc.twelveStages[key]}</td>)}</tr>
+        <tr>{PILLAR_ORDER.map((key) => <td key={key} className={`${PILLAR_CELL} px-1 py-4 font-serif text-2xl text-amber-100`}>{pillarGlyph(key)}</td>)}</tr>
+        <tr>{PILLAR_ORDER.map((key) => <td key={key} className={PILLAR_CELL}><PillarLabel text="天干" stack /><PillarLabel text="十神" stack /><span className={tableStyles.value} data-word-label={pc.pillarDetails[key].stemTenGod}>{pc.pillarDetails[key].stemTenGod}</span></td>)}</tr>
+        <tr>{PILLAR_ORDER.map((key) => <td key={key} className={PILLAR_CELL}><PillarLabel text="藏干" />{(pc.hiddenStemStructure[key] ?? []).map((h: { stem: string; tenGod: string }) => <span key={h.stem} className="mt-1 flex flex-col items-center text-[15px] leading-5 text-[#f6efe0]"><span className={tableStyles.value} data-word-label={`${h.stem}·`}>{h.stem} ·</span><span className={tableStyles.value} data-word-label={h.tenGod}>{h.tenGod}</span></span>)}</td>)}</tr>
+        <tr>{PILLAR_ORDER.map((key) => <td key={key} className={PILLAR_CELL}><PillarLabel text="十二" stack /><PillarLabel text="長生" stack /><span className={tableStyles.value} data-word-label={pc.twelveStages[key]}>{pc.twelveStages[key]}</span></td>)}</tr>
       </tbody>
     </table>
     {shenShaSummary}
@@ -112,6 +153,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
   </div>;
   return (
     <div className="space-y-4">
+      <ScoreExplainCard view={noClassicExplainCard()} />
       {/* 出生資料 */}
       <section className="rounded-[20px] border border-white/8 bg-white/[0.03] p-5">
         <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"01｜出生資料"} /></h4>
@@ -148,7 +190,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
                   <div className="mt-2 space-y-1 text-sm font-semibold leading-6 text-white/55">
                     <p><HomeTranslatedText text={"天干十神："} />{detail.stemTenGod}<HomeTranslatedText text={"｜地支主氣："} />{detail.branchMainElement} · {detail.branchMainTenGod}</p>
                     {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                    <p><HomeTranslatedText text={"藏干："} />{hidden.map((h: any) => `${h.roleLabel}${h.stem}${h.element}${h.tenGod}(${Math.round(h.weight * 100)}%)`).join('、')}</p>
+                    <p><HomeTranslatedText text={"藏干："} />{hidden.map((h: any) => `${h.roleLabel}${h.stem}${h.element}${h.tenGod}`).join('、')}</p>
                   </div>
                 )}
               </div>
@@ -161,9 +203,9 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
       <section className="rounded-[20px] border border-white/8 bg-white/[0.03] p-5">
         <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"03｜五行分層統計"} /></h4>
         <div className="mt-3 space-y-2 text-sm font-semibold leading-6 text-white/60">
-          {Object.entries(pc.elementStatistics.percentages).map(([element, percent]) => (
+          {Object.entries(pc.elementStatistics.percentages).map(([element]) => (
             <p key={element}>
-              {element}：{String(percent)}<HomeTranslatedText text={"%（天干"} />{pc.elementStatistics.stems[element] ?? 0}<HomeTranslatedText text={"・地支"} />{pc.elementStatistics.branches[element] ?? 0}<HomeTranslatedText text={"・藏干"} />{pc.elementStatistics.hiddenStems[element] ?? 0}）
+              {element}<HomeTranslatedText text={"（天干"} />{pc.elementStatistics.stems[element] ?? 0}<HomeTranslatedText text={"・地支"} />{pc.elementStatistics.branches[element] ?? 0}<HomeTranslatedText text={"・藏干"} />{displayHiddenStemCount(pc.elementStatistics.hiddenStems[element] ?? 0)}）
             </p>
           ))}
         </div>
@@ -175,7 +217,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <div className="mt-3 flex flex-wrap gap-2">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {pc.tenGodDistribution.ranked.map((item: any) => (
-            <span key={item.tenGod} className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-sm font-bold text-white/70">{item.tenGod} {item.score}</span>
+            <span key={item.tenGod} className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-sm font-bold text-white/70">{item.tenGod}</span>
           ))}
         </div>
       </section>
@@ -184,14 +226,14 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
       <section className="rounded-[20px] border border-white/8 bg-white/[0.03] p-5">
         <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"05｜旺衰・用喜忌・格局"} /></h4>
         <div className="mt-3 space-y-1 text-sm font-semibold leading-6 text-white/60">
-          <p><HomeTranslatedText text={"日主："} />{result.dayMaster.stem}{result.dayMaster.element}<HomeTranslatedText text={"｜旺衰判定："} />{result.dayMaster.level}</p>
+          <p><HomeTranslatedText text={"日主："} />{result.dayMaster.stem}{result.dayMaster.element}<HomeTranslatedText text={"｜旺衰判定："} />{hideDisplayedScore(result.dayMaster.level)}</p>
           <p><HomeTranslatedText text={"用神："} />{result.gods.usefulGod}<HomeTranslatedText text={"｜喜神："} />{result.gods.joyGod}<HomeTranslatedText text={"｜忌神："} />{result.gods.avoidGod}</p>
           <p><HomeTranslatedText text={"格局主軸："} />{pc.structurePattern.primaryPattern}<HomeTranslatedText text={"｜輔助："} />{pc.structurePattern.supportingPattern}</p>
         </div>
         <div className="mt-3 space-y-1.5">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {pc.strengthFactors.map((f: any) => (
-            <p key={f.id} className="text-sm font-semibold leading-6 text-white/55">・{f.label}（{f.score}）：{f.detail}</p>
+            <p key={f.id} className="text-sm font-semibold leading-6 text-white/55">・{f.label}：{hideDisplayedScore(f.detail)}</p>
           ))}
         </div>
       </section>
@@ -227,10 +269,10 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
       <section className="rounded-[20px] border border-white/8 bg-white/[0.03] p-5">
         <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"08｜旺衰總判"} /></h4>
         <div className="mt-3 space-y-1 text-sm font-semibold leading-6 text-white/60">
-          <p><HomeTranslatedText text={"月令季節："} />{pc.strengthAnalysis.monthSeason}<HomeTranslatedText text={"｜扶助"} />{pc.strengthAnalysis.supportScore}<HomeTranslatedText text={"｜壓力"} />{pc.strengthAnalysis.pressureScore}</p>
-          <p><HomeTranslatedText text={"判定："} />{pc.strengthAnalysis.verdict}</p>
-          <p>{pc.strengthAnalysis.explanation}</p>
-          <p className="text-white/45"><HomeTranslatedText text={"格局主軸摘要："} />{result.structureFocus}</p>
+          <p><HomeTranslatedText text={"月令季節："} />{pc.strengthAnalysis.monthSeason}</p>
+          <p><HomeTranslatedText text={"判定："} />{hideDisplayedScore(pc.strengthAnalysis.verdict)}</p>
+          <p>{hideDisplayedScore(pc.strengthAnalysis.explanation)}</p>
+          <p className="text-white/45"><HomeTranslatedText text={"格局主軸摘要："} />{hideDisplayedScore(result.structureFocus)}</p>
         </div>
       </section>
 
@@ -263,13 +305,13 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <div className="mt-3 space-y-1.5 text-sm font-semibold leading-6 text-white/55">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {(result.aiDeepAnalysis?.logicTrace ?? []).map((t: any) => (
-            <p key={t.step}>・{t.step}：{t.output}</p>
+            <p key={t.step}>・{t.step}：{hideDisplayedScore(t.output)}</p>
           ))}
         </div>
         <div className="mt-3 space-y-1 text-sm font-semibold leading-6 text-white/55">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {(result.aiDeepAnalysis?.elementPriority ?? []).map((item: any) => (
-            <p key={item.rank}>{item.rank}. {item.displayName}（{item.judgementLabel}｜{item.needScore}）{item.reason ? `：${item.reason}` : ''}</p>
+            <p key={item.rank}>{item.rank}. {item.displayName}（{item.judgementLabel}）{item.reason ? `：${hideDisplayedScore(item.reason)}` : ''}</p>
           ))}
         </div>
       </section>
@@ -279,7 +321,7 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"12｜命局摘要（傳統完整欄位對照）"} /></h4>
         <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm font-semibold leading-6 text-white/60">
           <p><HomeTranslatedText text={"日主："} />{result.dayMaster.stem}{result.dayMaster.element}</p>
-          <p><HomeTranslatedText text={"旺衰："} />{result.dayMaster.level}</p>
+          <p><HomeTranslatedText text={"旺衰："} />{hideDisplayedScore(result.dayMaster.level)}</p>
           <p><HomeTranslatedText text={"格局："} />{pc.structurePattern.primaryPattern}</p>
           <p><HomeTranslatedText text={"用神："} />{result.gods.usefulGod}</p>
           <p><HomeTranslatedText text={"喜神："} />{result.gods.joyGod}</p>
@@ -306,10 +348,10 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
         <section className="rounded-[20px] border border-white/8 bg-white/[0.03] p-5">
           <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"13｜易經白話解讀"} /></h4>
           <div className="mt-3 space-y-2 text-sm font-semibold leading-6 text-white/60">
-            {result.aiReading.chartSummary && <p>{result.aiReading.chartSummary}</p>}
-            {result.aiReading.summary && <p>{result.aiReading.summary}</p>}
-            {result.aiReading.plainText && <p>{result.aiReading.plainText}</p>}
-            {result.aiReading.encouragement && <p className="text-amber-100/80">{result.aiReading.encouragement}</p>}
+            {result.aiReading.chartSummary && <p>{hideDisplayedScore(result.aiReading.chartSummary)}</p>}
+            {result.aiReading.summary && <p>{hideDisplayedScore(result.aiReading.summary)}</p>}
+            {result.aiReading.plainText && <p>{hideDisplayedScore(result.aiReading.plainText)}</p>}
+            {result.aiReading.encouragement && <p className="text-amber-100/80">{hideDisplayedScore(result.aiReading.encouragement)}</p>}
           </div>
         </section>
       )}
@@ -318,11 +360,11 @@ export function ProfessionalBaziTable({ result, hourUnknown, chartOnly = false }
       {result.detail && (
         <section className="rounded-[20px] border border-white/8 bg-white/[0.03] p-5">
           <h4 className="text-base font-black text-[color:var(--text-main)]"><HomeTranslatedText text={"14｜專業推導明細"} /></h4>
-          {result.detail.readableSummary && <p className="mt-3 text-sm font-semibold leading-6 text-white/60">{result.detail.readableSummary}</p>}
+          {result.detail.readableSummary && <p className="mt-3 text-sm font-semibold leading-6 text-white/60">{hideDisplayedScore(result.detail.readableSummary)}</p>}
           <div className="mt-3 space-y-1 text-sm font-semibold leading-6 text-white/50">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {(result.detail.elementFlow ?? []).slice(0, 8).map((f: any, i: number) => (
-              <p key={i}>・{f.detail}</p>
+              <p key={i}>・{hideDisplayedScore(f.detail)}</p>
             ))}
           </div>
         </section>
