@@ -208,25 +208,64 @@ function holdTogether(text: string) {
   return span;
 }
 
-/** 中日韓斷行會把開頭的擴展區字形單獨留在第一行。只把相鄰兩字黏在一起，不改可見文字。 */
-function keepQuotePairs(root: ParentNode) {
-  root.querySelectorAll('[data-asura-explain] blockquote').forEach((quote) => {
-    if (!(quote instanceof HTMLElement) || quote.dataset.quoteHold === '1') return;
-    const text = quote.textContent || '';
-    const chars = codePoints(text);
-    if (chars.length < 2) return;
-    const leadRare = (chars[0].codePointAt(0) || 0) > 0xffff;
-    const frag = document.createDocumentFragment();
-    let index = 0;
-    if (leadRare) {
-      frag.append(holdTogether(chars[0] + chars[1]));
-      index = 2;
+function textNodesOf(root: HTMLElement) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  let current = walker.nextNode();
+  while (current) {
+    nodes.push(current as Text);
+    current = walker.nextNode();
+  }
+  return nodes;
+}
+
+/** 把一段文字的頭尾兩字包成不換行，保留原本的元素標記，不改可見文字。 */
+function holdEdgePairs(node: HTMLElement) {
+  if (node.dataset.quoteHold === '1') return;
+  const chars = codePoints(node.textContent || '');
+  if (chars.length < 2) return;
+  const leadRare = (chars[0].codePointAt(0) || 0) > 0xffff;
+  const holdFrom = (start: number, end: number) => {
+    const nodes = textNodesOf(node);
+    let seen = 0;
+    let startNode: Text | null = null;
+    let startOffset = 0;
+    let endNode: Text | null = null;
+    let endOffset = 0;
+    for (const textNode of nodes) {
+      const value = textNode.nodeValue || '';
+      for (let index = 0; index < value.length; ) {
+        const cp = value.codePointAt(index) || 0;
+        const size = cp > 0xffff ? 2 : 1;
+        if (seen === start) {
+          startNode = textNode;
+          startOffset = index;
+        }
+        seen += 1;
+        index += size;
+        if (seen === end) {
+          endNode = textNode;
+          endOffset = index;
+        }
+      }
     }
-    const tailStart = Math.max(index, chars.length - 2);
-    if (index < tailStart) frag.append(document.createTextNode(chars.slice(index, tailStart).join('')));
-    if (tailStart < chars.length) frag.append(holdTogether(chars.slice(tailStart).join('')));
-    quote.replaceChildren(frag);
-    quote.dataset.quoteHold = '1';
+    if (!startNode || !endNode) return;
+    const range = document.createRange();
+    range.setStart(startNode, startOffset);
+    range.setEnd(endNode, endOffset);
+    const span = holdTogether('');
+    span.append(range.extractContents());
+    range.insertNode(span);
+  };
+  holdFrom(chars.length - 2, chars.length);
+  if (leadRare && chars.length >= 4) holdFrom(0, 2);
+  node.dataset.quoteHold = '1';
+}
+
+/** 解說區的主句與原文：最後兩字不拆開，避免最後一行只剩一個字。開頭若是擴展區字，也跟下一字黏住。 */
+function keepQuotePairs(root: ParentNode) {
+  root.querySelectorAll('[data-asura-explain] [class*="firstLine"], [data-asura-explain] [class*="bodyLine"], [data-asura-explain] [class*="honesty"], [data-asura-explain] blockquote, [data-asura-explain] [class*="sourceTitle"], [data-asura-explain] [class*="sourceLine"]').forEach((node) => {
+    if (node instanceof HTMLElement) holdEdgePairs(node);
   });
 }
 

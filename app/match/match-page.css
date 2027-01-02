@@ -248,6 +248,15 @@ body:has(.match-page) a[href^="http"] {
   white-space: nowrap;
 }
 
+.match-page [class*="AsuraExplainCard_card"] [class*="firstLine"],
+.match-page [class*="AsuraExplainCard_card"] [class*="bodyLine"],
+.match-page [class*="AsuraExplainCard_card"] [class*="honesty"],
+.match-page [class*="AsuraExplainCard_card"] blockquote,
+.match-page [class*="AsuraExplainCard_card"] [class*="sourceTitle"],
+.match-page [class*="AsuraExplainCard_card"] [class*="sourceLine"] {
+  text-wrap: pretty;
+}
+
 /* 寶珠名可在括號前換行，括號前後各自保持完整，不拆詞。 */
 .match-page .match-pearl-name {
   white-space: normal;
@@ -306,14 +315,15 @@ body:has(.match-page) [data-classical-citation] a {
   max-width: 100%;
 }
 
-.match-page [class*="AsuraExplainCard_card"] {
-  min-width: 0;
-  max-width: 100%;
-  width: 100%;
-  box-sizing: border-box;
-}
-
+/* 窄螢幕才把解說卡拉滿格子。桌機維持元件原本的 42rem，避免 1280 寬時原文框變寬。 */
 @media (max-width: 1023px) {
+  .match-page [class*="AsuraExplainCard_card"] {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
   .match-page .grid[class*="sm:grid-cols-3"] {
     grid-template-columns: minmax(0, 1fr) !important;
   }
