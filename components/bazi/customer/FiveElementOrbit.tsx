@@ -1,4 +1,6 @@
 'use client';
+import { PrintDaySeal, PrintOrbGlyph, shareInk } from './PrintOrbArt';
+import type { CSSProperties } from 'react';
 
 /**
  * 【五行星軌 × 固定五行星體｜融合升級版 V2】
@@ -196,6 +198,7 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
         </svg>
 
         <div className={styles.centerSeal} data-bazi-center-seal="true">
+          <svg className={styles.printSeal} viewBox="-36 -36 72 72" aria-hidden="true"><PrintDaySeal /></svg>
           <div>
             <p className={styles.centerKicker}><HomeTranslatedText text={"日主"} /></p>
             <p className={styles.centerValue}>{view.centerLabel}</p>
@@ -227,7 +230,10 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
             >
               <span className={styles.nodeInner}>
                 <span>
-                  <p className={`${styles.nodeGlyph} font-serif text-2xl font-black leading-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]`}>{item.label}</p>
+                  <p className={`${styles.nodeGlyph} font-serif text-2xl font-black leading-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]`}>
+                    <span>{item.label}</span>
+                    <svg className={styles.printGlyph} viewBox="-18 -18 36 36" fill="currentColor" aria-hidden="true"><PrintOrbGlyph name={item.label} /></svg>
+                  </p>
                   <p className={styles.nodePercent}>
                     <span>{visualTierLabel(tier)}</span>
                     {Number.isFinite(item.value) && <span data-element-percent="">{item.value}%</span>}
@@ -241,7 +247,8 @@ export function FiveElementOrbit({ view, evidence, tenGodsRanked = [], tenGodsMi
           );
         })}
         {view.items.map(item => item.tenGodShares?.length ? (
-          <div key={item.element} className={styles.shares} data-share-element={item.sourceLabel}>
+          <div key={item.element} className={styles.shares} data-share-element={item.sourceLabel}
+            style={{ '--share-ink': shareInk[item.sourceLabel] } as CSSProperties}>
             {item.tenGodShares.map(god => (
               <div key={god.name}>
                 <span>{god.name}</span>

@@ -1,7 +1,7 @@
 'use client';
 import { useId } from 'react';
 import { ElementTreasureOrb } from '@/components/bazi/customer/ElementTreasureOrb';
-import { orbBrushPaths } from './orb-brush-paths';
+import { PrintDaySeal, PrintOrbGlyph, shareInk } from '@/components/bazi/customer/PrintOrbArt';
 import styles from './dual-chart.module.css';
 
 const elements = ['木', '火', '土', '金', '水'] as const;
@@ -10,11 +10,11 @@ const starPoints = [[200,48],[332,143],[282,295],[118,295],[68,143]] as const;
 // 列印用橫向橢圓：球往左右拉開吃滿框寬，木的十神字放在球左側，避開五角星交叉中心。
 const printStarPoints = [[280,58],[468,148],[392,292],[168,292],[92,148]] as const;
 const printLabelAt: Record<typeof elements[number], readonly [number, number]> = {
-  木: [168, 34],
-  火: [500, 42],
-  土: [500, 348],
-  金: [60, 348],
-  水: [62, 236],
+  木: [166, 50],
+  火: [398, 46],
+  土: [494, 226],
+  金: [268, 344],
+  水: [66, 226],
 };
 const textures = ['斜線', '點紋', '方格', '橫線', '直線'];
 function sectorPath(start: number, share: number) {
@@ -90,8 +90,9 @@ export default function ElementRing({ dayMaster, percentages, colorPrint = false
           }))}
           {printMode && dayMaster?.stem && dayMaster.element && (
             <g transform="translate(280 188)" textAnchor="middle" fill={labelInk} data-bazi-center-seal="true">
-              <text y="-5" fontSize="16">日主</text>
-              <text y="19" className={styles.seasonBrush} fontSize="23">{dayMaster.stem}{dayMaster.element}</text>
+              <PrintDaySeal monochrome={monochrome} />
+              <text y="-6" fontSize="15" fontWeight="600">日主</text>
+              <text y="16" className={styles.seasonBrush} fontSize="20" fontWeight="700">{dayMaster.stem}{dayMaster.element}</text>
             </g>
           )}
           {printMode && elements.map((el, i) => {
@@ -99,8 +100,8 @@ export default function ElementRing({ dayMaster, percentages, colorPrint = false
             const [lx, ly] = printLabelAt[el];
             return <g key={el + '-plates'} transform={'translate(' + lx + ' ' + ly + ')'}>
               {shares.map((god, row) => {
-                const y = row * 24;
-                return <rect key={god.name} data-ten-god-plate="" x="-62" y={y - 16} width="124" height="22" rx="3" fill={labelPaper} />;
+                const y = row * 26;
+                return <rect key={god.name} data-ten-god-plate="" x="-54" y={y - 16} width="108" height="22" rx="3" fill={labelPaper} />;
               })}
             </g>;
           })}
@@ -114,8 +115,8 @@ export default function ElementRing({ dayMaster, percentages, colorPrint = false
             <circle r="35.5" fill={'url(#'+id+'gem'+i+')'} stroke={monochrome ? '#1f1f1f' : '#302e35'} strokeWidth="1.4"/>
             <path d={colorPrint && el === '金' ? 'M-23 -22 Q-13 -33 1 -32 Q-11 -30 -23 -22Z' : 'M-28 -12 Q-23 -31 -4 -32 Q6 -32 12 -28 Q-10 -29 -27 -10Z'} fill={monochrome ? '#ffffff' : '#fff8e8'} opacity={monochrome ? '.42' : '.65'}/>
             <path d="M-17 28 Q4 39 23 23" fill="none" stroke={gemColors[i]} strokeWidth="2" strokeLinecap="round"/>
-            {colorPrint && orbElement[el] === el
-              ? <g transform="translate(0 -13) scale(1.05) translate(10 7)"><path d={orbBrushPaths[el]} fill={glyphInk} aria-label={el}/></g>
+            {printMode
+              ? <g transform="translate(0 -13)" fill={ink} color={ink}><PrintOrbGlyph name={orbElement[el]} /></g>
               : <text className={styles.seasonBrush} x="0" y={printMode ? -2 : -6} fill={ink} fontSize={printMode ? 32 : 30}>{orbElement[el]}</text>}
             <text className={styles.seasonBrush} x={Number.isFinite(percentages[el]) ? -21 : 0} y="19" fill={seasonInk} fontSize="14">{seasonal?.elements.find(item=>item.element===el)?.text}</text>
             {Number.isFinite(percentages[el]) && (
@@ -128,14 +129,15 @@ export default function ElementRing({ dayMaster, percentages, colorPrint = false
           {elements.map((el, i) => {
             const shares = seasonal?.elements.find(item => item.element === el)?.tenGodShares ?? [];
             const labelPoint = printMode ? printLabelAt[el] : starPoints[i];
-            return <g key={el + '-labels'} transform={'translate(' + labelPoint.join(' ') + ')'} textAnchor="middle">
+            const shareColor = colorPrint && !monochrome ? shareInk[el] ?? labelInk : labelInk;
+            return <g key={el + '-labels'} transform={'translate(' + labelPoint.join(' ') + ')'} textAnchor="middle" color={shareColor}>
               {shares.map((god, row) => {
-                const y = printMode ? row * 24 : 69 + row * 20;
-                return <g key={god.name}><text data-ten-god-label="" x={Number.isFinite(god.percentage) ? -28 : 0} y={y} fill={labelInk} fontSize={printMode ? 20 : 16}
+                const y = printMode ? row * 26 : 69 + row * 20;
+                return <g key={god.name}><text data-ten-god-label="" x={Number.isFinite(god.percentage) ? -30 : 0} y={y} fill={shareColor} fontSize={printMode ? 20 : 16}
                   fontFamily={printMode ? 'Ma Shan Zheng, DFKai-SB, BiauKai, Kaiti TC, KaiTi, serif' : undefined}
                   stroke={printMode ? 'none' : '#191723'} strokeWidth={printMode ? 0 : 4} paintOrder="stroke">{god.name}</text>
                   {Number.isFinite(god.percentage) && (
-                    <text data-god-share={god.name} x="47" y={y} textAnchor="end" fill={labelInk}
+                    <text data-god-share={god.name} x="50" y={y} textAnchor="end" fill={shareColor}
                       fontSize="17" fontFamily="Arial, sans-serif" fontWeight="600" style={{ fontVariantNumeric: 'tabular-nums' }}>{god.percentage}%</text>
                   )}
                 </g>;
@@ -143,6 +145,9 @@ export default function ElementRing({ dayMaster, percentages, colorPrint = false
             </g>;
           })}
         </svg>
+        {printMode && <strong className={styles.orbitPrintTitle}>
+          {Array.from('五元素相生相剋的圖', char => <span key={char}>{char}</span>)}
+        </strong>}
       </figure> :
       <table aria-label="五行季節旺衰與現有加權統計對照" className={styles.elementComparisonTable}>
         <thead><tr><th>五行</th><th>季節旺衰</th></tr></thead>

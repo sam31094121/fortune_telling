@@ -4112,6 +4112,32 @@ details[open] > summary .moreHint::after {
 .printPreview .fusedChart .seasonStar svg text[data-ten-god-label] {
   paint-order: stroke fill;
 }
+.printPreview .fusedChart .seasonStar:has(.orbitPrintTitle) > svg {
+  width: 87% !important;
+}
+.printPreview .fusedChart .seasonStar .orbitPrintTitle {
+  box-sizing: border-box;
+  padding-right: 1mm;
+  flex: 0 0 13%;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font: 700 5.5mm/1.12 "Ma Shan Zheng", "DFKai-SB", "BiauKai", serif;
+  background: #26333c !important;
+  color: var(--chart-light-gold) !important;
+  print-color-adjust: exact;
+}
+.printPreview .fusedChart .seasonStar .orbitPrintTitle > span {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.printPreview.monochrome .fusedChart .seasonStar .orbitPrintTitle {
+  background: #fff !important;
+  color: #111 !important;
+  border-left: 1px solid #555;
+}
 .printPreview:not(.monochrome) .fusedChart .baziReport .luckGrid {
   border-color: #a7843e !important;
 }
